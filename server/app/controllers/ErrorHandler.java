@@ -2,6 +2,8 @@ package controllers;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 import static j2html.TagCreator.div;
+import static j2html.TagCreator.span;
+import static j2html.TagCreator.text;
 
 import auth.UnauthorizedApiRequestException;
 import com.google.common.collect.ImmutableSet;
@@ -111,10 +113,11 @@ public class ErrorHandler extends DefaultHttpErrorHandler {
       if (isQuestionImageUpload(request)) {
         return CompletableFuture.completedFuture(
             Results.badRequest(
-                    div(errorMessage)
+                    div(span("Image upload error: ").withClass("usa-sr-only"), text(errorMessage))
                         .withClasses("text-red-600", "text-base", "py-2")
                         .withId("question-image-file-input-errors")
                         .attr("role", "alert")
+                        .attr("aria-label", "Image upload error")
                         .render())
                 .as(play.mvc.Http.MimeTypes.HTML));
       }
@@ -153,10 +156,11 @@ public class ErrorHandler extends DefaultHttpErrorHandler {
       return CompletableFuture.completedFuture(
           Results.status(
                   statusCode,
-                  div(message)
+                  div(span("Image upload error: ").withClass("usa-sr-only"), text(message))
                       .withClasses("text-red-600", "text-base", "py-2")
                       .withId("question-image-file-input-errors")
                       .attr("role", "alert")
+                      .attr("aria-label", "Image upload error")
                       .render())
               .as(play.mvc.Http.MimeTypes.HTML));
     }

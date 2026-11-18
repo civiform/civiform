@@ -114,7 +114,7 @@ public class AdminQuestionImageControllerTest extends ResetPostgres {
     String htmlContent = contentAsString(result);
     assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
     assertThat(htmlContent).contains("role=\"alert\"");
-    assertThat(htmlContent).doesNotContain("aria-label=\"Image upload error\"");
+    assertThat(htmlContent).contains("aria-label=\"Image upload error\"");
     assertThat(htmlContent).contains(messages.at("validation.adminQuestionImage.altTextRequired"));
     assertThat(htmlContent).doesNotContain("hidden");
 

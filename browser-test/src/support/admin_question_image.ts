@@ -34,7 +34,7 @@ export class AdminQuestionImage {
   }
 
   getImageUploadError() {
-    return this.page.getByRole('alert')
+    return this.page.getByRole('alert', {name: 'Image upload error'})
   }
 
   async expectNoUploadError() {
