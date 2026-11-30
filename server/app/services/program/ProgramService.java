@@ -2418,12 +2418,11 @@ public final class ProgramService {
       throws ProgramBlockDefinitionNotFoundException {
     try {
       // Get the question ID of the parent block's enumerator question
-      Optional<Long> enumeratorQuestionId =
-          Optional.of(
-              programDefinition
-                  .getBlockDefinition(blockDefinition.enumeratorId().get())
-                  .getEnumeratorQuestionDefinition()
-                  .getId());
+      long enumeratorQuestionId =
+          programDefinition
+              .getBlockDefinition(blockDefinition.enumeratorId().get())
+              .getEnumeratorQuestionDefinition()
+              .getId();
       // Create the copy question, handle potential errors below
       ErrorAnd<QuestionDefinition, CiviFormError> maybeCopy =
           questionService.createCopy(questionDefinition, enumeratorQuestionId);
