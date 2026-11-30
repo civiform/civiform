@@ -275,7 +275,6 @@ test.describe('admin program view page', () => {
   test('admin views application with long text answer', async ({
     page,
     adminPrograms,
-    adminQuestions,
     applicantQuestions,
     seeding,
   }) => {
@@ -287,10 +286,6 @@ test.describe('admin program view page', () => {
       await seeding.seedQuestions()
       await loginAsAdmin(page)
       await adminPrograms.addProgram(ProgramWithLongText)
-
-      // A hand-built email question, since answering the seeded one (tagged as the
-      // applicant's email) would change the applicant's displayed name.
-      await adminQuestions.addEmailQuestion({questionName: 'email-3'})
 
       await adminPrograms.editProgramBlockUsingSpec(ProgramWithLongText, {
         name: 'First Block',
@@ -304,7 +299,7 @@ test.describe('admin program view page', () => {
         questions: [
           {name: SAMPLE_QUESTIONS.address, isOptional: false},
           {name: SAMPLE_QUESTIONS.date, isOptional: false},
-          {name: 'email-3', isOptional: false},
+          {name: SAMPLE_QUESTIONS.email, isOptional: false},
         ],
       })
       await adminPrograms.publishAllDrafts()
@@ -327,7 +322,9 @@ test.describe('admin program view page', () => {
         '05 - May',
         '2',
       )
-      await applicantQuestions.answerEmailQuestion('test@example.com')
+      // The seeded email question is the applicant's primary email, which becomes
+      // their display name, so answer with the account email to keep it unchanged.
+      await applicantQuestions.answerEmailQuestion(testUserDisplayName())
       await applicantQuestions.clickContinue()
       await applicantQuestions.submitFromReviewPage()
       await logout(page)
