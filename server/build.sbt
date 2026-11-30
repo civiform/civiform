@@ -34,33 +34,33 @@ lazy val root = (project in file("."))
 
       // JSON libraries
       "com.jayway.jsonpath" % "json-path" % "3.0.0",
-      "com.fasterxml.jackson.datatype" % "jackson-datatype-guava" % "2.22.4",
-      "com.fasterxml.jackson.datatype" % "jackson-datatype-jdk8" % "2.22.4",
-      "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.22.4",
-      "com.fasterxml.jackson.dataformat" % "jackson-dataformat-yaml" % "2.22.4",
+      "com.fasterxml.jackson.datatype" % "jackson-datatype-guava" % "2.23.0",
+      "com.fasterxml.jackson.datatype" % "jackson-datatype-jdk8" % "2.23.0",
+      "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.23.0",
+      "com.fasterxml.jackson.dataformat" % "jackson-dataformat-yaml" % "2.23.0",
       "com.google.inject.extensions" % "guice-assistedinject" % "6.0.0",
 
       // Templating
       "com.j2html" % "j2html" % "1.6.0",
-      "org.thymeleaf" % "thymeleaf" % "3.1.5.RELEASE",
-      "org.commonmark" % "commonmark" % "0.30.1",
-      "org.commonmark" % "commonmark-ext-autolink" % "0.30.1",
-      "com.googlecode.owasp-java-html-sanitizer" % "owasp-java-html-sanitizer" % "20261011.1",
+      "org.thymeleaf" % "thymeleaf" % "3.1.7.RELEASE",
+      "org.commonmark" % "commonmark" % "0.33.0",
+      "org.commonmark" % "commonmark-ext-autolink" % "0.33.0",
+      "com.googlecode.owasp-java-html-sanitizer" % "owasp-java-html-sanitizer" % "20261110.1",
 
       // Amazon AWS SDK
-      "software.amazon.awssdk" % "s3" % "2.59.1",
-      "software.amazon.awssdk" % "ses" % "2.59.1",
+      "software.amazon.awssdk" % "s3" % "2.59.10",
+      "software.amazon.awssdk" % "ses" % "2.59.10",
 
       // Microsoft Azure SDK
       "com.azure" % "azure-identity" % "1.18.1",
       "com.azure" % "azure-storage-blob" % "12.32.0",
 
       // Graph API
-      "com.microsoft.graph" % "microsoft-graph" % "6.71.0",
+      "com.microsoft.graph" % "microsoft-graph" % "6.74.0",
 
       // Database and database testing libraries
-      "org.postgresql" % "postgresql" % "42.7.14",
-      "com.google.cloud.sql" % "postgres-socket-factory" % "1.31.0",
+      "org.postgresql" % "postgresql" % "42.7.15",
+      "com.google.cloud.sql" % "postgres-socket-factory" % "1.31.1",
       "com.h2database" % "h2" % "2.5.252" % Test,
 
       // Metrics collection and export for Prometheus. See filters.PrometheusRequestMetricsFilter
@@ -76,13 +76,13 @@ lazy val root = (project in file("."))
       "org.assertj" % "assertj-core" % "3.27.7" % Test,
       // Excludes mockito-core so its newer transitive version doesn't override
       // the mockito-inline version pinned below.
-      ("org.thymeleaf.testing" % "thymeleaf-testing" % "3.1.5.RELEASE" % Test)
+      ("org.thymeleaf.testing" % "thymeleaf-testing" % "3.1.7.RELEASE" % Test)
         .exclude("org.mockito", "mockito-core"),
       "org.mockito" % "mockito-inline" % "5.2.0",
 
       // EqualsTester
       // https://javadoc.io/doc/com.google.guava/guava-testlib/latest/index.html
-      "com.google.guava" % "guava-testlib" % "33.7.2-jre" % Test,
+      "com.google.guava" % "guava-testlib" % "33.8.0-jre" % Test,
 
       // To provide an implementation of JAXB-API, which is required by Ebean.
       "jakarta.xml.bind" % "jakarta.xml.bind-api" % "4.0.5",
@@ -95,13 +95,13 @@ lazy val root = (project in file("."))
       // Security libraries
       // pac4j core (https://github.com/pac4j/play-pac4j)
       "org.pac4j" %% "play-pac4j" % "13.0.3-PLAY3.0",
-      "org.pac4j" % "pac4j-core" % "6.6.0",
+      "org.pac4j" % "pac4j-core" % "6.6.1",
       // basic http authentication (for the anonymous client)
-      "org.pac4j" % "pac4j-http" % "6.6.0",
+      "org.pac4j" % "pac4j-http" % "6.6.1",
       // OIDC authentication
-      "org.pac4j" % "pac4j-oidc" % "6.6.0",
+      "org.pac4j" % "pac4j-oidc" % "6.6.1",
       // SAML authentication
-      "org.pac4j" % "pac4j-saml" % "6.6.0",
+      "org.pac4j" % "pac4j-saml" % "6.6.1",
 
       // Autovalue
       "com.google.auto.value" % "auto-value-annotations" % "1.11.1",
@@ -113,16 +113,16 @@ lazy val root = (project in file("."))
       ),
       // Errorprone
       "com.google.errorprone" % "error_prone_core" % "2.50.0",
-      "org.checkerframework" % "dataflow-errorprone" % "4.3.1",
+      "org.checkerframework" % "dataflow-errorprone" % "4.4.0",
 
       // Apache libraries for export
       "org.apache.commons" % "commons-csv" % "1.14.1",
       "commons-validator" % "commons-validator" % "1.11.0",
 
       // pdf library for export
-      "com.itextpdf" % "itextpdf" % "5.5.13.6",
+      "com.itextpdf" % "itextpdf" % "5.5.13.7",
       // Phone number formatting and validation dependency
-      "com.googlecode.libphonenumber" % "libphonenumber" % "9.0.43",
+      "com.googlecode.libphonenumber" % "libphonenumber" % "9.0.44",
 
       // Slugs for deeplinking.
       "com.github.slugify" % "slugify" % "4.0.1",
@@ -142,25 +142,25 @@ lazy val root = (project in file("."))
       "org.apache.pekko" %% "pekko-stream-testkit" % "1.7.1",
 
       // Apache library for byte detection
-      "org.apache.tika" % "tika-core" % "4.1.0",
+      "org.apache.tika" % "tika-core" % "4.2.0",
 
       // Url detector for program descriptions.
       "com.linkedin.urls" % "url-detector" % "0.1.17",
 
       // Override default Play logback version. We need to use logback
       // compatible with sl4j 2.0 because the latter pulled in by pac4j.
-      "ch.qos.logback" % "logback-classic" % "1.6.7",
+      "ch.qos.logback" % "logback-classic" % "1.6.8",
 
       // Swagger 2.0 Dependencies
-      "io.swagger" % "swagger-core" % "1.6.16" exclude (
+      "io.swagger" % "swagger-core" % "1.6.17" exclude (
         "javax.validation",
         "validation-api"
       ),
-      "io.swagger" % "swagger-parser" % "1.0.76",
+      "io.swagger" % "swagger-parser" % "1.0.77",
 
       // OpenAPI 3.x Dependencies
-      "io.swagger.core.v3" % "swagger-core" % "2.2.55",
-      "io.swagger.parser.v3" % "swagger-parser" % "2.1.48",
+      "io.swagger.core.v3" % "swagger-core" % "2.2.56",
+      "io.swagger.parser.v3" % "swagger-parser" % "2.1.49",
 
       // JSON Schema validation
       "com.networknt" % "json-schema-validator" % "2.0.8",
@@ -318,9 +318,9 @@ JsEngineKeys.engineType := JsEngineKeys.EngineType.Node
 
 resolvers += "Shibboleth" at "https://build.shibboleth.net/nexus/content/groups/public"
 dependencyOverrides ++= Seq(
-  "com.fasterxml.jackson.core" % "jackson-databind" % "2.22.4",
-  "com.fasterxml.jackson.core" % "jackson-core" % "2.22.4",
-  "com.fasterxml.jackson.core" % "jackson-annotations" % "2.22"
+  "com.fasterxml.jackson.core" % "jackson-databind" % "2.23.0",
+  "com.fasterxml.jackson.core" % "jackson-core" % "2.23.0",
+  "com.fasterxml.jackson.core" % "jackson-annotations" % "2.23"
 )
 
 // True when the bundler dev server serves js/css. False when Play serves the

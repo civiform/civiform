@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 FROM eclipse-temurin:25.0.5.1_2-jdk-alpine@sha256:22edbb1021420ae6e248519d1af07577742314d67d4c60fcbb2e285b7e47fa78
 
@@ -38,8 +38,15 @@ RUN set -o pipefail && \
 RUN mkdir -p "${PROJECT_LOC}"
 WORKDIR "${PROJECT_LOC}"
 
-# SBT downloads a lot at run-time.
-RUN sbt update --allow-empty
+# Resolve sbt plugins and library dependencies from the build definition alone,
+# so this layer is only rebuilt when the build definition changes, not on every
+# source change. build.sbt reads .jvmopts at load time.
+COPY "${PROJECT_NAME}"/build.sbt "${PROJECT_NAME}"/.jvmopts "${PROJECT_NAME}"/.sbtopts ./
+COPY "${PROJECT_NAME}"/project/build.properties "${PROJECT_NAME}"/project/*.sbt "${PROJECT_NAME}"/project/*.scala ./project/
+
+# scalaCompilerBridgeBinaryJar also fetches the compiler bridge, which compile
+# otherwise downloads on first use.
+RUN sbt update scalaCompilerBridgeBinaryJar
 
 ########################################################
 ### Install dependancies and build the server,       ###
