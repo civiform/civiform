@@ -651,7 +651,7 @@ public class CfJsonDocumentContext {
 
   @Override
   public int hashCode() {
-    return Objects.hash(jsonData.jsonString());
+    return Objects.hashCode(jsonData.jsonString());
   }
 
   /**
