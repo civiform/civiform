@@ -129,6 +129,19 @@ public class QuestionServiceTest extends ResetPostgres {
   }
 
   @Test
+  public void createCopy_withEnumerator_nameConflict_appendsUniqueSuffix() throws Exception {
+    QuestionDefinition enumerator = createEnumerator("pet list set");
+    QuestionDefinition original = createTextQuestion("license date");
+
+    questionService.createCopy(original, enumerator);
+    ErrorAnd<QuestionDefinition, CiviFormError> errorAndResult =
+        questionService.createCopy(original, enumerator);
+
+    assertThat(errorAndResult.isError()).isFalse();
+    assertThat(errorAndResult.getResult().getName()).isEqualTo("license date (pet list set) -_- a");
+  }
+
+  @Test
   public void createCopy_appliesSuppliedEnumeratorId() throws Exception {
     QuestionDefinition enumerator = createEnumerator("pet list set");
     ErrorAnd<QuestionDefinition, CiviFormError> errorAndResult =
@@ -150,19 +163,6 @@ public class QuestionServiceTest extends ResetPostgres {
     assertThat(errorAndResult.isError()).isFalse();
     assertThat(errorAndResult.hasResult()).isTrue();
     assertThat(errorAndResult.getResult().getName()).isEqualTo("license date (pet list set)");
-  }
-
-  @Test
-  public void createCopy_withEnumerator_nameConflict_appendsUniqueSuffix() throws Exception {
-    QuestionDefinition enumerator = createEnumerator("pet list set");
-    QuestionDefinition original = createTextQuestion("license date");
-
-    questionService.createCopy(original, enumerator);
-    ErrorAnd<QuestionDefinition, CiviFormError> errorAndResult =
-        questionService.createCopy(original, enumerator);
-
-    assertThat(errorAndResult.isError()).isFalse();
-    assertThat(errorAndResult.getResult().getName()).isEqualTo("license date (pet list set) -_- a");
   }
 
   @Test
