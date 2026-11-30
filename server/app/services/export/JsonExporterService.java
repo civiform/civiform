@@ -429,21 +429,14 @@ public final class JsonExporterService {
   // Returns true if value is a non-empty ImmutableList<String>. This is the best
   // we can do given Java type erasure.
   private static boolean instanceOfNonEmptyImmutableListOfString(Object value) {
-    if (!(value instanceof ImmutableList<?>)) {
-      return false;
-    }
-
-    ImmutableList<?> list = (ImmutableList<?>) value;
-    return !list.isEmpty() && list.get(0) instanceof String;
+    return value instanceof ImmutableList<?> list
+        && !list.isEmpty()
+        && list.get(0) instanceof String;
   }
 
   // Returns true if value is an empty ImmutableList<>.
   private static boolean instanceOfEmptyImmutableList(Object value) {
-    if (!(value instanceof ImmutableList<?>)) {
-      return false;
-    }
-
-    return ((ImmutableList<?>) value).isEmpty();
+    return value instanceof ImmutableList<?> list && list.isEmpty();
   }
 
   private DocumentContext makeEmptyJsonArray() {
