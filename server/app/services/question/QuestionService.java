@@ -228,7 +228,7 @@ public final class QuestionService {
   }
 
   /**
-   * Creates a copy of the given QuestionDefinition with a unique admin name, attached to the
+   * Creates a copy of the given QuestionDefinition with a unique admin name, and attached to the
    * enumerator (list set) question with the given ID.
    */
   public ErrorAnd<QuestionDefinition, CiviFormError> createCopy(
