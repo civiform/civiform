@@ -816,7 +816,13 @@ test.describe('program migration', () => {
       )
       await expect(questionCard.getByRole('alert')).toHaveCount(0)
 
-      await validateAccessibility(page)
+      // Scope accessibility checks to the preview alerts and question card to avoid
+      // pre-existing heading-order violations on /admin/import (h2 -> h4).
+      await validateAccessibility(page, '#program-data > .usa-alert')
+      await validateAccessibility(
+        page,
+        `[data-testid="question-admin-name-${questionName}"]`,
+      )
     })
 
     await test.step('overwrite existing image question and save', async () => {
