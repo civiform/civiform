@@ -2107,8 +2107,8 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       // |       no condition
       // |
       // +-- Screen 2   LIST SET "Pets"
-      // |   |   questions: pets enumerator
-      // |   |              initial question "Sample Number Question -_- a" (number)
+      // |   |   questions: pet enumerator
+      // |   |              initial question "Sample Number Question (pet enumerator)" (number)
       // |   |
       // |   +-- Screen 3   REPEATED (per pet)
       // |   |       question:  initial-question-repeated (text)
@@ -2141,9 +2141,9 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       const followUpQuestionText = 'Follow-up shown for big repeated numbers'
       const regularQuestionText = 'Regular question after the list set'
       const screenOneQuestionText = 'Regular question before the list set'
-      // Picking an existing question as the initial question saves a copy with a suffixed admin
-      // name.
-      const initialQuestionAdminName = `${SAMPLE_QUESTIONS.number} -_- a`
+      // Picking an existing question as the initial question saves a copy named after the list
+      // set.
+      const initialQuestionAdminName = `${SAMPLE_QUESTIONS.number} (pet enumerator)`
       const overFivePredicate = (questionName: string) => ({
         questionName,
         action: 'shown if',
@@ -2174,17 +2174,17 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         await adminQuestions.addTextQuestion({
           questionName: 'initial-question-repeated',
           questionText: repeatedQuestionText,
-          enumeratorName: 'pets enumerator',
+          enumeratorName: 'pet enumerator',
         })
         await adminQuestions.addNumberQuestion({
           questionName: 'initial-question-repeated-number',
           questionText: repeatedNumberQuestionText,
-          enumeratorName: 'pets enumerator',
+          enumeratorName: 'pet enumerator',
         })
         await adminQuestions.addTextQuestion({
           questionName: 'initial-question-repeated-follow-up',
           questionText: followUpQuestionText,
-          enumeratorName: 'pets enumerator',
+          enumeratorName: 'pet enumerator',
         })
         await adminQuestions.addTextQuestion({
           questionName: 'initial-question-regular',
