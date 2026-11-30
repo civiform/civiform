@@ -2730,7 +2730,10 @@ public class ProgramServiceTest extends ResetPostgres {
     QuestionDefinition repeatedQuestion = repeatedBlock.getQuestionDefinition(0);
     assertThat(repeatedQuestion.getEnumeratorId().get())
         .isEqualTo(testQuestionBank.enumeratorApplicantHouseholdMembers().id);
-    assertThat(repeatedQuestion.getName()).isEqualTo(nameQuestion.getName() + " -_- a");
+    String listSetName =
+        testQuestionBank.enumeratorApplicantHouseholdMembers().getQuestionDefinition().getName();
+    assertThat(repeatedQuestion.getName())
+        .isEqualTo(String.format("%s (%s)", nameQuestion.getName(), listSetName));
   }
 
   @Test

@@ -11,6 +11,7 @@ import com.google.inject.Inject;
 import com.google.inject.Provider;
 import helpers.UniqueAdminNameGenerator;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -228,15 +229,16 @@ public final class QuestionService {
   }
 
   /**
-   * Creates a copy of the given QuestionDefinition with a unique admin name, attached to the
-   * enumerator (list set) question with the given ID.
+   * Creates a copy of the given QuestionDefinition attached to the given enumerator (list set)
+   * question.
+   *
+   * <p>The copy's admin name is "{original name} ({enumerator name})". If that name is already
+   * taken, a unique suffix is appended.
    */
   public ErrorAnd<QuestionDefinition, CiviFormError> createCopy(
-      QuestionDefinition questionDefinition, long enumeratorId)
+      QuestionDefinition questionDefinition, QuestionDefinition enumeratorQuestion)
       throws UnsupportedQuestionTypeException {
-    String newAdminName =
-        uniqueAdminNameGenerator.generate(
-            questionDefinition.getName(), /* newNamesSoFar= */ new ArrayList<>());
+    String newAdminName = generateCopyAdminName(questionDefinition, enumeratorQuestion);
 
     QuestionDefinition copy =
         new QuestionDefinitionBuilder(questionDefinition)
@@ -244,10 +246,20 @@ public final class QuestionService {
             .setName(newAdminName)
             .setUniversal(false)
             .setPrimaryApplicantInfoTags(ImmutableSet.of())
-            .setEnumeratorId(Optional.of(enumeratorId))
+            .setEnumeratorId(Optional.of(enumeratorQuestion.getId()))
             .build();
 
     return create(copy, /* enumeratorImprovementsEnabled= */ true);
+  }
+
+  private String generateCopyAdminName(
+      QuestionDefinition questionDefinition, QuestionDefinition enumeratorQuestion) {
+    String listSetName =
+        String.format("%s (%s)", questionDefinition.getName(), enumeratorQuestion.getName());
+    if (!uniqueAdminNameGenerator.nameHasConflict(listSetName, /* newNamesSoFar= */ List.of())) {
+      return listSetName;
+    }
+    return uniqueAdminNameGenerator.generate(listSetName, /* newNamesSoFar= */ new ArrayList<>());
   }
 
   /** The persisted initial question and the enumerator question linked to it. */
@@ -276,7 +288,7 @@ public final class QuestionService {
       persistedInitialQuestion = questionRepository.getQuestionDefinition(persisted);
     } else {
       ErrorAnd<QuestionDefinition, CiviFormError> copyResult =
-          createCopy(originalInitialQuestion, enumeratorQuestion.getId());
+          createCopy(originalInitialQuestion, enumeratorQuestion);
       if (copyResult.isError()) {
         throw new RuntimeException(
             String.format(

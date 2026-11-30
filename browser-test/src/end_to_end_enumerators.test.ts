@@ -457,7 +457,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       await expectInitialQuestionInEditForm(
         page,
         'Sample Enumerator Question',
-        'income-non-repeated-question -_- a',
+        'income-non-repeated-question (Sample Enumerator Question)',
       )
     })
 
@@ -690,11 +690,11 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           )
         })
 
-        // The initial question is the newly-created copy (" -_- a" suffix).
+        // The initial question is the newly-created copy (list set name suffix).
         await expectInitialQuestionInEditForm(
           page,
           'pets enumerator',
-          'income-non-repeated-question -_- a',
+          'income-non-repeated-question (pets enumerator)',
         )
 
         await test.step('Click "Continue to child screen" and verify we landed on the child screen', async () => {
@@ -737,13 +737,15 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
             page.getByText('Admin ID: pets enumerator'),
           ).toBeVisible()
           await expect(
-            page.getByText('Admin ID: income-non-repeated-question -_- a'),
+            page.getByText(
+              'Admin ID: income-non-repeated-question (pets enumerator)',
+            ),
           ).toBeVisible()
         })
 
         await test.step('Click Edit on the copied initial question and verify its associated list set is set to the new enumerator', async () => {
           await adminQuestions.gotoQuestionEditPage(
-            'income-non-repeated-question -_- a',
+            'income-non-repeated-question (pets enumerator)',
           )
           await expect(
             page.getByLabel('Associated list set').locator('option[selected]'),
@@ -871,7 +873,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
             page.getByText(`Admin ID: ${newQuestionAdminId}`),
           ).toBeVisible()
           await expect(
-            page.getByText(`Admin ID: ${newQuestionAdminId} -_- a`),
+            page.getByText(`Admin ID: ${newQuestionAdminId} (pets enumerator)`),
           ).toBeHidden()
         })
 
@@ -945,7 +947,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       await expectInitialQuestionInEditForm(
         page,
         'pets enumerator',
-        'income-non-repeated-question -_- a',
+        'income-non-repeated-question (pets enumerator)',
       )
 
       await test.step('Verify the card offering to add an initial question is not shown', async () => {
@@ -967,7 +969,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       )
       // A name question reports a required error for any blank value, unlike a number question, so
       // the legacy entity added below only gets through if the initial question is ignored.
-      const initialQuestionAdminId = `${SAMPLE_QUESTIONS.name} -_- a`
+      const initialQuestionAdminId = `${SAMPLE_QUESTIONS.name} (pets enumerator)`
 
       await addRepeatedSetBlocks(page)
 
@@ -1639,7 +1641,9 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         await test.step('Verify that a copy of the question is added to the screen', async () => {
           await navigateToRepeatedScreen(page, /* screenNumber= */ 4)
           await expect(
-            page.getByText('Admin ID: income-non-repeated-question -_- a'),
+            page.getByText(
+              'Admin ID: income-non-repeated-question (pets enumerator)',
+            ),
           ).toBeVisible()
         })
       })
