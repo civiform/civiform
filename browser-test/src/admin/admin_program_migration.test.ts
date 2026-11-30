@@ -1,5 +1,10 @@
 import {expect, test} from '../support/civiform_fixtures'
-import {enableFeatureFlag, loginAsAdmin, validateScreenshot} from '../support'
+import {
+  enableFeatureFlag,
+  loginAsAdmin,
+  validateAccessibility,
+  validateScreenshot,
+} from '../support'
 import {ProgramLifecycle, ProgramVisibility} from '../support/admin_programs'
 
 test.describe('program migration', () => {
@@ -743,6 +748,101 @@ test.describe('program migration', () => {
           ],
         ]),
       )
+    })
+  })
+
+  test('importing a program with a question image warns in preview and preserves image on overwrite', async ({
+    page,
+    adminPrograms,
+    adminProgramMigration,
+    adminQuestions,
+    adminQuestionImage,
+  }) => {
+    const programName = 'Image Source Program'
+    const questionName = 'static-image-q'
+    const altText = 'Sample diagram alt text'
+    let importedProgramJson: string
+
+    await test.step('create and publish a program with a question image', async () => {
+      await loginAsAdmin(page)
+      await enableFeatureFlag(page, 'IMAGES_IN_QUESTION_FEATURE_ENABLED')
+
+      await adminQuestions.addStaticQuestion({
+        questionName,
+        questionText: 'Original static text',
+      })
+      await adminQuestions.gotoQuestionEditPage(questionName)
+      await adminQuestionImage.setImageDescription(altText)
+      await adminQuestionImage.uploadImageFile(
+        'src/assets/program-summary-image-wide.png',
+      )
+      await adminQuestionImage.submitUpdate()
+      await adminQuestions.expectAdminQuestionsPageWithUpdateSuccessToast()
+
+      await adminPrograms.addProgram(programName)
+      await adminPrograms.editProgramBlock(programName, 'Image block', [
+        questionName,
+      ])
+      await adminPrograms.publishAllDrafts()
+    })
+
+    await test.step('export program and edit JSON for import', async () => {
+      await adminPrograms.goToExportProgramPage(
+        programName,
+        ProgramLifecycle.ACTIVE,
+      )
+      const exportedJson = await adminProgramMigration.downloadJson()
+      importedProgramJson = exportedJson
+        .replace('image-source-program', 'image-imported-program')
+        .replace(programName, 'Image Imported Program')
+        .replace('Original static text', 'Updated static text')
+    })
+
+    await test.step('preview imported program and verify image warnings', async () => {
+      await adminPrograms.gotoAdminProgramsPage()
+      await adminProgramMigration.goToImportPage()
+      await adminProgramMigration.submitProgramJson(importedProgramJson)
+
+      await adminProgramMigration.expectAlert(
+        'Question images are not included in program exports. Overwriting an existing question keeps its current image; new or duplicated questions keep their image alt text and will need their images uploaded manually.',
+        ALERT_WARNING,
+      )
+
+      const questionCard = page.getByTestId(
+        `question-admin-name-${questionName}`,
+      )
+      await expect(questionCard).toContainText(
+        'Question images are not included in program exports. Overwriting this question will keep its existing image; creating a new duplicate will not include the image.',
+      )
+      await expect(questionCard.getByRole('alert')).toHaveCount(0)
+
+      await validateAccessibility(page)
+    })
+
+    await test.step('overwrite existing image question and save', async () => {
+      await adminProgramMigration.selectDuplicateHandlingForQuestions(
+        new Map([[questionName, adminProgramMigration.OVERWRITE_EXISTING]]),
+      )
+      await adminProgramMigration.clickButtonWithSpinner('Save')
+      await adminProgramMigration.expectAlert(
+        'Your program has been successfully imported',
+        ALERT_SUCCESS,
+      )
+    })
+
+    await test.step('verify overwritten draft question keeps its image and alt text', async () => {
+      await adminQuestions.gotoQuestionEditPage(questionName)
+      await expect(
+        page.getByRole('textbox', {
+          name: 'Question text displayed to the applicant',
+        }),
+      ).toHaveValue(/Updated static text/)
+      await adminQuestionImage.expectHasExistingImageAlert()
+      await adminQuestionImage.expectExistingImageFileName(
+        'program-summary-image-wide.png',
+      )
+      await adminQuestionImage.expectDescription(altText)
+      await adminQuestionImage.expectPreviewImageWithAltText(altText)
     })
   })
 })
