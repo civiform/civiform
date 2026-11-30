@@ -219,6 +219,65 @@ public class AdminApplicationControllerTest extends ResetPostgres {
   }
 
   @Test
+  public void index_olderProgramVersion_keepsFiltersInRedirect() throws Exception {
+    controller = makeNoOpProfileController(/* adminAccount= */ Optional.empty());
+    ProgramModel olderVersion = ProgramBuilder.newObsoleteProgram("filtered program").build();
+    ProgramModel activeVersion = ProgramBuilder.newActiveProgram("filtered program").build();
+
+    Result result =
+        controller.index(
+            fakeRequest(),
+            olderVersion.id,
+            /* search= */ Optional.of("jane"),
+            /* page= */ Optional.of(2),
+            /* fromDate= */ Optional.of("2026-01-01"),
+            /* untilDate= */ Optional.of("2026-02-01"),
+            /* applicationStatus= */ Optional.of("Approved"),
+            /* selectedApplicationUri= */ Optional.empty(),
+            /* showDownloadModal= */ Optional.of(true),
+            /* message= */ Optional.empty());
+
+    assertThat(result.status()).isEqualTo(SEE_OTHER);
+    assertThat(result.redirectLocation().orElseThrow())
+        .isEqualTo(
+            routes.AdminApplicationController.index(
+                    activeVersion.id,
+                    /* search= */ Optional.of("jane"),
+                    /* page= */ Optional.of(2),
+                    /* fromDate= */ Optional.of("2026-01-01"),
+                    /* untilDate= */ Optional.of("2026-02-01"),
+                    /* applicationStatus= */ Optional.of("Approved"),
+                    /* selectedApplicationUri= */ Optional.empty(),
+                    /* showDownloadModal= */ Optional.of(true),
+                    /* message= */ Optional.empty())
+                .url());
+  }
+
+  @Test
+  public void index_draftVersionOfActiveProgram_redirectsToActiveVersion() throws Exception {
+    controller = makeNoOpProfileController(/* adminAccount= */ Optional.empty());
+    ProgramModel activeVersion = ProgramBuilder.newActiveProgram("program with draft").build();
+    ProgramModel draftVersion = ProgramBuilder.newDraftProgram("program with draft").build();
+
+    Result result =
+        controller.index(
+            fakeRequest(),
+            draftVersion.id,
+            /* search= */ Optional.empty(),
+            /* page= */ Optional.of(1), // Needed to skip the page redirect.
+            /* fromDate= */ Optional.empty(),
+            /* untilDate= */ Optional.empty(),
+            /* applicationStatus= */ Optional.empty(),
+            /* selectedApplicationUri= */ Optional.empty(),
+            /* showDownloadModal= */ Optional.empty(),
+            /* message= */ Optional.empty());
+
+    assertThat(result.status()).isEqualTo(SEE_OTHER);
+    assertThat(result.redirectLocation().orElseThrow())
+        .contains("/admin/programs/" + activeVersion.id + "/applications");
+  }
+
+  @Test
   public void index_showsBulkStatusViewWhenFlagOn() throws Exception {
 
     controller = makeNoOpProfileController(/* adminAccount= */ Optional.empty());
