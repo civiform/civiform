@@ -10,7 +10,6 @@ import com.google.common.collect.ImmutableSet;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 import helpers.UniqueAdminNameGenerator;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -259,7 +258,7 @@ public final class QuestionService {
     if (!uniqueAdminNameGenerator.nameHasConflict(listSetName, /* newNamesSoFar= */ List.of())) {
       return listSetName;
     }
-    return uniqueAdminNameGenerator.generate(listSetName, /* newNamesSoFar= */ new ArrayList<>());
+    return uniqueAdminNameGenerator.generate(listSetName, /* newNamesSoFar= */ List.of());
   }
 
   /** The persisted initial question and the enumerator question linked to it. */

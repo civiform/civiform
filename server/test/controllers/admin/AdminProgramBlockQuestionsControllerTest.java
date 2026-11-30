@@ -227,7 +227,7 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
     QuestionDefinition initialOnBlock =
         blockAfter.programQuestionDefinitions().get(1).getQuestionDefinition();
     assertThat(enumeratorOnBlock.isEnumerator()).isTrue();
-    // Update-in-place: same id, no " -_- a" suffix on the name.
+    // Update-in-place: same id, no list set suffix on the name.
     assertThat(initialOnBlock.getId()).isEqualTo(initialQuestion.getId());
     assertThat(initialOnBlock.getName()).isEqualTo(initialQuestion.getName());
     assertThat(initialOnBlock.getEnumeratorId()).contains(enumeratorOnBlock.getId());
