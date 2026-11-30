@@ -20,7 +20,7 @@
     "axe-core": "4.14.1",
     "eslint": "10.15.0",
     "eslint-config-google": "0.14.0",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.1.9",
     "eslint-plugin-no-unsanitized": "^4.0.2",
     "eslint-plugin-playwright": "2.12.2",
     "sharp": "0.35.5",
