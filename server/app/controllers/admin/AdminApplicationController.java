@@ -11,7 +11,6 @@ import auth.Authorizers;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
 import auth.controllers.MissingOptionalException;
-import com.google.common.base.Throwables;
 import com.google.common.collect.ImmutableList;
 import com.google.inject.Provider;
 import controllers.BadRequestException;
@@ -38,6 +37,7 @@ import play.i18n.Messages;
 import play.i18n.MessagesApi;
 import play.mvc.Http;
 import play.mvc.Result;
+import repository.ProgramRepository;
 import repository.SubmittedApplicationFilter;
 import repository.TimeFilter;
 import repository.VersionRepository;
@@ -85,6 +85,7 @@ public final class AdminApplicationController extends CiviFormController {
   private final ProgramAdminApplicationService programAdminApplicationService;
   private final ProgramApplicationView applicationView;
   private final ProgramApplicationPageView applicationPageView;
+  private final ProgramRepository programRepository;
   private final ProgramService programService;
   private final CsvExporterService exporterService;
   private final FormFactory formFactory;
@@ -107,6 +108,7 @@ public final class AdminApplicationController extends CiviFormController {
 
   @Inject
   public AdminApplicationController(
+      ProgramRepository programRepository,
       ProgramService programService,
       ApplicantService applicantService,
       CsvExporterService csvExporterService,
@@ -126,6 +128,7 @@ public final class AdminApplicationController extends CiviFormController {
       ProgramApplicationListPageView applicationListPageView,
       SettingsManifest settingsManifest) {
     super(profileUtils, versionRepository);
+    this.programRepository = checkNotNull(programRepository);
     this.programService = checkNotNull(programService);
     this.applicantService = checkNotNull(applicantService);
     this.applicationView = checkNotNull(applicationView);
@@ -577,11 +580,11 @@ public final class AdminApplicationController extends CiviFormController {
 
     // Applications link to the program version they were submitted under, so this page can be
     // reached with an older version's id. Show the active version so downloads follow its settings.
-    Optional<ProgramDefinition> activeProgram = findActiveVersion(program);
-    if (activeProgram.isPresent() && activeProgram.get().id() != program.id()) {
+    Optional<Long> activeProgramId = programRepository.getMostRecentActiveProgramId(program.id());
+    if (activeProgramId.isPresent() && activeProgramId.get() != program.id()) {
       return redirect(
           routes.AdminApplicationController.index(
-              activeProgram.get().id(),
+              activeProgramId.get(),
               search,
               page,
               fromDate,
@@ -648,26 +651,6 @@ public final class AdminApplicationController extends CiviFormController {
             filterParams,
             showDownloadModal,
             message));
-  }
-
-  /**
-   * Returns the active version of the same program, or empty if the program has no active version
-   * yet (it only has a draft).
-   */
-  private Optional<ProgramDefinition> findActiveVersion(ProgramDefinition program) {
-    try {
-      return Optional.of(
-          programService
-              .getActiveFullProgramDefinitionAsync(program.slug())
-              .toCompletableFuture()
-              .join());
-    } catch (CompletionException e) {
-      if (Throwables.getCausalChain(e).stream()
-          .anyMatch(t -> t instanceof ProgramNotFoundException)) {
-        return Optional.empty();
-      }
-      throw e;
-    }
   }
 
   /**

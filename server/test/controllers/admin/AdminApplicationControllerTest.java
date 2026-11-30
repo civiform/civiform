@@ -45,6 +45,7 @@ import play.mvc.Result;
 import repository.AccountRepository;
 import repository.ApplicationStatusesRepository;
 import repository.DatabaseExecutionContext;
+import repository.ProgramRepository;
 import repository.ResetPostgres;
 import repository.VersionRepository;
 import services.DateConverter;
@@ -957,6 +958,7 @@ public class AdminApplicationControllerTest extends ResetPostgres {
     ProfileUtils profileUtilsNoOpTester =
         new ProfileUtilsNoOpTester(instanceOf(SessionStore.class), profileFactory, profileTester);
     return new AdminApplicationController(
+        instanceOf(ProgramRepository.class),
         instanceOf(ProgramService.class),
         instanceOf(ApplicantService.class),
         instanceOf(CsvExporterService.class),
