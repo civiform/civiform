@@ -228,11 +228,11 @@ public final class QuestionService {
   }
 
   /**
-   * Creates a copy of the given QuestionDefinition with a unique admin name and an (optional)
-   * enumerator ID.
+   * Creates a copy of the given QuestionDefinition with a unique admin name, attached to the
+   * enumerator (list set) question with the given ID.
    */
   public ErrorAnd<QuestionDefinition, CiviFormError> createCopy(
-      QuestionDefinition questionDefinition, Optional<Long> enumeratorId)
+      QuestionDefinition questionDefinition, long enumeratorId)
       throws UnsupportedQuestionTypeException {
     String newAdminName =
         uniqueAdminNameGenerator.generate(
@@ -244,7 +244,7 @@ public final class QuestionService {
             .setName(newAdminName)
             .setUniversal(false)
             .setPrimaryApplicantInfoTags(ImmutableSet.of())
-            .setEnumeratorId(enumeratorId)
+            .setEnumeratorId(Optional.of(enumeratorId))
             .build();
 
     return create(copy, /* enumeratorImprovementsEnabled= */ true);
@@ -276,7 +276,7 @@ public final class QuestionService {
       persistedInitialQuestion = questionRepository.getQuestionDefinition(persisted);
     } else {
       ErrorAnd<QuestionDefinition, CiviFormError> copyResult =
-          createCopy(originalInitialQuestion, Optional.of(enumeratorQuestion.getId()));
+          createCopy(originalInitialQuestion, enumeratorQuestion.getId());
       if (copyResult.isError()) {
         throw new RuntimeException(
             String.format(

@@ -131,7 +131,7 @@ public class QuestionServiceTest extends ResetPostgres {
   @Test
   public void createCopy_returnsQuestionDefinitionWhenSucceeds() throws Exception {
     ErrorAnd<QuestionDefinition, CiviFormError> errorAndResult =
-        questionService.createCopy(questionDefinition, Optional.empty());
+        questionService.createCopy(questionDefinition, /* enumeratorId= */ 1L);
 
     assertThat(errorAndResult.isError()).isFalse();
     assertThat(errorAndResult.hasResult()).isTrue();
@@ -141,7 +141,7 @@ public class QuestionServiceTest extends ResetPostgres {
   @Test
   public void createCopy_appliesSuppliedEnumeratorId() throws Exception {
     ErrorAnd<QuestionDefinition, CiviFormError> errorAndResult =
-        questionService.createCopy(questionDefinition, Optional.of(1L));
+        questionService.createCopy(questionDefinition, /* enumeratorId= */ 1L);
 
     assertThat(errorAndResult.isError()).isFalse();
     assertThat(errorAndResult.hasResult()).isTrue();
@@ -156,7 +156,7 @@ public class QuestionServiceTest extends ResetPostgres {
             .setPrimaryApplicantInfoTags(ImmutableSet.of(PrimaryApplicantInfoTag.APPLICANT_NAME))
             .build();
     ErrorAnd<QuestionDefinition, CiviFormError> errorAndResult =
-        questionService.createCopy(universalQuestion, Optional.empty());
+        questionService.createCopy(universalQuestion, /* enumeratorId= */ 1L);
 
     assertThat(errorAndResult.isError()).isFalse();
     assertThat(errorAndResult.hasResult()).isTrue();
@@ -181,7 +181,7 @@ public class QuestionServiceTest extends ResetPostgres {
             .build();
 
     ErrorAnd<QuestionDefinition, CiviFormError> errorAndResult =
-        questionService.createCopy(question, Optional.empty());
+        questionService.createCopy(question, /* enumeratorId= */ 1L);
     assertThat(errorAndResult.isError()).isFalse();
     assertThat(errorAndResult.hasResult()).isTrue();
 
