@@ -910,7 +910,7 @@ validation.fileTooLarge=Masyadong malaki ang iyong file. Pumili ng file na wala 
 # Error shown when an applicant uploads more files than the maximum allowed.
 validation.fileLimitReached=Hindi mai-upload ang file. Naabot na ang pinakamaraming bilang ng mga file.
 # Shown when an HTMX file upload request fails (any non-success response).
-validation.fileUploadRequestFailed=Hindi namin mai-upload ang iyong file. Mangyaring subukang muli.
+validation.fileUploadRequestFailed=We couldn''t upload your file. Please try again.
 # Text shown on a tag while a file is uploading.
 label.uploading=Ina-upload
 # Label applied to a list of uploaded files
