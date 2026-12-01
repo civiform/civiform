@@ -588,6 +588,8 @@ title.adminProgramImage=이미지 업로드
 link.adminProgramImage.back=뒤로 가기
 # Hint under the file input about maximum upload size for a program summary image.
 content.adminProgramImage.hintMaxSize=업로드 가능한 이미지의 최대 크기는 1MB입니다.
+# Hint under the file input about maximum upload size for a program summary image. {0} is the maximum size in megabytes.
+content.adminProgramImage.hintMaxSize.v2=The maximum size for image upload is {0}MB.
 # Hint explaining automatic 16x9 cropping and that the preview reflects saved images.
 content.adminProgramImage.hintCrop=이미지가 16:9 비율에 맞춰 자동으로 잘립니다. 오른쪽의 프로그램 카드 미리보기에는 저장된 이미지가 표시됩니다.
 # Label for the field where the admin enters alt text for the program summary image.
