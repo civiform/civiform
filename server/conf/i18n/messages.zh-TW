@@ -910,7 +910,7 @@ validation.fileTooLarge=檔案過大，請選擇小於 {0} MB 的檔案。
 # Error shown when an applicant uploads more files than the maximum allowed.
 validation.fileLimitReached=無法上傳檔案，已達檔案數量上限。
 # Shown when an HTMX file upload request fails (any non-success response).
-validation.fileUploadRequestFailed=我們無法上傳您的檔案。請重新嘗試。
+validation.fileUploadRequestFailed=We couldn''t upload your file. Please try again.
 # Text shown on a tag while a file is uploading.
 label.uploading=上傳中
 # Label applied to a list of uploaded files
