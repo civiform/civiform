@@ -42,6 +42,7 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
   private static final String ERROR_KEY = "error";
   private static final String PROVIDED_NAME_KEY = "providedName";
   private static final String PROVIDED_DESCRIPTION_KEY = "providedDescription";
+  private static final String PROVIDED_EMAIL_ADDRESS_KEY = "providedEmailAddress";
   private static final String GROUP_1_NAME = "Group 1";
   private static final String GROUP_1_DESCRIPTION = "Description 1";
   private static final String GROUP_2_NAME = "Group 2";
@@ -57,10 +58,6 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
   @Before
   public void setup() {
     accountRepository = instanceOf(AccountRepository.class);
-
-    // The real view's layout needs a signed-in profile, which fakeRequest() doesn't carry.
-    editPageView = mock(EditTrustedIntermediaryGroupPageView.class);
-    when(editPageView.render(any(Http.Request.class), any())).thenReturn("mocked content");
 
     // The Thymeleaf page views render the admin header from the current user's profile, which a
     // fake request does not carry, so give them a mocked profile.
@@ -79,6 +76,7 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
     // port render much of the same text.
     redesignPageView = spy(new TrustedIntermediaryGroupListPageView(layoutDeps));
     indexPageView = spy(new TrustedIntermediaryGroupIndexPageView(layoutDeps));
+    editPageView = spy(new EditTrustedIntermediaryGroupPageView(layoutDeps));
 
     controller =
         new TrustedIntermediaryManagementController(
@@ -270,6 +268,51 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
     assertThat(captor.getValue().getMembers())
         .extracting(EditTrustedIntermediaryGroupPageViewModel.Member::getEmailAddress)
         .containsExactly(TEST_EMAIL);
+  }
+
+  @Test
+  public void edit_withValidId_rendersUswdsPage() {
+    var group =
+        accountRepository.createNewTrustedIntermediaryGroup(GROUP_1_NAME, GROUP_1_DESCRIPTION);
+    accountRepository.addTrustedIntermediaryToGroup(group.id, TEST_EMAIL);
+
+    var result = controller.edit(group.id, fakeRequest());
+    String content = contentAsString(result);
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(result.contentType()).hasValue("text/html");
+    assertThat(content).contains(GROUP_1_NAME, GROUP_1_DESCRIPTION, TEST_EMAIL);
+    assertThat(content).contains("Back to all intermediaries", "Not yet signed in.");
+    assertThat(content).contains("usa-input", "usa-table", "usa-button");
+    assertThat(content).doesNotContain("bg-civiform-blue", "rounded-full");
+  }
+
+  @Test
+  public void edit_withFlashError_showsErrorToastAndEscapedStickyEmail() {
+    var group =
+        accountRepository.createNewTrustedIntermediaryGroup(GROUP_1_NAME, GROUP_1_DESCRIPTION);
+
+    var result =
+        controller.edit(
+            group.id,
+            fakeRequestBuilder()
+                .flash(
+                    ImmutableMap.of(
+                        ERROR_KEY,
+                        "Must provide email address.",
+                        PROVIDED_EMAIL_ADDRESS_KEY,
+                        "\"><script>alert(1)</script>"))
+                .build());
+    String content = contentAsString(result);
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(content)
+        .contains(
+            "id=\"warning-message-ti-form-fill\"",
+            "canDismiss=\"false\"",
+            "Error: Must provide email address.");
+    assertThat(content).contains("value=\"&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;\"");
+    assertThat(content).doesNotContain("<script>alert(1)</script>");
   }
 
   @Test
