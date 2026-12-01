@@ -910,7 +910,7 @@ validation.fileTooLarge=الملف كبير جدًا. يُرجى اختيار م
 # Error shown when an applicant uploads more files than the maximum allowed.
 validation.fileLimitReached=تعذّر رفع الملف. بلغت الحد الأقصى لعدد الملفات.
 # Shown when an HTMX file upload request fails (any non-success response).
-validation.fileUploadRequestFailed=تعذّر رفع ملفك. يُرجى المحاولة مرة أخرى. 
+validation.fileUploadRequestFailed=We couldn''t upload your file. Please try again.
 # Text shown on a tag while a file is uploading.
 label.uploading=جارٍ التحميل
 # Label applied to a list of uploaded files
