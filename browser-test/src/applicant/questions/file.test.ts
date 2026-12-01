@@ -176,6 +176,37 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       })
     })
 
+    test('upload failed error', async ({
+      page,
+      applicantQuestions,
+      applicantFileQuestion,
+    }) => {
+      await applicantQuestions.applyProgram(programName)
+
+      await test.step('Shows the error, with its apostrophe, when the server rejects the file', async () => {
+        await applicantQuestions.answerFileUploadQuestionWithMismatchedContent()
+
+        await applicantFileQuestion.expectUploadFailedErrorShown()
+        await expect(
+          page.getByText("We couldn't upload your file. Please try again."),
+        ).toBeVisible()
+        await applicantFileQuestion.expectFileNameCount(
+          'not-really-a-pdf.pdf',
+          0,
+        )
+      })
+
+      await test.step('Hides the error when a valid file is uploaded', async () => {
+        await applicantQuestions.answerFileUploadQuestion(
+          'some file',
+          'file.pdf',
+        )
+
+        await applicantFileQuestion.expectUploadFailedErrorHidden()
+        await applicantFileQuestion.expectFileNameDisplayed('file.pdf')
+      })
+    })
+
     test('has no accessibility violations', async ({
       page,
       applicantQuestions,
