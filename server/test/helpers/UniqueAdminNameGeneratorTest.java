@@ -31,7 +31,6 @@ public final class UniqueAdminNameGeneratorTest extends ResetPostgres {
     "name-question - copy two", // copy that exists
     "name-question - copy ten" // future name that skips previous names.
   })
-  @TestCaseName("{method}(\"{0}\")")
   public void generate_generatesCorrectAdminNames(String originalName) {
     resourceCreator.insertQuestion("name-question");
     resourceCreator.insertQuestion("name-question - copy");
