@@ -157,6 +157,10 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
         await applicantQuestions.answerFileUploadQuestionWithMbSize(101)
 
         await applicantFileQuestion.expectFileTooLargeErrorShown()
+        // An alert so screen readers announce the error.
+        await expect(
+          page.getByRole('alert').filter({hasText: 'Your file is too large'}),
+        ).toBeVisible()
         await validateAccessibility(page)
       })
 

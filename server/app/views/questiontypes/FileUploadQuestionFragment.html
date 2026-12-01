@@ -65,6 +65,7 @@
   <div
     hidden
     th:id="'cf-fileupload-limit-reached-error-' + ${question.getQuestionDefinition().getId()}"
+    role="alert"
     data-fileupload-error="file-limit-reached"
     th:text="#{toast.errorMessageOutline(#{validation.fileLimitReached})}"
     class="cf-question-error-message cf-applicant-question-errors"
@@ -72,6 +73,7 @@
   <div
     hidden
     class="usa-alert usa-alert--error usa-alert--slim"
+    role="alert"
     data-fileupload-error="too-large"
   >
     <div class="usa-alert__body">
@@ -84,6 +86,7 @@
   <div
     hidden
     class="usa-alert usa-alert--error usa-alert--slim"
+    role="alert"
     data-fileupload-error="request-failed"
   >
     <div class="usa-alert__body">
