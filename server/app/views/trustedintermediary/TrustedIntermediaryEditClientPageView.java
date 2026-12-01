@@ -8,7 +8,7 @@ import views.shared.LayoutDeps;
 
 /**
  * Thymeleaf view for the trusted intermediary edit client page, rendering
- * TrustedIntermediaryEditClientPage.html. A 1:1 port of {@link EditTiClientView}.
+ * TrustedIntermediaryEditClientPage.html. A 1:1 port of the legacy EditTiClientView.
  */
 public final class TrustedIntermediaryEditClientPageView
     extends TrustedIntermediaryLayoutBaseView<TrustedIntermediaryEditClientPageViewModel> {
