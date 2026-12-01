@@ -16,7 +16,7 @@ import repository.ResetPostgres;
 
 @RunWith(JUnitParamsRunner.class)
 public final class UniqueAdminNameGeneratorTest extends ResetPostgres {
-  public static final String MAX_COPY_NUMBER_WORDS =
+  private static final String MAX_COPY_NUMBER_WORDS =
       "nine hundred ninety nine thousand nine hundred ninety nine";
   private UniqueAdminNameGenerator generator;
 
@@ -26,24 +26,8 @@ public final class UniqueAdminNameGeneratorTest extends ResetPostgres {
   }
 
   @Test
-  @Parameters({
-    "name-question", // base name
-    "name-question - copy two", // copy that exists
-    "name-question - copy ten" // future name that skips previous names.
-  })
-  public void generate_generatesCorrectAdminNames(String originalName) {
-    resourceCreator.insertQuestion("name-question");
-    resourceCreator.insertQuestion("name-question - copy");
-    resourceCreator.insertQuestion("name-question - copy two");
-
-    // Copying the original or any copy (even a later one, like "copy ten") gives the first free
-    // copy name.
-    assertThat(generator.generate(originalName, new ArrayList<>()))
-        .isEqualTo("name-question - copy three");
-  }
-
-  @Test
-  public void generate_noExistingMatch() {
+  public void generate_noExistingMatch_makesFirst() {
+    // Existing unrelated question.
     resourceCreator.insertQuestion("name-question");
 
     // Generates a new name and doesn't use an existing questions name.
@@ -52,11 +36,20 @@ public final class UniqueAdminNameGeneratorTest extends ResetPostgres {
   }
 
   @Test
-  public void generate_firstCopyHasNoNumber() {
+  @Parameters({
+    "name-question", // base name
+    "name-question - copy two", // copy that exists
+    "name-question - copy ten" // future name that skips previous names.
+  })
+  public void generate_intermediateCopies_findsNext(String originalName) {
     resourceCreator.insertQuestion("name-question");
+    resourceCreator.insertQuestion("name-question - copy");
+    resourceCreator.insertQuestion("name-question - copy two");
 
-    assertThat(generator.generate("name-question", new ArrayList<>()))
-        .isEqualTo("name-question - copy");
+    // Copying the original or any copy (even a later one, like "copy ten") gives the first free
+    // copy name.
+    assertThat(generator.generate(originalName, new ArrayList<>()))
+        .isEqualTo("name-question - copy three");
   }
 
   @Test
@@ -77,7 +70,7 @@ public final class UniqueAdminNameGeneratorTest extends ResetPostgres {
     }
 
     assertThat(namesSoFar).doesNotHaveDuplicates();
-    assertThat(namesSoFar.get(0)).isEqualTo("name-question - copy");
+    assertThat(namesSoFar.getFirst()).isEqualTo("name-question - copy");
     assertThat(namesSoFar.get(20)).isEqualTo("name-question - copy twenty one");
     assertThat(namesSoFar.get(24)).isEqualTo("name-question - copy twenty five");
   }
@@ -182,6 +175,7 @@ public final class UniqueAdminNameGeneratorTest extends ResetPostgres {
     assertThat(generator.generate("name-question", namesSoFar)).isEqualTo(expectedName);
   }
 
+  /** Boundary cases from the Nth copy to the next expected value in words. */
   @SuppressWarnings("unused") // Used by @Parameters
   private static Object[] generateBoundaryCases() {
     return new Object[] {
