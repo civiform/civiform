@@ -5,6 +5,7 @@ import com.typesafe.sbt.web.Import.pipelineStages
 import com.typesafe.sbt.web.Import._
 import com.typesafe.sbt.gzip.Import.gzip
 import com.typesafe.sbt.digest.Import.digest
+import com.github.sbt.jacoco.JacocoPlugin
 import com.github.sbt.jacoco.JacocoPlugin.autoImport._
 
 // .jvmopts is the single source of truth for heap settings.
@@ -13,8 +14,18 @@ val heapOpts = IO
   .readLines(file(".jvmopts"))
   .filter(l => l.startsWith("-Xmx") || l.startsWith("-Xms"))
 
+// sbt-jacoco swaps Test / fullClasspath for instrumented classes, so with it
+// enabled every test compile and run pays for instrumentation. Only enable it
+// when coverage is requested with -Dciviform.codeCoverage=true (CI and
+// bin/run-test-coverage).
+val codeCoverageEnabled =
+  sys.props.get("civiform.codeCoverage").contains("true")
+
 lazy val root = (project in file("."))
   .enablePlugins(PlayJava, PlayEbean, SbtWeb)
+  .disablePlugins(
+    (if (codeCoverageEnabled) Seq.empty else Seq(JacocoPlugin)): _*
+  )
   .settings(
     name := """civiform-server""",
     version := "0.0.1",
@@ -299,6 +310,12 @@ jacocoReportSettings := JacocoReportSettings()
 
 jacocoExcludes := Seq("views*", "*Routes*", "services/settings/SettingsManifest")
 jacocoDirectory := baseDirectory.value / "code-coverage"
+// These are unused when the plugin is disabled (see codeCoverageEnabled).
+Global / excludeLintKeys ++= Set(
+  jacocoReportSettings,
+  jacocoExcludes,
+  jacocoDirectory
+)
 
 // Include Thymeleaf HTML files when running 'sbt dist' when building the prod image.
 // We need these in order for Thymeleaf to be able to use them for templating.
