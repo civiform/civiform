@@ -77,12 +77,12 @@ public final class LegacyQuestionFragmentsTest {
   }
 
   @Test
-  public void translationField_textareaWithMarkdown() {
+  public void translationField_textareaEscapesValueAndShowsMarkdownHint() {
     ThymeleafFragmentTester.run(DIR + "translationFieldTextarea.thtest");
   }
 
   @Test
-  public void translationField_textInput() {
+  public void translationField_textInputEscapesValue() {
     ThymeleafFragmentTester.run(DIR + "translationFieldTextInput.thtest");
   }
 
