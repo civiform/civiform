@@ -1,3 +1,4 @@
+import {Buffer} from 'buffer'
 import {expect} from './civiform_fixtures'
 import {Page} from '@playwright/test'
 
@@ -41,6 +42,49 @@ export class ApplicantFileQuestion {
 
   async expectFileTooLargeErrorHidden() {
     await expect(this.page.locator(this.fileTooLargeErrorLocator)).toBeHidden()
+  }
+
+  /** Chooses a file in the file upload question with the given text, without waiting for the upload. */
+  async chooseFileInQuestion(
+    questionText: string,
+    file: {name: string; mimeType: string; buffer: Buffer},
+  ) {
+    await this.page.getByLabel(questionText).setInputFiles(file)
+  }
+
+  /** The container of the file upload question with the given text. */
+  private questionContainer(questionText: string) {
+    return this.page
+      .locator('[data-cf-file-upload-container]')
+      .filter({hasText: questionText})
+  }
+
+  async expectFileNameInQuestion(questionText: string, fileName: string) {
+    await expect(
+      this.questionContainer(questionText).getByText(fileName),
+    ).toBeVisible()
+  }
+
+  async expectFileNameNotInQuestion(questionText: string, fileName: string) {
+    await expect(
+      this.questionContainer(questionText).getByText(fileName),
+    ).toHaveCount(0)
+  }
+
+  async expectUploadFailedErrorShownInQuestion(questionText: string) {
+    await expect(
+      this.questionContainer(questionText).locator(
+        this.uploadFailedErrorLocator,
+      ),
+    ).toBeVisible()
+  }
+
+  async expectUploadFailedErrorHiddenInQuestion(questionText: string) {
+    await expect(
+      this.questionContainer(questionText).locator(
+        this.uploadFailedErrorLocator,
+      ),
+    ).toBeHidden()
   }
 
   async expectUploadFailedErrorShown() {
