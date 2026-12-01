@@ -588,6 +588,8 @@ title.adminProgramImage=Importation d''image
 link.adminProgramImage.back=Retour
 # Hint under the file input about maximum upload size for a program summary image.
 content.adminProgramImage.hintMaxSize=La taille maximale d''importation d'une image est de 1 Mo.
+# Hint under the file input about maximum upload size for a program summary image. {0} is the maximum size in megabytes.
+content.adminProgramImage.hintMaxSize.v2=The maximum size for image upload is {0}MB.
 # Hint explaining automatic 16x9 cropping and that the preview reflects saved images.
 content.adminProgramImage.hintCrop=L''image sera automatiquement recadrée au format 16:9. L''aperçu de la fiche de programme à droite affiche l''image enregistrée.
 # Label for the field where the admin enters alt text for the program summary image.
