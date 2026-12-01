@@ -13,7 +13,7 @@ import org.junit.Test;
 import services.reporting.ApplicationSubmissionsStat;
 import services.reporting.ReportingService.MonthlyStats;
 
-public class AdminReportingPageViewsTest extends WithMockedProfiles {
+public final class AdminReportingPageViewsTest extends WithMockedProfiles {
 
   private static final ApplicationSubmissionsStat PROGRAM_STAT =
       ApplicationSubmissionsStat.create(

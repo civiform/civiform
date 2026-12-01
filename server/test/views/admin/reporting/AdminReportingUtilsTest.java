@@ -8,7 +8,7 @@ import java.util.Optional;
 import org.junit.Test;
 import services.reporting.ApplicationSubmissionsStat;
 
-public class AdminReportingUtilsTest {
+public final class AdminReportingUtilsTest {
 
   private static final ApplicationSubmissionsStat STAT =
       ApplicationSubmissionsStat.create(
