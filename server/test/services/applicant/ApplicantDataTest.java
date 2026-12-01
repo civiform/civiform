@@ -14,7 +14,7 @@ import services.applicant.question.Scalar;
 import services.geo.ServiceAreaInclusion;
 import services.geo.ServiceAreaState;
 
-public class ApplicantDataTest extends ResetPostgres {
+public final class ApplicantDataTest extends ResetPostgres {
 
   @Test
   public void preferredLocale_defaultsToEnglish() {

@@ -15,7 +15,7 @@ import services.AlertType;
 import views.style.BaseStyles;
 
 @RunWith(JUnitParamsRunner.class)
-public class AlertComponentTest {
+public final class AlertComponentTest {
   Map<String, String> expectResultsMap =
       ImmutableMap.<String, String>builder()
           .put(

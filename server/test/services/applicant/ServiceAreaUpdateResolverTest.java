@@ -26,7 +26,7 @@ import services.program.predicate.PredicateExpressionNode;
 import services.question.types.QuestionDefinition;
 import support.TestQuestionBank;
 
-public class ServiceAreaUpdateResolverTest extends ResetPostgres {
+public final class ServiceAreaUpdateResolverTest extends ResetPostgres {
   private ServiceAreaUpdateResolver serviceAreaUpdateResolver;
   private ApplicantData applicantData;
   private long programId = 5L;

@@ -73,7 +73,7 @@ import services.settings.SettingsManifest;
 import support.ProgramBuilder;
 
 @RunWith(JUnitParamsRunner.class)
-public class ProgramServiceTest extends ResetPostgres {
+public final class ProgramServiceTest extends ResetPostgres {
 
   private QuestionDefinition addressQuestion;
   private QuestionDefinition secondaryAddressQuestion;

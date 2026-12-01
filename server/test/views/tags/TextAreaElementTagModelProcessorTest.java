@@ -6,7 +6,7 @@ import org.junit.Test;
 import org.thymeleaf.processor.IProcessor;
 import play.data.validation.Constraints;
 
-public class TextAreaElementTagModelProcessorTest extends BaseElementTagModelProcessorTest {
+public final class TextAreaElementTagModelProcessorTest extends BaseElementTagModelProcessorTest {
   @Override
   protected Set<IProcessor> getTestProcessors(String prefix) {
     return Set.of(new TextAreaElementTagModelProcessor(prefix));
@@ -32,7 +32,7 @@ public class TextAreaElementTagModelProcessorTest extends BaseElementTagModelPro
       String validationClass,
       String validationField) {}
 
-  public static class ConstraintModel {
+  public static final class ConstraintModel {
     @Constraints.Required private String description;
 
     public ConstraintModel(String description) {

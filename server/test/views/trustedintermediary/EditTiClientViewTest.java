@@ -34,7 +34,7 @@ import views.LanguageSelector;
 import views.ViewUtils;
 import views.components.PageNotProductionBanner;
 
-public class EditTiClientViewTest extends WithMockedProfiles {
+public final class EditTiClientViewTest extends WithMockedProfiles {
 
   private SettingsManifest settingsManifest;
   private ProfileUtils profileUtils;

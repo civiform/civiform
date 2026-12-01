@@ -23,7 +23,7 @@ import play.mvc.Result;
 import play.mvc.Results;
 import play.routing.Router;
 
-public class PrometheusRequestMetricsFilterTest {
+public final class PrometheusRequestMetricsFilterTest {
   private PrometheusRequestMetricsFilter filter;
 
   @Before

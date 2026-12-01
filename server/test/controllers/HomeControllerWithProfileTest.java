@@ -22,7 +22,7 @@ import repository.AccountRepository;
 import repository.HealthCheckRepository;
 import services.settings.SettingsManifest;
 
-public class HomeControllerWithProfileTest extends WithMockedProfiles {
+public final class HomeControllerWithProfileTest extends WithMockedProfiles {
 
   @Before
   public void setUp() {

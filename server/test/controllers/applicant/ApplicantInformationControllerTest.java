@@ -20,7 +20,7 @@ import play.mvc.Http;
 import play.mvc.Result;
 import repository.AccountRepository;
 
-public class ApplicantInformationControllerTest extends WithMockedProfiles {
+public final class ApplicantInformationControllerTest extends WithMockedProfiles {
 
   private ApplicantModel currentApplicant;
   private AccountRepository accountRepository;

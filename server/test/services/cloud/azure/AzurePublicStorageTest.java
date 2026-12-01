@@ -13,7 +13,7 @@ import repository.ResetPostgres;
 import services.cloud.StorageServiceName;
 import services.cloud.StorageUploadRequest;
 
-public class AzurePublicStorageTest extends ResetPostgres {
+public final class AzurePublicStorageTest extends ResetPostgres {
 
   private static final String TEST_FILE_NAME = "fileName";
   private AzurePublicStorage azurePublicStorage;

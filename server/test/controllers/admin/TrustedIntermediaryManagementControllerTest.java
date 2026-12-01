@@ -33,7 +33,7 @@ import views.admin.ti.TrustedIntermediaryGroupListPageView;
 import views.admin.ti.TrustedIntermediaryGroupListView;
 import views.shared.LayoutDeps;
 
-public class TrustedIntermediaryManagementControllerTest extends ResetPostgres {
+public final class TrustedIntermediaryManagementControllerTest extends ResetPostgres {
 
   private static final String NAME_KEY = "name";
   private static final String DESCRIPTION_KEY = "description";

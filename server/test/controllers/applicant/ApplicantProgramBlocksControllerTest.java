@@ -72,7 +72,7 @@ import views.applicant.addresscorrection.AddressCorrectionBlockView;
 import views.applicant.blocks.ApplicantProgramBlockEditView;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
+public final class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
   private static final String SUGGESTED_ADDRESS = "456 Suggested Ave, Seattle, Washington, 99999";
   private static final String SUGGESTED_ADDRESS_STREET = "456 Suggested Ave";
 

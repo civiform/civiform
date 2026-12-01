@@ -30,13 +30,13 @@ import services.question.types.FileUploadQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 import views.style.ReferenceClasses;
 
-public class FileUploadViewStrategyTest {
+public final class FileUploadViewStrategyTest {
   private static final int FILE_LIMIT_MB = 4;
 
   private final Messages messages =
       stubMessagesApi().preferred(ImmutableSet.of(Lang.defaultLang()));
 
-  private static class StubViewStrategy extends FileUploadViewStrategy {
+  private static final class StubViewStrategy extends FileUploadViewStrategy {
     @Override
     public ImmutableList<InputTag> additionalFileUploadFormInputs(
         Optional<StorageUploadRequest> request) {

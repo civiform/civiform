@@ -13,7 +13,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * test/resources/thymeleaf/admin/programs/programFormFragments/}: it declares the fragment call,
  * the context it needs, and the markup the fragment is expected to produce.
  */
-public class ProgramFormFragmentsTest {
+public final class ProgramFormFragmentsTest {
 
   private static final String DIR = "admin/programs/programFormFragments/";
 

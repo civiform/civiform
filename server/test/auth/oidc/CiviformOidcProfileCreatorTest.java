@@ -31,7 +31,7 @@ import repository.StoredFileRepository;
 import support.CfTestHelpers;
 
 @RunWith(JUnitParamsRunner.class)
-public class CiviformOidcProfileCreatorTest extends ResetPostgres {
+public final class CiviformOidcProfileCreatorTest extends ResetPostgres {
   private static final String EMAIL = "foo@bar.com";
   private static final String NAME = "Philip J. Fry";
   private static final String ISSUER = "issuer";

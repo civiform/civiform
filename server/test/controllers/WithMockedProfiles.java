@@ -30,7 +30,7 @@ import support.ProgramBuilder;
 import support.ResourceCreator;
 import support.TestQuestionBank;
 
-public class WithMockedProfiles {
+public abstract class WithMockedProfiles {
 
   private static final ProfileUtils MOCK_UTILS = Mockito.mock(ProfileUtils.class);
 

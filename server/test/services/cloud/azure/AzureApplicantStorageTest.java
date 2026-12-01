@@ -10,7 +10,7 @@ import org.junit.Test;
 import repository.ResetPostgres;
 import services.cloud.StorageServiceName;
 
-public class AzureApplicantStorageTest extends ResetPostgres {
+public final class AzureApplicantStorageTest extends ResetPostgres {
 
   private static final String TEST_FILE_NAME = "fileName";
   private AzureApplicantStorage azureApplicantStorage;

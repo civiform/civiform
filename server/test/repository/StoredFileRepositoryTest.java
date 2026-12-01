@@ -13,7 +13,7 @@ import org.junit.Test;
 import services.cloud.ApplicantFileNameFormatter;
 import support.ProgramBuilder;
 
-public class StoredFileRepositoryTest extends ResetPostgres {
+public final class StoredFileRepositoryTest extends ResetPostgres {
 
   private StoredFileRepository repo;
   private StoredFileModel file;

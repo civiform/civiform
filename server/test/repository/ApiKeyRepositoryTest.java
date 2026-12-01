@@ -13,7 +13,7 @@ import org.junit.Test;
 import services.pagination.PageNumberPaginationSpec;
 import services.pagination.PaginationResult;
 
-public class ApiKeyRepositoryTest extends ResetPostgres {
+public final class ApiKeyRepositoryTest extends ResetPostgres {
 
   private ApiKeyRepository repo;
 

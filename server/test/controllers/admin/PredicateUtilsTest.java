@@ -19,7 +19,7 @@ import services.program.predicate.PredicateExpressionNode;
 import services.program.predicate.PredicateValue;
 
 @RunWith(JUnitParamsRunner.class)
-public class PredicateUtilsTest {
+public final class PredicateUtilsTest {
   @Test
   public void getReadablePredicateDescription_singleQuestion_headingOnly() {
     PredicateDefinition predicate =

@@ -30,7 +30,7 @@ import repository.SearchParameters;
 import services.applicant.exception.ApplicantNotFoundException;
 
 @RunWith(JUnitParamsRunner.class)
-public class TrustedIntermediaryServiceTest extends WithMockedProfiles {
+public final class TrustedIntermediaryServiceTest extends WithMockedProfiles {
 
   private static final ImmutableMap<String, String> CLIENT_DATA =
       ImmutableMap.of(

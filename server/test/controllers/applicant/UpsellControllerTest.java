@@ -42,7 +42,7 @@ import support.ProgramBuilder;
 import views.applicant.upsell.ApplicantPreScreenerUpsellView;
 import views.applicant.upsell.ApplicantUpsellView;
 
-public class UpsellControllerTest extends WithMockedProfiles {
+public final class UpsellControllerTest extends WithMockedProfiles {
 
   public static final Instant FAKE_SUBMIT_TIME = Instant.parse("2024-01-01T01:00:00.00Z");
 

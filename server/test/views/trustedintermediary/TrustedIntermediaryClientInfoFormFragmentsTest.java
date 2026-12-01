@@ -11,7 +11,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * <p>Each case is a {@code .thtest} file under {@code
  * test/resources/thymeleaf/trustedintermediary/clientInfoForm/}.
  */
-public class TrustedIntermediaryClientInfoFormFragmentsTest {
+public final class TrustedIntermediaryClientInfoFormFragmentsTest {
 
   private static final String DIR = "trustedintermediary/clientInfoForm/";
 

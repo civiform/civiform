@@ -13,7 +13,7 @@ import services.program.ProgramDefinition;
 import support.ProgramBuilder;
 import support.cloud.FakePublicStorageClient;
 
-public class ProgramImageUtilsTest extends ResetPostgres {
+public final class ProgramImageUtilsTest extends ResetPostgres {
   private final PublicStorageClient publicStorageClient = new FakePublicStorageClient();
   private final ProgramImageUtils programImageUtils = new ProgramImageUtils(publicStorageClient);
   private final String englishDescription = "Program description in English";

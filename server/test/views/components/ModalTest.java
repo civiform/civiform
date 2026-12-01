@@ -17,7 +17,7 @@ import play.i18n.Langs;
 import play.i18n.MessagesApi;
 import services.MessageKey;
 
-public class ModalTest {
+public final class ModalTest {
 
   private static final Modal.Builder MODAL_BUILDER =
       Modal.builder()

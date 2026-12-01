@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Locale;
 import org.junit.Test;
 
-public class ApplicationStepTest {
+public final class ApplicationStepTest {
 
   @Test
   public void alternativeConstructor_setsDefaultLocaleValues() {

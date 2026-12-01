@@ -23,7 +23,7 @@ import repository.ResetPostgres;
 import services.DateConverter;
 import support.ProgramBuilder;
 
-public class ReportingServiceTest extends ResetPostgres {
+public final class ReportingServiceTest extends ResetPostgres {
 
   private ReportingService service;
   private ApplicantModel applicant;

@@ -22,7 +22,7 @@ import services.question.types.MultiOptionQuestionDefinition.MultiOptionQuestion
 import services.question.types.TextQuestionDefinition.TextValidationPredicates;
 
 @RunWith(JUnitParamsRunner.class)
-public class QuestionDefinitionTest {
+public final class QuestionDefinitionTest {
   private QuestionDefinitionBuilder builder;
   private QuestionDefinitionConfig.Builder configBuilder;
 

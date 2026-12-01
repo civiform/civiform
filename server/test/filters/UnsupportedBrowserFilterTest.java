@@ -16,7 +16,7 @@ import play.mvc.Result;
 import play.mvc.Results;
 
 @RunWith(JUnitParamsRunner.class)
-public class UnsupportedBrowserFilterTest {
+public final class UnsupportedBrowserFilterTest {
 
   private final UnsupportedBrowserFilter filter = new UnsupportedBrowserFilter();
   private final String unsupportedBrowserPath =

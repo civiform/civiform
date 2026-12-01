@@ -39,7 +39,7 @@ import services.question.types.ScalarType;
 import support.ProgramBuilder;
 
 @RunWith(JUnitParamsRunner.class)
-public class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
+public final class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
   private QuestionDefinition nameQuestion;
   private QuestionDefinition colorQuestion;
   private QuestionDefinition addressQuestion;

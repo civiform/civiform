@@ -12,7 +12,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * test/resources/thymeleaf/trustedintermediary/dashboardFragments/}: it declares the fragment call,
  * the context it needs, and the markup the fragment is expected to produce.
  */
-public class TrustedIntermediaryDashboardFragmentsTest {
+public final class TrustedIntermediaryDashboardFragmentsTest {
 
   private static final String DIR = "trustedintermediary/dashboardFragments/";
 

@@ -40,7 +40,7 @@ import services.question.types.QuestionDefinitionConfig;
 import support.TestProgramUtility;
 
 @RunWith(MockitoJUnitRunner.class)
-public class CalculateEligibilityDeterminationTest extends ResetPostgres {
+public final class CalculateEligibilityDeterminationTest extends ResetPostgres {
 
   ApplicantService applicantService;
   private VersionRepository versionRepository;

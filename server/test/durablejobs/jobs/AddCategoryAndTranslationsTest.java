@@ -18,7 +18,7 @@ import repository.ResetPostgres;
 import services.LocalizedStrings;
 import services.TranslationNotFoundException;
 
-public class AddCategoryAndTranslationsTest extends ResetPostgres {
+public final class AddCategoryAndTranslationsTest extends ResetPostgres {
   @Test
   public void run_updatesCategoriesIfTranslationsAreDifferent()
       throws TranslationNotFoundException {

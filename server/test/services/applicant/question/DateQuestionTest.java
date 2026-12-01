@@ -33,7 +33,7 @@ import services.question.types.EnumeratorQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
 @RunWith(JUnitParamsRunner.class)
-public class DateQuestionTest extends ResetPostgres {
+public final class DateQuestionTest extends ResetPostgres {
   private static final DateQuestionDefinition dateQuestionDefinition =
       new DateQuestionDefinition(
           QuestionDefinitionConfig.builder()

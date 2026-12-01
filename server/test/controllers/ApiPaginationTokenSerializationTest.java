@@ -9,7 +9,7 @@ import java.util.Map;
 import org.junit.Test;
 import play.test.WithApplication;
 
-public class ApiPaginationTokenSerializationTest extends WithApplication {
+public final class ApiPaginationTokenSerializationTest extends WithApplication {
 
   @Test
   public void serializingAndDeserializingAToken() throws Exception {

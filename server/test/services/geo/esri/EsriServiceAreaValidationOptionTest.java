@@ -14,7 +14,7 @@ import play.test.WithApplication;
 import services.geo.AddressLocation;
 import services.geo.ServiceAreaInclusion;
 
-public class EsriServiceAreaValidationOptionTest extends WithApplication {
+public final class EsriServiceAreaValidationOptionTest extends WithApplication {
   private Config config;
   EsriServiceAreaValidationConfig esriServiceAreaValidationConfig;
   private EsriServiceAreaValidationOption esriServiceAreaValidationOption;
