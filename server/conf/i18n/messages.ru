@@ -588,6 +588,8 @@ title.adminProgramImage=Изображение загружено
 link.adminProgramImage.back=Назад
 # Hint under the file input about maximum upload size for a program summary image.
 content.adminProgramImage.hintMaxSize=Макс. размер загружаемого изображения составляет 1 МБ.
+# Hint under the file input about maximum upload size for a program summary image. {0} is the maximum size in megabytes.
+content.adminProgramImage.hintMaxSize.v2=The maximum size for image upload is {0}MB.
 # Hint explaining automatic 16x9 cropping and that the preview reflects saved images.
 content.adminProgramImage.hintCrop=Изображение будет автоматически кадрировано до формата 16х9. Сохраненное изображение отображается справа в окне предпросмотра карточки программы.
 # Label for the field where the admin enters alt text for the program summary image.
