@@ -260,7 +260,8 @@ public final class ProgramMigrationService {
   /**
    * Checks if there are existing questions that match the admin id of any of the incoming
    * questions. If a match is found, generate a new admin name of the <br>
-   * format `orginal admin name -_- a`.
+   * format `original admin name - copy`, or `original admin name - copy two` (three, ...) if that
+   * is also taken.
    *
    * <p>Return a map of old_question_name -> updated_question_data
    *

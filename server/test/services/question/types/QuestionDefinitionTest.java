@@ -535,7 +535,8 @@ public final class QuestionDefinitionTest {
    * QuestionDefinition#getQuestionNameKey()} should produce from it.
    *
    * <p>Keys keep only letters and spaces, then turn each space into an underscore. Generated copy
-   * names must stay distinct after that, which is why copy suffixes use letters, never digits.
+   * names must stay distinct after that, which is why copy counts use letters (legacy) or words,
+   * never digits.
    */
   @SuppressWarnings("unused") // Used by @Parameters
   private static Object[] questionNameKeyCases() {
@@ -543,14 +544,25 @@ public final class QuestionDefinitionTest {
       new Object[] {"sample question", "sample_question"},
       new Object[] {"Sample Question", "Sample_Question"},
       new Object[] {"name-question", "namequestion"},
-      // Copy names: " -_- a", " -_- b", ...
+      // Legacy copy names: " -_- a", " -_- b", ...
       new Object[] {"sample question -_- a", "sample_question__a"},
       new Object[] {"sample question -_- b", "sample_question__b"},
       new Object[] {"sample question -_- aa", "sample_question__aa"},
       new Object[] {"name-question -_- a", "namequestion__a"},
+      // Current copy names: " - copy", " - copy two", ...
+      new Object[] {"sample question - copy", "sample_question__copy"},
+      new Object[] {"sample question - copy two", "sample_question__copy_two"},
+      new Object[] {"sample question - copy twenty one", "sample_question__copy_twenty_one"},
+      new Object[] {"sample question - copy one hundred", "sample_question__copy_one_hundred"},
+      // A legacy name copied with the current format keeps both suffixes.
+      new Object[] {"sample question -_- a - copy", "sample_question__a__copy"},
       // List set copies: "<question> (<list set>)"
       new Object[] {"license date (pet list set)", "license_date_pet_list_set"},
       new Object[] {"license date (pet list set) -_- a", "license_date_pet_list_set__a"},
+      new Object[] {"license date (pet list set) - copy", "license_date_pet_list_set__copy"},
+      new Object[] {
+        "license date (pet list set) - copy two", "license_date_pet_list_set__copy_two"
+      },
       // Digits are dropped, so names that differ only by a number share a key.
       new Object[] {"sample question 2", "sample_question_"},
       new Object[] {"sample question 3", "sample_question_"},

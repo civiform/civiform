@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import repository.QuestionRepository;
 import services.LocalizedStrings;
 import services.question.types.QuestionDefinition;
@@ -15,8 +17,56 @@ import services.question.types.TextQuestionDefinition;
 
 /** Class to generate a new, unique admin name for program questions. */
 public final class UniqueAdminNameGenerator {
-  private static final Pattern SUFFIX_PATTERN = Pattern.compile(" -_- [a-z]+$");
-  private static final String ALPHABET = "abcdefghijklmnopqrstuvwxyz";
+  /**
+   * Matches a " - copy" / " - copy two" suffix this class added, so it can be updated.
+   *
+   * <p>Legacy " -_- a" suffixes are left as part of the base name, and any future changes need to
+   * account for all preceding formats as the admin ID key generator elides name values to generate
+   * the keys, and we can't change the key that is generated. See {@link
+   * QuestionDefinition#getQuestionNameKey()}
+   */
+  private static final Pattern SUFFIX_PATTERN = Pattern.compile(" - copy( [a-z ]+)?$");
+
+  /** {@link #numberToWords} only spells out numbers below this. */
+  private static final int ONE_MILLION_LIMIT = 1_000_000;
+
+  /**
+   * From this copy number on, {@link #generate} logs a warning that it will stop working at {@link
+   * #ONE_MILLION_LIMIT}.
+   */
+  private static final int COPY_NUMBER_WARNING_THRESHOLD = 999_000;
+
+  private static final Logger logger = LoggerFactory.getLogger(UniqueAdminNameGenerator.class);
+
+  /**
+   * Words for 0 through 9, indexed by value. Used on their own, after a tens word ("twenty one"),
+   * and before "hundred" ("one hundred"). Zero is empty because it's never used in those places.
+   */
+  private static final String[] ONES = {
+    "", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"
+  };
+
+  /** Words for 10 through 19, indexed by value minus 10. */
+  private static final String[] TEENS = {
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen"
+  };
+
+  /**
+   * Words for the tens from 20 through 90, indexed by the tens digit. 0 and 1 are empty because
+   * those ranges use {@link #ONES} and {@link #TEENS}.
+   */
+  private static final String[] TENS = {
+    "", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"
+  };
 
   private final QuestionRepository questionRepository;
 
@@ -26,37 +76,105 @@ public final class UniqueAdminNameGenerator {
   }
 
   /**
-   * Generate a new admin name for questions of the format "orginal admin name -_- a" where "a" is
-   * the next consecutive letter such that we don't already have a question with that admin name
-   * saved. For example if the admin name is "sample question" and we already have <br>
-   * "sample question -_- a" and "sample question -_- b" saved in the db, the generated name will be
-   * "sample question -_- c".
+   * Generate a new admin name for questions of the format "original admin name - copy", or
+   * "original admin name - copy two" (three, four, ...) for later copies.
+   *
+   * <p>Any copy suffix on {@code originalName} is removed first, then the first name in the
+   * sequence that isn't already a question's admin name is chosen. So the result depends on which
+   * copies exist, not on the name being copied. For example, if "sample question - copy" and
+   * "sample question - copy two" are saved in the db, copying "sample
+   * question" or "sample question - copy ten" generates "sample question - copy three".
+   *
+   * <p>The count is spelled out in words because question admin id keys drop digits (see {@link
+   * QuestionDefinition#getQuestionNameKey()}), so "copy 2" and "copy 3" would share a key.
+   *
+   * <p>A previous version of this used the suffix scheme "-_- a" but that
+   * was deemed not human-readable as the value became more visible to admins
+   * such as in the enumerator list set flow which makes copies; so we switched to this format.
    *
    * <p>Note: always generates a new name. Callers should ensure that the {@code originalName}
    * already exists before calling this method.
    */
   public String generate(String originalName, List<String> newNamesSoFar) {
-    // If the question name contains a suffix of the form " -_- a" (for example "admin name -_- a"),
-    // we want to strip off the " -_- n" to find the base name. This also allows us to correctly
-    // increment the suffix of the base admin name so we don't end up with admin names like "admin
-    // name -_- a -_- a".
+    // If the question name already has a suffix we added (for example "admin name - copy two"),
+    // strip it off to find the base name. This lets us correctly increment the copy number so we
+    // don't end up with admin names like "admin name - copy - copy".
     Matcher matcher = SUFFIX_PATTERN.matcher(originalName);
     String newNameBase = originalName;
     if (matcher.find()) {
       newNameBase = originalName.substring(0, matcher.start());
     }
 
-    int extension = 0;
-    String newName = "";
+    // Loop through the copy sequence values until we find one not used
+    // already.
+    int copyNumber = 0;
+    String newName;
     do {
-      extension++;
-
-      // We use `-_-` as the delimiter because it's unlikely to already be used in a question with a
-      // name like `name - parent`. It will transform to a key formatted like `%s__%s`
-      newName = "%s -_- %s".formatted(newNameBase, convertNumberToSuffix(extension));
+      ++copyNumber;
+      try {
+        newName = formatCopyName(newNameBase, copyNumber);
+      } catch (IllegalArgumentException e) {
+        throw new IllegalStateException(
+            String.format(
+                "Can't generate a new admin name for a copy of \"%s\": %s",
+                newNameBase, e.getMessage()),
+            e);
+      }
     } while (nameHasConflict(newName, newNamesSoFar));
 
+    if (copyNumber >= COPY_NUMBER_WARNING_THRESHOLD) {
+      logger.warn(
+          "Generated admin name \"{}\", copy number {} of \"{}\". Generating copy names stops"
+              + " working at copy number one million.",
+          newName,
+          copyNumber,
+          newNameBase);
+    }
     return newName;
+  }
+
+  /**
+   * The first copy is "{base} - copy"; later ones are "{base} - copy two", "
+   * {base} - copy three", etc.
+   */
+  private static String formatCopyName(String base, int copyNumber) {
+    return copyNumber == 1
+        ? "%s - copy".formatted(base)
+        : "%s - copy %s".formatted(base, numberToWords(copyNumber));
+  }
+
+  /**
+   * Spells out a positive number below one million in lowercase words separated by spaces, for
+   * example 21 becomes "twenty one" and 1105 becomes "one thousand one hundred five". Words are
+   * separated by spaces rather than hyphens so each number keeps a distinct question key.
+   *
+   * <p>Zero gives an empty string, so a zero remainder adds nothing: 100 is "one hundred", not "one
+   * hundred zero".
+   *
+   * @throws IllegalArgumentException if {@code number} is one million or more
+   */
+  static String numberToWords(int number) {
+    if (number >= ONE_MILLION_LIMIT) {
+      throw new IllegalArgumentException(
+          String.format("Can't spell out %d; it must be less than one million.", number));
+    }
+    if (number < 10) {
+      return ONES[number];
+    }
+    if (number < 20) {
+      return TEENS[number - 10];
+    }
+    if (number < 100) {
+      return joinWords(TENS[number / 10], ONES[number % 10]);
+    }
+    if (number < 1000) {
+      return joinWords(ONES[number / 100] + " hundred", numberToWords(number % 100));
+    }
+    return joinWords(numberToWords(number / 1000) + " thousand", numberToWords(number % 1000));
+  }
+
+  private static String joinWords(String first, String second) {
+    return second.isEmpty() ? first : first + " " + second;
   }
 
   /**
@@ -79,31 +197,5 @@ public final class UniqueAdminNameGenerator {
                 .build());
 
     return questionRepository.findConflictingQuestion(testQuestion).isPresent();
-  }
-
-  /**
-   * Convert a number to the equivalent "excel column name".
-   *
-   * <p>For example, 5 maps to "e", and 28 maps to "ab".
-   *
-   * @param num to convert
-   * @return The "excel column name" form of the number
-   */
-  static String convertNumberToSuffix(int num) {
-    String result = "";
-
-    // Division algorithm to convert from base 10 to "base 26"
-    int dividend = num;
-    while (dividend > 0) {
-      // Subtract one so we're doing math with a zero-based index.
-      // We need "a" to be 0, and "z" to be 25, so that 26 wraps around
-      // to be "aa". "a" is "ten" in base 26.
-      dividend = dividend - 1;
-      int remainder = dividend % 26;
-      result = ALPHABET.charAt(remainder) + result;
-      dividend = dividend / 26;
-    }
-
-    return result;
   }
 }
