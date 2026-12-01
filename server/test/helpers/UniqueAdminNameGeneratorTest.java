@@ -62,6 +62,21 @@ public final class UniqueAdminNameGeneratorTest extends ResetPostgres {
   }
 
   @Test
+  @Parameters({
+    "license date (pet list set - copy)", // question in a list set that is itself a copy
+    "license date (pet list set - copy) - copy" // a copy of that question
+  })
+  public void generate_listSetNameIsACopy_keepsListSetSuffix(String originalName) {
+    resourceCreator.insertQuestion("license date (pet list set - copy)");
+    resourceCreator.insertQuestion("license date (pet list set - copy) - copy");
+
+    // Only a "- copy" suffix at the end of the name is replaced. The list set's own "- copy",
+    // inside the parentheses, stays part of the base name.
+    assertThat(generator.generate(originalName, new ArrayList<>()))
+        .isEqualTo("license date (pet list set - copy) - copy two");
+  }
+
+  @Test
   public void generate_manyCopies_eachHasADistinctName() {
     resourceCreator.insertQuestion("name-question");
     List<String> namesSoFar = new ArrayList<>();
