@@ -19,6 +19,7 @@ import javax.inject.Provider;
 import javax.inject.Singleton;
 import org.thymeleaf.exceptions.TemplateInputException;
 import parsers.FileUploadTypeException;
+import parsers.admin.QuestionImageStreamingMultipartBodyParser;
 import play.Environment;
 import play.api.OptionalSourceMapper;
 import play.api.PlayException;
@@ -26,10 +27,12 @@ import play.api.UsefulException;
 import play.api.routing.Router;
 import play.http.DefaultHttpErrorHandler;
 import play.i18n.MessagesApi;
+import play.mvc.Http;
 import play.mvc.Http.Request;
 import play.mvc.Http.RequestHeader;
 import play.mvc.Result;
 import play.mvc.Results;
+import services.MessageKey;
 import services.apikey.ApiKeyNotFoundException;
 import services.applicant.exception.ApplicantNotFoundException;
 import services.applications.AccountHasNoEmailException;
@@ -146,17 +149,28 @@ public class ErrorHandler extends DefaultHttpErrorHandler {
   }
 
   /**
-   * For client-level parser rejections like "Request entity too large", Play's message is passed
-   * directly into the target error <div> instead of rendering Play's full HTML error page
+   * For client-level parser rejections on question image uploads, renders an alert snippet into the
+   * target error <div> instead of Play's full HTML error page. For 413 Request Entity Too Large,
+   * replaces Play's default message with a user-friendly message derived from {@link
+   * QuestionImageStreamingMultipartBodyParser#MAX_FILE_SIZE}.
    */
   @Override
   public CompletionStage<Result> onClientError(
       RequestHeader request, int statusCode, String message) {
     if (isQuestionImageUpload(request)) {
+      String displayMessage = message;
+      if (statusCode == Http.Status.REQUEST_ENTITY_TOO_LARGE) {
+        long maxFileSizeMb =
+            QuestionImageStreamingMultipartBodyParser.MAX_FILE_SIZE / (1024L * 1024L);
+        displayMessage =
+            messagesApi
+                .preferred(request)
+                .at(MessageKey.FILEUPLOAD_VALIDATION_FILE_TOO_LARGE.getKeyName(), maxFileSizeMb);
+      }
       return CompletableFuture.completedFuture(
           Results.status(
                   statusCode,
-                  div(span("Image upload error: ").withClass("usa-sr-only"), text(message))
+                  div(span("Image upload error: ").withClass("usa-sr-only"), text(displayMessage))
                       .withClasses("text-red-600", "text-base", "py-2")
                       .withId("question-image-file-input-errors")
                       .attr("role", "alert")

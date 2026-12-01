@@ -156,7 +156,7 @@ public class ErrorHandlerTest extends ResetPostgres {
   }
 
   @Test
-  public void onClientError_questionImageUpload_returnsErrorAlertSnippet() {
+  public void onClientError_questionImageUpload_entityTooLarge_returnsUserFriendlyMessage() {
     Http.RequestHeader request =
         fakeRequestBuilder()
             .path("/admin/questions/1/hx/image/upload")
@@ -165,15 +165,39 @@ public class ErrorHandlerTest extends ResetPostgres {
 
     Result result =
         handler
-            .onClientError(request, 413, "Request entity too large")
+            .onClientError(
+                request, Http.Status.REQUEST_ENTITY_TOO_LARGE, "Request entity too large")
             .toCompletableFuture()
             .join();
 
-    assertThat(result.status()).isEqualTo(413);
+    assertThat(result.status()).isEqualTo(Http.Status.REQUEST_ENTITY_TOO_LARGE);
     String html = contentAsString(result);
     assertThat(html).contains("id=\"question-image-file-input-errors\"");
     assertThat(html).contains("role=\"alert\"");
     assertThat(html).contains("aria-label=\"Image upload error\"");
-    assertThat(html).contains("Request entity too large");
+    assertThat(html).contains("Your file is too large. Please choose a file less than 1 MB.");
+    assertThat(html).doesNotContain("Request entity too large");
+  }
+
+  @Test
+  public void onClientError_questionImageUpload_otherError_returnsErrorAlertSnippet() {
+    Http.RequestHeader request =
+        fakeRequestBuilder()
+            .path("/admin/questions/1/hx/image/upload")
+            .header("HX-Target", "question-image-file-input-errors")
+            .build();
+
+    Result result =
+        handler
+            .onClientError(request, BAD_REQUEST, "Bad request message")
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(BAD_REQUEST);
+    String html = contentAsString(result);
+    assertThat(html).contains("id=\"question-image-file-input-errors\"");
+    assertThat(html).contains("role=\"alert\"");
+    assertThat(html).contains("aria-label=\"Image upload error\"");
+    assertThat(html).contains("Bad request message");
   }
 }
