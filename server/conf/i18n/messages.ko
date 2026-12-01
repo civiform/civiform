@@ -910,7 +910,7 @@ validation.fileTooLarge=파일이 너무 큽니다. {0}MB 미만인 파일을 �
 # Error shown when an applicant uploads more files than the maximum allowed.
 validation.fileLimitReached=파일을 업로드할 수 없습니다. 업로드 가능한 최대 파일 수에 도달했습니다.
 # Shown when an HTMX file upload request fails (any non-success response).
-validation.fileUploadRequestFailed=파일을 업로드할 수 없습니다. 다시 시도해 주세요.
+validation.fileUploadRequestFailed=We couldn''t upload your file. Please try again.
 # Text shown on a tag while a file is uploading.
 label.uploading=업로드 중
 # Label applied to a list of uploaded files
