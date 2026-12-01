@@ -24,7 +24,7 @@ import support.cloud.FakePublicStorageClient;
  * Checks the question image size limit on the question edit page. Uses {@link
  * FakePublicStorageClient}, whose limit differs from the 1 MB default in cloud.conf.
  */
-public class AdminQuestionControllerImageLimitTest extends WithMockedProfiles {
+public final class AdminQuestionControllerImageLimitTest extends WithMockedProfiles {
 
   private AdminQuestionController controller;
 

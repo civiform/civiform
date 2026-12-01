@@ -23,7 +23,7 @@ import views.admin.programs.ProgramImagePageView;
 import views.admin.programs.ProgramImageView;
 
 /** Checks the upload size hint on the program image page, which needs a signed-in admin. */
-public class AdminProgramImageControllerHintTest extends WithMockedProfiles {
+public final class AdminProgramImageControllerHintTest extends WithMockedProfiles {
 
   private final FakePublicStorageClient publicStorageClient = new FakePublicStorageClient();
   private AdminProgramImageController controller;
