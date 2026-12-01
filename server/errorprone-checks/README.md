@@ -6,9 +6,10 @@ error.
 
 ## Checks
 
-| Check                  | What it enforces                                                                             |
-| ---------------------- | -------------------------------------------------------------------------------------------- |
-| `FinalOrAbstractClass` | Classes are `final` or `abstract`. Opt out with `@SuppressWarnings("FinalOrAbstractClass")`. |
+| Check                    | What it enforces                                                                                          |
+| ------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `FinalOrAbstractClass`   | Classes are `final` or `abstract`. Opt out with `@SuppressWarnings("FinalOrAbstractClass")`.              |
+| `FilterInjectsProviders` | Play filter constructors inject a `Provider<>` of `services` and `repository` types, not the type itself. |
 
 ## Adding a check
 
