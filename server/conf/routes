@@ -2,6 +2,10 @@
 # This file defines all application routes (Higher priority routes first)
 # ~~~~
 
+# Turn away paths that start with a second slash or a backslash. Browsers read "//host" and "/\host"
+# as another host, so the routes below must never see them. This has to come first.
+GET     /$path<[/\\].*>                                                                                 controllers.RejectedPathController.rejected(path: String)
+
 # Untrail trailing slashes
 GET     /*path/                                                                                         controllers.UntrailingController.untrail(path: String)
 

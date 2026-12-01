@@ -129,23 +129,40 @@ public class QuestionServiceTest extends ResetPostgres {
   }
 
   @Test
-  public void createCopy_returnsQuestionDefinitionWhenSucceeds() throws Exception {
+  public void createCopy_withEnumerator_nameConflict_appendsUniqueSuffix() throws Exception {
+    QuestionDefinition enumerator = createEnumerator("pet list set");
+    QuestionDefinition original = createTextQuestion("license date");
+
+    questionService.createCopy(original, enumerator);
     ErrorAnd<QuestionDefinition, CiviFormError> errorAndResult =
-        questionService.createCopy(questionDefinition, Optional.empty());
+        questionService.createCopy(original, enumerator);
 
     assertThat(errorAndResult.isError()).isFalse();
-    assertThat(errorAndResult.hasResult()).isTrue();
-    assertThat(errorAndResult.getResult().getName()).isEqualTo("my name -_- a");
+    assertThat(errorAndResult.getResult().getName()).isEqualTo("license date (pet list set) -_- a");
   }
 
   @Test
   public void createCopy_appliesSuppliedEnumeratorId() throws Exception {
+    QuestionDefinition enumerator = createEnumerator("pet list set");
     ErrorAnd<QuestionDefinition, CiviFormError> errorAndResult =
-        questionService.createCopy(questionDefinition, Optional.of(1L));
+        questionService.createCopy(questionDefinition, enumerator);
 
     assertThat(errorAndResult.isError()).isFalse();
     assertThat(errorAndResult.hasResult()).isTrue();
-    assertThat(errorAndResult.getResult().getEnumeratorId().get()).isEqualTo(1L);
+    assertThat(errorAndResult.getResult().getEnumeratorId()).hasValue(enumerator.getId());
+  }
+
+  @Test
+  public void createCopy_withEnumerator_namesCopyAfterListSet() throws Exception {
+    QuestionDefinition enumerator = createEnumerator("pet list set");
+    QuestionDefinition original = createTextQuestion("license date");
+
+    ErrorAnd<QuestionDefinition, CiviFormError> errorAndResult =
+        questionService.createCopy(original, enumerator);
+
+    assertThat(errorAndResult.isError()).isFalse();
+    assertThat(errorAndResult.hasResult()).isTrue();
+    assertThat(errorAndResult.getResult().getName()).isEqualTo("license date (pet list set)");
   }
 
   @Test
@@ -156,7 +173,7 @@ public class QuestionServiceTest extends ResetPostgres {
             .setPrimaryApplicantInfoTags(ImmutableSet.of(PrimaryApplicantInfoTag.APPLICANT_NAME))
             .build();
     ErrorAnd<QuestionDefinition, CiviFormError> errorAndResult =
-        questionService.createCopy(universalQuestion, Optional.empty());
+        questionService.createCopy(universalQuestion, createEnumerator("pet list set"));
 
     assertThat(errorAndResult.isError()).isFalse();
     assertThat(errorAndResult.hasResult()).isTrue();
@@ -181,7 +198,7 @@ public class QuestionServiceTest extends ResetPostgres {
             .build();
 
     ErrorAnd<QuestionDefinition, CiviFormError> errorAndResult =
-        questionService.createCopy(question, Optional.empty());
+        questionService.createCopy(question, createEnumerator("pet list set"));
     assertThat(errorAndResult.isError()).isFalse();
     assertThat(errorAndResult.hasResult()).isTrue();
 
@@ -201,9 +218,9 @@ public class QuestionServiceTest extends ResetPostgres {
         questionService.copyOrUpdateInitialQuestionAndAttachToEnumerator(
             enumerator, originalInitialQuestion, /* initialQuestionWasNewlyCreated= */ false);
 
-    // The initial question is a fresh copy — new id, "-_- a" suffix on name, enumeratorId set.
+    // The initial question is a fresh copy — new id, list set suffix on name, enumeratorId set.
     assertThat(result.initialQuestion().getId()).isNotEqualTo(originalInitialQuestion.getId());
-    assertThat(result.initialQuestion().getName()).isEqualTo("text-question -_- a");
+    assertThat(result.initialQuestion().getName()).isEqualTo("text-question (test-enumerator)");
     assertThat(result.initialQuestion().getEnumeratorId()).hasValue(enumerator.getId());
     // The enumerator now links to the persisted initial question.
     assertThat(result.enumeratorQuestion().getEnumeratorInitialQuestionId())

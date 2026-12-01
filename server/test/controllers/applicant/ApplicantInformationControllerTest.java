@@ -122,6 +122,32 @@ public class ApplicantInformationControllerTest extends WithMockedProfiles {
   }
 
   @Test
+  public void setLangFromSwitcher_protocolRelativeRedirect_throwsException() {
+    Http.Request request =
+        fakeRequestBuilder()
+            .call(routes.ApplicantInformationController.setLangFromSwitcher(currentApplicant.id))
+            .bodyForm(ImmutableMap.of("locale", "es-US", "redirectLink", "//example.com"))
+            .build();
+
+    Long applicantId = currentApplicant.id;
+
+    assertThrows(
+        RuntimeException.class, () -> controller.setLangFromSwitcher(request, applicantId));
+  }
+
+  @Test
+  public void setLangFromSwitcherWithoutApplicant_protocolRelativeRedirect_throwsException() {
+    Http.Request request =
+        fakeRequestBuilder()
+            .call(routes.ApplicantInformationController.setLangFromSwitcherWithoutApplicant())
+            .bodyForm(ImmutableMap.of("locale", "es-US", "redirectLink", "//example.com"))
+            .build();
+
+    assertThrows(
+        RuntimeException.class, () -> controller.setLangFromSwitcherWithoutApplicant(request));
+  }
+
+  @Test
   public void setLangFromSwitcherWithoutApplicant_redirectsToProgramIndex_withNonEnglishLocale() {
     Http.Request request =
         fakeRequestBuilder()

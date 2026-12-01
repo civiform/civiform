@@ -457,7 +457,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       await expectInitialQuestionInEditForm(
         page,
         'Sample Enumerator Question',
-        'income-non-repeated-question -_- a',
+        'income-non-repeated-question (Sample Enumerator Question)',
       )
     })
 
@@ -690,11 +690,11 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           )
         })
 
-        // The initial question is the newly-created copy (" -_- a" suffix).
+        // The initial question is the newly-created copy (list set name suffix).
         await expectInitialQuestionInEditForm(
           page,
-          'pets enumerator',
-          'income-non-repeated-question -_- a',
+          'pet enumerator',
+          'income-non-repeated-question (pet enumerator)',
         )
 
         await test.step('Click "Continue to child screen" and verify we landed on the child screen', async () => {
@@ -733,21 +733,21 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           await expect(
             page.getByRole('heading', {name: 'All questions'}),
           ).toBeVisible()
+          await expect(page.getByText('Admin ID: pet enumerator')).toBeVisible()
           await expect(
-            page.getByText('Admin ID: pets enumerator'),
-          ).toBeVisible()
-          await expect(
-            page.getByText('Admin ID: income-non-repeated-question -_- a'),
+            page.getByText(
+              'Admin ID: income-non-repeated-question (pet enumerator)',
+            ),
           ).toBeVisible()
         })
 
         await test.step('Click Edit on the copied initial question and verify its associated list set is set to the new enumerator', async () => {
           await adminQuestions.gotoQuestionEditPage(
-            'income-non-repeated-question -_- a',
+            'income-non-repeated-question (pet enumerator)',
           )
           await expect(
             page.getByLabel('Associated list set').locator('option[selected]'),
-          ).toHaveText('pets enumerator')
+          ).toHaveText('pet enumerator')
         })
       })
 
@@ -813,7 +813,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           ).toHaveValue('List the names of your pets.')
           await expect(
             blockPanel.getByRole('textbox', {name: 'List set admin ID'}),
-          ).toHaveValue('pets enumerator')
+          ).toHaveValue('pet enumerator')
           await expect(
             blockPanel.getByRole('textbox', {name: 'Hint text'}),
           ).toHaveValue('Hint')
@@ -858,7 +858,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         // The initial question is the newly-created question with no copy suffix.
         await expectInitialQuestionInEditForm(
           page,
-          'pets enumerator',
+          'pet enumerator',
           newQuestionAdminId,
         )
 
@@ -871,7 +871,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
             page.getByText(`Admin ID: ${newQuestionAdminId}`),
           ).toBeVisible()
           await expect(
-            page.getByText(`Admin ID: ${newQuestionAdminId} -_- a`),
+            page.getByText(`Admin ID: ${newQuestionAdminId} (pet enumerator)`),
           ).toBeHidden()
         })
 
@@ -879,7 +879,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           await adminQuestions.gotoQuestionEditPage(newQuestionAdminId)
           await expect(
             page.getByLabel('Associated list set').locator('option[selected]'),
-          ).toHaveText('pets enumerator')
+          ).toHaveText('pet enumerator')
         })
       })
     })
@@ -907,14 +907,14 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
 
       await test.step('Remove the enumerator question', async () => {
         await blockPanel
-          .getByTestId('question-admin-name-pets enumerator')
+          .getByTestId('question-admin-name-pet enumerator')
           .getByRole('button', {name: 'Remove'})
           .click()
 
         // Deleting the enumerator also removes its paired initial question,
         // leaving the block empty.
         await expect(
-          blockPanel.getByTestId('question-admin-name-pets enumerator'),
+          blockPanel.getByTestId('question-admin-name-pet enumerator'),
         ).toBeHidden()
         await expect(
           blockPanel.getByTestId('repeated-set-initial-question'),
@@ -935,17 +935,17 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       })
 
       await test.step('Add the existing enumerator question back to the block', async () => {
-        await pickQuestionFromBank(page, 'pets enumerator')
+        await pickQuestionFromBank(page, 'pet enumerator')
         await expect(
-          blockPanel.getByTestId('question-admin-name-pets enumerator'),
+          blockPanel.getByTestId('question-admin-name-pet enumerator'),
         ).toBeVisible()
       })
 
       // The initial question is added back along with the enumerator.
       await expectInitialQuestionInEditForm(
         page,
-        'pets enumerator',
-        'income-non-repeated-question -_- a',
+        'pet enumerator',
+        'income-non-repeated-question (pet enumerator)',
       )
 
       await test.step('Verify the card offering to add an initial question is not shown', async () => {
@@ -963,11 +963,11 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       const blockPanel = page.getByTestId('block-panel-edit')
       const initialQuestionSlot = blockPanel.locator('#initial-question-slot')
       const enumeratorQuestionCard = blockPanel.getByTestId(
-        'question-admin-name-pets enumerator',
+        'question-admin-name-pet enumerator',
       )
       // A name question reports a required error for any blank value, unlike a number question, so
       // the legacy entity added below only gets through if the initial question is ignored.
-      const initialQuestionAdminId = `${SAMPLE_QUESTIONS.name} -_- a`
+      const initialQuestionAdminId = `${SAMPLE_QUESTIONS.name} (pet enumerator)`
 
       await addRepeatedSetBlocks(page)
 
@@ -981,7 +981,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
 
       await expectInitialQuestionInEditForm(
         page,
-        'pets enumerator',
+        'pet enumerator',
         initialQuestionAdminId,
       )
 
@@ -1006,7 +1006,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         await expect(enumeratorQuestionCard).toBeVisible()
         await expectInitialQuestionInEditForm(
           page,
-          'pets enumerator',
+          'pet enumerator',
           initialQuestionAdminId,
         )
       })
@@ -1164,7 +1164,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
 
       await test.step('Submit the new enumerator question form with a duplicate admin ID', async () => {
         await fillAndSubmitEnumeratorQuestionForm(page, {
-          adminId: 'pets enumerator',
+          adminId: 'pet enumerator',
           initialQuestion: SAMPLE_QUESTIONS.number,
         })
       })
@@ -1172,9 +1172,9 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       await test.step('Verify that an error alert is shown with the duplicate admin ID message', async () => {
         const errorAlert = blockPanel.getByRole('alert').filter({
           hasText:
-            "Administrative identifier 'pets enumerator' generates " +
-            "JSON path 'pets_enumerator' which would conflict with " +
-            "the existing question with admin ID 'pets enumerator'.",
+            "Administrative identifier 'pet enumerator' generates " +
+            "JSON path 'pet_enumerator' which would conflict with " +
+            "the existing question with admin ID 'pet enumerator'.",
         })
         await expect(errorAlert).toBeVisible()
       })
@@ -1340,7 +1340,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         name: 'Delete screen',
       })
       const enumeratorQuestionCard = blockPanel.getByTestId(
-        'question-admin-name-pets enumerator',
+        'question-admin-name-pet enumerator',
       )
       const removeQuestionButton = enumeratorQuestionCard.getByRole('button', {
         name: 'Remove',
@@ -1358,11 +1358,11 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         await expect(removeQuestionButton).toBeEnabled()
       })
 
-      await test.step('Create a repeated text question for the pets enumerator and add it to the repeated screen', async () => {
+      await test.step('Create a repeated text question for the pet enumerator and add it to the repeated screen', async () => {
         await adminQuestions.addTextQuestion({
           questionName: 'pets-repeated-name',
           questionText: 'Name for $this',
-          enumeratorName: 'pets enumerator',
+          enumeratorName: 'pet enumerator',
         })
         await adminPrograms.gotoEditDraftProgramPage('Enumerator test program')
         await navigateToRepeatedScreen(page, /* screenNumber= */ 3)
@@ -1404,7 +1404,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         ).toHaveValue('List the names of your pets.')
         await expect(
           blockPanel.getByRole('textbox', {name: 'List set admin ID'}),
-        ).toHaveValue('pets enumerator')
+        ).toHaveValue('pet enumerator')
         await expect(
           blockPanel.getByRole('textbox', {name: 'Hint text'}),
         ).toHaveValue('Hint')
@@ -1448,7 +1448,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
 
       await test.step('Remove the enumerator question so the setup form re-appears', async () => {
         await blockPanel
-          .getByTestId('question-admin-name-pets enumerator')
+          .getByTestId('question-admin-name-pet enumerator')
           .getByRole('button', {name: 'Remove'})
           .click()
       })
@@ -1573,7 +1573,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           description: 'desc',
           questionText: "What is $this's favorite color?",
           helpText: 'Favorite color for $this',
-          enumeratorName: 'pets enumerator',
+          enumeratorName: 'pet enumerator',
         })
 
         await adminPrograms.gotoEditDraftProgramPage('Enumerator test program')
@@ -1659,7 +1659,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
 
         await expect(
           page.getByLabel('Associated list set').locator('option[selected]'),
-        ).toHaveText('pets enumerator')
+        ).toHaveText('pet enumerator')
       })
 
       await test.step('Verify that adding a non-repeated question creates a copy that is associated with the enumerator', async () => {
@@ -1679,7 +1679,9 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         await test.step('Verify that a copy of the question is added to the screen', async () => {
           await navigateToRepeatedScreen(page, /* screenNumber= */ 4)
           await expect(
-            page.getByText('Admin ID: income-non-repeated-question -_- a'),
+            page.getByText(
+              'Admin ID: income-non-repeated-question (pet enumerator)',
+            ),
           ).toBeVisible()
         })
       })
@@ -1867,7 +1869,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           description: 'desc',
           questionText: 'Age',
           helpText: 'Age',
-          enumeratorName: 'pets enumerator',
+          enumeratorName: 'pet enumerator',
         })
         await adminPrograms.gotoEditDraftProgramPage(nameProgramName)
         await navigateToRepeatedScreen(page, /* screenNumber= */ 3)
@@ -2105,8 +2107,8 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       // |       no condition
       // |
       // +-- Screen 2   LIST SET "Pets"
-      // |   |   questions: pets enumerator
-      // |   |              initial question "Sample Number Question -_- a" (number)
+      // |   |   questions: pet enumerator
+      // |   |              initial question "Sample Number Question (pet enumerator)" (number)
       // |   |
       // |   +-- Screen 3   REPEATED (per pet)
       // |   |       question:  initial-question-repeated (text)
@@ -2139,9 +2141,9 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       const followUpQuestionText = 'Follow-up shown for big repeated numbers'
       const regularQuestionText = 'Regular question after the list set'
       const screenOneQuestionText = 'Regular question before the list set'
-      // Picking an existing question as the initial question saves a copy with a suffixed admin
-      // name.
-      const initialQuestionAdminName = `${SAMPLE_QUESTIONS.number} -_- a`
+      // Picking an existing question as the initial question saves a copy named after the list
+      // set.
+      const initialQuestionAdminName = `${SAMPLE_QUESTIONS.number} (pet enumerator)`
       const overFivePredicate = (questionName: string) => ({
         questionName,
         action: 'shown if',
@@ -2172,17 +2174,17 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         await adminQuestions.addTextQuestion({
           questionName: 'initial-question-repeated',
           questionText: repeatedQuestionText,
-          enumeratorName: 'pets enumerator',
+          enumeratorName: 'pet enumerator',
         })
         await adminQuestions.addNumberQuestion({
           questionName: 'initial-question-repeated-number',
           questionText: repeatedNumberQuestionText,
-          enumeratorName: 'pets enumerator',
+          enumeratorName: 'pet enumerator',
         })
         await adminQuestions.addTextQuestion({
           questionName: 'initial-question-repeated-follow-up',
           questionText: followUpQuestionText,
-          enumeratorName: 'pets enumerator',
+          enumeratorName: 'pet enumerator',
         })
         await adminQuestions.addTextQuestion({
           questionName: 'initial-question-regular',
@@ -2406,7 +2408,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           description: 'desc',
           questionText: 'Age for $this',
           helpText: 'Age of $this',
-          enumeratorName: 'pets enumerator',
+          enumeratorName: 'pet enumerator',
         })
         await adminPrograms.gotoEditDraftProgramPage(programName)
         await navigateToRepeatedScreen(page, /* screenNumber= */ 3)
@@ -3122,7 +3124,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           description: 'desc',
           questionText: 'Name for $this',
           helpText: 'full name for $this',
-          enumeratorName: 'pets enumerator',
+          enumeratorName: 'pet enumerator',
         })
 
         await adminPrograms.gotoEditDraftProgramPage(programName)
@@ -3511,7 +3513,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
     const {
       listedEntity = 'Pets',
       questionText = 'List the names of your pets.',
-      adminId = 'pets enumerator',
+      adminId = 'pet enumerator',
       hintText = 'Hint',
       minEntities,
       maxEntities,

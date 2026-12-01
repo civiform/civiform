@@ -29,7 +29,7 @@ lazy val root = (project in file("."))
       javaJdbc,
       javaWs,
       // Collections
-      "com.google.guava" % "guava" % "33.7.2-jre",
+      "com.google.guava" % "guava" % "33.8.0-jre",
       "com.google.auto" % "auto-common" % "1.2.2",
 
       // JSON libraries
@@ -48,8 +48,8 @@ lazy val root = (project in file("."))
       "com.googlecode.owasp-java-html-sanitizer" % "owasp-java-html-sanitizer" % "20261110.1",
 
       // Amazon AWS SDK
-      "software.amazon.awssdk" % "s3" % "2.59.10",
-      "software.amazon.awssdk" % "ses" % "2.59.10",
+      "software.amazon.awssdk" % "s3" % "2.59.11",
+      "software.amazon.awssdk" % "ses" % "2.59.11",
 
       // Microsoft Azure SDK
       "com.azure" % "azure-identity" % "1.18.1",
@@ -95,13 +95,13 @@ lazy val root = (project in file("."))
       // Security libraries
       // pac4j core (https://github.com/pac4j/play-pac4j)
       "org.pac4j" %% "play-pac4j" % "13.0.3-PLAY3.0",
-      "org.pac4j" % "pac4j-core" % "6.6.1",
+      "org.pac4j" % "pac4j-core" % "6.7.0",
       // basic http authentication (for the anonymous client)
-      "org.pac4j" % "pac4j-http" % "6.6.1",
+      "org.pac4j" % "pac4j-http" % "6.7.0",
       // OIDC authentication
-      "org.pac4j" % "pac4j-oidc" % "6.6.1",
+      "org.pac4j" % "pac4j-oidc" % "6.7.0",
       // SAML authentication
-      "org.pac4j" % "pac4j-saml" % "6.6.1",
+      "org.pac4j" % "pac4j-saml" % "6.7.0",
 
       // Autovalue
       "com.google.auto.value" % "auto-value-annotations" % "1.11.1",
@@ -112,7 +112,7 @@ lazy val root = (project in file("."))
         "auto-value-shaded"
       ),
       // Errorprone
-      "com.google.errorprone" % "error_prone_core" % "2.50.0",
+      "com.google.errorprone" % "error_prone_core" % "2.53.0",
       "org.checkerframework" % "dataflow-errorprone" % "4.4.0",
 
       // Apache libraries for export

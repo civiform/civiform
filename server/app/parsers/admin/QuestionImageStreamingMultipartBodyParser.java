@@ -27,7 +27,7 @@ import services.cloud.PublicStorageClient;
  * <p>Streams a question image file upload to the public applicant bucket. The cloud-storage file
  * key is generated server-side using {@link services.cloud.PublicFileNameFormatter}.
  */
-public class QuestionImageStreamingMultipartBodyParser extends StreamingMultipartBodyParser {
+public final class QuestionImageStreamingMultipartBodyParser extends StreamingMultipartBodyParser {
   // Matches /admin/questions/questionId/hx/image/upload in the request path.
   private static final Pattern QUESTION_IMAGE_UPLOAD_PATH_PATTERN =
       Pattern.compile("/admin/questions/(\\d+)/hx/image/upload(/|$)");

@@ -22,7 +22,7 @@ import services.cloud.StorageUploadRequest;
  * implementation of the AzurePublicStorage class.
  */
 @Singleton
-public class AzurePublicStorage extends PublicStorageClient {
+public final class AzurePublicStorage extends PublicStorageClient {
   @VisibleForTesting
   static final String AZURE_PUBLIC_CONTAINER_NAME_CONF_PATH = "azure.blob.public_container_name";
 
