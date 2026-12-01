@@ -8,8 +8,7 @@ import views.shared.LayoutDeps;
 
 /**
  * Thymeleaf view for the trusted intermediary account settings page, rendering
- * TrustedIntermediaryAccountSettingsPage.html. A 1:1 port of the legacy
- * TrustedIntermediaryAccountSettingsView.
+ * TrustedIntermediaryAccountSettingsPage.html.
  */
 public final class TrustedIntermediaryAccountSettingsPageView
     extends TrustedIntermediaryLayoutBaseView<TrustedIntermediaryAccountSettingsPageViewModel> {
