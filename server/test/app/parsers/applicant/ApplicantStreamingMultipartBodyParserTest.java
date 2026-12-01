@@ -30,7 +30,7 @@ import services.cloud.BucketType;
 import services.cloud.StorageServiceName;
 import services.settings.SettingsManifest;
 
-public class ApplicantStreamingMultipartBodyParserTest extends ResetPostgres {
+public final class ApplicantStreamingMultipartBodyParserTest extends ResetPostgres {
   private static final String MULTIPART_BOUNDARY = "boundary";
   private static final long APPLICANT_ID = 42L;
   private static final long PROGRAM_ID = 7L;

@@ -28,7 +28,7 @@ import services.cloud.BucketType;
 import services.cloud.PublicFileNameFormatter;
 import services.cloud.StorageServiceName;
 
-public class ProgramImageStreamingMultipartBodyParserTest extends ResetPostgres {
+public final class ProgramImageStreamingMultipartBodyParserTest extends ResetPostgres {
   private static final String MULTIPART_BOUNDARY = "boundary";
   private static final long PROGRAM_ID = 7L;
   private static final String EDIT_STATUS = "EDIT";

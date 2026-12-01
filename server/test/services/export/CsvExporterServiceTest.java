@@ -49,7 +49,7 @@ import services.question.types.QuestionDefinitionBuilder;
 import services.question.types.QuestionDefinitionConfig;
 import services.question.types.TextQuestionDefinition;
 
-public class CsvExporterServiceTest extends AbstractExporterTest {
+public final class CsvExporterServiceTest extends AbstractExporterTest {
 
   private static final CSVFormat DEFAULT_FORMAT = CSVFormat.DEFAULT.builder().setHeader().get();
   private static final String SECRET_SALT = "super secret";

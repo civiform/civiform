@@ -8,7 +8,7 @@ import org.junit.Test;
 import repository.QuestionRepository;
 import repository.ResetPostgres;
 
-public class UniqueAdminNameGeneratorTest extends ResetPostgres {
+public final class UniqueAdminNameGeneratorTest extends ResetPostgres {
   private final UniqueAdminNameGenerator generator =
       new UniqueAdminNameGenerator(instanceOf(QuestionRepository.class));
 

@@ -21,7 +21,7 @@ import repository.ResetPostgres;
 import repository.StoredFileRepository;
 import support.CfTestHelpers;
 
-public class AdfsProfileCreatorTest extends ResetPostgres {
+public final class AdfsProfileCreatorTest extends ResetPostgres {
   private AdfsProfileCreator adfsProfileCreator;
   private ProfileFactory profileFactory;
 

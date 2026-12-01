@@ -19,7 +19,7 @@ import services.apibridge.ApiBridgeServiceDto;
 import services.applicant.question.Scalar;
 import support.ProgramBuilder;
 
-public class ProgramBridgeControllerTest extends WithMockedProfiles {
+public final class ProgramBridgeControllerTest extends WithMockedProfiles {
   private ProgramBridgeController controller;
   private ApiBridgeConfigurationRepository bridgeConfigurationRepository;
   private Config config =

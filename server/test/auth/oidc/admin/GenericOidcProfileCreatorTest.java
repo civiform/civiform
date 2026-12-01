@@ -25,7 +25,7 @@ import repository.ResetPostgres;
 import repository.StoredFileRepository;
 import support.CfTestHelpers;
 
-public class GenericOidcProfileCreatorTest extends ResetPostgres {
+public final class GenericOidcProfileCreatorTest extends ResetPostgres {
   private GenericOidcProfileCreator genericOidcProfileCreator;
   private ProfileFactory profileFactory;
 
@@ -48,6 +48,19 @@ public class GenericOidcProfileCreatorTest extends ResetPostgres {
             client,
             OidcClientProviderParams.create(
                 serverConfig, profileFactory, () -> accountRepository, () -> storedFileRepository));
+  }
+
+  @Test
+  public void getExistingApplicant_missingEmailVerifiedClaim_fallsBackToEmail() {
+    // The applicant setting that rejects a missing claim doesn't apply to admin logins.
+    var account = resourceCreator.insertAccount().setEmailAddress("email@example.com");
+    account.save();
+    OidcProfile profile = new OidcProfile();
+    profile.addAttribute("email", "email@example.com");
+    profile.addAttribute("iss", "issuer");
+    profile.setId("other-subject");
+
+    assertThat(genericOidcProfileCreator.getExistingApplicant(profile)).isPresent();
   }
 
   @Test

@@ -33,7 +33,7 @@ import support.ProgramBuilder;
 import views.applicant.ineligible.ApplicantIneligibleView;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApplicantProgramIneligibleControllerTest extends WithMockedProfiles {
+public final class ApplicantProgramIneligibleControllerTest extends WithMockedProfiles {
 
   private ApplicantProgramIneligibleController subject;
   private ProgramModel program;

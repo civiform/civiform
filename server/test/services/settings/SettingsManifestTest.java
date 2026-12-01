@@ -13,7 +13,7 @@ import org.junit.Test;
 import play.libs.typedmap.TypedMap;
 import play.mvc.Http;
 
-public class SettingsManifestTest {
+public final class SettingsManifestTest {
 
   private static SettingDescription BOOL_VARIABLE =
       SettingDescription.create(

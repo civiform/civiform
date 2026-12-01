@@ -17,7 +17,7 @@ import repository.ResetPostgres;
  * Checks that {@link PrometheusRequestMetricsFilter} is wired into the application's filter chain
  * and records requests that go through the router.
  */
-public class PrometheusRequestMetricsFilterApplicationTest extends ResetPostgres {
+public final class PrometheusRequestMetricsFilterApplicationTest extends ResetPostgres {
 
   @Test
   public void routedRequest_isCountedWithRouteLabels() {

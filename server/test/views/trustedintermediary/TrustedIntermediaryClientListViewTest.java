@@ -37,7 +37,7 @@ import views.LanguageSelector;
 import views.ViewUtils;
 import views.components.PageNotProductionBanner;
 
-public class TrustedIntermediaryClientListViewTest extends WithMockedProfiles {
+public final class TrustedIntermediaryClientListViewTest extends WithMockedProfiles {
 
   private SettingsManifest settingsManifest;
   private ProfileUtils profileUtils;

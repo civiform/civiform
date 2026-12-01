@@ -11,7 +11,7 @@ import services.question.types.QuestionType;
 import views.style.BaseStyles;
 
 @RunWith(JUnitParamsRunner.class)
-public class IconsTest {
+public final class IconsTest {
 
   private static final SvgTag TEXT_ICON = Icons.questionTypeSvgWithId(QuestionType.TEXT);
   // TODO(https://github.com/seattle-uat/civiform/issues/395): Implement dropdown rendering.

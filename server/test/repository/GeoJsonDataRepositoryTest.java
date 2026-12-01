@@ -17,7 +17,7 @@ import services.geojson.Feature;
 import services.geojson.FeatureCollection;
 import services.geojson.Geometry;
 
-public class GeoJsonDataRepositoryTest extends ResetPostgres {
+public final class GeoJsonDataRepositoryTest extends ResetPostgres {
   private GeoJsonDataRepository geoJsonDataRepository;
   private DatabaseExecutionContext dbExecutionContext;
 

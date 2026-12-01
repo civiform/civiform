@@ -21,7 +21,7 @@ import services.geojson.FeatureCollection;
 import services.geojson.GeoJsonClient;
 import services.geojson.Geometry;
 
-public class MapRefreshJobTest extends ResetPostgres {
+public final class MapRefreshJobTest extends ResetPostgres {
   private DatabaseExecutionContext dbExecutionContext;
   private GeoJsonDataModel geoJsonData;
 

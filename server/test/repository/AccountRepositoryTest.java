@@ -34,7 +34,7 @@ import services.settings.SettingsManifest;
 import services.ti.EmailAddressExistsException;
 import support.ProgramBuilder;
 
-public class AccountRepositoryTest extends ResetPostgres {
+public final class AccountRepositoryTest extends ResetPostgres {
   public static final String EMAIL = "email@email.com";
   public static final String EMAIL_WITH_CAPS = "Email@email.com";
   public static final String PROGRAM_NAME = "program";

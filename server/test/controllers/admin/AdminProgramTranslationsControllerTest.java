@@ -29,7 +29,7 @@ import services.program.ProgramNotFoundException;
 import services.statuses.StatusDefinitions;
 import support.ProgramBuilder;
 
-public class AdminProgramTranslationsControllerTest extends WithMockedProfiles {
+public final class AdminProgramTranslationsControllerTest extends WithMockedProfiles {
 
   private static final Locale ES_LOCALE = Locale.forLanguageTag("es-US");
 

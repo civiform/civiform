@@ -20,7 +20,7 @@ import services.applicant.question.Scalar;
 import services.question.YesNoQuestionOption;
 
 @RunWith(JUnitParamsRunner.class)
-public class ResponsePayloadMapperTest extends ResetPostgres {
+public final class ResponsePayloadMapperTest extends ResetPostgres {
   private static final String schema =
       """
       {

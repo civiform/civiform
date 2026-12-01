@@ -41,7 +41,7 @@ import views.applicant.addresscorrection.AddressCorrectionBlockView;
 import views.applicant.blocks.ApplicantProgramBlockEditView;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApplicantAddressCorrectionControllerTest extends WithMockedProfiles {
+public final class ApplicantAddressCorrectionControllerTest extends WithMockedProfiles {
 
   private ApplicantAddressCorrectionController subject;
   private ProgramModel program;

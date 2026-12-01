@@ -39,7 +39,7 @@ import services.question.types.TextQuestionDefinition;
 import support.ProgramBuilder;
 import views.admin.programs.ProgramBlocksView;
 
-public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
+public final class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
 
   private AdminProgramBlockQuestionsController controller;
   private ProgramService programService;
@@ -88,7 +88,7 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
   public void create_addEnumeratorWithInitialQuestion_addsInitialQuestionToBlock()
       throws ProgramBlockDefinitionNotFoundException, ProgramNotFoundException {
     var enumeratorQuestionModel =
-        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdMembers();
     long enumeratorId = enumeratorQuestionModel.id;
     long initialQuestionId =
         enumeratorQuestionModel
@@ -176,8 +176,9 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
     QuestionDefinition initialOnBlock =
         blockAfter.programQuestionDefinitions().get(1).getQuestionDefinition();
     assertThat(enumeratorOnBlock.isEnumerator()).isTrue();
-    // A copy of the initial question was created with " -_- a" suffix.
-    assertThat(initialOnBlock.getName()).isEqualTo(initialQuestion.getName() + " -_- a");
+    // A copy of the initial question was created with the list set name as a suffix.
+    assertThat(initialOnBlock.getName())
+        .isEqualTo(String.format("%s (pets enumerator)", initialQuestion.getName()));
     assertThat(initialOnBlock.getEnumeratorId()).contains(enumeratorOnBlock.getId());
     // The enumerator links to the persisted initial question copy.
     assertThat(enumeratorOnBlock.getEnumeratorInitialQuestionId()).contains(initialOnBlock.getId());
@@ -226,7 +227,7 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
     QuestionDefinition initialOnBlock =
         blockAfter.programQuestionDefinitions().get(1).getQuestionDefinition();
     assertThat(enumeratorOnBlock.isEnumerator()).isTrue();
-    // Update-in-place: same id, no " -_- a" suffix on the name.
+    // Update-in-place: same id, no list set suffix on the name.
     assertThat(initialOnBlock.getId()).isEqualTo(initialQuestion.getId());
     assertThat(initialOnBlock.getName()).isEqualTo(initialQuestion.getName());
     assertThat(initialOnBlock.getEnumeratorId()).contains(enumeratorOnBlock.getId());
@@ -693,7 +694,7 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
   @Test
   public void hxBackfillInitialQuestion_whenEnumeratorAlreadyHasInitialQuestion_isBadRequest() {
     QuestionModel enumeratorQuestion =
-        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdMembers();
     QuestionDefinition nameQuestion = testQuestionBank.nameApplicantName().getQuestionDefinition();
     ProgramModel program =
         ProgramBuilder.newDraftProgram()
@@ -952,7 +953,7 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
   public void delete_enumeratorWithInitialQuestion_removesBothFromBlock()
       throws ProgramBlockDefinitionNotFoundException, ProgramNotFoundException {
     var enumeratorQuestionModel =
-        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdMembers();
     long enumeratorId = enumeratorQuestionModel.id;
 
     ProgramModel program = ProgramBuilder.newDraftProgram().withEnumeratorBlock().build();

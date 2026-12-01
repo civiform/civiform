@@ -32,7 +32,7 @@ import services.question.types.QuestionDefinitionConfig;
 import support.CfTestHelpers;
 import support.ProgramBuilder;
 
-public class ApplicationRepositoryTest extends ResetPostgres {
+public final class ApplicationRepositoryTest extends ResetPostgres {
   private ApplicationRepository repo;
   private DateConverter dateConverter;
 

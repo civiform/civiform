@@ -13,7 +13,7 @@ import services.program.predicate.PredicateExpressionNode;
 import services.program.predicate.PredicateValue;
 import support.TestQuestionBank;
 
-public class EligibilityDefinitionTest {
+public final class EligibilityDefinitionTest {
 
   private static final TestQuestionBank testQuestionBank =
       new TestQuestionBank(/* canSave= */ false);

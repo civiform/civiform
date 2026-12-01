@@ -13,7 +13,7 @@ import services.LocalizedStrings;
 import services.statuses.StatusDefinitions;
 import support.ProgramBuilder;
 
-public class ApplicationStatusesRepositoryTest extends ResetPostgres {
+public final class ApplicationStatusesRepositoryTest extends ResetPostgres {
   private static final StatusDefinitions.Status APPROVED_STATUS =
       StatusDefinitions.Status.builder()
           .setStatusText("Approved")

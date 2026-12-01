@@ -6,7 +6,7 @@ import com.google.common.collect.ImmutableList;
 import org.junit.Test;
 import services.applicant.question.Scalar;
 
-public class PredicateAddressServiceAreaNodeExtractorTest {
+public final class PredicateAddressServiceAreaNodeExtractorTest {
 
   @Test
   public void run_addressServiceAreaNodeExists_returnsTheAddressNodes() {

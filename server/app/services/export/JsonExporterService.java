@@ -116,8 +116,11 @@ public final class JsonExporterService {
     Map<Path, ApplicantQuestion> answersToExport = new HashMap<>();
     for (ProgramDefinition pd : programDefinitionsForAllVersions.values()) {
       // We use an empty ApplicantData because these should all be exported as unanswered questions.
+      // The enumerator improvements flag only changes block completion and validation checks.
+      // Listing the questions doesn't use those, so the value doesn't matter.
       applicantService
-          .getReadOnlyApplicantProgramService(new ApplicantData(), pd)
+          .getReadOnlyApplicantProgramService(
+              new ApplicantData(), pd, /* enumeratorImprovementsEnabled= */ false)
           .getAllQuestions()
           .filter(aq -> !aq.getType().equals(QuestionType.STATIC))
           .forEach(aq -> answersToExport.putIfAbsent(aq.getContextualizedPath(), aq));
@@ -212,8 +215,11 @@ public final class JsonExporterService {
         includeScores ? snapshot.readDouble(ApplicationScores.TOTAL_SCORE_PATH) : Optional.empty();
 
     ImmutableMap.Builder<Path, Optional<?>> entriesBuilder = ImmutableMap.builder();
+    // The enumerator improvements flag only changes block completion and validation checks. The
+    // export only reads the answers, so the value doesn't matter.
     applicantService
-        .getReadOnlyApplicantProgramService(application, programDefinition)
+        .getReadOnlyApplicantProgramService(
+            application, programDefinition, /* enumeratorImprovementsEnabled= */ false)
         .getAllQuestions()
         .filter(aq -> !aq.getType().equals(QuestionType.STATIC))
         .forEach(
@@ -423,21 +429,14 @@ public final class JsonExporterService {
   // Returns true if value is a non-empty ImmutableList<String>. This is the best
   // we can do given Java type erasure.
   private static boolean instanceOfNonEmptyImmutableListOfString(Object value) {
-    if (!(value instanceof ImmutableList<?>)) {
-      return false;
-    }
-
-    ImmutableList<?> list = (ImmutableList<?>) value;
-    return !list.isEmpty() && list.get(0) instanceof String;
+    return value instanceof ImmutableList<?> list
+        && !list.isEmpty()
+        && list.get(0) instanceof String;
   }
 
   // Returns true if value is an empty ImmutableList<>.
   private static boolean instanceOfEmptyImmutableList(Object value) {
-    if (!(value instanceof ImmutableList<?>)) {
-      return false;
-    }
-
-    return ((ImmutableList<?>) value).isEmpty();
+    return value instanceof ImmutableList<?> list && list.isEmpty();
   }
 
   private DocumentContext makeEmptyJsonArray() {

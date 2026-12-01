@@ -1,6 +1,12 @@
 import {expect, test} from '../support/civiform_fixtures'
-import {enableFeatureFlag, loginAsAdmin, validateScreenshot} from '../support'
+import {
+  enableFeatureFlag,
+  loginAsAdmin,
+  validateAccessibility,
+  validateScreenshot,
+} from '../support'
 import {ProgramLifecycle, ProgramVisibility} from '../support/admin_programs'
+import {SAMPLE_QUESTIONS, SAMPLE_QUESTION_TEXT} from '../support/seeding'
 
 test.describe('program migration', () => {
   // These values should be kept in sync with USWDS Alert style classes in views/style/BaseStyles.java.
@@ -21,30 +27,20 @@ test.describe('program migration', () => {
     adminPrograms,
     adminProgramMigration,
     adminQuestions,
+    seeding,
   }) => {
     const programName = 'Program 1'
-    const dateQuestionText = 'What is your birthday?'
-    const emailQuestionText = 'What is your email?'
-    const phoneQuestionText = 'What is your phone number?'
+    const dateQuestionText = SAMPLE_QUESTION_TEXT.date
+    const emailQuestionText = SAMPLE_QUESTION_TEXT.email
+    const phoneQuestionText = SAMPLE_QUESTION_TEXT.phone
     const idQuestionText = 'What is your id number?'
     const block1Description = 'Birthday block'
     const block2Description = 'Key information block'
 
     await test.step('add draft program', async () => {
+      await seeding.seedQuestions()
       await loginAsAdmin(page)
 
-      await adminQuestions.addDateQuestion({
-        questionName: 'date-q',
-        questionText: dateQuestionText,
-      })
-      await adminQuestions.addEmailQuestion({
-        questionName: 'email-q',
-        questionText: emailQuestionText,
-      })
-      await adminQuestions.addPhoneQuestion({
-        questionName: 'phone-q',
-        questionText: phoneQuestionText,
-      })
       await adminQuestions.addIdQuestion({
         questionName: 'id-q',
         questionText: idQuestionText,
@@ -54,14 +50,14 @@ test.describe('program migration', () => {
 
       await adminPrograms.addProgram(programName)
       await adminPrograms.editProgramBlock(programName, block1Description, [
-        'date-q',
+        SAMPLE_QUESTIONS.date,
         'id-q',
       ])
       await adminPrograms.addProgramBlockUsingSpec(programName, {
         description: block2Description,
         questions: [
-          {name: 'email-q', isOptional: false},
-          {name: 'phone-q', isOptional: true},
+          {name: SAMPLE_QUESTIONS.email, isOptional: false},
+          {name: SAMPLE_QUESTIONS.phone, isOptional: true},
         ],
       })
     })
@@ -743,6 +739,107 @@ test.describe('program migration', () => {
           ],
         ]),
       )
+    })
+  })
+
+  test('importing a program with a question image warns in preview and preserves image on overwrite', async ({
+    page,
+    adminPrograms,
+    adminProgramMigration,
+    adminQuestions,
+    adminQuestionImage,
+  }) => {
+    const programName = 'Image Source Program'
+    const questionName = 'static-image-q'
+    const altText = 'Sample diagram alt text'
+    let importedProgramJson: string
+
+    await test.step('create and publish a program with a question image', async () => {
+      await loginAsAdmin(page)
+      await enableFeatureFlag(page, 'IMAGES_IN_QUESTION_FEATURE_ENABLED')
+
+      await adminQuestions.addStaticQuestion({
+        questionName,
+        questionText: 'Original static text',
+      })
+      await adminQuestions.gotoQuestionEditPage(questionName)
+      await adminQuestionImage.setImageDescription(altText)
+      await adminQuestionImage.uploadImageFile(
+        'src/assets/program-summary-image-wide.png',
+      )
+      await adminQuestionImage.submitUpdate()
+      await adminQuestions.expectAdminQuestionsPageWithUpdateSuccessToast()
+
+      await adminPrograms.addProgram(programName)
+      await adminPrograms.editProgramBlock(programName, 'Image block', [
+        questionName,
+      ])
+      await adminPrograms.publishAllDrafts()
+    })
+
+    await test.step('export program and edit JSON for import', async () => {
+      await adminPrograms.goToExportProgramPage(
+        programName,
+        ProgramLifecycle.ACTIVE,
+      )
+      const exportedJson = await adminProgramMigration.downloadJson()
+      importedProgramJson = exportedJson
+        .replace('image-source-program', 'image-imported-program')
+        .replace(programName, 'Image Imported Program')
+        .replace('Original static text', 'Updated static text')
+    })
+
+    await test.step('preview imported program and verify image warnings', async () => {
+      await adminPrograms.gotoAdminProgramsPage()
+      await adminProgramMigration.goToImportPage()
+      await adminProgramMigration.submitProgramJson(importedProgramJson)
+
+      await adminProgramMigration.expectAlert(
+        'Question images are not included in program exports. Overwriting an existing question keeps its current image; new or duplicated questions keep their image alt text and will need their images uploaded manually.',
+        ALERT_WARNING,
+      )
+
+      const questionCard = page.getByTestId(
+        `question-admin-name-${questionName}`,
+      )
+      await expect(questionCard).toContainText(
+        'Question images are not included in program exports. Overwriting this question will keep its existing image; creating a new duplicate will not include the image.',
+      )
+      await expect(questionCard.getByRole('alert')).toHaveCount(0)
+
+      // Scope accessibility checks to the preview alerts and question card to avoid
+      // pre-existing heading-order violations on /admin/import (h2 -> h4).
+      await validateAccessibility(page, '#program-data > .usa-alert')
+      await validateAccessibility(
+        page,
+        `[data-testid="question-admin-name-${questionName}"]`,
+      )
+    })
+
+    await test.step('overwrite existing image question and save', async () => {
+      await adminProgramMigration.selectDuplicateHandlingForQuestions(
+        new Map([[questionName, adminProgramMigration.OVERWRITE_EXISTING]]),
+      )
+      await adminProgramMigration.clickButtonWithSpinner('Save')
+      await adminProgramMigration.expectAlert(
+        'Your program has been successfully imported',
+        ALERT_SUCCESS,
+      )
+    })
+
+    await test.step('verify overwritten draft question keeps its image and alt text', async () => {
+      await adminQuestions.gotoQuestionEditPage(questionName)
+      await expect(
+        page.getByRole('textbox', {
+          name: 'Question text displayed to the applicant',
+        }),
+      ).toHaveValue(/Updated static text/)
+      await adminQuestionImage.expectHasExistingImageAlert()
+      await adminQuestionImage.expectExistingImageFileName(
+        'program-summary-image-wide.png',
+      )
+      await adminQuestionImage.expectDescription(altText)
+      await adminQuestionImage.expectPreviewImageWithAltText(altText)
     })
   })
 })

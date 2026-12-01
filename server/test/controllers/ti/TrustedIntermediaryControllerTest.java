@@ -25,7 +25,7 @@ import play.mvc.Result;
 import repository.AccountRepository;
 import services.applicant.exception.ApplicantNotFoundException;
 
-public class TrustedIntermediaryControllerTest extends WithMockedProfiles {
+public final class TrustedIntermediaryControllerTest extends WithMockedProfiles {
   private AccountRepository repo;
   private TrustedIntermediaryController tiController;
   private ProfileFactory profileFactory;

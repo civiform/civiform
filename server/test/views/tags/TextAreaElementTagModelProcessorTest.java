@@ -6,7 +6,7 @@ import org.junit.Test;
 import org.thymeleaf.processor.IProcessor;
 import play.data.validation.Constraints;
 
-public class TextAreaElementTagModelProcessorTest extends BaseElementTagModelProcessorTest {
+public final class TextAreaElementTagModelProcessorTest extends BaseElementTagModelProcessorTest {
   @Override
   protected Set<IProcessor> getTestProcessors(String prefix) {
     return Set.of(new TextAreaElementTagModelProcessor(prefix));
@@ -32,7 +32,7 @@ public class TextAreaElementTagModelProcessorTest extends BaseElementTagModelPro
       String validationClass,
       String validationField) {}
 
-  public static class ConstraintModel {
+  public static final class ConstraintModel {
     @Constraints.Required private String description;
 
     public ConstraintModel(String description) {
@@ -861,5 +861,32 @@ public class TextAreaElementTagModelProcessorTest extends BaseElementTagModelPro
             th:validation-message="${model.validationMessage()}" />
         """,
         IllegalStateException.class);
+  }
+
+  @Test
+  public void textarea_escapes_html_special_characters() {
+    assertHtml(
+        Model.builder()
+            .id("notes")
+            .name("notes")
+            .label("Notes & <comments>")
+            .value("Text with \"quotes\" & </textarea><script>alert(1)</script>")
+            .placeholder("Enter \"notes\"")
+            .build(),
+        """
+        <cf:textarea
+            th:id="${model.id()}"
+            th:name="${model.name()}"
+            th:label="${model.label()}"
+            th:value="${model.value()}"
+            th:placeholder="${model.placeholder()}" />
+        """,
+"""
+<div class="usa-form-group">
+  <label class="usa-label" for="notes">Notes &amp; &lt;comments&gt;</label>
+  <span id="error-message-notes" class="usa-error-message" role="alert" hidden="hidden"></span>
+  <textarea class="usa-textarea" id="notes" name="notes" placeholder="Enter &quot;notes&quot;">Text with &quot;quotes&quot; &amp; &lt;/textarea&gt;&lt;script&gt;alert(1)&lt;/script&gt;</textarea>
+</div>
+""");
   }
 }

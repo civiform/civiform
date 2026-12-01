@@ -24,7 +24,7 @@ import support.ResourceCreator;
 import support.SqlStatementCounter;
 import support.TestQuestionBank;
 
-public class ResetPostgres {
+public abstract class ResetPostgres {
 
   protected Clock testClock =
       Clock.fixed(Instant.parse("2021-01-15T00:00:00.00Z"), ZoneId.systemDefault());

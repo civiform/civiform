@@ -46,7 +46,7 @@ import services.question.types.StaticContentQuestionDefinition;
 import services.question.types.TextQuestionDefinition;
 import views.html.helper.CSRF;
 
-public class AdminQuestionControllerTest extends WithMockedProfiles {
+public final class AdminQuestionControllerTest extends WithMockedProfiles {
   private QuestionRepository questionRepo;
   private AdminQuestionController controller;
   private VersionModel draftVersion;
@@ -94,6 +94,29 @@ public class AdminQuestionControllerTest extends WithMockedProfiles {
     assertThat(foundDefinition.getLocalizedImageDescription()).isPresent();
     assertThat(foundDefinition.getLocalizedImageDescription().get().getDefault())
         .isEqualTo(altText);
+  }
+
+  @Test
+  public void edit_withImageAltTextContainingDoubleQuotes_escapesInputValue() {
+    String fileKey = "questions/1/image1.png";
+    String altText = "Bill with \"Account number\" circled";
+    QuestionModel question = createDraftStaticQuestion(Optional.of(fileKey), Optional.of(altText));
+
+    Request editRequest =
+        fakeRequestBuilder()
+            .addCSRFToken()
+            .addCiviFormSetting("IMAGES_IN_QUESTION_FEATURE_ENABLED", "true")
+            .build();
+    Result editResult =
+        controller
+            .edit(editRequest, question.id, /* redirectUrl= */ "")
+            .toCompletableFuture()
+            .join();
+    assertThat(editResult.status()).isEqualTo(OK);
+    assertThat(contentAsString(editResult))
+        .contains(
+            "id=\"questionImageDescription\" name=\"questionImageDescription\" value=\"Bill with"
+                + " &quot;Account number&quot; circled\"");
   }
 
   /**
@@ -760,7 +783,7 @@ public class AdminQuestionControllerTest extends WithMockedProfiles {
   @Test
   public void edit_enumerator_withImprovementsDisabled_hidesInitialQuestion() {
     QuestionModel enumeratorQuestion =
-        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdMembers();
     Request request =
         fakeRequestBuilder()
             .addCSRFToken()
@@ -804,7 +827,7 @@ public class AdminQuestionControllerTest extends WithMockedProfiles {
   @Test
   public void update_enumerator_withError_showsInitialQuestion() {
     QuestionModel enumeratorQuestion =
-        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdMembers();
     // An empty entity type fails validation and re-renders the edit form.
     ImmutableMap.Builder<String, String> formData = ImmutableMap.builder();
     formData

@@ -41,7 +41,7 @@ import services.question.types.StaticContentQuestionDefinition;
 import services.settings.SettingsManifest;
 import support.FakeRequestBuilder;
 
-public class AdminQuestionImageControllerTest extends ResetPostgres {
+public final class AdminQuestionImageControllerTest extends ResetPostgres {
   private AdminQuestionImageController controller;
   private QuestionService questionService;
   private Messages messages;
@@ -115,6 +115,7 @@ public class AdminQuestionImageControllerTest extends ResetPostgres {
     assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
     assertThat(htmlContent).contains("role=\"alert\"");
     assertThat(htmlContent).contains("aria-label=\"Image upload error\"");
+    assertThat(htmlContent).contains("<span class=\"usa-sr-only\">Image upload error: </span>");
     assertThat(htmlContent).contains(messages.at("validation.adminQuestionImage.altTextRequired"));
     assertThat(htmlContent).doesNotContain("hidden");
 

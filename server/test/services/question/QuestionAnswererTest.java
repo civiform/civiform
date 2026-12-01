@@ -9,7 +9,7 @@ import services.Path;
 import services.applicant.ApplicantData;
 import services.applicant.question.Scalar;
 
-public class QuestionAnswererTest {
+public final class QuestionAnswererTest {
 
   ApplicantData applicantData;
 

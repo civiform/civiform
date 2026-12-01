@@ -28,7 +28,7 @@ import services.question.exceptions.UnsupportedQuestionTypeException;
 import services.question.types.MapQuestionDefinition.MapValidationPredicates;
 
 @RunWith(JUnitParamsRunner.class)
-public class MapQuestionDefinitionTest extends WithApplication {
+public final class MapQuestionDefinitionTest extends WithApplication {
   private final FeatureCollection testFeatureCollection =
       new FeatureCollection(
           "FeatureCollection",

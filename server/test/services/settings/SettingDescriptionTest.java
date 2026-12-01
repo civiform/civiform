@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.Test;
 
-public class SettingDescriptionTest {
+public final class SettingDescriptionTest {
 
   @Test
   public void shouldDisplay() {

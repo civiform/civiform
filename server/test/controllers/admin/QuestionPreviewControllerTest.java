@@ -24,7 +24,7 @@ import services.cloud.PublicFileNameFormatter;
 import services.question.QuestionService;
 import services.question.types.QuestionDefinition;
 
-public class QuestionPreviewControllerTest extends WithMockedProfiles {
+public final class QuestionPreviewControllerTest extends WithMockedProfiles {
   private QuestionPreviewController controller;
   private QuestionService questionService;
   private VersionRepository versionRepository;
@@ -148,7 +148,7 @@ public class QuestionPreviewControllerTest extends WithMockedProfiles {
   @Test
   public void hxAddEnumeratorEntity_withFlagOff_isNotFound() throws Exception {
     QuestionModel enumerator =
-        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdMembers();
 
     Result result =
         controller.hxAddEnumeratorEntity(
@@ -174,7 +174,7 @@ public class QuestionPreviewControllerTest extends WithMockedProfiles {
   public void hxAddEnumeratorEntity_withUnexpectedEnumeratorQuestionId_doesNotEchoIt()
       throws Exception {
     QuestionModel enumerator =
-        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdMembers();
 
     Result result =
         controller.hxAddEnumeratorEntity(
@@ -192,7 +192,7 @@ public class QuestionPreviewControllerTest extends WithMockedProfiles {
   public void hxAddEnumeratorEntity_applicantProfile_rejected() {
     createApplicantWithMockedProfile();
     QuestionModel enumerator =
-        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdMembers();
 
     Http.RequestBuilder request =
         fakeRequestBuilder()

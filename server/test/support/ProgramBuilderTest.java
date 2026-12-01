@@ -14,7 +14,7 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionBuilder;
 import services.question.types.QuestionType;
 
-public class ProgramBuilderTest extends ResetPostgres {
+public final class ProgramBuilderTest extends ResetPostgres {
   @Test
   public void fluentlyCreateProgramWithBlocks() {
     ProgramDefinition programDefinition =

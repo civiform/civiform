@@ -6,6 +6,7 @@ import static j2html.TagCreator.span;
 import static j2html.TagCreator.text;
 
 import auth.UnauthorizedApiRequestException;
+import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.typesafe.config.Config;
 import controllers.admin.NotChangeableException;
@@ -17,6 +18,8 @@ import java.util.concurrent.CompletionStage;
 import javax.inject.Inject;
 import javax.inject.Provider;
 import javax.inject.Singleton;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.thymeleaf.exceptions.TemplateInputException;
 import parsers.FileUploadTypeException;
 import parsers.admin.QuestionImageStreamingMultipartBodyParser;
@@ -26,6 +29,7 @@ import play.api.PlayException;
 import play.api.UsefulException;
 import play.api.routing.Router;
 import play.http.DefaultHttpErrorHandler;
+import play.i18n.Lang;
 import play.i18n.MessagesApi;
 import play.mvc.Http;
 import play.mvc.Http.Request;
@@ -52,7 +56,8 @@ import views.errors.NotFound;
  * <p>https://www.playframework.com/documentation/2.8.x/JavaErrorHandling#Extending-the-default-error-handler
  */
 @Singleton
-public class ErrorHandler extends DefaultHttpErrorHandler {
+public final class ErrorHandler extends DefaultHttpErrorHandler {
+  private static final Logger logger = LoggerFactory.getLogger(ErrorHandler.class);
 
   private final Provider<NotFound> notFoundPageProvider;
   private final MessagesApi messagesApi;
@@ -101,8 +106,8 @@ public class ErrorHandler extends DefaultHttpErrorHandler {
 
   @Override
   public CompletionStage<Result> onServerError(RequestHeader request, Throwable exception) {
-    // Unwrap exceptions thrown within a CompletableFuture, to handle the
-    // original error stack trace.
+    // Unwrap exceptions thrown within a CompletableFuture, to handle the original error stack
+    // trace.
     if (exception instanceof CompletionException) {
       exception = exception.getCause();
     }
@@ -115,13 +120,7 @@ public class ErrorHandler extends DefaultHttpErrorHandler {
       String errorMessage = match.get().getMessage();
       if (isQuestionImageUpload(request)) {
         return CompletableFuture.completedFuture(
-            Results.badRequest(
-                    div(span("Image upload error: ").withClass("usa-sr-only"), text(errorMessage))
-                        .withClasses("text-red-600", "text-base", "py-2")
-                        .withId("question-image-file-input-errors")
-                        .attr("role", "alert")
-                        .attr("aria-label", "Image upload error")
-                        .render())
+            Results.badRequest(renderQuestionImageError(errorMessage))
                 .as(play.mvc.Http.MimeTypes.HTML));
       }
       return CompletableFuture.completedFuture(Results.badRequest(errorMessage));
@@ -145,6 +144,14 @@ public class ErrorHandler extends DefaultHttpErrorHandler {
                   request.asScala())));
     }
 
+    if (isQuestionImageUpload(request)) {
+      logger.error("Server error during question image upload", exception);
+      return CompletableFuture.completedFuture(
+          Results.internalServerError(
+                  renderQuestionImageError("We couldn't upload your file. Please try again."))
+              .as(play.mvc.Http.MimeTypes.HTML));
+    }
+
     return super.onServerError(request, exception);
   }
 
@@ -164,21 +171,23 @@ public class ErrorHandler extends DefaultHttpErrorHandler {
             QuestionImageStreamingMultipartBodyParser.MAX_FILE_SIZE / (1024L * 1024L);
         displayMessage =
             messagesApi
-                .preferred(request)
+                .preferred(ImmutableList.of(Lang.defaultLang()))
                 .at(MessageKey.FILEUPLOAD_VALIDATION_FILE_TOO_LARGE.getKeyName(), maxFileSizeMb);
       }
       return CompletableFuture.completedFuture(
-          Results.status(
-                  statusCode,
-                  div(span("Image upload error: ").withClass("usa-sr-only"), text(displayMessage))
-                      .withClasses("text-red-600", "text-base", "py-2")
-                      .withId("question-image-file-input-errors")
-                      .attr("role", "alert")
-                      .attr("aria-label", "Image upload error")
-                      .render())
+          Results.status(statusCode, renderQuestionImageError(displayMessage))
               .as(play.mvc.Http.MimeTypes.HTML));
     }
     return super.onClientError(request, statusCode, message);
+  }
+
+  private static String renderQuestionImageError(String message) {
+    return div(span("Image upload error: ").withClass("usa-sr-only"), text(message))
+        .withClasses("text-red-600", "text-base", "py-2")
+        .withId("question-image-file-input-errors")
+        .attr("role", "alert")
+        .attr("aria-label", "Image upload error")
+        .render();
   }
 
   private static boolean isQuestionImageUpload(RequestHeader request) {

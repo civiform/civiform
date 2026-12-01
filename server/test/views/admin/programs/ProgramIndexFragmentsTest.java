@@ -11,7 +11,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * test/resources/thymeleaf/admin/programs/programIndexFragments/}: it declares the fragment call,
  * the context it needs, and the markup the fragment is expected to produce.
  */
-public class ProgramIndexFragmentsTest {
+public final class ProgramIndexFragmentsTest {
 
   private static final String DIR = "admin/programs/programIndexFragments/";
 

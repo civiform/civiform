@@ -13,7 +13,7 @@ import play.i18n.MessagesApi;
 import repository.ResetPostgres;
 
 @RunWith(JUnitParamsRunner.class)
-public class AlertSettingsTest extends ResetPostgres {
+public final class AlertSettingsTest extends ResetPostgres {
   private Messages messages;
 
   @Before

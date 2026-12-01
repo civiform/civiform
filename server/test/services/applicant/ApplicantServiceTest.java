@@ -2,10 +2,12 @@ package services.applicant;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static support.FakeRequestBuilder.fakeRequest;
+import static support.FakeRequestBuilder.fakeRequestBuilder;
 import static support.TestProgramUtility.createProgramWithNongatingEligibility;
 
 import auth.CiviFormProfile;
@@ -52,6 +54,7 @@ import repository.AccountRepository;
 import repository.ApplicationEventRepository;
 import repository.ApplicationRepository;
 import repository.ApplicationStatusesRepository;
+import repository.QuestionRepository;
 import repository.ResetPostgres;
 import repository.VersionRepository;
 import services.Address;
@@ -112,7 +115,7 @@ import support.ProgramBuilder;
 import support.SqlStatementCounter.SqlCounts;
 import views.applicant.addresscorrection.AddressCorrectionBlockView;
 
-public class ApplicantServiceTest extends ResetPostgres {
+public final class ApplicantServiceTest extends ResetPostgres {
 
   private ApplicantService subject;
   private QuestionService questionService;
@@ -219,7 +222,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             ImmutableMap.of(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantData =
@@ -256,7 +260,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataMiddle =
@@ -277,7 +282,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -312,7 +318,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataMiddle =
@@ -329,7 +336,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -372,7 +380,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -393,7 +402,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -422,7 +432,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -438,7 +449,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             /* forceUpdate= */ true,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -485,7 +497,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                 updates,
                 false,
                 false,
-                /* apiBridgeEnabled= */ false)
+                /* apiBridgeEnabled= */ false,
+                /* enumeratorImprovementsEnabled= */ false)
             .toCompletableFuture()
             .join();
 
@@ -539,7 +552,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataMiddle =
@@ -562,7 +576,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataAfter =
@@ -593,7 +608,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataAfterDeletion =
@@ -632,7 +648,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataBefore =
@@ -661,7 +678,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataAfter =
@@ -703,7 +721,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     // Guards against query count regressions when an applicant saves a block.
@@ -727,7 +746,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ true)
+            /* apiBridgeEnabled= */ true,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -749,7 +769,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -805,7 +826,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -831,7 +853,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -854,7 +877,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -894,7 +918,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -909,7 +934,7 @@ public class ApplicantServiceTest extends ResetPostgres {
       stageAndUpdateIfValid_enumeratorWithTextInitialQuestion_savesPerEntityAnswerAndDerivesEntityName() {
     QuestionDefinition enumeratorDefinition =
         testQuestionBank
-            .enumeratorWithInitialQuestionApplicantHouseholdPlantNames()
+            .enumeratorWithInitialQuestionApplicantHouseholdMembers()
             .getQuestionDefinition();
     QuestionDefinition initialQuestionDefinition = initialQuestionDefinition(enumeratorDefinition);
     createProgram(enumeratorDefinition, initialQuestionDefinition);
@@ -941,7 +966,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -994,7 +1020,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1235,7 +1262,9 @@ public class ApplicantServiceTest extends ResetPostgres {
     ImmutableMap<Path, ImmutableSet<ValidationErrorMessage>> errors =
         staged.initialQuestion().getQuestion().getValidationErrors();
     assertThat(errors.get(staged.initialQuestionPath().join(Scalar.LAST_NAME)))
-        .contains(ValidationErrorMessage.create(MessageKey.NAME_VALIDATION_LAST_REQUIRED));
+        .contains(
+            ValidationErrorMessage.create(
+                MessageKey.NAME_VALIDATION_LAST_REQUIRED_FOR_LIST_ITEM, "household member", 1));
     // A partially answered entry has no top-level "required" error.
     assertThat(errors).doesNotContainKey(staged.initialQuestionPath());
   }
@@ -1302,7 +1331,8 @@ public class ApplicantServiceTest extends ResetPostgres {
     // code) so these are exercised for the initial question before staging.
     Block block =
         subject
-            .getReadOnlyApplicantProgramService(applicant.id, programDefinition.id())
+            .getReadOnlyApplicantProgramService(
+                applicant.id, programDefinition.id(), /* enumeratorImprovementsEnabled= */ true)
             .toCompletableFuture()
             .join()
             .getActiveBlock("1")
@@ -1329,7 +1359,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                 cleanedUpdates,
                 false,
                 false,
-                /* apiBridgeEnabled= */ false)
+                /* apiBridgeEnabled= */ false,
+                /* enumeratorImprovementsEnabled= */ true)
             .toCompletableFuture()
             .join();
     Block postStagingBlock = postStagingService.getActiveBlock("1").orElseThrow();
@@ -1363,7 +1394,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1390,7 +1422,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join())
         .withCauseInstanceOf(ApplicantNotFoundException.class)
@@ -1414,7 +1447,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join());
 
@@ -1439,7 +1473,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join());
 
@@ -1466,7 +1501,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join());
 
@@ -1491,7 +1527,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join())
         .withCauseInstanceOf(IllegalArgumentException.class)
@@ -1521,7 +1558,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join())
         .withCauseInstanceOf(IllegalArgumentException.class)
@@ -1548,11 +1586,51 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join())
         .withCauseInstanceOf(IllegalArgumentException.class)
         .withMessageContaining("Path contained reserved score key");
+  }
+
+  @Test
+  public void isReservedAddressDerivedUpdate_rejectsNonEmptyDerivedScalarWrites() {
+    Path address = Path.create("applicant.applicant_address");
+
+    assertThat(
+            ApplicantService.isReservedAddressDerivedUpdate(address.join(Scalar.LATITUDE), "100.0"))
+        .isTrue();
+    assertThat(ApplicantService.isReservedAddressDerivedUpdate(address.join(Scalar.LONGITUDE), "1"))
+        .isTrue();
+    assertThat(
+            ApplicantService.isReservedAddressDerivedUpdate(
+                address.join(Scalar.WELL_KNOWN_ID), "1"))
+        .isTrue();
+    assertThat(ApplicantService.isReservedAddressDerivedUpdate(address.join(Scalar.CORRECTED), "x"))
+        .isTrue();
+    // Whitespace is not the empty value the update flow uses to clear a scalar.
+    assertThat(ApplicantService.isReservedAddressDerivedUpdate(address.join(Scalar.LATITUDE), " "))
+        .isTrue();
+  }
+
+  @Test
+  public void isReservedAddressDerivedUpdate_allowsEmptyValuesEntityPathsAndOrdinaryScalars() {
+    Path address = Path.create("applicant.applicant_address");
+
+    assertThat(ApplicantService.isReservedAddressDerivedUpdate(address.join(Scalar.LATITUDE), ""))
+        .isFalse();
+    assertThat(ApplicantService.isReservedAddressDerivedUpdate(address.join(Scalar.CORRECTED), ""))
+        .isFalse();
+    // Enumerator entities addressed directly, e.g. an enumerator named "latitude".
+    assertThat(
+            ApplicantService.isReservedAddressDerivedUpdate(
+                Path.create("applicant.latitude[0]"), "x"))
+        .isFalse();
+    assertThat(
+            ApplicantService.isReservedAddressDerivedUpdate(
+                address.join(Scalar.STREET), "1 Main St"))
+        .isFalse();
   }
 
   @Test
@@ -1650,7 +1728,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
   }
@@ -1678,7 +1757,8 @@ public class ApplicantServiceTest extends ResetPostgres {
 
     ReadOnlyApplicantProgramService roApplicantProgramService =
         subject
-            .getReadOnlyApplicantProgramService(applicant.id, programDefinition.id())
+            .getReadOnlyApplicantProgramService(
+                applicant.id, programDefinition.id(), /* enumeratorImprovementsEnabled= */ false)
             .toCompletableFuture()
             .join();
 
@@ -1699,7 +1779,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     sqlStatementsSinceLastCount();
@@ -1737,7 +1818,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1767,7 +1849,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1832,7 +1915,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             /* addressServiceAreaValidationEnabled= */ false,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1962,7 +2046,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             /* addressServiceAreaValidationEnabled= */ false,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2013,7 +2098,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             blankUpdates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2094,7 +2180,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2204,7 +2291,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             /* addressServiceAreaValidationEnabled= */ false,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2241,7 +2329,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2265,7 +2354,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates("Bob", "Elisa"),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2309,7 +2399,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2361,7 +2452,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2460,7 +2552,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2546,7 +2639,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2615,7 +2709,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2669,7 +2764,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2712,7 +2808,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2777,7 +2874,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             ImmutableMap.of(questionPath.join(Scalar.SELECTION).toString(), "1"),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     return questionPath;
@@ -2911,7 +3009,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2957,7 +3056,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2977,6 +3077,74 @@ public class ApplicantServiceTest extends ResetPostgres {
     assertThat(application.getApplicant()).isEqualTo(applicant);
     assertThat(application.getProgram().id).isEqualTo(programDefinition.id());
     assertThat(application.getLifecycleStage()).isEqualTo(LifecycleStage.ACTIVE);
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_forgedAddressScalars_doNotGrantServiceAreaInclusion() {
+    QuestionDefinition addressQuestion =
+        testQuestionBank.addressApplicantAddress().getQuestionDefinition();
+    EligibilityDefinition eligibilityDef =
+        EligibilityDefinition.builder()
+            .setPredicate(
+                PredicateDefinition.create(
+                    PredicateExpressionNode.create(
+                        LeafAddressServiceAreaExpressionNode.create(
+                            addressQuestion.getId(), "Seattle", Operator.IN_SERVICE_AREA)),
+                    PredicateAction.ELIGIBLE_BLOCK))
+            .build();
+    ProgramDefinition programDefinition =
+        ProgramBuilder.newActiveProgram("test program", "desc")
+            .withBlock()
+            .withRequiredCorrectedAddressQuestion(testQuestionBank.addressApplicantAddress())
+            .withEligibilityDefinition(eligibilityDef)
+            .buildDefinition();
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    Path rootPath = Path.create("applicant.applicant_address");
+    Path serviceAreaPath = rootPath.join(Scalar.SERVICE_AREAS).asArrayElement();
+
+    subject
+        .stageAndUpdateIfValid(
+            applicant.id,
+            programDefinition.id(),
+            "1",
+            ImmutableMap.<String, String>builder()
+                .put(rootPath.join(Scalar.STREET).toString(), "555 E 5th St")
+                .put(rootPath.join(Scalar.CITY).toString(), "City")
+                .put(rootPath.join(Scalar.STATE).toString(), "State")
+                .put(rootPath.join(Scalar.ZIP).toString(), "55555")
+                .build(),
+            true,
+            false,
+            false,
+            false)
+        .toCompletableFuture()
+        .join();
+
+    // Posting only the scalars the geocoding service derives must be rejected.
+    assertThatThrownBy(
+            () ->
+                subject
+                    .stageAndUpdateIfValid(
+                        applicant.id,
+                        programDefinition.id(),
+                        "1",
+                        ImmutableMap.<String, String>builder()
+                            .put(rootPath.join(Scalar.CORRECTED).toString(), "Corrected")
+                            .put(rootPath.join(Scalar.LATITUDE).toString(), "100.0")
+                            .put(rootPath.join(Scalar.LONGITUDE).toString(), "-100.0")
+                            .put(rootPath.join(Scalar.WELL_KNOWN_ID).toString(), "4326")
+                            .build(),
+                        true,
+                        false,
+                        false,
+                        false)
+                    .toCompletableFuture()
+                    .join())
+        .hasCauseInstanceOf(IllegalArgumentException.class);
+
+    ApplicantData data =
+        accountRepository.lookupApplicantSync(applicant.id).get().getApplicantData();
+    assertThat(data.readServiceAreaList(serviceAreaPath)).isEmpty();
   }
 
   @Test
@@ -3022,7 +3190,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             initialUpdates,
             /* addressServiceAreaValidationEnabled= */ true,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -3050,14 +3219,15 @@ public class ApplicantServiceTest extends ResetPostgres {
             .build();
 
     subject
-        .stageAndUpdateIfValid(
+        .stageAndUpdateIfValidForAddressCorrection(
             applicant.id,
             programDefinition.id(),
             "1",
             correctedUpdates,
             true,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -3124,7 +3294,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             initialUpdates,
             /* addressServiceAreaValidationEnabled= */ true,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -3162,14 +3333,15 @@ public class ApplicantServiceTest extends ResetPostgres {
             .build();
 
     subject
-        .stageAndUpdateIfValid(
+        .stageAndUpdateIfValidForAddressCorrection(
             applicant.id,
             programDefinition.id(),
             "1",
             updates,
             true,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -3246,7 +3418,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             initialUpdates,
             /* addressServiceAreaValidationEnabled= */ true,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -3266,14 +3439,15 @@ public class ApplicantServiceTest extends ResetPostgres {
             .build();
 
     subject
-        .stageAndUpdateIfValid(
+        .stageAndUpdateIfValidForAddressCorrection(
             applicant.id,
             programDefinition.id(),
             "1",
             correctedUpdates,
             true,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -3306,7 +3480,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             unchangedUpdates,
             true,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -3339,6 +3514,88 @@ public class ApplicantServiceTest extends ResetPostgres {
                     .join())
         .withCauseInstanceOf(ApplicationOutOfDateException.class)
         .withMessageContaining("Application", "failed to save");
+  }
+
+  @Test
+  public void submitApplication_legacyEntitiesWithoutInitialQuestionAnswers_withFlagOn_fails() {
+    ApplicantModel applicant = createApplicantWithLegacyEntitiesInInitialQuestionProgram();
+    Request request =
+        fakeRequestBuilder().addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "true").build();
+
+    assertThatExceptionOfType(CompletionException.class)
+        .isThrownBy(
+            () ->
+                subject
+                    .submitApplication(
+                        applicant.id,
+                        programDefinition.id(),
+                        trustedIntermediaryProfile,
+                        request,
+                        /* answerOptionScoringEnabled= */ false)
+                    .toCompletableFuture()
+                    .join())
+        .withCauseInstanceOf(ApplicationOutOfDateException.class);
+  }
+
+  @Test
+  public void submitApplication_legacyEntitiesWithoutInitialQuestionAnswers_withFlagOff_succeeds() {
+    ApplicantModel applicant = createApplicantWithLegacyEntitiesInInitialQuestionProgram();
+    Request request =
+        fakeRequestBuilder().addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "false").build();
+
+    ApplicationModel application =
+        subject
+            .submitApplication(
+                applicant.id,
+                programDefinition.id(),
+                trustedIntermediaryProfile,
+                request,
+                /* answerOptionScoringEnabled= */ false)
+            .toCompletableFuture()
+            .join();
+
+    assertThat(application.getLifecycleStage()).isEqualTo(LifecycleStage.ACTIVE);
+  }
+
+  /**
+   * Sets {@code programDefinition} to a program with an enumerator that has an initial question,
+   * and returns an applicant who entered the list items through the legacy free-text input (as with
+   * the enumerator improvements flag off), so the initial question has no answers.
+   */
+  private ApplicantModel createApplicantWithLegacyEntitiesInInitialQuestionProgram() {
+    QuestionDefinition enumeratorQuestion =
+        testQuestionBank.enumeratorWithInitialQuestion(QuestionType.TEXT).getQuestionDefinition();
+    QuestionDefinition initialQuestion =
+        instanceOf(QuestionRepository.class)
+            .lookupQuestionSync(enumeratorQuestion.getEnumeratorInitialQuestionId().orElseThrow())
+            .orElseThrow()
+            .getQuestionDefinition();
+    programDefinition =
+        ProgramBuilder.newActiveProgram("initial question program", "desc")
+            .withBlock()
+            .withRequiredQuestionDefinitions(ImmutableList.of(enumeratorQuestion, initialQuestion))
+            .buildDefinition();
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    applicant.setAccount(resourceCreator.insertAccount());
+    applicant.save();
+
+    Path enumeratorPath =
+        ApplicantData.APPLICANT_PATH.join(enumeratorQuestion.getQuestionPathSegment());
+    subject
+        .stageAndUpdateIfValid(
+            applicant.id,
+            programDefinition.id(),
+            /* blockId= */ "1",
+            ImmutableMap.of(
+                enumeratorPath.atIndex(0).toString(), "Alice",
+                enumeratorPath.atIndex(1).toString(), "Bob"),
+            /* addressServiceAreaValidationEnabled= */ false,
+            /* forceUpdate= */ false,
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
+        .toCompletableFuture()
+        .join();
+    return applicant;
   }
 
   @Test
@@ -3945,7 +4202,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     applicationRepository
@@ -3982,7 +4240,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -5153,7 +5412,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
   }
@@ -5632,7 +5892,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             blockDefinition,
             applicant,
             applicantData,
-            Optional.empty());
+            Optional.empty(),
+            /* enumeratorImprovementsEnabled= */ false);
 
     // Act
     ApplicantQuestion applicantQuestionNew =
@@ -5668,7 +5929,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             blockDefinition,
             applicant,
             applicantData,
-            Optional.empty());
+            Optional.empty(),
+            /* enumeratorImprovementsEnabled= */ false);
 
     // Act & Assert
     assertThatExceptionOfType(RuntimeException.class)
@@ -5719,7 +5981,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             blockDefinition,
             applicant,
             applicantData,
-            Optional.empty());
+            Optional.empty(),
+            /* enumeratorImprovementsEnabled= */ false);
 
     // update address so values aren't empty
     ImmutableMap<String, String> updates =
@@ -5738,7 +6001,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             true,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -5750,7 +6014,8 @@ public class ApplicantServiceTest extends ResetPostgres {
         blockDefinition,
         applicantAfter,
         applicantDataAfter,
-        Optional.empty());
+        Optional.empty(),
+        /* enumeratorImprovementsEnabled= */ false);
   }
 
   @Test
@@ -5814,7 +6079,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     applicant = accountRepository.lookupApplicantSync(applicant.id).get();
@@ -5836,7 +6102,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     applicant = accountRepository.lookupApplicantSync(applicant.id).get();
@@ -5870,7 +6137,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     Request request = fakeRequest();
@@ -5900,7 +6168,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicationModel eligibleApplication =

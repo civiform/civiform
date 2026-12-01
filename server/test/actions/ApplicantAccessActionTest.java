@@ -24,7 +24,7 @@ import play.mvc.Result;
 import play.mvc.Results;
 import play.routing.Router;
 
-public class ApplicantAccessActionTest {
+public final class ApplicantAccessActionTest {
 
   private static final String ROUTE_PATTERN =
       "/applicants/$applicantId<[^/]+>/programs/$programId<[^/]+>/blocks/$blockId<[^/]+>/hx/selectFileForUpload";

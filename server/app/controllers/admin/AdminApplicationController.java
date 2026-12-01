@@ -37,6 +37,7 @@ import play.i18n.Messages;
 import play.i18n.MessagesApi;
 import play.mvc.Http;
 import play.mvc.Result;
+import repository.ProgramRepository;
 import repository.SubmittedApplicationFilter;
 import repository.TimeFilter;
 import repository.VersionRepository;
@@ -84,6 +85,7 @@ public final class AdminApplicationController extends CiviFormController {
   private final ProgramAdminApplicationService programAdminApplicationService;
   private final ProgramApplicationView applicationView;
   private final ProgramApplicationPageView applicationPageView;
+  private final ProgramRepository programRepository;
   private final ProgramService programService;
   private final CsvExporterService exporterService;
   private final FormFactory formFactory;
@@ -106,6 +108,7 @@ public final class AdminApplicationController extends CiviFormController {
 
   @Inject
   public AdminApplicationController(
+      ProgramRepository programRepository,
       ProgramService programService,
       ApplicantService applicantService,
       CsvExporterService csvExporterService,
@@ -125,6 +128,7 @@ public final class AdminApplicationController extends CiviFormController {
       ProgramApplicationListPageView applicationListPageView,
       SettingsManifest settingsManifest) {
     super(profileUtils, versionRepository);
+    this.programRepository = checkNotNull(programRepository);
     this.programService = checkNotNull(programService);
     this.applicantService = checkNotNull(applicantService);
     this.applicationView = checkNotNull(applicationView);
@@ -360,9 +364,12 @@ public final class AdminApplicationController extends CiviFormController {
                 application.getApplicant().getApplicantDisplayName(), messages),
             application.id);
 
+    // The enumerator improvements flag only changes block completion and validation checks. The
+    // admin application view only reads the blocks and their answers, so the value doesn't matter.
     ReadOnlyApplicantProgramService roApplicantService =
         applicantService
-            .getReadOnlyApplicantProgramService(application)
+            .getReadOnlyApplicantProgramService(
+                application, /* enumeratorImprovementsEnabled= */ false)
             .toCompletableFuture()
             .join();
     ImmutableList<Block> blocks = roApplicantService.getAllActiveBlocks();
@@ -569,6 +576,23 @@ public final class AdminApplicationController extends CiviFormController {
       checkProgramAdminAuthorization(request, program.adminName()).join();
     } catch (CompletionException | MissingOptionalException e) {
       return unauthorized();
+    }
+
+    // Applications link to the program version they were submitted under, so this page can be
+    // reached with an older version's id. Show the active version so downloads follow its settings.
+    Optional<Long> activeProgramId = programRepository.getMostRecentActiveProgramId(program.id());
+    if (activeProgramId.isPresent() && activeProgramId.get() != program.id()) {
+      return redirect(
+          routes.AdminApplicationController.index(
+              activeProgramId.get(),
+              search,
+              page,
+              fromDate,
+              untilDate,
+              applicationStatus,
+              selectedApplicationUri,
+              showDownloadModal,
+              message));
     }
 
     StatusDefinitions activeStatusDefinitions =

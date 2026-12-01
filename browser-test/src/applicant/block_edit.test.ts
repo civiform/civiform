@@ -1,64 +1,36 @@
-import {test} from '../support/civiform_fixtures'
+import {expect, test} from '../support/civiform_fixtures'
 import {
+  enableFeatureFlag,
   loginAsAdmin,
   logout,
   selectApplicantLanguage,
   validateAccessibility,
   validateScreenshot,
 } from '../support'
+import {SAMPLE_QUESTIONS, SAMPLE_QUESTION_TEXT} from '../support/seeding'
 
 test.describe('Applicant block edit', () => {
   const programName = 'Test program for block edit page'
   const programDescription = 'Test description'
-  const dateQuestionText = 'date question text'
-  const emailQuestionText = 'email question text'
-  const staticQuestionText = 'static question text'
-  const addressQuestionText = 'address question text'
-  const radioQuestionText = 'radio question text'
 
-  test.beforeEach(async ({page, adminQuestions, adminPrograms}) => {
+  test.beforeEach(async ({page, adminPrograms, seeding}) => {
+    await seeding.seedQuestions()
     await loginAsAdmin(page)
-
-    await adminQuestions.addDateQuestion({
-      questionName: 'nav-date-q',
-      questionText: dateQuestionText,
-    })
-    await adminQuestions.addEmailQuestion({
-      questionName: 'nav-email-q',
-      questionText: emailQuestionText,
-    })
-    await adminQuestions.addAddressQuestion({
-      questionName: 'nav-address-q',
-      questionText: addressQuestionText,
-    })
-    await adminQuestions.addRadioButtonQuestion({
-      questionName: 'nav-radio-q',
-      questionText: radioQuestionText,
-      options: [
-        {adminName: 'one_admin', text: 'one'},
-        {adminName: 'two_admin', text: 'two'},
-        {adminName: 'three_admin', text: 'three'},
-      ],
-    })
-    await adminQuestions.addStaticQuestion({
-      questionName: 'nav-static-q',
-      questionText: staticQuestionText,
-    })
 
     await adminPrograms.addProgram(programName, {
       description: programDescription,
     })
     await adminPrograms.editProgramBlock(programName, 'first description', [
-      'nav-date-q',
-      'nav-email-q',
+      SAMPLE_QUESTIONS.date,
+      SAMPLE_QUESTIONS.email,
     ])
     await adminPrograms.addProgramBlockUsingSpec(programName, {
       description: 'second description',
-      questions: [{name: 'nav-static-q', isOptional: false}],
+      questions: [{name: SAMPLE_QUESTIONS.staticContent, isOptional: false}],
     })
     await adminPrograms.addProgramBlockUsingSpec(programName, {
       description: 'third description',
-      questions: [{name: 'nav-address-q', isOptional: false}],
+      questions: [{name: SAMPLE_QUESTIONS.address, isOptional: false}],
     })
 
     await adminPrograms.gotoAdminProgramsPage()
@@ -105,6 +77,33 @@ test.describe('Applicant block edit', () => {
     )
 
     await validateScreenshot(page, 'block-edit-page-theme')
+  })
+
+  test('switches language after a validation error with program slug URLs', async ({
+    page,
+    applicantQuestions,
+    applicantProgramOverview,
+  }) => {
+    await enableFeatureFlag(page, 'program_slug_urls_enabled')
+    await applicantQuestions.clickApplyProgramButton(programName)
+    await applicantProgramOverview.startApplicationFromProgramOverviewPage(
+      programName,
+    )
+
+    await test.step('Submit the block with required questions unanswered', async () => {
+      await applicantQuestions.clickContinue()
+      await expect(
+        page.getByText('This question is required').first(),
+      ).toBeVisible()
+    })
+
+    await test.step('Switch language from the error page', async () => {
+      await selectApplicantLanguage(page, 'es-US')
+      await expect(page).toHaveURL(
+        /\/programs\/test-program-for-block-edit-page\/blocks\/1\/edit/,
+      )
+      await expect(page.getByText(SAMPLE_QUESTION_TEXT.date)).toBeVisible()
+    })
   })
 
   test('renders right to left on block edit page', async ({

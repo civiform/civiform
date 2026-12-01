@@ -14,7 +14,7 @@ import play.twirl.api.Content;
 import repository.ResetPostgres;
 import services.BundledAssetsFinder;
 
-public class HtmlBundleTest extends ResetPostgres {
+public final class HtmlBundleTest extends ResetPostgres {
   private BundledAssetsFinder bundledAssetsFinder;
 
   @Before

@@ -14,6 +14,7 @@ import {
   validateScreenshot,
   waitForPageJsLoad,
 } from '../support'
+import {SAMPLE_QUESTIONS} from '../support/seeding'
 import {Locator, Page} from '@playwright/test'
 import {ProgramCategories, ProgramVisibility} from '../support/admin_programs'
 import {BASE_URL} from '../support/config'
@@ -965,8 +966,8 @@ test.describe('applicant program index page with images', () => {
     adminPrograms,
     adminProgramStatuses,
     adminProgramImage,
-    adminQuestions,
     applicantQuestions,
+    seeding,
   }) => {
     test.slow()
 
@@ -974,6 +975,7 @@ test.describe('applicant program index page with images', () => {
     const approvedStatusName = 'Approved'
 
     await test.step('create program with image as admin', async () => {
+      await seeding.seedQuestions()
       await loginAsAdmin(page)
       const preScreenerFormProgramName = 'Benefits finder'
       await adminPrograms.addPreScreener(
@@ -983,13 +985,9 @@ test.describe('applicant program index page with images', () => {
       )
 
       await adminPrograms.addProgram(programNameInProgressImage)
-      await adminQuestions.addTextQuestion({
-        questionName: 'first-q',
-        questionText: 'first question text',
-      })
       await adminPrograms.addProgramBlockUsingSpec(programNameInProgressImage, {
         description: 'first block',
-        questions: [{name: 'first-q'}],
+        questions: [{name: SAMPLE_QUESTIONS.text}],
       })
 
       await adminPrograms.goToProgramImagePage(programNameInProgressImage)
@@ -1294,6 +1292,35 @@ test.describe('applicant program index page with images', () => {
       const modal = page.getByRole('dialog')
       const continueButton = modal.getByRole('link', {name: 'Continue'})
       await expect(continueButton).toBeVisible()
+    })
+
+    await test.step('keyboard focus stays in the modal until it is closed', async () => {
+      const modal = page.getByRole('dialog')
+      // The page behind the modal can't scroll or be reached by a screen reader.
+      await expect(page.locator('body')).toHaveClass(/usa-js-modal--active/)
+
+      // The modal has three focusable elements. Tabbing past all of them would
+      // move focus out of the modal if it weren't trapped.
+      for (let i = 0; i < 5; i++) {
+        await page.keyboard.press('Tab')
+        await expect(modal.locator(':focus')).toHaveCount(1)
+      }
+
+      await page.keyboard.press('Escape')
+      await expect(modal).toBeHidden()
+      await expect(page.locator('body')).not.toHaveClass(/usa-js-modal--active/)
+      await expect(
+        page.getByRole('button', {
+          name: `View in new tab: ${externalProgramName}`,
+        }),
+      ).toBeFocused()
+    })
+
+    await test.step('open the external program modal again', async () => {
+      await applicantQuestions.clickApplyProgramButton(externalProgramName)
+
+      const modal = page.getByRole('dialog')
+      await expect(modal.getByRole('link', {name: 'Continue'})).toBeVisible()
     })
 
     await test.step("selecting 'go back' closes the modal", async () => {
