@@ -7,7 +7,7 @@
 # TranslationField(id, name, label, value, textarea, markdown, defaultTextHtml)
 field = @views.admin.questions.QuestionTranslationPageViewModel$TranslationField@builder() \
     .id("opt-1-es").name("options[]").label("Answer option") \
-    .value("Si \"<b>\"").textarea(false).markdown(false) \
+    .value("Si <b>").textarea(false).markdown(false) \
     .defaultTextHtml("<p>Yes</p>").build()
 # ----------------------------------------------------------------------
 %INPUT
@@ -18,7 +18,7 @@ field = @views.admin.questions.QuestionTranslationPageViewModel$TranslationField
   <div class="grid-col-6">
     <div class="usa-form-group spacing-05">
       <label class="usa-label" for="opt-1-es">Answer option</label>
-      <input type="text" class="usa-input maxw-full" maxlength="10000" id="opt-1-es" name="options[]" value="Si &quot;&lt;b&gt;&quot;" />
+      <input type="text" class="usa-input maxw-full" maxlength="10000" id="opt-1-es" name="options[]" value="Si &lt;b&gt;" />
     </div>
   </div>
   <div class="grid-col-6 display-flex flex-column">
