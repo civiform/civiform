@@ -5,7 +5,7 @@ import lombok.Builder;
 import org.junit.Test;
 import org.thymeleaf.processor.IProcessor;
 
-public class RadioElementTagModelProcessorTest extends BaseElementTagModelProcessorTest {
+public final class RadioElementTagModelProcessorTest extends BaseElementTagModelProcessorTest {
   @Override
   protected Set<IProcessor> getTestProcessors(String prefix) {
     return Set.of(new RadioElementTagModelProcessor(prefix));

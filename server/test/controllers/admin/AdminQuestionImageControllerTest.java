@@ -41,7 +41,7 @@ import services.question.types.StaticContentQuestionDefinition;
 import services.settings.SettingsManifest;
 import support.FakeRequestBuilder;
 
-public class AdminQuestionImageControllerTest extends ResetPostgres {
+public final class AdminQuestionImageControllerTest extends ResetPostgres {
   private AdminQuestionImageController controller;
   private QuestionService questionService;
   private Messages messages;

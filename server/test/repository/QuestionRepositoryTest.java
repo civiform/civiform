@@ -31,7 +31,7 @@ import services.question.types.TextQuestionDefinition;
 import support.ProgramBuilder;
 import support.TestQuestionBank;
 
-public class QuestionRepositoryTest extends ResetPostgres {
+public final class QuestionRepositoryTest extends ResetPostgres {
   private static final TestQuestionBank disconnectedQuestionBank =
       new TestQuestionBank(/* canSave= */ false);
   private QuestionRepository repo;

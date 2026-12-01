@@ -26,7 +26,7 @@ import views.JsBundle;
 import views.ViewUtils;
 import views.components.SessionTimeoutModalsTest;
 
-public class AdminLayoutTest extends ResetPostgres {
+public final class AdminLayoutTest extends ResetPostgres {
   private SettingsManifest settingsManifest;
   private TranslationLocales translationLocales;
   private AdminLayout adminLayout;

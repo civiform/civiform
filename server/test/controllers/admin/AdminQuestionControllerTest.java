@@ -46,7 +46,7 @@ import services.question.types.StaticContentQuestionDefinition;
 import services.question.types.TextQuestionDefinition;
 import views.html.helper.CSRF;
 
-public class AdminQuestionControllerTest extends WithMockedProfiles {
+public final class AdminQuestionControllerTest extends WithMockedProfiles {
   private QuestionRepository questionRepo;
   private AdminQuestionController controller;
   private VersionModel draftVersion;

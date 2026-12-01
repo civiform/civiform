@@ -24,7 +24,7 @@ import org.junit.Before;
 import org.junit.Test;
 import services.ErrorAnd;
 
-public class TransactionManagerTest extends ResetPostgres {
+public final class TransactionManagerTest extends ResetPostgres {
   TransactionManager transactionManager;
   AccountRepository accountRepo;
 

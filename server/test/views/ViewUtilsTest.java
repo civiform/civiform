@@ -23,7 +23,7 @@ import org.mockito.quality.Strictness;
 import services.DateConverter;
 
 @RunWith(JUnitParamsRunner.class)
-public class ViewUtilsTest {
+public final class ViewUtilsTest {
 
   @Rule public MockitoRule rule = MockitoJUnit.rule().strictness(Strictness.STRICT_STUBS);
 

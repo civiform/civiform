@@ -38,7 +38,7 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 import services.question.types.TextQuestionDefinition;
 
-public class ResourceCreator {
+public final class ResourceCreator {
 
   private final Database database;
   private final Injector injector;

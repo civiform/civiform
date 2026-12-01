@@ -31,7 +31,7 @@ import services.question.types.QuestionType;
 import services.question.types.TextQuestionDefinition;
 import services.question.types.TextQuestionDefinition.TextValidationPredicates;
 
-public class QuestionModelTest extends ResetPostgres {
+public final class QuestionModelTest extends ResetPostgres {
 
   private QuestionRepository repo;
 

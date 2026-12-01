@@ -47,7 +47,7 @@ import support.ProgramBuilder;
 import support.SqlStatementCounter.SqlCounts;
 import support.TestQuestionBank;
 
-public class ProgramRepositoryTest extends ResetPostgres {
+public final class ProgramRepositoryTest extends ResetPostgres {
 
   private ProgramRepository repo;
   private VersionRepository versionRepo;

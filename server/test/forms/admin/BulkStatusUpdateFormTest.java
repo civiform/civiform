@@ -13,7 +13,7 @@ import play.data.FormFactory;
 import play.mvc.Http;
 import repository.ResetPostgres;
 
-public class BulkStatusUpdateFormTest extends ResetPostgres {
+public final class BulkStatusUpdateFormTest extends ResetPostgres {
 
   private FormFactory formFactory;
 

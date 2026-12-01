@@ -19,7 +19,7 @@ import services.question.types.DateQuestionDefinition.DateValidationOption.DateT
 import services.question.types.DateQuestionDefinition.DateValidationPredicates;
 
 @RunWith(JUnitParamsRunner.class)
-public class DateQuestionDefinitionTest {
+public final class DateQuestionDefinitionTest {
   private static final DateValidationOption ANY_DATE =
       DateValidationOption.builder().setDateType(DateType.ANY).build();
   private static final DateValidationOption APPLICATION_DATE =

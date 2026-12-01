@@ -38,7 +38,7 @@ import services.statuses.StatusDefinitions;
 import support.ProgramBuilder;
 import views.admin.migration.AdminProgramImportForm;
 
-public class AdminImportControllerTest extends WithMockedProfiles {
+public final class AdminImportControllerTest extends WithMockedProfiles {
   private static final String CREATE_DUPLICATE = "CREATE_DUPLICATE";
   private static final String OVERWRITE_EXISTING = "OVERWRITE_EXISTING";
   private AdminImportController controller;

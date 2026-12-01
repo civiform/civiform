@@ -20,7 +20,7 @@ import repository.ResetPostgres;
 import services.program.ProgramType;
 import services.settings.SettingsManifest;
 
-public class ProgramFormBuilderTest extends ResetPostgres {
+public final class ProgramFormBuilderTest extends ResetPostgres {
   private ProgramFormBuilder formBuilder;
   private Config config;
 

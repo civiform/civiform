@@ -47,7 +47,7 @@ import support.ProgramBuilder;
 import support.SqlStatementCounter.SqlCounts;
 
 @RunWith(JUnitParamsRunner.class)
-public class VersionRepositoryTest extends ResetPostgres {
+public final class VersionRepositoryTest extends ResetPostgres {
   private VersionRepository versionRepository;
   private SyncCacheApi questionsByVersionCache;
   private SyncCacheApi programsByVersionCache;

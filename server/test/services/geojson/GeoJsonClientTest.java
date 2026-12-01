@@ -22,7 +22,7 @@ import play.test.WithApplication;
 import repository.GeoJsonDataRepository;
 
 @RunWith(JUnitParamsRunner.class)
-public class GeoJsonClientTest extends WithApplication {
+public final class GeoJsonClientTest extends WithApplication {
   private WSResponse wsResponse;
   private GeoJsonClient geoJsonClient;
 

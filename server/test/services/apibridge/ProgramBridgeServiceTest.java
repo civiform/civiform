@@ -15,7 +15,7 @@ import services.question.exceptions.UnsupportedQuestionTypeException;
 import services.question.types.QuestionDefinition;
 import support.ProgramBuilder;
 
-public class ProgramBridgeServiceTest extends ResetPostgres {
+public final class ProgramBridgeServiceTest extends ResetPostgres {
   private ProgramBridgeService programBridgeService;
 
   @Before

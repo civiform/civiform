@@ -33,7 +33,7 @@ import services.cloud.BucketType;
 import services.cloud.PublicFileNameFormatter;
 import services.cloud.StorageServiceName;
 
-public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres {
+public final class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres {
   private static final String MULTIPART_BOUNDARY = "boundary";
   private static final long QUESTION_ID = 7L;
 

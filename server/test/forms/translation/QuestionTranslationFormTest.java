@@ -11,9 +11,9 @@ import services.question.types.QuestionDefinitionConfig;
 import services.question.types.TextQuestionDefinition;
 import support.TestQuestionBank;
 
-public class QuestionTranslationFormTest {
+public final class QuestionTranslationFormTest {
 
-  private static class QuestionTranslationFormImpl extends QuestionTranslationForm {}
+  private static final class QuestionTranslationFormImpl extends QuestionTranslationForm {}
 
   private final TestQuestionBank questionBank = new TestQuestionBank(false);
 

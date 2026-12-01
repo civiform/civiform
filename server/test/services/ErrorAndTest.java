@@ -6,7 +6,7 @@ import static org.assertj.core.api.AssertionsForClassTypes.catchThrowable;
 import com.google.common.collect.ImmutableSet;
 import org.junit.Test;
 
-public class ErrorAndTest {
+public final class ErrorAndTest {
   @Test
   public void canBeCreatedWithResultAndErrors() {
     ErrorAnd<String, String> errorAndResult =

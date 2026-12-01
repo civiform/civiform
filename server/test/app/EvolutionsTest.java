@@ -26,7 +26,7 @@ import play.test.WithApplication;
  * <p>Bad downs will cause the test to fail only for revisions over 78.sql due to a number of poorly
  * written downs
  */
-public class EvolutionsTest extends WithApplication {
+public final class EvolutionsTest extends WithApplication {
 
   private static final String tempDatabaseName = "evolutionsdb";
   private Config config;

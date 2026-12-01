@@ -19,7 +19,7 @@ import services.BundledAssetsFinder;
 import services.DeploymentType;
 import services.settings.SettingsManifest;
 
-public class BaseHtmlLayoutTest extends ResetPostgres {
+public final class BaseHtmlLayoutTest extends ResetPostgres {
 
   private static final ImmutableMap<String, String> DEFAULT_CONFIG =
       ImmutableMap.of(

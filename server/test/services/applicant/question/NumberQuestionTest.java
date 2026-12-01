@@ -24,7 +24,7 @@ import services.question.types.NumberQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
 @RunWith(JUnitParamsRunner.class)
-public class NumberQuestionTest extends ResetPostgres {
+public final class NumberQuestionTest extends ResetPostgres {
 
   private static final NumberQuestionDefinition numberQuestionDefinition =
       new NumberQuestionDefinition(

@@ -24,7 +24,7 @@ import services.cloud.PublicFileNameFormatter;
 import services.question.QuestionService;
 import services.question.types.QuestionDefinition;
 
-public class QuestionPreviewControllerTest extends WithMockedProfiles {
+public final class QuestionPreviewControllerTest extends WithMockedProfiles {
   private QuestionPreviewController controller;
   private QuestionService questionService;
   private VersionRepository versionRepository;

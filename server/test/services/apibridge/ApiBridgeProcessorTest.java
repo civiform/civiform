@@ -30,7 +30,7 @@ import services.applicant.ApplicantData;
 import services.applicant.question.Scalar;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApiBridgeProcessorTest extends ResetPostgres {
+public final class ApiBridgeProcessorTest extends ResetPostgres {
   private static final String BASE_URL = "http://mock-web-services:8000/api-bridge";
 
   @Mock private ApiBridgeService apiBridgeService;
@@ -1035,19 +1035,19 @@ public class ApiBridgeProcessorTest extends ResetPostgres {
         .hasMessageContaining("Response payload does not match schema");
   }
 
-  private static class SampleBridgeAdminName {
+  private static final class SampleBridgeAdminName {
     static String AccountValidation = "account-validation-service";
     static String CreditCheck = "credit-check-service";
     static String IncomeVerification = "income-verification-service";
   }
 
-  private static class SampleBridgeUrl {
+  private static final class SampleBridgeUrl {
     static String Success = "/bridge/success";
     static String CreditCheck = "/bridge/credit-check";
     static String IncomeVerification = "/bridge/income-verification";
   }
 
-  private static class SampleExternalName {
+  private static final class SampleExternalName {
     static String ZipCodeName = "zipCode";
     static String IsValidName = "isValid";
     static String AccountNumberName = "accountNumber";
@@ -1061,7 +1061,7 @@ public class ApiBridgeProcessorTest extends ResetPostgres {
     static String VerifiedIncomeName = "verifiedIncome";
   }
 
-  private static class SampleQuestionName {
+  private static final class SampleQuestionName {
     static String TextPath = "text-question";
     static String AddressName = "address-question";
     static String AccountNumberName = "account-number-question";
@@ -1076,7 +1076,7 @@ public class ApiBridgeProcessorTest extends ResetPostgres {
     static String VerifiedIncomeName = "verified-income-question";
   }
 
-  private static class SamplePath {
+  private static final class SamplePath {
     static Path TextPath = Path.create("applicant.%s.text".formatted(SampleQuestionName.TextPath));
     static Path AddressZipPath =
         Path.create("applicant.%s.zip".formatted(SampleQuestionName.AddressName));

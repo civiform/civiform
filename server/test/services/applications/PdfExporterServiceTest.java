@@ -19,7 +19,7 @@ import org.junit.Test;
 import services.export.AbstractExporterTest;
 import services.export.PdfExporter;
 
-public class PdfExporterServiceTest extends AbstractExporterTest {
+public final class PdfExporterServiceTest extends AbstractExporterTest {
 
   @Before
   public void createTestData() throws Exception {

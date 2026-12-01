@@ -14,7 +14,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * test/resources/thymeleaf/admin/questions/legacyQuestionFragments/}: it declares the fragment
  * call, the context/messages it needs, and the markup the fragment is expected to produce.
  */
-public class LegacyQuestionFragmentsTest {
+public final class LegacyQuestionFragmentsTest {
 
   private static final String DIR = "admin/questions/legacyQuestionFragments/";
 

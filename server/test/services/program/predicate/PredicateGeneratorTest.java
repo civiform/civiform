@@ -23,7 +23,7 @@ import support.ProgramBuilder;
 import support.TestQuestionBank;
 
 @RunWith(JUnitParamsRunner.class)
-public class PredicateGeneratorTest extends ResetPostgres {
+public final class PredicateGeneratorTest extends ResetPostgres {
   private FormFactory formFactory;
   private PredicateGenerator predicateGenerator;
   private TestQuestionBank testQuestionBank = new TestQuestionBank(/* canSave= */ false);

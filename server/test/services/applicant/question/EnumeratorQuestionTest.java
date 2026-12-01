@@ -31,7 +31,7 @@ import services.question.types.QuestionType;
 import support.TestQuestionBank;
 
 @RunWith(JUnitParamsRunner.class)
-public class EnumeratorQuestionTest extends ResetPostgres {
+public final class EnumeratorQuestionTest extends ResetPostgres {
   private static final EnumeratorQuestionDefinition enumeratorQuestionDefinition =
       new EnumeratorQuestionDefinition(
           QuestionDefinitionConfig.builder()

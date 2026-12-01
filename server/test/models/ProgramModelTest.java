@@ -35,7 +35,7 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionBuilder;
 import services.question.types.QuestionType;
 
-public class ProgramModelTest extends ResetPostgres {
+public final class ProgramModelTest extends ResetPostgres {
 
   private ProgramRepository repo;
   private Long uniqueProgramId;

@@ -26,7 +26,7 @@ import support.ProgramBuilder;
 import views.admin.docs.ApiDocsPageView;
 import views.shared.LayoutDeps;
 
-public class ApiDocsControllerTest extends ResetPostgres {
+public final class ApiDocsControllerTest extends ResetPostgres {
 
   private static final String PROGRAM_OR_VERSION_NOT_FOUND_ERROR = "No programs found";
 

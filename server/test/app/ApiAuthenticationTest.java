@@ -18,7 +18,7 @@ import repository.ResetPostgres;
  * Test for asserting path-based authentication logic as specified by pac4j.security.rules value in
  * application.conf
  */
-public class ApiAuthenticationTest extends ResetPostgres {
+public final class ApiAuthenticationTest extends ResetPostgres {
   private static final String keyId = "keyId";
   private static final String secret = "secret";
   public static final String API_CHECK_URL =

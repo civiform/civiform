@@ -25,7 +25,7 @@ import repository.ResetPostgres;
 import repository.StoredFileRepository;
 import support.CfTestHelpers;
 
-public class GenericOidcProfileCreatorTest extends ResetPostgres {
+public final class GenericOidcProfileCreatorTest extends ResetPostgres {
   private GenericOidcProfileCreator genericOidcProfileCreator;
   private ProfileFactory profileFactory;
 
