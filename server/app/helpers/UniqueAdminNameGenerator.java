@@ -82,15 +82,15 @@ public final class UniqueAdminNameGenerator {
    * <p>Any copy suffix on {@code originalName} is removed first, then the first name in the
    * sequence that isn't already a question's admin name is chosen. So the result depends on which
    * copies exist, not on the name being copied. For example, if "sample question - copy" and
-   * "sample question - copy two" are saved in the db, copying "sample
-   * question" or "sample question - copy ten" generates "sample question - copy three".
+   * "sample question - copy two" are saved in the db, copying "sample question" or "sample question
+   * - copy ten" generates "sample question - copy three".
    *
    * <p>The count is spelled out in words because question admin id keys drop digits (see {@link
    * QuestionDefinition#getQuestionNameKey()}), so "copy 2" and "copy 3" would share a key.
    *
-   * <p>A previous version of this used the suffix scheme "-_- a" but that
-   * was deemed not human-readable as the value became more visible to admins
-   * such as in the enumerator list set flow which makes copies; so we switched to this format.
+   * <p>A previous version of this used the suffix scheme "-_- a" but that was deemed not
+   * human-readable as the value became more visible to admins such as in the enumerator list set
+   * flow which makes copies; so we switched to this format.
    *
    * <p>Note: always generates a new name. Callers should ensure that the {@code originalName}
    * already exists before calling this method.
@@ -134,8 +134,8 @@ public final class UniqueAdminNameGenerator {
   }
 
   /**
-   * The first copy is "{base} - copy"; later ones are "{base} - copy two", "
-   * {base} - copy three", etc.
+   * The first copy is "{base} - copy"; later ones are "{base} - copy two", " {base} - copy three",
+   * etc.
    */
   private static String formatCopyName(String base, int copyNumber) {
     return copyNumber == 1
