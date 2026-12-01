@@ -910,7 +910,7 @@ validation.fileTooLarge=Le fichier est trop volumineux. Veuillez en choisir un d
 # Error shown when an applicant uploads more files than the maximum allowed.
 validation.fileLimitReached=Impossible de télécharger le fichier. Vous avez atteint le nombre maximal de fichiers.
 # Shown when an HTMX file upload request fails (any non-success response).
-validation.fileUploadRequestFailed=Impossible d''importer votre fichier. Veuillez réessayer.
+validation.fileUploadRequestFailed=We couldn''t upload your file. Please try again.
 # Text shown on a tag while a file is uploading.
 label.uploading=Importation
 # Label applied to a list of uploaded files
