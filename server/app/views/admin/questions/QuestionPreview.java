@@ -36,7 +36,7 @@ import views.questiontypes.ApplicantQuestionRendererParams.ErrorDisplayMode;
 
 public class QuestionPreview extends ApplicantBaseView {
 
-  private final ApplicantStorageClient applicantStorageClient;
+  private final int maxFileSizeMb;
 
   @Inject
   QuestionPreview(
@@ -58,7 +58,7 @@ public class QuestionPreview extends ApplicantBaseView {
         languageUtils,
         deploymentType,
         clock);
-    this.applicantStorageClient = checkNotNull(applicantStorageClient);
+    this.maxFileSizeMb = checkNotNull(applicantStorageClient).getFileLimitMb();
   }
 
   public String render(Params params) {
@@ -102,7 +102,7 @@ public class QuestionPreview extends ApplicantBaseView {
     context.setVariable(
         "isNameSuffixEnabled", settingsManifest.getNameSuffixDropdownEnabled(params.request()));
     context.setVariable("nameSuffixOptions", ApplicantModel.Suffix.values());
-    context.setVariable("maxFileSizeMb", applicantStorageClient.getFileLimitMb());
+    context.setVariable("maxFileSizeMb", maxFileSizeMb);
     context.setVariable(
         "fileUploadAllowedFileTypeSpecifiers",
         settingsManifest.getFileUploadAllowedFileTypeSpecifiers().orElse("image/*,.pdf"));

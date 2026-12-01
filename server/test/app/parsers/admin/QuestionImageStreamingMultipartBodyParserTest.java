@@ -103,11 +103,10 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
   private static final String UPLOAD_URI =
       String.format("/admin/questions/%d/hx/image/upload", QUESTION_ID);
 
-  // A PNG header padded to 1.5 MB, between the old hardcoded 1 MB limit and a 2 MB limit.
   private static final byte[] ONE_AND_A_HALF_MB_PNG =
       java.util.Arrays.copyOf(PNG_HEADER, 3 * 512 * 1024);
 
-  private QuestionImageStreamingMultipartBodyParser parser;
+  private QuestionImageStreamingMultipartBodyParser parserWith1MbLimit;
   private Materializer materializer;
   private ErrorHandler errorHandler;
   private MultipartUploadSinks sinks;
@@ -131,7 +130,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
                                         .setStorageServiceName(StorageServiceName.S3)
                                         .build())));
 
-    parser = newParser(/* fileLimitMb= */ 1);
+    parserWith1MbLimit = newParser(/* fileLimitMb= */ 1);
   }
 
   private QuestionImageStreamingMultipartBodyParser newParser(int fileLimitMb) {
@@ -147,17 +146,16 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
 
   @Test
   public void streamingUpload_fileUnderPublicStorageLimit_isAccepted() {
-    QuestionImageStreamingMultipartBodyParser parserWithTwoMbLimit =
-        newParser(/* fileLimitMb= */ 2);
+    QuestionImageStreamingMultipartBodyParser parserWith2MbLimit = newParser(/* fileLimitMb= */ 2);
 
-    var result = upload(parserWithTwoMbLimit, ONE_AND_A_HALF_MB_PNG);
+    var result = upload(parserWith2MbLimit, ONE_AND_A_HALF_MB_PNG);
 
     assertThat(result.right.isPresent()).isTrue();
   }
 
   @Test
   public void streamingUpload_fileOverPublicStorageLimit_isRejected() {
-    var result = upload(parser, ONE_AND_A_HALF_MB_PNG);
+    var result = upload(parserWith1MbLimit, ONE_AND_A_HALF_MB_PNG);
 
     assertThat(result.left.isPresent()).isTrue();
     assertThat(result.left.get().status()).isEqualTo(Http.Status.REQUEST_ENTITY_TOO_LARGE);
@@ -192,7 +190,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
     Source<ByteString, ?> source = createMultipartRequestBody("hello.png", "image/png", PNG_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
     Http.MultipartFormData<String> body = stage.toCompletableFuture().join().right.get();
 
     Http.MultipartFormData.FilePart<String> filePart = body.getFile("questionImage");
@@ -230,7 +228,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
         createMultipartRequestBody("sample.jpg", "image/jpeg", JPEG_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
     Http.MultipartFormData<String> body = stage.toCompletableFuture().join().right.get();
 
     Http.MultipartFormData.FilePart<String> filePart = body.getFile("questionImage");
@@ -267,7 +265,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
     Source<ByteString, ?> source = createMultipartRequestBody("test.png", "image/png", PNG_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
     Http.MultipartFormData<String> body = stage.toCompletableFuture().join().right.get();
 
     Http.MultipartFormData.FilePart<String> filePart = body.getFile("questionImage");
@@ -287,7 +285,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
             .build();
 
     IllegalStateException exception =
-        assertThrows(IllegalStateException.class, () -> parser.apply(request));
+        assertThrows(IllegalStateException.class, () -> parserWith1MbLimit.apply(request));
     assertThat(exception)
         .hasMessageContaining("Request path does not match expected question image upload pattern");
   }
@@ -305,7 +303,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
         createMultipartRequestBody("doc.pdf", "application/pdf", PDF_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
 
     assertThatThrownBy(() -> stage.toCompletableFuture().join())
         .hasCauseInstanceOf(FileUploadTypeException.class)
@@ -359,7 +357,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
         createMultipartRequestBody("pdf-renamed.png", "image/png", PDF_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
 
     assertThatThrownBy(() -> stage.toCompletableFuture().join())
         .hasCauseInstanceOf(FileUploadTypeException.class)
@@ -394,7 +392,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
     Source<ByteString, ?> source = createMultipartRequestBody("hello.png", "image/png", PNG_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
 
     assertThatThrownBy(() -> stage.toCompletableFuture().join())
         .hasMessageContaining("Access denied to S3 bucket");
@@ -426,7 +424,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
     Source<ByteString, ?> source = createMultipartRequestBody("hello.png", "image/png", PNG_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
 
     assertThatThrownBy(() -> stage.toCompletableFuture().join())
         .hasMessageContaining("NOT_IMPLEMENTED");
@@ -447,7 +445,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
         createMultipartRequestBody("photo.png", "text/plain", PNG_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
     Http.MultipartFormData<String> body = stage.toCompletableFuture().join().right.get();
 
     Http.MultipartFormData.FilePart<String> filePart = body.getFile("questionImage");

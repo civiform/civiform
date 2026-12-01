@@ -58,7 +58,7 @@ public class ApplicantStreamingMultipartBodyParserTest extends ResetPostgres {
     0x31
   };
 
-  private ApplicantStreamingMultipartBodyParser parser;
+  private ApplicantStreamingMultipartBodyParser parserWith100MbLimit;
   private Materializer materializer;
   private DefaultHttpErrorHandler errorHandler;
   private MultipartUploadSinks sinks;
@@ -92,7 +92,7 @@ public class ApplicantStreamingMultipartBodyParserTest extends ResetPostgres {
     when(profileUtils.optionalCurrentUserProfile(any(Http.RequestHeader.class)))
         .thenReturn(Optional.of(profile));
 
-    parser = newParser(/* fileLimitMb= */ 100);
+    parserWith100MbLimit = newParser(/* fileLimitMb= */ 100);
   }
 
   private ApplicantStreamingMultipartBodyParser newParser(int fileLimitMb) {
@@ -110,7 +110,7 @@ public class ApplicantStreamingMultipartBodyParserTest extends ResetPostgres {
 
   @Test
   public void streamingUpload_fileOverApplicantStorageLimit_isRejected() {
-    ApplicantStreamingMultipartBodyParser parserWithOneMbLimit = newParser(/* fileLimitMb= */ 1);
+    ApplicantStreamingMultipartBodyParser parserWith1MbLimit = newParser(/* fileLimitMb= */ 1);
     Http.RequestHeader request =
         fakeRequest()
             .method("POST")
@@ -119,11 +119,10 @@ public class ApplicantStreamingMultipartBodyParserTest extends ResetPostgres {
                     "/programs/%d/blocks/%s/hx/selectFileForUpload", PROGRAM_ID, BLOCK_ID))
             .header("Content-Type", "multipart/form-data; boundary=" + MULTIPART_BOUNDARY)
             .build();
-    // A PDF header padded to 1.5 MB: over a 1 MB limit, well under the old hardcoded 100 MB.
     byte[] content = java.util.Arrays.copyOf(PDF_HEADER, 3 * 512 * 1024);
 
     var result =
-        parserWithOneMbLimit
+        parserWith1MbLimit
             .apply(request)
             .run(createMultipartRequestBody("big.pdf", content), materializer)
             .toCompletableFuture()
@@ -152,7 +151,7 @@ public class ApplicantStreamingMultipartBodyParserTest extends ResetPostgres {
     Source<ByteString, ?> source = createMultipartRequestBody("hello.pdf", PDF_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith100MbLimit.apply(request).run(source, materializer);
     Http.MultipartFormData<String> body = stage.toCompletableFuture().join().right.get();
 
     Http.MultipartFormData.FilePart<String> filePart = body.getFile("file");
@@ -176,7 +175,7 @@ public class ApplicantStreamingMultipartBodyParserTest extends ResetPostgres {
     Source<ByteString, ?> source = createMultipartRequestBody("hello.pdf", PDF_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith100MbLimit.apply(request).run(source, materializer);
     Http.MultipartFormData<String> body = stage.toCompletableFuture().join().right.get();
 
     Http.MultipartFormData.FilePart<String> filePart = body.getFile("file");

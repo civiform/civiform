@@ -25,6 +25,7 @@ import views.admin.programs.ProgramImageView;
 /** Checks the upload size hint on the program image page, which needs a signed-in admin. */
 public class AdminProgramImageControllerHintTest extends WithMockedProfiles {
 
+  private final FakePublicStorageClient publicStorageClient = new FakePublicStorageClient();
   private AdminProgramImageController controller;
 
   @Before
@@ -33,7 +34,7 @@ public class AdminProgramImageControllerHintTest extends WithMockedProfiles {
     createGlobalAdminWithMockedProfile();
     controller =
         new AdminProgramImageController(
-            new FakePublicStorageClient(),
+            publicStorageClient,
             instanceOf(ProgramService.class),
             instanceOf(ProgramImageView.class),
             instanceOf(ProgramImagePageView.class),
@@ -59,7 +60,12 @@ public class AdminProgramImageControllerHintTest extends WithMockedProfiles {
             program.id,
             ProgramEditStatus.CREATION.name());
 
-    // FakePublicStorageClient has a 6 MB limit.
-    assertThat(contentAsString(result)).contains("The maximum size for image upload is 6MB.");
+    // The fake's limit must differ from the 1 MB default, or this test can't tell them apart.
+    assertThat(publicStorageClient.getFileLimitMb()).isNotEqualTo(1);
+    assertThat(contentAsString(result))
+        .contains(
+            String.format(
+                "The maximum size for image upload is %dMB.",
+                publicStorageClient.getFileLimitMb()));
   }
 }

@@ -15,19 +15,19 @@ import views.shared.LayoutDeps;
 public final class QuestionFormPageView
     extends LegacyTailwindLayoutBaseView<QuestionFormPageViewModel> {
 
-  private final PublicStorageClient publicStorageClient;
+  private final int questionImageMaxFileSizeMb;
 
   @Inject
   public QuestionFormPageView(LayoutDeps layoutDeps, PublicStorageClient publicStorageClient) {
     super(layoutDeps);
-    this.publicStorageClient = checkNotNull(publicStorageClient);
+    this.questionImageMaxFileSizeMb = checkNotNull(publicStorageClient).getFileLimitMb();
   }
 
   @Override
   protected void customizeContext(
       Http.Request request, ThymeleafModule.PlayThymeleafContext context) {
     super.customizeContext(request, context);
-    context.setVariable("questionImageMaxFileSizeMb", publicStorageClient.getFileLimitMb());
+    context.setVariable("questionImageMaxFileSizeMb", questionImageMaxFileSizeMb);
   }
 
   @Override

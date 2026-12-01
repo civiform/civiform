@@ -56,11 +56,10 @@ public class ProgramImageStreamingMultipartBodyParserTest extends ResetPostgres 
   private static final String UPLOAD_URI =
       String.format("/admin/programs/%d/image/upload/%s", PROGRAM_ID, EDIT_STATUS);
 
-  // A PNG header padded to 1.5 MB, between the old hardcoded 1 MB limit and a 2 MB limit.
   private static final byte[] ONE_AND_A_HALF_MB_PNG =
       java.util.Arrays.copyOf(PNG_HEADER, 3 * 512 * 1024);
 
-  private ProgramImageStreamingMultipartBodyParser parser;
+  private ProgramImageStreamingMultipartBodyParser parserWith1MbLimit;
   private Materializer materializer;
   private DefaultHttpErrorHandler errorHandler;
   private MultipartUploadSinks sinks;
@@ -84,7 +83,7 @@ public class ProgramImageStreamingMultipartBodyParserTest extends ResetPostgres 
                                         .setStorageServiceName(StorageServiceName.S3)
                                         .build())));
 
-    parser = newParser(/* fileLimitMb= */ 1);
+    parserWith1MbLimit = newParser(/* fileLimitMb= */ 1);
   }
 
   private ProgramImageStreamingMultipartBodyParser newParser(int fileLimitMb) {
@@ -100,16 +99,16 @@ public class ProgramImageStreamingMultipartBodyParserTest extends ResetPostgres 
 
   @Test
   public void streamingUpload_fileUnderPublicStorageLimit_isAccepted() {
-    ProgramImageStreamingMultipartBodyParser parserWithTwoMbLimit = newParser(/* fileLimitMb= */ 2);
+    ProgramImageStreamingMultipartBodyParser parserWith2MbLimit = newParser(/* fileLimitMb= */ 2);
 
-    var result = upload(parserWithTwoMbLimit, ONE_AND_A_HALF_MB_PNG);
+    var result = upload(parserWith2MbLimit, ONE_AND_A_HALF_MB_PNG);
 
     assertThat(result.right.isPresent()).isTrue();
   }
 
   @Test
   public void streamingUpload_fileOverPublicStorageLimit_isRejected() {
-    var result = upload(parser, ONE_AND_A_HALF_MB_PNG);
+    var result = upload(parserWith1MbLimit, ONE_AND_A_HALF_MB_PNG);
 
     assertThat(result.left.isPresent()).isTrue();
     assertThat(result.left.get().status()).isEqualTo(Http.Status.REQUEST_ENTITY_TOO_LARGE);
@@ -142,7 +141,7 @@ public class ProgramImageStreamingMultipartBodyParserTest extends ResetPostgres 
     Source<ByteString, ?> source = createMultipartRequestBody("hello.png", PNG_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
     Http.MultipartFormData<String> body = stage.toCompletableFuture().join().right.get();
 
     Http.MultipartFormData.FilePart<String> filePart = body.getFile("file");
