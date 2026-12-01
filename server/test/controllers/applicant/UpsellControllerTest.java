@@ -186,6 +186,56 @@ public final class UpsellControllerTest extends WithMockedProfiles {
   }
 
   @Test
+  public void considerRegister_preScreenerMoreResourcesLinkWithMarkup_isEscaped() {
+    String body =
+        renderPreScreenerUpsell(
+            "https://x\"><base href=\"https://evil.example/\"><a x=\"",
+            "<img src=x onerror=alert(1)>");
+
+    assertThat(body).doesNotContain("<base ");
+    assertThat(body).doesNotContain("<img src=x");
+    assertThat(body).contains(">&lt;img src=x onerror=alert(1)&gt;</a");
+  }
+
+  @Test
+  public void considerRegister_preScreenerMoreResourcesLinkPlain_linksToUrl() {
+    String body = renderPreScreenerUpsell("https://example.com/help?a=1&b=2", "More help");
+
+    assertThat(body).contains("href=\"https://example.com/help?a=1&amp;b=2\"");
+    assertThat(body).contains(">More help</a");
+  }
+
+  private String renderPreScreenerUpsell(String linkHref, String linkText) {
+    ProgramDefinition programDefinition =
+        ProgramBuilder.newActivePreScreenerForm("test-program").buildDefinition();
+    ApplicantModel applicant = createApplicantWithMockedProfile();
+    ApplicationModel application =
+        resourceCreator.insertActiveApplication(applicant, programDefinition.toProgram());
+    application.setSubmitTimeForTest(FAKE_SUBMIT_TIME);
+    Request request =
+        fakeRequestBuilder()
+            .addCiviFormSetting("COMMON_INTAKE_MORE_RESOURCES_LINK_HREF", linkHref)
+            .addCiviFormSetting("COMMON_INTAKE_MORE_RESOURCES_LINK_TEXT", linkText)
+            .build();
+    when(settingsManifest.getProgramSlugUrlsEnabled(request)).thenReturn(true);
+
+    Result result =
+        subject
+            .considerRegister(
+                request,
+                Optional.of(applicant.id),
+                programDefinition.slug(),
+                application.id,
+                "someUrl",
+                application.getSubmitTime().toString())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(OK);
+    return contentAsString(result);
+  }
+
+  @Test
   // Test deprecation of Applicant ID
   public void considerRegister_ignoresProvidedApplicantId_usesApplicationApplicant() {
     ProgramDefinition programDefinition =
