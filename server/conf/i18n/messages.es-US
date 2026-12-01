@@ -910,7 +910,7 @@ validation.fileTooLarge=Tu archivo es demasiado grande. Elige un archivo de un t
 # Error shown when an applicant uploads more files than the maximum allowed.
 validation.fileLimitReached=No se pudo cargar el archivo. Se alcanzó la cantidad máxima de archivos.
 # Shown when an HTMX file upload request fails (any non-success response).
-validation.fileUploadRequestFailed=No pudimos cargar el archivo. Vuelve a intentarlo.
+validation.fileUploadRequestFailed=We couldn''t upload your file. Please try again.
 # Text shown on a tag while a file is uploading.
 label.uploading=Subiendo archivo
 # Label applied to a list of uploaded files
