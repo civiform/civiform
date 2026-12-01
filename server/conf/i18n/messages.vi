@@ -910,7 +910,7 @@ validation.fileTooLarge=Tệp của bạn quá lớn. Vui lòng chọn tệp có
 # Error shown when an applicant uploads more files than the maximum allowed.
 validation.fileLimitReached=Không thể tải tập tin lên. Đã đạt đến số lượng tập tin tối đa.
 # Shown when an HTMX file upload request fails (any non-success response).
-validation.fileUploadRequestFailed=Chúng tôi không thể tải lên tập tin của bạn. Vui lòng thử lại.
+validation.fileUploadRequestFailed=We couldn''t upload your file. Please try again.
 # Text shown on a tag while a file is uploading.
 label.uploading=Đang tải lên
 # Label applied to a list of uploaded files
