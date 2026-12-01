@@ -1,25 +1,68 @@
 <!--/*
   A single translatable field, paired with the default (English) text so admins
   can see what they are translating.
+
+  The field is built by hand instead of with cf:input, which does not escape
+  the value attribute. The value is admin-entered translation text.
 */-->
 <!--/*@thymesVar id="field" type="views.admin.questions.QuestionTranslationPageViewModel.TranslationField"*/-->
-<div th:fragment="translationField(field)" class="grid gap-6 grid-cols-2">
-  <!--/* th:replace has to sit on an element nested inside the conditional:
-         fragment inclusion is evaluated before th:if/th:unless, so combining
-         them on one element would include both fragments. */-->
-  <th:block th:if="${field.textarea}">
+<div th:fragment="translationField(field)" class="grid-row grid-gap-3">
+  <div class="grid-col-6">
+    <div class="usa-form-group spacing-05">
+      <label
+        class="usa-label"
+        th:for="${field.id}"
+        th:text="${field.label}"
+      ></label>
+      <th:block th:if="${field.textarea}">
+        <textarea
+          class="usa-textarea maxw-full"
+          maxlength="10000"
+          th:id="${field.id}"
+          th:name="${field.name}"
+          th:text="${field.value}"
+        ></textarea>
+        <div
+          th:if="${field.markdown}"
+          class="usa-hint display-flex flex-align-center"
+        >
+          <svg
+            th:replace="~{admin/shared/LegacySvgFragments :: iconMarkdownUswds('usa-icon usa-icon--size-3 margin-right-05')}"
+          ></svg>
+          <span
+            >Markdown is supported,
+            <a
+              href="https://docs.civiform.us/user-manual/civiform-admin-guide/using-markdown"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="usa-link usa-link--external"
+              >see how it works</a
+            ></span
+          >
+        </div>
+      </th:block>
+      <input
+        th:unless="${field.textarea}"
+        type="text"
+        class="usa-input maxw-full"
+        maxlength="10000"
+        th:id="${field.id}"
+        th:name="${field.name}"
+        th:value="${field.value}"
+      />
+    </div>
+  </div>
+  <!--/* Stretches the English text box to the full height of the field
+         column, from the label down to the markdown hint. */-->
+  <div class="grid-col-6 display-flex flex-column">
     <div
-      th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField(${field.id}, ${field.name}, ${field.label}, ${field.value}, false, false, ${field.markdown}, true, 'mb-2')}"
-    ></div>
-  </th:block>
-  <th:block th:unless="${field.textarea}">
-    <div
-      th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${field.id}, ${field.name}, ${field.label}, ${field.value}, false, false, '10000', 'mb-2')}"
-    ></div>
-  </th:block>
-  <div class="px-2 py-1 text-sm bg-gray-100">
-    <p class="font-medium">English text:</p>
-    <!--/* Markdown-rendered and sanitized by the mapper. */-->
-    <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
+      class="flex-fill spacing-05 padding-x-1 padding-y-05 bg-base-lightest font-sans-2xs"
+    >
+      <div class="text-semibold">English text:</div>
+      <!--/* Markdown-rendered and sanitized by the mapper. spacing-0 drops
+           the top margin on the rendered <p> so the text sits right under
+           the "English text:" label. */-->
+      <div class="spacing-0" th:utext="${field.defaultTextHtml}"></div>
+    </div>
   </div>
 </div>
