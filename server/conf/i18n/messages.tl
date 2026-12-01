@@ -588,6 +588,8 @@ title.adminProgramImage=Pag-upload ng larawan
 link.adminProgramImage.back=Bumalik
 # Hint under the file input about maximum upload size for a program summary image.
 content.adminProgramImage.hintMaxSize=Ang pinakamalaking laki para sa pag-upload ng larawan ay 1MB.
+# Hint under the file input about maximum upload size for a program summary image. {0} is the maximum size in megabytes.
+content.adminProgramImage.hintMaxSize.v2=The maximum size for image upload is {0}MB.
 # Hint explaining automatic 16x9 cropping and that the preview reflects saved images.
 content.adminProgramImage.hintCrop=Ang larawan ay awtomatikong iko-crop sa 16x9. Ipinapakita ng preview ng card ng programa sa kanan ang naka-save na larawan.
 # Label for the field where the admin enters alt text for the program summary image.
