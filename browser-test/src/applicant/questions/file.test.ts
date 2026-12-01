@@ -498,6 +498,7 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
           'first.pdf',
         )
         await page.unroute('**/hx/selectFileForUpload')
+        await waitForHtmxReady(page)
       })
 
       await test.step('A failed upload in one question does not stop another question uploading', async () => {
