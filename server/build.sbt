@@ -29,7 +29,7 @@ lazy val root = (project in file("."))
       javaJdbc,
       javaWs,
       // Collections
-      "com.google.guava" % "guava" % "33.7.2-jre",
+      "com.google.guava" % "guava" % "33.8.0-jre",
       "com.google.auto" % "auto-common" % "1.2.2",
 
       // JSON libraries
