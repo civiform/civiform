@@ -107,6 +107,9 @@ input.singleFileUploadHint=Select a file
 input.multipleFileUploadHint=Select one or more files (maximum of {0})
 # Hint placed above file inputs which accept any number of files.
 input.unlimitedFileUploadHint=Select one or more files
+# Hint placed above a file input, after the hint about how many files can be selected, giving the largest size each
+# file can be. {0} contains a number representing the maximum file size in megabytes, for example 100.
+input.fileUploadMaxSizeHint=Each file must be less than {0} MB.
 # Screen reader text for the file input when exactly 1 file has already been uploaded.
 # Screen readers announce this when focusing the input, instead of the browser-native "No file selected" text.
 input.filesAlreadyUploadedAriaLabel.singular=1 file already uploaded. Select a file to upload more.

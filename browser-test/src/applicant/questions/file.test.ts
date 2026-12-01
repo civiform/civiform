@@ -154,6 +154,12 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
     }) => {
       await applicantQuestions.applyProgram(programName)
 
+      await test.step('Shows the maximum file size in the hint', async () => {
+        await expect(
+          page.getByText('Each file must be less than 100 MB.'),
+        ).toBeVisible()
+      })
+
       await test.step('Shows error when file size is too large', async () => {
         await applicantQuestions.answerFileUploadQuestionWithMbSize(101)
 
