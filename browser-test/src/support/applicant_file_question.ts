@@ -5,6 +5,7 @@ import {Page} from '@playwright/test'
 export class ApplicantFileQuestion {
   private fileSelectionErrorLocator = '[data-fileupload-error="required"]'
   private fileTooLargeErrorLocator = '[data-fileupload-error="too-large"]'
+  private uploadFailedErrorLocator = '[data-fileupload-error="request-failed"]'
   private fileLimitErrorLocator = '[data-fileupload-error="file-limit-reached"]'
   private continueButtonLocator = '#fileupload-continue-button'
   private continueFormLocator = '#cf-fileupload-continue-form'
@@ -40,6 +41,14 @@ export class ApplicantFileQuestion {
 
   async expectFileTooLargeErrorHidden() {
     await expect(this.page.locator(this.fileTooLargeErrorLocator)).toBeHidden()
+  }
+
+  async expectUploadFailedErrorShown() {
+    await expect(this.page.locator(this.uploadFailedErrorLocator)).toBeVisible()
+  }
+
+  async expectUploadFailedErrorHidden() {
+    await expect(this.page.locator(this.uploadFailedErrorLocator)).toBeHidden()
   }
 
   async expectFileLimitErrorShown() {
