@@ -910,7 +910,7 @@ validation.fileTooLarge=Faylkaagu aad buu u weyn yahay. Fadlan dooro fayl ka yar
 # Error shown when an applicant uploads more files than the maximum allowed.
 validation.fileLimitReached=Lama soo galin karin faylka. Tirada faylka ugu badan ayaa la gaarey.
 # Shown when an HTMX file upload request fails (any non-success response).
-validation.fileUploadRequestFailed=Waan gelin waynay feelkaaga. Fadlan isku day markale.
+validation.fileUploadRequestFailed=We couldn''t upload your file. Please try again.
 # Text shown on a tag while a file is uploading.
 label.uploading=Gelinaya
 # Label applied to a list of uploaded files
