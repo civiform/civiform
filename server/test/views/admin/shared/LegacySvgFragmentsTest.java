@@ -65,6 +65,12 @@ public final class LegacySvgFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "iconMarkdown.thtest");
   }
 
+  /** USWDS markdown hint on the question translations page; caller passes the sizing classes. */
+  @Test
+  public void iconMarkdownUswds() {
+    ThymeleafFragmentTester.run(DIR + "iconMarkdownUswds.thtest");
+  }
+
   /** Legacy source: QuestionBank.renderFilterAndSort filter input. */
   @Test
   public void iconSearch_questionFilter() {
