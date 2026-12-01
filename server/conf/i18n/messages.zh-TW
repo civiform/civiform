@@ -588,6 +588,8 @@ title.adminProgramImage=上傳圖檔
 link.adminProgramImage.back=返回
 # Hint under the file input about maximum upload size for a program summary image.
 content.adminProgramImage.hintMaxSize=上傳圖檔大小不得超過 1MB。
+# Hint under the file input about maximum upload size for a program summary image. {0} is the maximum size in megabytes.
+content.adminProgramImage.hintMaxSize.v2=The maximum size for image upload is {0}MB.
 # Hint explaining automatic 16x9 cropping and that the preview reflects saved images.
 content.adminProgramImage.hintCrop=圖檔會自動裁切為 16x9 大小。您可以在右方的預覽計畫卡片檢視儲存的圖檔。
 # Label for the field where the admin enters alt text for the program summary image.
