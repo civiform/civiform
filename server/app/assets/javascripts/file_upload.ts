@@ -35,23 +35,6 @@ export const init = () => {
     }
   })
 
-  // htmx adds every field of the enclosing form to a non-GET request, so with more than one
-  // file upload question on a screen each request would carry every question's file and the
-  // server would handle the first one. Send only the file chosen in the question that triggered
-  // the request.
-  document.body.addEventListener('htmx:configRequest', (event) => {
-    const fileInput = event.detail.elt
-    if (!isCfFileUploadInput(fileInput)) {
-      return
-    }
-
-    const formData = event.detail.formData
-    formData.delete(fileInput.name)
-    for (const file of Array.from(fileInput.files ?? [])) {
-      formData.append(fileInput.name, file)
-    }
-  })
-
   document.body.addEventListener('htmx:beforeRequest', (event) => {
     const fileInput = event.detail.elt
     if (!isCfFileUploadInput(fileInput)) {
