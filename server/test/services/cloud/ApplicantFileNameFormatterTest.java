@@ -12,7 +12,20 @@ public class ApplicantFileNameFormatterTest {
 
   @Test
   public void formatFileUploadQuestionFilename() {
-    assertThat(FILE_NAME).isEqualTo("applicant-1/program-2/block-3-4/${filename}");
+    assertThat(FILE_NAME)
+        .matches(
+            "applicant-1/program-2/block-3-4/"
+                + "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                + "/\\$\\{filename\\}");
+  }
+
+  @Test
+  public void formatFileUploadQuestionFilename_sameBlock_returnsNewFolderEachTime() {
+    String secondFileName =
+        ApplicantFileNameFormatter.formatFileUploadQuestionFilename(
+            /* applicantId= */ 1L, /* programId= */ 2L, /* blockId= */ "3-4");
+
+    assertThat(secondFileName).isNotEqualTo(FILE_NAME);
   }
 
   @Test

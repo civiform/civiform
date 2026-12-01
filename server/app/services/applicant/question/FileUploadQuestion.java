@@ -274,9 +274,17 @@ public final class FileUploadQuestion extends AbstractQuestion {
     return getFileKeyValue().map(FileUploadQuestion::getFileName);
   }
 
+  // The random folder that file upload keys have under the block, ending in "/".
+  private static final Pattern UPLOAD_FOLDER_REGEX =
+      Pattern.compile("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/");
+
+  /**
+   * Returns the file name part of a file key: everything after the block, without the random upload
+   * folder if the key has one.
+   */
   public static String getFileName(String fileKey) {
     String[] parts = fileKey.split("/", 4);
-    return parts[parts.length - 1];
+    return UPLOAD_FOLDER_REGEX.matcher(parts[parts.length - 1]).replaceFirst("");
   }
 
   /**

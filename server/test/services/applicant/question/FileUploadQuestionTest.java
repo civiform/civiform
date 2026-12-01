@@ -369,4 +369,18 @@ public class FileUploadQuestionTest extends ResetPostgres {
                 ".gitignore", ImmutableList.of(".gitignore", ".gitignore-2")))
         .isEqualTo(".gitignore-3");
   }
+
+  @Test
+  public void getFileName_keyWithUploadFolder_returnsFileName() {
+    assertThat(
+            FileUploadQuestion.getFileName(
+                "applicant-1/program-2/block-3/0b6f3c3e-5a0e-4a4f-9d5e-1c2b3a4d5e6f/income.pdf"))
+        .isEqualTo("income.pdf");
+  }
+
+  @Test
+  public void getFileName_keyWithoutUploadFolder_returnsFileName() {
+    assertThat(FileUploadQuestion.getFileName("applicant-1/program-2/block-3/income.pdf"))
+        .isEqualTo("income.pdf");
+  }
 }
