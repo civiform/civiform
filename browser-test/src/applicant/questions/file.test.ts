@@ -212,6 +212,31 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       })
     })
 
+    test('a long file name with no spaces is not cut off on a narrow screen', async ({
+      page,
+      applicantQuestions,
+      applicantFileQuestion,
+    }) => {
+      const longFileName = `${'abcdefghij'.repeat(10)}.pdf`
+      await page.setViewportSize({width: 375, height: 812})
+      await applicantQuestions.applyProgram(programName)
+
+      await applicantQuestions.answerFileUploadQuestion(
+        'some file',
+        longFileName,
+      )
+      await applicantFileQuestion.expectFileNameDisplayed(longFileName)
+
+      const fileName = page
+        .getByRole('list', {name: 'Uploaded files'})
+        .locator('li span')
+        .first()
+      // A name that is cut off is wider than the box it sits in.
+      await expect
+        .poll(() => fileName.evaluate((el) => el.scrollWidth <= el.clientWidth))
+        .toBe(true)
+    })
+
     test('has no accessibility violations', async ({
       page,
       applicantQuestions,
