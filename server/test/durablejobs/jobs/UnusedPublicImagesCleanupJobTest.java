@@ -24,7 +24,7 @@ import services.question.types.StaticContentQuestionDefinition;
 import support.ProgramBuilder;
 import support.cloud.FakePublicStorageClient;
 
-public class UnusedPublicImagesCleanupJobTest extends ResetPostgres {
+public final class UnusedPublicImagesCleanupJobTest extends ResetPostgres {
   FakePublicStorageClient fakePublicStorageClient = new FakePublicStorageClient();
   ProgramRepository programRepository = instanceOf(ProgramRepository.class);
   ProgramService programService = instanceOf(ProgramService.class);

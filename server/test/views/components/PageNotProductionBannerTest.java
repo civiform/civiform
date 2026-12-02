@@ -17,7 +17,7 @@ import play.mvc.Http;
 import services.MessageKey;
 import services.settings.SettingsManifest;
 
-public class PageNotProductionBannerTest {
+public final class PageNotProductionBannerTest {
   SettingsManifest settingsManifest;
   Http.Request request;
   Messages messages;

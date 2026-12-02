@@ -14,7 +14,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * call, the context it needs, and the markup the fragment is expected to produce, derived from the
  * legacy j2html {@link ProgramApplicationView} DOM.
  */
-public class ProgramApplicationFragmentsTest {
+public final class ProgramApplicationFragmentsTest {
 
   private static final String DIR = "admin/programs/programApplicationFragments/";
 

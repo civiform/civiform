@@ -17,7 +17,7 @@ import org.junit.Before;
 import org.junit.Test;
 import services.settings.SettingsManifest;
 
-public class SessionTimeoutServiceTest {
+public final class SessionTimeoutServiceTest {
   private static final long CURRENT_TIME = 1000000000L;
   private static final int INACTIVITY_TIMEOUT_MINUTES = 30;
   private static final int MAX_SESSION_DURATION_MINUTES = 600;

@@ -14,7 +14,7 @@ import org.junit.Before;
 import org.junit.Test;
 import repository.ResetPostgres;
 
-public class FileTypeValidationTest extends ResetPostgres {
+public final class FileTypeValidationTest extends ResetPostgres {
   private static final ImmutableList<String> ALLOWED =
       FileTypeValidation.parseSpecifiers("image/*,.pdf");
 

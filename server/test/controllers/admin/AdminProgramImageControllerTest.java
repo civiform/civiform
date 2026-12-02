@@ -47,7 +47,7 @@ import views.admin.programs.ProgramImageView;
 
 @RunWith(JUnitParamsRunner.class)
 @SuppressWarnings("deprecation") // Uses legacy AdminProgramImageController.updateDescription.
-public class AdminProgramImageControllerTest extends ResetPostgres {
+public final class AdminProgramImageControllerTest extends ResetPostgres {
   private static final String VALID_FILE_KEY = "program-summary-image/program-1/myImage.png";
 
   private ProgramService programService;

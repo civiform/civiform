@@ -28,7 +28,7 @@ import services.LocalizedStrings;
 import services.program.BlockDefinition;
 import services.program.ProgramType;
 
-public class ProgramDisabledActionTest extends ResetPostgres {
+public final class ProgramDisabledActionTest extends ResetPostgres {
   private ProgramModel createProgram(DisplayMode displayMode, LifecycleStage lifecycleStage) {
     BlockDefinition emptyFirstBlock =
         BlockDefinition.builder()

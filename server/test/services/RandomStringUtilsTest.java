@@ -5,7 +5,7 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
 import org.junit.Test;
 
-public class RandomStringUtilsTest {
+public final class RandomStringUtilsTest {
   @Test
   public void randomAlphabetic_pass() {
     String actual = RandomStringUtils.randomAlphabetic(50);

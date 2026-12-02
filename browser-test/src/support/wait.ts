@@ -62,6 +62,9 @@ export const dismissModal = async (page: Page | Frame) => {
  *
  * The CSS classes in the locator are added automatically by HTMX when it beings running an action. This
  * list may not be exhaustive.
+ *
+ * @param timeout How long to wait, in milliseconds. Defaults to the expect timeout. Pass a longer
+ *     value for requests that are slow by design, such as uploading a very large file.
  */
 export const waitForHtmxReady = async (page: Page, timeout?: number) => {
   await expect(

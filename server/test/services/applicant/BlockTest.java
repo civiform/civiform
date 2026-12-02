@@ -34,7 +34,7 @@ import services.question.types.StaticContentQuestionDefinition;
 import services.question.types.TextQuestionDefinition;
 import support.TestQuestionBank;
 
-public class BlockTest {
+public final class BlockTest {
 
   private static final long UNUSED_PROGRAM_ID = 1L;
 

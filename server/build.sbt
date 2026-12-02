@@ -13,8 +13,59 @@ val heapOpts = IO
   .readLines(file(".jvmopts"))
   .filter(l => l.startsWith("-Xmx") || l.startsWith("-Xms"))
 
+val errorProneVersion = "2.53.0"
+
+// Flags errorprone needs on Java 16+ to reach javac internals. Keep in sync
+// with .sbtopts.
+val errorProneJvmFlags = Seq(
+  "--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED",
+  "--add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED",
+  "--add-exports=jdk.compiler/com.sun.tools.javac.main=ALL-UNNAMED",
+  "--add-exports=jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED",
+  "--add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED",
+  "--add-exports=jdk.compiler/com.sun.tools.javac.processing=ALL-UNNAMED",
+  "--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED",
+  "--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED",
+  "--add-opens=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED",
+  "--add-opens=jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED"
+)
+
+// Custom errorprone checks for the server. Each check is a BugChecker listed
+// in META-INF/services. See errorprone-checks/README.md.
+lazy val errorproneChecks = (project in file("errorprone-checks"))
+  .settings(
+    name := "civiform-errorprone-checks",
+    autoScalaLibrary := false,
+    crossPaths := false,
+    libraryDependencies ++= Seq(
+      "com.google.errorprone" % "error_prone_check_api" % errorProneVersion % "provided",
+      "com.google.errorprone" % "error_prone_test_helpers" % errorProneVersion % Test,
+      "junit" % "junit" % "4.13.2" % Test,
+      "com.github.sbt" % "junit-interface" % "0.13.3" % Test
+    ),
+    // javac has no --add-opens, so the checks compile with every package in
+    // errorProneJvmFlags passed as --add-exports.
+    javacOptions ++= Seq("-encoding", "UTF-8", "-Xlint:unchecked", "-Werror") ++
+      errorProneJvmFlags.map(_.replace("--add-opens=", "--add-exports=")),
+    Test / fork := true,
+    Test / javaOptions ++= errorProneJvmFlags,
+    Test / testOptions := Seq(
+      Tests.Argument(TestFrameworks.JUnit, "-a", "-v", "-q")
+    ),
+    publish / skip := true,
+    // sbt dist packages this project's jars. Skip javadoc, as root does,
+    // because javadoc rejects the javac-only flags above.
+    Compile / packageDoc / publishArtifact := false,
+    Compile / doc / sources := Seq.empty
+  )
+
 lazy val root = (project in file("."))
   .enablePlugins(PlayJava, PlayEbean, SbtWeb)
+  // Builds the custom checks first and puts them on the compile classpath,
+  // which errorProneCompilerOptions passes as the annotation processor path.
+  // "provided" keeps them out of the runtime classpath and out of sbt dist.
+  .dependsOn(errorproneChecks % "provided")
+  .aggregate(errorproneChecks)
   .settings(
     name := """civiform-server""",
     version := "0.0.1",
@@ -29,7 +80,7 @@ lazy val root = (project in file("."))
       javaJdbc,
       javaWs,
       // Collections
-      "com.google.guava" % "guava" % "33.7.2-jre",
+      "com.google.guava" % "guava" % "33.8.0-jre",
       "com.google.auto" % "auto-common" % "1.2.2",
 
       // JSON libraries
@@ -48,8 +99,8 @@ lazy val root = (project in file("."))
       "com.googlecode.owasp-java-html-sanitizer" % "owasp-java-html-sanitizer" % "20261110.1",
 
       // Amazon AWS SDK
-      "software.amazon.awssdk" % "s3" % "2.59.10",
-      "software.amazon.awssdk" % "ses" % "2.59.10",
+      "software.amazon.awssdk" % "s3" % "2.59.11",
+      "software.amazon.awssdk" % "ses" % "2.59.11",
 
       // Microsoft Azure SDK
       "com.azure" % "azure-identity" % "1.18.1",
@@ -95,13 +146,13 @@ lazy val root = (project in file("."))
       // Security libraries
       // pac4j core (https://github.com/pac4j/play-pac4j)
       "org.pac4j" %% "play-pac4j" % "13.0.3-PLAY3.0",
-      "org.pac4j" % "pac4j-core" % "6.6.1",
+      "org.pac4j" % "pac4j-core" % "6.7.0",
       // basic http authentication (for the anonymous client)
-      "org.pac4j" % "pac4j-http" % "6.6.1",
+      "org.pac4j" % "pac4j-http" % "6.7.0",
       // OIDC authentication
-      "org.pac4j" % "pac4j-oidc" % "6.6.1",
+      "org.pac4j" % "pac4j-oidc" % "6.7.0",
       // SAML authentication
-      "org.pac4j" % "pac4j-saml" % "6.6.1",
+      "org.pac4j" % "pac4j-saml" % "6.7.0",
 
       // Autovalue
       "com.google.auto.value" % "auto-value-annotations" % "1.11.1",
@@ -112,7 +163,7 @@ lazy val root = (project in file("."))
         "auto-value-shaded"
       ),
       // Errorprone
-      "com.google.errorprone" % "error_prone_core" % "2.53.0",
+      "com.google.errorprone" % "error_prone_core" % errorProneVersion,
       "org.checkerframework" % "dataflow-errorprone" % "4.4.0",
 
       // Apache libraries for export
@@ -187,25 +238,19 @@ lazy val root = (project in file("."))
         "-s",
         generateSourcePath(scalaVersion = scalaVersion.value)
       )
-
-      // Disable errorprone checking if the DISABLE_ERRORPRONE environment variable
-      // is set to true
-      val errorProneCompilerOptions =
-        Option(sys.env.getOrElse("DISABLE_ERRORPRONE", "false"))
-          .filter(_ != "true")
-          .map(_ =>
-            Seq(
-              // Turn off the AutoValueSubclassLeaked error since the generated
-              // code contains it - we can't control that.
-              "-Xplugin:ErrorProne -Xep:AutoValueSubclassLeaked:OFF -Xep:CanIgnoreReturnValueSuggester:OFF -XepDisableWarningsInGeneratedCode -Xep:WildcardImport:ERROR -Xep:CatchingUnchecked:ERROR -Xep:ThrowsUncheckedException:ERROR",
-              "--should-stop=ifError=FLOW",
-              "-Werror"
-            )
-          )
-          .getOrElse(Seq.empty)
-
-      defaultCompilerOptions ++ errorProneCompilerOptions
+      defaultCompilerOptions
     },
+    // Each configuration gets its own errorprone options so it can use its own
+    // classpath as the processor path. Scoping them to the compile task keeps
+    // Test from inheriting Compile's options.
+    Compile / compile / javacOptions ++= errorProneCompilerOptions(
+      customCheckOptions = customCheckOptions(target.value, baseDirectory.value),
+      processorPath = (Compile / dependencyClasspath).value.files
+    ),
+    Test / compile / javacOptions := (Test / javacOptions).value ++ errorProneCompilerOptions(
+      customCheckOptions = customCheckOptions(target.value, baseDirectory.value),
+      processorPath = (Test / dependencyClasspath).value.files
+    ),
 
     // Documented at https://github.com/sbt/zinc/blob/c18637c1b30f8ab7d1f702bb98301689ec75854b/internal/compiler-interface/src/main/contraband/incremental.contra
     // Recompile everything if >30% files have changed, to help avoid infinite
@@ -396,4 +441,42 @@ addCommandAlias(
 def generateSourcePath(scalaVersion: String): String = {
   val version = scalaVersion.split("\\.").take(2).mkString(".")
   s"target/scala-$version/src_managed/main"
+}
+
+// Flags for the custom checks in errorproneChecks. The checks run at their
+// @BugPattern severity, so they aren't listed here. GeneratedSourceRoot makes
+// the checks skip sources sbt generates under target/, such as Play routes.
+// ProjectBase resolves the ${BASE} placeholder in the virtual file URIs zinc
+// passes to javac. Both are URIs, so a path with spaces can't split the
+// -Xplugin argument.
+def customCheckOptions(target: File, baseDirectory: File): String =
+  Seq(
+    s"-XepOpt:CiviForm:GeneratedSourceRoot=${target.toURI}",
+    s"-XepOpt:CiviForm:ProjectBase=${baseDirectory.toURI}"
+  ).mkString(" ")
+
+// javac options that run errorprone. Errorprone loads plugin checks such as
+// errorproneChecks only from the annotation processor path. Setting
+// -processorpath stops javac from looking for processors on the classpath, so
+// pass the classpath here to keep AutoValue and Lombok working.
+//
+// Disable errorprone checking if the DISABLE_ERRORPRONE environment variable
+// is set to true.
+def errorProneCompilerOptions(
+  customCheckOptions: String,
+  processorPath: Seq[File]
+): Seq[String] = {
+  if (sys.env.getOrElse("DISABLE_ERRORPRONE", "false") == "true") {
+    Seq.empty
+  } else {
+    Seq(
+      // Turn off the AutoValueSubclassLeaked error since the generated
+      // code contains it - we can't control that.
+      s"-Xplugin:ErrorProne -Xep:AutoValueSubclassLeaked:OFF -Xep:CanIgnoreReturnValueSuggester:OFF -XepDisableWarningsInGeneratedCode -Xep:WildcardImport:ERROR -Xep:CatchingUnchecked:ERROR -Xep:ThrowsUncheckedException:ERROR $customCheckOptions",
+      "--should-stop=ifError=FLOW",
+      "-Werror",
+      "-processorpath",
+      processorPath.mkString(java.io.File.pathSeparator)
+    )
+  }
 }

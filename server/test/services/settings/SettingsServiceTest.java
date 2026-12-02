@@ -28,7 +28,7 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionType;
 import support.ProgramBuilder;
 
-public class SettingsServiceTest extends ResetPostgres {
+public final class SettingsServiceTest extends ResetPostgres {
 
   public static final String TEST_AUTHORITY_ID = "test-id";
   private SettingsService settingsService;

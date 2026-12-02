@@ -17,7 +17,7 @@ import play.mvc.Http.MultipartFormData;
 import play.mvc.Http.RequestHeader;
 import repository.ResetPostgres;
 
-public class TestStreamingMultipartBodyParserTest extends ResetPostgres {
+public final class TestStreamingMultipartBodyParserTest extends ResetPostgres {
   private static final String MULTIPART_BOUNDARY = "boundary";
   // Valid PNG header bytes for tests that need to pass file type validation
   private static final byte[] PNG_HEADER = {

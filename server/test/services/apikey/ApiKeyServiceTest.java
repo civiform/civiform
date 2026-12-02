@@ -30,7 +30,7 @@ import repository.ResetPostgres;
 import services.DateConverter;
 import services.program.ProgramNotFoundException;
 
-public class ApiKeyServiceTest extends ResetPostgres {
+public final class ApiKeyServiceTest extends ResetPostgres {
 
   private ApiKeyService apiKeyService;
   private ApiKeyRepository apiKeyRepository;

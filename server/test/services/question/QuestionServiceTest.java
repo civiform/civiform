@@ -39,7 +39,7 @@ import services.question.types.QuestionType;
 import services.question.types.TextQuestionDefinition;
 import support.ProgramBuilder;
 
-public class QuestionServiceTest extends ResetPostgres {
+public final class QuestionServiceTest extends ResetPostgres {
   private static final QuestionDefinition questionDefinition =
       new TextQuestionDefinition(
           QuestionDefinitionConfig.builder()

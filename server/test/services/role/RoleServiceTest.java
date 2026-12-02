@@ -16,7 +16,7 @@ import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
 import support.ProgramBuilder;
 
-public class RoleServiceTest extends ResetPostgres {
+public final class RoleServiceTest extends ResetPostgres {
 
   private AccountRepository accountRepository;
   private RoleService service;

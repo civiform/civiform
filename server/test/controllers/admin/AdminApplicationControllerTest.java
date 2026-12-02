@@ -70,7 +70,7 @@ import views.admin.programs.ProgramApplicationPageView;
 import views.admin.programs.ProgramApplicationTableView;
 import views.admin.programs.ProgramApplicationView;
 
-public class AdminApplicationControllerTest extends ResetPostgres {
+public final class AdminApplicationControllerTest extends ResetPostgres {
   private static final String UNSET_STATUS_TEXT = "";
   private static final StatusDefinitions.Status APPROVED_STATUS =
       StatusDefinitions.Status.builder()
@@ -1010,7 +1010,7 @@ public class AdminApplicationControllerTest extends ResetPostgres {
 
   // A test version of ProfileUtils that disable functionality that is hard
   // to otherwise test around.
-  static class ProfileUtilsNoOpTester extends ProfileUtils {
+  static final class ProfileUtilsNoOpTester extends ProfileUtils {
     private final ProfileTester profileTester;
 
     public ProfileUtilsNoOpTester(
@@ -1032,7 +1032,7 @@ public class AdminApplicationControllerTest extends ResetPostgres {
 
     // A test version of CiviFormProfile that disable functionality that is hard
     // to otherwise test around.
-    public static class ProfileTester extends CiviFormProfile {
+    public static final class ProfileTester extends CiviFormProfile {
       Optional<AccountModel> adminAccount;
 
       public ProfileTester(

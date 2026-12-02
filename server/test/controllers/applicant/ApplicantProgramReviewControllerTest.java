@@ -40,7 +40,7 @@ import services.settings.SettingsManifest;
 import support.ProgramBuilder;
 import views.applicant.review.ApplicantProgramSummaryView;
 
-public class ApplicantProgramReviewControllerTest extends WithMockedProfiles {
+public final class ApplicantProgramReviewControllerTest extends WithMockedProfiles {
 
   private ApplicantProgramReviewController subject;
   private ApplicantProgramBlocksController blockController;

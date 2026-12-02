@@ -21,7 +21,7 @@ import play.inject.guice.GuiceApplicationBuilder;
 import play.test.Helpers;
 
 @RunWith(JUnitParamsRunner.class)
-public class MainModuleTest {
+public final class MainModuleTest {
 
   private static final ZoneId PST_TIME_ZONE = ZoneId.of("America/Los_Angeles");
 

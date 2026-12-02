@@ -5,7 +5,7 @@ import java.util.List;
 import javax.inject.Singleton;
 
 @Singleton
-public class StreamingOutputBuffer {
+public final class StreamingOutputBuffer {
   private final List<String> output = new ArrayList<>();
 
   public void add(String message) {

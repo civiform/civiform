@@ -28,7 +28,7 @@ import repository.ResetPostgres;
 import repository.StoredFileRepository;
 import support.CfTestHelpers;
 
-public class ProfileMergeTest extends ResetPostgres {
+public final class ProfileMergeTest extends ResetPostgres {
 
   private IdcsApplicantProfileCreator idcsApplicantProfileCreator;
   private SamlProfileCreator samlProfileCreator;

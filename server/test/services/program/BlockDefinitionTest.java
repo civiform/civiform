@@ -17,7 +17,7 @@ import services.program.predicate.PredicateValue;
 import services.question.types.QuestionDefinition;
 import support.TestQuestionBank;
 
-public class BlockDefinitionTest {
+public final class BlockDefinitionTest {
 
   private static final TestQuestionBank testQuestionBank = new TestQuestionBank(false);
 

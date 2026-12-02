@@ -8,7 +8,7 @@ import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
 import org.junit.Test;
 
-public class AuthIdentityProviderNameTest {
+public final class AuthIdentityProviderNameTest {
 
   @Test
   public void fromConfig_applicantReturnsDisabledWhenEmpty() {

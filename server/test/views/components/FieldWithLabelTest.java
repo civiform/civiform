@@ -18,7 +18,7 @@ import play.i18n.Messages;
 import play.i18n.MessagesApi;
 import play.test.Helpers;
 
-public class FieldWithLabelTest {
+public final class FieldWithLabelTest {
 
   private static Application app;
   private static Messages messages;

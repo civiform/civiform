@@ -101,7 +101,6 @@
   "admin/admin_predicates_expanded.test.ts › create and edit predicates › Populate predicate values across question types": 40.4,
   "admin/admin_predicates_expanded.test.ts › create and edit predicates › Save and restore predicate values": 15.4,
   "admin/admin_program_admins.test.ts › manage program admins › does not add a program admin that does not exist": 2,
-  "admin/admin_program_admins_legacy.test.ts › manage program admins › does not add a program admin that does not exist": 2.3,
   "admin/admin_program_api_bridge.test.ts › program api bridge › configure api bridge on a program": 5,
   "admin/admin_program_creation.test.ts › program creation › all questions shown on question bank before filtering, then filters based on different attributes correctly": 6.5,
   "admin/admin_program_creation.test.ts › program creation › application scoring on program": 1.7,

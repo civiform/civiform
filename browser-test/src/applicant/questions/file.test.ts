@@ -1,3 +1,4 @@
+import {Buffer} from 'buffer'
 import {test, expect} from '../../support/civiform_fixtures'
 import {
   enableFeatureFlag,
@@ -157,6 +158,10 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
         await applicantQuestions.answerFileUploadQuestionWithMbSize(101)
 
         await applicantFileQuestion.expectFileTooLargeErrorShown()
+        // An alert so screen readers announce the error.
+        await expect(
+          page.getByRole('alert').filter({hasText: 'Your file is too large'}),
+        ).toBeVisible()
         await validateAccessibility(page)
       })
 
@@ -174,6 +179,62 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
 
         await applicantFileQuestion.expectFileTooLargeErrorHidden()
       })
+    })
+
+    test('upload failed error', async ({
+      page,
+      applicantQuestions,
+      applicantFileQuestion,
+    }) => {
+      await applicantQuestions.applyProgram(programName)
+
+      await test.step('Shows the error, with its apostrophe, when the server rejects the file', async () => {
+        await applicantQuestions.answerFileUploadQuestionWithMismatchedContent()
+
+        await applicantFileQuestion.expectUploadFailedErrorShown()
+        await expect(
+          page.getByText("We couldn't upload your file. Please try again."),
+        ).toBeVisible()
+        await applicantFileQuestion.expectFileNameCount(
+          'not-really-a-pdf.pdf',
+          0,
+        )
+      })
+
+      await test.step('Hides the error when a valid file is uploaded', async () => {
+        await applicantQuestions.answerFileUploadQuestion(
+          'some file',
+          'file.pdf',
+        )
+
+        await applicantFileQuestion.expectUploadFailedErrorHidden()
+        await applicantFileQuestion.expectFileNameDisplayed('file.pdf')
+      })
+    })
+
+    test('a long file name with no spaces is not cut off on a narrow screen', async ({
+      page,
+      applicantQuestions,
+      applicantFileQuestion,
+    }) => {
+      const longFileName = `${'abcdefghij'.repeat(10)}.pdf`
+      await page.setViewportSize({width: 375, height: 812})
+      await applicantQuestions.applyProgram(programName)
+
+      await applicantQuestions.answerFileUploadQuestion(
+        'some file',
+        longFileName,
+      )
+      await applicantFileQuestion.expectFileNameDisplayed(longFileName)
+
+      const fileName = page
+        .getByRole('list', {name: 'Uploaded files'})
+        .locator('li span')
+        .first()
+      // A name that is cut off is wider than the box it sits in.
+      await expect
+        .poll(() => fileName.evaluate((el) => el.scrollWidth <= el.clientWidth))
+        .toBe(true)
     })
 
     test('has no accessibility violations', async ({
@@ -380,6 +441,117 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
 
         await applicantQuestions.clickContinue()
         await applicantQuestions.expectReviewPage()
+      })
+    })
+
+    test('two file upload questions on one screen keep their files separate', async ({
+      page,
+      applicantQuestions,
+      applicantFileQuestion,
+      adminQuestions,
+      adminPrograms,
+    }) => {
+      const twoFilesProgramName = 'Test program with two file upload questions'
+      const firstQuestionText = 'First document upload'
+      const secondQuestionText = 'Second document upload'
+      const pdf = (content: string) => ({
+        mimeType: 'application/pdf',
+        buffer: Buffer.from(`%PDF-1.4\n% ${content}\n%%EOF\n`),
+      })
+
+      await test.step('Add two file upload questions to one screen and publish', async () => {
+        await loginAsAdmin(page)
+
+        await adminQuestions.addFileUploadQuestion({
+          questionName: 'first-file-upload',
+          questionText: firstQuestionText,
+        })
+        await adminQuestions.addFileUploadQuestion({
+          questionName: 'second-file-upload',
+          questionText: secondQuestionText,
+        })
+
+        await adminPrograms.addProgram(twoFilesProgramName)
+        await adminPrograms.editProgramBlockUsingSpec(twoFilesProgramName, {
+          description: 'Two file uploads',
+          questions: [
+            {name: 'first-file-upload', isOptional: true},
+            {name: 'second-file-upload', isOptional: true},
+          ],
+        })
+
+        await adminPrograms.gotoAdminProgramsPage()
+        await adminPrograms.publishProgram(twoFilesProgramName)
+        await logout(page)
+      })
+
+      await applicantQuestions.applyProgram(twoFilesProgramName)
+
+      await test.step('A file chosen while another question is still uploading goes to its own question', async () => {
+        // Hold the first upload until the second one has been sent, so the first question's file is
+        // still selected when the second upload starts.
+        let releaseFirstUpload = () => {}
+        const secondUploadSent = new Promise<void>((resolve) => {
+          releaseFirstUpload = resolve
+        })
+        let uploadRequests = 0
+        await page.route('**/hx/selectFileForUpload', async (route) => {
+          uploadRequests++
+          if (uploadRequests === 1) {
+            await secondUploadSent
+          } else {
+            releaseFirstUpload()
+          }
+          await route.continue()
+        })
+
+        await applicantFileQuestion.chooseFileInQuestion(firstQuestionText, {
+          name: 'first.pdf',
+          ...pdf('first'),
+        })
+        await applicantFileQuestion.chooseFileInQuestion(secondQuestionText, {
+          name: 'second.pdf',
+          ...pdf('second'),
+        })
+
+        await applicantFileQuestion.expectFileNameInQuestion(
+          firstQuestionText,
+          'first.pdf',
+        )
+        await applicantFileQuestion.expectFileNameInQuestion(
+          secondQuestionText,
+          'second.pdf',
+        )
+        await applicantFileQuestion.expectFileNameNotInQuestion(
+          secondQuestionText,
+          'first.pdf',
+        )
+        await page.unroute('**/hx/selectFileForUpload')
+        await waitForHtmxReady(page)
+      })
+
+      await test.step('A failed upload in one question does not stop another question uploading', async () => {
+        await applicantFileQuestion.chooseFileInQuestion(firstQuestionText, {
+          name: 'not-really-a-pdf.pdf',
+          mimeType: 'application/pdf',
+          buffer: Buffer.from('This is plain text, not a PDF.'),
+        })
+        await applicantFileQuestion.expectUploadFailedErrorShownInQuestion(
+          firstQuestionText,
+        )
+
+        await applicantFileQuestion.chooseFileInQuestion(secondQuestionText, {
+          name: 'after-failure.pdf',
+          ...pdf('after failure'),
+        })
+
+        await applicantFileQuestion.expectFileNameInQuestion(
+          secondQuestionText,
+          'after-failure.pdf',
+        )
+        await applicantFileQuestion.expectUploadFailedErrorHiddenInQuestion(
+          secondQuestionText,
+        )
       })
     })
 

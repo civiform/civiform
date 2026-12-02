@@ -13,7 +13,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * every sizing-class combination the legacy j2html admin views pass to {@code Icons.svg} for it, so
  * migrated pages can reuse these fragments beyond the question pages without visual drift.
  */
-public class LegacySvgFragmentsTest {
+public final class LegacySvgFragmentsTest {
 
   private static final String DIR = "admin/shared/legacySvgFragments/";
 
@@ -63,6 +63,12 @@ public class LegacySvgFragmentsTest {
   @Test
   public void iconMarkdown() {
     ThymeleafFragmentTester.run(DIR + "iconMarkdown.thtest");
+  }
+
+  /** USWDS markdown hint on the question translations page; caller passes the sizing classes. */
+  @Test
+  public void iconMarkdownUswds() {
+    ThymeleafFragmentTester.run(DIR + "iconMarkdownUswds.thtest");
   }
 
   /** Legacy source: QuestionBank.renderFilterAndSort filter input. */

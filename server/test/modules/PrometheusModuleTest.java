@@ -12,7 +12,7 @@ import org.junit.Test;
 import play.Environment;
 import play.inject.Binding;
 
-public class PrometheusModuleTest {
+public final class PrometheusModuleTest {
 
   @Test
   public void bindings_clearsDefaultRegistry() {

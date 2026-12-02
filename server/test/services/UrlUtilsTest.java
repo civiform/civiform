@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.Test;
 
-public class UrlUtilsTest {
+public final class UrlUtilsTest {
 
   @Test
   public void checkIsRelativeUrl_relativeValues_returnsValue() {

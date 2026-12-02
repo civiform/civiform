@@ -5,7 +5,7 @@ import services.cloud.ApplicantStorageClient;
 import services.cloud.StorageServiceName;
 import services.cloud.StorageUploadRequest;
 
-public class FakeApplicantStorageClient implements ApplicantStorageClient {
+public final class FakeApplicantStorageClient implements ApplicantStorageClient {
   @Override
   public int getFileLimitMb() {
     return 1;

@@ -10,7 +10,7 @@ import play.data.FormFactory;
 import play.mvc.Http;
 import repository.ResetPostgres;
 
-public class BlockEligibilityMessageFormTest extends ResetPostgres {
+public final class BlockEligibilityMessageFormTest extends ResetPostgres {
 
   private FormFactory formFactory;
 

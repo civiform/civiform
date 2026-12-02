@@ -19,7 +19,7 @@ import services.question.types.DateQuestionDefinition;
 import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
-public class DatabaseSeedTaskTest extends ResetPostgres {
+public final class DatabaseSeedTaskTest extends ResetPostgres {
 
   private QuestionRepository questionRepository;
   private CategoryRepository categoryRepository;

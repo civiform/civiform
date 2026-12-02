@@ -20,7 +20,7 @@ import services.question.types.EmailQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
 @RunWith(JUnitParamsRunner.class)
-public class EmailQuestionTest extends ResetPostgres {
+public final class EmailQuestionTest extends ResetPostgres {
   private static final EmailQuestionDefinition emailQuestionDefinition =
       new EmailQuestionDefinition(
           QuestionDefinitionConfig.builder()

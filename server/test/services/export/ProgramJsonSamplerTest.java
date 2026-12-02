@@ -27,7 +27,7 @@ import services.statuses.StatusDefinitions;
 import support.ProgramBuilder;
 
 @RunWith(MockitoJUnitRunner.class)
-public class ProgramJsonSamplerTest extends ResetPostgres {
+public final class ProgramJsonSamplerTest extends ResetPostgres {
 
   private ProgramJsonSampler programJsonSampler;
 

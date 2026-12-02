@@ -32,7 +32,7 @@ import support.ProgramBuilder;
 import views.style.ReferenceClasses;
 
 @RunWith(JUnitParamsRunner.class)
-public class AdminProgramStatusesControllerTest extends ResetPostgres {
+public final class AdminProgramStatusesControllerTest extends ResetPostgres {
 
   private ProgramService programService;
   private AdminProgramStatusesController controller;

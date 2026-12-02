@@ -15,7 +15,7 @@ import models.PersistedDurableJobModel;
 import org.junit.Before;
 import org.junit.Test;
 
-public class PersistedDurableJobRepositoryTest extends ResetPostgres {
+public final class PersistedDurableJobRepositoryTest extends ResetPostgres {
   private PersistedDurableJobRepository repo;
   private Database database;
 

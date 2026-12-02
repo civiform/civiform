@@ -52,7 +52,7 @@ import views.applicant.disabled.ApplicantDisabledProgramView;
 import views.applicant.programindex.FilteredProgramsViewPartial;
 import views.applicant.programindex.ProgramIndexView;
 
-public class ApplicantProgramsControllerTest extends WithMockedProfiles {
+public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
 
   private ApplicantModel currentApplicant;
   private ApplicantModel applicantWithoutProfile;

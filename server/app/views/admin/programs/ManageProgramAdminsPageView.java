@@ -9,9 +9,8 @@ import views.shared.LayoutDeps;
 /**
  * Thymeleaf view for the manage program admins page, rendering ManageProgramAdminsPage.html.
  *
- * <p>This is a 1:1 port of {@link ManageProgramAdminsView} on the transitional legacy Tailwind
- * layout; it is slated for replacement by an {@link views.admin.AdminLayoutBaseView} page in the
- * admin redesign.
+ * <p>Renders on the transitional legacy Tailwind layout. It is slated for replacement by an {@link
+ * views.admin.AdminLayoutBaseView} page in the admin redesign.
  */
 public final class ManageProgramAdminsPageView
     extends LegacyTailwindLayoutBaseView<ManageProgramAdminsPageViewModel> {

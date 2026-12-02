@@ -30,9 +30,9 @@ import services.settings.SettingsManifest;
  * specific setup for an endpoint for either address correction or service area validation, and
  * returns specific results from files in the test resources directory.
  */
-public class EsriTestHelper {
+public final class EsriTestHelper {
   // Basically here because java doesn't have built in tuples
-  private static class ServerSettings {
+  private static final class ServerSettings {
     private final Server server;
     private final WSClient wsClient;
     private final EsriClient esriClient;

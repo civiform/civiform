@@ -43,7 +43,7 @@ import services.program.predicate.PredicateExpressionNode;
 import services.program.predicate.PredicateValue;
 
 @RunWith(JUnitParamsRunner.class)
-public class EligibilityAlertSettingsCalculatorTest {
+public final class EligibilityAlertSettingsCalculatorTest {
 
   static String QUESTION_TEXT = "Question text";
 

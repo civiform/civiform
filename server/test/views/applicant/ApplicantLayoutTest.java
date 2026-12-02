@@ -29,7 +29,7 @@ import views.components.PageNotProductionBanner;
 import views.components.SessionTimeoutModalsTest;
 import views.trustedintermediary.ApplicantLayout;
 
-public class ApplicantLayoutTest extends ResetPostgres {
+public final class ApplicantLayoutTest extends ResetPostgres {
   private ApplicantLayout applicantLayout;
   private SettingsManifest settingsManifest;
   private ProfileUtils profileUtils;

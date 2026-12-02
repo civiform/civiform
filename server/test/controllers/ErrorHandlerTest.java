@@ -28,7 +28,7 @@ import services.apikey.ApiKeyNotFoundException;
 import services.program.ProgramNotFoundException;
 import views.errors.NotFound;
 
-public class ErrorHandlerTest extends ResetPostgres {
+public final class ErrorHandlerTest extends ResetPostgres {
 
   private ErrorHandler handler;
 

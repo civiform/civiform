@@ -115,7 +115,7 @@ import support.ProgramBuilder;
 import support.SqlStatementCounter.SqlCounts;
 import views.applicant.addresscorrection.AddressCorrectionBlockView;
 
-public class ApplicantServiceTest extends ResetPostgres {
+public final class ApplicantServiceTest extends ResetPostgres {
 
   private ApplicantService subject;
   private QuestionService questionService;

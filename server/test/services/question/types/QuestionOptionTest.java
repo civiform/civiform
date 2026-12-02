@@ -15,7 +15,7 @@ import services.ObjectMapperSingleton;
 import services.question.LocalizedQuestionOption;
 import services.question.QuestionOption;
 
-public class QuestionOptionTest {
+public final class QuestionOptionTest {
 
   private static final ObjectMapper mapper = ObjectMapperSingleton.instance();
 

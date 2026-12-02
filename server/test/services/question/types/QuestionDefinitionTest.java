@@ -9,6 +9,8 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 import junitparams.JUnitParamsRunner;
+import junitparams.Parameters;
+import junitparams.naming.TestCaseName;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -22,7 +24,7 @@ import services.question.types.MultiOptionQuestionDefinition.MultiOptionQuestion
 import services.question.types.TextQuestionDefinition.TextValidationPredicates;
 
 @RunWith(JUnitParamsRunner.class)
-public class QuestionDefinitionTest {
+public final class QuestionDefinitionTest {
   private QuestionDefinitionBuilder builder;
   private QuestionDefinitionConfig.Builder configBuilder;
 
@@ -515,5 +517,43 @@ public class QuestionDefinitionTest {
 
     assertThat(definition.getSupportedLocales())
         .containsExactly(Locale.US, Locale.forLanguageTag("es-US"), Locale.FRANCE);
+  }
+
+  @Test
+  @Parameters(method = "questionNameKeyCases")
+  @TestCaseName("{method}(\"{0}\" -> \"{1}\")")
+  public void getQuestionNameKey_formatsAdminName(String adminName, String expectedKey)
+      throws UnsupportedQuestionTypeException {
+    QuestionDefinition question = builder.setName(adminName).build();
+
+    assertThat(question.getQuestionNameKey()).isEqualTo(expectedKey);
+  }
+
+  /**
+   * Each case is {admin name, expected key}. The first value is the question's admin name,
+   * typically entered by an admin or generated from one (for copies); the second is the key {@link
+   * QuestionDefinition#getQuestionNameKey()} should produce from it.
+   *
+   * <p>Keys keep only letters and spaces, then turn each space into an underscore. Generated copy
+   * names must stay distinct after that, which is why copy suffixes use letters, never digits.
+   */
+  @SuppressWarnings("unused") // Used by @Parameters
+  private static Object[] questionNameKeyCases() {
+    return new Object[] {
+      new Object[] {"sample question", "sample_question"},
+      new Object[] {"Sample Question", "Sample_Question"},
+      new Object[] {"name-question", "namequestion"},
+      // Copy names: " -_- a", " -_- b", ...
+      new Object[] {"sample question -_- a", "sample_question__a"},
+      new Object[] {"sample question -_- b", "sample_question__b"},
+      new Object[] {"sample question -_- aa", "sample_question__aa"},
+      new Object[] {"name-question -_- a", "namequestion__a"},
+      // List set copies: "<question> (<list set>)"
+      new Object[] {"license date (pet list set)", "license_date_pet_list_set"},
+      new Object[] {"license date (pet list set) -_- a", "license_date_pet_list_set__a"},
+      // Digits are dropped, so names that differ only by a number share a key.
+      new Object[] {"sample question 2", "sample_question_"},
+      new Object[] {"sample question 3", "sample_question_"},
+    };
   }
 }

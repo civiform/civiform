@@ -20,7 +20,7 @@ import repository.ResetPostgres;
 import repository.StoredFileRepository;
 
 @RunWith(JUnitParamsRunner.class)
-public class GenericOidcClientProviderTest extends ResetPostgres {
+public final class GenericOidcClientProviderTest extends ResetPostgres {
   private GenericOidcClientProvider genericOidcProvider;
   private static final String DISCOVERY_URI =
       "http://dev-oidc:3390/.well-known/openid-configuration";

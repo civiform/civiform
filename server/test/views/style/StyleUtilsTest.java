@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.google.common.collect.ImmutableList;
 import org.junit.Test;
 
-public class StyleUtilsTest {
+public final class StyleUtilsTest {
 
   @Test
   public void applyUtilityClass_singleReturnsExpected() {

@@ -8,7 +8,7 @@ import views.BaseViewModel;
 /** View model for the dev icons page, one row per {@link views.components.Icons} value. */
 @Data
 @Builder
-public class IconsPageViewModel implements BaseViewModel {
+public final class IconsPageViewModel implements BaseViewModel {
   private final ImmutableList<IconRow> icons;
 
   /**

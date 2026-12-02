@@ -21,7 +21,7 @@ import play.test.TestServer;
  * <p>Fake requests can't cover this: they don't go through the HTTP parser, which decides what path
  * the router sees.
  */
-public class RejectedPathServerTest {
+public final class RejectedPathServerTest {
 
   private static TestServer server;
   private static int port;

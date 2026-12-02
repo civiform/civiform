@@ -26,7 +26,7 @@ public final class ManageProgramAdminsPageViewModel implements BaseViewModel {
   // Email addresses of the program's current admins, in repository order
   private final ImmutableList<String> existingAdminEmails;
 
-  // Error toast text with the legacy "Error: " prefix already applied; null when
+  // Error toast text with the "Error: " prefix already applied; null when
   // there is no error to show.
   private final String errorMessage;
 

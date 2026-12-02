@@ -48,7 +48,7 @@ import views.admin.programs.ProgramMetaDataEditView;
 import views.admin.programs.ProgramNewOneView;
 import views.html.helper.CSRF;
 
-public class AdminProgramControllerTest extends ResetPostgres {
+public final class AdminProgramControllerTest extends ResetPostgres {
 
   private AdminProgramController controller;
   private ProgramRepository programRepository;
