@@ -182,12 +182,7 @@ public final class ErrorHandler extends DefaultHttpErrorHandler {
   }
 
   private static String renderQuestionImageError(String message) {
-    return div(message)
-        .withClasses("text-red-600", "text-base", "py-2")
-        .withId("question-image-file-input-errors")
-        .attr("data-testid", "question-image-upload-error")
-        .attr("role", "alert")
-        .render();
+    return div(message).withClasses("text-red-600", "text-base", "py-2").render();
   }
 
   private static boolean isQuestionImageUpload(RequestHeader request) {

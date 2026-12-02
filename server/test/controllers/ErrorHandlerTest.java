@@ -176,12 +176,9 @@ public final class ErrorHandlerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(Http.Status.REQUEST_ENTITY_TOO_LARGE);
     String html = contentAsString(result);
-    assertThat(html).contains("id=\"question-image-file-input-errors\"");
-    assertThat(html).contains("data-testid=\"question-image-upload-error\"");
-    assertThat(html).contains("role=\"alert\"");
-    assertThat(html).doesNotContain("aria-label=\"Image upload error\"");
     assertThat(html).contains("Your file is too large. Please choose a file less than 1 MB.");
     assertThat(html).doesNotContain("Request entity too large");
+    assertThat(html).doesNotContain("aria-label=\"Image upload error\"");
   }
 
   @Test
@@ -200,11 +197,8 @@ public final class ErrorHandlerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String html = contentAsString(result);
-    assertThat(html).contains("id=\"question-image-file-input-errors\"");
-    assertThat(html).contains("data-testid=\"question-image-upload-error\"");
-    assertThat(html).contains("role=\"alert\"");
-    assertThat(html).doesNotContain("aria-label=\"Image upload error\"");
     assertThat(html).contains("Bad request message");
+    assertThat(html).doesNotContain("aria-label=\"Image upload error\"");
   }
 
   @Test
@@ -222,8 +216,6 @@ public final class ErrorHandlerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String html = contentAsString(result);
-    assertThat(html).contains("id=\"question-image-file-input-errors\"");
-    assertThat(html).contains("role=\"alert\"");
     assertThat(html)
         .contains("Content bytes do not match extension .png (detected application/pdf).");
   }
@@ -241,8 +233,6 @@ public final class ErrorHandlerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(INTERNAL_SERVER_ERROR);
     String html = contentAsString(result);
-    assertThat(html).contains("id=\"question-image-file-input-errors\"");
-    assertThat(html).contains("role=\"alert\"");
     assertThat(StringEscapeUtils.unescapeHtml4(html))
         .contains("We couldn't upload your file. Please try again.");
   }

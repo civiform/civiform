@@ -131,14 +131,14 @@
             hx-trigger="change"
             hx-encoding="multipart/form-data"
             hx-include="#questionImageDescription, [name='csrfToken']"
-            hx-swap="outerHTML"
+            hx-swap="innerHTML"
             th:data-file-limit-mb="${questionImageMaxFileSizeMb}"
             th:data-file-too-large-message="#{validation.fileTooLarge(${questionImageMaxFileSizeMb})}"
           />
           <div
             id="question-image-file-input-errors"
             data-testid="question-image-upload-error"
-            class="text-red-600 text-xs p-1 hidden"
+            role="alert"
           ></div>
         </div>
 

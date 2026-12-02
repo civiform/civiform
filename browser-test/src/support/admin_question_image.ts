@@ -38,8 +38,7 @@ export class AdminQuestionImage {
   }
 
   async expectNoUploadError() {
-    await expect(this.getImageUploadError()).toBeHidden()
-    await expect(this.getImageUploadError()).not.toHaveAttribute('role')
+    await expect(this.getImageUploadError()).toBeEmpty()
   }
 
   async expectUploadError(errorMessage: string) {

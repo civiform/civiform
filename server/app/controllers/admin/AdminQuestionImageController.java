@@ -102,19 +102,16 @@ public final class AdminQuestionImageController extends CiviFormController {
     String newConcurrencyToken =
         updatedQuestion.getConcurrencyToken().map(UUID::toString).orElse("");
 
-    // 6. On success: return 200 OK and clear out errors via OOB swap
-    return ok(div()
-                .withClasses("text-red-600", "text-xs", "p-1", "hidden")
-                .withId("question-image-file-input-errors")
-                .attr("data-testid", "question-image-upload-error")
-                .render()
-            + input()
-                .withType("hidden")
-                .withId("concurrencyToken")
-                .withName("concurrencyToken")
-                .withValue(newConcurrencyToken)
-                .attr("hx-swap-oob", "true")
-                .render())
+    // 6. On success: return 200 OK with empty primary body (clearing
+    // #question-image-file-input-errors via innerHTML swap) and update concurrencyToken via OOB
+    // swap.
+    return ok(input()
+            .withType("hidden")
+            .withId("concurrencyToken")
+            .withName("concurrencyToken")
+            .withValue(newConcurrencyToken)
+            .attr("hx-swap-oob", "true")
+            .render())
         .withHeader("HX-Trigger", "question-image-changed")
         .as(Http.MimeTypes.HTML);
   }
@@ -152,13 +149,7 @@ public final class AdminQuestionImageController extends CiviFormController {
   }
 
   private Result renderError(String errorMessage) {
-    return badRequest(
-            div(errorMessage)
-                .withClasses("text-red-600", "text-base", "py-2")
-                .withId("question-image-file-input-errors")
-                .attr("data-testid", "question-image-upload-error")
-                .attr("role", "alert")
-                .toString())
+    return badRequest(div(errorMessage).withClasses("text-red-600", "text-base", "py-2").toString())
         .as(Http.MimeTypes.HTML);
   }
 }
