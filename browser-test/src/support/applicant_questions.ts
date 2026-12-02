@@ -192,7 +192,8 @@ export class ApplicantQuestions {
     )
     await this.page.setInputFiles('input[type=file]', filePath)
     unlinkSync(filePath)
-    await waitForHtmxReady(this.page)
+    // Sending a file this large can take longer than the default wait on a slow runner.
+    await waitForHtmxReady(this.page, 30_000)
   }
 
   async answerIdQuestion(id: string, index = 0) {
