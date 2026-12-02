@@ -182,13 +182,28 @@ public final class FileTypeValidation {
     }
 
     String detectedMimeType = TIKA.detect(headerBytes.toArray());
-    if (!expectedMimeType.equals(detectedMimeType)) {
+    if (!mimeTypesMatch(expectedMimeType, detectedMimeType)) {
       throw new FileUploadTypeException(
           String.format(
               "Content bytes do not match extension .%s (detected %s).",
               extension, detectedMimeType));
     }
     return detectedMimeType;
+  }
+
+  /**
+   * Returns true if the content type detected from the bytes is what the extension promises. HEIC
+   * and HEIF files share one container format, and which of the two Tika detects depends on the
+   * file's brand rather than on what the device or the extension calls it, so a {@code .heic} or
+   * {@code .heif} name accepts either.
+   */
+  private static boolean mimeTypesMatch(String expectedMimeType, String detectedMimeType) {
+    return expectedMimeType.equals(detectedMimeType)
+        || (isHeifFamily(expectedMimeType) && isHeifFamily(detectedMimeType));
+  }
+
+  private static boolean isHeifFamily(String mimeType) {
+    return "image/heic".equals(mimeType) || "image/heif".equals(mimeType);
   }
 
   /**
