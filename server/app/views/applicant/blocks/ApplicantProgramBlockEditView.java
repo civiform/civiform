@@ -53,7 +53,8 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
    * This should be kept in sync with the config value `file_upload_allowed_file_type_specifiers` in
    * the application.conf file.
    */
-  private static final String ALLOWED_FILE_TYPE_SPECIFIERS_FALLBACK = "image/*,.pdf";
+  private static final String ALLOWED_FILE_TYPE_SPECIFIERS_FALLBACK =
+      "image/jpeg,image/png,image/gif,image/webp,image/tiff,image/bmp,.pdf";
 
   private final FileUploadViewStrategy fileUploadViewStrategy;
   private final GeoJsonDataRepository mapDataRepository;

@@ -13,6 +13,7 @@ import org.apache.pekko.util.ByteString;
 import org.junit.Before;
 import org.junit.Test;
 import repository.ResetPostgres;
+import services.settings.SettingsManifest;
 
 public final class FileTypeValidationTest extends ResetPostgres {
   private static final ImmutableList<String> ALLOWED =
@@ -21,13 +22,6 @@ public final class FileTypeValidationTest extends ResetPostgres {
   private static final byte[] PNG_MAGIC = {(byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A};
   private static final byte[] PDF_MAGIC = {0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x34};
   private static final byte[] UNKNOWN = {0x00, 0x01, 0x02, 0x03};
-  // The first 16 bytes of an ISO base media file: a 24 byte "ftyp" box with the given brand.
-  private static final byte[] HEIC_BRAND_HEADER = {
-    0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70, 0x68, 0x65, 0x69, 0x63, 0x00, 0x00, 0x00, 0x00
-  };
-  private static final byte[] HEIF_BRAND_HEADER = {
-    0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70, 0x6D, 0x69, 0x66, 0x31, 0x00, 0x00, 0x00, 0x00
-  };
   private FileTypeValidation validator;
 
   @Before
@@ -38,12 +32,6 @@ public final class FileTypeValidationTest extends ResetPostgres {
   @Test
   public void parseSpecifiers_translatesExtensionsAndPreservesWildcards() {
     assertThat(ALLOWED).containsExactly("image/*", "application/pdf");
-  }
-
-  @Test
-  public void parseSpecifiers_acceptsHeicAndHeifExtensions() {
-    assertThat(FileTypeValidation.parseSpecifiers(".heic,.heif,.pdf"))
-        .containsExactly("image/heic", "image/heif", "application/pdf");
   }
 
   @Test
@@ -102,95 +90,6 @@ public final class FileTypeValidationTest extends ResetPostgres {
                     ByteString.fromArray(PDF_MAGIC), "doc.pdf", imagesOnly))
         .isInstanceOf(FileUploadTypeException.class)
         .hasMessageContaining("not an allowed upload type");
-  }
-
-  @Test
-  public void validateHeaderBytes_heicBytesNamedHeic_passes() {
-    String detected =
-        validator.validateHeaderBytes(
-            ByteString.fromArray(HEIC_BRAND_HEADER), "IMG_0001.heic", ALLOWED);
-
-    assertThat(detected).isEqualTo("image/heic");
-  }
-
-  @Test
-  public void validateHeaderBytes_upperCaseHeicExtension_passes() {
-    String detected =
-        validator.validateHeaderBytes(
-            ByteString.fromArray(HEIC_BRAND_HEADER), "IMG_0001.HEIC", ALLOWED);
-
-    assertThat(detected).isEqualTo("image/heic");
-  }
-
-  @Test
-  public void validateHeaderBytes_heifBytesNamedHeif_passes() {
-    String detected =
-        validator.validateHeaderBytes(
-            ByteString.fromArray(HEIF_BRAND_HEADER), "IMG_0001.heif", ALLOWED);
-
-    assertThat(detected).isEqualTo("image/heif");
-  }
-
-  @Test
-  public void validateHeaderBytes_heifBrandNamedHeic_passes() {
-    String detected =
-        validator.validateHeaderBytes(
-            ByteString.fromArray(HEIF_BRAND_HEADER), "IMG_0001.heic", ALLOWED);
-
-    assertThat(detected).isEqualTo("image/heif");
-  }
-
-  @Test
-  public void validateHeaderBytes_heicBytesNamedJpg_throws() {
-    assertThatThrownBy(
-            () ->
-                validator.validateHeaderBytes(
-                    ByteString.fromArray(HEIC_BRAND_HEADER), "IMG_0001.jpg", ALLOWED))
-        .isInstanceOf(FileUploadTypeException.class)
-        .hasMessageContaining("do not match extension");
-  }
-
-  @Test
-  public void validateHeaderBytes_pngBytesNamedHeic_throws() {
-    assertThatThrownBy(
-            () ->
-                validator.validateHeaderBytes(
-                    ByteString.fromArray(PNG_MAGIC), "IMG_0001.heic", ALLOWED))
-        .isInstanceOf(FileUploadTypeException.class)
-        .hasMessageContaining("do not match extension");
-  }
-
-  @Test
-  public void validateHeaderBytes_heicWhenOnlyJpegAndPngAllowed_throws() {
-    ImmutableList<String> jpegAndPng = FileTypeValidation.parseSpecifiers("image/jpeg,image/png");
-
-    assertThatThrownBy(
-            () ->
-                validator.validateHeaderBytes(
-                    ByteString.fromArray(HEIC_BRAND_HEADER), "IMG_0001.heic", jpegAndPng))
-        .isInstanceOf(FileUploadTypeException.class)
-        .hasMessageContaining("not an allowed upload type");
-  }
-
-  @Test
-  public void sniffingFlow_heicFile_emitsAllBytesAndReportsHeic() {
-    byte[] heicBytes = new byte[HEIC_BRAND_HEADER.length + 8];
-    System.arraycopy(HEIC_BRAND_HEADER, 0, heicBytes, 0, HEIC_BRAND_HEADER.length);
-    AtomicReference<String> detectedRef = new AtomicReference<>(null);
-
-    ByteString received =
-        Source.single(ByteString.fromArray(heicBytes))
-            .via(
-                validator.sniffingFlow(
-                    "IMG_0001.heic",
-                    detectedRef,
-                    FileTypeSpecifier.parseCommaSeparated("image/*,.pdf")))
-            .runWith(Sink.fold(ByteString.emptyByteString(), ByteString::concat), mat)
-            .toCompletableFuture()
-            .join();
-
-    assertThat(detectedRef.get()).isEqualTo("image/heic");
-    assertThat(received.toArray()).isEqualTo(heicBytes);
   }
 
   @Test
@@ -307,14 +206,24 @@ public final class FileTypeValidationTest extends ResetPostgres {
   }
 
   @Test
+  public void defaultAllowedFileTypes_namesSpecificImageTypesInsteadOfImageWildcard() {
+    // image/* lets iOS hand over HEIC photos as is. Naming specific types makes iOS convert them to
+    // JPEG when they are picked, so admins and downstream systems never get a .heic file.
+    String allowed =
+        instanceOf(SettingsManifest.class).getFileUploadAllowedFileTypeSpecifiers().get();
+
+    assertThat(allowed.split(","))
+        .contains("image/jpeg", "image/png", ".pdf")
+        .doesNotContain("image/*", "image/heic", "image/heif", ".heic", ".heif");
+  }
+
+  @Test
   public void fileTypeSpecifier_getMimeTypeForExtension() {
     assertThat(FileTypeSpecifier.getMimeTypeForExtension(".png")).contains("image/png");
     assertThat(FileTypeSpecifier.getMimeTypeForExtension("png")).contains("image/png");
     assertThat(FileTypeSpecifier.getMimeTypeForExtension(".jpg")).contains("image/jpeg");
     assertThat(FileTypeSpecifier.getMimeTypeForExtension("jpeg")).contains("image/jpeg");
     assertThat(FileTypeSpecifier.getMimeTypeForExtension(".pdf")).contains("application/pdf");
-    assertThat(FileTypeSpecifier.getMimeTypeForExtension(".heic")).contains("image/heic");
-    assertThat(FileTypeSpecifier.getMimeTypeForExtension("HEIF")).contains("image/heif");
     assertThat(FileTypeSpecifier.getMimeTypeForExtension(".xyz")).isEmpty();
     assertThat(FileTypeSpecifier.getMimeTypeForExtension(null)).isEmpty();
     assertThat(FileTypeSpecifier.getMimeTypeForExtension("")).isEmpty();

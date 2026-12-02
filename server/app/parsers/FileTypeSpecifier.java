@@ -25,10 +25,7 @@ public enum FileTypeSpecifier {
   PDF(".pdf", "application/pdf"),
   BMP(".bmp", "image/bmp"),
   WEBP(".webp", "image/webp"),
-  TIFF(".tiff", "image/tiff"),
-  // Photos from iPhones and iPads are HEIC (.heic) unless the OS converts them to JPEG.
-  HEIC(".heic", "image/heic"),
-  HEIF(".heif", "image/heif");
+  TIFF(".tiff", "image/tiff");
 
   private static final Logger logger = LoggerFactory.getLogger(FileTypeSpecifier.class);
 
