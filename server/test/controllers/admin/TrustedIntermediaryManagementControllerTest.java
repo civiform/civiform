@@ -30,7 +30,6 @@ import views.admin.ti.EditTrustedIntermediaryGroupPageView;
 import views.admin.ti.EditTrustedIntermediaryGroupPageViewModel;
 import views.admin.ti.TrustedIntermediaryGroupIndexPageView;
 import views.admin.ti.TrustedIntermediaryGroupListPageView;
-import views.admin.ti.TrustedIntermediaryGroupListView;
 import views.shared.LayoutDeps;
 
 public final class TrustedIntermediaryManagementControllerTest extends ResetPostgres {
@@ -72,15 +71,14 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
             injectedLayoutDeps.deploymentType(),
             injectedLayoutDeps.clock());
 
-    // Spies, so tests can verify which view the flags selected; the legacy page and the Thymeleaf
-    // port render much of the same text.
+    // Spies, so tests can verify which view the redesign flag selected; both pages render much of
+    // the same text.
     redesignPageView = spy(new TrustedIntermediaryGroupListPageView(layoutDeps));
     indexPageView = spy(new TrustedIntermediaryGroupIndexPageView(layoutDeps));
     editPageView = spy(new EditTrustedIntermediaryGroupPageView(layoutDeps));
 
     controller =
         new TrustedIntermediaryManagementController(
-            instanceOf(TrustedIntermediaryGroupListView.class),
             editPageView,
             accountRepository,
             instanceOf(FormFactory.class),
@@ -90,44 +88,10 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
   }
 
   @Test
-  public void index_withNoTis_displaysEmptyList() {
-    var result = controller.index(fakeRequest());
-
-    assertThat(result.status()).isEqualTo(OK);
-    assertThat(result.contentType()).hasValue("text/html");
-    assertThat(result.charset()).hasValue("utf-8");
-    assertThat(contentAsString(result)).contains("Create new trusted intermediary");
-  }
-
-  @Test
-  public void index_withTis_displaysListOfTis() {
-    accountRepository.createNewTrustedIntermediaryGroup(GROUP_1_NAME, GROUP_1_DESCRIPTION);
-    accountRepository.createNewTrustedIntermediaryGroup(GROUP_2_NAME, GROUP_2_DESCRIPTION);
-
-    var result = controller.index(fakeRequest());
-
-    assertThat(result.status()).isEqualTo(OK);
-    assertThat(result.contentType()).hasValue("text/html");
-    assertThat(result.charset()).hasValue("utf-8");
-    assertThat(contentAsString(result)).contains(GROUP_1_NAME);
-    assertThat(contentAsString(result)).contains(GROUP_2_NAME);
-  }
-
-  @Test
-  public void index_thymeleafDisabled_rendersLegacyView() {
-    var result = controller.index(fakeRequest());
-
-    assertThat(result.status()).isEqualTo(OK);
-    verify(indexPageView, never()).render(any(), any());
-    verify(redesignPageView, never()).render(any(), any());
-  }
-
-  @Test
-  public void index_thymeleafAndRedesignEnabled_rendersRedesignView() {
+  public void index_redesignEnabled_rendersRedesignView() {
     var result =
         controller.index(
             fakeRequestBuilder()
-                .addCiviFormSetting("ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED", "true")
                 .addCiviFormSetting("ADMIN_UI_MIGRATION_UX_REDESIGN_SC_ENABLED", "true")
                 .build());
 
@@ -137,12 +101,8 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
   }
 
   @Test
-  public void index_thymeleafEnabled_withNoTis_rendersThymeleafViewWithEmptyList() {
-    var result =
-        controller.index(
-            fakeRequestBuilder()
-                .addCiviFormSetting("ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED", "true")
-                .build());
+  public void index_withNoTis_rendersIndexViewWithEmptyList() {
+    var result = controller.index(fakeRequest());
 
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
@@ -152,15 +112,11 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
   }
 
   @Test
-  public void index_thymeleafEnabled_withTis_rendersSortableRows() {
+  public void index_withTis_rendersSortableRows() {
     accountRepository.createNewTrustedIntermediaryGroup(GROUP_1_NAME, GROUP_1_DESCRIPTION);
     accountRepository.createNewTrustedIntermediaryGroup(GROUP_2_NAME, GROUP_2_DESCRIPTION);
 
-    var result =
-        controller.index(
-            fakeRequestBuilder()
-                .addCiviFormSetting("ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED", "true")
-                .build());
+    var result = controller.index(fakeRequest());
     String content = contentAsString(result);
 
     assertThat(result.status()).isEqualTo(OK);
@@ -173,11 +129,10 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
   }
 
   @Test
-  public void index_thymeleafEnabled_withFlashError_showsNonDismissibleErrorToastAndStickyValues() {
+  public void index_withFlashError_showsNonDismissibleErrorToastAndStickyValues() {
     var result =
         controller.index(
             fakeRequestBuilder()
-                .addCiviFormSetting("ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED", "true")
                 .flash(
                     ImmutableMap.of(
                         ERROR_KEY,

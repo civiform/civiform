@@ -28,7 +28,6 @@ public final class ReferenceClasses {
       "cf-admin-question-program-reference-counts-added";
   public static final String ADMIN_QUESTION_PROGRAM_REFERENCE_COUNTS_REMOVED =
       "cf-admin-question-program-reference-counts-removed";
-  public static final String ADMIN_TI_GROUP_ROW = "cf-ti-row";
   public static final String QUESTION_CONFIG = "cf-question-config";
   public static final String EDIT_ELIGIBILITY_PREDICATE_LINK = "cf-edit-eligibility-predicate";
   public static final String EDIT_VISIBILITY_PREDICATE_LINK = "cf-edit-visibility-predicate";

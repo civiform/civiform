@@ -32,12 +32,10 @@ import views.admin.ti.TrustedIntermediaryGroupIndexPageView;
 import views.admin.ti.TrustedIntermediaryGroupIndexPageViewModel;
 import views.admin.ti.TrustedIntermediaryGroupListPageView;
 import views.admin.ti.TrustedIntermediaryGroupListPageViewModel;
-import views.admin.ti.TrustedIntermediaryGroupListView;
 import views.components.QuestionSortOption;
 
 /** Controller for admins to manage trusted intermediaries of programs. */
 public final class TrustedIntermediaryManagementController extends Controller {
-  private final TrustedIntermediaryGroupListView listView;
   private final AccountRepository accountRepository;
   private final FormFactory formFactory;
   private final EditTrustedIntermediaryGroupPageView editPageView;
@@ -47,14 +45,12 @@ public final class TrustedIntermediaryManagementController extends Controller {
 
   @Inject
   public TrustedIntermediaryManagementController(
-      TrustedIntermediaryGroupListView listView,
       EditTrustedIntermediaryGroupPageView editPageView,
       AccountRepository accountRepository,
       FormFactory formFactory,
       SettingsManifest settingsManifest,
       TrustedIntermediaryGroupListPageView trustedIntermediaryGroupListPageView,
       TrustedIntermediaryGroupIndexPageView indexPageView) {
-    this.listView = Preconditions.checkNotNull(listView);
     this.accountRepository = Preconditions.checkNotNull(accountRepository);
     this.formFactory = Preconditions.checkNotNull(formFactory);
     this.editPageView = Preconditions.checkNotNull(editPageView);
@@ -154,18 +150,14 @@ public final class TrustedIntermediaryManagementController extends Controller {
           .as(Http.MimeTypes.HTML);
     }
 
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      TrustedIntermediaryGroupIndexPageViewModel model =
-          new TrustedIntermediaryGroupIndexPageMapper()
-              .map(
-                  accountRepository.listTrustedIntermediaryGroups(),
-                  request.flash().get(FlashKey.PROVIDED_NAME),
-                  request.flash().get(FlashKey.PROVIDED_DESCRIPTION),
-                  request.flash().get(FlashKey.ERROR));
-      return ok(indexPageView.render(request, model)).as(Http.MimeTypes.HTML);
-    }
-
-    return ok(listView.render(accountRepository.listTrustedIntermediaryGroups(), request));
+    TrustedIntermediaryGroupIndexPageViewModel model =
+        new TrustedIntermediaryGroupIndexPageMapper()
+            .map(
+                accountRepository.listTrustedIntermediaryGroups(),
+                request.flash().get(FlashKey.PROVIDED_NAME),
+                request.flash().get(FlashKey.PROVIDED_DESCRIPTION),
+                request.flash().get(FlashKey.ERROR));
+    return ok(indexPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
   /** POST endpoint for creating a new trusted intermediary group. */
