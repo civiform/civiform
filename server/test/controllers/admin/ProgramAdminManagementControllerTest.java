@@ -9,6 +9,7 @@ import static support.FakeRequestBuilder.fakeRequest;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import com.google.common.collect.ImmutableMap;
+import controllers.WithMockedProfiles;
 import models.AccountModel;
 import models.ProgramModel;
 import org.junit.Before;
@@ -16,17 +17,19 @@ import org.junit.Test;
 import play.mvc.Http;
 import play.mvc.Result;
 import repository.AccountRepository;
-import repository.ResetPostgres;
 import services.program.ProgramDefinition;
 import support.ProgramBuilder;
 
-public final class ProgramAdminManagementControllerTest extends ResetPostgres {
+public final class ProgramAdminManagementControllerTest extends WithMockedProfiles {
 
   private AccountRepository accountRepository;
   private ProgramAdminManagementController controller;
 
   @Before
   public void setup() {
+    resetDatabase();
+    createGlobalAdminWithMockedProfile();
+
     accountRepository = instanceOf(AccountRepository.class);
     controller = instanceOf(ProgramAdminManagementController.class);
   }

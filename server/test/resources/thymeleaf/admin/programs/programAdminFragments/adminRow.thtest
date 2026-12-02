@@ -1,4 +1,4 @@
-%NAME adminRow - existing program admin row with its delete form (legacy ManageProgramAdminsView.renderExistingAdminRow)
+%NAME adminRow - existing program admin row with its delete form
 %TEMPLATE_MODE HTML
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
