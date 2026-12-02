@@ -23,7 +23,7 @@ class AdminApplicationView {
   private static SEND_EMAIL_INPUT_NAME = 'sendEmail'
   private static NOTE_INPUT_NAME = 'note'
 
-  // These values should be kept in sync with views/admin/programs/ProgramFormBuilder.java
+  // These values should be kept in sync with views/admin/programs/ProgramFormPage.html
   private static PROGRAM_DISPLAY_NAME_INPUT_ID = 'program-display-name-input'
   private static CONFIRMATION_MESSAGE_TEXTBOX_ID =
     'program-confirmation-message-textarea'

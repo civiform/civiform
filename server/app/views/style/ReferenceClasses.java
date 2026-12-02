@@ -9,15 +9,8 @@ public final class ReferenceClasses {
   public static final String ADMIN_APPLICATION_BLOCK_CARD = "cf-admin-application-block-card";
   public static final String ADMIN_APPLICATION_ROW = "cf-admin-application-row";
   public static final String ADMIN_LANGUAGE_LINK = "cf-admin-language-link";
-  public static final String ADMIN_PROGRAM_CARD = "cf-admin-program-card";
-  public static final String ADMIN_PROGRAM_CARD_TITLE = "cf-program-title";
-  public static final String ADMIN_PROGRAM_CARD_DESCRIPTION = "cf-program-description";
   public static final String ADMIN_PROGRAM_STATUS_LIST = "cf-admin-program-status-list";
   public static final String ADMIN_PROGRAM_STATUS_ITEM = "cf-admin-program-status-item";
-  public static final String ADMIN_PUBLISH_REFERENCES_PROGRAM =
-      "cf-admin-publish-references-program";
-  public static final String ADMIN_PUBLISH_REFERENCES_QUESTION =
-      "cf-admin-publish-references-question";
   public static final String ADMIN_QUESTION_TABLE_ROW = "cf-admin-question-table-row";
   public static final String ADMIN_QUESTION_TITLE = "cf-question-title";
   public static final String ADMIN_QUESTION_PROGRAM_REFERENCE_COUNTS =

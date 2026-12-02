@@ -43,9 +43,6 @@ import support.SqlStatementCounter.SqlCounts;
 import views.admin.programs.ProgramEditStatus;
 import views.admin.programs.ProgramFormPageView;
 import views.admin.programs.ProgramIndexPageView;
-import views.admin.programs.ProgramIndexView;
-import views.admin.programs.ProgramMetaDataEditView;
-import views.admin.programs.ProgramNewOneView;
 import views.html.helper.CSRF;
 
 public final class AdminProgramControllerTest extends ResetPostgres {
@@ -90,9 +87,6 @@ public final class AdminProgramControllerTest extends ResetPostgres {
         new AdminProgramController(
             instanceOf(ProgramService.class),
             instanceOf(QuestionService.class),
-            instanceOf(ProgramIndexView.class),
-            instanceOf(ProgramNewOneView.class),
-            instanceOf(ProgramMetaDataEditView.class),
             instanceOf(ProgramFormPageView.class),
             instanceOf(ProgramIndexPageView.class),
             instanceOf(PublicStorageClient.class),
