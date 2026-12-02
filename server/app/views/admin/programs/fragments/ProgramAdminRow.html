@@ -1,7 +1,6 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*
-  One row of the existing admins table on the manage program admins page,
-  legacy ManageProgramAdminsView.renderExistingAdminRow parity markup.
+  One row of the existing admins table on the manage program admins page.
 
   adminEmail: the admin's email address
   deleteUrl:  the delete form target, shared by every row
@@ -21,11 +20,9 @@
           th:value="${templateGlobals.csrfToken()}"
           name="csrfToken"
         />
-        <!--/* The legacy view built this with FieldWithLabel.email() and then
-               replaced the wrapper's classes with "hidden", so the full labeled
-               field markup (empty sr-only label, hidden required indicator,
-               error div) is still in the DOM. The fixed id repeats on every row,
-               as it did in the legacy DOM. */-->
+        <!--/* A hidden labeled email field (empty sr-only label, hidden
+               required indicator, error div). The fixed id repeats on every
+               row. */-->
         <div class="hidden">
           <label for="admin-email-to-delete" class="sr-only"
             ><span

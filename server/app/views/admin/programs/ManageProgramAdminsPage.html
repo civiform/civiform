@@ -1,14 +1,12 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ManageProgramAdminsPageViewModel"*/-->
 <!--/*
-  1:1 port of the legacy ManageProgramAdminsView (j2html) on the transitional
-  LegacyTailwindLayout. Slated for replacement by an AdminLayoutBaseView page
-  in the admin redesign.
+  Manage program admins page on the transitional LegacyTailwindLayout. Slated
+  for replacement by an AdminLayoutBaseView page in the admin redesign.
 */-->
 <th:block th:fragment="content">
-  <!--/* Error toast of a failed add, consumed by toast.ts. The legacy layout
-         rendered it in the page header; it is a hidden data div, so position
-         does not matter. Error toasts are not dismissible (ToastMessage sets
+  <!--/* Error toast of a failed add, consumed by toast.ts. It is a hidden
+         data div, so position does not matter. Error toasts are not dismissible (ToastMessage sets
          canDismiss=false for ERROR); this one auto-hides after 6s. */-->
   <div
     th:if="${model.errorMessage != null}"
@@ -22,14 +20,12 @@
     th:text="${model.errorMessage}"
   ></div>
 
-  <!--/* The layout's <main> supplies the legacy centered wrapper, so these are
-         the direct children of <main> in the legacy j2html DOM. */-->
+  <!--/* The layout's <main> supplies the centered wrapper. */-->
   <a
     th:href="${model.backUrl}"
     class="text-blue-600 hover:text-blue-500 inline-flex items-center mt-6"
   >
-    <!--/* No whitespace between the svg and the text, as in the legacy
-           a(svg).withText(...) markup. */-->
+    <!--/* No whitespace between the svg and the text. */-->
     <svg
       th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('mr-2 w-5 h-5')}"
     ></svg
