@@ -1647,11 +1647,12 @@ test.describe('file upload question with file upload improvements feature flag e
       fileInput.files = dataTransfer.files
 
       // Dispatch on the file input with bubbles: true to match real HTMX
-      // behavior, where events are dispatched on the element and bubble up
+      // behavior, where events are dispatched on the element and bubble up.
+      // Real HTMX also passes the request's xhr in the event detail.
       fileInput.dispatchEvent(
         new CustomEvent('htmx:beforeRequest', {
           bubbles: true,
-          detail: {elt: fileInput},
+          detail: {elt: fileInput, xhr: new XMLHttpRequest()},
         }),
       )
     })
