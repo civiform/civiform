@@ -53,7 +53,7 @@
       th:with="fileName=${fileUploadQuestion.getFileNameForIndex(iter.index).orElse(fileKey)}"
     >
       <span
-        class="overflow-hidden grid-col flex-fill"
+        class="overflow-hidden grid-col flex-fill cf-wrap-anywhere"
         th:text="${fileName}"
       ></span>
       <button
