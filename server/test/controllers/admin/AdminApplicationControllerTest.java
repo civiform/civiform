@@ -67,8 +67,6 @@ import services.statuses.StatusService;
 import support.ProgramBuilder;
 import views.admin.programs.ProgramApplicationListPageView;
 import views.admin.programs.ProgramApplicationPageView;
-import views.admin.programs.ProgramApplicationTableView;
-import views.admin.programs.ProgramApplicationView;
 
 public final class AdminApplicationControllerTest extends ResetPostgres {
   private static final String UNSET_STATUS_TEXT = "";
@@ -965,7 +963,6 @@ public final class AdminApplicationControllerTest extends ResetPostgres {
         instanceOf(FormFactory.class),
         instanceOf(JsonExporterService.class),
         instanceOf(PdfExporterService.class),
-        instanceOf(ProgramApplicationView.class),
         instanceOf(ProgramApplicationPageView.class),
         instanceOf(ProgramAdminApplicationService.class),
         profileUtilsNoOpTester,
@@ -974,7 +971,6 @@ public final class AdminApplicationControllerTest extends ResetPostgres {
         Providers.of(LocalDateTime.now(ZoneId.systemDefault())),
         instanceOf(VersionRepository.class),
         instanceOf(StatusService.class),
-        instanceOf(ProgramApplicationTableView.class),
         instanceOf(ProgramApplicationListPageView.class),
         instanceOf(SettingsManifest.class));
   }

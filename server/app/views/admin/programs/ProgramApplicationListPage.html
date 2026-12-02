@@ -1,12 +1,12 @@
 <!--/*
-  Admin list of the applications submitted to one program, migrated 1:1 from
-  the j2html ProgramApplicationTableView. Rendered in the transitional
-  LegacyTailwindLayout; slated for replacement in the admin redesign.
+  Admin list of the applications submitted to one program. Rendered in the
+  transitional LegacyTailwindLayout; slated for replacement in the admin
+  redesign.
 */-->
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramApplicationListPageViewModel"*/-->
 <th:block th:fragment="content">
-  <!--/* The legacy page placed a CSRF input directly in <main>, before the list. */-->
+  <!--/* CSRF input directly in <main>, before the list. */-->
   <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
   <div data-testid="application-list">
     <h1
@@ -37,10 +37,9 @@
         th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${model.randomFieldId()}, 'search', 'Search by name, email, phone number, or application ID', ${model.search}, false, false, '10000', 'w-full mt-4')}"
       ></div>
       <!--/*
-        Status filter (legacy SelectWithLabel). The hidden placeholder option
-        and the "Any application status" option share the empty value, so
-        both carry the selected attribute when no status is selected, as the
-        legacy renderer did.
+        Status filter. The hidden placeholder option and the "Any application
+        status" option share the empty value, so both carry the selected
+        attribute when no status is selected.
       */-->
       <div
         th:if="${model.hasApplicationStatuses()}"
@@ -291,8 +290,8 @@
         <form method="GET">
           <!--/*
             Radio options are inlined rather than using the shared
-            RadioOption fragment: the legacy fields here were not marked
-            required, so they carry no aria-required attribute.
+            RadioOption fragment: these fields are not required, so they
+            carry no aria-required attribute.
           */-->
           <label
             th:with="radioId=${model.randomFieldId()}"
