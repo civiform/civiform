@@ -1,1 +1,2 @@
 civiform.errorprone.FinalOrAbstractClass
+civiform.errorprone.FilterInjectsProviders

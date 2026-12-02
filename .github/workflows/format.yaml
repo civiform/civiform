@@ -89,6 +89,3 @@ jobs:
         if: contains(toJSON(steps.file_changes.outputs.all_changed_files), 'bin/') || contains(toJSON(steps.file_changes.outputs.all_changed_files), '.github/workflows/format.yaml')
         id: check_bin_script_docs
         run: bin/help
-
-      - name: Run validate_filters_inject_providers
-        run: bin/validate_filters_inject_providers
