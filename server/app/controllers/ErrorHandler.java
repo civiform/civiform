@@ -4,6 +4,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import static j2html.TagCreator.div;
 
 import auth.UnauthorizedApiRequestException;
+import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.typesafe.config.Config;
 import controllers.admin.NotChangeableException;
@@ -25,15 +26,19 @@ import play.api.PlayException;
 import play.api.UsefulException;
 import play.api.routing.Router;
 import play.http.DefaultHttpErrorHandler;
+import play.i18n.Lang;
 import play.i18n.MessagesApi;
+import play.mvc.Http;
 import play.mvc.Http.Request;
 import play.mvc.Http.RequestHeader;
 import play.mvc.Result;
 import play.mvc.Results;
+import services.MessageKey;
 import services.apikey.ApiKeyNotFoundException;
 import services.applicant.exception.ApplicantNotFoundException;
 import services.applications.AccountHasNoEmailException;
 import services.applications.StatusEmailNotFoundException;
+import services.cloud.PublicStorageClient;
 import services.program.InvalidQuestionPositionException;
 import services.program.ProgramNotFoundException;
 import services.program.ProgramQuestionDefinitionInvalidException;
@@ -53,6 +58,7 @@ public final class ErrorHandler extends DefaultHttpErrorHandler {
   private static final Logger logger = LoggerFactory.getLogger(ErrorHandler.class);
 
   private final Provider<NotFound> notFoundPageProvider;
+  private final Provider<PublicStorageClient> publicStorageClientProvider;
   private final MessagesApi messagesApi;
   private final Environment environment;
   private final scala.Option<String> playEditor;
@@ -85,9 +91,11 @@ public final class ErrorHandler extends DefaultHttpErrorHandler {
       OptionalSourceMapper sourceMapper,
       Provider<Router> routes,
       Provider<NotFound> notFoundPageProvider,
+      Provider<PublicStorageClient> publicStorageClientProvider,
       MessagesApi messagesApi) {
     super(config, environment, sourceMapper, routes);
     this.notFoundPageProvider = checkNotNull(notFoundPageProvider);
+    this.publicStorageClientProvider = checkNotNull(publicStorageClientProvider);
     this.messagesApi = checkNotNull(messagesApi);
     this.environment = checkNotNull(environment);
 
@@ -149,27 +157,32 @@ public final class ErrorHandler extends DefaultHttpErrorHandler {
   }
 
   /**
-   * For client-level parser rejections like "Request entity too large", Play's message is passed
-   * directly into the target error <div> instead of rendering Play's full HTML error page
+   * For client-level parser rejections on question image uploads, renders an alert snippet into the
+   * target error <div> instead of Play's full HTML error page. For 413 Request Entity Too Large,
+   * replaces Play's default message with a user-friendly message derived from {@link
+   * PublicStorageClient#getFileLimitMb()}.
    */
   @Override
   public CompletionStage<Result> onClientError(
       RequestHeader request, int statusCode, String message) {
     if (isQuestionImageUpload(request)) {
+      String displayMessage = message;
+      if (statusCode == Http.Status.REQUEST_ENTITY_TOO_LARGE) {
+        int maxFileSizeMb = publicStorageClientProvider.get().getFileLimitMb();
+        displayMessage =
+            messagesApi
+                .preferred(ImmutableList.of(Lang.defaultLang()))
+                .at(MessageKey.FILEUPLOAD_VALIDATION_FILE_TOO_LARGE.getKeyName(), maxFileSizeMb);
+      }
       return CompletableFuture.completedFuture(
-          Results.status(statusCode, renderQuestionImageError(message))
+          Results.status(statusCode, renderQuestionImageError(displayMessage))
               .as(play.mvc.Http.MimeTypes.HTML));
     }
     return super.onClientError(request, statusCode, message);
   }
 
   private static String renderQuestionImageError(String message) {
-    return div(message)
-        .withClasses("text-red-600", "text-base", "py-2")
-        .withId("question-image-file-input-errors")
-        .attr("role", "alert")
-        .attr("aria-label", "Image upload error")
-        .render();
+    return div(message).withClasses("text-red-600", "text-base", "py-2").render();
   }
 
   private static boolean isQuestionImageUpload(RequestHeader request) {
