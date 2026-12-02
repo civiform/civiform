@@ -3,8 +3,6 @@ package controllers.admin;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static j2html.TagCreator.div;
 import static j2html.TagCreator.input;
-import static j2html.TagCreator.span;
-import static j2html.TagCreator.text;
 
 import actions.QuestionImagesEnabledAction;
 import auth.Authorizers;
@@ -108,6 +106,7 @@ public final class AdminQuestionImageController extends CiviFormController {
     return ok(div()
                 .withClasses("text-red-600", "text-xs", "p-1", "hidden")
                 .withId("question-image-file-input-errors")
+                .attr("data-testid", "question-image-upload-error")
                 .render()
             + input()
                 .withType("hidden")
@@ -154,11 +153,11 @@ public final class AdminQuestionImageController extends CiviFormController {
 
   private Result renderError(String errorMessage) {
     return badRequest(
-            div(span("Image upload error: ").withClass("usa-sr-only"), text(errorMessage))
+            div(errorMessage)
                 .withClasses("text-red-600", "text-base", "py-2")
                 .withId("question-image-file-input-errors")
+                .attr("data-testid", "question-image-upload-error")
                 .attr("role", "alert")
-                .attr("aria-label", "Image upload error")
                 .toString())
         .as(Http.MimeTypes.HTML);
   }

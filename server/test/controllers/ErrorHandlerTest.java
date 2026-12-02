@@ -175,9 +175,9 @@ public final class ErrorHandlerTest extends ResetPostgres {
     assertThat(result.status()).isEqualTo(Http.Status.REQUEST_ENTITY_TOO_LARGE);
     String html = contentAsString(result);
     assertThat(html).contains("id=\"question-image-file-input-errors\"");
+    assertThat(html).contains("data-testid=\"question-image-upload-error\"");
     assertThat(html).contains("role=\"alert\"");
-    assertThat(html).contains("aria-label=\"Image upload error\"");
-    assertThat(html).contains("<span class=\"usa-sr-only\">Image upload error: </span>");
+    assertThat(html).doesNotContain("aria-label=\"Image upload error\"");
     assertThat(html).contains("Your file is too large. Please choose a file less than 1 MB.");
     assertThat(html).doesNotContain("Request entity too large");
   }
@@ -199,8 +199,9 @@ public final class ErrorHandlerTest extends ResetPostgres {
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String html = contentAsString(result);
     assertThat(html).contains("id=\"question-image-file-input-errors\"");
+    assertThat(html).contains("data-testid=\"question-image-upload-error\"");
     assertThat(html).contains("role=\"alert\"");
-    assertThat(html).contains("aria-label=\"Image upload error\"");
+    assertThat(html).doesNotContain("aria-label=\"Image upload error\"");
     assertThat(html).contains("Bad request message");
   }
 

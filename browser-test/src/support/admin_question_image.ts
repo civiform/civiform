@@ -34,15 +34,17 @@ export class AdminQuestionImage {
   }
 
   getImageUploadError() {
-    return this.page.getByRole('alert', {name: 'Image upload error'})
+    return this.page.getByTestId('question-image-upload-error')
   }
 
   async expectNoUploadError() {
     await expect(this.getImageUploadError()).toBeHidden()
+    await expect(this.getImageUploadError()).not.toHaveAttribute('role')
   }
 
   async expectUploadError(errorMessage: string) {
     await expect(this.getImageUploadError()).toBeVisible()
+    await expect(this.getImageUploadError()).toHaveAttribute('role', 'alert')
     await expect(this.getImageUploadError()).toContainText(errorMessage)
   }
 
