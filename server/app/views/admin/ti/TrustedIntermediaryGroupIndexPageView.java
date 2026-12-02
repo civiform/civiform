@@ -8,8 +8,8 @@ import views.shared.LayoutDeps;
 
 /**
  * Thymeleaf view for the trusted intermediary group list page, rendering
- * TrustedIntermediaryGroupIndexPage.html. A 1:1 port of {@link TrustedIntermediaryGroupListView};
- * the redesigned page is {@link TrustedIntermediaryGroupListPageView}.
+ * TrustedIntermediaryGroupIndexPage.html. The redesigned page is {@link
+ * TrustedIntermediaryGroupListPageView}.
  */
 public final class TrustedIntermediaryGroupIndexPageView
     extends TransitionalLayoutBaseView<TrustedIntermediaryGroupIndexPageViewModel> {
