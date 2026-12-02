@@ -167,6 +167,21 @@ export class ApplicantQuestions {
     await this.page.waitForTimeout(1000)
   }
 
+  /**
+   * Uploads a PDF-named file whose contents are plain text, which the server rejects because the
+   * contents don't match the file type.
+   */
+  async answerFileUploadQuestionWithMismatchedContent(
+    fileName = 'not-really-a-pdf.pdf',
+  ) {
+    await this.page.setInputFiles('input[type=file]', {
+      name: fileName,
+      mimeType: 'application/pdf',
+      buffer: Buffer.from('This is plain text, not a PDF.'),
+    })
+    await waitForHtmxReady(this.page)
+  }
+
   /** Creates a file with the given size in MB and uploads it to the file upload question. */
   async answerFileUploadQuestionWithMbSize(mbSize: number) {
     const filePath = 'file-size-' + mbSize + '-mb.pdf'

@@ -20,7 +20,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.thymeleaf.exceptions.TemplateInputException;
 import parsers.FileUploadTypeException;
-import parsers.admin.QuestionImageStreamingMultipartBodyParser;
 import play.Environment;
 import play.api.OptionalSourceMapper;
 import play.api.PlayException;
@@ -39,6 +38,7 @@ import services.apikey.ApiKeyNotFoundException;
 import services.applicant.exception.ApplicantNotFoundException;
 import services.applications.AccountHasNoEmailException;
 import services.applications.StatusEmailNotFoundException;
+import services.cloud.PublicStorageClient;
 import services.program.InvalidQuestionPositionException;
 import services.program.ProgramNotFoundException;
 import services.program.ProgramQuestionDefinitionInvalidException;
@@ -58,6 +58,7 @@ public final class ErrorHandler extends DefaultHttpErrorHandler {
   private static final Logger logger = LoggerFactory.getLogger(ErrorHandler.class);
 
   private final Provider<NotFound> notFoundPageProvider;
+  private final Provider<PublicStorageClient> publicStorageClientProvider;
   private final MessagesApi messagesApi;
   private final Environment environment;
   private final scala.Option<String> playEditor;
@@ -90,9 +91,11 @@ public final class ErrorHandler extends DefaultHttpErrorHandler {
       OptionalSourceMapper sourceMapper,
       Provider<Router> routes,
       Provider<NotFound> notFoundPageProvider,
+      Provider<PublicStorageClient> publicStorageClientProvider,
       MessagesApi messagesApi) {
     super(config, environment, sourceMapper, routes);
     this.notFoundPageProvider = checkNotNull(notFoundPageProvider);
+    this.publicStorageClientProvider = checkNotNull(publicStorageClientProvider);
     this.messagesApi = checkNotNull(messagesApi);
     this.environment = checkNotNull(environment);
 
@@ -157,7 +160,7 @@ public final class ErrorHandler extends DefaultHttpErrorHandler {
    * For client-level parser rejections on question image uploads, renders an alert snippet into the
    * target error <div> instead of Play's full HTML error page. For 413 Request Entity Too Large,
    * replaces Play's default message with a user-friendly message derived from {@link
-   * QuestionImageStreamingMultipartBodyParser#MAX_FILE_SIZE}.
+   * PublicStorageClient#getFileLimitMb()}.
    */
   @Override
   public CompletionStage<Result> onClientError(
@@ -165,8 +168,7 @@ public final class ErrorHandler extends DefaultHttpErrorHandler {
     if (isQuestionImageUpload(request)) {
       String displayMessage = message;
       if (statusCode == Http.Status.REQUEST_ENTITY_TOO_LARGE) {
-        long maxFileSizeMb =
-            QuestionImageStreamingMultipartBodyParser.MAX_FILE_SIZE / (1024L * 1024L);
+        int maxFileSizeMb = publicStorageClientProvider.get().getFileLimitMb();
         displayMessage =
             messagesApi
                 .preferred(ImmutableList.of(Lang.defaultLang()))

@@ -1,35 +1,30 @@
-%NAME translationField - text-input branch, never required; unescaped English hint
+%NAME translationField - text input, no markdown hint; escaped value, unescaped English hint
 %TEMPLATE_MODE HTML
-# Mirror of the textarea case: with textarea=false the fake TextField
-# renders alone, forwarding the field's values with required=false.
+# Mirror of the textarea case: with textarea=false only the text input
+# renders. The value attribute is escaped, which is why the fragment builds
+# the input by hand instead of using cf:input.
 %CONTEXT
 # TranslationField(id, name, label, value, textarea, markdown, defaultTextHtml)
 field = @views.admin.questions.QuestionTranslationPageViewModel$TranslationField@builder() \
     .id("opt-1-es").name("options[]").label("Answer option") \
-    .value("Si").textarea(false).markdown(false) \
+    .value("Si <b>").textarea(false).markdown(false) \
     .defaultTextHtml("<p>Yes</p>").build()
 # ----------------------------------------------------------------------
 %INPUT
 <div th:replace="~{admin/questions/fragments/TranslationField :: translationField(${field})}"></div>
 # ----------------------------------------------------------------------
-# Both field fragments are faked; see translationFieldTextarea.thtest.
-%INPUT[admin/shared/LegacyFieldWithLabel/TextareaField]
-<div
-  th:fragment="textareaField(id, name, label, value, required, disabled, markdown, markdownLink, wrapperClasses)"
-  th:text="|textareaField(${id}, ${name}, ${label}, ${value}, required=${required}, disabled=${disabled}, markdown=${markdown}, markdownLink=${markdownLink}, ${wrapperClasses})|"
-></div>
-# ----------------------------------------------------------------------
-%INPUT[admin/shared/LegacyFieldWithLabel/TextField]
-<div
-  th:fragment="textField(id, name, label, value, required, disabled, maxlength, wrapperClasses)"
-  th:text="|textField(${id}, ${name}, ${label}, ${value}, required=${required}, disabled=${disabled}, ${maxlength}, ${wrapperClasses})|"
-></div>
-# ----------------------------------------------------------------------
 %OUTPUT
-<div class="grid gap-6 grid-cols-2">
-  <div>textField(opt-1-es, options[], Answer option, Si, required=false, disabled=false, 10000, mb-2)</div>
-  <div class="px-2 py-1 text-sm bg-gray-100">
-    <p class="font-medium">English text:</p>
-    <div class="font-sans"><p>Yes</p></div>
+<div class="grid-row grid-gap-3">
+  <div class="grid-col-6">
+    <div class="usa-form-group spacing-05">
+      <label class="usa-label" for="opt-1-es">Answer option</label>
+      <input type="text" class="usa-input maxw-full" maxlength="10000" id="opt-1-es" name="options[]" value="Si &lt;b&gt;" />
+    </div>
+  </div>
+  <div class="grid-col-6 display-flex flex-column">
+    <div class="flex-fill spacing-05 padding-x-1 padding-y-05 bg-base-lightest font-sans-2xs">
+      <div class="text-semibold">English text:</div>
+      <div class="spacing-0"><p>Yes</p></div>
+    </div>
   </div>
 </div>

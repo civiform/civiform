@@ -25,6 +25,7 @@ import play.mvc.Http;
 import play.mvc.Result;
 import repository.ResetPostgres;
 import services.apikey.ApiKeyNotFoundException;
+import services.cloud.PublicStorageClient;
 import services.program.ProgramNotFoundException;
 import views.errors.NotFound;
 
@@ -127,6 +128,7 @@ public final class ErrorHandlerTest extends ResetPostgres {
             instanceOf(OptionalSourceMapper.class),
             () -> instanceOf(Router.class),
             () -> instanceOf(NotFound.class),
+            () -> instanceOf(PublicStorageClient.class),
             instanceOf(MessagesApi.class));
 
     Result result =
