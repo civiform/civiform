@@ -10,7 +10,7 @@ import views.shared.LayoutDeps;
  * Thymeleaf view for a program admin viewing a single submitted application, rendering
  * ProgramApplicationPage.html.
  *
- * <p>1:1 port of {@link ProgramApplicationView}; slated for replacement by an {@link
+ * <p>Renders on the transitional legacy Tailwind layout. It is slated for replacement by an {@link
  * views.admin.AdminLayoutBaseView} page in the admin redesign.
  */
 public final class ProgramApplicationPageView

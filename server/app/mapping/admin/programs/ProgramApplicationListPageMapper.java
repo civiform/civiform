@@ -1,5 +1,6 @@
 package mapping.admin.programs;
 
+import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
 import controllers.admin.routes;
 import java.util.Optional;
@@ -19,13 +20,42 @@ import services.statuses.StatusDefinitions;
 import views.ApplicantUtils;
 import views.admin.programs.ProgramApplicationListPageViewModel;
 import views.admin.programs.ProgramApplicationListPageViewModel.ApplicationRow;
-import views.admin.programs.ProgramApplicationTableView.RenderFilterParams;
 import views.admin.shared.LegacyPagination;
 
 /** Maps data to the ProgramApplicationListPageViewModel for the program applications list page. */
 public final class ProgramApplicationListPageMapper {
 
   private static final Logger log = LoggerFactory.getLogger(ProgramApplicationListPageMapper.class);
+
+  /** The filter values the applications list was requested with. */
+  @AutoValue
+  public abstract static class RenderFilterParams {
+    public abstract Optional<String> search();
+
+    public abstract Optional<String> fromDate();
+
+    public abstract Optional<String> untilDate();
+
+    public abstract Optional<String> selectedApplicationStatus();
+
+    public static Builder builder() {
+      return new AutoValue_ProgramApplicationListPageMapper_RenderFilterParams.Builder();
+    }
+
+    @AutoValue.Builder
+    public abstract static class Builder {
+      public abstract Builder setSearch(Optional<String> search);
+
+      public abstract Builder setFromDate(Optional<String> fromDate);
+
+      public abstract Builder setUntilDate(Optional<String> untilDate);
+
+      public abstract Builder setSelectedApplicationStatus(
+          Optional<String> selectedApplicationStatus);
+
+      public abstract RenderFilterParams build();
+    }
+  }
 
   /**
    * Maps one page of a program's submitted applications to the view model.

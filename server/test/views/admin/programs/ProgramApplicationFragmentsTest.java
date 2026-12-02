@@ -11,20 +11,19 @@ import support.thymeleaf.ThymeleafFragmentTester;
  *
  * <p>Each case is a {@code .thtest} file under {@code
  * test/resources/thymeleaf/admin/programs/programApplicationFragments/}: it declares the fragment
- * call, the context it needs, and the markup the fragment is expected to produce, derived from the
- * legacy j2html {@link ProgramApplicationView} DOM.
+ * call, the context it needs, and the markup the fragment is expected to produce.
  */
 public final class ProgramApplicationFragmentsTest {
 
   private static final String DIR = "admin/programs/programApplicationFragments/";
 
-  /** Legacy source: ProgramApplicationView#renderApplicationBlock with a plain text answer. */
+  /** Block card with a plain text answer. */
   @Test
   public void blockCard_textAnswerWithoutEligibility() {
     ThymeleafFragmentTester.run(DIR + "blockCardTextAnswer.thtest");
   }
 
-  /** Legacy source: ProgramApplicationView#renderAnswer file branches. */
+  /** Block card with multiple-file and single-file answers. */
   @Test
   public void blockCard_multipleAndSingleFileAnswers() {
     ThymeleafFragmentTester.run(DIR + "blockCardFileAnswers.thtest");
@@ -46,13 +45,13 @@ public final class ProgramApplicationFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "legacyModalShell.thtest");
   }
 
-  /** Legacy source: ProgramApplicationView#renderUpdateNoteConfirmationModal, no note yet. */
+  /** Note form with no note yet. */
   @Test
   public void noteForm_withoutExistingNote() {
     ThymeleafFragmentTester.run(DIR + "noteFormEmpty.thtest");
   }
 
-  /** Legacy source: ProgramApplicationView#renderUpdateNoteConfirmationModal, existing note. */
+  /** Note form with an existing note. */
   @Test
   public void noteForm_withExistingNote() {
     ThymeleafFragmentTester.run(DIR + "noteFormWithNote.thtest");

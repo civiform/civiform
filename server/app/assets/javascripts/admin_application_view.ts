@@ -14,8 +14,9 @@ class AdminApplicationView {
   // These values should be kept in sync with those in AdminApplicationController.java.
   private static REDIRECT_URI_INPUT_NAME = 'redirectUri'
 
-  // These values should be kept in sync with those in admin_applications.ts and
-  // ProgramApplicationView.java.
+  // These values should be kept in sync with those in admin_applications.ts,
+  // AdminApplicationController.java, and the admin/programs/fragments
+  // ApplicationStatusModal.html and ApplicationNoteModal.html templates.
   private static PROGRAM_ID_INPUT_NAME = 'programId'
   private static APPLICATION_ID_INPUT_NAME = 'applicationId'
   private static CURRENT_STATUS_INPUT_NAME = 'currentStatus'
