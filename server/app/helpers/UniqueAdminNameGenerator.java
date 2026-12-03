@@ -76,11 +76,11 @@ public final class UniqueAdminNameGenerator {
    * <p>Only spelled-out number words count, so "fees - copy form" does not match as it is not part
    * of the sequence.
    *
-   * <p>It does not attempt to match only valid sequences of the words as that is onerous.
+   * <p>It does not attempt to validate the sequence of the words as that is onerous.
    *
-   * <p>Legacy " -_- a" suffixes are left as part of the base name, and any future changes need to
-   * account for all preceding formats as the admin ID key generator elides name values to generate
-   * the keys, and we can't change the key that is generated. See {@link
+   * <p>Legacy " -_- a" suffixes (before Jan 2027) are left as part of the base name, and any future
+   * changes need to account for all preceding formats as the admin ID key generator elides name
+   * values to generate the keys, and we can't change the key that is generated. See {@link
    * QuestionDefinition#getQuestionNameKey()}
    */
   private static final Pattern SUFFIX_PATTERN =
@@ -117,8 +117,8 @@ public final class UniqueAdminNameGenerator {
    *   <li>If "fee", "fee - copy" and "fee - copy three" exist, copying "fee - copy three" generates
    *       "fee - copy two".
    *   <li>If "fee" doesn't exist, copying "fee - copy two" generates "fee - copy two - copy".
-   *   <li>"fee - copy form" has no copy suffix ("form" isn't a number), so copying it generates
-   *       "fee - copy form - copy".
+   *   <li>"fee - copy form" has no valid copy suffix ("form" isn't a number), so copying it
+   *       generates "fee - copy form - copy".
    * </ul>
    *
    * <p>The count is spelled out in words because question admin id keys drop digits (see {@link
@@ -132,11 +132,9 @@ public final class UniqueAdminNameGenerator {
    * already exists before calling this method, as otherwise it may be returned.
    */
   public String generate(String originalName, List<String> newNamesSoFar) {
-    // If the question name has a copy suffix (for example "admin name - copy two") and the question
-    // it would be a copy of exists, strip the suffix to find the base name. This lets us correctly
-    // increment the copy number so we don't end up with admin names like "admin name - copy -
-    // copy" when this method generated the first "- copy". If that question
-    // doesn't  exist, the suffix is included as part of the name.
+    // If the question name has a copy suffix (e.g. "admin name - copy two")
+    // and the question it would be a copy of exists ("admin name") then
+    // assume this method generated it and use extract the base name it copied.
     Matcher matcher = SUFFIX_PATTERN.matcher(originalName);
     String newNameBase = originalName;
     if (matcher.find()) {
