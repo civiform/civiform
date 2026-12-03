@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 %OUTPUT
 <div
-  class="usa-alert usa-alert--success mb-4 w-3/5"
+  class="usa-alert usa-alert--success maxw-tablet"
   aria-live="polite"
   role="alert"
 >

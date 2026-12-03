@@ -253,6 +253,59 @@ public final class TrustedIntermediaryControllerTest extends WithMockedProfiles 
   }
 
   @Test
+  public void addClient_WithMissingDob_rendersUswdsFieldErrors() {
+    Request request = fakeRequestBuilder().bodyForm(ImmutableMap.of("dob", "")).build();
+    TrustedIntermediaryGroupModel trustedIntermediaryGroup =
+        repo.getTrustedIntermediaryGroup(profileUtils.currentUserProfile(request)).get();
+
+    Result result = tiController.addClient(trustedIntermediaryGroup.id, request);
+    String content = contentAsString(result);
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(content)
+        .contains(
+            "usa-form-group spacing-05 usa-form-group--error",
+            "class=\"usa-error-message\"",
+            "usa-input usa-input--error");
+    assertThat(content).doesNotContain("ti-header-band", "text-red-600");
+  }
+
+  @Test
+  public void dashboard_rendersUswdsPage() {
+    Request request = fakeRequest();
+
+    Result result =
+        tiController.dashboard(
+            request,
+            /* nameQuery= */ Optional.empty(),
+            /* dayQuery= */ Optional.empty(),
+            /* monthQuery= */ Optional.empty(),
+            /* yearQuery= */ Optional.empty(),
+            /* page= */ Optional.of(1));
+    String content = contentAsString(result);
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(content)
+        .contains(
+            "id=\"ti-search-form\"",
+            "usa-memorable-date",
+            "usa-card__body grid-row grid-gap-4",
+            "data-testid=\"ti-nav\"");
+    assertThat(content).doesNotContain("ti-header-band", "px-20", "w-2/5", "text-blue-600");
+  }
+
+  @Test
+  public void accountSettings_rendersUswdsPage() {
+    Result result = tiController.accountSettings(fakeRequest());
+    String content = contentAsString(result);
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(content)
+        .contains("data-testid=\"org-members-table\"", "usa-table usa-table--striped width-full");
+    assertThat(content).doesNotContain("ti-header-band", "px-20", "w-5/6");
+  }
+
+  @Test
   public void addClient_WithAllInformation() {
     Request request =
         fakeRequestBuilder()

@@ -22,17 +22,16 @@ option.memorableDate.December=12 - December
 %INPUT
 <fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', '1', 'dayQuery', '28', 'yearQuery', '1986', false)}"></fieldset>
 # ----------------------------------------------------------------------
-# The error div holds only whitespace where the legacy one was empty; it is a
-# block element, so it renders the same.
+# The error div holds only whitespace and is hidden when there is no error.
 %OUTPUT
 <fieldset id="date-of-birth-fieldset" class="usa-fieldset">
-  <div class="text-red-600 text-xs" id="memorable_date_error">
+  <div class="usa-error-message display-none" id="memorable_date_error">
   </div>
   <div class="usa-memorable-date">
-    <div class="usa-form-group usa-form-group--month usa-form-group--select">
-      <label class="usa-label" for="date-of-birth-month"
-        >Month<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
-      >
+    <div
+      class="usa-form-group usa-form-group--month usa-form-group--select spacing-05"
+    >
+      <label class="usa-label" for="date-of-birth-month">Month</label>
       <select
         class="usa-select"
         id="date-of-birth-month"
@@ -54,10 +53,8 @@ option.memorableDate.December=12 - December
         <option value="12">12 - December</option>
       </select>
     </div>
-    <div class="usa-form-group usa-form-group--day">
-      <label class="usa-label" for="date-of-birth-day"
-        >Day<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
-      >
+    <div class="usa-form-group usa-form-group--day spacing-05">
+      <label class="usa-label" for="date-of-birth-day">Day</label>
       <input
         class="usa-input"
         id="date-of-birth-day"
@@ -69,10 +66,8 @@ option.memorableDate.December=12 - December
         value="28"
       />
     </div>
-    <div class="usa-form-group usa-form-group--year">
-      <label class="usa-label" for="date-of-birth-year"
-        >Year<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
-      >
+    <div class="usa-form-group usa-form-group--year spacing-05">
+      <label class="usa-label" for="date-of-birth-year">Year</label>
       <input
         class="usa-input"
         id="date-of-birth-year"

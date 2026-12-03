@@ -8,7 +8,7 @@
   <div
     th:if="${model.errorMessage != null}"
     th:id="${model.errorToastId}"
-    class="hidden cf-toast-data"
+    class="display-none cf-toast-data"
     canDismiss="false"
     canIgnore="false"
     toastDuration="0"
@@ -19,82 +19,73 @@
 </th:block>
 
 <th:block th:fragment="content">
-  <!--/* The layout's <main> supplies the legacy wrapper, so these are the
-         direct children of <main> in the legacy j2html DOM. */-->
-  <h1 class="py-16 px-20 ti-header-band" th:text="${model.tiGroupName}"></h1>
-  <nav
-    th:replace="~{trustedintermediary/fragments/TabButtons :: tabButtons(${model.clientListUrl}, ${model.accountSettingsUrl}, 'CLIENT_LIST')}"
-  ></nav>
-  <div
-    class="flex items-center h-24 px-20 ti-header-band mb-10 justify-between"
-  >
-    <h2 class="mb-0" th:text="#{title.allClients}"></h2>
-    <a
-      id="add-new-client"
-      class="usa-button"
-      th:href="${model.addClientUrl}"
-      th:text="#{button.addNewClient}"
-    ></a>
-  </div>
+  <div class="padding-x-10 padding-y-6 spacing-4">
+    <h1 th:text="${model.tiGroupName}"></h1>
+    <nav
+      th:replace="~{trustedintermediary/fragments/TabButtons :: tabButtons(${model.clientListUrl}, ${model.accountSettingsUrl}, 'CLIENT_LIST')}"
+    ></nav>
+    <div class="display-flex flex-align-center flex-justify">
+      <h2 th:text="#{title.allClients}"></h2>
+      <a
+        id="add-new-client"
+        class="usa-button"
+        th:href="${model.addClientUrl}"
+        th:text="#{button.addNewClient}"
+      ></a>
+    </div>
 
-  <div class="px-20">
-    <h4 th:text="#{header.search}"></h4>
-    <div>
+    <div class="spacing-2">
+      <h4 th:text="#{header.search}"></h4>
       <form
         id="ti-search-form"
-        class="flex my-6"
+        class="grid-row grid-gap-2 flex-align-end"
         method="GET"
         th:action="${model.searchUrl}"
       >
-        <div class="flex flex-col justify-between">
-          <div>
-            <label
-              class="usa-label"
-              id="name-search"
-              for="name-query"
-              th:text="#{label.searchByName}"
-            ></label>
-            <span class="usa-hint" th:text="#{label.nameExample}"></span>
-          </div>
+        <div class="grid-col-auto spacing-05">
+          <label
+            class="usa-label"
+            id="name-search"
+            for="name-query"
+            th:text="#{label.searchByName}"
+          ></label>
+          <span class="usa-hint" th:text="#{label.nameExample}"></span>
           <input
-            class="usa-input mt-12"
+            class="usa-input"
             id="name-query"
             name="nameQuery"
             th:value="${model.nameQuery}"
           />
         </div>
-        <div class="ml-6">
-          <div>
-            <legend class="usa-legend" th:text="#{label.searchByDob}"></legend>
-            <span
-              class="usa-hint"
-              id="mdHint"
-              th:text="#{label.dobExample}"
-            ></span>
-          </div>
+        <div class="grid-col-auto spacing-05">
+          <legend class="usa-legend" th:text="#{label.searchByDob}"></legend>
+          <span
+            class="usa-hint"
+            id="mdHint"
+            th:text="#{label.dobExample}"
+          ></span>
           <fieldset
             th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', ${model.monthQuery}, 'dayQuery', ${model.dayQuery}, 'yearQuery', ${model.yearQuery}, ${!model.validSearch})}"
           ></fieldset>
         </div>
-        <!--/* Hidden through the hidden attribute, as j2html's isHidden() did. */-->
         <input
-          hidden
+          type="hidden"
           th:value="${templateGlobals.csrfToken()}"
           name="csrfToken"
         />
-        <div class="flex flex-col justify-end">
+        <div class="grid-col-auto">
           <button
             type="submit"
-            class="usa-button usa-button--outline ml-6 h-11"
+            class="usa-button usa-button--outline"
             th:text="#{button.search}"
           ></button>
         </div>
       </form>
-      <div class="flex items-center mb-4">
+      <div class="display-flex flex-align-center">
         <h3
           th:if="${model.validSearch}"
           data-testid="displaying-clients"
-          class="mr-6"
+          class="margin-right-3"
           th:switch="${model.clientCountHeading.name()}"
         >
           <th:block
@@ -110,17 +101,15 @@
             th:text="#{title.displayingMultiClients(${model.clientCount})}"
           ></th:block>
         </h3>
-        <u class="text-sm"
-          ><a
-            th:href="${model.searchUrl}"
-            class="text-blue-600 hover:text-blue-500 inline-flex items-center"
-            th:text="#{button.clearSearch}"
-          ></a
-        ></u>
+        <a
+          th:href="${model.searchUrl}"
+          class="usa-link font-sans-xs"
+          th:text="#{button.clearSearch}"
+        ></a>
       </div>
     </div>
 
-    <div>
+    <div class="spacing-2">
       <!--/* th:replace nests inside the th:each and th:if elements: fragment
              inclusion is evaluated before iteration and conditionals on the
              same element. */-->

@@ -14,31 +14,22 @@ label.nameSuffix=Suffix
 <div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: nameSuffixSelect(${form})}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="mb-2">
-  <label for="name-suffix-select" class="usa-label mt-0"
-    >Suffix<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
-  >
-  <div class="flex flex-col">
-    <select
-      maxlength="10000"
-      id="name-suffix-select"
-      name="nameSuffix"
-      class="usa-select"
-    >
-      <option value="" hidden></option>
-      <optgroup label="">
-        <option
-          class="cf-multi-option-question-option cf-multi-option-value"
-          value="JR"
-          selected="selected"
-        >Jr.</option>
-        <option
-          class="cf-multi-option-question-option cf-multi-option-value"
-          value="SR"
-        >Sr.</option>
-      </optgroup>
-    </select>
-    <div id="name-suffix-select-errors" class="text-red-600 text-xs p-1 hidden">
-    </div>
+<div class="usa-form-group spacing-05">
+  <label for="name-suffix-select" class="usa-label">Suffix</label>
+  <select id="name-suffix-select" name="nameSuffix" class="usa-select">
+    <option value="" hidden></option>
+    <optgroup label="">
+      <option
+        class="cf-multi-option-question-option cf-multi-option-value"
+        value="JR"
+        selected="selected"
+      >Jr.</option>
+      <option
+        class="cf-multi-option-question-option cf-multi-option-value"
+        value="SR"
+      >Sr.</option>
+    </optgroup>
+  </select>
+  <div id="name-suffix-select-errors" class="usa-error-message display-none">
   </div>
 </div>

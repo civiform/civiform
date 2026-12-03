@@ -26,51 +26,47 @@ label.notes=Notes
 %INPUT[admin/shared/LegacySvgFragments]
 <svg th:fragment="iconCake(classes)" th:text="|iconCake(${classes})|"></svg>
 # ----------------------------------------------------------------------
-# The contact info div holds only whitespace where the legacy one was empty;
-# the phone number and email rows are block elements, so it renders the same.
+# The contact info div holds only whitespace when there is no phone number
+# or email.
 %OUTPUT
 <li class="usa-card grid-col-12">
   <div class="usa-card__container">
-    <div class="usa-card__header flex justify-between">
-      <div class="flex-col">
-        <div class="flex">
+    <div class="usa-card__header display-flex flex-justify flex-align-start">
+      <div class="spacing-05">
+        <div class="display-flex flex-align-center">
           <h2 class="usa-card__heading">Gu, Darren</h2>
-          <u class="ml-2"
-            ><a
-              id="edit-client"
-              href="/admin/tiDash/editClientForm/7"
-              class="text-blue-600 hover:text-blue-500 inline-flex items-center"
-              >Edit</a
-            ></u
+          <a
+            id="edit-client"
+            href="/admin/tiDash/editClientForm/7"
+            class="usa-link margin-left-1"
+            >Edit</a
           >
         </div>
-        <div class="flex text-xs">
-          <svg>iconCake(h-3 w-3 mr-1)</svg>
-          <p></p>
+        <div class="display-flex flex-align-center font-sans-3xs">
+          <svg>iconCake(usa-icon margin-right-05)</svg>
+          <span></span>
         </div>
       </div>
-      <div>
-        <a
-          class="usa-button usa-button--outline"
-          id="act-as-42-button"
-          href="/applicants/42/programs"
-          >View applications</a
-        >
-      </div>
+      <a
+        class="usa-button usa-button--outline"
+        id="act-as-42-button"
+        href="/applicants/42/programs"
+        >View applications</a
+      >
     </div>
-    <div class="usa-card__body flex">
-      <div class="w-2/5">
-        <label for="card_contact_info" class="whitespace-nowrap">Contact Information</label>
-        <div class="text-xs" id="card_contact_info">
+    <div class="usa-card__body grid-row grid-gap-4">
+      <div class="grid-col-4 spacing-05">
+        <label for="card_contact_info" class="text-no-wrap">Contact Information</label>
+        <div class="font-sans-3xs" id="card_contact_info">
         </div>
       </div>
-      <div class="ml-10 w-2/5">
-        <label for="card_applications" class="whitespace-nowrap">1 application submitted</label>
-        <p class="text-xs" id="card_applications">Food Assistance</p>
+      <div class="grid-col-4 spacing-05">
+        <label for="card_applications" class="text-no-wrap">1 application submitted</label>
+        <p class="font-sans-3xs margin-0" id="card_applications">Food Assistance</p>
       </div>
-      <div class="ml-10 w-3/5">
+      <div class="grid-col-4 spacing-05">
         <label for="card_notes">Notes</label>
-        <p class="text-xs" id="card_notes"></p>
+        <p class="font-sans-3xs margin-0" id="card_notes"></p>
       </div>
     </div>
   </div>
