@@ -47,15 +47,6 @@ import views.trustedintermediary.ApplicationBaseViewParams;
 
 /** Renders a page for answering questions in a program screen (block). */
 public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
-  /**
-   * This fallback should not ever be reached, but it is here in the event that the {@link
-   * SettingsManifest} can't find it in the config to allow for basic functionality to continue.
-   * This should be kept in sync with the config value `file_upload_allowed_file_type_specifiers` in
-   * the application.conf file.
-   */
-  private static final String ALLOWED_FILE_TYPE_SPECIFIERS_FALLBACK =
-      "image/jpeg,image/png,image/gif,image/webp,image/tiff,image/bmp,.pdf";
-
   private final FileUploadViewStrategy fileUploadViewStrategy;
   private final GeoJsonDataRepository mapDataRepository;
   private final PublicStorageClient publicStorageClient;
@@ -157,9 +148,7 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
           "maxFileSizeMb", applicationParams.applicantStorageClient().getFileLimitMb());
       context.setVariable(
           "fileUploadAllowedFileTypeSpecifiers",
-          settingsManifest
-              .getFileUploadAllowedFileTypeSpecifiers()
-              .orElse(ALLOWED_FILE_TYPE_SPECIFIERS_FALLBACK));
+          settingsManifest.getFileUploadAllowedFileTypeSpecifiers().get());
       context.setVariable(
           "hxSelectFileForUploadUrl",
           applicantRoutes
@@ -604,9 +593,7 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
     context.setVariable("maxFileSizeMb", params.applicantStorageClient().getFileLimitMb());
     context.setVariable(
         "fileUploadAllowedFileTypeSpecifiers",
-        settingsManifest
-            .getFileUploadAllowedFileTypeSpecifiers()
-            .orElse(ALLOWED_FILE_TYPE_SPECIFIERS_FALLBACK));
+        settingsManifest.getFileUploadAllowedFileTypeSpecifiers().get());
 
     final String previousBlockRoute;
     final String reviewRoute;
