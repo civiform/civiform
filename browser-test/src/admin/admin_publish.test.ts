@@ -15,11 +15,6 @@ test.describe(
     const draftQuestionText = `${questionText} new version`
 
     test.beforeEach(async ({page, adminPrograms, adminQuestions}) => {
-      await enableFeatureFlag(
-        page,
-        'ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED',
-      )
-
       await loginAsAdmin(page)
 
       // Create a hidden program with no questions
