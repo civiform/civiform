@@ -67,6 +67,7 @@ import services.statuses.StatusService;
 import support.ProgramBuilder;
 import views.admin.programs.ProgramApplicationListPageView;
 import views.admin.programs.ProgramApplicationPageView;
+import views.shared.LayoutDeps;
 
 public final class AdminApplicationControllerTest extends ResetPostgres {
   private static final String UNSET_STATUS_TEXT = "";
@@ -955,6 +956,18 @@ public final class AdminApplicationControllerTest extends ResetPostgres {
             instanceOf(AccountRepository.class));
     ProfileUtils profileUtilsNoOpTester =
         new ProfileUtilsNoOpTester(instanceOf(SessionStore.class), profileFactory, profileTester);
+
+    // The page views read the current profile for the admin header, so they need the no-op
+    // ProfileUtils too.
+    LayoutDeps defaultLayoutDeps = instanceOf(LayoutDeps.class);
+    LayoutDeps layoutDeps =
+        new LayoutDeps(
+            defaultLayoutDeps.baseViewDeps(),
+            defaultLayoutDeps.bundledAssetsFinder(),
+            profileUtilsNoOpTester,
+            defaultLayoutDeps.deploymentType(),
+            defaultLayoutDeps.clock());
+
     return new AdminApplicationController(
         instanceOf(ProgramRepository.class),
         instanceOf(ProgramService.class),
@@ -963,7 +976,7 @@ public final class AdminApplicationControllerTest extends ResetPostgres {
         instanceOf(FormFactory.class),
         instanceOf(JsonExporterService.class),
         instanceOf(PdfExporterService.class),
-        instanceOf(ProgramApplicationPageView.class),
+        new ProgramApplicationPageView(layoutDeps),
         instanceOf(ProgramAdminApplicationService.class),
         profileUtilsNoOpTester,
         instanceOf(MessagesApi.class),
@@ -971,7 +984,7 @@ public final class AdminApplicationControllerTest extends ResetPostgres {
         Providers.of(LocalDateTime.now(ZoneId.systemDefault())),
         instanceOf(VersionRepository.class),
         instanceOf(StatusService.class),
-        instanceOf(ProgramApplicationListPageView.class),
+        new ProgramApplicationListPageView(layoutDeps),
         instanceOf(SettingsManifest.class));
   }
 
