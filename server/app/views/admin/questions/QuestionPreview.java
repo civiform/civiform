@@ -14,6 +14,7 @@ import java.util.Optional;
 import models.ApplicantModel;
 import modules.ThymeleafModule;
 import org.thymeleaf.TemplateEngine;
+import parsers.FileTypeSpecifier;
 import play.i18n.Messages;
 import play.mvc.Http.Request;
 import services.BundledAssetsFinder;
@@ -106,6 +107,11 @@ public final class QuestionPreview extends ApplicantBaseView {
     context.setVariable(
         "fileUploadAllowedFileTypeSpecifiers",
         settingsManifest.getFileUploadAllowedFileTypeSpecifiers().orElse("image/*,.pdf"));
+    context.setVariable(
+        "fileUploadAcceptedTypeNames",
+        FileTypeSpecifier.displayNames(
+            settingsManifest.getFileUploadAllowedFileTypeSpecifiers().orElse("image/*,.pdf"),
+            params.messages().lang().toLocale()));
     context.setVariable("isPreview", true);
     context.setVariable("homeUrl", index(params, applicantRoutes));
     context.setVariable(

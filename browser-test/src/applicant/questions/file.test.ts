@@ -160,6 +160,12 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
         ).toBeVisible()
       })
 
+      await test.step('Shows the accepted file types in the hint', async () => {
+        await expect(
+          page.getByText(/This question accepts .*PDF file types\./),
+        ).toBeVisible()
+      })
+
       await test.step('Shows error when file size is too large', async () => {
         await applicantQuestions.answerFileUploadQuestionWithMbSize(101)
 

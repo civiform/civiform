@@ -21,6 +21,7 @@ import models.ApplicantModel.Suffix;
 import models.GeoJsonDataModel;
 import modules.ThymeleafModule;
 import org.thymeleaf.TemplateEngine;
+import parsers.FileTypeSpecifier;
 import play.mvc.Http.Request;
 import repository.GeoJsonDataRepository;
 import services.BundledAssetsFinder;
@@ -159,6 +160,13 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
           settingsManifest
               .getFileUploadAllowedFileTypeSpecifiers()
               .orElse(ALLOWED_FILE_TYPE_SPECIFIERS_FALLBACK));
+      context.setVariable(
+          "fileUploadAcceptedTypeNames",
+          FileTypeSpecifier.displayNames(
+              settingsManifest
+                  .getFileUploadAllowedFileTypeSpecifiers()
+                  .orElse(ALLOWED_FILE_TYPE_SPECIFIERS_FALLBACK),
+              applicationParams.messages().lang().toLocale()));
       context.setVariable(
           "hxSelectFileForUploadUrl",
           applicantRoutes
@@ -606,6 +614,13 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
         settingsManifest
             .getFileUploadAllowedFileTypeSpecifiers()
             .orElse(ALLOWED_FILE_TYPE_SPECIFIERS_FALLBACK));
+    context.setVariable(
+        "fileUploadAcceptedTypeNames",
+        FileTypeSpecifier.displayNames(
+            settingsManifest
+                .getFileUploadAllowedFileTypeSpecifiers()
+                .orElse(ALLOWED_FILE_TYPE_SPECIFIERS_FALLBACK),
+            params.messages().lang().toLocale()));
 
     final String previousBlockRoute;
     final String reviewRoute;

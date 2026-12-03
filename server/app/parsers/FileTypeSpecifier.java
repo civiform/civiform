@@ -5,6 +5,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
+import java.text.ListFormat;
 import java.util.Locale;
 import lombok.Getter;
 import org.slf4j.Logger;
@@ -16,16 +17,16 @@ import org.slf4j.LoggerFactory;
  */
 @Getter
 public enum FileTypeSpecifier {
-  IMAGE_WILDCARD("image/*", "image/*"),
+  IMAGE_WILDCARD("image/*", "image/*", "image"),
 
-  PNG(".png", "image/png"),
-  JPG(".jpg", "image/jpeg"),
-  JPEG(".jpeg", "image/jpeg"),
-  GIF(".gif", "image/gif"),
-  PDF(".pdf", "application/pdf"),
-  BMP(".bmp", "image/bmp"),
-  WEBP(".webp", "image/webp"),
-  TIFF(".tiff", "image/tiff");
+  PNG(".png", "image/png", "PNG"),
+  JPG(".jpg", "image/jpeg", "JPEG"),
+  JPEG(".jpeg", "image/jpeg", "JPEG"),
+  GIF(".gif", "image/gif", "GIF"),
+  PDF(".pdf", "application/pdf", "PDF"),
+  BMP(".bmp", "image/bmp", "BMP"),
+  WEBP(".webp", "image/webp", "WebP"),
+  TIFF(".tiff", "image/tiff", "TIFF");
 
   private static final Logger logger = LoggerFactory.getLogger(FileTypeSpecifier.class);
 
@@ -34,7 +35,10 @@ public enum FileTypeSpecifier {
   private final String extension;
   private final String mimeType;
 
-  FileTypeSpecifier(String extension, String mimeType) {
+  /** The name shown to applicants for this type. Specifiers with the same MIME type share one. */
+  private final String displayName;
+
+  FileTypeSpecifier(String extension, String mimeType, String displayName) {
     String extensionValue = checkNotNull(extension, "extension");
     String mimeTypeValue = checkNotNull(mimeType, "mimeType");
     if (extensionValue.isEmpty() || mimeTypeValue.isEmpty()) {
@@ -42,6 +46,7 @@ public enum FileTypeSpecifier {
     }
     this.extension = extensionValue;
     this.mimeType = mimeTypeValue;
+    this.displayName = checkNotNull(displayName, "displayName");
   }
 
   private static ImmutableMap<String, String> buildMimeByExtension() {
@@ -89,6 +94,22 @@ public enum FileTypeSpecifier {
       builder.addAll(mimeList);
     }
     return builder.build();
+  }
+
+  /**
+   * Returns the names of the types in a comma-separated allowlist, in order and without repeats,
+   * as a list for showing to applicants in the given locale. For example {@code
+   * "image/jpeg,.png,.pdf"} gives {@code "JPEG, PNG, and PDF"} in English. Tokens that are not
+   * recognized are left out, as they are when checking uploads.
+   */
+  public static String displayNames(String specifiers, Locale locale) {
+    ImmutableList<String> names =
+        parseCommaSeparated(specifiers).stream()
+            .map(FileTypeSpecifier::getDisplayName)
+            .distinct()
+            .collect(ImmutableList.toImmutableList());
+    return ListFormat.getInstance(locale, ListFormat.Type.STANDARD, ListFormat.Style.FULL)
+        .format(names);
   }
 
   /** MIME or wildcard string used by {@link FileTypeValidation} allowlist checks. */
