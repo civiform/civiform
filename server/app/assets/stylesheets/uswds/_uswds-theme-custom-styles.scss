@@ -499,6 +499,13 @@ fieldset .usa-error-message {
   display: none;
 }
 
+/* Legacy admin JS (modal.ts, admin_validation.ts, main.ts) toggles the Tailwind .hidden
+ * class. Pages on TransitionalLayout don't load Tailwind, so define it here. It comes after
+ * the USWDS utilities, so it wins over a display-* utility on the same element. */
+.hidden {
+  display: none;
+}
+
 // Add asterisk for required fields
 .usa-label:has(~ input.usa-input[required]:enabled)::after,
 .usa-label:has(~ textarea.usa-textarea[required]:enabled)::after,

@@ -3,18 +3,18 @@ package views.admin.programs;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.LegacyTailwindLayoutBaseView;
+import views.admin.TransitionalLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /**
  * Thymeleaf view for a program admin viewing a single submitted application, rendering
  * ProgramApplicationPage.html.
  *
- * <p>Renders on the transitional legacy Tailwind layout. It is slated for replacement by an {@link
+ * <p>Renders on the transitional layout. It is slated for replacement by an {@link
  * views.admin.AdminLayoutBaseView} page in the admin redesign.
  */
 public final class ProgramApplicationPageView
-    extends LegacyTailwindLayoutBaseView<ProgramApplicationPageViewModel> {
+    extends TransitionalLayoutBaseView<ProgramApplicationPageViewModel> {
 
   @Inject
   public ProgramApplicationPageView(LayoutDeps layoutDeps) {

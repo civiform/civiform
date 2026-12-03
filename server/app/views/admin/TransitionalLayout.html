@@ -71,6 +71,31 @@
       ></th:block>
     </main>
 
+    <!--/* Legacy modal container. modal.ts toggles the .hidden class on it and
+         on each .cf-modal inside. The page's optional "modals" fragment is
+         centered over the glass pane. */-->
+    <div
+      id="modal-container"
+      class="hidden position-fixed top-0 left-0 width-viewport height-viewport z-500"
+    >
+      <div
+        id="modal-glass-pane"
+        class="position-fixed top-0 left-0 width-viewport height-viewport bg-base-light opacity-70"
+      ></div>
+      <div
+        class="position-relative height-full display-flex flex-justify-center flex-align-center padding-2"
+      >
+        <th:block
+          th:insert="~{${layoutParams.pageTemplate()} :: modals} ?: ~{}"
+        ></th:block>
+      </div>
+    </div>
+
+    <!--/* Session timeout warning modals */-->
+    <th:block
+      th:replace="~{shared/SessionTimeoutModals :: sessionTimeoutModals(${showSessionTimeoutModals}, ${extendSessionUrl})}"
+    ></th:block>
+
     <!--/* Google Tag Manager */-->
     <th:block
       th:insert="~{components/GoogleTagManagerFragment :: tagManager(${layoutParams.measurementId()}, ${templateGlobals.cspNonce()})}"

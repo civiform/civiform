@@ -14,14 +14,10 @@ answer = @views.admin.programs.ProgramApplicationPageViewModel$Answer@builder() 
 <div th:replace="~{admin/programs/fragments/ApplicationBlockCard :: answer(${answer})}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="flex">
-  <div class="mb-8">
-    <div class="text-gray-400 text-base line-clamp-3">income-q</div>
-  </div>
-  <p class="w-8"></p>
-  <div class="text-gray-700 text-base">1000</div>
-  <p class="flex-grow"></p>
-  <div class="flex-auto text-right font-light text-xs">
+<div class="display-flex">
+  <div class="margin-right-4 text-base">income-q</div>
+  <div class="text-base-darker">1000</div>
+  <div class="margin-left-auto padding-left-2 text-right text-light font-sans-3xs">
     <div class="cf-bt-date">Answered on 2024/01/01</div>
     <div>Doesn't meet eligibility</div>
   </div>

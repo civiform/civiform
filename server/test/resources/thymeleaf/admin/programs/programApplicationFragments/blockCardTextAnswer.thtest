@@ -18,26 +18,19 @@ block = @views.admin.programs.ProgramApplicationPageViewModel$BlockCard@builder(
 <div th:replace="~{admin/programs/fragments/ApplicationBlockCard :: blockCard(${block})}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="cf-admin-application-block-card w-full shadow-lg mb-4">
-  <div class="border border-gray-300 bg-white rounded p-4">
-    <div class="flex">
-      <div>
-        <div class="text-black font-bold text-xl mb-2">Screen 1</div>
-      </div>
-      <p class="flex-grow"></p>
-      <p class="text-gray-700 italic">Personal information</p>
-    </div>
-    <div class="w-full">
-      <div class="flex">
-        <div class="mb-8">
-          <div class="text-gray-400 text-base line-clamp-3">address-q</div>
-        </div>
-        <p class="w-8"></p>
-        <div class="text-gray-700 text-base">123 Main St; Seattle, WA</div>
-        <p class="flex-grow"></p>
-        <div class="flex-auto text-right font-light text-xs">
-          <div class="cf-bt-date">Answered on 2024/01/01</div>
-        </div>
+<div
+  class="cf-admin-application-block-card padding-2 border-1px border-base-lighter radius-md bg-white shadow-2 spacing-2"
+>
+  <div class="display-flex flex-justify flex-align-start">
+    <div class="text-bold font-sans-lg">Screen 1</div>
+    <p class="margin-0 margin-left-2 text-italic text-base-dark">Personal information</p>
+  </div>
+  <div class="spacing-4">
+    <div class="display-flex">
+      <div class="margin-right-4 text-base">address-q</div>
+      <div class="text-base-darker">123 Main St; Seattle, WA</div>
+      <div class="margin-left-auto padding-left-2 text-right text-light font-sans-3xs">
+        <div class="cf-bt-date">Answered on 2024/01/01</div>
       </div>
     </div>
   </div>

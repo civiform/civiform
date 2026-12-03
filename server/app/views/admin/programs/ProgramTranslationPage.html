@@ -1,291 +1,245 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramTranslationPageViewModel"*/-->
 <th:block th:fragment="content">
-  <!--/* The layout's <main> supplies the legacy centered wrapper, so these are
-         the direct children of <main> in the legacy j2html DOM. */-->
-  <h1 class="mb-4 mt-3" th:text="${model.title}"></h1>
-  <h2 class="mb-4">Enter text in the language(s) you want to translate to</h2>
+  <div class="spacing-2">
+    <h1 th:text="${model.title}"></h1>
+    <h2>Enter text in the language(s) you want to translate to</h2>
 
-  <!--/* Language picker. The currently selected locale is underlined. */-->
-  <div class="m-2">
-    <a
-      th:each="link : ${model.languageLinks}"
-      th:href="${link.href}"
-      class="text-blue-600 hover:text-blue-500 inline-flex items-center cf-admin-language-link m-2"
-      th:classappend="${link.selected} ? 'border-blue-400 border-b-2'"
-      th:text="${link.displayLanguage}"
-    ></a>
-  </div>
-
-  <form
-    method="POST"
-    th:action="${model.formActionUrl}"
-    id="program-translation-form"
-  >
-    <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
-
-    <fieldset class="my-4 pt-1 pb-2 px-2 border border-gray-200">
-      <legend>
-        <span>Applicant-visible program details</span
-        ><a
-          th:href="${model.editProgramDetailsUrl}"
-          class="text-blue-600 hover:text-blue-500 inline-flex items-center ml-2"
-          >(edit default)</a
-        >
-      </legend>
-      <div class="flex-row space-y-4">
-        <div
-          class="grid gap-6 grid-cols-2"
-          th:with="field=${model.displayNameField}"
-        >
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${field.id}, ${field.name}, 'Program name', ${field.value}, ${field.required}, false, '10000', 'mb-2')}"
-          ></div>
-          <div class="px-2 py-1 text-sm bg-gray-100">
-            <p class="font-medium">English text:</p>
-            <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
-          </div>
-        </div>
-        <!--/* Only DEFAULT programs have a long description. */-->
-        <div
-          th:if="${model.showDisplayDescription}"
-          class="grid gap-6 grid-cols-2"
-          th:with="field=${model.displayDescriptionField}"
-        >
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${field.id}, ${field.name}, 'Program description', ${field.value}, ${field.required}, false, '10000', 'mb-2')}"
-          ></div>
-          <div class="px-2 py-1 text-sm bg-gray-100">
-            <p class="font-medium">English text:</p>
-            <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
-          </div>
-        </div>
-        <!--/* External programs have no confirmation screen. */-->
-        <div
-          th:if="${model.showConfirmationMessage}"
-          class="grid gap-6 grid-cols-2"
-          th:with="field=${model.confirmationMessageField}"
-        >
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${field.id}, ${field.name}, 'Custom confirmation screen message', ${field.value}, ${field.required}, false, '10000', 'mb-2')}"
-          ></div>
-          <div class="px-2 py-1 text-sm bg-gray-100">
-            <p class="font-medium">English text:</p>
-            <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
-          </div>
-        </div>
-        <!--/* Only shown when a summary image description is configured. */-->
-        <div
-          th:if="${model.showImageDescription}"
-          class="grid gap-6 grid-cols-2"
-          th:with="field=${model.imageDescriptionField}"
-        >
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${field.id}, ${field.name}, 'Program image description', ${field.value}, ${field.required}, false, '10000', 'mb-2')}"
-          ></div>
-          <div class="px-2 py-1 text-sm bg-gray-100">
-            <p class="font-medium">English text:</p>
-            <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
-          </div>
-        </div>
-        <div
-          class="grid gap-6 grid-cols-2"
-          th:with="field=${model.shortDescriptionField}"
-        >
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${field.id}, ${field.name}, 'Short program description', ${field.value}, ${field.required}, false, '10000', 'mb-2')}"
-          ></div>
-          <div class="px-2 py-1 text-sm bg-gray-100">
-            <p class="font-medium">English text:</p>
-            <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
-          </div>
-        </div>
-      </div>
-    </fieldset>
-
-    <!--/* One section per application step with a default-locale title. */-->
-    <fieldset
-      th:each="step : ${model.applicationSteps}"
-      class="my-4 pt-1 pb-2 px-2 border border-gray-200"
+    <!--/* Language picker. The selected locale is ink with a primary
+         underline and aria-current="page"; the rest are bold usa-links.
+         cf-admin-language-link is the hook the browser tests click. */-->
+    <nav
+      aria-label="Translation language"
+      class="display-flex flex-wrap flex-align-start text-bold"
     >
-      <legend>
-        <span th:text="|Application step ${step.stepNumber}|"></span
-        ><a
-          th:href="${model.editProgramDetailsUrl}"
-          class="text-blue-600 hover:text-blue-500 inline-flex items-center ml-2"
-          >(edit default)</a
-        >
-      </legend>
-      <div class="flex-row space-y-4">
-        <div class="grid gap-6 grid-cols-2" th:with="field=${step.titleField}">
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${field.id}, ${field.name}, 'Title', ${field.value}, ${field.required}, false, '10000', 'mb-2')}"
-          ></div>
-          <div class="px-2 py-1 text-sm bg-gray-100">
-            <p class="font-medium">English text:</p>
-            <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
-          </div>
-        </div>
-        <div
-          class="grid gap-6 grid-cols-2"
-          th:with="field=${step.descriptionField}"
-        >
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${field.id}, ${field.name}, 'Description', ${field.value}, ${field.required}, false, '10000', 'mb-2')}"
-          ></div>
-          <div class="px-2 py-1 text-sm bg-gray-100">
-            <p class="font-medium">English text:</p>
-            <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
-          </div>
-        </div>
-      </div>
-    </fieldset>
+      <a
+        th:each="link : ${model.languageLinks}"
+        th:href="${link.href}"
+        class="cf-admin-language-link font-body-sm text-no-underline margin-right-2"
+        th:classappend="${link.selected} ? 'text-ink border-bottom-05 border-primary padding-bottom-05' : 'usa-link'"
+        th:attr="aria-current=${link.selected} ? 'page' : null"
+        th:text="${link.displayLanguage}"
+      ></a>
+    </nav>
 
-    <!--/* One section per application status. The fields of a status are
-           siblings grouped by a shared index in their names. */-->
-    <fieldset
-      th:each="status : ${model.statuses}"
-      class="my-4 pt-1 pb-2 px-2 border border-gray-200"
+    <form
+      method="POST"
+      th:action="${model.formActionUrl}"
+      id="program-translation-form"
+      class="spacing-2 spacing-override-4"
     >
-      <legend>
-        <span th:text="|Application status: ${status.statusText}|"></span
-        ><a
-          th:href="${model.editStatusesUrl}"
-          class="text-blue-600 hover:text-blue-500 inline-flex items-center ml-2"
-          >(edit default)</a
-        >
-      </legend>
-      <div class="flex-row space-y-4">
+      <fieldset
+        class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
+      >
+        <legend>
+          <span>Applicant-visible program details</span
+          ><a
+            th:href="${model.editProgramDetailsUrl}"
+            class="usa-link margin-left-1"
+            >(edit default)</a
+          >
+        </legend>
+        <div class="spacing-2">
+          <div
+            th:replace="~{:: translationField(${model.displayNameField}, 'Program name', false)}"
+          ></div>
+          <!--/* Only DEFAULT programs have a long description. */-->
+          <th:block th:if="${model.showDisplayDescription}">
+            <div
+              th:replace="~{:: translationField(${model.displayDescriptionField}, 'Program description', false)}"
+            ></div>
+          </th:block>
+          <!--/* External programs have no confirmation screen. */-->
+          <th:block th:if="${model.showConfirmationMessage}">
+            <div
+              th:replace="~{:: translationField(${model.confirmationMessageField}, 'Custom confirmation screen message', false)}"
+            ></div>
+          </th:block>
+          <!--/* Only shown when a summary image description is configured. */-->
+          <th:block th:if="${model.showImageDescription}">
+            <div
+              th:replace="~{:: translationField(${model.imageDescriptionField}, 'Program image description', false)}"
+            ></div>
+          </th:block>
+          <div
+            th:replace="~{:: translationField(${model.shortDescriptionField}, 'Short program description', false)}"
+          ></div>
+        </div>
+      </fieldset>
+
+      <!--/* One section per application step with a default-locale title. */-->
+      <fieldset
+        th:each="step : ${model.applicationSteps}"
+        class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
+      >
+        <legend>
+          <span th:text="|Application step ${step.stepNumber}|"></span
+          ><a
+            th:href="${model.editProgramDetailsUrl}"
+            class="usa-link margin-left-1"
+            >(edit default)</a
+          >
+        </legend>
+        <div class="spacing-2">
+          <div
+            th:replace="~{:: translationField(${step.titleField}, 'Title', false)}"
+          ></div>
+          <div
+            th:replace="~{:: translationField(${step.descriptionField}, 'Description', false)}"
+          ></div>
+        </div>
+      </fieldset>
+
+      <!--/* One section per application status. The fields of a status are
+             siblings grouped by a shared index in their names. */-->
+      <fieldset
+        th:each="status : ${model.statuses}"
+        class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
+      >
+        <legend>
+          <span th:text="|Application status: ${status.statusText}|"></span
+          ><a th:href="${model.editStatusesUrl}" class="usa-link margin-left-1"
+            >(edit default)</a
+          >
+        </legend>
         <!--/* Tells the form which status the translations belong to; not
-               configurable. */-->
+               configurable. Kept outside the spacing-2 container so it
+               doesn't count as a sibling for the vertical rhythm. */-->
         <input
           hidden
           th:name="${status.statusKeyFieldName}"
           th:value="${status.statusText}"
         />
-        <div
-          class="grid gap-6 grid-cols-2"
-          th:with="field=${status.statusNameField}"
-        >
+        <div class="spacing-2">
           <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${field.id}, ${field.name}, 'Status name', ${field.value}, ${field.required}, false, '10000', 'mb-2')}"
+            th:replace="~{:: translationField(${status.statusNameField}, 'Status name', false)}"
           ></div>
-          <div class="px-2 py-1 text-sm bg-gray-100">
-            <p class="font-medium">English text:</p>
-            <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
-          </div>
+          <th:block th:if="${status.showEmailBody}">
+            <div
+              th:replace="~{:: translationField(${status.emailBodyField}, 'Email content', true)}"
+            ></div>
+          </th:block>
         </div>
-        <div
-          th:if="${status.showEmailBody}"
-          class="grid gap-6 grid-cols-2"
-          th:with="field=${status.emailBodyField}"
-        >
-          <div class="mb-2">
-            <label
-              th:for="${field.id}"
-              class="pointer-events-none text-gray-600 text-base px-1 py-2"
-              >Email content<span
-                class="usa-hint--required hidden"
-                aria-hidden="true"
-                >&nbsp;*</span
-              ></label
-            >
-            <div class="flex flex-col">
-              <textarea
-                maxlength="10000"
-                rows="8"
-                th:id="${field.id}"
-                th:name="${field.name}"
-                class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue placeholder-gray-500"
-                th:text="${field.value}"
-              ></textarea>
-              <div
-                th:id="|${field.id}-errors|"
-                class="text-red-600 text-xs p-1 hidden"
-              ></div>
-            </div>
-          </div>
-          <div class="px-2 py-1 text-sm bg-gray-100">
-            <p class="font-medium">English text:</p>
-            <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
-          </div>
-        </div>
-      </div>
-    </fieldset>
+      </fieldset>
 
-    <!--/* One section per screen. Empty for external programs. */-->
-    <fieldset
-      th:each="screen : ${model.screens}"
-      class="my-4 pt-1 pb-2 px-2 border border-gray-200"
-    >
-      <legend>
-        <span th:text="|Screen ${screen.screenNumber}|"></span
-        ><a
-          th:href="${screen.editUrl}"
-          class="text-blue-600 hover:text-blue-500 inline-flex items-center ml-2"
-          >(edit default)</a
-        >
-      </legend>
-      <div class="flex-row space-y-4">
-        <div class="grid gap-6 grid-cols-2" th:with="field=${screen.nameField}">
+      <!--/* One section per screen. Empty for external programs. */-->
+      <fieldset
+        th:each="screen : ${model.screens}"
+        class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
+      >
+        <legend>
+          <span th:text="|Screen ${screen.screenNumber}|"></span
+          ><a th:href="${screen.editUrl}" class="usa-link margin-left-1"
+            >(edit default)</a
+          >
+        </legend>
+        <div class="spacing-2">
           <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${field.id}, ${field.name}, 'Screen name', ${field.value}, ${field.required}, false, '10000', 'mb-2')}"
+            th:replace="~{:: translationField(${screen.nameField}, 'Screen name', false)}"
           ></div>
-          <div class="px-2 py-1 text-sm bg-gray-100">
-            <p class="font-medium">English text:</p>
-            <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
-          </div>
-        </div>
-        <div
-          class="grid gap-6 grid-cols-2"
-          th:with="field=${screen.descriptionField}"
-        >
           <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${field.id}, ${field.name}, 'Screen description', ${field.value}, ${field.required}, false, '10000', 'mb-2')}"
+            th:replace="~{:: translationField(${screen.descriptionField}, 'Screen description', false)}"
           ></div>
-          <div class="px-2 py-1 text-sm bg-gray-100">
-            <p class="font-medium">English text:</p>
-            <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
-          </div>
+          <!--/* Only screens with an eligibility message configured get this
+                 field. */-->
+          <th:block th:if="${screen.showEligibilityMessage}">
+            <div
+              th:replace="~{:: translationField(${screen.eligibilityMessageField}, 'Screen eligibility message', false)}"
+            ></div>
+          </th:block>
         </div>
-        <!--/* Only screens with an eligibility message configured get this
-               field. */-->
-        <div
-          th:if="${screen.showEligibilityMessage}"
-          class="grid gap-6 grid-cols-2"
-          th:with="field=${screen.eligibilityMessageField}"
-        >
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${field.id}, ${field.name}, 'Screen eligibility message', ${field.value}, ${field.required}, false, '10000', 'mb-2')}"
-          ></div>
-          <div class="px-2 py-1 text-sm bg-gray-100">
-            <p class="font-medium">English text:</p>
-            <div class="font-sans" th:utext="${field.defaultTextHtml}"></div>
-          </div>
-        </div>
-      </div>
-    </fieldset>
+      </fieldset>
 
-    <div class="flex flex-row gap-x-2">
       <button
         type="submit"
         id="update-localizations-button"
-        class="block py-2 text-center rounded-full border bg-civiform-blue border-transparent text-white rounded-full font-semibold px-8 hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-base"
+        class="usa-button"
         th:text="|Save ${model.displayLanguage} updates|"
       ></button>
-    </div>
-  </form>
 
-  <!--/* Error toast (save failures and flash errors), consumed by toast.ts. */-->
-  <div
-    th:if="${model.errorMessage.isPresent()}"
-    class="hidden cf-toast-data"
-    th:id="${model.errorToastId}"
-    canDismiss="true"
-    canIgnore="false"
-    toastDuration="0"
-    condOnStorageKey
-    toastType="ERROR"
-    th:text="${model.errorMessage.get()}"
-  ></div>
+      <!--/* Last so the hidden input doesn't push the first fieldset down
+             through the spacing-2 sibling selector. */-->
+      <input
+        hidden
+        th:value="${templateGlobals.csrfToken()}"
+        name="csrfToken"
+      />
+    </form>
+
+    <!--/* Error toast (save failures and flash errors), consumed by toast.ts. */-->
+    <div
+      th:if="${model.errorMessage.isPresent()}"
+      class="display-none cf-toast-data"
+      th:id="${model.errorToastId}"
+      canDismiss="true"
+      canIgnore="false"
+      toastDuration="0"
+      condOnStorageKey
+      toastType="ERROR"
+      th:text="${model.errorMessage.get()}"
+    ></div>
+  </div>
 </th:block>
+
+<!--/*
+  One translatable field next to its default (English) text.
+
+  Built by hand instead of with cf:input, which does not escape the value
+  attribute. The value is admin-entered translation text.
+
+  Parameters:
+    field    - the TranslationField to render
+    label    - the field label
+    textarea - true for a textarea (the status email body), false for a text
+               input
+*/-->
+<!--/*@thymesVar id="field" type="views.admin.programs.ProgramTranslationPageViewModel.TranslationField"*/-->
+<div
+  th:fragment="translationField(field, label, textarea)"
+  class="grid-row grid-gap-3"
+>
+  <div class="grid-col-6">
+    <div class="usa-form-group spacing-05">
+      <label class="usa-label" th:for="${field.id}"
+        >[[${label}]]<abbr
+          th:if="${field.required}"
+          title="required"
+          class="usa-hint usa-hint--required"
+          >&nbsp;*</abbr
+        ></label
+      >
+      <textarea
+        th:if="${textarea}"
+        class="usa-textarea maxw-full"
+        rows="8"
+        maxlength="10000"
+        th:id="${field.id}"
+        th:name="${field.name}"
+        th:attr="aria-required=${field.required} ? 'true'"
+        th:text="${field.value}"
+      ></textarea>
+      <input
+        th:unless="${textarea}"
+        type="text"
+        class="usa-input maxw-full"
+        maxlength="10000"
+        th:id="${field.id}"
+        th:name="${field.name}"
+        th:attr="aria-required=${field.required} ? 'true'"
+        th:value="${field.value}"
+      />
+    </div>
+  </div>
+  <!--/* Stretches the English text box to the full height of the field
+         column. */-->
+  <div class="grid-col-6 display-flex flex-column">
+    <div
+      class="flex-fill spacing-05 padding-x-1 padding-y-05 bg-base-lightest font-sans-2xs"
+    >
+      <div class="text-semibold">English text:</div>
+      <!--/* Markdown-rendered and sanitized by the mapper. spacing-0 drops
+             the top margin on the rendered <p>. */-->
+      <div class="spacing-0" th:utext="${field.defaultTextHtml}"></div>
+    </div>
+  </div>
+</div>
