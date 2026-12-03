@@ -1796,7 +1796,7 @@ public final class ApplicantServiceTest extends ResetPostgres {
             .toCompletableFuture()
             .join();
     // Guards against query count regressions when an applicant submits an application.
-    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withReadsAndWrites(40, 1));
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withReadsAndWrites(23, 1));
 
     assertThat(application.getApplicant()).isEqualTo(applicant);
     assertThat(application.getProgram().id).isEqualTo(programDefinition.id());
