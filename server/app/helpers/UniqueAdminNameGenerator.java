@@ -3,10 +3,13 @@ package helpers;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.google.inject.Inject;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import repository.QuestionRepository;
@@ -17,16 +20,6 @@ import services.question.types.TextQuestionDefinition;
 
 /** Class to generate a new, unique admin name for program questions. */
 public final class UniqueAdminNameGenerator {
-  /**
-   * Matches a " - copy" / " - copy two" suffix this class added, so it can be updated.
-   *
-   * <p>Legacy " -_- a" suffixes are left as part of the base name, and any future changes need to
-   * account for all preceding formats as the admin ID key generator elides name values to generate
-   * the keys, and we can't change the key that is generated. See {@link
-   * QuestionDefinition#getQuestionNameKey()}
-   */
-  private static final Pattern SUFFIX_PATTERN = Pattern.compile(" - copy( [a-z ]+)?$");
-
   /** {@link #numberToWords} only spells out numbers below this. */
   private static final int ONE_MILLION_LIMIT = 1_000_000;
 
@@ -68,6 +61,31 @@ public final class UniqueAdminNameGenerator {
     "", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"
   };
 
+  /** A regex alternation that matches any individual word {@link #numberToWords} can write */
+  private static final String NUMBER_WORD =
+      Stream.concat(
+              Stream.of(ONES, TEENS, TENS).flatMap(Arrays::stream),
+              Stream.of("hundred", "thousand"))
+          .filter(word -> !word.isEmpty())
+          .collect(Collectors.joining("|"));
+
+  /**
+   * A regex pattern that matches suffixes this class adds to create naming sequences: "- copy", "-
+   * copy two", "- copy thirty seven", etc.
+   *
+   * <p>Only spelled-out number words count, so "fees - copy form" does not match as it is not part
+   * of the sequence.
+   *
+   * <p>It does not attempt to match only valid sequences of the words as that is onerous.
+   *
+   * <p>Legacy " -_- a" suffixes are left as part of the base name, and any future changes need to
+   * account for all preceding formats as the admin ID key generator elides name values to generate
+   * the keys, and we can't change the key that is generated. See {@link
+   * QuestionDefinition#getQuestionNameKey()}
+   */
+  private static final Pattern SUFFIX_PATTERN =
+      Pattern.compile(String.format(" - copy(?: (?:%s))*$", NUMBER_WORD));
+
   private final QuestionRepository questionRepository;
 
   @Inject
@@ -76,14 +94,32 @@ public final class UniqueAdminNameGenerator {
   }
 
   /**
-   * Generate a new admin name for questions of the format "original admin name - copy", or
+   * Generate a new admin name for a question of the format "original admin name - copy", or
    * "original admin name - copy two" (three, four, ...) for later copies.
    *
-   * <p>Any copy suffix on {@code originalName} is removed first, then the first name in the
-   * sequence that isn't already a question's admin name is chosen. So the result depends on which
-   * copies exist, not on the name being copied. For example, if "sample question - copy" and
-   * "sample question - copy two" are saved in the db, copying "sample question" or "sample question
-   * - copy ten" generates "sample question - copy three".
+   * <p>A copy suffix on {@code originalName} (" - copy", " - copy two", ...) is removed first and
+   * updated for the first sequence item available for the base name, but only if a question exists
+   * for the base name. This represents that this name was most likely a system generated copy of
+   * another one, and not something the user entered. A user could still create the same sequence,
+   * but that edge case is not handled due to the unlikelihood, the difficulty in preventing it, and
+   * that the impact is minor.
+   *
+   * <p>If a question doesn't exist with the base name, the suffix is treated as part of the base
+   * name, assuming that the admin wrote it.
+   *
+   * <p>The first name in the sequence that isn't already a question's admin name is chosen,
+   * regardless of which copy numbers exist or are skipped. For example:
+   *
+   * <ul>
+   *   <li>If "sample question", "sample question - copy" and "sample question - copy two" exist,
+   *       copying "sample question" or "sample question - copy ten" generates "sample question -
+   *       copy three".
+   *   <li>If "fee", "fee - copy" and "fee - copy three" exist, copying "fee - copy three" generates
+   *       "fee - copy two".
+   *   <li>If "fee" doesn't exist, copying "fee - copy two" generates "fee - copy two - copy".
+   *   <li>"fee - copy form" has no copy suffix ("form" isn't a number), so copying it generates
+   *       "fee - copy form - copy".
+   * </ul>
    *
    * <p>The count is spelled out in words because question admin id keys drop digits (see {@link
    * QuestionDefinition#getQuestionNameKey()}), so "copy 2" and "copy 3" would share a key.
@@ -93,16 +129,21 @@ public final class UniqueAdminNameGenerator {
    * flow which makes copies; so we switched to this format.
    *
    * <p>Note: always generates a new name. Callers should ensure that the {@code originalName}
-   * already exists before calling this method.
+   * already exists before calling this method, as otherwise it may be returned.
    */
   public String generate(String originalName, List<String> newNamesSoFar) {
-    // If the question name already has a suffix we added (for example "admin name - copy two"),
-    // strip it off to find the base name. This lets us correctly increment the copy number so we
-    // don't end up with admin names like "admin name - copy - copy".
+    // If the question name has a copy suffix (for example "admin name - copy two") and the question
+    // it would be a copy of exists, strip the suffix to find the base name. This lets us correctly
+    // increment the copy number so we don't end up with admin names like "admin name - copy -
+    // copy" when this method generated the first "- copy". If that question
+    // doesn't  exist, the suffix is included as part of the name.
     Matcher matcher = SUFFIX_PATTERN.matcher(originalName);
     String newNameBase = originalName;
     if (matcher.find()) {
-      newNameBase = originalName.substring(0, matcher.start());
+      String strippedName = originalName.substring(0, matcher.start());
+      if (nameHasConflict(strippedName, newNamesSoFar)) {
+        newNameBase = strippedName;
+      }
     }
 
     // Loop through the copy sequence values until we find one not used

@@ -53,6 +53,46 @@ public final class UniqueAdminNameGeneratorTest extends ResetPostgres {
   }
 
   @Test
+  @Parameters(method = "copySuffixCases")
+  public void generate_copySuffix_onlyStrippedWhenBaseQuestionExists(
+      String[] existingNames, String originalName, String expectedName) {
+    for (String existingName : existingNames) {
+      resourceCreator.insertQuestion(existingName);
+    }
+
+    assertThat(generator.generate(originalName, new ArrayList<>())).isEqualTo(expectedName);
+  }
+
+  /**
+   * Each case is {questions that exist, name being copied, expected new name}. A " - copy ..."
+   * suffix is only stripped when the name before it exists and the words after "copy" are a
+   * spelled-out number.
+   */
+  @SuppressWarnings("unused") // Used by @Parameters
+  private static Object[] copySuffixCases() {
+    return new Object[] {
+      // The base question exists, so the suffix is ours: pick the first free copy name.
+      new Object[] {
+        new String[] {"fee", "fee - copy", "fee - copy two"}, "fee - copy two", "fee - copy three"
+      },
+      new Object[] {new String[] {"fee", "fee - copy"}, "fee - copy", "fee - copy two"},
+      // Which copy numbers exist doesn't matter, only which is free first.
+      new Object[] {
+        new String[] {"fee", "fee - copy", "fee - copy three"}, "fee - copy three", "fee - copy two"
+      },
+      new Object[] {new String[] {"fee", "fee - copy three"}, "fee - copy three", "fee - copy"},
+      // The base question doesn't exist, so the suffix is part of the name.
+      new Object[] {new String[] {"fee - copy two"}, "fee - copy two", "fee - copy two - copy"},
+      new Object[] {new String[] {"fee - copy"}, "fee - copy", "fee - copy - copy"},
+      // Not a number after "copy", so there is no copy suffix, even if the base question exists.
+      new Object[] {new String[] {"fee - copy form"}, "fee - copy form", "fee - copy form - copy"},
+      new Object[] {
+        new String[] {"fee", "fee - copy form"}, "fee - copy form", "fee - copy form - copy"
+      },
+    };
+  }
+
+  @Test
   public void generate_keepsLegacySuffix() {
     resourceCreator.insertQuestion("name-question");
     resourceCreator.insertQuestion("name-question -_- a");
