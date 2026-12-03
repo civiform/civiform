@@ -2,9 +2,8 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramIndexPageViewModel"*/-->
 <th:block th:fragment="content">
-  <!--/* Flash toasts, consumed by toast.ts. The legacy layout rendered these
-       in the page header; they are hidden data divs, so position does not
-       matter. */-->
+  <!--/* Flash toasts, consumed by toast.ts. They are hidden data divs, so
+       position does not matter. */-->
   <div
     th:each="toast : ${model.toasts}"
     class="hidden cf-toast-data"

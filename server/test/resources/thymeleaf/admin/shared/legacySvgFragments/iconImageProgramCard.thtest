@@ -1,4 +1,4 @@
-%NAME iconImage - legacy ProgramCardFactory.createImageIcon placeholder.
+%NAME iconImage - admin program card image placeholder.
 %TEMPLATE_MODE HTML
 # ----------------------------------------------------------------------
 %INPUT
