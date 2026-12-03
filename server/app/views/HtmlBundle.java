@@ -30,8 +30,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Optional;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import play.mvc.Http;
 import play.twirl.api.Content;
 import services.BundledAssetsFinder;
@@ -41,19 +39,13 @@ import views.style.BaseStyles;
 
 /** The HtmlBundle class stores all of the data necessary for rendering a page. */
 public final class HtmlBundle {
-  private static final Logger logger = LoggerFactory.getLogger(HtmlBundle.class);
-
   private String pageTitle;
-  private String language = "en";
   private Optional<String> faviconURL = Optional.empty();
   private JsBundle jsBundle = null;
   private BundledAssetsFinder bundledAssetsFinder = null;
 
-  private Optional<DivTag> pageNotProductionBannerTag = Optional.empty();
   private final ArrayList<String> bodyStyles = new ArrayList<>();
-  private final ArrayList<Tag> footerContent = new ArrayList<>();
   private final ArrayList<ScriptTag> footerScripts = new ArrayList<>();
-  private final ArrayList<String> footerStyles = new ArrayList<>();
   private final ArrayList<ScriptTag> headScripts = new ArrayList<>();
   private final ArrayList<Tag> headerContent = new ArrayList<>();
   private final ArrayList<String> headerStyles = new ArrayList<>();
@@ -70,32 +62,13 @@ public final class HtmlBundle {
     this.request = checkNotNull(request);
   }
 
-  /**
-   * Set the optional not production banner. This can only be set to one element. It will be placed
-   * as the FIRST child of the body if there is content to render.
-   */
-  public HtmlBundle addPageNotProductionBanner(Optional<DivTag> pageNotProductionBannerTag) {
-    this.pageNotProductionBannerTag = pageNotProductionBannerTag;
-    return this;
-  }
-
   public HtmlBundle addBodyStyles(String... styles) {
     bodyStyles.addAll(Arrays.asList(styles));
     return this;
   }
 
-  public HtmlBundle addFooterContent(Tag... tags) {
-    footerContent.addAll(Arrays.asList(tags));
-    return this;
-  }
-
   public HtmlBundle addFooterScripts(ScriptTag... sources) {
     footerScripts.addAll(Arrays.asList(sources));
-    return this;
-  }
-
-  public HtmlBundle addFooterStyles(String... styles) {
-    footerStyles.addAll(Arrays.asList(styles));
     return this;
   }
 
@@ -167,16 +140,11 @@ public final class HtmlBundle {
   }
 
   private HtmlTag getContent() {
-    return html(renderHead(), renderBody()).withLang(language);
+    return html(renderHead(), renderBody()).withLang("en");
   }
 
   public String getTitle() {
     return pageTitle;
-  }
-
-  public HtmlBundle setLanguage(String lang) {
-    language = lang;
-    return this;
   }
 
   public HtmlBundle setTitle(String title) {
@@ -193,7 +161,6 @@ public final class HtmlBundle {
   private BodyTag renderBody() {
     BodyTag bodyTag = j2html.TagCreator.body();
 
-    pageNotProductionBannerTag.ifPresent(bodyTag::with);
     bodyTag.with(renderHeader(), renderMain(), renderModals());
 
     Optional<DivTag> uswdsModal = renderUswdsModals();
@@ -225,13 +192,8 @@ public final class HtmlBundle {
             .add(script().withSrc(jsBundlePath).withType("module"))
             .add(script().withSrc(bundledAssetsFinder.getUswdsJsBundle()).withType("module"))
             .build();
-    FooterTag footerTag = footer().with(footerContent).with(CspUtil.applyCsp(request, scripts));
 
-    if (footerStyles.size() > 0) {
-      footerTag.withClasses(footerStyles.toArray(new String[0]));
-    }
-
-    return footerTag;
+    return footer().with(CspUtil.applyCsp(request, scripts));
   }
 
   /**
@@ -295,15 +257,6 @@ public final class HtmlBundle {
             .withId("modal-container")
             .withClasses(BaseStyles.MODAL_CONTAINER)
             .with(div().withId("modal-glass-pane").withClasses(BaseStyles.MODAL_GLASS_PANE));
-    // Validate that only one modal has the "displayOnLoad" setting, since popping multiple
-    // modals doesn't make sense. A warning is logged rather than throwing since client-side
-    // code will choose the first modal with the attribute.
-    long displayOnLoadModalCount = modals.stream().filter(Modal::displayOnLoad).count();
-    if (displayOnLoadModalCount > 1) {
-      logger.warn(
-          String.format(
-              "Multiple (%d) modals found containing display on load.", displayOnLoadModalCount));
-    }
     modals.forEach(modal -> modalContainer.with(modal.getContainerTag()));
     return modalContainer;
   }

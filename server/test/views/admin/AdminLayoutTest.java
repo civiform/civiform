@@ -23,7 +23,6 @@ import services.settings.SettingsManifest;
 import views.BaseHtmlView;
 import views.HtmlBundle;
 import views.JsBundle;
-import views.ViewUtils;
 import views.components.SessionTimeoutModalsTest;
 
 public final class AdminLayoutTest extends ResetPostgres {
@@ -42,7 +41,6 @@ public final class AdminLayoutTest extends ResetPostgres {
 
     adminLayout =
         new AdminLayout(
-            instanceOf(ViewUtils.class),
             AdminLayout.NavPage.PROGRAMS,
             settingsManifest,
             translationLocales,

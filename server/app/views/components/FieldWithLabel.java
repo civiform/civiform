@@ -11,16 +11,13 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import j2html.TagCreator;
 import j2html.attributes.Attr;
-import j2html.tags.EmptyTag;
 import j2html.tags.Tag;
-import j2html.tags.attributes.IChecked;
 import j2html.tags.attributes.IDisabled;
 import j2html.tags.attributes.IName;
 import j2html.tags.specialized.DivTag;
 import j2html.tags.specialized.InputTag;
 import j2html.tags.specialized.LabelTag;
 import j2html.tags.specialized.SelectTag;
-import j2html.tags.specialized.SpanTag;
 import j2html.tags.specialized.TextareaTag;
 import java.util.List;
 import java.util.Optional;
@@ -34,7 +31,6 @@ import services.RandomStringUtils;
 import services.applicant.ValidationErrorMessage;
 import views.ViewUtils;
 import views.style.BaseStyles;
-import views.style.ReferenceClasses;
 import views.style.StyleUtils;
 
 /** Utility class for rendering an input field with an optional label. */
@@ -59,12 +55,6 @@ public class FieldWithLabel {
 
   private String tagType = "";
 
-  /** For use with fields of type `textarea`. */
-  private OptionalLong rows = OptionalLong.empty();
-
-  /** For use with fields of type `textarea`. */
-  private OptionalLong cols = OptionalLong.empty();
-
   /** The maximum length allowed for the user input. */
   private int maxLength = MAX_INPUT_TEXT_LENGTH_DEFAULT;
 
@@ -73,29 +63,19 @@ public class FieldWithLabel {
   private String labelText = "";
   private Optional<String> subLabelText = Optional.empty();
   private Optional<String> description = Optional.empty();
-  private Optional<String> autocomplete = Optional.empty();
   protected String placeholderText = "";
   private String screenReaderText = "";
-  private Optional<String> toolTipText = Optional.empty();
-  private Optional<Icons> toolTipIcon = Optional.empty();
   private Messages messages;
   private ImmutableSet<ValidationError> fieldErrors = ImmutableSet.of();
   private boolean showFieldErrors = true;
   private boolean focusOnError = false;
   private boolean shouldForceAriaInvalid = false;
-  private boolean checked = false;
   private boolean disabled = false;
   private boolean readOnly = false;
   private boolean required = false;
   private boolean ariaRequired = false;
   private boolean focusOnInput = false;
-  private boolean markdownSupported = false;
-  private String markdownText = "Markdown is supported";
-  private String markdownLinkText = "";
-  private String markdownLinkHref =
-      "https://docs.civiform.us/user-manual/civiform-admin-guide/using-markdown";
   protected ImmutableList.Builder<String> referenceClassesBuilder = ImmutableList.builder();
-  protected ImmutableList.Builder<String> styleClassesBuilder = ImmutableList.builder();
   private ImmutableList.Builder<String> ariaDescribedByBuilder = ImmutableList.builder();
   private final ImmutableMap.Builder<String, Optional<String>> attributesMapBuilder =
       ImmutableMap.builder();
@@ -115,19 +95,6 @@ public class FieldWithLabel {
   /** Make all constructors protected * */
   protected FieldWithLabel() {}
 
-  /** Choose which type of tag (one of these is called first) * */
-  public static FieldWithLabel checkbox() {
-    return new FieldWithLabel().setTagTypeInput().setFieldType("checkbox");
-  }
-
-  public static FieldWithLabel currency() {
-    return new FieldWithLabel().setTagTypeInput().setFieldType("text").setIsCurrency();
-  }
-
-  public static FieldWithLabel radio() {
-    return new FieldWithLabel().setTagTypeInput().setFieldType("radio");
-  }
-
   public static FieldWithLabel input() {
     return new FieldWithLabel().setTagTypeInput().setFieldType("text");
   }
@@ -136,33 +103,13 @@ public class FieldWithLabel {
     return new FieldWithLabel().setTagTypeInput().setFieldType("number");
   }
 
-  public static FieldWithLabel date() {
-    return new FieldWithLabel().setTagTypeInput().setFieldType("date");
-  }
-
   public static FieldWithLabel textArea() {
     return new FieldWithLabel().setTagTypeTextarea().setFieldType("text");
-  }
-
-  public static FieldWithLabel email() {
-    return new FieldWithLabel().setTagTypeInput().setFieldType("email");
   }
 
   /** Add a reference class from {@link views.style.ReferenceClasses} to this element. */
   public FieldWithLabel addReferenceClass(String referenceClass) {
     referenceClassesBuilder.add(referenceClass);
-    return this;
-  }
-
-  /** Add a class for styling the label. */
-  public FieldWithLabel addStyleClass(String styleClass) {
-    styleClassesBuilder.add(styleClass);
-    return this;
-  }
-
-  /** Public setters * */
-  public FieldWithLabel setChecked(boolean checked) {
-    this.checked = checked;
     return this;
   }
 
@@ -186,22 +133,6 @@ public class FieldWithLabel {
     return this;
   }
 
-  public FieldWithLabel setToolTipText(String toolTipText) {
-    this.toolTipText = Optional.of(toolTipText);
-    return this;
-  }
-
-  public FieldWithLabel setToolTipIcon(Icons icon) {
-    this.toolTipIcon = Optional.of(icon);
-    return this;
-  }
-
-  FieldWithLabel setIsCurrency() {
-    // There is no HTML currency input so we identify these with a custom attribute.
-    this.setAttribute("currency");
-    return this;
-  }
-
   public FieldWithLabel setLabelText(String labelText) {
     this.labelText = labelText;
     return this;
@@ -219,18 +150,6 @@ public class FieldWithLabel {
 
   public FieldWithLabel setPlaceholderText(String placeholder) {
     this.placeholderText = placeholder;
-    return this;
-  }
-
-  /**
-   * Sets the autocomplete attribute.
-   *
-   * @param autocomplete this value must come from the predefined list here:
-   *     https://www.w3.org/TR/WCAG21/#input-purposes.
-   * @return this, for chaining.
-   */
-  public FieldWithLabel setAutocomplete(Optional<String> autocomplete) {
-    this.autocomplete = autocomplete;
     return this;
   }
 
@@ -262,24 +181,6 @@ public class FieldWithLabel {
     }
 
     this.maxValue = value;
-    return this;
-  }
-
-  public FieldWithLabel setRows(OptionalLong value) {
-    if (!this.isTagTypeTextarea()) {
-      throw new RuntimeException("setting rows is only available on fields of type 'textarea'");
-    }
-
-    this.rows = value;
-    return this;
-  }
-
-  public FieldWithLabel setCols(OptionalLong value) {
-    if (!this.isTagTypeTextarea()) {
-      throw new RuntimeException("setting cols is only available on fields of type 'textarea'");
-    }
-
-    this.cols = value;
     return this;
   }
 
@@ -348,40 +249,6 @@ public class FieldWithLabel {
   public FieldWithLabel setRequired(boolean isRequired) {
     this.required = isRequired;
     setAriaRequired(isRequired);
-    return this;
-  }
-
-  /**
-   * Set this field to render an indicator that markdown is supported on this field. Use the methods
-   * below to set the text that should be displayed alongside the icon.
-   */
-  public FieldWithLabel setMarkdownSupported(boolean markdownSupported) {
-    this.markdownSupported = markdownSupported;
-    return this;
-  }
-
-  /** Set this field for the main text that should be displayed next to the markdown indicator. */
-  public FieldWithLabel setMarkdownText(String markdownText) {
-    this.markdownText = markdownText;
-    return this;
-  }
-
-  /**
-   * Set this field for link text to be displayed after the main markdown indicator text and link
-   * out to our markdown documentation
-   */
-  public FieldWithLabel setMarkdownLinkText(String markdownLinkText) {
-    this.markdownLinkText = markdownLinkText;
-    return this;
-  }
-
-  /**
-   * Set this field for link text to be displayed after the main markdown indicator text and link
-   * out to a custom url
-   */
-  public FieldWithLabel setMarkdownLinkText(String markdownLinkText, String markdownLinkHref) {
-    this.markdownLinkText = markdownLinkText;
-    this.markdownLinkHref = markdownLinkHref;
     return this;
   }
 
@@ -460,25 +327,6 @@ public class FieldWithLabel {
     return this.fieldType;
   }
 
-  /** Internal getters for final tag generation * */
-  private InputTag nonNumberGenTagApplyAttrs() {
-    InputTag inputFieldTag = TagCreator.input();
-    inputFieldTag.withType(getFieldType());
-    applyAttributesFromMap(inputFieldTag);
-    if (!this.fieldType.equals("number")) {
-      inputFieldTag.withValue(this.fieldValue);
-    } else {
-      throw new RuntimeException("non-number tag expected");
-    }
-
-    return inputFieldTag;
-  }
-
-  public LabelTag getCheckboxTag() {
-    InputTag inputFieldTag = nonNumberGenTagApplyAttrs();
-    return checkboxApplyAttrsAndGenLabel(inputFieldTag);
-  }
-
   private DivTag getNonNumberInputTag(boolean isUSWDS) {
     InputTag inputFieldTag = TagCreator.input();
     inputFieldTag.withType(getFieldType());
@@ -501,12 +349,6 @@ public class FieldWithLabel {
       TextareaTag textareaFieldTag = TagCreator.textarea();
       applyAttributesFromMap(textareaFieldTag);
       textareaFieldTag.withText(this.fieldValue);
-      if (this.rows.isPresent()) {
-        textareaFieldTag.withRows(String.valueOf(this.rows.getAsLong()));
-      }
-      if (this.cols.isPresent()) {
-        textareaFieldTag.withCols(String.valueOf(this.cols.getAsLong()));
-      }
       return applyAttrsClassesAndLabel(textareaFieldTag);
     }
 
@@ -518,24 +360,10 @@ public class FieldWithLabel {
       TextareaTag textareaFieldTag = TagCreator.textarea();
       applyAttributesFromMap(textareaFieldTag);
       textareaFieldTag.withText(this.fieldValue);
-      if (this.rows.isPresent()) {
-        textareaFieldTag.withRows(String.valueOf(this.rows.getAsLong()));
-      }
-      if (this.cols.isPresent()) {
-        textareaFieldTag.withCols(String.valueOf(this.cols.getAsLong()));
-      }
       return applyUSWDSAttrsClassesAndLabel(textareaFieldTag);
     }
 
     throw new RuntimeException("needs to be textarea tag");
-  }
-
-  public LabelTag getRadioTag() {
-    return getCheckboxTag();
-  }
-
-  public DivTag getCurrencyTag() {
-    return getNonNumberInputTag(false);
   }
 
   public DivTag getInputTag() {
@@ -570,14 +398,6 @@ public class FieldWithLabel {
     return applyUSWDSAttrsClassesAndLabel(inputFieldTag);
   }
 
-  public DivTag getDateTag() {
-    return getNonNumberInputTag(false);
-  }
-
-  public DivTag getEmailTag() {
-    return getNonNumberInputTag(false);
-  }
-
   protected void applyAttributesFromMap(Tag fieldTag) {
     ImmutableMap<String, Optional<String>> attributesMap = this.attributesMapBuilder.build();
     attributesMap
@@ -610,25 +430,9 @@ public class FieldWithLabel {
   }
 
   private LabelTag genLabelTag(boolean isUSWDS) {
-    if (toolTipText.isPresent() ^ toolTipIcon.isPresent()) {
-      throw new RuntimeException("Tool tip text and icon must both be defined");
-    }
-    // Add some space between text and icon when there is a tool tip
-    String text =
-        labelText.isEmpty()
-            ? screenReaderText
-            : toolTipText.isPresent() ? labelText + " " : labelText;
-
-    // Use the special tooltip-friendly label class when a tooltip is present and we're not using
-    // USWDS
+    String text = labelText.isEmpty() ? screenReaderText : labelText;
     String labelClass =
-        labelText.isEmpty()
-            ? "sr-only"
-            : (isUSWDS
-                ? "usa-label mt-0"
-                : (toolTipText.isPresent()
-                    ? BaseStyles.INPUT_LABEL_WITH_TOOLTIP
-                    : BaseStyles.INPUT_LABEL));
+        labelText.isEmpty() ? "sr-only" : (isUSWDS ? "usa-label mt-0" : BaseStyles.INPUT_LABEL);
 
     return label()
         .withFor(this.id)
@@ -636,32 +440,7 @@ public class FieldWithLabel {
         // only.
         .withClass(labelClass)
         .withText(text)
-        .with(ViewUtils.requiredQuestionIndicator(required))
-        // The DomContent is evaluated even if the condition is false, so provide
-        // some defaults we will never use.
-        .condWith(
-            toolTipText.isPresent(),
-            span(ViewUtils.makeSvgToolTip(toolTipText.orElse(""), toolTipIcon.orElse(Icons.INFO))));
-  }
-
-  private SpanTag buildMarkdownIndicator() {
-    SpanTag text = span(markdownText);
-    if (!markdownLinkText.isBlank()) {
-      text.with(
-          new LinkElement()
-              .setText(markdownLinkText)
-              .setHref(markdownLinkHref)
-              .opensInNewTab()
-              .asAnchorText());
-    }
-
-    SvgTag markdownSvg =
-        Icons.setColor(Icons.svg(Icons.MARKDOWN), BaseStyles.FORM_LABEL_TEXT_COLOR);
-
-    return span(
-            markdownSvg.withClasses("h-6", "w-6", "mr-1"),
-            text.withClasses(BaseStyles.FORM_LABEL_TEXT_COLOR, "text-sm"))
-        .withClasses("flex", "flex-row", "mt-2", "items-center");
+        .with(ViewUtils.requiredQuestionIndicator(required));
   }
 
   private DivTag buildBaseContainer(Tag fieldTag, Tag labelTag, String fieldErrorsId) {
@@ -678,7 +457,6 @@ public class FieldWithLabel {
                 .withClasses("font-ui-sm", "text-base")
                 .with(span(description.orElse(""))))
         .with(div(fieldTag, buildFieldErrorsTag(fieldErrorsId)).withClasses("flex", "flex-col"))
-        .condWith(markdownSupported, buildMarkdownIndicator())
         .withClasses(
             StyleUtils.joinStyles(referenceClassesBuilder.build().toArray(new String[0])),
             BaseStyles.FORM_FIELD_MARGIN_BOTTOM);
@@ -722,7 +500,6 @@ public class FieldWithLabel {
         .withName(this.fieldName)
         .withCondDisabled(this.disabled)
         .condAttr(this.readOnly, Attr.READONLY, Attr.READONLY)
-        .condAttr(this.autocomplete.isPresent(), Attr.AUTOCOMPLETE, this.autocomplete.orElse(""))
         .condAttr(
             !Strings.isNullOrEmpty(this.placeholderText), Attr.PLACEHOLDER, this.placeholderText)
         .condAttr(!Strings.isNullOrEmpty(this.formId), Attr.FORM, formId)
@@ -780,21 +557,6 @@ public class FieldWithLabel {
     return fieldErrorsInfo;
   }
 
-  protected <T extends EmptyTag<T> & IChecked<T> & IName<T> & IDisabled<T>>
-      LabelTag checkboxApplyAttrsAndGenLabel(T fieldTag) {
-    genRandIdIfEmpty();
-    // Apply attributes
-    applyAttrsGenFieldErrorsInfo(fieldTag);
-    generalApplyAttrsToTag(fieldTag);
-    generalApplyClassesToTag(fieldTag);
-
-    // Generate label / container
-    if (getFieldType().equals("checkbox") || getFieldType().equals("radio")) {
-      return getCheckboxContainer(fieldTag);
-    }
-    throw new RuntimeException("needs to be a checkbox or radio type for this method");
-  }
-
   protected <T extends Tag<T> & IName<T> & IDisabled<T>> DivTag applyAttrsClassesAndLabel(
       T fieldTag) {
     genRandIdIfEmpty();
@@ -829,28 +591,6 @@ public class FieldWithLabel {
     return buildBaseContainer(fieldTag, labelTag, fieldErrorsInfo.fieldErrorsId);
   }
 
-  /**
-   * Swaps the order of the label and field, adds different styles, and possibly adds "checked"
-   * attribute.
-   */
-  private <T extends EmptyTag<T> & IChecked<T>> LabelTag getCheckboxContainer(T fieldTag) {
-    if (this.checked) {
-      fieldTag.isChecked();
-    }
-
-    return label()
-        .withClasses(
-            StyleUtils.joinStyles(referenceClassesBuilder.build().toArray(new String[0])),
-            StyleUtils.joinStyles(styleClassesBuilder.build().toArray(new String[0])),
-            BaseStyles.CHECKBOX_LABEL,
-            BaseStyles.FORM_FIELD_MARGIN_BOTTOM,
-            ReferenceClasses.RADIO_OPTION,
-            labelText.isEmpty() ? "w-min" : "")
-        .withCondFor(!this.id.isEmpty(), this.id)
-        .with(fieldTag.withClasses(BaseStyles.CHECKBOX))
-        .withText(this.labelText);
-  }
-
   protected FieldWithLabel setTagTypeInput() {
     tagType = "input";
     return this;
@@ -859,10 +599,6 @@ public class FieldWithLabel {
   private FieldWithLabel setTagTypeTextarea() {
     tagType = "textarea";
     return this;
-  }
-
-  protected boolean isTagTypeInput() {
-    return tagType.equals("input");
   }
 
   protected boolean isTagTypeTextarea() {
