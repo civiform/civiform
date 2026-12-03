@@ -134,7 +134,8 @@ public final class UniqueAdminNameGenerator {
   public String generate(String originalName, List<String> newNamesSoFar) {
     // If the question name has a copy suffix (e.g. "admin name - copy two")
     // and the question it would be a copy of exists ("admin name") then
-    // assume this method generated it and use extract the base name it copied.
+    // assume this method generated it and extract the base name it copied to
+    // build on.
     Matcher matcher = SUFFIX_PATTERN.matcher(originalName);
     String newNameBase = originalName;
     if (matcher.find()) {
