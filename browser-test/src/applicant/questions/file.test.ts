@@ -1400,9 +1400,7 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
           'sample.pdf',
         )
       })
-    })
 
-    test.describe('continue button', () => {
       test('clicking continue without new file redirects to next page', async ({
         applicantQuestions,
       }) => {

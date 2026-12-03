@@ -6,13 +6,6 @@ test.describe(
   'publishing all draft questions and programs',
   {tag: ['@uses-fixtures']},
   () => {
-    test.beforeEach(async ({page}) => {
-      await enableFeatureFlag(
-        page,
-        'ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED',
-      )
-    })
-
     const hiddenProgramNoQuestions = 'Public test program hidden no questions'
     const visibleProgramWithQuestion =
       'Public test program visible with question'
@@ -22,6 +15,11 @@ test.describe(
     const draftQuestionText = `${questionText} new version`
 
     test.beforeEach(async ({page, adminPrograms, adminQuestions}) => {
+      await enableFeatureFlag(
+        page,
+        'ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED',
+      )
+
       await loginAsAdmin(page)
 
       // Create a hidden program with no questions
