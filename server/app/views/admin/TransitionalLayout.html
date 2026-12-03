@@ -71,11 +71,6 @@
       ></th:block>
     </main>
 
-    <!--/* Session timeout warning modals */-->
-    <th:block
-      th:replace="~{shared/SessionTimeoutModals :: sessionTimeoutModals(${showSessionTimeoutModals}, ${extendSessionUrl})}"
-    ></th:block>
-
     <!--/* Google Tag Manager */-->
     <th:block
       th:insert="~{components/GoogleTagManagerFragment :: tagManager(${layoutParams.measurementId()}, ${templateGlobals.cspNonce()})}"
