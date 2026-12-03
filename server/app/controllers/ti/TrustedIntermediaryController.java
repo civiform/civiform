@@ -10,6 +10,9 @@ import auth.Authorizers;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
 import com.google.common.base.Preconditions;
+import com.google.common.collect.ImmutableListMultimap;
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.ImmutableSet;
 import controllers.BadRequestException;
 import controllers.FlashKey;
 import forms.TiClientInfoForm;
@@ -28,6 +31,7 @@ import play.i18n.MessagesApi;
 import play.mvc.Http;
 import play.mvc.Result;
 import repository.AccountRepository;
+import repository.ApplicationRepository;
 import repository.SearchParameters;
 import services.DateConverter;
 import services.applicant.ApplicantPersonalInfo;
@@ -61,6 +65,7 @@ public final class TrustedIntermediaryController {
   private final TrustedIntermediaryClientListView tiClientListView;
   private final ProfileUtils profileUtils;
   private final AccountRepository accountRepository;
+  private final ApplicationRepository applicationRepository;
   private final MessagesApi messagesApi;
   private final FormFactory formFactory;
   private final TrustedIntermediaryService tiService;
@@ -78,6 +83,7 @@ public final class TrustedIntermediaryController {
   public TrustedIntermediaryController(
       ProfileUtils profileUtils,
       AccountRepository accountRepository,
+      ApplicationRepository applicationRepository,
       FormFactory formFactory,
       MessagesApi messagesApi,
       TrustedIntermediaryClientListView trustedIntermediaryClientListView,
@@ -94,6 +100,7 @@ public final class TrustedIntermediaryController {
     this.profileUtils = Preconditions.checkNotNull(profileUtils);
     this.tiClientListView = Preconditions.checkNotNull(trustedIntermediaryClientListView);
     this.accountRepository = Preconditions.checkNotNull(accountRepository);
+    this.applicationRepository = Preconditions.checkNotNull(applicationRepository);
     this.formFactory = Preconditions.checkNotNull(formFactory);
     this.messagesApi = Preconditions.checkNotNull(messagesApi);
     this.tiService = Preconditions.checkNotNull(tiService);
@@ -142,6 +149,16 @@ public final class TrustedIntermediaryController {
     PaginationInfo<AccountModel> pageInfo =
         PaginationInfo.paginate(trustedIntermediarySearchResult.accounts(), PAGE_SIZE, page.get());
 
+    ImmutableSet<Long> applicantIds =
+        pageInfo.getPageItems().stream()
+            .flatMap(account -> account.representativeApplicant().stream())
+            .map(applicant -> applicant.id)
+            .collect(ImmutableSet.toImmutableSet());
+    ImmutableListMultimap<Long, Long> activeProgramIdsByApplicant =
+        applicationRepository.getActiveApplicationProgramIdsByApplicant(applicantIds);
+    ImmutableMap<Long, String> programNamesById =
+        programService.getDefaultLocalizedProgramNames(activeProgramIdsByApplicant.values());
+
     if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
       TrustedIntermediaryClientListPageViewModel model =
           new TrustedIntermediaryClientListPageMapper()
@@ -152,7 +169,8 @@ public final class TrustedIntermediaryController {
                   pageInfo.getPage(),
                   searchParameters,
                   settingsManifest.getBaseUrl().orElse(""),
-                  programService,
+                  activeProgramIdsByApplicant,
+                  programNamesById,
                   dateConverter,
                   request.flash().get(FlashKey.ERROR));
       return ok(tiClientListPageView.render(request, model)).as(Http.MimeTypes.HTML);
@@ -170,6 +188,8 @@ public final class TrustedIntermediaryController {
             /* totalPageCount= */ pageInfo.getPageCount(),
             /* page= */ pageInfo.getPage(),
             /* searchParameters= */ searchParameters,
+            /* activeProgramIdsByApplicant= */ activeProgramIdsByApplicant,
+            /* programNamesById= */ programNamesById,
             /* request= */ request,
             /* messages= */ messagesApi.preferred(request),
             /* currentTisApplicantId= */ getTiApplicantIdFromCiviformProfile(civiformProfile)));

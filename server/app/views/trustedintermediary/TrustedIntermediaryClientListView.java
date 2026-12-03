@@ -17,6 +17,8 @@ import static j2html.TagCreator.u;
 import static j2html.TagCreator.ul;
 
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableListMultimap;
+import com.google.common.collect.ImmutableMap;
 import com.google.i18n.phonenumbers.NumberParseException;
 import com.google.i18n.phonenumbers.PhoneNumberUtil;
 import com.google.i18n.phonenumbers.Phonenumber;
@@ -32,8 +34,6 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import models.AccountModel;
 import models.ApplicantModel;
-import models.ApplicationModel;
-import models.LifecycleStage;
 import models.TrustedIntermediaryGroupModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -46,8 +46,6 @@ import services.MessageKey;
 import services.PhoneValidationResult;
 import services.PhoneValidationUtils;
 import services.applicant.ApplicantPersonalInfo;
-import services.program.ProgramNotFoundException;
-import services.program.ProgramService;
 import services.ti.TrustedIntermediaryService;
 import views.HtmlBundle;
 import views.ViewUtils;
@@ -60,18 +58,13 @@ public final class TrustedIntermediaryClientListView extends TrustedIntermediary
   private static final Logger logger =
       LoggerFactory.getLogger(TrustedIntermediaryClientListView.class);
   private final DateConverter dateConverter;
-  private final ProgramService programService;
   private static final PhoneNumberUtil PHONE_NUMBER_UTIL = PhoneNumberUtil.getInstance();
 
   @Inject
   public TrustedIntermediaryClientListView(
-      ApplicantLayout layout,
-      DateConverter dateConverter,
-      ProgramService programService,
-      Config configuration) {
+      ApplicantLayout layout, DateConverter dateConverter, Config configuration) {
     super(configuration, layout);
     this.dateConverter = checkNotNull(dateConverter);
-    this.programService = checkNotNull(programService);
   }
 
   public Content render(
@@ -81,6 +74,8 @@ public final class TrustedIntermediaryClientListView extends TrustedIntermediary
       int totalPageCount,
       int page,
       SearchParameters searchParameters,
+      ImmutableListMultimap<Long, Long> activeProgramIdsByApplicant,
+      ImmutableMap<Long, String> programNamesById,
       Http.Request request,
       Messages messages,
       Long currentTisApplicantId) {
@@ -101,7 +96,13 @@ public final class TrustedIntermediaryClientListView extends TrustedIntermediary
                         renderSearchForm(
                             request, searchParameters, messages, managedAccounts.size()),
                         renderClientList(
-                            managedAccounts, searchParameters, page, totalPageCount, messages))
+                            managedAccounts,
+                            searchParameters,
+                            activeProgramIdsByApplicant,
+                            programNamesById,
+                            page,
+                            totalPageCount,
+                            messages))
                     .withClasses("px-20"))
             .addMainStyles("bg-white");
 
@@ -221,6 +222,8 @@ public final class TrustedIntermediaryClientListView extends TrustedIntermediary
   private DivTag renderClientList(
       ImmutableList<AccountModel> managedAccounts,
       SearchParameters searchParameters,
+      ImmutableListMultimap<Long, Long> activeProgramIdsByApplicant,
+      ImmutableMap<Long, String> programNamesById,
       int page,
       int totalPageCount,
       Messages messages) {
@@ -233,7 +236,12 @@ public final class TrustedIntermediaryClientListView extends TrustedIntermediary
                             managedAccounts.stream()
                                 .sorted(Comparator.comparing(AccountModel::getApplicantDisplayName))
                                 .collect(Collectors.toList()),
-                            account -> renderClientCard(account, messages))));
+                            account ->
+                                renderClientCard(
+                                    account,
+                                    activeProgramIdsByApplicant,
+                                    programNamesById,
+                                    messages))));
 
     return clientsList.condWith(
         managedAccounts.size() > 0,
@@ -250,7 +258,11 @@ public final class TrustedIntermediaryClientListView extends TrustedIntermediary
             Optional.of(messages)));
   }
 
-  private LiTag renderClientCard(AccountModel account, Messages messages) {
+  private LiTag renderClientCard(
+      AccountModel account,
+      ImmutableListMultimap<Long, Long> activeProgramIdsByApplicant,
+      ImmutableMap<Long, String> programNamesById,
+      Messages messages) {
     return li().withClass("usa-card grid-col-12")
         .with(
             div()
@@ -273,7 +285,12 @@ public final class TrustedIntermediaryClientListView extends TrustedIntermediary
                         .withClasses("usa-card__body", "flex")
                         .with(
                             renderCardContactInfo(account, messages).withClasses("w-2/5"),
-                            renderCardApplications(account, messages).withClasses("ml-10 w-2/5"),
+                            renderCardApplications(
+                                    account,
+                                    activeProgramIdsByApplicant,
+                                    programNamesById,
+                                    messages)
+                                .withClasses("ml-10 w-2/5"),
                             renderCardNotes(account.getTiNote(), messages)
                                 .withClasses("ml-10 w-3/5"))));
   }
@@ -321,37 +338,36 @@ public final class TrustedIntermediaryClientListView extends TrustedIntermediary
     }
   }
 
-  private DivTag renderCardApplications(AccountModel account, Messages messages) {
+  private DivTag renderCardApplications(
+      AccountModel account,
+      ImmutableListMultimap<Long, Long> activeProgramIdsByApplicant,
+      ImmutableMap<Long, String> programNamesById,
+      Messages messages) {
     Optional<ApplicantModel> newestApplicant = account.representativeApplicant();
     if (newestApplicant.isEmpty()) {
       return div();
     }
 
-    ImmutableList<ApplicationModel> submittedApplications =
-        newestApplicant.get().getApplications().stream()
-            .filter(application -> application.getLifecycleStage() == LifecycleStage.ACTIVE)
-            .collect(ImmutableList.toImmutableList());
-    int applicationCount = submittedApplications.size();
+    ImmutableList<Long> submittedProgramIds =
+        activeProgramIdsByApplicant.get(newestApplicant.get().id);
+    int applicationCount = submittedProgramIds.size();
     String programs =
-        submittedApplications.stream()
+        submittedProgramIds.stream()
             .map(
-                application -> {
-                  try {
-                    return programService
-                        .getFullProgramDefinition(application.getProgram().id)
-                        .localizedName()
-                        .getDefault();
-                  } catch (ProgramNotFoundException e) {
+                programId -> {
+                  String programName = programNamesById.get(programId);
+                  if (programName == null) {
                     // Since this is just trying to get a csv representation of the programs
-                    // put a placeholder string if this exception occurs. Realistically at
+                    // put a placeholder string if this happens. Realistically at
                     // this area of CiviForm it "shouldn't" occur, but why leave it up to
                     // fate to raise an exception.
                     logger.error(
-                        "Unable to build complete string of programs. At least one program was not"
+                        "Unable to build complete string of programs. Program with ID {} was not"
                             + " found",
-                        e);
+                        programId);
                     return "<unknown>";
                   }
+                  return programName;
                 })
             .collect(Collectors.joining(", "));
 

@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import auth.ProgramAcls;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.inject.util.Providers;
 import io.ebean.DataIntegrityException;
@@ -1198,5 +1199,48 @@ public final class ProgramRepositoryTest extends ResetPostgres {
                     .build()));
 
     assertThat(updatedProgramModel.getCategories().size()).isEqualTo(0);
+  }
+
+  @Test
+  public void getDefaultLocalizedProgramNames_emptyInput_returnsEmptyWithoutQuery() {
+    sqlStatementsSinceLastCount();
+
+    ImmutableMap<Long, String> result = repo.getDefaultLocalizedProgramNames(ImmutableList.of());
+
+    assertThat(result).isEmpty();
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+  }
+
+  @Test
+  public void getDefaultLocalizedProgramNames_fetchesUncachedInSingleQueryAndUsesCacheWhenSet() {
+    ProgramModel program1 =
+        ProgramBuilder.newActiveProgram("program-1", "desc")
+            .withLocalizedName(Locale.US, "Food Assistance")
+            .build();
+    ProgramModel program2 =
+        ProgramBuilder.newActiveProgram("program-2", "desc")
+            .withLocalizedName(Locale.US, "Housing Help")
+            .build();
+
+    // Uncached: loads both programs in a single batch query and omits unknown IDs.
+    sqlStatementsSinceLastCount();
+    ImmutableMap<Long, String> uncachedResult =
+        repo.getDefaultLocalizedProgramNames(ImmutableList.of(program1.id, program2.id, 99999L));
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(1));
+    assertThat(uncachedResult)
+        .containsExactlyInAnyOrderEntriesOf(
+            ImmutableMap.of(program1.id, "Food Assistance", program2.id, "Housing Help"));
+
+    // Cached: when full program definitions are cached, hits cache with 0 DB queries.
+    Mockito.when(mockSettingsManifest.getQuestionCacheEnabled()).thenReturn(true);
+    repo.setFullProgramDefinitionCache(program1.id, program1.getProgramDefinition());
+    repo.setFullProgramDefinitionCache(program2.id, program2.getProgramDefinition());
+    sqlStatementsSinceLastCount();
+    ImmutableMap<Long, String> cachedResult =
+        repo.getDefaultLocalizedProgramNames(ImmutableList.of(program1.id, program2.id));
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+    assertThat(cachedResult)
+        .containsExactlyInAnyOrderEntriesOf(
+            ImmutableMap.of(program1.id, "Food Assistance", program2.id, "Housing Help"));
   }
 }

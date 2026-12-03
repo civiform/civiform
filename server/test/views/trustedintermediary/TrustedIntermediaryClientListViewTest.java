@@ -7,6 +7,8 @@ import static org.mockito.Mockito.when;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableListMultimap;
+import com.google.common.collect.ImmutableMap;
 import com.typesafe.config.ConfigFactory;
 import controllers.LanguageUtils;
 import controllers.WithMockedProfiles;
@@ -29,7 +31,6 @@ import services.DateConverter;
 import services.DeploymentType;
 import services.MessageKey;
 import services.applicant.ApplicantPersonalInfo;
-import services.program.ProgramService;
 import services.settings.SettingsManifest;
 import support.FakeRequestBuilder;
 import views.BaseHtmlLayout;
@@ -82,10 +83,7 @@ public final class TrustedIntermediaryClientListViewTest extends WithMockedProfi
 
     view =
         new TrustedIntermediaryClientListView(
-            applicantLayout,
-            instanceOf(DateConverter.class),
-            instanceOf(ProgramService.class),
-            ConfigFactory.load());
+            applicantLayout, instanceOf(DateConverter.class), ConfigFactory.load());
   }
 
   @Test
@@ -126,6 +124,8 @@ public final class TrustedIntermediaryClientListViewTest extends WithMockedProfi
                 /* totalPageCount= */ 1,
                 /* page= */ 1,
                 SearchParameters.builder().build(),
+                /* activeProgramIdsByApplicant= */ ImmutableListMultimap.of(),
+                /* programNamesById= */ ImmutableMap.of(),
                 request,
                 messages,
                 ti.id)
@@ -148,6 +148,8 @@ public final class TrustedIntermediaryClientListViewTest extends WithMockedProfi
                 /* totalPageCount= */ 1,
                 /* page= */ 1,
                 SearchParameters.builder().build(),
+                /* activeProgramIdsByApplicant= */ ImmutableListMultimap.of(),
+                /* programNamesById= */ ImmutableMap.of(),
                 request,
                 messages,
                 ti.id)
