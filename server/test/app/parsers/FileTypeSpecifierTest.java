@@ -9,17 +9,20 @@ public final class FileTypeSpecifierTest {
 
   @Test
   public void displayNames_listsEachTypeOnceInOrder() {
-    assertThat(FileTypeSpecifier.displayNames("image/jpeg,.png,.pdf", Locale.US)).isEqualTo("JPEG, PNG, and PDF");
+    assertThat(FileTypeSpecifier.displayNames("image/jpeg,.png,.pdf", Locale.US))
+        .isEqualTo("JPEG, PNG, and PDF");
   }
 
   @Test
   public void displayNames_extensionsWithTheSameMimeTypeAreListedOnce() {
-    assertThat(FileTypeSpecifier.displayNames(".jpg,.jpeg,.png", Locale.US)).isEqualTo("JPEG and PNG");
+    assertThat(FileTypeSpecifier.displayNames(".jpg,.jpeg,.png", Locale.US))
+        .isEqualTo("JPEG and PNG");
   }
 
   @Test
   public void displayNames_imageWildcard_isListedAsImage() {
-    assertThat(FileTypeSpecifier.displayNames("image/*,.pdf", Locale.US)).isEqualTo("image and PDF");
+    assertThat(FileTypeSpecifier.displayNames("image/*,.pdf", Locale.US))
+        .isEqualTo("image and PDF");
   }
 
   @Test

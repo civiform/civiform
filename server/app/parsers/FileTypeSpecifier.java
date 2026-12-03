@@ -97,8 +97,8 @@ public enum FileTypeSpecifier {
   }
 
   /**
-   * Returns the names of the types in a comma-separated allowlist, in order and without repeats,
-   * as a list for showing to applicants in the given locale. For example {@code
+   * Returns the names of the types in a comma-separated allowlist, in order and without repeats, as
+   * a list for showing to applicants in the given locale. For example {@code
    * "image/jpeg,.png,.pdf"} gives {@code "JPEG, PNG, and PDF"} in English. Tokens that are not
    * recognized are left out, as they are when checking uploads.
    */
