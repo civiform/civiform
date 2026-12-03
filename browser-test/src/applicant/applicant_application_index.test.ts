@@ -89,12 +89,19 @@ test.describe('applicant program index page', () => {
     await applicantQuestions.expectTitle(page, 'Find programs')
   })
 
-  test('validate accessibility and validate skip link', async ({page}) => {
+  test('validate accessibility and validate skip link', async ({
+    page,
+    applicantQuestions,
+  }) => {
     const skipLinkLocator: Locator = page.getByRole('link', {
       name: 'Skip to main content',
     })
 
     await test.step('Tab and verify focus on skip link', async () => {
+      // Load fresh so Tab starts at the top of the document, not at the toast close button that logout() clicked.
+      // Newer version of Chromium from Playwright 1.65.x+ appear to remember where focus last was and starts the
+      // next Tab from there
+      await applicantQuestions.gotoApplicantHomePage()
       await page.keyboard.press('Tab')
       await expect(skipLinkLocator).toBeFocused()
       await expect(skipLinkLocator).toBeVisible()
