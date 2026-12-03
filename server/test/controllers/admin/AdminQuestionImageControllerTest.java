@@ -71,8 +71,10 @@ public final class AdminQuestionImageControllerTest extends ResetPostgres {
     assertThat(result.headers()).containsEntry("HX-Trigger", "question-image-changed");
     String htmlContent = contentAsString(result);
     assertThat(htmlContent).contains("hx-swap-oob=\"true\"");
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
-    assertThat(htmlContent).contains("hidden");
+    assertThat(htmlContent).contains("id=\"concurrencyToken\"");
+    assertThat(htmlContent).doesNotContain("id=\"question-image-file-input-errors\"");
+    assertThat(htmlContent).doesNotContain("role=\"alert\"");
+    assertThat(htmlContent).doesNotContain("aria-label=\"Image upload error\"");
 
     QuestionDefinition updatedQuestion = questionService.getQuestionDefinition(id);
     assertThat(updatedQuestion.getImageFileKey()).contains(fileKey);
@@ -110,7 +112,8 @@ public final class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String htmlContent = contentAsString(result);
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
+    assertThat(htmlContent).doesNotContain("id=\"question-image-file-input-errors\"");
+    assertThat(htmlContent).doesNotContain("aria-label=\"Image upload error\"");
     assertThat(htmlContent).contains(messages.at("validation.adminQuestionImage.altTextRequired"));
     assertThat(htmlContent).doesNotContain("hidden");
 
@@ -204,7 +207,6 @@ public final class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String htmlContent = contentAsString(result);
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
     assertThat(htmlContent).contains("Key incorrectly formatted for question image file.");
   }
 
@@ -225,7 +227,6 @@ public final class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String htmlContent = contentAsString(result);
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
     assertThat(StringEscapeUtils.unescapeHtml4(htmlContent))
         .contains(messages.at("validation.adminQuestionImage.descriptionNotRemovable"));
   }
@@ -245,7 +246,6 @@ public final class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String htmlContent = contentAsString(result);
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
     assertThat(htmlContent).contains("Unsupported question type");
   }
 
@@ -264,7 +264,6 @@ public final class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String htmlContent = contentAsString(result);
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
     assertThat(htmlContent).contains("Please try your edits again");
   }
 
@@ -314,7 +313,6 @@ public final class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String htmlContent = contentAsString(result);
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
     assertThat(htmlContent).contains("Unsupported question type");
   }
 

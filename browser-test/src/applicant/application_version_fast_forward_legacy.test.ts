@@ -20,11 +20,9 @@ import {
 import {Browser, Locator, Page} from '@playwright/test'
 
 test.describe('Application Version Fast-Forward Flow', () => {
-  test.beforeEach(async ({seeding}) => {
+  test.beforeEach(async ({page, seeding}) => {
     await seeding.clearDatabase()
-  })
 
-  test.beforeEach(async ({page}) => {
     await disableFeatureFlag(
       page,
       'ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED',

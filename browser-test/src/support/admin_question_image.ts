@@ -26,9 +26,7 @@ export class AdminQuestionImage {
   }
 
   getExistingAlert() {
-    return this.page
-      .getByRole('alert')
-      .filter({hasText: 'A file is currently uploaded for this question'})
+    return this.page.getByTestId('existing-image-alert')
   }
 
   getUpdateButton() {
@@ -36,15 +34,16 @@ export class AdminQuestionImage {
   }
 
   getImageUploadError() {
-    return this.page.getByRole('alert', {name: 'Image upload error'})
+    return this.page.getByTestId('question-image-upload-error')
   }
 
   async expectNoUploadError() {
-    await expect(this.getImageUploadError()).toBeHidden()
+    await expect(this.getImageUploadError()).toBeEmpty()
   }
 
   async expectUploadError(errorMessage: string) {
     await expect(this.getImageUploadError()).toBeVisible()
+    await expect(this.getImageUploadError()).toHaveAttribute('role', 'alert')
     await expect(this.getImageUploadError()).toContainText(errorMessage)
   }
 

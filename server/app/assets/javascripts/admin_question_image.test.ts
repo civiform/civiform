@@ -51,7 +51,8 @@ describe('question image upload size check', () => {
         />
         <div
           id="question-image-file-input-errors"
-          class="text-red-600 text-xs p-1 hidden"
+          data-testid="question-image-upload-error"
+          role="alert"
         ></div>
       </form>`
     init()
@@ -65,9 +66,27 @@ describe('question image upload size check', () => {
     expect(inputChangeListener).not.toHaveBeenCalled()
     const errors = document.getElementById('question-image-file-input-errors')
     expect(errors?.textContent).toBe(TOO_LARGE_MESSAGE)
-    expect(errors?.classList.contains('hidden')).toBe(false)
+    expect(errors?.getAttribute('role')).toBe('alert')
     expect(getInput().value).toBe('')
     expect(getInput().getAttribute('aria-invalid')).toBe('true')
+  })
+
+  it('clears and re-inserts the error when a second oversized file is selected', () => {
+    vi.useFakeTimers()
+    try {
+      selectFile(1024 * 1024 + 1)
+      const errors = document.getElementById('question-image-file-input-errors')
+      expect(errors?.textContent).toBe(TOO_LARGE_MESSAGE)
+
+      selectFile(1024 * 1024 + 2)
+      expect(errors?.textContent).toBe('')
+
+      vi.advanceTimersByTime(50)
+      expect(errors?.textContent).toBe(TOO_LARGE_MESSAGE)
+      expect(inputChangeListener).not.toHaveBeenCalled()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('lets a file at the limit through', () => {
@@ -75,7 +94,7 @@ describe('question image upload size check', () => {
 
     expect(inputChangeListener).toHaveBeenCalledOnce()
     const errors = document.getElementById('question-image-file-input-errors')
-    expect(errors?.classList.contains('hidden')).toBe(true)
+    expect(errors?.textContent).toBe('')
   })
 
   it('clears the invalid state when the next file is within the limit', () => {

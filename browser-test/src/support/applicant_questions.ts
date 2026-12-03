@@ -158,13 +158,21 @@ export class ApplicantQuestions {
       buffer: bufferForApplicantFileUpload(text, fileName),
     })
     await waitForHtmxReady(this.page)
+    await this.waitBetweenFileUploads()
+  }
+
+  private async waitBetweenFileUploads() {
+    // Uploads in quick succession fail against AWS in the probers, so space them out.
+    // There is no page state to wait on here, only time. See #13179.
+
+    // eslint-disable-next-line playwright/no-wait-for-timeout
     await this.page.waitForTimeout(1000)
   }
 
   async answerFileUploadQuestionFromAssets(fileName: string) {
     await this.page.setInputFiles('input[type=file]', 'src/assets/' + fileName)
     await waitForHtmxReady(this.page)
-    await this.page.waitForTimeout(1000)
+    await this.waitBetweenFileUploads()
   }
 
   /**
@@ -192,7 +200,8 @@ export class ApplicantQuestions {
     )
     await this.page.setInputFiles('input[type=file]', filePath)
     unlinkSync(filePath)
-    await waitForHtmxReady(this.page)
+    // Sending a file this large can take longer than the default wait on a slow runner.
+    await waitForHtmxReady(this.page, 30_000)
   }
 
   async answerIdQuestion(id: string, index = 0) {
