@@ -2,12 +2,8 @@
 <!--/*
   The htmx partial shown after the imported program is saved
 */-->
-<div>
-  <div
-    class="usa-alert usa-alert--success mb-2"
-    aria-live="polite"
-    role="alert"
-  >
+<div class="spacing-3">
+  <div class="usa-alert usa-alert--success" aria-live="polite" role="alert">
     <div class="usa-alert__body">
       <h4 class="usa-alert__heading">
         Your program has been successfully imported
@@ -19,11 +15,11 @@
       ></p>
     </div>
   </div>
-  <div class="flex my-5">
+  <div class="display-flex">
     <button
       type="button"
       th:attr="data-redirect-to=${model.viewProgramUrl}"
-      class="usa-button mr-2"
+      class="usa-button"
     >
       View program
     </button>
