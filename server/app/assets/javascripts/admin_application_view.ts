@@ -389,8 +389,8 @@ class AdminApplicationView {
     const confirmationMessagePreviewBody = assertNotNull(
       document
         .getElementById(AdminApplicationView.CONFIRMATION_MESSAGE_PREVIEW_ID)!
-        .querySelector('.usa-alert__body'),
-    ) as HTMLElement
+        .querySelector<HTMLElement>('.usa-alert__body'),
+    )
 
     // Replace text on update
     Array.from(confirmationMessagePreviewBody.children).forEach((child) => {

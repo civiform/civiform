@@ -134,7 +134,7 @@
     </div>
 
     <th:block
-      th:replace="~{trustedintermediary/shared/TrustedIntermediaryLayoutModals :: sessionTimeoutModals}"
+      th:replace="~{shared/SessionTimeoutModals :: sessionTimeoutModals(${tiLayout.showSessionTimeoutModals()}, ${tiLayout.extendSessionUrl()})}"
     ></th:block>
 
     <!--/* Google Tag Manager */-->
