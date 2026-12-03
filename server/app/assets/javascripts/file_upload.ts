@@ -89,7 +89,7 @@ export const init = () => {
       fileUploadContainer.classList.add(CF_FILE_UPLOADING_CLASS)
     }
 
-    abortIfUploadStalls(event.detail.xhr)
+    watchForStalledUpload(event.detail.xhr)
     fileUploadsInProgress++
     document.body.classList.add(CF_FILE_UPLOAD_IN_PROGRESS_CLASS)
     toggleDisabledState()
@@ -214,11 +214,12 @@ const validateFileUploadQuestion = (fileInput: HTMLInputElement): boolean => {
 }
 
 /**
- * Aborts the upload if nothing moves for UPLOAD_STALL_TIMEOUT_MS. The abort ends the htmx request
- * with a failure, so the "couldn't upload your file" error shows and the screen's buttons come
- * back, the same as for any other failed upload.
+ * Starts watching an upload, and aborts it later if nothing moves for UPLOAD_STALL_TIMEOUT_MS.
+ * Nothing is aborted when this is called. The abort ends the htmx request with a failure, so the
+ * "couldn't upload your file" error shows and the screen's buttons come back, the same as for any
+ * other failed upload.
  */
-const abortIfUploadStalls = (xhr: XMLHttpRequest) => {
+const watchForStalledUpload = (xhr: XMLHttpRequest) => {
   let timer: ReturnType<typeof setTimeout>
   const restartTimer = () => {
     clearTimeout(timer)
