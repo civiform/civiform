@@ -167,7 +167,7 @@ export default defineConfig({
           groups: [
             {name: 'vendor-htmx', test: /htmx\.org/},
             {name: 'vendor-markdown', test: /markdown-it|dompurify/},
-            {name: 'vendor-maps', test: /maplibre-gl/},
+            {name: 'vendor-maps', test: /maplibre-gl.*\.m?js$/},
           ],
         },
       },
