@@ -17,13 +17,13 @@ public final class ProgramApplicationFragmentsTest {
 
   private static final String DIR = "admin/programs/programApplicationFragments/";
 
-  /** Block card with a plain text answer. */
+  /** A screen with a plain text answer. */
   @Test
   public void blockCard_textAnswerWithoutEligibility() {
     ThymeleafFragmentTester.run(DIR + "blockCardTextAnswer.thtest");
   }
 
-  /** Block card with multiple-file and single-file answers. */
+  /** Multiple-file and single-file answers. */
   @Test
   public void blockCard_multipleAndSingleFileAnswers() {
     ThymeleafFragmentTester.run(DIR + "blockCardFileAnswers.thtest");
@@ -39,7 +39,7 @@ public final class ProgramApplicationFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "answerEligibilityNotMet.thtest");
   }
 
-  /** Legacy source: Modal.getContainerTag with Width.THREE_FOURTHS and Top.QUARTER. */
+  /** Modal shell at three-fourths width, a quarter from the top. */
   @Test
   public void modal_shellWithContentFragmentAndCloseButton() {
     ThymeleafFragmentTester.run(DIR + "legacyModalShell.thtest");
@@ -57,19 +57,19 @@ public final class ProgramApplicationFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "noteFormWithNote.thtest");
   }
 
-  /** Legacy source: renderStatusUpdateConfirmationModalEmailSection, no email body configured. */
+  /** Status form when the status has no email body configured. */
   @Test
   public void statusUpdateForm_noEmailContentForStatus() {
     ThymeleafFragmentTester.run(DIR + "statusFormNoEmailContent.thtest");
   }
 
-  /** Legacy source: renderStatusUpdateConfirmationModalEmailSection, applicant has no email. */
+  /** Status form when the applicant has no email. */
   @Test
   public void statusUpdateForm_applicantWithoutEmail() {
     ThymeleafFragmentTester.run(DIR + "statusFormNoApplicantEmail.thtest");
   }
 
-  /** Legacy source: renderStatusUpdateConfirmationModalEmailSection, notify checkbox shown. */
+  /** Status form with the notify checkbox shown. */
   @Test
   public void statusUpdateForm_notifyApplicant() {
     ThymeleafFragmentTester.run(DIR + "statusFormNotify.thtest");

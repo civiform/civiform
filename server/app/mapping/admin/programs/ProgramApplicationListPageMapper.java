@@ -27,36 +27,6 @@ public final class ProgramApplicationListPageMapper {
 
   private static final Logger log = LoggerFactory.getLogger(ProgramApplicationListPageMapper.class);
 
-  /** The filter values the applications list was requested with. */
-  @AutoValue
-  public abstract static class RenderFilterParams {
-    public abstract Optional<String> search();
-
-    public abstract Optional<String> fromDate();
-
-    public abstract Optional<String> untilDate();
-
-    public abstract Optional<String> selectedApplicationStatus();
-
-    public static Builder builder() {
-      return new AutoValue_ProgramApplicationListPageMapper_RenderFilterParams.Builder();
-    }
-
-    @AutoValue.Builder
-    public abstract static class Builder {
-      public abstract Builder setSearch(Optional<String> search);
-
-      public abstract Builder setFromDate(Optional<String> fromDate);
-
-      public abstract Builder setUntilDate(Optional<String> untilDate);
-
-      public abstract Builder setSelectedApplicationStatus(
-          Optional<String> selectedApplicationStatus);
-
-      public abstract RenderFilterParams build();
-    }
-  }
-
   /**
    * Maps one page of a program's submitted applications to the view model.
    *
@@ -74,7 +44,7 @@ public final class ProgramApplicationListPageMapper {
    * @param applicantService computes each application's eligibility status
    * @param dateConverter renders submission times
    * @param enUsMessages en-US messages, for the guest applicant name and the bulk status selector
-   *     placeholder; the legacy view rendered both in English regardless of locale
+   *     placeholder; both render in English regardless of locale
    */
   public ProgramApplicationListPageViewModel map(
       ProgramDefinition program,
@@ -228,7 +198,7 @@ public final class ProgramApplicationListPageMapper {
         .build();
   }
 
-  /** The legacy view rendered an empty cell (and logged) for applications without a submit time. */
+  /** Renders an empty cell (and logs) for applications without a submit time. */
   private static String renderSubmitTime(
       ApplicationModel application, DateConverter dateConverter) {
     if (application.getSubmitTime() == null) {
@@ -237,5 +207,35 @@ public final class ProgramApplicationListPageMapper {
     }
 
     return dateConverter.renderDateTimeHumanReadable(application.getSubmitTime());
+  }
+
+  /** The filter values the admin applied to the applications list. */
+  @AutoValue
+  public abstract static class RenderFilterParams {
+    public abstract Optional<String> search();
+
+    public abstract Optional<String> fromDate();
+
+    public abstract Optional<String> untilDate();
+
+    public abstract Optional<String> selectedApplicationStatus();
+
+    public static Builder builder() {
+      return new AutoValue_ProgramApplicationListPageMapper_RenderFilterParams.Builder();
+    }
+
+    @AutoValue.Builder
+    public abstract static class Builder {
+      public abstract Builder setSearch(Optional<String> search);
+
+      public abstract Builder setFromDate(Optional<String> fromDate);
+
+      public abstract Builder setUntilDate(Optional<String> untilDate);
+
+      public abstract Builder setSelectedApplicationStatus(
+          Optional<String> selectedApplicationStatus);
+
+      public abstract RenderFilterParams build();
+    }
   }
 }

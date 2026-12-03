@@ -14,8 +14,8 @@
 >
   <input name="programId" th:value="${programId}" hidden />
   <input name="applicationId" th:value="${applicationId}" hidden />
-  <!--/* Leading/trailing spaces inside the literals keep the legacy span
-         texts, which were written to run together into one sentence. */-->
+  <!--/* Leading/trailing spaces inside the literals let the span texts run
+         together into one sentence. */-->
   <p>
     <span th:text="'Status Change: '"></span
     ><span class="font-semibold" th:text="${modal.previousStatusDisplay}"></span
