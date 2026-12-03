@@ -2,7 +2,6 @@
   Body of the "Change the status of this application?" confirmation modal, one
   per program status.
 
-  Legacy counterpart: ProgramApplicationView#renderStatusUpdateConfirmationModal.
   The form has no action: admin_application_view.ts intercepts the submit,
   reads the inputs and posts them to the main frame, which builds the real
   update-status request.
@@ -15,8 +14,8 @@
 >
   <input name="programId" th:value="${programId}" hidden />
   <input name="applicationId" th:value="${applicationId}" hidden />
-  <!--/* Leading/trailing spaces inside the literals keep the legacy span
-         texts, which were written to run together into one sentence. */-->
+  <!--/* Leading/trailing spaces inside the literals let the span texts run
+         together into one sentence. */-->
   <p>
     <span th:text="'Status Change: '"></span
     ><span class="font-semibold" th:text="${modal.previousStatusDisplay}"></span

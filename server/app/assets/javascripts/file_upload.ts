@@ -18,6 +18,10 @@ const FILE_UPLOAD_HTMX_FAILURE = '[data-fileupload-error="request-failed"]'
 const FILE_LIMIT_REACHED_ERROR_SELECTOR =
   '[data-fileupload-error="file-limit-reached"]'
 const FILE_INPUT_SELECTOR = 'input[type=file]'
+// How long an upload can go without sending a byte or getting a response before we give up on it.
+// htmx has no request timeout by default and a plain timeout would also cut off a slow but working
+// upload of a large file, so this is a limit on silence, not on the total time.
+export const UPLOAD_STALL_TIMEOUT_MS = 60_000
 
 // Track the number of file uploads in progress to prevent navigating away
 let fileUploadsInProgress = 0
@@ -85,6 +89,7 @@ export const init = () => {
       fileUploadContainer.classList.add(CF_FILE_UPLOADING_CLASS)
     }
 
+    watchForStalledUpload(event.detail.xhr)
     fileUploadsInProgress++
     document.body.classList.add(CF_FILE_UPLOAD_IN_PROGRESS_CLASS)
     toggleDisabledState()
@@ -206,6 +211,23 @@ const validateFileUploadQuestion = (fileInput: HTMLInputElement): boolean => {
   }
   // A valid file upload question is one that has an uploaded file that isn't too large.
   return isValid
+}
+
+/**
+ * Starts watching an upload, and aborts it later if nothing moves for UPLOAD_STALL_TIMEOUT_MS.
+ * Nothing is aborted when this is called. The abort ends the htmx request with a failure, so the
+ * "couldn't upload your file" error shows and the screen's buttons come back, the same as for any
+ * other failed upload.
+ */
+const watchForStalledUpload = (xhr: XMLHttpRequest) => {
+  let timer: ReturnType<typeof setTimeout>
+  const restartTimer = () => {
+    clearTimeout(timer)
+    timer = setTimeout(() => xhr.abort(), UPLOAD_STALL_TIMEOUT_MS)
+  }
+  restartTimer()
+  xhr.upload.addEventListener('progress', restartTimer)
+  xhr.addEventListener('loadend', () => clearTimeout(timer))
 }
 
 const isCfFileUploadInput = (

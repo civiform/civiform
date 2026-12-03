@@ -46,6 +46,10 @@ public abstract class LegacyTailwindLayoutBaseView<TModel extends BaseViewModel>
       Http.Request request, ThymeleafModule.PlayThymeleafContext context) {
     CiviFormProfile profile = profileUtils.currentUserProfile(request);
 
+    context.setVariable("showSessionTimeoutModals", settingsManifest.getSessionTimeoutEnabled());
+    context.setVariable(
+        "extendSessionUrl", controllers.routes.SessionController.extendSession().url());
+
     context.setVariable(
         "adminCommonHeader",
         AdminCommonHeader.builder()

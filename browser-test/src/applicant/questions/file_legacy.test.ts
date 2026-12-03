@@ -1143,9 +1143,7 @@ test.describe('file upload applicant flow', () => {
           'sample.txt',
         )
       })
-    })
 
-    test.describe('continue button', () => {
       test('clicking continue without new file redirects to next page', async ({
         applicantQuestions,
       }) => {

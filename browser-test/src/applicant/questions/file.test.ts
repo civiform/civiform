@@ -237,6 +237,56 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
         .toBe(true)
     })
 
+    test('a stalled upload gives up with an error and frees the screen', async ({
+      page,
+      applicantQuestions,
+      applicantFileQuestion,
+    }) => {
+      await applicantQuestions.applyProgram(programName)
+      await waitForHtmxReady(page)
+
+      // The storage call neither finishes nor fails: the request is never answered. A fake clock
+      // lets the test pass the stall limit without waiting for it.
+      await page.clock.install()
+      let releaseUpload = () => {}
+      const uploadHeld = new Promise<void>((resolve) => {
+        releaseUpload = resolve
+      })
+      await page.route('**/hx/selectFileForUpload', async (route) => {
+        await uploadHeld
+        await route.abort()
+      })
+
+      await test.step('Shows Uploading and disables navigation while the upload is stalled', async () => {
+        await applicantFileQuestion.chooseFileInQuestion(
+          fileUploadQuestionText,
+          {
+            name: 'stalled.pdf',
+            mimeType: 'application/pdf',
+            buffer: Buffer.from('%PDF-1.4\n% stalled\n%%EOF\n'),
+          },
+        )
+        await expect(page.locator('.cf-file-upload-in-progress')).toHaveCount(1)
+        await expect(
+          page
+            .locator('.cf-disable-when-uploading[aria-disabled="true"]')
+            .first(),
+        ).toBeAttached()
+      })
+
+      await test.step('Gives up with the upload failed error and enables navigation again', async () => {
+        await page.clock.runFor(61_000)
+
+        await applicantFileQuestion.expectUploadFailedErrorShown()
+        await expect(page.locator('.cf-file-upload-in-progress')).toHaveCount(0)
+        await expect(
+          page.locator('.cf-disable-when-uploading[aria-disabled="true"]'),
+        ).toHaveCount(0)
+      })
+
+      releaseUpload()
+    })
+
     test('has no accessibility violations', async ({
       page,
       applicantQuestions,
@@ -1400,9 +1450,7 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
           'sample.pdf',
         )
       })
-    })
 
-    test.describe('continue button', () => {
       test('clicking continue without new file redirects to next page', async ({
         applicantQuestions,
       }) => {
@@ -1597,11 +1645,12 @@ test.describe('file upload question with file upload improvements feature flag e
       fileInput.files = dataTransfer.files
 
       // Dispatch on the file input with bubbles: true to match real HTMX
-      // behavior, where events are dispatched on the element and bubble up
+      // behavior, where events are dispatched on the element and bubble up.
+      // Real HTMX also passes the request's xhr in the event detail.
       fileInput.dispatchEvent(
         new CustomEvent('htmx:beforeRequest', {
           bubbles: true,
-          detail: {elt: fileInput},
+          detail: {elt: fileInput, xhr: new XMLHttpRequest()},
         }),
       )
     })

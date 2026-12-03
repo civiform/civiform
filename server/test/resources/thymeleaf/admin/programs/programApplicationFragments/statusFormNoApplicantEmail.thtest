@@ -11,8 +11,7 @@ modal = @views.admin.programs.ProgramApplicationPageViewModel$StatusModal@builde
 %INPUT
 <form th:replace="~{admin/programs/fragments/ApplicationStatusModal :: statusUpdateForm(5, 42, 'Utility Discount', 'Doe, Jane (42)', ${modal})}"></form>
 # ----------------------------------------------------------------------
-# The applicant name span in this variant has no cf-application-id class, as
-# in the legacy view.
+# The applicant name span in this variant has no cf-application-id class.
 %OUTPUT
 <form class="cf-program-admin-status-update-form">
   <input name="programId" value="5" hidden />

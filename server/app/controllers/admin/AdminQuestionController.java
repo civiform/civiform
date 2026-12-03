@@ -61,13 +61,11 @@ import views.admin.questions.QuestionFormPageView;
 import views.admin.questions.QuestionFormPageViewModel;
 import views.admin.questions.QuestionsListPageView;
 import views.admin.questions.QuestionsListPageViewModel;
-import views.admin.questions.QuestionsListView;
 import views.components.TextFormatter;
 
 /** Controller for handling methods for admins managing questions. */
 public final class AdminQuestionController extends CiviFormController {
   private final QuestionService service;
-  private final QuestionsListView listView;
   private final FormFactory formFactory;
   private final ClassLoaderExecutionContext classLoaderExecutionContext;
   private final SettingsManifest settingsManifest;
@@ -88,7 +86,6 @@ public final class AdminQuestionController extends CiviFormController {
       ProfileUtils profileUtils,
       VersionRepository versionRepository,
       QuestionService service,
-      QuestionsListView listView,
       SettingsManifest settingsManifest,
       FormFactory formFactory,
       PartialView<MapQuestionSettingsFiltersPartialViewModel> mapQuestionSettingsFiltersPartialView,
@@ -103,7 +100,6 @@ public final class AdminQuestionController extends CiviFormController {
       PublicStorageClient publicStorageClient) {
     super(profileUtils, versionRepository);
     this.service = checkNotNull(service);
-    this.listView = checkNotNull(listView);
     this.settingsManifest = checkNotNull(settingsManifest);
     this.formFactory = checkNotNull(formFactory);
     this.classLoaderExecutionContext = checkNotNull(classLoaderExecutionContext);
@@ -127,27 +123,20 @@ public final class AdminQuestionController extends CiviFormController {
         .getReadOnlyQuestionService()
         .thenApplyAsync(
             readOnlyService -> {
-              if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-                QuestionsListPageViewModel model =
-                    new QuestionsListPageMapper()
-                        .map(
-                            readOnlyService.getActiveAndDraftQuestions(),
-                            filter.map(TextFormatter::sanitizeHtml),
-                            translationLocales,
-                            question -> service.isTranslationComplete(translationLocales, question),
-                            dateConverter,
-                            settingsManifest.getEnumeratorImprovementsEnabled(request),
-                            request.flash().get(FlashKey.SUCCESS),
-                            request.flash().get(FlashKey.ERROR),
-                            publicStorageClient,
-                            settingsManifest.getImagesInQuestionFeatureEnabled(request));
-                return ok(questionsListPageView.render(request, model)).as(Http.MimeTypes.HTML);
-              }
-              return ok(
-                  listView.render(
-                      readOnlyService.getActiveAndDraftQuestions(),
-                      filter.map(TextFormatter::sanitizeHtml),
-                      request));
+              QuestionsListPageViewModel model =
+                  new QuestionsListPageMapper()
+                      .map(
+                          readOnlyService.getActiveAndDraftQuestions(),
+                          filter.map(TextFormatter::sanitizeHtml),
+                          translationLocales,
+                          question -> service.isTranslationComplete(translationLocales, question),
+                          dateConverter,
+                          settingsManifest.getEnumeratorImprovementsEnabled(request),
+                          request.flash().get(FlashKey.SUCCESS),
+                          request.flash().get(FlashKey.ERROR),
+                          publicStorageClient,
+                          settingsManifest.getImagesInQuestionFeatureEnabled(request));
+              return ok(questionsListPageView.render(request, model)).as(Http.MimeTypes.HTML);
             },
             classLoaderExecutionContext.current());
   }
