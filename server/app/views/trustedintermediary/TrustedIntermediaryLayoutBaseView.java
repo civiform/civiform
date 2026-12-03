@@ -22,7 +22,7 @@ import views.trustedintermediary.TrustedIntermediaryLayoutParams.LanguageOption;
 /**
  * {@link TrustedIntermediaryLayoutBaseView} is used to render the supplied Thymeleaf page template.
  * This view is tied to layout template {@link LayoutTemplate#TRUSTED_INTERMEDIARY_LAYOUT}, which
- * mirrors the legacy j2html {@link ApplicantLayout} page skeleton the trusted intermediary pages
+ * mirrors the legacy j2html {@code ApplicantLayout} page skeleton the trusted intermediary pages
  * render in, including the Tailwind stylesheet and the applicant JS bundle, so that 1:1 page
  * migrations keep their original styling and behavior.
  *

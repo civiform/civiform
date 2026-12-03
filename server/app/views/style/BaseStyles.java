@@ -73,21 +73,6 @@ public final class BaseStyles {
   public static final String INPUT_LABEL =
       StyleUtils.joinStyles("pointer-events-none", BASE_INPUT_LABEL_STYLES);
 
-  /** For use on `label` elements that need to have interactive tooltip elements inside them. */
-  public static final String INPUT_LABEL_WITH_TOOLTIP = BASE_INPUT_LABEL_STYLES;
-
-  /**
-   * For use on a `label` that labels a checkbox. The label element should contain the checkbox
-   * input element and its label text, e.g., <label><input type="checkbox">This is the label
-   * text.</label>
-   */
-  public static final String CHECKBOX_LABEL =
-      StyleUtils.joinStyles(INPUT_BASE, "align-middle", "flex", "flex-row");
-
-  /** For use on an `input` of type "checkbox". */
-  public static final String CHECKBOX =
-      StyleUtils.joinStyles("h-4", "w-4", "mr-4", "align-middle", "self-center", "flex-none");
-
   /** For use on a `select` element. */
   public static final String SELECT = StyleUtils.joinStyles(BaseStyles.INPUT, "h-11.5");
 

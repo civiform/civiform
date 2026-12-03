@@ -6,11 +6,9 @@ import services.BundledAssetsFinder;
 import services.DeploymentType;
 import services.TranslationLocales;
 import services.settings.SettingsManifest;
-import views.ViewUtils;
 
 public final class AdminLayoutFactory {
 
-  private final ViewUtils viewUtils;
   private final SettingsManifest settingsManifest;
   private final TranslationLocales translationLocales;
   private final DeploymentType deploymentType;
@@ -19,13 +17,11 @@ public final class AdminLayoutFactory {
 
   @Inject
   public AdminLayoutFactory(
-      ViewUtils viewUtils,
       SettingsManifest settingsManifest,
       TranslationLocales translationLocales,
       DeploymentType deploymentType,
       BundledAssetsFinder bundledAssetsFinder,
       MessagesApi messagesApi) {
-    this.viewUtils = viewUtils;
     this.settingsManifest = settingsManifest;
     this.translationLocales = translationLocales;
     this.deploymentType = deploymentType;
@@ -35,7 +31,6 @@ public final class AdminLayoutFactory {
 
   public AdminLayout getLayout(AdminLayout.NavPage navPage) {
     return new AdminLayout(
-        viewUtils,
         navPage,
         settingsManifest,
         translationLocales,
