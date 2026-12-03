@@ -803,14 +803,34 @@ export class ApplicantQuestions {
   }
 
   /**
-   * Removes the initial-question row labeled "{entityType} #{rowNumber}" (1-based) and accepts
-   * the confirmation dialog. Works for both saved rows and rows added since the page loaded.
+   * Removes the initial-question row with an input whose value attribute is `entityText`, and
+   * accepts the confirmation dialog.
+   * Note: like deleteEnumeratorEntity, this only works for rows saved before the page loaded, since
+   * typing does not update the value attribute. Use removeInitialQuestionEntityByIndex for rows
+   * that text can't single out: blank rows, duplicate rows, rows added since the page loaded, and
+   * radio button rows (whose inputs carry every option's value).
    */
-  async removeInitialQuestionEntity(entityType: string, rowNumber: number) {
+  async removeInitialQuestionEntity(entityText: string) {
+    this.page.once('dialog', (dialog) => void dialog.accept())
+    await this.page
+      .locator(
+        `#cf-block-form .cf-enumerator-field:has(input[value="${entityText}"])`,
+      )
+      .getByRole('button', {name: /^Remove /})
+      .click()
+  }
+
+  /**
+   * Removes the initial-question row numbered `entityIndex` (1-based, as in its "Remove
+   * {entityType} #N" button) and accepts the confirmation dialog. Works for both saved rows and
+   * rows added since the page loaded. The entity type isn't needed since a list set screen shows a
+   * single list set.
+   */
+  async removeInitialQuestionEntityByIndex(entityIndex: number) {
     this.page.once('dialog', (dialog) => void dialog.accept())
     await this.page
       .locator('#cf-block-form')
-      .getByRole('button', {name: `Remove ${entityType} #${rowNumber}`})
+      .getByRole('button', {name: new RegExp(`^Remove .+ #${entityIndex}$`)})
       .click()
   }
 

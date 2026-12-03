@@ -2554,7 +2554,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         })
 
         await test.step('Replacing the blank row with two Banker rows shows the duplicate error', async () => {
-          await applicantQuestions.removeInitialQuestionEntity('Jobs', 1)
+          await applicantQuestions.removeInitialQuestionEntityByIndex(1)
           await applicantQuestions.addTextInitialQuestionEntity(
             'Jobs',
             'Banker',
@@ -2572,7 +2572,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         })
 
         await test.step('Remove the duplicate Banker and add Painter', async () => {
-          await applicantQuestions.removeInitialQuestionEntity('Jobs', 2)
+          await applicantQuestions.removeInitialQuestionEntityByIndex(2)
           await applicantQuestions.addTextInitialQuestionEntity(
             'Jobs',
             'Painter',
@@ -2799,7 +2799,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           option,
         )
       const removeSeason = (number: number) =>
-        applicantQuestions.removeInitialQuestionEntity('Seasons', number)
+        applicantQuestions.removeInitialQuestionEntityByIndex(number)
       const expectSeasons = (options: string[]) =>
         expectSelectedRadioOptions(page, options)
       const saveAndReopen = () =>
