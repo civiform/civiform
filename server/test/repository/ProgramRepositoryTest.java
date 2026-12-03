@@ -1213,14 +1213,8 @@ public final class ProgramRepositoryTest extends ResetPostgres {
 
   @Test
   public void getDefaultLocalizedProgramNames_fetchesUncachedInSingleQueryAndUsesCacheWhenSet() {
-    ProgramModel program1 =
-        ProgramBuilder.newActiveProgram("program-1", "desc")
-            .withLocalizedName(Locale.US, "Food Assistance")
-            .build();
-    ProgramModel program2 =
-        ProgramBuilder.newActiveProgram("program-2", "desc")
-            .withLocalizedName(Locale.US, "Housing Help")
-            .build();
+    ProgramModel program1 = ProgramBuilder.newActiveProgram("Food Assistance", "desc").build();
+    ProgramModel program2 = ProgramBuilder.newActiveProgram("Housing Help", "desc").build();
 
     // Uncached: loads both programs in a single batch query and omits unknown IDs.
     sqlStatementsSinceLastCount();
