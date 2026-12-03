@@ -876,7 +876,8 @@ public final class SettingsManifest extends AbstractSettingsManifest {
   /**
    * Specifies the allowed file types that can be uploaded. Uses any valid [file type
    * specifiers](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept#unique_file_type_specifiers).
-   * Multiple are separated by commas. Default: "image/*,.pdf"
+   * Multiple are separated by commas. Default:
+   * "image/jpeg,image/png,image/gif,image/webp,image/tiff,image/bmp,.pdf"
    */
   public Optional<String> getFileUploadAllowedFileTypeSpecifiers() {
     return getString("FILE_UPLOAD_ALLOWED_FILE_TYPE_SPECIFIERS");
@@ -2593,7 +2594,8 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                           "Specifies the allowed file types that can be uploaded. Uses any valid"
                               + " [file type"
                               + " specifiers](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept#unique_file_type_specifiers)."
-                              + " Multiple are separated by commas. Default: \"image/*,.pdf\"",
+                              + " Multiple are separated by commas. Default:"
+                              + " \"image/jpeg,image/png,image/gif,image/webp,image/tiff,image/bmp,.pdf\"",
                           /* isRequired= */ false,
                           SettingType.STRING,
                           SettingMode.ADMIN_READABLE))))

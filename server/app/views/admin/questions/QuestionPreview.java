@@ -105,7 +105,7 @@ public final class QuestionPreview extends ApplicantBaseView {
     context.setVariable("maxFileSizeMb", maxFileSizeMb);
     context.setVariable(
         "fileUploadAllowedFileTypeSpecifiers",
-        settingsManifest.getFileUploadAllowedFileTypeSpecifiers().orElse("image/*,.pdf"));
+        settingsManifest.getFileUploadAllowedFileTypeSpecifiers().get());
     context.setVariable("isPreview", true);
     context.setVariable("homeUrl", index(params, applicantRoutes));
     context.setVariable(

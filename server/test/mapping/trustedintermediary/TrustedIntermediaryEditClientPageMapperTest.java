@@ -11,6 +11,8 @@ import com.google.common.collect.ImmutableSet;
 import controllers.ti.routes;
 import forms.TiClientInfoForm;
 import java.time.Clock;
+import java.time.Instant;
+import java.time.LocalDate;
 import java.util.Optional;
 import models.AccountModel;
 import models.ApplicantModel;
@@ -117,6 +119,39 @@ public final class TrustedIntermediaryEditClientPageMapperTest {
     TrustedIntermediaryEditClientPageViewModel model = map(/* submittedForm= */ Optional.empty());
 
     assertThat(model.getForm().getFirstName().value()).isEqualTo("Ada");
+  }
+
+  @Test
+  public void map_accountWithTwoApplicants_fillsFormFromOldestApplicant() {
+    ApplicantModel older = mock(ApplicantModel.class);
+    when(older.getWhenCreated()).thenReturn(Instant.EPOCH);
+    when(older.getFirstName()).thenReturn(Optional.of("Older"));
+    when(older.getDateOfBirth()).thenReturn(Optional.of(LocalDate.of(2000, 1, 1)));
+
+    ApplicantModel newer = mock(ApplicantModel.class);
+    when(newer.getWhenCreated()).thenReturn(Instant.ofEpochSecond(60));
+    when(newer.getFirstName()).thenReturn(Optional.of("Newer"));
+    when(newer.getDateOfBirth()).thenReturn(Optional.of(LocalDate.of(2012, 12, 12)));
+
+    // A real account so representativeApplicant() picks the applicant. Older is listed second
+    // so the list order can't decide it.
+    AccountModel twoApplicantAccount =
+        new AccountModel().setApplicants(ImmutableList.of(newer, older));
+    twoApplicantAccount.id = ACCOUNT_ID;
+    twoApplicantAccount.setTiNote("");
+
+    TrustedIntermediaryEditClientPageViewModel model =
+        mapper.map(
+            tiGroup,
+            twoApplicantAccount,
+            /* submittedForm= */ Optional.empty(),
+            /* showNameSuffix= */ false,
+            BASE_URL,
+            dateConverter,
+            messages);
+
+    assertThat(model.getForm().getFirstName().value()).isEqualTo("Older");
+    assertThat(model.getForm().getDateOfBirth().value()).isEqualTo("2000-01-01");
   }
 
   @Test

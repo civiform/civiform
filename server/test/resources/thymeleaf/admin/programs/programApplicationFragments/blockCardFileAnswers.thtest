@@ -27,8 +27,7 @@ block = @views.admin.programs.ProgramApplicationPageViewModel$BlockCard@builder(
 %INPUT
 <div th:replace="~{admin/programs/fragments/ApplicationBlockCard :: blockCard(${block})}"></div>
 # ----------------------------------------------------------------------
-# The legacy view styled links in the multi-file list but not the single-file
-# link.
+# Links in the multi-file list are styled; the single-file link is not.
 %OUTPUT
 <div class="cf-admin-application-block-card w-full shadow-lg mb-4">
   <div class="border border-gray-300 bg-white rounded p-4">

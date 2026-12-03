@@ -9,6 +9,7 @@ import com.google.common.collect.ImmutableListMultimap;
 import com.google.common.collect.ImmutableMap;
 import controllers.ti.routes;
 import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
@@ -76,6 +77,20 @@ public final class TrustedIntermediaryClientListPageMapperTest {
     when(applicant.getEmailAddress()).thenReturn(Optional.empty());
     when(applicant.getApplications()).thenReturn(ImmutableList.of());
     when(account.representativeApplicant()).thenReturn(Optional.of(applicant));
+
+    return applicant;
+  }
+
+  private static ApplicantModel createdApplicant(
+      long applicantId, String displayName, LocalDate dateOfBirth, Instant whenCreated) {
+    ApplicantModel applicant = mock(ApplicantModel.class);
+    applicant.id = applicantId;
+    when(applicant.getWhenCreated()).thenReturn(whenCreated);
+    when(applicant.getApplicantDisplayName()).thenReturn(Optional.of(displayName));
+    when(applicant.getDateOfBirth()).thenReturn(Optional.of(dateOfBirth));
+    when(applicant.getPhoneNumber()).thenReturn(Optional.empty());
+    when(applicant.getEmailAddress()).thenReturn(Optional.empty());
+    when(applicant.getApplications()).thenReturn(ImmutableList.of());
 
     return applicant;
   }
@@ -299,6 +314,27 @@ public final class TrustedIntermediaryClientListPageMapperTest {
     Client result = mapClient(account);
 
     assertThat(result.getDateOfBirth()).isEqualTo("1986-01-28");
+  }
+
+  @Test
+  public void map_accountWithTwoApplicants_usesOldestApplicant() {
+    ApplicantModel older =
+        createdApplicant(11L, "Applicant, Older", LocalDate.of(2000, 1, 1), Instant.EPOCH);
+    ApplicantModel newer =
+        createdApplicant(
+            12L, "Applicant, Newer", LocalDate.of(2012, 12, 12), Instant.ofEpochSecond(60));
+
+    // A real account so representativeApplicant() picks the applicant. Older is listed second
+    // so the list order can't decide it.
+    AccountModel account = new AccountModel().setApplicants(ImmutableList.of(newer, older));
+    account.id = 7L;
+    account.setTiNote("");
+
+    Client result = mapClient(account);
+
+    assertThat(result.getApplicantId()).isEqualTo(11L);
+    assertThat(result.getDisplayName()).isEqualTo("Applicant, Older");
+    assertThat(result.getDateOfBirth()).isEqualTo("2000-01-01");
   }
 
   @Test

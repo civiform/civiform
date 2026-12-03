@@ -376,7 +376,7 @@ public final class ProgramIndexPageMapperTest {
   }
 
   @Test
-  public void map_draftRow_hasPublishAndEditThenExtraActionsInLegacyOrder() {
+  public void map_draftRow_hasPublishAndEditThenExtraActionsInOrder() {
     givenProgram(null, programBuilder(7L, "my-program").build());
 
     ProgramRow row = onlyCard(mapper.map(params().build())).getDraftRow();
