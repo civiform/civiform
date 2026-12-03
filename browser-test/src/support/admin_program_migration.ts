@@ -22,12 +22,12 @@ export class AdminProgramMigration {
   async expectJsonPreview() {
     const jsonPreview = this.page.locator('#program-json')
 
-    // The json preview should be a text area and should be disabled to prevent editing
+    // The json preview should be a text area and should be readonly to prevent editing
     const tagName = await jsonPreview.evaluate((element) =>
       element.tagName.toLowerCase(),
     )
     expect(tagName).toBe('textarea')
-    await expect(jsonPreview).toBeDisabled()
+    await expect(jsonPreview).not.toBeEditable()
 
     await expect(
       this.page.getByRole('button', {name: 'Download JSON'}),
