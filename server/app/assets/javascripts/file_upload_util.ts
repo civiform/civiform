@@ -9,10 +9,11 @@ import {default as uswdsFileInput} from '@uswds/uswds/js/usa-file-input'
 const MAX_FILE_SIZE_MB_ATTR = 'data-file-limit-mb'
 const CAN_UPLOAD_FILE_ATTR = 'data-can-upload-file'
 // The class the server puts on a file upload question when the page loads with validation errors.
+// This should be kept in sync with the class added in questiontypes/FileUploadQuestionFragment.html.
 const QUESTION_ERROR_CLASS = 'cf-question-field-with-error'
-// The server's validation error messages for a question. Uploads swap these in and out of the page.
-const SERVER_ERROR_MESSAGE_SELECTOR =
-  '[id^="cf-fileupload-validation-errors-"] .cf-question-error-message'
+// The element the server swaps its validation error messages into, and the messages inside it.
+const SERVER_ERRORS_SELECTOR = '[id^="cf-fileupload-validation-errors-"]'
+const SERVER_ERROR_MESSAGE_SELECTOR = `${SERVER_ERRORS_SELECTOR} .cf-question-error-message`
 // The error alerts that file_upload.ts shows and hides in the browser.
 const CLIENT_ERROR_SELECTOR = '[data-fileupload-error]'
 
@@ -201,9 +202,11 @@ export const maybeHideFileLimitError = (
 /**
  * Makes a question's error styling match the validation errors currently on the page.
  *
- * The server adds the error class and aria-invalid when it renders the page. An upload or removal
- * later swaps the error messages in or out without touching either, so without this an answered
- * question keeps its red bar and stays marked invalid until the page is reloaded.
+ * The server adds the error class, aria-invalid and the aria-describedby reference to its error
+ * messages when it renders the page, and only if there are errors then. An upload or removal later
+ * swaps the error messages in or out without touching any of them, so without this an answered
+ * question keeps its red bar and stays marked invalid until the page is reloaded, and an error that
+ * appears later isn't part of the input's description.
  */
 export const syncServerErrorState = (
   fileUploadContainer: HTMLElement,
@@ -212,6 +215,19 @@ export const syncServerErrorState = (
   const hasServerErrors =
     fileUploadContainer.querySelector(SERVER_ERROR_MESSAGE_SELECTOR) != null
   fileUploadContainer.classList.toggle(QUESTION_ERROR_CLASS, hasServerErrors)
+
+  const serverErrorsId = fileUploadContainer
+    .querySelector(SERVER_ERRORS_SELECTOR)
+    ?.getAttribute('id')
+  if (serverErrorsId) {
+    const describedBy = (fileInput.getAttribute('aria-describedby') ?? '')
+      .split(/\s+/)
+      .filter((id) => id !== '' && id !== serverErrorsId)
+    if (hasServerErrors) {
+      describedBy.unshift(serverErrorsId)
+    }
+    fileInput.setAttribute('aria-describedby', describedBy.join(' '))
+  }
 
   if (hasServerErrors) {
     fileInput.setAttribute('aria-invalid', 'true')

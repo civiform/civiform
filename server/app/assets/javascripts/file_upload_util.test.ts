@@ -63,15 +63,21 @@ describe('syncServerErrorState', () => {
 
   const setUp = (
     serverErrorMessage: string | null,
-    clientErrorShown = false,
+    clientErrorStyle: 'hidden' | 'shown' | 'hidden-by-style' = 'hidden',
+    describedBy = 'question-hint',
   ) => {
+    const clientErrorAttrs = {
+      hidden: 'hidden',
+      shown: '',
+      'hidden-by-style': 'style="display: none"',
+    }[clientErrorStyle]
     document.body.innerHTML = `
       <div id="question" class="cf-question-fileupload cf-question-field-with-error">
-        <input type="file" aria-invalid="true" />
+        <input type="file" aria-invalid="true" aria-describedby="${describedBy}" />
         <div id="cf-fileupload-validation-errors-1">
           ${serverErrorMessage ? `<div class="cf-question-error-message">${serverErrorMessage}</div>` : ''}
         </div>
-        <div data-fileupload-error="too-large" ${clientErrorShown ? '' : 'hidden'}>Too large</div>
+        <div data-fileupload-error="too-large" ${clientErrorAttrs}>Too large</div>
       </div>`
     container = document.getElementById('question') as HTMLElement
     input = container.querySelector('input') as HTMLInputElement
@@ -111,11 +117,51 @@ describe('syncServerErrorState', () => {
   })
 
   it('leaves the input marked invalid while a browser error alert is showing', () => {
-    setUp(null, /* clientErrorShown= */ true)
+    setUp(null, 'shown')
 
     syncServerErrorState(container, input)
 
     expect(container.classList).not.toContain('cf-question-field-with-error')
     expect(input.getAttribute('aria-invalid')).toBe('true')
+  })
+
+  it('treats a browser error alert hidden with display none as hidden', () => {
+    setUp(null, 'hidden-by-style')
+
+    syncServerErrorState(container, input)
+
+    expect(input.hasAttribute('aria-invalid')).toBe(false)
+  })
+
+  it('adds the server errors to aria-describedby when an error appears', () => {
+    setUp('This question is required')
+
+    syncServerErrorState(container, input)
+
+    expect(input.getAttribute('aria-describedby')).toBe(
+      'cf-fileupload-validation-errors-1 question-hint',
+    )
+  })
+
+  it('does not repeat the server errors in aria-describedby', () => {
+    setUp(
+      'This question is required',
+      'hidden',
+      'cf-fileupload-validation-errors-1 question-hint',
+    )
+
+    syncServerErrorState(container, input)
+
+    expect(input.getAttribute('aria-describedby')).toBe(
+      'cf-fileupload-validation-errors-1 question-hint',
+    )
+  })
+
+  it('removes the server errors from aria-describedby once they are gone', () => {
+    setUp(null, 'hidden', 'cf-fileupload-validation-errors-1 question-hint')
+
+    syncServerErrorState(container, input)
+
+    expect(input.getAttribute('aria-describedby')).toBe('question-hint')
   })
 })

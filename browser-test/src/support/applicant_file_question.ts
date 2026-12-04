@@ -26,22 +26,27 @@ export class ApplicantFileQuestion {
     ).toBeVisible()
   }
 
+  /** The file upload question with the given text, so a screen can have more than one. */
+  private questionContainer(questionText: string) {
+    return this.page
+      .locator('.cf-question-fileupload')
+      .filter({hasText: questionText})
+  }
+
   /** The red bar on the question and aria-invalid on the file input, set when the server shows errors. */
-  async expectQuestionMarkedInvalid() {
-    await expect(this.page.locator('.cf-question-fileupload')).toHaveClass(
-      /cf-question-field-with-error/,
-    )
-    await expect(this.page.locator('input[type=file]')).toHaveAttribute(
+  async expectQuestionMarkedInvalid(questionText: string) {
+    const question = this.questionContainer(questionText)
+    await expect(question).toHaveClass(/cf-question-field-with-error/)
+    await expect(question.locator('input[type=file]')).toHaveAttribute(
       'aria-invalid',
       'true',
     )
   }
 
-  async expectQuestionNotMarkedInvalid() {
-    await expect(this.page.locator('.cf-question-fileupload')).not.toHaveClass(
-      /cf-question-field-with-error/,
-    )
-    await expect(this.page.locator('input[type=file]')).not.toHaveAttribute(
+  async expectQuestionNotMarkedInvalid(questionText: string) {
+    const question = this.questionContainer(questionText)
+    await expect(question).not.toHaveClass(/cf-question-field-with-error/)
+    await expect(question.locator('input[type=file]')).not.toHaveAttribute(
       'aria-invalid',
       'true',
     )
