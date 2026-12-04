@@ -26,13 +26,6 @@ export class ApplicantFileQuestion {
     ).toBeVisible()
   }
 
-  /** The file upload question with the given text, so a screen can have more than one. */
-  private questionContainer(questionText: string) {
-    return this.page
-      .locator('.cf-question-fileupload')
-      .filter({hasText: questionText})
-  }
-
   /** The red bar on the question and aria-invalid on the file input, set when the server shows errors. */
   async expectQuestionMarkedInvalid(questionText: string) {
     const question = this.questionContainer(questionText)
