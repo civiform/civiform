@@ -336,7 +336,7 @@ public final class QuestionsListPageMapper {
                 .type(ModalModel.Type.DISCARD_DRAFT)
                 .id("discard-confirmation-modal")
                 .title("Discard draft?")
-                .widthClass("lg:w-1/4")
+                .widthClass("maxw-mobile-lg")
                 .discardUrl(routes.AdminQuestionController.discardDraft(question.getId()).url())
                 .discardFormId(RandomStringUtils.randomAlphabetic(32))
                 .build());
@@ -359,16 +359,16 @@ public final class QuestionsListPageMapper {
     String badgeTextClass;
     if (isActive) {
       badgeText = "Active";
-      badgeBgClass = "bg-civiform-green-light";
-      badgeTextClass = "text-civiform-green";
+      badgeBgClass = "bg-success-lighter";
+      badgeTextClass = "text-ink";
     } else if (isPendingDeletion(question, activeAndDraftQuestions)) {
       badgeText = "Archived";
-      badgeBgClass = "bg-civiform-yellow-light";
-      badgeTextClass = "text-civiform-yellow";
+      badgeBgClass = "bg-warning-lighter";
+      badgeTextClass = "text-ink";
     } else {
       badgeText = "Draft";
-      badgeBgClass = "bg-civiform-purple-light";
-      badgeTextClass = "text-civiform-purple";
+      badgeBgClass = "bg-accent-cool-lighter";
+      badgeTextClass = "text-ink";
     }
 
     Optional<Instant> lastModified = question.getLastModifiedTime();
@@ -482,7 +482,7 @@ public final class QuestionsListPageMapper {
             .type(ModalModel.Type.REFERENCING_PROGRAMS)
             .id("uuid-" + UUID.randomUUID())
             .title(String.format("Programs referencing %s", questionName))
-            .widthClass("lg:w-1/2")
+            .widthClass("maxw-tablet")
             .showCantArchiveHeader(showCantArchiveHeader)
             .usedProgramNames(defaultNames(grouped.usedPrograms()))
             .addedProgramNames(defaultNames(grouped.addedPrograms()))

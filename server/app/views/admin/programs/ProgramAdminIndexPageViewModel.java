@@ -21,7 +21,7 @@ public final class ProgramAdminIndexPageViewModel implements BaseViewModel {
   @Data
   @Builder
   public static final class ProgramCard {
-    // Program id; the template derives the extra-actions element ids from it.
+    // Program id.
     private final long id;
     private final String title;
     private final String shortDescription;

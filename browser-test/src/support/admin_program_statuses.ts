@@ -100,9 +100,9 @@ export class AdminProgramStatuses {
     const statusFieldHandle = modal.locator('text="Status name (required)"')
     await statusFieldHandle.fill(statusName)
 
-    const defaultCheckboxHandle = modal.locator(
-      'input[name="defaultStatusCheckbox"]',
-    )
+    const defaultCheckboxHandle = modal.locator('label', {
+      hasText: 'Set as default status',
+    })
     await defaultCheckboxHandle.check()
 
     return modal.locator('button:has-text("Confirm")')
@@ -149,9 +149,9 @@ export class AdminProgramStatuses {
     const modal = await waitForAnyModalLocator(this.page)
     await expect(modal).toContainText('Edit this status')
 
-    const defaultCheckboxHandle = modal.locator(
-      'input[name="defaultStatusCheckbox"]',
-    )
+    const defaultCheckboxHandle = modal.locator('label', {
+      hasText: 'Set as default status',
+    })
 
     if (defaultChecked) {
       await defaultCheckboxHandle.check()

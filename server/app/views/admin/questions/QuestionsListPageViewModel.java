@@ -105,9 +105,10 @@ public final class QuestionsListPageViewModel implements BaseViewModel {
   @Data
   @Builder
   public static final class VersionRow {
-    // True for the "active" row when a draft row is present (adds border-t).
+    // True for the "active" row when a draft row is present (adds a top border).
     private final boolean secondRow;
     private final String badgeText;
+    // USWDS background and text color classes of the status tag.
     private final String badgeBgClass;
     private final String badgeTextClass;
     private final String editedOnTimeText;
@@ -166,7 +167,8 @@ public final class QuestionsListPageViewModel implements BaseViewModel {
     private final Type type;
     private final String id;
     private final String title;
-    // "lg:w-1/2" (referencing programs) or "lg:w-1/4" (discard draft).
+    // USWDS max-width class: "maxw-tablet" (referencing programs) or
+    // "maxw-mobile-lg" (discard draft).
     private final String widthClass;
 
     // REFERENCING_PROGRAMS fields.

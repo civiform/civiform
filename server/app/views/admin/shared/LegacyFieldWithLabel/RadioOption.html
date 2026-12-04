@@ -1,16 +1,15 @@
-<!--/* Label-wrapped radio option, legacy FieldWithLabel-parity markup for migrated admin pages. */-->
-<label
+<!--/* USWDS tile radio option for migrated admin pages. */-->
+<div
   th:fragment="radioOption(id, name, label, value, checked)"
-  class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue align-middle flex flex-row mb-2 cf-radio-option"
-  th:for="${id}"
-  ><input
+  class="usa-radio"
+>
+  <input
     type="radio"
-    th:value="${value}"
-    maxlength="10000"
-    aria-required="true"
+    class="usa-radio__input usa-radio__input--tile"
     th:id="${id}"
     th:name="${name}"
-    class="h-4 w-4 mr-4 align-middle self-center flex-none"
+    th:value="${value}"
     th:checked="${checked}"
-  />[[${label}]]</label
->
+  />
+  <label class="usa-radio__label" th:for="${id}" th:text="${label}"></label>
+</div>
