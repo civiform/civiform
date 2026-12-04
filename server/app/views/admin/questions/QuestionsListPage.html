@@ -286,9 +286,10 @@
       <div class="padding-left-4" th:utext="${row.helpTextHtml}"></div>
       <div
         th:if="${!#strings.isEmpty(row.imageUrl)}"
-        class="padding-left-4"
+        class="margin-left-4"
         data-testid="question-image-container"
       >
+        <!--/* Margin, not padding: USWDS gives add-aspect-16x9 padding: inherit. */-->
         <img
           th:src="${row.imageUrl}"
           th:alt="${row.imageAltText}"

@@ -47,11 +47,11 @@ card = @views.admin.programs.ProgramIndexPageViewModel$ProgramCard@builder() \
   </div>
   <div class="grid-col-12 desktop:grid-col-fill">
     <div data-lifecycle-stage="active" class="display-flex flex-wrap flex-align-start padding-3 hover:bg-base-lightest">
-      <div class="width-8 add-aspect-16x9">
+      <div class="width-8">
         <img
           src="https://images.example.com/a.png"
           alt="Program image"
-          class="width-full height-full"
+          class="add-aspect-16x9 width-full"
         />
       </div>
       <span class="usa-tag display-inline-flex flex-align-center margin-left-2 text-no-uppercase text-ink font-sans-xs bg-success-lighter">
