@@ -5,7 +5,9 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
+import java.util.Arrays;
 import java.util.Locale;
+import java.util.stream.Stream;
 import lombok.Getter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -89,6 +91,36 @@ public enum FileTypeSpecifier {
       builder.addAll(mimeList);
     }
     return builder.build();
+  }
+
+  /**
+   * Returns the entries of a comma-separated allowlist that are not a known extension, MIME type or
+   * wildcard, in the order they appear. {@link #parseCommaSeparated} leaves these out.
+   */
+  public static ImmutableList<String> unrecognizedEntries(String specifiers) {
+    ImmutableList.Builder<String> unrecognized = ImmutableList.builder();
+    for (String allowlistPart :
+        Splitter.on(',').trimResults().omitEmptyStrings().split(specifiers)) {
+      String normalizedAllowlistPart = allowlistPart.toLowerCase(Locale.ROOT);
+      boolean recognized =
+          Arrays.stream(values())
+              .anyMatch(
+                  specifier ->
+                      specifier.getExtension().equals(normalizedAllowlistPart)
+                          || specifier.getMimeType().equals(normalizedAllowlistPart));
+      if (!recognized) {
+        unrecognized.add(allowlistPart);
+      }
+    }
+    return unrecognized.build();
+  }
+
+  /** The extensions and MIME types that an allowlist entry can be, for error messages. */
+  public static ImmutableList<String> supportedEntries() {
+    return Arrays.stream(values())
+        .flatMap(specifier -> Stream.of(specifier.getExtension(), specifier.getMimeType()))
+        .distinct()
+        .collect(ImmutableList.toImmutableList());
   }
 
   /** MIME or wildcard string used by {@link FileTypeValidation} allowlist checks. */
