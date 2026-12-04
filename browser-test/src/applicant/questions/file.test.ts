@@ -979,6 +979,33 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       )
     })
 
+    test('remove file buttons are tall enough to tap on a tablet', async ({
+      page,
+      applicantQuestions,
+    }) => {
+      await page.setViewportSize({width: 768, height: 1024})
+      await applicantQuestions.applyProgram(programName)
+
+      await applicantQuestions.answerFileUploadQuestionFromAssets(
+        'file-upload.png',
+      )
+      await waitForHtmxReady(page)
+      await applicantQuestions.answerFileUploadQuestionFromAssets(
+        'file-upload-second.png',
+      )
+      await waitForHtmxReady(page)
+
+      const removeButtons = page
+        .getByRole('list', {name: 'Uploaded files'})
+        .getByRole('button')
+      await expect(removeButtons).toHaveCount(2)
+      // 44 px is the touch target size the team uses.
+      for (const removeButton of await removeButtons.all()) {
+        const box = await removeButton.boundingBox()
+        expect(box?.height).toBeGreaterThanOrEqual(44)
+      }
+    })
+
     test('remove button has correct aria-label', async ({
       applicantQuestions,
       page,
