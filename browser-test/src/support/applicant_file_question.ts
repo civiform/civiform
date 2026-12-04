@@ -26,6 +26,25 @@ export class ApplicantFileQuestion {
     ).toBeVisible()
   }
 
+  /** The red bar on the question and aria-invalid on the file input, set when the server shows errors. */
+  async expectQuestionMarkedInvalid(questionText: string) {
+    const question = this.questionContainer(questionText)
+    await expect(question).toHaveClass(/cf-question-field-with-error/)
+    await expect(question.locator('input[type=file]')).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    )
+  }
+
+  async expectQuestionNotMarkedInvalid(questionText: string) {
+    const question = this.questionContainer(questionText)
+    await expect(question).not.toHaveClass(/cf-question-field-with-error/)
+    await expect(question.locator('input[type=file]')).not.toHaveAttribute(
+      'aria-invalid',
+      'true',
+    )
+  }
+
   async expectQuestionErrorHidden() {
     await expect(
       this.page.locator(this.questionErrorLocator).filter({visible: true}),

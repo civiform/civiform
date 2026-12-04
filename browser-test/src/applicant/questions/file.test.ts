@@ -139,12 +139,18 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       await applicantQuestions.clickContinue()
 
       await applicantFileQuestion.expectQuestionErrorShown()
+      await applicantFileQuestion.expectQuestionMarkedInvalid(
+        fileUploadQuestionText,
+      )
 
       await applicantQuestions.answerFileUploadQuestionFromAssets(
         'file-upload.png',
       )
 
       await applicantFileQuestion.expectQuestionErrorHidden()
+      await applicantFileQuestion.expectQuestionNotMarkedInvalid(
+        fileUploadQuestionText,
+      )
     })
 
     test('too large file error', async ({

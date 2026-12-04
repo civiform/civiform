@@ -5,6 +5,7 @@ import {
   canUploadMoreFiles,
   maybeHideFileLimitError,
   maybeShowFileLimitError,
+  syncServerErrorState,
 } from '@/file_upload_util'
 import {default as uswdsFileInput} from '@uswds/uswds/js/usa-file-input'
 import {HtmxAfterRequestEvent} from '@/types/htmx'
@@ -153,6 +154,7 @@ export const init = () => {
         fileInput,
         fileLimitReachedErrorContainer,
       )
+      syncServerErrorState(fileUploadContainer, fileInput)
     }
   })
 
