@@ -4,31 +4,23 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import auth.ProgramAcls;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableListMultimap;
 import com.google.common.collect.ImmutableMap;
 import controllers.ti.routes;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import models.AccountModel;
 import models.ApplicantModel;
-import models.ApplicationModel;
-import models.ApplicationStep;
-import models.DisplayMode;
-import models.LifecycleStage;
-import models.ProgramModel;
 import models.TrustedIntermediaryGroupModel;
 import org.junit.Before;
 import org.junit.Test;
 import repository.SearchParameters;
 import services.DateConverter;
-import services.LocalizedStrings;
-import services.program.ProgramDefinition;
-import services.program.ProgramNotFoundException;
-import services.program.ProgramService;
-import services.program.ProgramType;
 import views.admin.shared.LegacyPagination;
 import views.trustedintermediary.TrustedIntermediaryClientListPageViewModel;
 import views.trustedintermediary.TrustedIntermediaryClientListPageViewModel.Client;
@@ -41,14 +33,16 @@ public final class TrustedIntermediaryClientListPageMapperTest {
   private static final SearchParameters NO_SEARCH = search("", "", "", "");
 
   private TrustedIntermediaryClientListPageMapper mapper;
-  private ProgramService programService;
+  private ImmutableListMultimap.Builder<Long, Long> activeProgramIdsByApplicant;
+  private Map<Long, String> programNamesById;
   private DateConverter dateConverter;
   private TrustedIntermediaryGroupModel tiGroup;
 
   @Before
   public void setup() {
     mapper = new TrustedIntermediaryClientListPageMapper();
-    programService = mock(ProgramService.class);
+    activeProgramIdsByApplicant = ImmutableListMultimap.builder();
+    programNamesById = new HashMap<>();
     dateConverter = new DateConverter(Clock.systemUTC());
 
     tiGroup = mock(TrustedIntermediaryGroupModel.class);
@@ -101,40 +95,9 @@ public final class TrustedIntermediaryClientListPageMapperTest {
     return applicant;
   }
 
-  private ApplicationModel application(long programId, String programName, LifecycleStage stage)
-      throws ProgramNotFoundException {
-    ProgramModel program = mock(ProgramModel.class);
-    program.id = programId;
-
-    when(programService.getFullProgramDefinition(programId))
-        .thenReturn(programDefinition(programId, programName));
-
-    ApplicationModel application = mock(ApplicationModel.class);
-    when(application.getProgram()).thenReturn(program);
-    when(application.getLifecycleStage()).thenReturn(stage);
-
-    return application;
-  }
-
-  private static ProgramDefinition programDefinition(long programId, String programName) {
-    return ProgramDefinition.builder()
-        .setId(programId)
-        .setAdminName("program-" + programId)
-        .setAdminDescription("")
-        .setLocalizedName(LocalizedStrings.withDefaultValue(programName))
-        .setLocalizedDescription(LocalizedStrings.withDefaultValue("description"))
-        .setLocalizedShortDescription(LocalizedStrings.withDefaultValue("short description"))
-        .setExternalLink("")
-        .setDisplayMode(DisplayMode.PUBLIC)
-        .setProgramType(ProgramType.DEFAULT)
-        .setEligibilityIsGating(true)
-        .setLoginOnly(false)
-        .setAcls(new ProgramAcls())
-        .setCategories(ImmutableList.of())
-        .setLastModifiedTime(Instant.parse("2024-01-01T17:00:00Z"))
-        .setApplicationSteps(ImmutableList.of(new ApplicationStep("title", "description")))
-        .setBridgeDefinitions(ImmutableMap.of())
-        .build();
+  private void addActiveApplication(long applicantId, long programId, String programName) {
+    activeProgramIdsByApplicant.put(applicantId, programId);
+    programNamesById.put(programId, programName);
   }
 
   private TrustedIntermediaryClientListPageViewModel map(
@@ -146,7 +109,8 @@ public final class TrustedIntermediaryClientListPageMapperTest {
         /* page= */ 1,
         searchParameters,
         BASE_URL,
-        programService,
+        activeProgramIdsByApplicant.build(),
+        ImmutableMap.copyOf(programNamesById),
         dateConverter,
         /* errorMessage= */ Optional.empty());
   }
@@ -428,15 +392,11 @@ public final class TrustedIntermediaryClientListPageMapperTest {
   }
 
   @Test
-  public void map_countsAndNamesOnlyActiveApplications() throws ProgramNotFoundException {
+  public void map_countsAndNamesActiveApplications() {
     AccountModel account = account(7L, "Gu, Darren");
-    ApplicantModel applicant = applicantFor(account, 42L);
-    ImmutableList<ApplicationModel> applications =
-        ImmutableList.of(
-            application(1L, "Food Assistance", LifecycleStage.ACTIVE),
-            application(2L, "Housing Assistance", LifecycleStage.DRAFT),
-            application(3L, "Utility Discount", LifecycleStage.ACTIVE));
-    when(applicant.getApplications()).thenReturn(applications);
+    applicantFor(account, 42L);
+    addActiveApplication(42L, 1L, "Food Assistance");
+    addActiveApplication(42L, 3L, "Utility Discount");
 
     Client result = mapClient(account);
 
@@ -456,13 +416,10 @@ public final class TrustedIntermediaryClientListPageMapperTest {
   }
 
   @Test
-  public void map_programNotFound_usesPlaceholderName() throws ProgramNotFoundException {
+  public void map_programNotFound_usesPlaceholderName() {
     AccountModel account = account(7L, "Gu, Darren");
-    ApplicantModel applicant = applicantFor(account, 42L);
-    ImmutableList<ApplicationModel> applications =
-        ImmutableList.of(application(1L, "Food Assistance", LifecycleStage.ACTIVE));
-    when(applicant.getApplications()).thenReturn(applications);
-    when(programService.getFullProgramDefinition(1L)).thenThrow(new ProgramNotFoundException(1L));
+    applicantFor(account, 42L);
+    activeProgramIdsByApplicant.put(42L, 1L);
 
     Client result = mapClient(account);
 
@@ -489,7 +446,8 @@ public final class TrustedIntermediaryClientListPageMapperTest {
             /* page= */ 2,
             searchParameters,
             BASE_URL,
-            programService,
+            activeProgramIdsByApplicant.build(),
+            ImmutableMap.copyOf(programNamesById),
             dateConverter,
             /* errorMessage= */ Optional.empty());
     LegacyPagination pagination = result.getPagination();
@@ -532,7 +490,8 @@ public final class TrustedIntermediaryClientListPageMapperTest {
             /* page= */ 1,
             NO_SEARCH,
             BASE_URL,
-            programService,
+            activeProgramIdsByApplicant.build(),
+            ImmutableMap.copyOf(programNamesById),
             dateConverter,
             /* errorMessage= */ Optional.of("Please enter a valid birth date."));
 

@@ -14,6 +14,7 @@ import controllers.BadRequestException;
 import forms.BlockForm;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -247,6 +248,14 @@ public final class ProgramService {
       }
       throw new RuntimeException(e);
     }
+  }
+
+  /**
+   * Batch-loads default localized program names for the given program IDs without loading full
+   * question associations or blocking on async futures.
+   */
+  public ImmutableMap<Long, String> getDefaultLocalizedProgramNames(Collection<Long> programIds) {
+    return programRepository.getDefaultLocalizedProgramNames(programIds);
   }
 
   /**
