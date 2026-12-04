@@ -1,7 +1,8 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramTranslationPageViewModel"*/-->
 <th:block th:fragment="content">
-  <div class="spacing-2">
+  <!--/* padding-top-4 clears the fixed TransitionalAdminCommonHeader. */-->
+  <div class="padding-top-4 spacing-2">
     <h1 th:text="${model.title}"></h1>
     <h2>Enter text in the language(s) you want to translate to</h2>
 
@@ -201,11 +202,11 @@
   <div class="grid-col-6">
     <div class="usa-form-group spacing-05">
       <label class="usa-label" th:for="${field.id}"
-        >[[${label}]]<abbr
+        >[[${label}]]<span
           th:if="${field.required}"
-          title="required"
           class="usa-hint usa-hint--required"
-          >&nbsp;*</abbr
+          aria-hidden="true"
+          >&nbsp;*</span
         ></label
       >
       <textarea

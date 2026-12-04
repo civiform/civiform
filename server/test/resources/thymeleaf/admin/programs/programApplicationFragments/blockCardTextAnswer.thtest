@@ -26,10 +26,10 @@ block = @views.admin.programs.ProgramApplicationPageViewModel$BlockCard@builder(
     <p class="margin-0 margin-left-2 text-italic text-base-dark">Personal information</p>
   </div>
   <div class="spacing-4">
-    <div class="display-flex">
-      <div class="margin-right-4 text-base">address-q</div>
-      <div class="text-base-darker">123 Main St; Seattle, WA</div>
-      <div class="margin-left-auto padding-left-2 text-right text-light font-sans-3xs">
+    <div class="grid-row">
+      <div class="grid-col-4 padding-right-2 text-base">address-q</div>
+      <div class="grid-col-fill padding-right-2 text-base-darker">123 Main St; Seattle, WA</div>
+      <div class="grid-col-auto text-right text-light font-sans-3xs">
         <div class="cf-bt-date">Answered on 2024/01/01</div>
       </div>
     </div>

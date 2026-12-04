@@ -7,7 +7,7 @@
 <th:block th:fragment="content">
   <!--/* CSRF input directly in <main>, before the list. */-->
   <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
-  <div data-testid="application-list" class="spacing-4">
+  <div data-testid="application-list" class="padding-top-4 spacing-4">
     <h1 th:text="${model.programName}"></h1>
 
     <!--/* Search / filter form */-->
@@ -17,7 +17,7 @@
       method="GET"
       th:action="${model.indexUrl}"
     >
-      <fieldset class="usa-fieldset">
+      <fieldset class="usa-fieldset spacing-1">
         <legend class="usa-legend margin-top-0">Applications submitted</legend>
         <div class="display-flex flex-wrap">
           <div

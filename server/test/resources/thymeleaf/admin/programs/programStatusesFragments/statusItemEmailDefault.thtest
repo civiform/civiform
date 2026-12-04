@@ -19,18 +19,18 @@ item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
 # ----------------------------------------------------------------------
 %OUTPUT
 <div
-  class="cf-admin-program-status-item grid-row grid-gap flex-align-center padding-x-3 padding-y-4 border-bottom-1px border-base-lighter"
+  class="cf-admin-program-status-item grid-row flex-align-center padding-x-3 padding-y-4 border-bottom-1px border-base-lighter"
 >
-  <div class="grid-col-3">
+  <div class="grid-col-3 padding-right-2">
     <span>Approved</span>
   </div>
-  <div class="grid-col-3">
+  <div class="grid-col-3 padding-right-2">
     <p class="margin-0 display-flex flex-align-center font-sans-2xs">
       <svg>iconEmail(usa-icon margin-right-1)</svg>
       <span>Applicant notification email added</span>
     </p>
   </div>
-  <div class="grid-col-2">
+  <div class="grid-col-2 padding-right-2">
     <p class="margin-0 display-flex flex-align-center font-sans-2xs">
       <svg>iconCheck(usa-icon margin-right-1)</svg>
       <span>Default status</span>

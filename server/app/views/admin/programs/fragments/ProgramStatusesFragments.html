@@ -13,12 +13,12 @@
      as Modal.getTriggerButtonId did. */-->
 <div
   th:fragment="statusItem(item)"
-  class="cf-admin-program-status-item grid-row grid-gap flex-align-center padding-x-3 padding-y-4 border-bottom-1px border-base-lighter"
+  class="cf-admin-program-status-item grid-row flex-align-center padding-x-3 padding-y-4 border-bottom-1px border-base-lighter"
 >
-  <div class="grid-col-3">
+  <div class="grid-col-3 padding-right-2">
     <span th:text="${item.statusText}"></span>
   </div>
-  <div class="grid-col-3">
+  <div class="grid-col-3 padding-right-2">
     <p
       th:if="${item.hasEmail}"
       class="margin-0 display-flex flex-align-center font-sans-2xs"
@@ -29,7 +29,7 @@
       <span>Applicant notification email added</span>
     </p>
   </div>
-  <div class="grid-col-2">
+  <div class="grid-col-2 padding-right-2">
     <p
       th:if="${item.defaultStatus}"
       class="margin-0 display-flex flex-align-center font-sans-2xs"

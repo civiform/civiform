@@ -19,13 +19,15 @@
     th:text="${toast.message}"
   ></div>
 
-  <div class="spacing-4">
+  <div class="padding-top-4 spacing-4">
     <div class="display-flex flex-align-center flex-justify flex-wrap">
       <h1
         class="margin-right-2"
         th:text="|Manage application statuses for ${model.programDisplayName}|"
       ></h1>
-      <div class="display-flex flex-align-center flex-wrap">
+      <!--/* margin-top-2 keeps a gap when the buttons wrap under a long
+             heading. */-->
+      <div class="display-flex flex-align-center flex-wrap margin-top-2">
         <!--/* Only rendered when there are translatable locales.
                data-redirect-to is picked up by main.ts. */-->
         <button
