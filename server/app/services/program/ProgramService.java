@@ -218,10 +218,8 @@ public final class ProgramService {
   }
 
   /*
-   * Looks at the most recent version of each program and returns the program
-   * marked as the
-   * pre-screener form if it exists. The most recent version may be in the draft
-   * or active stage.
+   * Looks at the most recent version of each program and returns the program marked as the
+   * pre-screener form if it exists. The most recent version may be in the draft or active stage.
    */
   public Optional<ProgramDefinition> getPreScreenerForm() {
     return getActiveAndDraftPrograms().getMostRecentProgramDefinitions().stream()
@@ -384,8 +382,7 @@ public final class ProgramService {
         syncProgramDefinitionQuestions(
             programRepository.getShallowProgramDefinition(program), maxVersionForProgram);
 
-    // It is safe to set the program definition cache, since we have already checked
-    // that it is
+    // It is safe to set the program definition cache, since we have already checked that it is
     // not a draft program.
     programRepository.setFullProgramDefinitionCache(
         program.id, programDefinition.orderBlockDefinitions());
@@ -503,7 +500,7 @@ public final class ProgramService {
             programRepository.getShallowProgramDefinition(
                 programRepository.insertProgramSync(program)));
     if (!result.isError()) {
-      // Create a new row in ApplicationStatuses table for the new program
+      // Create a new row in  ApplicationStatuses table for the new program
       applicationStatusesRepository.createOrUpdateStatusDefinitions(
           adminName, new StatusDefinitions());
     }
@@ -716,8 +713,7 @@ public final class ProgramService {
     if (localizedStrings.getDefault().isEmpty()) {
       return false; // Translation not required, so it's not "missing".
     }
-    // A translation is required. It's missing if a non-empty string for the locale
-    // isn't present.
+    // A translation is required. It's missing if a non-empty string for the locale isn't present.
     return !localizedStrings.maybeGet(locale).filter(s -> !s.isEmpty()).isPresent();
   }
 
@@ -756,8 +752,7 @@ public final class ProgramService {
         if (block.localizedName().maybeGet(locale).isEmpty()) {
           return false;
         }
-        // TODO: #9809 the block description translation check should be added back in
-        // if/when we
+        // TODO: #9809 the block description translation check should be added back in if/when we
         // use block descriptions
         if (block.localizedEligibilityMessage().isPresent()) {
           LocalizedStrings localizedEligibilityMessage = block.localizedEligibilityMessage().get();
@@ -908,10 +903,8 @@ public final class ProgramService {
 
   /** Create a new draft starting from the program specified by `id`. */
   public ProgramDefinition newDraftOf(long id) throws ProgramNotFoundException {
-    // Note: It's unclear that we actually want to update an existing draft this
-    // way, as it would
-    // effectively reset the draft which is not part of any user flow. Given the
-    // interdependency of
+    // Note: It's unclear that we actually want to update an existing draft this way, as it would
+    // effectively reset the  draft which is not part of any user flow. Given the interdependency of
     // draft updates this is likely to cause issues as in #2179.
     return programRepository.getShallowProgramDefinition(
         programRepository.createOrUpdateDraft(this.getFullProgramDefinition(id).toProgram()));
@@ -1137,8 +1130,7 @@ public final class ProgramService {
     validateProgramText(errorsBuilder, "display name", localizationUpdate.localizedDisplayName());
 
     // only validate the short description if the program has one
-    // short description is now a required field, but older programs might not have
-    // one yet
+    // short description is now a required field, but older programs might not have one yet
     Optional<String> shortDescription =
         programDefinition.localizedShortDescription().maybeGet(LocalizedStrings.DEFAULT_LOCALE);
     if (shortDescription.isPresent() && !shortDescription.get().isBlank()) {
@@ -1190,8 +1182,7 @@ public final class ProgramService {
       return ErrorAnd.error(errors);
     }
 
-    // loop through the translation updates and use the index to fetch and update
-    // the correct
+    // loop through the translation updates and use the index to fetch and update the correct
     // application step
     ArrayList<ApplicationStep> updatedApplicationSteps = new ArrayList<>();
     for (int i = 0; i < localizationUpdate.applicationSteps().size(); i++) {
@@ -1262,12 +1253,11 @@ public final class ProgramService {
                 errorsBuilder.add(CiviFormError.of("Screen names cannot be blank"));
               }
               /*
-               * // TODO: Issue 8109, re-enabled after transition period
-               * validateProgramText(
-               * errorsBuilder,
-               * ProgramTranslationForm.localizedScreenDescription(screenUpdate.
-               * blockIdToUpdate()),
-               * screenUpdate.localizedDescription());
+              //  TODO: Issue 8109, re-enabled after transition period
+              validateProgramText(
+                  errorsBuilder,
+                  ProgramTranslationForm.localizedScreenDescription(screenUpdate.blockIdToUpdate()),
+                  screenUpdate.localizedDescription());
                */
             });
   }
@@ -1348,8 +1338,7 @@ public final class ProgramService {
       ProgramDefinition.Builder newProgram,
       Optional<String> newDescription,
       Locale locale) {
-    // Only update the localization if the current program has an image description
-    // set.
+    // Only update the localization if the current program has an image description set.
     if (currentProgram.localizedSummaryImageDescription().isPresent()
         && newDescription.isPresent()) {
       Optional<LocalizedStrings> newDescriptionStrings =
@@ -1693,8 +1682,7 @@ public final class ProgramService {
       }
 
       // If this is a repeated block and the question is not repeated
-      // Create a new question that is a copy and save that question before adding it
-      // to the block.
+      // Create a new question that is a copy and save that question before adding it to the block.
       if (enumeratorImprovementsEnabled
           && blockDefinition.isRepeated()
           && !questionDefinition.isEnumerator()
@@ -1724,10 +1712,8 @@ public final class ProgramService {
       }
       updatedBlockQuestions.add(question);
 
-      // If we just added an enumerator question, reflect it in blockDefinition so the
-      // next
-      // iteration's canAddQuestion sees it (e.g. the initial question's enumeratorId
-      // match).
+      // If we just added an enumerator question, reflect it in blockDefinition so the next
+      // iteration's canAddQuestion sees it (e.g. the initial question's enumeratorId match).
       if (questionDefinition.isEnumerator()) {
         blockDefinition =
             blockDefinition.toBuilder()
@@ -1747,10 +1733,8 @@ public final class ProgramService {
     blockDefinition =
         blockDefinition.toBuilder()
             .setProgramQuestionDefinitions(updatedBlockQuestionsList)
-            // TODO(#11943) Remove this when isEnumeratorImprovementsEnabled feature flag is
-            // removed
-            // because it will no longer be possible to add an enumerator question to a
-            // block that
+            // TODO(#11943) Remove this when isEnumeratorImprovementsEnabled feature flag is removed
+            // because it will no longer be possible to add an enumerator question to a block that
             // isn't already an enumerator block.
             .setIsEnumerator(
                 updatedBlockQuestionsList.stream()
@@ -1944,12 +1928,9 @@ public final class ProgramService {
 
       return updateProgramDefinitionWithBlockDefinition(programDefinition, blockDefinition);
     } catch (IllegalPredicateOrderingException e) {
-      // This method throws IllegalPredicateOrderingException, but in this context it
-      // should never
-      // happen because setting an eligibility message does not affect predicate
-      // order.
-      // This try-catch block is included to satisfy the compiler and maintain code
-      // correctness.
+      // This method throws IllegalPredicateOrderingException, but in this context it should never
+      // happen because setting an eligibility message does not affect predicate order.
+      // This try-catch block is included to satisfy the compiler and maintain code correctness.
       String errMsg =
           String.format(
               "Setting this eligibility message invalidates another. [programId: %d,"
@@ -2028,8 +2009,7 @@ public final class ProgramService {
   public CompletionStage<ImmutableList<ProgramDefinition>> syncQuestionsToProgramDefinitions(
       ImmutableList<ProgramDefinition> programDefinitions) {
 
-    /*
-     * TEMP BUG FIX
+    /* TEMP BUG FIX
      * Because some of the programs are not in the active version,
      * and we need to sync the questions for each program to calculate
      * eligibility state, we must sync each program with a version it
@@ -2040,16 +2020,14 @@ public final class ProgramService {
      * program is not yet in the cache.
      */
 
-    // Create a map of the questionService for each program and version to minimize
-    // database calls.
+    // Create a map of the questionService for each program and version to minimize database calls.
     Map<Long, ReadOnlyQuestionService> versionToQuestionService = new HashMap<>();
     Map<Long, ReadOnlyQuestionService> programToQuestionService = new HashMap<>();
 
     for (ProgramDefinition programDef : programDefinitions) {
       ProgramModel p = programDef.toProgram();
       p.refresh();
-      // We only need to get the question data if the program has eligibility
-      // conditions and the
+      // We only need to get the question data if the program has eligibility conditions and the
       // program definition is not in the cache.
       if (programDef.hasEligibilityEnabled()
           && !programRepository.getFullProgramDefinitionFromCache(p).isPresent()) {
@@ -2124,10 +2102,8 @@ public final class ProgramService {
               .setProgramQuestionDefinitions(programQuestionDefinitions)
               .build());
     } catch (IllegalPredicateOrderingException e) {
-      // Changing a question between required and optional should not affect
-      // predicates. If a
-      // question is optional and a predicate depends on its answer, the predicate
-      // will be false.
+      // Changing a question between required and optional should not affect predicates. If a
+      // question is optional and a predicate depends on its answer, the predicate will be false.
       throw new RuntimeException(
           "Unexpected error: updating this question invalidated a block condition");
     }
@@ -2293,10 +2269,8 @@ public final class ProgramService {
     String blockDescription = String.format("Screen %d description", blockId);
     Optional<String> namePrefix = Optional.empty();
     if (maybeEnumeratorBlockId.isPresent() && enumeratorImprovementsEnabled) {
-      // Placeholder tokens for a repeated block's name prefix. These are never
-      // displayed: admins
-      // see the bare block name, and Block.getLocalizedName() replaces each token
-      // with the
+      // Placeholder tokens for a repeated block's name prefix. These are never displayed: admins
+      // see the bare block name, and Block.getLocalizedName() replaces each token with the
       // applicant's listed entity name.
       namePrefix =
           Optional.of(isNested ? "[parent entity] - [child entity] - " : "[parent entity] - ");
@@ -2323,8 +2297,7 @@ public final class ProgramService {
   private CompletionStage<ProgramDefinition> syncProgramDefinitionQuestions(
       ProgramDefinition programDefinition) {
     // Note: This method is also used for non question updates.
-    // TODO(#6249) We should have a focused method for that because
-    // getReadOnlyQuestionService()
+    // TODO(#6249) We should have a focused method for that because getReadOnlyQuestionService()
     // makes multiple calls to get question data for the active and draft versions.
     return questionService
         .getReadOnlyQuestionService()
