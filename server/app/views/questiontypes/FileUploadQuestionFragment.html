@@ -34,6 +34,14 @@
       th:unless="${maxFiles.isPresent()}"
       th:text="#{input.unlimitedFileUploadHint}"
     ></p>
+    <p
+      class="margin-0"
+      th:text="#{input.fileUploadMaxSizeHint(${maxFileSizeMb})}"
+    ></p>
+    <p
+      class="margin-0"
+      th:text="#{input.fileUploadAcceptedTypesHint(${fileUploadAcceptedTypeNames})}"
+    ></p>
   </div>
 
   <!--/* Server-side validation errors. The id is the OOB swap target for the
