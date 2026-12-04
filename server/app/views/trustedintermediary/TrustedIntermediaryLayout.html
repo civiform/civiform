@@ -2,10 +2,9 @@
 <!--/*@thymesVar id="layoutParams" type="views.shared.LayoutParams"*/-->
 <!--/*@thymesVar id="tiLayout" type="views.trustedintermediary.TrustedIntermediaryLayoutParams"*/-->
 <!--/*
-  Transitional layout for trusted intermediary pages migrated 1:1 from j2html.
-  Those pages rendered in the applicant-side skeleton (ApplicantLayout), not
-  the admin one, so this mirrors that skeleton instead of
-  admin/LegacyTailwindLayout.html, which it is otherwise modeled on.
+  Layout for the trusted intermediary pages. Those pages render in the
+  applicant-side skeleton (ApplicantLayout), not the admin one, so this
+  mirrors that skeleton, styled with USWDS.
 */-->
 <!doctype html>
 <html th:lang="${tiLayout.language()}" xmlns:th="http://www.thymeleaf.org">
@@ -69,16 +68,9 @@
     ></script>
   </head>
 
-  <!--/*
-    Body, main and footer classes match the legacy j2html applicant skeleton
-    exactly: ApplicantStyles.BODY, the "bg-white" main style every trusted
-    intermediary view added, and the "mt-24" footer style ApplicantLayout
-    added, all rendered by HtmlBundle. Keep the body classes in sync with
-    views/style/ApplicantStyles.java.
-  */-->
   <!--/* Body sets HTMX header so the CSRF token is always there */-->
   <body
-    class="bg-civiform-white h-full w-full flex flex-col"
+    class="bg-white display-flex flex-column minh-viewport"
     th:hx-headers='|{"CSRF-TOKEN":"${templateGlobals.csrfToken()}"}|'
   >
     <!--/* Not-production banner, the first child of the body when enabled */-->
@@ -86,13 +78,13 @@
       th:replace="~{trustedintermediary/shared/TrustedIntermediaryCommonHeader :: notProductionBanner}"
     ></th:block>
 
-    <header>
+    <div>
       <!--/* Toast shown on all pages in dev and staging environments to warn
              against entering real user data, consumed by toast.ts. */-->
       <div
         th:if="${tiLayout.isDevOrStaging()}"
         id="warning-message"
-        class="hidden cf-toast-data"
+        class="display-none cf-toast-data"
         canDismiss="true"
         canIgnore="true"
         toastDuration="0"
@@ -111,27 +103,21 @@
       <th:block
         th:replace="~{trustedintermediary/shared/TrustedIntermediaryCommonHeader :: navBar}"
       ></th:block>
-    </header>
+    </div>
 
     <!--/* Main */-->
-    <main class="bg-white">
+    <main class="flex-fill">
       <th:block
         th:insert="~{${layoutParams.pageTemplate()} :: content}"
       ></th:block>
     </main>
 
-    <div id="modal-container" class="hidden fixed h-screen w-screen z-20">
-      <div
-        id="modal-glass-pane"
-        class="fixed h-screen w-screen bg-gray-400 opacity-75"
-      ></div>
-      <th:block
-        th:replace="~{trustedintermediary/shared/TrustedIntermediaryLayoutModals :: devToolsModal}"
-      ></th:block>
-      <th:block
-        th:insert="~{${layoutParams.pageTemplate()} :: modals} ?: ~{}"
-      ></th:block>
-    </div>
+    <th:block
+      th:replace="~{trustedintermediary/shared/TrustedIntermediaryLayoutModals :: devToolsModal}"
+    ></th:block>
+    <th:block
+      th:insert="~{${layoutParams.pageTemplate()} :: modals} ?: ~{}"
+    ></th:block>
 
     <th:block
       th:replace="~{shared/SessionTimeoutModals :: sessionTimeoutModals(${tiLayout.showSessionTimeoutModals()}, ${tiLayout.extendSessionUrl()})}"
@@ -144,24 +130,20 @@
 
     <!--/* Support contact, then the scripts to be added at the end, inside the
            footer as the legacy layout did */-->
-    <footer class="mt-24">
-      <div class="flex flex-col">
-        <div class="mx-auto">
-          <!--/* The legacy span ended with a space separating it from the link. */-->
-          <span
-            class="text-gray-600"
-            th:text="|#{footer.supportLinkDescription} |"
-          ></span
-          ><a
-            th:href="|mailto:${tiLayout.supportEmail()}|"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm text-blue-900 font-bold opacity-75 underline hover:opacity-100"
-            th:text="${tiLayout.supportEmail()}"
-          ></a>
-        </div>
-        <!--/* Empty: trusted intermediary pages never showed the admin login prompt. */-->
-        <div class="mx-auto"></div>
+    <footer class="padding-y-4 border-top border-base-lighter">
+      <div class="text-center">
+        <!--/* The span ends with a space separating it from the link. */-->
+        <span
+          class="text-base"
+          th:text="|#{footer.supportLinkDescription} |"
+        ></span
+        ><a
+          th:href="|mailto:${tiLayout.supportEmail()}|"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="usa-link text-bold"
+          th:text="${tiLayout.supportEmail()}"
+        ></a>
       </div>
 
       <script

@@ -1,80 +1,73 @@
-<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="tiLayout" type="views.trustedintermediary.TrustedIntermediaryLayoutParams"*/-->
 <!--/*
-  Modals owned by trustedintermediary/TrustedIntermediaryLayout.html, the ones
-  the legacy j2html ApplicantLayout added to every trusted intermediary page.
+  Modals owned by trustedintermediary/TrustedIntermediaryLayout.html.
 */-->
 
 <!--/*
-  DevTools modal (ApplicantLayout.DEBUG_CONTENT_MODAL: views.components.Modal
-  with Width.THIRD and the default top, wrapping DebugContent.devTools()).
-  Opened by the "debug-content-modal-button" link in the navigation bar. The
-  buttons are not links: main.ts navigates on click via data-redirect-to.
+  DevTools usa-modal, modeled on applicant/shared/ModalFragment.html. The
+  USWDS javascript opens it from the "debug-content-modal-button" link in the
+  navigation bar and moves it out of this hidden container.
 */-->
 <div
   th:fragment="devToolsModal"
   th:if="${tiLayout.showDevTools()}"
-  id="debug-content-modal"
-  aria-labelledby="debug-content-modal-title"
-  tabindex="0"
-  class="cf-modal hidden absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-3xl shadow-xl bg-white max-h-screen overflow-y-auto w-11/12 lg:w-1/3 top-1/2"
+  class="display-none"
 >
   <div
-    id="debug-content-modal-title"
-    class="sticky top-0 px-2 pt-2 flex gap-4 place-items-center"
+    class="usa-modal"
+    id="debug-content-modal"
+    aria-labelledby="debug-content-modal-heading"
   >
-    <div class="text-2xl text-gray-600 my-5 mx-4">Dev tools</div>
-    <!--/* Spacer so the close button and title don't overlap. */-->
-    <div class="w-12"></div>
-  </div>
-  <div class="my-5 mx-6">
-    <div class="flex flex-col">
-      <p>Log in as:</p>
+    <div class="usa-modal__content">
+      <div class="usa-modal__main spacing-2">
+        <h2 class="usa-modal__heading" id="debug-content-modal-heading">
+          Dev tools
+        </h2>
+        <div class="display-flex flex-column spacing-1">
+          <p class="margin-0">Log in as:</p>
+          <a
+            th:href="${tiLayout.fakeCiviformAdminUrl()}"
+            class="usa-button"
+            id="admin"
+            >CiviForm Admin</a
+          >
+          <a
+            th:href="${tiLayout.fakeProgramAdminUrl()}"
+            class="usa-button"
+            id="program-admin"
+            >Program Admin</a
+          >
+          <a
+            th:href="${tiLayout.fakeDualAdminUrl()}"
+            class="usa-button"
+            id="dual-admin"
+            >Program and Civiform Admin</a
+          >
+          <a
+            th:href="${tiLayout.fakeTrustedIntermediaryUrl()}"
+            class="usa-button"
+            id="trusted-intermediary"
+            >Trusted Intermediary</a
+          >
+          <p class="margin-0">Other:</p>
+          <a
+            th:href="${tiLayout.additionalToolsUrl()}"
+            class="usa-button"
+            id="additional-tools"
+            >Additional tools</a
+          >
+        </div>
+      </div>
       <button
-        class="m-2"
-        th:data-redirect-to="${tiLayout.fakeCiviformAdminUrl()}"
-        id="admin"
+        type="button"
+        class="usa-button usa-modal__close"
+        aria-label="Close"
+        data-close-modal
       >
-        CiviForm Admin
-      </button>
-      <button
-        class="m-2"
-        th:data-redirect-to="${tiLayout.fakeProgramAdminUrl()}"
-        id="program-admin"
-      >
-        Program Admin
-      </button>
-      <button
-        class="m-2"
-        th:data-redirect-to="${tiLayout.fakeDualAdminUrl()}"
-        id="dual-admin"
-      >
-        Program and Civiform Admin
-      </button>
-      <button
-        class="m-2"
-        th:data-redirect-to="${tiLayout.fakeTrustedIntermediaryUrl()}"
-        id="trusted-intermediary"
-      >
-        Trusted Intermediary
-      </button>
-      <p>Other:</p>
-      <button
-        class="m-2"
-        th:data-redirect-to="${tiLayout.additionalToolsUrl()}"
-        id="additional-tools"
-      >
-        Additional tools
+        <svg
+          th:replace="~{admin/shared/LegacySvgFragments :: iconCloseUswdsModal('usa-icon')}"
+        ></svg>
       </button>
     </div>
   </div>
-  <button
-    type="button"
-    aria-label="Close"
-    class="cf-modal-close flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200 top-0 right-0 absolute my-6 mx-4"
-  >
-    <svg
-      th:replace="~{admin/shared/LegacySvgFragments :: iconClose('w-6 h-6 cursor-pointer')}"
-    ></svg>
-  </button>
 </div>

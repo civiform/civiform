@@ -292,6 +292,8 @@ public final class TrustedIntermediaryControllerTest extends WithMockedProfiles 
             "usa-card__body grid-row grid-gap-4",
             "data-testid=\"ti-nav\"");
     assertThat(content).doesNotContain("ti-header-band", "px-20", "w-2/5", "text-blue-600");
+    assertThat(content).contains("usa-header usa-header--basic", "id=\"logout-button\"");
+    assertThat(content).doesNotContain("tailwind.css");
   }
 
   @Test
