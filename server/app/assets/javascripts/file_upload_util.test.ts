@@ -1,5 +1,9 @@
-import {describe, it, expect} from 'vitest'
-import {getUniqueName} from '@/file_upload_util'
+import {afterEach, beforeEach, describe, it, expect, vi} from 'vitest'
+import {announceUploadedFilesStatus, getUniqueName} from '@/file_upload_util'
+
+vi.mock('@uswds/uswds/js/usa-file-input', () => ({
+  default: {on: vi.fn(), off: vi.fn()},
+}))
 
 describe('getUniqueName', () => {
   it('finds a unique name', () => {
@@ -50,5 +54,71 @@ describe('getUniqueName', () => {
 
   it('returns same name if array is empty', () => {
     expect(getUniqueName('unique.txt', [])).toEqual('unique.txt')
+  })
+})
+
+describe('announceUploadedFilesStatus', () => {
+  let container: HTMLElement
+  let liveRegion: HTMLElement
+
+  const setUp = (statusText: string | null) => {
+    document.body.innerHTML = `
+      <div id="question">
+        <div role="status" data-fileupload-live-region></div>
+        <ul>
+          ${statusText ? `<span id="cf-fileupload-sr-status-1">${statusText}</span>` : ''}
+        </ul>
+      </div>`
+    container = document.getElementById('question') as HTMLElement
+    liveRegion = container.querySelector(
+      '[data-fileupload-live-region]',
+    ) as HTMLElement
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('puts the file status into the live region', () => {
+    setUp('1 file already uploaded. Select a file to upload more.')
+
+    announceUploadedFilesStatus(container)
+    vi.advanceTimersByTime(50)
+
+    expect(liveRegion.textContent).toBe(
+      '1 file already uploaded. Select a file to upload more.',
+    )
+  })
+
+  it('clears the live region first so the same text is announced again', () => {
+    setUp('1 file already uploaded.')
+    liveRegion.textContent = '1 file already uploaded.'
+
+    announceUploadedFilesStatus(container)
+
+    expect(liveRegion.textContent).toBe('')
+    vi.advanceTimersByTime(50)
+    expect(liveRegion.textContent).toBe('1 file already uploaded.')
+  })
+
+  it('leaves the live region empty when no files are uploaded', () => {
+    setUp(null)
+    liveRegion.textContent = '1 file already uploaded.'
+
+    announceUploadedFilesStatus(container)
+    vi.advanceTimersByTime(50)
+
+    expect(liveRegion.textContent).toBe('')
+  })
+
+  it('does nothing when the question has no live region', () => {
+    document.body.innerHTML = '<div id="question"></div>'
+    container = document.getElementById('question') as HTMLElement
+
+    expect(() => announceUploadedFilesStatus(container)).not.toThrow()
   })
 })

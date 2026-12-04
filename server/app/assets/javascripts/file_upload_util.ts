@@ -8,6 +8,10 @@ import {default as uswdsFileInput} from '@uswds/uswds/js/usa-file-input'
 // This should be kept in sync with views/fileupload/FileUploadViewStrategy.FILE_LIMIT_ATTR.
 const MAX_FILE_SIZE_MB_ATTR = 'data-file-limit-mb'
 const CAN_UPLOAD_FILE_ATTR = 'data-can-upload-file'
+// The live region the question has for announcing how an upload turned out.
+const LIVE_REGION_SELECTOR = '[data-fileupload-live-region]'
+// The visually hidden text the server renders with the number of files uploaded.
+const FILE_STATUS_SELECTOR = '[id^="cf-fileupload-sr-status-"]'
 
 // Matches a file name with a number "-<number>" at the end. For example "file-2.png"
 // Groups are: [1] The file name [2] The "-<number>" [3] - The file type, if it exists (e.g. .png), null otherwise.
@@ -188,5 +192,35 @@ export const maybeHideFileLimitError = (
   const canUploadMore = canUploadMoreFiles(fileUploadContainer)
   if (canUploadMore) {
     hideError(errorMessageContainer, fileInput)
+  }
+}
+
+/**
+ * Tells screen reader users how many files are uploaded after an upload or removal, by copying the
+ * file status the server rendered into the question's live region.
+ *
+ * The status text is only read when the file input has focus, so it is not announced when it
+ * changes. The live region is cleared first so that the same text is announced again, for example
+ * when a file is replaced.
+ */
+export const announceUploadedFilesStatus = (
+  fileUploadContainer: HTMLElement,
+  delayMs = 50,
+) => {
+  const liveRegion =
+    fileUploadContainer.querySelector<HTMLElement>(LIVE_REGION_SELECTOR)
+  if (liveRegion == null) {
+    return
+  }
+
+  const status =
+    fileUploadContainer
+      .querySelector(FILE_STATUS_SELECTOR)
+      ?.textContent?.trim() ?? ''
+  liveRegion.textContent = ''
+  if (status !== '') {
+    setTimeout(() => {
+      liveRegion.textContent = status
+    }, delayMs)
   }
 }
