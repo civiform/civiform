@@ -7,21 +7,9 @@ field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("A
 <div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: inputField('text', 'first-name-input', 'firstName', 'First name', true, ${field}, null, null, null)}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="mb-2">
-  <label for="first-name-input" class="usa-label mt-0"
-    >First name<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
-  >
-  <div class="flex flex-col">
-    <input
-      type="text"
-      value="Ada"
-      maxlength="10000"
-      aria-required="true"
-      id="first-name-input"
-      name="firstName"
-      class="usa-input"
-    />
-    <div id="first-name-input-errors" class="text-red-600 text-xs p-1 hidden">
-    </div>
+<div class="usa-form-group spacing-05">
+  <label for="first-name-input" class="usa-label">First name<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label>
+  <input type="text" value="Ada" maxlength="10000" aria-required="true" id="first-name-input" name="firstName" class="usa-input" />
+  <div id="first-name-input-errors" class="usa-error-message display-none">
   </div>
 </div>

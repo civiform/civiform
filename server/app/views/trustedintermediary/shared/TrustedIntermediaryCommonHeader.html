@@ -1,11 +1,9 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="tiLayout" type="views.trustedintermediary.TrustedIntermediaryLayoutParams"*/-->
 <!--/*
-  Header partials of trustedintermediary/TrustedIntermediaryLayout.html. They
-  mirror what the legacy j2html ApplicantLayout rendered above the main
-  content of the trusted intermediary pages: the not-production banner
-  (PageNotProductionBanner) and the navigation bar (ApplicantLayout.renderNavBar
-  with the official government website banner from BaseHtmlLayout.getGovBanner).
+  Header partials of trustedintermediary/TrustedIntermediaryLayout.html: the
+  not-production banner and the navigation bar with the official government
+  website banner. Modeled on applicant/shared/NavigationFragment.html.
 */-->
 
 <!--/*
@@ -16,46 +14,51 @@
 <div
   th:fragment="notProductionBanner"
   th:if="${tiLayout.showNotProductionBanner()}"
-  class="sticky width-full top-0 left-0 z-50 text-white bg-red-600 p-6 flex flex-col justify-center items-center text-center"
-  role="alert"
-  th:aria-label="#{banner.notForProductionBannerLine1}"
+  class="position-sticky top-0 z-top"
 >
-  <h4
-    class="text-xl font-bold"
-    th:text="#{banner.notForProductionBannerLine1}"
-  ></h4>
-  <p
-    th:unless="${#strings.isEmpty(#strings.trim(tiLayout.productionUrl()))}"
-    class="mt-4"
-    th:with="line2=#{banner.notForProductionBannerLine2('%LINK%')}"
+  <div
+    class="usa-alert usa-alert--emergency"
+    role="alert"
+    th:aria-label="#{banner.notForProductionBannerLine1}"
   >
-    [(${#strings.substringBefore(line2, '%LINK%')})]<a
-      th:href="${tiLayout.productionUrl()}"
-      class="font-bold underline hover:no-underline"
-      th:text="|${tiLayout.civicEntityFullName()} CiviForm|"
-    ></a
-    >[(${#strings.substringAfter(line2, '%LINK%')})]
-  </p>
+    <div class="usa-alert__body">
+      <h2
+        class="usa-alert__heading"
+        th:text="#{banner.notForProductionBannerLine1}"
+      ></h2>
+      <p
+        th:unless="${#strings.isEmpty(#strings.trim(tiLayout.productionUrl()))}"
+        class="usa-alert__text"
+        th:with="line2=#{banner.notForProductionBannerLine2('%LINK%')}"
+      >
+        [(${#strings.substringBefore(line2, '%LINK%')})]<a
+          th:href="${tiLayout.productionUrl()}"
+          class="usa-link text-white text-bold"
+          th:text="|${tiLayout.civicEntityFullName()} CiviForm|"
+        ></a
+        >[(${#strings.substringAfter(line2, '%LINK%')})]
+      </p>
+    </div>
+  </div>
 </div>
 
-<nav th:fragment="navBar">
+<th:block th:fragment="navBar">
   <!--/* The not-production banner replaces the official government website banner. */-->
   <section
     th:unless="${tiLayout.showNotProductionBanner()}"
-    class="usa-banner bg-gray-900"
+    class="usa-banner"
     th:aria-label="#{banner.title}"
   >
     <div class="usa-accordion">
       <header class="usa-banner__header">
-        <div class="usa-banner__inner ml-0 pl-4">
-          <div class="grid-col-auto"></div>
+        <div class="usa-banner__inner">
           <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
             <p class="usa-banner__header-text" th:text="#{banner.title}"></p>
             <p class="usa-banner__header-action" th:text="#{banner.link}"></p>
           </div>
           <button
             type="button"
-            class="bg-transparent p-0 usa-accordion__button usa-banner__button"
+            class="usa-accordion__button usa-banner__button"
             aria-expanded="false"
             aria-controls="gov-banner-default-default"
           >
@@ -66,9 +69,8 @@
           </button>
         </div>
       </header>
-      <!--/* "sm: ml-0" is a legacy typo, kept as is. */-->
       <div
-        class="usa-banner__content usa-accordion__content sm: ml-0 sm:pl-4"
+        class="usa-banner__content usa-accordion__content"
         id="gov-banner-default-default"
         hidden
       >
@@ -101,14 +103,14 @@
             <div class="usa-media-block__body">
               <!--/* The lock icon sits in the middle of the sentence, so the
                      message is split around its {0} placeholder and the icon
-                     rendered between the two halves. The legacy view emitted
-                     the message unescaped. */-->
+                     rendered between the two halves. The message is emitted
+                     unescaped, as the legacy view did. */-->
               <p th:with="content=#{banner.httpsSectionContent('%LOCK%')}">
                 <strong th:text="#{banner.httpsSectionHeader}"></strong
                 ><br />[(${#strings.substringBefore(content, '%LOCK%')})]<span
                   class="icon-lock"
                   ><svg
-                    th:replace="~{admin/shared/LegacySvgFragments :: iconLock('inline align-baseline usa-banner__lock-image')}"
+                    th:replace="~{admin/shared/LegacySvgFragments :: iconLock('display-inline text-baseline usa-banner__lock-image')}"
                   ></svg></span
                 >[(${#strings.substringAfter(content, '%LOCK%')})]
               </p>
@@ -119,105 +121,150 @@
     </div>
   </section>
 
-  <div class="bg-white border-b align-middle p-1 flex flex-row flex-wrap">
-    <!--/* Branding */-->
-    <div class="items-center place-items-center flex-shrink-0 grow md:grow-0">
-      <a
-        th:href="${tiLayout.homeUrl()}"
-        class="flex flex-row justify-center md:justify-left"
-      >
-        <img
-          th:src="${tiLayout.logoUrl()}"
-          th:alt="|${tiLayout.civicEntityFullName()} Logo|"
-          class="w-16 py-1"
-        />
-        <div
-          id="brand-id"
-          lang="en"
-          class="text-3xl opacity-75 flex flex-wrap content-center hover:opacity-100"
+  <div class="usa-overlay"></div>
+  <header class="usa-header usa-header--basic">
+    <div class="usa-nav-container">
+      <div class="usa-navbar width-full">
+        <a
+          th:href="${tiLayout.homeUrl()}"
+          class="usa-logo display-flex flex-align-center text-ink text-no-underline"
         >
+          <img
+            th:src="${tiLayout.logoUrl()}"
+            th:alt="|${tiLayout.civicEntityFullName()} Logo|"
+            class="height-8 padding-y-1 margin-right-1"
+          />
           <!--/* The space before "CiviForm" separates it from the civic entity name. */-->
-          <p>
-            <b
+          <em id="brand-id" lang="en" class="usa-logo__text"
+            ><b
               th:unless="${tiLayout.hideCivicEntityName()}"
               th:text="${tiLayout.civicEntityShortName()}"
             ></b
-            ><span th:text="' CiviForm'"></span>
-          </p>
-        </div>
-      </a>
-    </div>
-
-    <!--/* Link back to the trusted intermediary dashboard */-->
-    <div class="flex flex-col justify-center items-center grow-0 md:grow">
-      <a
-        th:if="${tiLayout.isTrustedIntermediary()}"
-        id="ti-dashboard-link"
-        th:href="${tiLayout.tiDashboardUrl()}"
-        class="w-1/2 opacity-75 hover:opacity-100 block py-2 text-center rounded-full border bg-civiform-blue border-transparent text-white rounded-full font-semibold px-8 hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-xl"
-        th:text="#{button.viewAndAddClients}"
-      ></a>
-    </div>
-
-    <!--/* Opens the DevTools modal; modal.ts pairs the trigger with the modal
-           through the "<modal id>-button" id. */-->
-    <div th:if="${tiLayout.showDevTools()}" class="place-content-center">
-      <a
-        id="debug-content-modal-button"
-        class="text-sm text-blue-900 font-bold opacity-75 underline hover:opacity-100 cursor-pointer"
-        >DevTools</a
+            ><span th:text="' CiviForm'"></span
+          ></em>
+        </a>
+        <button
+          type="button"
+          class="usa-menu-btn"
+          th:text="#{header.menu}"
+        ></button>
+      </div>
+      <nav
+        th:aria-label="#{label.primaryNavigation}"
+        class="usa-nav"
+        role="navigation"
       >
+        <button
+          type="button"
+          class="usa-nav__close"
+          th:aria-label="#{button.close}"
+        >
+          <svg
+            th:replace="~{admin/shared/LegacySvgFragments :: iconCloseUswdsModal('usa-icon')}"
+          ></svg>
+        </button>
+        <div class="display-flex flex-column flex-align-end">
+          <div
+            class="padding-bottom-1"
+            th:text="#{header.userName(${tiLayout.accountIdentifier()})}"
+          ></div>
+          <div class="grid-row grid-gap-1 flex-align-center">
+            <!--/* Link back to the trusted intermediary dashboard */-->
+            <div th:if="${tiLayout.isTrustedIntermediary()}">
+              <a
+                id="ti-dashboard-link"
+                class="usa-button margin-right-0"
+                th:href="${tiLayout.tiDashboardUrl()}"
+                th:text="#{button.viewAndAddClients}"
+              ></a>
+            </div>
+            <!--/* Opens the DevTools usa-modal in the layout. */-->
+            <div th:if="${tiLayout.showDevTools()}">
+              <a
+                id="debug-content-modal-button"
+                class="usa-button usa-button--outline margin-right-0"
+                href="#debug-content-modal"
+                aria-controls="debug-content-modal"
+                data-open-modal
+                >DevTools</a
+              >
+            </div>
+            <div>
+              <a
+                id="logout-button"
+                role="button"
+                class="usa-button usa-button--outline margin-right-0"
+                th:href="${tiLayout.logoutUrl()}"
+                th:text="#{button.logout}"
+              ></a>
+            </div>
+            <th:block th:if="${tiLayout.languageOptions().size() > 1}">
+              <div>
+                <form
+                  th:replace="~{trustedintermediary/shared/TrustedIntermediaryCommonHeader :: languageSelector}"
+                ></form>
+              </div>
+            </th:block>
+          </div>
+        </div>
+      </nav>
     </div>
+  </header>
+</th:block>
 
-    <div
-      class="flex flex-row grow shrink-0 place-content-center max-w-full md:grow-0 md:shrink"
-    >
-      <!--/* Language switcher. The hidden submit button is clicked by
-             language_selector.ts when the selection changes. The inputs are
-             hidden through the hidden attribute, as j2html's isHidden() did. */-->
-      <div class="flex flex-col justify-center">
-        <form th:action="${tiLayout.updateLanguageUrl()}" method="POST">
-          <input
-            hidden
-            th:value="${templateGlobals.csrfToken()}"
-            name="csrfToken"
-          />
-          <input
-            hidden
-            th:value="${tiLayout.languageRedirectUrl()}"
-            name="redirectLink"
-          />
-          <select
-            id="select-language"
+<!--/*
+  USWDS language selector: each language is a submit button carrying its
+  locale, as on the applicant pages.
+*/-->
+<form
+  th:fragment="languageSelector"
+  th:action="${tiLayout.updateLanguageUrl()}"
+  method="POST"
+>
+  <input
+    type="hidden"
+    th:value="${templateGlobals.csrfToken()}"
+    name="csrfToken"
+  />
+  <input
+    type="hidden"
+    th:value="${tiLayout.languageRedirectUrl()}"
+    name="redirectLink"
+  />
+  <ul class="usa-language__primary usa-accordion">
+    <li class="usa-language__primary-item">
+      <button
+        id="select-language-menu"
+        type="button"
+        class="usa-button usa-language__link"
+        aria-expanded="false"
+        aria-controls="select-language"
+        th:text="#{button.languages}"
+      ></button>
+      <ul
+        th:aria-label="#{label.languageSr}"
+        id="select-language"
+        class="usa-language__submenu"
+        hidden
+      >
+        <li
+          th:each="languageOption : ${tiLayout.languageOptions()}"
+          class="usa-language__submenu-item"
+        >
+          <button
+            th:id="|select-language-${languageOption.code()}|"
             name="locale"
-            class="justify-center outline-none px-3 mx-3 py-1 text-xs rounded-full border border-gray-500 focus:border-black hover:border-black bg-white focus:bg-black hover:bg-black text-black focus:text-white hover:text-white"
-            th:aria-label="#{label.languageSr}"
+            type="submit"
+            th:value="${languageOption.code()}"
+            th:attr="aria-current=${languageOption.selected()} ? 'true'"
           >
-            <option
-              th:each="languageOption : ${tiLayout.languageOptions()}"
+            <span
               th:lang="${languageOption.code()}"
-              th:value="${languageOption.code()}"
-              th:selected="${languageOption.selected()}"
               th:text="${languageOption.label()}"
-            ></option>
-          </select>
-          <button id="cf-update-lang" type="submit" hidden></button>
-        </form>
-      </div>
-
-      <!--/* Logged in user and logout link */-->
-      <div class="flex flex-col justify-center pr-4">
-        <div
-          class="text-sm"
-          th:text="#{header.userName(${tiLayout.accountIdentifier()})}"
-        ></div>
-        <a
-          id="logout-button"
-          th:href="${tiLayout.logoutUrl()}"
-          class="text-sm text-blue-900 font-bold opacity-75 underline hover:opacity-100"
-          th:text="#{button.logout}"
-        ></a>
-      </div>
-    </div>
-  </div>
-</nav>
+            ></span>
+          </button>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</form>
