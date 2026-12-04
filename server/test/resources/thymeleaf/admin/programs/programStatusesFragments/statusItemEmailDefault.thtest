@@ -18,34 +18,40 @@ item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
 <svg th:fragment="iconEdit(classes)" th:text="|iconEdit(${classes})|"></svg>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="cf-admin-program-status-item pl-7 pr-6 py-9 font-normal space-x-2 flex items-center">
-  <div class="w-1/4">
-    <span class="ml-2 break-words">Approved</span>
+<div
+  class="cf-admin-program-status-item grid-row flex-align-center padding-x-3 padding-y-4 border-bottom-1px border-base-lighter"
+>
+  <div class="grid-col-3 padding-right-2">
+    <span>Approved</span>
   </div>
-  <div>
-    <p class="mt-1 text-xs flex items-center">
-      <svg>iconEmail(mr-2 inline-block h-4.5 w-4.5)</svg>
+  <div class="grid-col-3 padding-right-2">
+    <p class="margin-0 display-flex flex-align-center font-sans-2xs">
+      <svg>iconEmail(usa-icon margin-right-1)</svg>
       <span>Applicant notification email added</span>
     </p>
   </div>
-  <div class="flex-grow"></div>
-  <div>
-    <p class="mt-1 text-xs flex items-center">
-      <svg>iconCheck(mr-2 inline-block h-4.5 w-4.5)</svg>
+  <div class="grid-col-2 padding-right-2">
+    <p class="margin-0 display-flex flex-align-center font-sans-2xs">
+      <svg>iconCheck(usa-icon margin-right-1)</svg>
       <span>Default status</span>
     </p>
   </div>
-  <div class="flex-grow"></div>
-  <button
-    id="uuid-delete-button"
-    class="flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200"
-  >
-    <svg>iconDelete(inline-block h-4.5 w-4.5)</svg><span class="text-left">Delete</span>
-  </button>
-  <button
-    id="uuid-edit-button"
-    class="flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200"
-  >
-    <svg>iconEdit(inline-block h-4.5 w-4.5)</svg><span class="text-left">Edit</span>
-  </button>
+  <div class="grid-col-fill display-flex flex-align-center flex-justify-end">
+    <button
+      type="button"
+      id="uuid-delete-button"
+      class="usa-button usa-button--unstyled display-flex flex-align-center margin-right-3"
+    >
+      <svg>iconDelete(usa-icon margin-right-05)</svg>
+      <span>Delete</span>
+    </button>
+    <button
+      type="button"
+      id="uuid-edit-button"
+      class="usa-button usa-button--unstyled display-flex flex-align-center margin-right-0"
+    >
+      <svg>iconEdit(usa-icon margin-right-05)</svg>
+      <span>Edit</span>
+    </button>
+  </div>
 </div>

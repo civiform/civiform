@@ -39,7 +39,7 @@ public final class ProgramApplicationFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "answerEligibilityNotMet.thtest");
   }
 
-  /** Modal shell at three-fourths width, a quarter from the top. */
+  /** Modal shell capped at tablet-lg width, with the close button last. */
   @Test
   public void modal_shellWithContentFragmentAndCloseButton() {
     ThymeleafFragmentTester.run(DIR + "legacyModalShell.thtest");

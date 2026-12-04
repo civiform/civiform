@@ -1,8 +1,8 @@
 <!--/*
   Program admin view of a single submitted application.
 
-  Rendered inside the transitional LegacyTailwindLayout. Slated for replacement
-  during the admin redesign.
+  Rendered inside the TransitionalLayout. Slated for replacement during the
+  admin redesign.
 */-->
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramApplicationPageViewModel"*/-->
@@ -11,7 +11,7 @@
          position does not matter. */-->
   <div
     th:if="${model.successToast != null}"
-    class="hidden cf-toast-data"
+    class="display-none cf-toast-data"
     th:id="${model.successToast.id}"
     canDismiss="true"
     canIgnore="false"
@@ -21,32 +21,40 @@
     th:text="${model.successToast.message}"
   ></div>
 
-  <!--/* The layout's <main> supplies the centered wrapper. */-->
-  <div id="application-view" class="px-20">
-    <h2 class="my-4" th:text="|Program: ${model.programName}|"></h2>
+  <div id="application-view" class="padding-top-4 spacing-3">
+    <h2 th:text="|Program: ${model.programName}|"></h2>
 
-    <a
-      id="application-table-view-"
-      th:href="${model.backUrl}"
-      class="text-blue-600 hover:text-blue-500 inline-flex items-center block py-2 text-center rounded-full border bg-civiform-blue border-transparent text-white rounded-full font-semibold px-8 hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-sm"
-      >Back</a
-    >
+    <div>
+      <a
+        id="application-table-view-"
+        th:href="${model.backUrl}"
+        class="usa-button usa-button--outline"
+        >Back</a
+      >
+    </div>
 
-    <div class="flex flex-wrap items-center my-4 gap-2 justify-between">
+    <div class="display-flex flex-wrap flex-align-center flex-justify">
       <p
-        class="text-black text-2xl cf-application-id"
+        class="margin-y-1 font-sans-lg cf-application-id"
         th:text="${model.applicantNameWithApplicationId}"
       ></p>
-      <div class="flex flex-wrap gap-2">
+      <div class="display-flex flex-wrap flex-align-center">
         <!--/* Status options, only if configured on the program. */-->
-        <div th:if="${model.hasStatuses}" class="flex mr-4 gap-2">
-          <div class="flex cf-program-admin-status-selector">
-            <label class="self-center" th:for="${model.statusSelectorId}"
+        <div
+          th:if="${model.hasStatuses}"
+          class="display-flex flex-align-center margin-right-2"
+        >
+          <div
+            class="display-flex flex-align-center margin-right-2 cf-program-admin-status-selector"
+          >
+            <label
+              class="usa-label margin-top-0 margin-right-1"
+              th:for="${model.statusSelectorId}"
               >Status:</label
             >
             <select
               th:id="${model.statusSelectorId}"
-              class="outline-none px-3 py-2 ml-3 border border-gray-500 rounded-lg bg-white text-lg focus:border-civiform-blue"
+              class="usa-select margin-top-0"
             >
               <!--/* Placeholder, selected when no status is applied yet. */-->
               <option
@@ -64,34 +72,33 @@
           </div>
           <!--/* Trigger of the note modal (Modal.getButton). */-->
           <button
+            type="button"
             th:id="|${model.noteModal.id}-button|"
-            class="flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200"
+            class="usa-button usa-button--unstyled display-flex flex-align-center"
           >
             <svg
-              th:replace="~{admin/shared/LegacySvgFragments :: iconEdit('inline-block h-4.5 w-4.5')}"
-            ></svg
-            ><span
-              class="text-left"
-              th:text="${model.hasNote} ? 'Edit note' : 'Add note'"
-            ></span>
+              th:replace="~{admin/shared/LegacySvgFragments :: iconEdit('usa-icon margin-right-05')}"
+            ></svg>
+            <span th:text="${model.hasNote} ? 'Edit note' : 'Add note'"></span>
           </button>
         </div>
         <!--/* data-redirect-to is picked up by main.ts, as
                BaseHtmlView.asRedirectElement intended. */-->
         <button
           th:if="${model.showDownloadButton}"
-          class="font-semibold block py-2 text-center rounded-full border text-civiform-blue border-civiform-blue hover:bg-blue-100 flex items-center font-medium space-x-2 bg-white hover:bg-gray-200"
+          type="button"
+          class="usa-button usa-button--outline display-flex flex-align-center margin-right-0"
           th:data-redirect-to="${model.downloadUrl}"
         >
           <svg
-            th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('inline-block h-4.5 w-4.5')}"
-          ></svg
-          ><span class="text-left">Export to PDF</span>
+            th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('usa-icon margin-right-05')}"
+          ></svg>
+          <span>Export to PDF</span>
         </button>
       </div>
     </div>
 
-    <p class="text-xs text-gray-700 mb-2 cf-bt-date">
+    <p class="margin-bottom-0 font-sans-3xs text-base-dark cf-bt-date">
       <span
         th:text="${model.submitTime} ?: 'Application submitted without submission time marked.'"
       ></span>
@@ -102,17 +109,18 @@
         th:replace="~{admin/programs/fragments/ApplicationBlockCard :: blockCard(${block})}"
       ></div>
     </th:block>
-
-    <!--/* Hidden triggers of the status confirmation modals; admin_application_view.ts
-           clicks the one whose data attribute matches the selected status. */-->
-    <button
-      th:each="modal : ${model.statusModals}"
-      type="button"
-      class="hidden"
-      th:data-status-update-confirm-for-status="${modal.statusText}"
-      th:id="|${modal.id}-button|"
-    ></button>
   </div>
+
+  <!--/* Hidden triggers of the status confirmation modals; admin_application_view.ts
+         clicks the one whose data attribute matches the selected status. Kept
+         outside #application-view so they don't add to its spacing-3 rhythm. */-->
+  <button
+    th:each="modal : ${model.statusModals}"
+    type="button"
+    class="display-none"
+    th:data-status-update-confirm-for-status="${modal.statusText}"
+    th:id="|${modal.id}-button|"
+  ></button>
 </th:block>
 
 <!--/* Modals, inserted by the layout into #modal-container: the note modal
