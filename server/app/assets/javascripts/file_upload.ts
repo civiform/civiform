@@ -5,8 +5,8 @@ import {
   canUploadMoreFiles,
   maybeHideFileLimitError,
   maybeShowFileLimitError,
+  resetUswdsFileInput,
 } from '@/file_upload_util'
-import {default as uswdsFileInput} from '@uswds/uswds/js/usa-file-input'
 import {HtmxAfterRequestEvent} from '@/types/htmx'
 
 // Shows the question's "Uploading…" badge on the question container during upload
@@ -74,6 +74,7 @@ export const init = () => {
         fileUploadContainer?.querySelector<HTMLElement>(
           FILE_LIMIT_REACHED_ERROR_SELECTOR,
         ) as HTMLElement,
+        /* canReplaceInput= */ fileUploadsInProgress === 0,
       )
       event.preventDefault()
       return
@@ -254,12 +255,8 @@ const resetFileInput = (event: HtmxAfterRequestEvent) => {
   ) as HTMLElement
   if (!fileUploadContainer) return
 
-  const fileInput = fileUploadContainer.querySelector<HTMLInputElement>(
-    FILE_INPUT_SELECTOR,
-  ) as HTMLInputElement
-  if (fileInput) {
-    fileInput.value = ''
-  }
-  uswdsFileInput.off(fileUploadContainer)
-  uswdsFileInput.on(fileUploadContainer)
+  resetUswdsFileInput(
+    fileUploadContainer,
+    /* canReplaceInput= */ fileUploadsInProgress === 0,
+  )
 }
