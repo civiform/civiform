@@ -27,6 +27,11 @@ import services.question.types.FileUploadQuestionDefinition;
  * <p>See {@link ApplicantQuestion} for details.
  */
 public final class FileUploadQuestion extends AbstractQuestion {
+
+  // The random folder that file upload keys have under the block, ending in "/".
+  private static final Pattern UPLOAD_FOLDER_REGEX =
+      Pattern.compile("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/");
+
   // This value is serving double duty as a singleton load of the value.
   // This value is an optional of an optional because not all questions are file upload questions,
   // and if they are this value could still not be set.
@@ -273,10 +278,6 @@ public final class FileUploadQuestion extends AbstractQuestion {
     }
     return getFileKeyValue().map(FileUploadQuestion::getFileName);
   }
-
-  // The random folder that file upload keys have under the block, ending in "/".
-  private static final Pattern UPLOAD_FOLDER_REGEX =
-      Pattern.compile("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/");
 
   /**
    * Returns the file name part of a file key: everything after the block, without the random upload
