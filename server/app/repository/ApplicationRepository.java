@@ -5,11 +5,13 @@ import static java.util.concurrent.CompletableFuture.supplyAsync;
 
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableListMultimap;
 import com.google.common.collect.ImmutableSet;
 import io.ebean.DB;
 import io.ebean.Database;
 import io.ebean.ExpressionList;
 import io.ebean.FetchConfig;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletionStage;
@@ -338,6 +340,38 @@ public final class ApplicationRepository {
         .where()
         .in("id", applicationIds)
         .findList();
+  }
+
+  /**
+   * Returns active application program IDs grouped by applicant ID for the given applicants.
+   *
+   * <p>Selects only the applicant and program foreign keys in a single batch query, avoiding N+1
+   * lazy loading, non-active applications, and large {@code object} JSON payloads.
+   */
+  public ImmutableListMultimap<Long, Long> getActiveApplicationProgramIdsByApplicant(
+      Collection<Long> applicantIds) {
+    if (applicantIds.isEmpty()) {
+      return ImmutableListMultimap.of();
+    }
+
+    List<ApplicationModel> applications =
+        database
+            .find(ApplicationModel.class)
+            .select("applicant, program")
+            .where()
+            .in("applicant.id", applicantIds)
+            .eq("lifecycleStage", LifecycleStage.ACTIVE)
+            .orderBy("id asc")
+            .setLabel("ApplicationModel.findActiveProgramIdsByApplicantIds")
+            .setProfileLocation(
+                queryProfileLocationBuilder.create("getActiveApplicationProgramIdsByApplicant"))
+            .findList();
+
+    ImmutableListMultimap.Builder<Long, Long> result = ImmutableListMultimap.builder();
+    for (ApplicationModel application : applications) {
+      result.put(application.getApplicant().id, application.getProgram().id);
+    }
+    return result.build();
   }
 
   /**
