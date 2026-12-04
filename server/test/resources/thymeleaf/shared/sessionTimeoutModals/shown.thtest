@@ -27,7 +27,7 @@ templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").bui
   <div class="margin-y-3">
     <a
       href="#session-inactivity-warning-modal"
-      class="usa-button bg-blue-600"
+      class="usa-button"
       aria-controls="session-inactivity-warning-modal"
       data-open-modal
       data-modal-type="session-inactivity-warning"
@@ -40,13 +40,13 @@ templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").bui
       data-modal-type="session-inactivity-warning"
     >
       <div class="usa-modal__content">
-        <div class="mx-4 usa-modal__main">
+        <div class="margin-x-2 usa-modal__main">
           <h2
             class="usa-modal__heading"
             id="session-inactivity-warning-heading"
           >Session ending soon</h2>
           <div
-            class="my-6 usa-prose"
+            class="margin-y-3 usa-prose"
             id="session-inactivity-warning-description"
           >
             <div>
@@ -84,7 +84,7 @@ templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").bui
         <button
           type="button"
           aria-label="Close this window"
-          class="usa-button usa-modal__close flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200 pt-4"
+          class="usa-button usa-modal__close"
           data-close-modal
           data-modal-type="session-inactivity-warning"
         >
@@ -97,7 +97,7 @@ templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").bui
   <div class="margin-y-3">
     <a
       href="#session-length-warning-modal"
-      class="usa-button bg-blue-600"
+      class="usa-button"
       aria-controls="session-length-warning-modal"
       data-open-modal
       data-modal-type="session-length-warning"
@@ -110,12 +110,12 @@ templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").bui
       data-modal-type="session-length-warning"
     >
       <div class="usa-modal__content">
-        <div class="mx-4 usa-modal__main">
+        <div class="margin-x-2 usa-modal__main">
           <h2
             class="usa-modal__heading"
             id="session-length-warning-heading"
           >Session ending soon</h2>
-          <div class="my-6 usa-prose" id="session-length-warning-description">
+          <div class="margin-y-3 usa-prose" id="session-length-warning-description">
             <div>
               <p>Length message</p>
             </div>
@@ -146,7 +146,7 @@ templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").bui
         <button
           type="button"
           aria-label="Close this window"
-          class="usa-button usa-modal__close flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200 pt-4"
+          class="usa-button usa-modal__close"
           data-close-modal
           data-modal-type="session-length-warning"
         >
