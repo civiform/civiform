@@ -14,6 +14,8 @@ import auth.ProfileUtils;
 import com.google.common.collect.ImmutableMap;
 import controllers.WithMockedProfiles;
 import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import models.AccountModel;
 import models.ApplicantModel;
 import models.TrustedIntermediaryGroupModel;
@@ -294,6 +296,19 @@ public final class TrustedIntermediaryControllerTest extends WithMockedProfiles 
     assertThat(content).doesNotContain("ti-header-band", "px-20", "w-2/5", "text-blue-600");
     assertThat(content).contains("usa-header usa-header--basic", "id=\"logout-button\"");
     assertThat(content).doesNotContain("tailwind.css");
+    assertUswdsModalsAreLabelled(content);
+  }
+
+  /**
+   * USWDS throws while setting up a usa-modal without aria-labelledby or aria-describedby, which
+   * stops it from initializing every component after the modal on the page.
+   */
+  private static void assertUswdsModalsAreLabelled(String content) {
+    Matcher modalTags = Pattern.compile("<div[^>]*class=\"usa-modal[ \"][^>]*>").matcher(content);
+
+    while (modalTags.find()) {
+      assertThat(modalTags.group()).contains("aria-labelledby=", "aria-describedby=");
+    }
   }
 
   @Test

@@ -658,12 +658,7 @@ test.describe('Trusted intermediaries', () => {
     await loginAsTrustedIntermediary(page)
     await waitForPageJsLoad(page)
 
-    // Change language using old-style language dropdown
-    await test.step('Set applicant language from header dropdown', async () => {
-      await page.click('#select-language')
-      await page.selectOption('#select-language', {label: '繁體中文'})
-      await waitForPageJsLoad(page)
-    })
+    await selectApplicantLanguage(page, 'zh-TW')
 
     await validateScreenshot(page, 'ti-dashboard-chinese')
   })

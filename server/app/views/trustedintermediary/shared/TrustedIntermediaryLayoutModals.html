@@ -6,7 +6,9 @@
 <!--/*
   DevTools usa-modal, modeled on applicant/shared/ModalFragment.html. The
   USWDS javascript opens it from the "debug-content-modal-button" link in the
-  navigation bar and moves it out of this hidden container.
+  navigation bar and moves it out of this hidden container. USWDS throws, and
+  stops initializing every component after the modal, if a usa-modal lacks
+  aria-labelledby or aria-describedby.
 */-->
 <div
   th:fragment="devToolsModal"
@@ -17,6 +19,7 @@
     class="usa-modal"
     id="debug-content-modal"
     aria-labelledby="debug-content-modal-heading"
+    aria-describedby="debug-content-modal-heading"
   >
     <div class="usa-modal__content">
       <div class="usa-modal__main spacing-2">
