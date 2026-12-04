@@ -54,6 +54,10 @@ function maybeHideElement(e: Event, id: string, parentId: string) {
       if (elementToHide) {
         setElementHidden(elementToHide, true)
       }
+
+      if (parent.hasAttribute('aria-expanded')) {
+        parent.setAttribute('aria-expanded', 'false')
+      }
     }
   }
 }

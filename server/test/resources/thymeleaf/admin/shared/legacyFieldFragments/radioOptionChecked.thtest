@@ -13,6 +13,7 @@
     name="dateValidationOption"
     value="ANY"
     checked="checked"
+    aria-required="true"
   />
   <label class="usa-radio__label" for="date-any">Any date</label>
 </div>

@@ -74,11 +74,11 @@
     <!--/* Legacy modals (modal.ts), from the page's optional modals fragment */-->
     <div
       id="modal-container"
-      class="display-none position-fixed top-0 left-0 width-viewport height-viewport z-500"
+      class="display-none position-fixed top-0 left-0 width-full height-viewport z-500"
     >
       <div
         id="modal-glass-pane"
-        class="position-fixed top-0 left-0 width-viewport height-viewport bg-base opacity-70"
+        class="position-fixed top-0 left-0 width-full height-viewport bg-base opacity-70"
       ></div>
       <th:block
         th:insert="~{${layoutParams.pageTemplate()} :: modals} ?: ~{}"

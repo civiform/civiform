@@ -12,6 +12,7 @@
     id="date-custom"
     name="dateValidationOption"
     value="CUSTOM"
+    aria-required="true"
   />
   <label class="usa-radio__label" for="date-custom">Custom date</label>
 </div>
