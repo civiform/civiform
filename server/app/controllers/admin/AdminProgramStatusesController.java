@@ -25,13 +25,11 @@ import services.TranslationLocales;
 import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
 import services.program.ProgramService;
-import services.settings.SettingsManifest;
 import services.statuses.DuplicateStatusException;
 import services.statuses.StatusDefinitions;
 import services.statuses.StatusService;
 import views.admin.programs.ProgramStatusesPageView;
 import views.admin.programs.ProgramStatusesPageViewModel;
-import views.admin.programs.ProgramStatusesView;
 
 /**
  * Controller for displaying and modifying the {@link StatusDefinitions} associated with a program.
@@ -39,12 +37,12 @@ import views.admin.programs.ProgramStatusesView;
  */
 public final class AdminProgramStatusesController extends CiviFormController {
 
+  private static final String DELETE_STATUS_TEXT_NAME = "deleteStatusText";
+
   private final StatusService service;
-  private final ProgramStatusesView statusesView;
   private final RequestChecker requestChecker;
   private final FormFactory formFactory;
   private final ProgramService programService;
-  private final SettingsManifest settingsManifest;
   private final ProgramStatusesPageView statusesPageView;
   private final TranslationLocales translationLocales;
   private final MessagesApi messagesApi;
@@ -52,23 +50,19 @@ public final class AdminProgramStatusesController extends CiviFormController {
   @Inject
   public AdminProgramStatusesController(
       StatusService service,
-      ProgramStatusesView statusesView,
       RequestChecker requestChecker,
       FormFactory formFactory,
       ProfileUtils profileUtils,
       VersionRepository versionRepository,
       ProgramService programService,
-      SettingsManifest settingsManifest,
       ProgramStatusesPageView statusesPageView,
       TranslationLocales translationLocales,
       MessagesApi messagesApi) {
     super(profileUtils, versionRepository);
     this.service = checkNotNull(service);
-    this.statusesView = checkNotNull(statusesView);
     this.requestChecker = checkNotNull(requestChecker);
     this.formFactory = checkNotNull(formFactory);
     this.programService = checkNotNull(programService);
-    this.settingsManifest = checkNotNull(settingsManifest);
     this.statusesPageView = checkNotNull(statusesPageView);
     this.translationLocales = checkNotNull(translationLocales);
     this.messagesApi = checkNotNull(messagesApi);
@@ -82,17 +76,11 @@ public final class AdminProgramStatusesController extends CiviFormController {
     StatusDefinitions activeStatusDefinitions =
         service.lookupActiveStatusDefinitions(program.adminName());
 
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      return renderStatusesPage(
-          request, program, activeStatusDefinitions, /* maybeStatusForm= */ Optional.empty());
-    }
-
-    return ok(
-        statusesView.render(
-            request, program, activeStatusDefinitions, /* maybeStatusForm= */ Optional.empty()));
+    return renderStatusesPage(
+        request, program, activeStatusDefinitions, /* maybeStatusForm= */ Optional.empty());
   }
 
-  /** Renders the Thymeleaf version of the page. */
+  /** Renders the statuses page, optionally re-displaying a submitted form with its errors. */
   private Result renderStatusesPage(
       Http.Request request,
       ProgramDefinition program,
@@ -142,11 +130,7 @@ public final class AdminProgramStatusesController extends CiviFormController {
       // any form values / errors. Instead, re-render the view at this URL
       // whenever there is are form validation errors, which preserves the
       // form values.
-      if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-        return renderStatusesPage(request, program, activeStatusDefinitions, Optional.of(form));
-      }
-
-      return ok(statusesView.render(request, program, activeStatusDefinitions, Optional.of(form)));
+      return renderStatusesPage(request, program, activeStatusDefinitions, Optional.of(form));
     }
     // Because we need to look directly at the value sent (or absent) in the form data
     // itself to determine if a checkbox is checked, we need to calculate this here
@@ -176,11 +160,7 @@ public final class AdminProgramStatusesController extends CiviFormController {
       // whenever there is are form validation errors, which preserves the
       // form values.
       form = form.withError(ProgramStatusesForm.STATUS_TEXT_FORM_NAME, e.userFacingMessage());
-      if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-        return renderStatusesPage(request, program, activeStatusDefinitions, Optional.of(form));
-      }
-
-      return ok(statusesView.render(request, program, activeStatusDefinitions, Optional.of(form)));
+      return renderStatusesPage(request, program, activeStatusDefinitions, Optional.of(form));
     }
     final String indexUrl = routes.AdminProgramStatusesController.index(programId).url();
     if (mutateResult.isError()) {
@@ -261,7 +241,7 @@ public final class AdminProgramStatusesController extends CiviFormController {
   public Result delete(Http.Request request, long programId) throws ProgramNotFoundException {
     requestChecker.throwIfProgramNotDraft(programId);
     DynamicForm requestData = formFactory.form().bindFromRequest(request);
-    String rawDeleteStatusText = requestData.get(ProgramStatusesView.DELETE_STATUS_TEXT_NAME);
+    String rawDeleteStatusText = requestData.get(DELETE_STATUS_TEXT_NAME);
     final String deleteStatusText = rawDeleteStatusText != null ? rawDeleteStatusText : "";
     if (deleteStatusText.isBlank()) {
       return badRequest("missing or empty status text");

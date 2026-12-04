@@ -22,7 +22,7 @@ import play.mvc.Result;
 import services.settings.SettingsManifest;
 import support.ProgramBuilder;
 
-public class FileControllerTest extends WithMockedProfiles {
+public final class FileControllerTest extends WithMockedProfiles {
 
   private FileController controller;
   private SettingsManifest mockSettingsManifest;

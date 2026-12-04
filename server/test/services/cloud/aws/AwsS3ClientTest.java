@@ -11,7 +11,7 @@ import software.amazon.awssdk.services.s3.model.Delete;
 import software.amazon.awssdk.services.s3.model.DeleteObjectsRequest;
 import software.amazon.awssdk.services.s3.model.ObjectIdentifier;
 
-public class AwsS3ClientTest extends ResetPostgres {
+public final class AwsS3ClientTest extends ResetPostgres {
   private static final URI endpointUri = URI.create("https://s3.us-east-2.amazonaws.com");
   private final Credentials credentials = instanceOf(Credentials.class);
   private final GenericS3Client awsS3Client = new GenericS3Client();

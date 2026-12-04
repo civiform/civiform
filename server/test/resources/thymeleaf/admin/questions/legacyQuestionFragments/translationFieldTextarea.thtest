@@ -1,41 +1,37 @@
-%NAME translationField - textarea branch passes markdown flag, never required; unescaped English hint
+%NAME translationField - textarea with markdown hint; escaped value, unescaped English hint
 %TEMPLATE_MODE HTML
-# TranslationField just picks a field fragment and adds the English hint, so
-# both field fragments are faked here and only the wiring is checked: the
-# textarea branch renders alone, forwarding the field's values with
-# required=false, and the hint HTML lands unescaped via th:utext.
+# The textarea branch renders alone with the markdown hint. The admin-entered
+# value is escaped, while the English hint HTML (already sanitized by the
+# mapper) lands unescaped via th:utext.
 %CONTEXT
 # TranslationField(id, name, label, value, textarea, markdown, defaultTextHtml)
 field = @views.admin.questions.QuestionTranslationPageViewModel$TranslationField@builder() \
     .id("q-text-es").name("localizedQuestionText").label("Question text") \
-    .value("Como se llama?").textarea(true).markdown(true) \
+    .value("Como se <b>llama</b>?").textarea(true).markdown(true) \
     .defaultTextHtml("<p>What is your <strong>name</strong>?</p>").build()
 # ----------------------------------------------------------------------
 %INPUT
 <div th:replace="~{admin/questions/fragments/TranslationField :: translationField(${field})}"></div>
 # ----------------------------------------------------------------------
-# Swaps the real TextareaField for a fake that just prints its arguments.
-# The output then shows exactly what TranslationField passed in; the real
-# textarea markup has its own thtests in LegacyFieldFragmentsTest.
-%INPUT[admin/shared/LegacyFieldWithLabel/TextareaField]
-<div
-  th:fragment="textareaField(id, name, label, value, required, disabled, markdown, markdownLink, wrapperClasses)"
-  th:text="|textareaField(${id}, ${name}, ${label}, ${value}, required=${required}, disabled=${disabled}, markdown=${markdown}, markdownLink=${markdownLink}, ${wrapperClasses})|"
-></div>
-# ----------------------------------------------------------------------
-# TextField is faked too so the output proves the text-input branch did
-# not render alongside the textarea branch.
-%INPUT[admin/shared/LegacyFieldWithLabel/TextField]
-<div
-  th:fragment="textField(id, name, label, value, required, disabled, maxlength, wrapperClasses)"
-  th:text="|textField(${id}, ${name}, ${label}, ${value}, required=${required}, disabled=${disabled}, ${maxlength}, ${wrapperClasses})|"
-></div>
-# ----------------------------------------------------------------------
 %OUTPUT
-<div class="grid gap-6 grid-cols-2">
-  <div>textareaField(q-text-es, localizedQuestionText, Question text, Como se llama?, required=false, disabled=false, markdown=true, markdownLink=true, mb-2)</div>
-  <div class="px-2 py-1 text-sm bg-gray-100">
-    <p class="font-medium">English text:</p>
-    <div class="font-sans"><p>What is your <strong>name</strong>?</p></div>
+<div class="grid-row grid-gap-3">
+  <div class="grid-col-6">
+    <div class="usa-form-group spacing-05">
+      <label class="usa-label" for="q-text-es">Question text</label>
+      <textarea class="usa-textarea maxw-full" maxlength="10000" id="q-text-es" name="localizedQuestionText">Como se &lt;b&gt;llama&lt;/b&gt;?</textarea>
+      <div class="usa-hint display-flex flex-align-center">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" stroke="currentColor" stroke-width="1%" aria-hidden="true" viewBox="0 -960 960 960" class="usa-icon usa-icon--size-3 margin-right-05">
+          <path d="m640-360 120-120-42-43-48 48v-125h-60v125l-48-48-42 43 120 120ZM140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm0-60h680v-520H140v520Zm0 0v-520 520Zm79-140h50v-190h53v127h50v-127h60v190h50v-200q0-14-13-27t-27-13H259q-14 0-27 13t-13 27v200Z"></path>
+        </svg>
+        <span>Markdown is supported,
+          <a href="https://docs.civiform.us/user-manual/civiform-admin-guide/using-markdown" target="_blank" rel="noopener noreferrer" class="usa-link usa-link--external">see how it works</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="grid-col-6 display-flex flex-column">
+    <div class="flex-fill spacing-05 padding-x-1 padding-y-05 bg-base-lightest font-sans-2xs">
+      <div class="text-semibold">English text:</div>
+      <div class="spacing-0"><p>What is your <strong>name</strong>?</p></div>
+    </div>
   </div>
 </div>

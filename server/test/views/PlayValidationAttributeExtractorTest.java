@@ -13,10 +13,10 @@ import play.data.validation.Constraints.MinLength;
 import play.data.validation.Constraints.Pattern;
 import play.data.validation.Constraints.Required;
 
-public class PlayValidationAttributeExtractorTest {
+public final class PlayValidationAttributeExtractorTest {
 
   // Test model classes with getters
-  public static class UserModel {
+  public static final class UserModel {
     @Required(message = "Username is required")
     @MinLength(value = 3, message = "Username must be at least 3 characters")
     @MaxLength(value = 20, message = "Username cannot exceed 20 characters")
@@ -76,7 +76,7 @@ public class PlayValidationAttributeExtractorTest {
     }
   }
 
-  public static class RequiredOnlyModel {
+  public static final class RequiredOnlyModel {
     @Required private String field;
 
     public String getField() {
@@ -88,7 +88,7 @@ public class PlayValidationAttributeExtractorTest {
     }
   }
 
-  public static class CustomMessageModel {
+  public static final class CustomMessageModel {
     @Required(message = "custom.required.message")
     @MinLength(value = 5, message = "custom.minlength.message")
     private String field;
@@ -102,7 +102,7 @@ public class PlayValidationAttributeExtractorTest {
     }
   }
 
-  public static class EmptyModel {
+  public static final class EmptyModel {
     private String field;
 
     public String getField() {
@@ -114,7 +114,7 @@ public class PlayValidationAttributeExtractorTest {
     }
   }
 
-  public static class MultipleValidationsModel {
+  public static final class MultipleValidationsModel {
     @Required(message = "Field is required")
     @MinLength(value = 2, message = "Too short")
     @MaxLength(value = 10, message = "Too long")
@@ -130,7 +130,7 @@ public class PlayValidationAttributeExtractorTest {
     }
   }
 
-  public static class NumericValidationsModel {
+  public static final class NumericValidationsModel {
     @Min(value = 0, message = "Cannot be negative")
     @Max(value = 100, message = "Cannot exceed 100")
     private Integer score;

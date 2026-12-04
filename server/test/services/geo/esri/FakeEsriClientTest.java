@@ -17,7 +17,7 @@ import services.geo.AddressLocation;
 import services.geo.esri.EsriTestHelper.TestType;
 import services.geo.esri.models.FindAddressCandidatesResponse;
 
-public class FakeEsriClientTest extends ResetPostgres {
+public final class FakeEsriClientTest extends ResetPostgres {
   private final EsriTestHelper helper;
 
   public FakeEsriClientTest() throws Exception {

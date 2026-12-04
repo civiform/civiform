@@ -30,7 +30,7 @@ public final class ProgramIndexPageViewModel implements BaseViewModel {
   // Program cards, in display order.
   private final ImmutableList<ProgramCard> programCards;
 
-  // Modals for the page, in the same order the legacy view added them.
+  // Modals for the page, in render order.
   private final ImmutableList<ModalModel> modals;
 
   /** A flash toast message. */
@@ -130,7 +130,7 @@ public final class ProgramIndexPageViewModel implements BaseViewModel {
     private final String copyableLink;
   }
 
-  /** One legacy modal, rendered into the layout's #modal-container. */
+  /** One modal, rendered into the layout's #modal-container. */
   @Data
   @Builder
   public static final class ModalModel {

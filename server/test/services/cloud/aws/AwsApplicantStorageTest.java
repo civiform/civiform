@@ -20,7 +20,7 @@ import services.cloud.ApplicantFileNameFormatter;
 import software.amazon.awssdk.auth.credentials.AwsCredentials;
 import software.amazon.awssdk.auth.credentials.AwsSessionCredentials;
 
-public class AwsApplicantStorageTest extends ResetPostgres {
+public final class AwsApplicantStorageTest extends ResetPostgres {
   @Test
   public void getFileLimitMb_returnsSizeFromConfig() {
     AwsApplicantStorage awsApplicantStorage = instanceOf(AwsApplicantStorage.class);

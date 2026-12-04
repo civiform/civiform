@@ -14,6 +14,7 @@ import controllers.BadRequestException;
 import forms.BlockForm;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -250,6 +251,14 @@ public final class ProgramService {
   }
 
   /**
+   * Batch-loads default localized program names for the given program IDs without loading full
+   * question associations or blocking on async futures.
+   */
+  public ImmutableMap<Long, String> getDefaultLocalizedProgramNames(Collection<Long> programIds) {
+    return programRepository.getDefaultLocalizedProgramNames(programIds);
+  }
+
+  /**
    * Get the full definition of a given program asynchronously. The ID may correspond to any
    * version.
    *
@@ -262,18 +271,19 @@ public final class ProgramService {
     return programRepository
         .getFullProgramDefinitionFromCache(id)
         .map(CompletableFuture::completedStage)
-        .orElse(
-            programRepository
-                .lookupProgram(id)
-                .thenComposeAsync(
-                    programMaybe -> {
-                      if (programMaybe.isEmpty()) {
-                        return CompletableFuture.failedFuture(new ProgramNotFoundException(id));
-                      }
+        .orElseGet(
+            () ->
+                programRepository
+                    .lookupProgram(id)
+                    .thenComposeAsync(
+                        programMaybe -> {
+                          if (programMaybe.isEmpty()) {
+                            return CompletableFuture.failedFuture(new ProgramNotFoundException(id));
+                          }
 
-                      return syncProgramAssociations(programMaybe.get());
-                    },
-                    classLoaderExecutionContext.current()));
+                          return syncProgramAssociations(programMaybe.get());
+                        },
+                        classLoaderExecutionContext.current()));
   }
 
   /**
@@ -291,7 +301,7 @@ public final class ProgramService {
     return programRepository
         .getFullProgramDefinitionFromCache(p)
         .map(programDef -> CompletableFuture.completedStage(programDef))
-        .orElse(syncProgramAssociations(p));
+        .orElseGet(() -> syncProgramAssociations(p));
   }
 
   /**

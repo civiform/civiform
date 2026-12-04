@@ -25,7 +25,7 @@ import services.question.types.MultiOptionQuestionDefinition.MultiOptionQuestion
 import services.question.types.QuestionDefinitionConfig;
 
 @RunWith(JUnitParamsRunner.class)
-public class SingleSelectQuestionTest extends ResetPostgres {
+public final class SingleSelectQuestionTest extends ResetPostgres {
 
   private static final QuestionDefinitionConfig CONFIG =
       QuestionDefinitionConfig.builder()

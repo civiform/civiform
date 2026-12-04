@@ -10,7 +10,7 @@ import org.junit.Test;
 import repository.PersistedDurableJobRepository;
 import repository.ResetPostgres;
 
-public class StartupJobSchedulerTest extends ResetPostgres {
+public final class StartupJobSchedulerTest extends ResetPostgres {
 
   private Clock clock;
   private DurableJobRegistry durableJobRegistry;

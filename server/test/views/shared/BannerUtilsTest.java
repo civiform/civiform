@@ -12,7 +12,7 @@ import org.junit.Test;
 import repository.ResetPostgres;
 import services.settings.SettingsManifest;
 
-public class BannerUtilsTest extends ResetPostgres {
+public final class BannerUtilsTest extends ResetPostgres {
 
   @Test
   public void isNotProductionBannerEnabled_returnsExpectedValues() {

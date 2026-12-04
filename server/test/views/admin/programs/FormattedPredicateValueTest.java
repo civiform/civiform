@@ -11,7 +11,7 @@ import services.program.predicate.LeafOperationExpressionNode;
 import services.program.predicate.Operator;
 import services.program.predicate.PredicateValue;
 
-public class FormattedPredicateValueTest {
+public final class FormattedPredicateValueTest {
 
   @Test
   public void format_currencyEqualTo() {

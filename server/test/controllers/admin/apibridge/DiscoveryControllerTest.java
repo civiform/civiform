@@ -14,7 +14,7 @@ import org.junit.Test;
 import play.Environment;
 import play.Mode;
 
-public class DiscoveryControllerTest extends WithMockedProfiles {
+public final class DiscoveryControllerTest extends WithMockedProfiles {
   private DiscoveryController controller;
   private Config config =
       ConfigFactory.parseMap(

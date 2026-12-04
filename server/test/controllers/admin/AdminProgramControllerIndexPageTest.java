@@ -14,7 +14,7 @@ import play.mvc.Result;
 import support.ProgramBuilder;
 
 /** Tests the program list pages rendered through Thymeleaf; the legacy path has its own tests. */
-public class AdminProgramControllerIndexPageTest extends WithMockedProfiles {
+public final class AdminProgramControllerIndexPageTest extends WithMockedProfiles {
 
   private AdminProgramController controller;
 

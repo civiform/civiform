@@ -16,7 +16,7 @@ import services.question.types.QuestionType;
 import support.TestQuestionBank;
 
 @RunWith(JUnitParamsRunner.class)
-public class PredicateValueTest extends WithApplication {
+public final class PredicateValueTest extends WithApplication {
 
   private final TestQuestionBank testQuestionBank = new TestQuestionBank(false);
 

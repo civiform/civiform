@@ -22,7 +22,7 @@ import repository.ResetPostgres;
 import repository.StoredFileRepository;
 
 @RunWith(JUnitParamsRunner.class)
-public class GenericOidcClientProviderTest extends ResetPostgres {
+public final class GenericOidcClientProviderTest extends ResetPostgres {
   private GenericOidcClientProvider genericOidcProvider;
   private ProfileFactory profileFactory;
   private static AccountRepository accountRepository;

@@ -8,7 +8,7 @@ import views.shared.LayoutDeps;
 
 /**
  * Thymeleaf view for the admin "Manage application statuses" page, rendering
- * ProgramStatusesPage.html. A 1:1 port of {@link ProgramStatusesView}.
+ * ProgramStatusesPage.html.
  *
  * <p>Uses the transitional {@link LegacyTailwindLayoutBaseView} and is slated for replacement by an
  * {@code AdminLayoutBaseView} page in the admin redesign.

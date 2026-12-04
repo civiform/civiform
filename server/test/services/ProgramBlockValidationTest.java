@@ -20,7 +20,7 @@ import services.question.types.QuestionDefinitionBuilder;
 import services.question.types.QuestionType;
 import support.ProgramBuilder;
 
-public class ProgramBlockValidationTest extends ResetPostgres {
+public final class ProgramBlockValidationTest extends ResetPostgres {
 
   private ProgramBlockValidation programBlockValidation;
   private VersionRepository versionRepository;

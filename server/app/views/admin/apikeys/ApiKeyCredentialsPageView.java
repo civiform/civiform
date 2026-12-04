@@ -3,12 +3,12 @@ package views.admin.apikeys;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.LegacyTailwindLayoutBaseView;
+import views.admin.TransitionalLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /** Thymeleaf view for the API key credentials page, rendering ApiKeyCredentialsPage.html. */
 public final class ApiKeyCredentialsPageView
-    extends LegacyTailwindLayoutBaseView<ApiKeyCredentialsPageViewModel> {
+    extends TransitionalLayoutBaseView<ApiKeyCredentialsPageViewModel> {
 
   @Inject
   public ApiKeyCredentialsPageView(LayoutDeps layoutDeps) {

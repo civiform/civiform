@@ -5,6 +5,7 @@ import static java.util.concurrent.CompletableFuture.supplyAsync;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import io.ebean.DB;
 import io.ebean.Database;
@@ -16,8 +17,13 @@ import io.ebean.SqlRow;
 import io.ebean.Transaction;
 import io.ebean.TxScope;
 import io.ebean.annotation.TxIsolation;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.stream.Collectors;
@@ -125,6 +131,51 @@ public final class ProgramRepository {
         .where()
         .eq("id", id)
         .findOneOrEmpty();
+  }
+
+  /**
+   * Returns a map of program ID to default localized program name for the given program IDs.
+   *
+   * <p>Checks the full-program-definition cache first and fetches any remaining IDs in a single
+   * batch query, avoiding per-program lookups and question-association loading.
+   */
+  public ImmutableMap<Long, String> getDefaultLocalizedProgramNames(Collection<Long> programIds) {
+    if (programIds.isEmpty()) {
+      return ImmutableMap.of();
+    }
+
+    Map<Long, String> namesById = new HashMap<>();
+    Set<Long> uncachedIds = new HashSet<>();
+
+    for (Long id : programIds) {
+      if (id == null || namesById.containsKey(id)) {
+        continue;
+      }
+      Optional<ProgramDefinition> cached = getFullProgramDefinitionFromCache(id);
+      if (cached.isPresent()) {
+        namesById.put(id, cached.get().localizedName().getDefault());
+      } else {
+        uncachedIds.add(id);
+      }
+    }
+
+    if (!uncachedIds.isEmpty()) {
+      List<ProgramModel> programs =
+          database
+              .find(ProgramModel.class)
+              .setLabel("ProgramModel.findByIds")
+              .setProfileLocation(
+                  queryProfileLocationBuilder.create("getDefaultLocalizedProgramNames"))
+              .fetch("categories")
+              .where()
+              .idIn(uncachedIds)
+              .findList();
+      for (ProgramModel program : programs) {
+        namesById.put(program.id, program.getProgramDefinition().localizedName().getDefault());
+      }
+    }
+
+    return ImmutableMap.copyOf(namesById);
   }
 
   public ProgramModel insertProgramSync(ProgramModel program) {

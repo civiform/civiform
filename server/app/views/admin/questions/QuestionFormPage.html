@@ -92,8 +92,7 @@
 
           <div
             id="existing-image-alert"
-            role="alert"
-            aria-live="polite"
+            data-testid="existing-image-alert"
             th:classappend="${model.hasExistingImage() ? '' : 'hidden'}"
             class="usa-alert usa-alert--info usa-alert--slim mb-2"
           >
@@ -110,14 +109,16 @@
             </div>
           </div>
 
-          <div class="usa-hint" id="question-image-file-input-hint">
-            The maximum size for image upload is 1MB.
-          </div>
+          <div
+            class="usa-hint"
+            id="question-image-file-input-hint"
+            th:text="|The maximum size for image upload is ${questionImageMaxFileSizeMb}MB.|"
+          ></div>
           <!-- USWDS replaces the label with its own aria-label. See the comment on the file input in questiontypes/FileUploadQuestionFragment.html (#10438). -->
           <input
             accept="image/png,image/jpeg"
             aria-labelledby="question-image-input-label question-image-input"
-            aria-describedby="question-image-file-input-hint question-image-file-input-errors"
+            aria-describedby="question-image-file-input-hint"
             class="usa-file-input"
             id="question-image-input"
             name="questionImage"
@@ -130,14 +131,14 @@
             hx-trigger="change"
             hx-encoding="multipart/form-data"
             hx-include="#questionImageDescription, [name='csrfToken']"
-            hx-swap="outerHTML"
-            data-file-limit-mb="1"
+            hx-swap="innerHTML"
+            th:data-file-limit-mb="${questionImageMaxFileSizeMb}"
+            th:data-file-too-large-message="#{validation.fileTooLarge(${questionImageMaxFileSizeMb})}"
           />
           <div
             id="question-image-file-input-errors"
+            data-testid="question-image-upload-error"
             role="alert"
-            aria-label="Image upload error"
-            class="text-red-600 text-xs p-1 hidden"
           ></div>
         </div>
 

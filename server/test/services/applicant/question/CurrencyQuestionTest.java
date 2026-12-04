@@ -23,7 +23,7 @@ import services.question.types.CurrencyQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
 @RunWith(JUnitParamsRunner.class)
-public class CurrencyQuestionTest {
+public final class CurrencyQuestionTest {
 
   private static final CurrencyQuestionDefinition currencyQuestionDefinition =
       new CurrencyQuestionDefinition(

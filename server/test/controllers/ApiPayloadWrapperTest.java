@@ -11,7 +11,7 @@ import java.util.Optional;
 import org.junit.Test;
 import repository.ResetPostgres;
 
-public class ApiPayloadWrapperTest extends ResetPostgres {
+public final class ApiPayloadWrapperTest extends ResetPostgres {
 
   @Test
   public void wrapPayloadJson_wrapsPayloadWithNoToken() {

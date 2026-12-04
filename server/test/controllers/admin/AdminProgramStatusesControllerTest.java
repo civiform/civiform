@@ -2,12 +2,17 @@ package controllers.admin;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 import static play.mvc.Http.Status.BAD_REQUEST;
 import static play.mvc.Http.Status.OK;
 import static play.mvc.Http.Status.SEE_OTHER;
 import static play.test.Helpers.contentAsString;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
+import auth.CiviFormProfile;
+import auth.ProfileUtils;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import java.util.Locale;
@@ -18,21 +23,28 @@ import models.ProgramModel;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import play.data.FormFactory;
+import play.i18n.MessagesApi;
 import play.mvc.Result;
 import play.test.Helpers;
 import repository.ApplicationStatusesRepository;
 import repository.ResetPostgres;
+import repository.VersionRepository;
 import services.LocalizedStrings;
+import services.TranslationLocales;
 import services.TranslationNotFoundException;
 import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
 import services.program.ProgramService;
 import services.statuses.StatusDefinitions;
+import services.statuses.StatusService;
 import support.ProgramBuilder;
+import views.admin.programs.ProgramStatusesPageView;
+import views.shared.LayoutDeps;
 import views.style.ReferenceClasses;
 
 @RunWith(JUnitParamsRunner.class)
-public class AdminProgramStatusesControllerTest extends ResetPostgres {
+public final class AdminProgramStatusesControllerTest extends ResetPostgres {
 
   private ProgramService programService;
   private AdminProgramStatusesController controller;
@@ -79,7 +91,17 @@ public class AdminProgramStatusesControllerTest extends ResetPostgres {
   @Before
   public void setup() {
     programService = instanceOf(ProgramService.class);
-    controller = instanceOf(AdminProgramStatusesController.class);
+    controller =
+        new AdminProgramStatusesController(
+            instanceOf(StatusService.class),
+            instanceOf(RequestChecker.class),
+            instanceOf(FormFactory.class),
+            instanceOf(ProfileUtils.class),
+            instanceOf(VersionRepository.class),
+            programService,
+            makeStatusesPageViewWithMockedProfile(),
+            instanceOf(TranslationLocales.class),
+            instanceOf(MessagesApi.class));
     repo = instanceOf(ApplicationStatusesRepository.class);
   }
 
@@ -635,5 +657,22 @@ public class AdminProgramStatusesControllerTest extends ResetPostgres {
       throws ProgramNotFoundException {
     return controller.delete(
         fakeRequestBuilder().method("POST").bodyForm(formData).build(), programId);
+  }
+
+  // The page layout reads the current admin profile to build the header, and fake requests carry
+  // no profile, so give the view a ProfileUtils that returns a mocked one.
+  private ProgramStatusesPageView makeStatusesPageViewWithMockedProfile() {
+    ProfileUtils profileUtils = mock(ProfileUtils.class);
+    when(profileUtils.currentUserProfile(any())).thenReturn(mock(CiviFormProfile.class));
+
+    LayoutDeps layoutDeps = instanceOf(LayoutDeps.class);
+
+    return new ProgramStatusesPageView(
+        new LayoutDeps(
+            layoutDeps.baseViewDeps(),
+            layoutDeps.bundledAssetsFinder(),
+            profileUtils,
+            layoutDeps.deploymentType(),
+            layoutDeps.clock()));
   }
 }

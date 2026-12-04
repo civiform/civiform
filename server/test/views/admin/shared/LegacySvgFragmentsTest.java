@@ -13,7 +13,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * every sizing-class combination the legacy j2html admin views pass to {@code Icons.svg} for it, so
  * migrated pages can reuse these fragments beyond the question pages without visual drift.
  */
-public class LegacySvgFragmentsTest {
+public final class LegacySvgFragmentsTest {
 
   private static final String DIR = "admin/shared/legacySvgFragments/";
 
@@ -63,6 +63,12 @@ public class LegacySvgFragmentsTest {
   @Test
   public void iconMarkdown() {
     ThymeleafFragmentTester.run(DIR + "iconMarkdown.thtest");
+  }
+
+  /** USWDS markdown hint on the question translations page; caller passes the sizing classes. */
+  @Test
+  public void iconMarkdownUswds() {
+    ThymeleafFragmentTester.run(DIR + "iconMarkdownUswds.thtest");
   }
 
   /** Legacy source: QuestionBank.renderFilterAndSort filter input. */
@@ -269,7 +275,7 @@ public class LegacySvgFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "iconTextSnippetSvgTextButton.thtest");
   }
 
-  /** Legacy source: ProgramCardFactory.getProgramTypeIndicator (external program). */
+  /** Program type indicator on the admin program card (external program). */
   @Test
   public void iconLabel_programTypeIndicator() {
     ThymeleafFragmentTester.run(DIR + "iconLabelProgramTypeIndicator.thtest");
@@ -329,7 +335,7 @@ public class LegacySvgFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "iconGroupSvgTextButton.thtest");
   }
 
-  /** Legacy source: ProgramCardFactory.createImageIcon placeholder. */
+  /** Image placeholder icon on the admin program card. */
   @Test
   public void iconImage_programCard() {
     ThymeleafFragmentTester.run(DIR + "iconImageProgramCard.thtest");

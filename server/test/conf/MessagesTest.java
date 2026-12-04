@@ -28,7 +28,7 @@ import org.junit.runner.RunWith;
  * `messages`, and ensures the keys are in sync with the `messages.*` files.
  */
 @RunWith(JUnitParamsRunner.class)
-public class MessagesTest {
+public final class MessagesTest {
 
   // The directory where messages files are stored.
   private static final String PREFIX_PATH = "conf/i18n/";

@@ -55,19 +55,12 @@ import views.admin.programs.ProgramFormPageView;
 import views.admin.programs.ProgramFormPageViewModel;
 import views.admin.programs.ProgramIndexPageView;
 import views.admin.programs.ProgramIndexPageViewModel;
-import views.admin.programs.ProgramIndexView;
-import views.admin.programs.ProgramMetaDataEditView;
-import views.admin.programs.ProgramNewOneView;
-import views.components.ToastMessage;
 
 /** Controller for handling methods for admins managing program definitions. */
 public final class AdminProgramController extends CiviFormController {
 
   private final ProgramService programService;
   private final QuestionService questionService;
-  private final ProgramIndexView listView;
-  private final ProgramNewOneView newOneView;
-  private final ProgramMetaDataEditView editView;
   private final ProgramFormPageView programFormPageView;
   private final ProgramIndexPageView programIndexPageView;
   private final PublicStorageClient publicStorageClient;
@@ -85,9 +78,6 @@ public final class AdminProgramController extends CiviFormController {
   public AdminProgramController(
       ProgramService programService,
       QuestionService questionService,
-      ProgramIndexView listView,
-      ProgramNewOneView newOneView,
-      ProgramMetaDataEditView editView,
       ProgramFormPageView programFormPageView,
       ProgramIndexPageView programIndexPageView,
       PublicStorageClient publicStorageClient,
@@ -105,9 +95,6 @@ public final class AdminProgramController extends CiviFormController {
     super(profileUtils, versionRepository);
     this.programService = checkNotNull(programService);
     this.questionService = checkNotNull(questionService);
-    this.listView = checkNotNull(listView);
-    this.newOneView = checkNotNull(newOneView);
-    this.editView = checkNotNull(editView);
     this.programFormPageView = checkNotNull(programFormPageView);
     this.programIndexPageView = checkNotNull(programIndexPageView);
     this.publicStorageClient = checkNotNull(publicStorageClient);
@@ -120,8 +107,7 @@ public final class AdminProgramController extends CiviFormController {
     this.accountRepository = checkNotNull(accountRepository);
     this.baseUrl = checkNotNull(configuration).getString("base_url");
 
-    // The legacy view rendered this in the default locale rather than the
-    // request locale; keep that for the migrated page.
+    // Rendered in the default locale rather than the request locale.
     this.defaultConfirmationMessage =
         messagesApi
             .preferred(ImmutableList.of(Lang.defaultLang()))
@@ -134,24 +120,13 @@ public final class AdminProgramController extends CiviFormController {
    */
   @Secure(authorizers = Authorizers.Labels.CIVIFORM_ADMIN)
   public Result index(Request request) {
-    Optional<CiviFormProfile> profileMaybe = profileUtils.optionalCurrentUserProfile(request);
     ReadOnlyQuestionService roService = questionService.getReadOnlyQuestionServiceSync();
 
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      return renderProgramIndexPage(
-          request,
-          programService.getInUseActiveAndDraftPrograms(roService),
-          roService,
-          ProgramTab.IN_USE);
-    }
-
-    return ok(
-        listView.render(
-            programService.getInUseActiveAndDraftPrograms(roService),
-            roService,
-            request,
-            ProgramTab.IN_USE,
-            profileMaybe));
+    return renderProgramIndexPage(
+        request,
+        programService.getInUseActiveAndDraftPrograms(roService),
+        roService,
+        ProgramTab.IN_USE);
   }
 
   /**
@@ -160,23 +135,11 @@ public final class AdminProgramController extends CiviFormController {
    */
   @Secure(authorizers = Authorizers.Labels.CIVIFORM_ADMIN)
   public Result indexDisabled(Request request) {
-    Optional<CiviFormProfile> profileMaybe = profileUtils.optionalCurrentUserProfile(request);
-
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      return renderProgramIndexPage(
-          request,
-          programService.getDisabledActiveAndDraftProgramsWithoutQuestionLoad(),
-          questionService.getReadOnlyQuestionServiceSync(),
-          ProgramTab.DISABLED);
-    }
-
-    return ok(
-        listView.render(
-            programService.getDisabledActiveAndDraftProgramsWithoutQuestionLoad(),
-            questionService.getReadOnlyQuestionServiceSync(),
-            request,
-            ProgramTab.DISABLED,
-            profileMaybe));
+    return renderProgramIndexPage(
+        request,
+        programService.getDisabledActiveAndDraftProgramsWithoutQuestionLoad(),
+        questionService.getReadOnlyQuestionServiceSync(),
+        ProgramTab.DISABLED);
   }
 
   private Result renderProgramIndexPage(
@@ -236,21 +199,17 @@ public final class AdminProgramController extends CiviFormController {
   /** Returns an HTML page containing a form to create a new program in the draft version. */
   @Secure(authorizers = Authorizers.Labels.CIVIFORM_ADMIN)
   public Result newOne(Request request) {
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      ProgramForm programForm = new ProgramForm();
-      // Same default as the legacy view: set here instead of in the ProgramForm
-      // constructor because an unset checkbox value is not included in the POST
-      // at all, so re-rendering after an error would re-enable the setting.
-      programForm.setNotificationPreferences(ProgramNotificationPreference.getDefaultsForForm());
+    ProgramForm programForm = new ProgramForm();
+    // Set here instead of in the ProgramForm constructor because an unset
+    // checkbox value is not included in the POST at all, so re-rendering after
+    // an error would re-enable the setting.
+    programForm.setNotificationPreferences(ProgramNotificationPreference.getDefaultsForForm());
 
-      return renderNewProgramPage(
-          request,
-          programForm,
-          /* preScreenerFormDisplayName= */ Optional.empty(),
-          /* errorMessage= */ Optional.empty());
-    }
-
-    return ok(newOneView.render(request));
+    return renderNewProgramPage(
+        request,
+        programForm,
+        /* preScreenerFormDisplayName= */ Optional.empty(),
+        /* errorMessage= */ Optional.empty());
   }
 
   /** POST endpoint for creating a new program in the draft version. */
@@ -281,16 +240,11 @@ public final class AdminProgramController extends CiviFormController {
             ImmutableMap.of(),
             programData.getProgramType());
     if (!errors.isEmpty()) {
-      if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-        return renderNewProgramPage(
-            request,
-            programData,
-            /* preScreenerFormDisplayName= */ Optional.empty(),
-            /* errorMessage= */ Optional.of(joinErrors(errors)));
-      }
-
-      ToastMessage message = ToastMessage.errorNonLocalized(joinErrors(errors));
-      return ok(newOneView.render(request, programData, message));
+      return renderNewProgramPage(
+          request,
+          programData,
+          /* preScreenerFormDisplayName= */ Optional.empty(),
+          /* errorMessage= */ Optional.of(joinErrors(errors)));
     }
 
     // If the user needs to confirm that they want to change the pre-screener form from a different
@@ -299,17 +253,11 @@ public final class AdminProgramController extends CiviFormController {
         && !programData.getConfirmedChangePreScreenerForm()) {
       Optional<ProgramDefinition> maybePreScreenerForm = programService.getPreScreenerForm();
       if (maybePreScreenerForm.isPresent()) {
-        if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-          return renderNewProgramPage(
-              request,
-              programData,
-              Optional.of(maybePreScreenerForm.get().localizedName().getDefault()),
-              /* errorMessage= */ Optional.empty());
-        }
-
-        return ok(
-            newOneView.renderChangePreScreenerConfirmation(
-                request, programData, maybePreScreenerForm.get().localizedName().getDefault()));
+        return renderNewProgramPage(
+            request,
+            programData,
+            Optional.of(maybePreScreenerForm.get().localizedName().getDefault()),
+            /* errorMessage= */ Optional.empty());
       }
     }
 
@@ -341,16 +289,11 @@ public final class AdminProgramController extends CiviFormController {
     // There shouldn't be any errors since we already validated the program, but check for errors
     // again just in case.
     if (result.isError()) {
-      if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-        return renderNewProgramPage(
-            request,
-            programData,
-            /* preScreenerFormDisplayName= */ Optional.empty(),
-            /* errorMessage= */ Optional.of(joinErrors(result.getErrors())));
-      }
-
-      ToastMessage message = ToastMessage.errorNonLocalized(joinErrors(result.getErrors()));
-      return ok(newOneView.render(request, programData, message));
+      return renderNewProgramPage(
+          request,
+          programData,
+          /* preScreenerFormDisplayName= */ Optional.empty(),
+          /* errorMessage= */ Optional.of(joinErrors(result.getErrors())));
     }
 
     return getSaveProgramDetailsRedirect(result.getResult().id(), ProgramEditStatus.CREATION);
@@ -366,17 +309,13 @@ public final class AdminProgramController extends CiviFormController {
     ProgramDefinition program = programService.getFullProgramDefinition(id);
     requestChecker.throwIfProgramNotDraft(id);
 
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      return renderEditProgramPage(
-          request,
-          program,
-          ProgramEditStatus.getStatusFromString(editStatus),
-          /* programForm= */ Optional.empty(),
-          /* preScreenerFormDisplayName= */ Optional.empty(),
-          /* errorMessage= */ Optional.empty());
-    }
-
-    return ok(editView.render(request, program, ProgramEditStatus.getStatusFromString(editStatus)));
+    return renderEditProgramPage(
+        request,
+        program,
+        ProgramEditStatus.getStatusFromString(editStatus),
+        /* programForm= */ Optional.empty(),
+        /* preScreenerFormDisplayName= */ Optional.empty(),
+        /* errorMessage= */ Optional.empty());
   }
 
   /** POST endpoint for publishing all programs in the draft version. */
@@ -465,19 +404,13 @@ public final class AdminProgramController extends CiviFormController {
             applicationSteps,
             programData.getProgramType());
     if (!validationErrors.isEmpty()) {
-      if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-        return renderEditProgramPage(
-            request,
-            programDefinition,
-            programEditStatus,
-            Optional.of(programData),
-            /* preScreenerFormDisplayName= */ Optional.empty(),
-            /* errorMessage= */ Optional.of(joinErrors(validationErrors)));
-      }
-
-      ToastMessage message = ToastMessage.errorNonLocalized(joinErrors(validationErrors));
-      return ok(
-          editView.render(request, programDefinition, programEditStatus, programData, message));
+      return renderEditProgramPage(
+          request,
+          programDefinition,
+          programEditStatus,
+          Optional.of(programData),
+          /* preScreenerFormDisplayName= */ Optional.empty(),
+          /* errorMessage= */ Optional.of(joinErrors(validationErrors)));
     }
 
     // If the user needs to confirm that they want to change the pre-screener form from a different
@@ -487,23 +420,13 @@ public final class AdminProgramController extends CiviFormController {
       Optional<ProgramDefinition> maybePreScreenerForm = programService.getPreScreenerForm();
       if (maybePreScreenerForm.isPresent()
           && !maybePreScreenerForm.get().adminName().equals(programDefinition.adminName())) {
-        if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-          return renderEditProgramPage(
-              request,
-              programDefinition,
-              programEditStatus,
-              Optional.of(programData),
-              Optional.of(maybePreScreenerForm.get().localizedName().getDefault()),
-              /* errorMessage= */ Optional.empty());
-        }
-
-        return ok(
-            editView.renderChangePreScreenerConfirmation(
-                request,
-                programDefinition,
-                programEditStatus,
-                programData,
-                maybePreScreenerForm.get().localizedName().getDefault()));
+        return renderEditProgramPage(
+            request,
+            programDefinition,
+            programEditStatus,
+            Optional.of(programData),
+            Optional.of(maybePreScreenerForm.get().localizedName().getDefault()),
+            /* errorMessage= */ Optional.empty());
       }
     }
 
@@ -535,7 +458,7 @@ public final class AdminProgramController extends CiviFormController {
     return getSaveProgramDetailsRedirect(programId, programEditStatus);
   }
 
-  /** Renders the Thymeleaf new-program page (happy path and failed-create re-renders). */
+  /** Renders the new-program page (happy path and failed-create re-renders). */
   private Result renderNewProgramPage(
       Request request,
       ProgramForm programForm,
@@ -554,7 +477,7 @@ public final class AdminProgramController extends CiviFormController {
     return ok(programFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
-  /** Renders the Thymeleaf edit-program page (happy path and failed-update re-renders). */
+  /** Renders the edit-program page (happy path and failed-update re-renders). */
   private Result renderEditProgramPage(
       Request request,
       ProgramDefinition program,

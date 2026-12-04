@@ -16,7 +16,7 @@ import repository.ResetPostgres;
 import services.program.ProgramDefinition;
 import support.ProgramBuilder;
 
-public class CiviFormProfileTest extends ResetPostgres {
+public final class CiviFormProfileTest extends ResetPostgres {
 
   private ProfileFactory profileFactory;
   private ProfileTestFactory profileTestFactory;

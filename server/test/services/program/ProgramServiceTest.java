@@ -71,9 +71,10 @@ import services.question.types.QuestionDefinition;
 import services.question.types.TextQuestionDefinition;
 import services.settings.SettingsManifest;
 import support.ProgramBuilder;
+import support.SqlStatementCounter.SqlCounts;
 
 @RunWith(JUnitParamsRunner.class)
-public class ProgramServiceTest extends ResetPostgres {
+public final class ProgramServiceTest extends ResetPostgres {
 
   private QuestionDefinition addressQuestion;
   private QuestionDefinition secondaryAddressQuestion;
@@ -2154,6 +2155,32 @@ public class ProgramServiceTest extends ResetPostgres {
             .getQuestionDefinition();
     assertThat(foundQuestion).isInstanceOf(NameQuestionDefinition.class);
     assertThat(found.getQuestionIdsInProgram()).isEqualTo(cachedProgram.getQuestionIdsInProgram());
+  }
+
+  @Test
+  public void getFullProgramDefinitionAsync_cacheHit_doesNotQueryDatabase() {
+    QuestionDefinition question = nameQuestion;
+    ProgramModel program =
+        ProgramBuilder.newActiveProgram()
+            .withBlock()
+            .withRequiredQuestionDefinition(question)
+            .build();
+
+    // Prime the full-program-definition cache.
+    ProgramDefinition initial =
+        ps.getFullProgramDefinitionAsync(program.id).toCompletableFuture().join();
+    assertThat(programDefCache.get(String.valueOf(program.id))).isPresent();
+
+    // Subsequent cache hits should not execute any SQL queries (neither getDraftVersion nor
+    // lookupProgramSync / syncProgramAssociations).
+    sqlStatementsSinceLastCount();
+    ProgramDefinition fromIdCache =
+        ps.getFullProgramDefinitionAsync(program.id).toCompletableFuture().join();
+    ProgramDefinition fromModelCache =
+        ps.getFullProgramDefinition(program).toCompletableFuture().join();
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+    assertThat(fromIdCache).isEqualTo(initial);
+    assertThat(fromModelCache).isEqualTo(initial);
   }
 
   @Test

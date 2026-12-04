@@ -26,7 +26,7 @@ import play.mvc.Result;
 import repository.AccountRepository;
 import services.settings.SettingsManifest;
 
-public class LogoutAllSessionsControllerTest extends WithMockedProfiles {
+public final class LogoutAllSessionsControllerTest extends WithMockedProfiles {
   private LogoutAllSessionsController controller;
   private CiviFormProfile testProfile;
   private ProfileUtils profileUtils;

@@ -31,7 +31,7 @@ import services.question.types.EnumeratorQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 import services.question.types.QuestionType;
 
-public class QuestionJsonSamplerTest extends ResetPostgres {
+public final class QuestionJsonSamplerTest extends ResetPostgres {
 
   private QuestionJsonSampler.Factory questionJsonSamplerFactory;
 

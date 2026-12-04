@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.io.ObjectStreamClass;
 import org.junit.Test;
 
-public class CiviFormProfileDataTest {
+public final class CiviFormProfileDataTest {
   @Test
   // Ensure that the serialVersionUID does not change. If it changes, then existing profiles cannot
   // be read and guest sessions will be lost.

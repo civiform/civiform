@@ -6,7 +6,7 @@ import com.google.common.collect.ImmutableList;
 import org.junit.Test;
 import services.applicant.question.Scalar;
 
-public class PredicateDefinitionTest {
+public final class PredicateDefinitionTest {
 
   @Test
   public void toDisplayString() {

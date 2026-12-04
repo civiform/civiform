@@ -1,7 +1,9 @@
 import {default as uswdsFileInput} from '@uswds/uswds/js/usa-file-input'
-import {hideError, showError} from '@/file_upload_util'
+import {hideError, isFileTooLarge, showError} from '@/file_upload_util'
 
 const FILE_INPUT_ID = 'question-image-input'
+const FILE_TOO_LARGE_MESSAGE_ATTR = 'data-file-too-large-message'
+const UPLOAD_ERRORS_ID = 'question-image-file-input-errors'
 const ALT_INPUT_ID = 'questionImageDescription'
 const ALT_ERROR_ID = 'error-message-questionImageDescription'
 const DELETE_BUTTON_ID = 'delete-question-image-button'
@@ -23,6 +25,47 @@ export function init() {
   const existingAlert = document.getElementById(EXISTING_ALERT_ID)
   const formGroup = altInput.closest('.usa-form-group')
   const form = altInput.closest('form')
+  let errorAnnouncementTimerId: number | null = null
+
+  const clearUploadError = () => {
+    if (errorAnnouncementTimerId !== null) {
+      window.clearTimeout(errorAnnouncementTimerId)
+      errorAnnouncementTimerId = null
+    }
+    const uploadErrors = document.getElementById(UPLOAD_ERRORS_ID)
+    if (uploadErrors) {
+      uploadErrors.replaceChildren()
+    }
+  }
+
+  const showUploadError = (message: string) => {
+    const uploadErrors = document.getElementById(UPLOAD_ERRORS_ID)
+    if (!uploadErrors) return
+
+    if (errorAnnouncementTimerId !== null) {
+      window.clearTimeout(errorAnnouncementTimerId)
+      errorAnnouncementTimerId = null
+    }
+
+    const renderError = () => {
+      const errorDiv = document.createElement('div')
+      errorDiv.className = 'text-red-600 text-base py-2'
+      errorDiv.textContent = message
+      uploadErrors.replaceChildren(errorDiv)
+    }
+
+    if (uploadErrors.textContent?.trim()) {
+      // Clear first and re-insert after a short delay so screen readers
+      // re-announce the live region when a second oversized file is selected.
+      uploadErrors.replaceChildren()
+      errorAnnouncementTimerId = window.setTimeout(() => {
+        errorAnnouncementTimerId = null
+        renderError()
+      }, 50)
+    } else {
+      renderError()
+    }
+  }
 
   // Combines dropzone lock/unlock, required state, visual USWDS error toggle, and preview sync
   const syncAndValidate = (): boolean => {
@@ -85,6 +128,8 @@ export function init() {
       }
     }
     fileInput.setAttribute('aria-label', 'Drag file here or choose from folder')
+    fileInput.removeAttribute('aria-invalid')
+    clearUploadError()
 
     syncAndValidate()
   }
@@ -98,6 +143,33 @@ export function init() {
       altInput.focus()
     }
   })
+
+  // Checks the size in the capture phase, before USWDS builds a preview or htmx sends the
+  // upload, so an oversized file is never shown as selected and never uploaded. The error
+  // goes in the element the server's errors replace, so the next upload response clears it.
+  document.body.addEventListener(
+    'change',
+    (event) => {
+      const input = event.target as HTMLInputElement
+      if (input.id !== FILE_INPUT_ID) {
+        return
+      }
+      if (!isFileTooLarge(input)) {
+        input.removeAttribute('aria-invalid')
+        if (errorAnnouncementTimerId !== null) {
+          window.clearTimeout(errorAnnouncementTimerId)
+          errorAnnouncementTimerId = null
+        }
+        return
+      }
+      event.stopImmediatePropagation()
+      input.value = ''
+      input.setAttribute('aria-invalid', 'true')
+      showUploadError(input.getAttribute(FILE_TOO_LARGE_MESSAGE_ATTR) ?? '')
+      syncAndValidate()
+    },
+    {capture: true},
+  )
 
   document.body.addEventListener('htmx:afterRequest', (event) => {
     const target = event.detail.elt

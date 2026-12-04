@@ -39,7 +39,7 @@ import services.question.types.TextQuestionDefinition;
 import support.ProgramBuilder;
 import views.admin.programs.ProgramBlocksView;
 
-public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
+public final class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
 
   private AdminProgramBlockQuestionsController controller;
   private ProgramService programService;

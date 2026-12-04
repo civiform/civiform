@@ -67,10 +67,9 @@ import services.statuses.StatusService;
 import support.ProgramBuilder;
 import views.admin.programs.ProgramApplicationListPageView;
 import views.admin.programs.ProgramApplicationPageView;
-import views.admin.programs.ProgramApplicationTableView;
-import views.admin.programs.ProgramApplicationView;
+import views.shared.LayoutDeps;
 
-public class AdminApplicationControllerTest extends ResetPostgres {
+public final class AdminApplicationControllerTest extends ResetPostgres {
   private static final String UNSET_STATUS_TEXT = "";
   private static final StatusDefinitions.Status APPROVED_STATUS =
       StatusDefinitions.Status.builder()
@@ -957,6 +956,18 @@ public class AdminApplicationControllerTest extends ResetPostgres {
             instanceOf(AccountRepository.class));
     ProfileUtils profileUtilsNoOpTester =
         new ProfileUtilsNoOpTester(instanceOf(SessionStore.class), profileFactory, profileTester);
+
+    // The page views read the current profile for the admin header, so they need the no-op
+    // ProfileUtils too.
+    LayoutDeps defaultLayoutDeps = instanceOf(LayoutDeps.class);
+    LayoutDeps layoutDeps =
+        new LayoutDeps(
+            defaultLayoutDeps.baseViewDeps(),
+            defaultLayoutDeps.bundledAssetsFinder(),
+            profileUtilsNoOpTester,
+            defaultLayoutDeps.deploymentType(),
+            defaultLayoutDeps.clock());
+
     return new AdminApplicationController(
         instanceOf(ProgramRepository.class),
         instanceOf(ProgramService.class),
@@ -965,8 +976,7 @@ public class AdminApplicationControllerTest extends ResetPostgres {
         instanceOf(FormFactory.class),
         instanceOf(JsonExporterService.class),
         instanceOf(PdfExporterService.class),
-        instanceOf(ProgramApplicationView.class),
-        instanceOf(ProgramApplicationPageView.class),
+        new ProgramApplicationPageView(layoutDeps),
         instanceOf(ProgramAdminApplicationService.class),
         profileUtilsNoOpTester,
         instanceOf(MessagesApi.class),
@@ -974,8 +984,7 @@ public class AdminApplicationControllerTest extends ResetPostgres {
         Providers.of(LocalDateTime.now(ZoneId.systemDefault())),
         instanceOf(VersionRepository.class),
         instanceOf(StatusService.class),
-        instanceOf(ProgramApplicationTableView.class),
-        instanceOf(ProgramApplicationListPageView.class),
+        new ProgramApplicationListPageView(layoutDeps),
         instanceOf(SettingsManifest.class));
   }
 
@@ -1010,7 +1019,7 @@ public class AdminApplicationControllerTest extends ResetPostgres {
 
   // A test version of ProfileUtils that disable functionality that is hard
   // to otherwise test around.
-  static class ProfileUtilsNoOpTester extends ProfileUtils {
+  static final class ProfileUtilsNoOpTester extends ProfileUtils {
     private final ProfileTester profileTester;
 
     public ProfileUtilsNoOpTester(
@@ -1032,7 +1041,7 @@ public class AdminApplicationControllerTest extends ResetPostgres {
 
     // A test version of CiviFormProfile that disable functionality that is hard
     // to otherwise test around.
-    public static class ProfileTester extends CiviFormProfile {
+    public static final class ProfileTester extends CiviFormProfile {
       Optional<AccountModel> adminAccount;
 
       public ProfileTester(

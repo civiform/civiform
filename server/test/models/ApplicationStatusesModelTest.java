@@ -13,7 +13,7 @@ import services.LocalizedStrings;
 import services.statuses.StatusDefinitions;
 import support.ProgramBuilder;
 
-public class ApplicationStatusesModelTest extends ResetPostgres {
+public final class ApplicationStatusesModelTest extends ResetPostgres {
   private ApplicationStatusesRepository repo;
 
   @Before

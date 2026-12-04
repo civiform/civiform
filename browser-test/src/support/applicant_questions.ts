@@ -158,13 +158,36 @@ export class ApplicantQuestions {
       buffer: bufferForApplicantFileUpload(text, fileName),
     })
     await waitForHtmxReady(this.page)
+    await this.waitBetweenFileUploads()
+  }
+
+  private async waitBetweenFileUploads() {
+    // Uploads in quick succession fail against AWS in the probers, so space them out.
+    // There is no page state to wait on here, only time. See #13179.
+
+    // eslint-disable-next-line playwright/no-wait-for-timeout
     await this.page.waitForTimeout(1000)
   }
 
   async answerFileUploadQuestionFromAssets(fileName: string) {
     await this.page.setInputFiles('input[type=file]', 'src/assets/' + fileName)
     await waitForHtmxReady(this.page)
-    await this.page.waitForTimeout(1000)
+    await this.waitBetweenFileUploads()
+  }
+
+  /**
+   * Uploads a PDF-named file whose contents are plain text, which the server rejects because the
+   * contents don't match the file type.
+   */
+  async answerFileUploadQuestionWithMismatchedContent(
+    fileName = 'not-really-a-pdf.pdf',
+  ) {
+    await this.page.setInputFiles('input[type=file]', {
+      name: fileName,
+      mimeType: 'application/pdf',
+      buffer: Buffer.from('This is plain text, not a PDF.'),
+    })
+    await waitForHtmxReady(this.page)
   }
 
   /** Creates a file with the given size in MB and uploads it to the file upload question. */
@@ -177,7 +200,8 @@ export class ApplicantQuestions {
     )
     await this.page.setInputFiles('input[type=file]', filePath)
     unlinkSync(filePath)
-    await waitForHtmxReady(this.page)
+    // Sending a file this large can take longer than the default wait on a slow runner.
+    await waitForHtmxReady(this.page, 30_000)
   }
 
   async answerIdQuestion(id: string, index = 0) {

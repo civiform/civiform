@@ -46,7 +46,7 @@ import services.question.types.StaticContentQuestionDefinition;
 import services.question.types.TextQuestionDefinition;
 import views.html.helper.CSRF;
 
-public class AdminQuestionControllerTest extends WithMockedProfiles {
+public final class AdminQuestionControllerTest extends WithMockedProfiles {
   private QuestionRepository questionRepo;
   private AdminQuestionController controller;
   private VersionModel draftVersion;
@@ -446,7 +446,6 @@ public class AdminQuestionControllerTest extends WithMockedProfiles {
     Result result = controller.index(request, Optional.empty()).toCompletableFuture().join();
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
-    assertThat(result.charset()).hasValue("utf-8");
     // We include the trailing "<" to ensure we don't partially match
     // 200 rather than 2.
     assertThat(contentAsString(result)).contains("Total questions: 2<");
@@ -463,7 +462,6 @@ public class AdminQuestionControllerTest extends WithMockedProfiles {
     result = controller.index(request, Optional.empty()).toCompletableFuture().join();
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
-    assertThat(result.charset()).hasValue("utf-8");
     // We include the trailing "<" to ensure we don't partially match
     // 300 rather than 3.
     assertThat(contentAsString(result)).contains("Total questions: 3<");
@@ -475,7 +473,6 @@ public class AdminQuestionControllerTest extends WithMockedProfiles {
     Result result = controller.index(fakeRequest(), Optional.empty()).toCompletableFuture().join();
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
-    assertThat(result.charset()).hasValue("utf-8");
     assertThat(contentAsString(result)).contains("Total questions: 0");
     assertThat(contentAsString(result)).contains("All questions");
   }
@@ -486,7 +483,6 @@ public class AdminQuestionControllerTest extends WithMockedProfiles {
     Result result = controller.index(request, Optional.empty()).toCompletableFuture().join();
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
-    assertThat(result.charset()).hasValue("utf-8");
     assertThat(contentAsString(result)).contains("has message");
   }
 

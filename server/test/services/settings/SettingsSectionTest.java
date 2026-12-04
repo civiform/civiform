@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.google.common.collect.ImmutableList;
 import org.junit.Test;
 
-public class SettingsSectionTest {
+public final class SettingsSectionTest {
 
   @Test
   public void shouldDisplay() {

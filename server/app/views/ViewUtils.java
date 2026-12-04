@@ -1,64 +1,35 @@
 package views;
 
-import static com.google.common.base.Preconditions.checkNotNull;
 import static j2html.TagCreator.a;
 import static j2html.TagCreator.button;
 import static j2html.TagCreator.div;
-import static j2html.TagCreator.fieldset;
 import static j2html.TagCreator.h2;
-import static j2html.TagCreator.img;
-import static j2html.TagCreator.input;
-import static j2html.TagCreator.label;
 import static j2html.TagCreator.li;
 import static j2html.TagCreator.link;
-import static j2html.TagCreator.option;
 import static j2html.TagCreator.p;
 import static j2html.TagCreator.rawHtml;
-import static j2html.TagCreator.select;
 import static j2html.TagCreator.span;
 import static j2html.TagCreator.ul;
 
 import com.google.common.base.Joiner;
 import com.google.common.collect.Lists;
-import controllers.AssetsFinder;
 import j2html.tags.ContainerTag;
 import j2html.tags.specialized.ATag;
 import j2html.tags.specialized.ButtonTag;
 import j2html.tags.specialized.DivTag;
-import j2html.tags.specialized.FieldsetTag;
-import j2html.tags.specialized.ImgTag;
-import j2html.tags.specialized.LabelTag;
 import j2html.tags.specialized.PTag;
 import j2html.tags.specialized.SpanTag;
-import java.time.Instant;
 import java.util.Locale;
 import java.util.Optional;
-import javax.inject.Inject;
-import play.i18n.Messages;
-import services.DateConverter;
-import services.MessageKey;
 import services.question.types.QuestionDefinition;
 import views.components.ButtonStyles;
 import views.components.Icons;
 import views.components.LinkElement;
 import views.style.BaseStyles;
-import views.style.ReferenceClasses;
-import views.style.StyleUtils;
 
-/** Utility class for accessing stateful view dependencies. */
+/** Static helpers for building j2html view components. */
 public final class ViewUtils {
-  private final AssetsFinder assetsFinder;
-  private final DateConverter dateConverter;
-
-  @Inject
-  ViewUtils(AssetsFinder assetsFinder, DateConverter dateConverter) {
-    this.assetsFinder = checkNotNull(assetsFinder);
-    this.dateConverter = checkNotNull(dateConverter);
-  }
-
-  public ImgTag makeLocalImageTag(String filename) {
-    return img().withSrc(assetsFinder.path("Images/" + filename + ".png"));
-  }
+  private ViewUtils() {}
 
   public static ButtonTag makeSvgTextButton(String buttonText, Icons icon) {
     return button()
@@ -178,33 +149,6 @@ public final class ViewUtils {
             span(badgeText).withClass("mr-1"));
   }
 
-  /**
-   * Renders "Edited on YYYY/MM/DD" text for given instant. Provides responsive text that shows only
-   * date on narrow screens and both date and time on wider screens.
-   *
-   * @param prefix Text to use before the rendered date. Examples: "Edited on " or "Published on ".
-   * @param time Time to render. If time is missing then "unkown" will be rendered.
-   * @return Tag containing rendered time.
-   */
-  public PTag renderEditOnText(String prefix, Optional<Instant> time) {
-    String formattedUpdateTime =
-        time.map(dateConverter::renderDateTimeHumanReadable).orElse("unknown");
-    String formattedUpdateDate = time.map(dateConverter::renderDate).orElse("unknown");
-    return p().with(
-            span(prefix),
-            span(formattedUpdateTime)
-                .withClasses(
-                    ReferenceClasses.BT_DATE,
-                    "font-semibold",
-                    "hidden",
-                    StyleUtils.responsiveLarge("inline")),
-            span(formattedUpdateDate)
-                .withClasses(
-                    ReferenceClasses.BT_DATE,
-                    "font-semibold",
-                    StyleUtils.responsiveLarge("hidden")));
-  }
-
   public static SpanTag requiredQuestionIndicator() {
     return requiredQuestionIndicator(/* isVisible= */ true);
   }
@@ -213,54 +157,6 @@ public final class ViewUtils {
     return span(rawHtml("&nbsp;*"))
         .withClasses("usa-hint--required", isVisible ? "" : "hidden")
         .attr("aria-hidden", true);
-  }
-
-  /**
-   * Creates a toggle. This is the j2html counterpart of the {@code shared/ToggleFragment.html}
-   * Thymeleaf fragment, emitting the same CSS-only {@code .cf-toggle} markup so the two render
-   * identically. It is a real {@code <input type="checkbox" role="switch">} paired with a hidden
-   * companion field, so no JavaScript is needed to drive its on/off styling.
-   *
-   * @param fieldName The name of the checkbox and its hidden companion field, for binding to the
-   *     form this toggle is a part of.
-   * @param enabled When true, the toggle renders initially as on.
-   * @param idPrefix Optional text to use to set IDs. These will be <id>-toggle for the label and
-   *     <id>-toggle-input for the checkbox.
-   * @param text Optional text label to include with the toggle.
-   * @return DivTag containing the toggle.
-   */
-  public static DivTag makeToggleButton(
-      String fieldName,
-      boolean enabled,
-      boolean hidden,
-      Optional<String> idPrefix,
-      Optional<String> text) {
-    boolean idPresent = idPrefix.isPresent();
-    String labelId = idPrefix.map((v) -> v + "-toggle").orElse("");
-    String inputId = idPrefix.map((v) -> v + "-toggle-input").orElse("");
-
-    LabelTag toggleLabel =
-        label()
-            .withClass("cf-toggle__label")
-            .withCondId(idPresent, labelId)
-            .with(
-                input()
-                    .withType("checkbox")
-                    .attr("role", "switch")
-                    .withClass("cf-toggle__input")
-                    .withName(fieldName)
-                    .withValue("true")
-                    .withCondChecked(enabled)
-                    .withCondId(idPresent, inputId),
-                // The hidden companion field MUST come after the checkbox. When the box is
-                // unchecked it does not POST, so only `false` is submitted from this field. When it
-                // is checked both `true` and `false` POST, and Play's form binding takes the first
-                // value. See shared/ToggleFragment.html.
-                input().withType("hidden").withName(fieldName).withValue("false"),
-                span().withClass("cf-toggle__track").attr("aria-hidden", "true"));
-    text.ifPresent((t) -> toggleLabel.with(span(t)));
-
-    return div().withClasses("cf-toggle", "mt-2").withCondHidden(hidden).with(toggleLabel);
   }
 
   /**
@@ -410,286 +306,5 @@ public final class ViewUtils {
             .with(modalContent);
 
     return linkDiv;
-  }
-
-  /**
-   * Creates a USWDS Memorable Date component. This is to be used in place of a date picker anytime
-   * that the date is well-defined, such as a date of birth.
-   * https://designsystem.digital.gov/components/memorable-date/
-   *
-   * @param hideDateComponent Whether the date picker should be hidden
-   * @param dayValue The default value which should appear in the "Day" input field
-   * @param monthValue The default option which should be selected in the "Month" dropdown
-   * @param yearValue The default value which should appear in the "Year" input field
-   * @param idPrefix The prefix for the input field ids. Resulting ids will be in the format
-   *     <idPrefix>-day, <idPrefix>-month, <idPrefix>-year
-   * @param dayInputName The name attribute associated with the "Day" input field
-   * @param monthInputName The name attribute associated with the "Month" input field
-   * @param yearInputName The name attribute associated with the "Year" input field
-   * @param showError Whether an error message should appear
-   * @param showRequired Whether required indicators should appear
-   * @return ContainerTag
-   */
-  public static FieldsetTag makeMemorableDate(
-      boolean hideDateComponent,
-      String dayValue,
-      String monthValue,
-      String yearValue,
-      String idPrefix,
-      String dayInputName,
-      String monthInputName,
-      String yearInputName,
-      boolean showError,
-      boolean showRequired,
-      Optional<Messages> optionalMessages) {
-    FieldsetTag dateFieldset =
-        fieldset()
-            .withId(idPrefix + "-fieldset")
-            .withClass("usa-fieldset")
-            .withCondHidden(hideDateComponent)
-            .with(
-                div()
-                    .condWith(
-                        showError,
-                        span(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.ERROR_INCOMPLETE_DATE.getKeyName())
-                                : "Error: Please enter month, day, and year."))
-                    .withClasses("text-red-600 text-xs")
-                    .withId("memorable_date_error"),
-                div()
-                    .withClass("usa-memorable-date")
-                    .with(
-                        getMonthSelectFormGroup(
-                            monthValue,
-                            monthInputName,
-                            idPrefix,
-                            showError && monthValue.isEmpty(),
-                            showRequired,
-                            optionalMessages),
-                        getDayFormGroup(
-                            dayValue,
-                            dayInputName,
-                            idPrefix,
-                            showError && dayValue.isEmpty(),
-                            showRequired,
-                            optionalMessages),
-                        getYearFormGroup(
-                            yearValue,
-                            yearInputName,
-                            idPrefix,
-                            showError && yearValue.isEmpty(),
-                            showRequired,
-                            optionalMessages)));
-    return dateFieldset;
-  }
-
-  /* Helper function for the Memorable Date */
-  private static DivTag getDayFormGroup(
-      String dayValue,
-      String dayInputName,
-      String idPrefix,
-      boolean hasError,
-      boolean showRequired,
-      Optional<Messages> optionalMessages) {
-    return div()
-        .withClass("usa-form-group usa-form-group--day")
-        .with(
-            label(
-                    optionalMessages.isPresent()
-                        ? optionalMessages.get().at(MessageKey.DAY_LABEL.getKeyName())
-                        : "Day")
-                .withClass("usa-label")
-                .withFor(idPrefix + "-day")
-                .with(requiredQuestionIndicator(showRequired)),
-            input()
-                .withClass("usa-input")
-                .withCondClass(hasError, "usa-input--error mt-2.5")
-                .withId(idPrefix + "-day")
-                .withName(dayInputName)
-                .attr("aria-describedby", "mdHint")
-                .attr("inputmode", "numeric")
-                .withMaxlength("2")
-                .withPattern("[0-9]*")
-                .withValue(dayValue));
-  }
-
-  /* Helper function for the Memorable Date */
-  private static DivTag getYearFormGroup(
-      String yearValue,
-      String yearInputName,
-      String idPrefix,
-      boolean hasError,
-      boolean showRequired,
-      Optional<Messages> optionalMessages) {
-    return div()
-        .withClass("usa-form-group usa-form-group--year")
-        .with(
-            label(
-                    optionalMessages.isPresent()
-                        ? optionalMessages.get().at(MessageKey.YEAR_LABEL.getKeyName())
-                        : "Year")
-                .withClass("usa-label")
-                .withFor(idPrefix + "-year")
-                .with(requiredQuestionIndicator(showRequired)),
-            input()
-                .withClass("usa-input")
-                .withCondClass(hasError, "usa-input--error mt-2.5")
-                .withId(idPrefix + "-year")
-                .withName(yearInputName)
-                .attr("aria-describedby", "mdHint")
-                .attr("minlength", "4")
-                .attr("inputmode", "numeric")
-                .withMaxlength("4")
-                .withPattern("[0-9]*")
-                .withValue(yearValue));
-  }
-
-  /* Helper function for the Memorable Date */
-  private static DivTag getMonthSelectFormGroup(
-      String monthValue,
-      String monthInputName,
-      String idPrefix,
-      boolean hasError,
-      boolean showRequired,
-      Optional<Messages> optionalMessages) {
-    return div()
-        .withClass("usa-form-group usa-form-group--month usa-form-group--select")
-        .with(
-            label(
-                    optionalMessages.isPresent()
-                        ? optionalMessages.get().at(MessageKey.MONTH_LABEL.getKeyName())
-                        : "Month")
-                .withClass("usa-label")
-                .withFor(idPrefix + "-month")
-                .with(requiredQuestionIndicator(showRequired)),
-            select()
-                .withClass("usa-select")
-                .withCondClass(hasError, "usa-input--error mt-2.5 py-1")
-                .withId(idPrefix + "-month")
-                .withName(monthInputName)
-                .attr("aria-describedby", "mdHint")
-                .with(
-                    option()
-                        .withValue("")
-                        .withText(
-                            "- "
-                                + (optionalMessages.isPresent()
-                                    ? optionalMessages
-                                        .get()
-                                        .at(MessageKey.MEMORABLE_DATE_PLACEHOLDER.getKeyName())
-                                    : "Select")
-                                + " -")
-                        .withCondSelected(monthValue.equals("")),
-                    option()
-                        .withValue("1")
-                        .withText(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.OPTION_MEMORABLE_DATE_JANUARY.getKeyName())
-                                : "01 - January")
-                        .withCondSelected(monthValue.equals("1")),
-                    option()
-                        .withValue("2")
-                        .withText(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.OPTION_MEMORABLE_DATE_FEBRUARY.getKeyName())
-                                : "02 - February")
-                        .withCondSelected(monthValue.equals("2")),
-                    option()
-                        .withValue("3")
-                        .withText(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.OPTION_MEMORABLE_DATE_MARCH.getKeyName())
-                                : "03 - March")
-                        .withCondSelected(monthValue.equals("3")),
-                    option()
-                        .withValue("4")
-                        .withText(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.OPTION_MEMORABLE_DATE_APRIL.getKeyName())
-                                : "04 - April")
-                        .withCondSelected(monthValue.equals("4")),
-                    option()
-                        .withValue("5")
-                        .withText(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.OPTION_MEMORABLE_DATE_MAY.getKeyName())
-                                : "05 - May")
-                        .withCondSelected(monthValue.equals("5")),
-                    option()
-                        .withValue("6")
-                        .withText(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.OPTION_MEMORABLE_DATE_JUNE.getKeyName())
-                                : "06 - June")
-                        .withCondSelected(monthValue.equals("6")),
-                    option()
-                        .withValue("7")
-                        .withText(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.OPTION_MEMORABLE_DATE_JULY.getKeyName())
-                                : "07 - July")
-                        .withCondSelected(monthValue.equals("7")),
-                    option()
-                        .withValue("8")
-                        .withText(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.OPTION_MEMORABLE_DATE_AUGUST.getKeyName())
-                                : "08 - August")
-                        .withCondSelected(monthValue.equals("8")),
-                    option()
-                        .withValue("9")
-                        .withText(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.OPTION_MEMORABLE_DATE_SEPTEMBER.getKeyName())
-                                : "09 - September")
-                        .withCondSelected(monthValue.equals("9")),
-                    option()
-                        .withValue("10")
-                        .withText(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.OPTION_MEMORABLE_DATE_OCTOBER.getKeyName())
-                                : "10 - October")
-                        .withCondSelected(monthValue.equals("10")),
-                    option()
-                        .withValue("11")
-                        .withText(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.OPTION_MEMORABLE_DATE_NOVEMBER.getKeyName())
-                                : "11 - November")
-                        .withCondSelected(monthValue.equals("11")),
-                    option()
-                        .withValue("12")
-                        .withText(
-                            optionalMessages.isPresent()
-                                ? optionalMessages
-                                    .get()
-                                    .at(MessageKey.OPTION_MEMORABLE_DATE_DECEMBER.getKeyName())
-                                : "12 - December")
-                        .withCondSelected(monthValue.equals("12"))));
   }
 }

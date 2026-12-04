@@ -5,7 +5,7 @@ import lombok.Builder;
 import org.junit.Test;
 import org.thymeleaf.processor.IProcessor;
 
-public class ButtonElementTagModelProcessorTest extends BaseElementTagModelProcessorTest {
+public final class ButtonElementTagModelProcessorTest extends BaseElementTagModelProcessorTest {
   @Override
   protected Set<IProcessor> getTestProcessors(String prefix) {
     return Set.of(new ButtonElementTagModelProcessor(prefix));

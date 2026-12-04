@@ -6,7 +6,7 @@ import static play.mvc.Http.Status.MOVED_PERMANENTLY;
 import org.junit.Test;
 import play.mvc.Result;
 
-public class UntrailingControllerTest {
+public final class UntrailingControllerTest {
   private final UntrailingController controller = new UntrailingController();
 
   @Test

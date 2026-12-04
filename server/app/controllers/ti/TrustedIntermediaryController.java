@@ -10,6 +10,9 @@ import auth.Authorizers;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
 import com.google.common.base.Preconditions;
+import com.google.common.collect.ImmutableListMultimap;
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.ImmutableSet;
 import controllers.BadRequestException;
 import controllers.FlashKey;
 import forms.TiClientInfoForm;
@@ -28,10 +31,9 @@ import play.i18n.MessagesApi;
 import play.mvc.Http;
 import play.mvc.Result;
 import repository.AccountRepository;
+import repository.ApplicationRepository;
 import repository.SearchParameters;
 import services.DateConverter;
-import services.applicant.ApplicantPersonalInfo;
-import services.applicant.ApplicantPersonalInfo.Representation;
 import services.applicant.exception.ApplicantNotFoundException;
 import services.pagination.PaginationInfo;
 import services.program.ProgramService;
@@ -39,15 +41,12 @@ import services.settings.SettingsManifest;
 import services.ti.AddNewApplicantReturnObject;
 import services.ti.TrustedIntermediarySearchResult;
 import services.ti.TrustedIntermediaryService;
-import views.trustedintermediary.EditTiClientView;
 import views.trustedintermediary.TrustedIntermediaryAccountSettingsPageView;
 import views.trustedintermediary.TrustedIntermediaryAccountSettingsPageViewModel;
-import views.trustedintermediary.TrustedIntermediaryAccountSettingsView;
 import views.trustedintermediary.TrustedIntermediaryAddClientPageView;
 import views.trustedintermediary.TrustedIntermediaryAddClientPageViewModel;
 import views.trustedintermediary.TrustedIntermediaryClientListPageView;
 import views.trustedintermediary.TrustedIntermediaryClientListPageViewModel;
-import views.trustedintermediary.TrustedIntermediaryClientListView;
 import views.trustedintermediary.TrustedIntermediaryEditClientPageView;
 import views.trustedintermediary.TrustedIntermediaryEditClientPageViewModel;
 
@@ -58,14 +57,12 @@ import views.trustedintermediary.TrustedIntermediaryEditClientPageViewModel;
 public final class TrustedIntermediaryController {
 
   private static final int PAGE_SIZE = 10;
-  private final TrustedIntermediaryClientListView tiClientListView;
   private final ProfileUtils profileUtils;
   private final AccountRepository accountRepository;
+  private final ApplicationRepository applicationRepository;
   private final MessagesApi messagesApi;
   private final FormFactory formFactory;
   private final TrustedIntermediaryService tiService;
-  private final EditTiClientView editTiClientView;
-  private final TrustedIntermediaryAccountSettingsView tiAccountSettingsView;
   private final SettingsManifest settingsManifest;
   private final TrustedIntermediaryClientListPageView tiClientListPageView;
   private final TrustedIntermediaryAccountSettingsPageView tiAccountSettingsPageView;
@@ -78,12 +75,10 @@ public final class TrustedIntermediaryController {
   public TrustedIntermediaryController(
       ProfileUtils profileUtils,
       AccountRepository accountRepository,
+      ApplicationRepository applicationRepository,
       FormFactory formFactory,
       MessagesApi messagesApi,
-      TrustedIntermediaryClientListView trustedIntermediaryClientListView,
       TrustedIntermediaryService tiService,
-      EditTiClientView editTiClientView,
-      TrustedIntermediaryAccountSettingsView tiAccountSettingsView,
       SettingsManifest settingsManifest,
       TrustedIntermediaryClientListPageView tiClientListPageView,
       TrustedIntermediaryAccountSettingsPageView tiAccountSettingsPageView,
@@ -92,13 +87,11 @@ public final class TrustedIntermediaryController {
       ProgramService programService,
       DateConverter dateConverter) {
     this.profileUtils = Preconditions.checkNotNull(profileUtils);
-    this.tiClientListView = Preconditions.checkNotNull(trustedIntermediaryClientListView);
     this.accountRepository = Preconditions.checkNotNull(accountRepository);
+    this.applicationRepository = Preconditions.checkNotNull(applicationRepository);
     this.formFactory = Preconditions.checkNotNull(formFactory);
     this.messagesApi = Preconditions.checkNotNull(messagesApi);
     this.tiService = Preconditions.checkNotNull(tiService);
-    this.editTiClientView = Preconditions.checkNotNull(editTiClientView);
-    this.tiAccountSettingsView = Preconditions.checkNotNull(tiAccountSettingsView);
     this.settingsManifest = Preconditions.checkNotNull(settingsManifest);
     this.tiClientListPageView = Preconditions.checkNotNull(tiClientListPageView);
     this.tiAccountSettingsPageView = Preconditions.checkNotNull(tiAccountSettingsPageView);
@@ -142,37 +135,30 @@ public final class TrustedIntermediaryController {
     PaginationInfo<AccountModel> pageInfo =
         PaginationInfo.paginate(trustedIntermediarySearchResult.accounts(), PAGE_SIZE, page.get());
 
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      TrustedIntermediaryClientListPageViewModel model =
-          new TrustedIntermediaryClientListPageMapper()
-              .map(
-                  trustedIntermediaryGroup.get(),
-                  pageInfo.getPageItems(),
-                  pageInfo.getPageCount(),
-                  pageInfo.getPage(),
-                  searchParameters,
-                  settingsManifest.getBaseUrl().orElse(""),
-                  programService,
-                  dateConverter,
-                  request.flash().get(FlashKey.ERROR));
-      return ok(tiClientListPageView.render(request, model)).as(Http.MimeTypes.HTML);
-    }
+    ImmutableSet<Long> applicantIds =
+        pageInfo.getPageItems().stream()
+            .flatMap(account -> account.representativeApplicant().stream())
+            .map(applicant -> applicant.id)
+            .collect(ImmutableSet.toImmutableSet());
+    ImmutableListMultimap<Long, Long> activeProgramIdsByApplicant =
+        applicationRepository.getActiveApplicationProgramIdsByApplicant(applicantIds);
+    ImmutableMap<Long, String> programNamesById =
+        programService.getDefaultLocalizedProgramNames(activeProgramIdsByApplicant.values());
 
-    Optional<String> applicantName =
-        civiformProfile.getApplicant().join().getApplicantDisplayName();
-
-    return ok(
-        tiClientListView.render(
-            /* tiGroup= */ trustedIntermediaryGroup.get(),
-            /* personalInfo= */ ApplicantPersonalInfo.ofLoggedInUser(
-                Representation.builder().setName(applicantName).build()),
-            /* managedAccounts= */ pageInfo.getPageItems(),
-            /* totalPageCount= */ pageInfo.getPageCount(),
-            /* page= */ pageInfo.getPage(),
-            /* searchParameters= */ searchParameters,
-            /* request= */ request,
-            /* messages= */ messagesApi.preferred(request),
-            /* currentTisApplicantId= */ getTiApplicantIdFromCiviformProfile(civiformProfile)));
+    TrustedIntermediaryClientListPageViewModel model =
+        new TrustedIntermediaryClientListPageMapper()
+            .map(
+                trustedIntermediaryGroup.get(),
+                pageInfo.getPageItems(),
+                pageInfo.getPageCount(),
+                pageInfo.getPage(),
+                searchParameters,
+                settingsManifest.getBaseUrl().orElse(""),
+                activeProgramIdsByApplicant,
+                programNamesById,
+                dateConverter,
+                request.flash().get(FlashKey.ERROR));
+    return ok(tiClientListPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
   @Secure(authorizers = Authorizers.Labels.TI)
@@ -185,27 +171,13 @@ public final class TrustedIntermediaryController {
       return notFound();
     }
 
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      TrustedIntermediaryAccountSettingsPageViewModel model =
-          new TrustedIntermediaryAccountSettingsPageMapper()
-              .map(
-                  trustedIntermediaryGroup.get(),
-                  settingsManifest.getBaseUrl().orElse(""),
-                  request.flash().get(FlashKey.ERROR));
-      return ok(tiAccountSettingsPageView.render(request, model)).as(Http.MimeTypes.HTML);
-    }
-
-    Optional<String> applicantName =
-        civiformProfile.getApplicant().join().getApplicantDisplayName();
-
-    return ok(
-        tiAccountSettingsView.render(
-            /* tiGroup= */ trustedIntermediaryGroup.get(),
-            /* personalInfo= */ ApplicantPersonalInfo.ofLoggedInUser(
-                Representation.builder().setName(applicantName).build()),
-            /* request= */ request,
-            /* messages= */ messagesApi.preferred(request),
-            /* currentTisApplicantId= */ getTiApplicantIdFromCiviformProfile(civiformProfile)));
+    TrustedIntermediaryAccountSettingsPageViewModel model =
+        new TrustedIntermediaryAccountSettingsPageMapper()
+            .map(
+                trustedIntermediaryGroup.get(),
+                settingsManifest.getBaseUrl().orElse(""),
+                request.flash().get(FlashKey.ERROR));
+    return ok(tiAccountSettingsPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
   @Secure(authorizers = Authorizers.Labels.TI)
@@ -220,27 +192,11 @@ public final class TrustedIntermediaryController {
       return unauthorized();
     }
 
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      return renderAddClientPage(
-          request,
-          trustedIntermediaryGroup.get(),
-          /* submittedForm= */ Optional.empty(),
-          /* newClientApplicantId= */ Optional.empty());
-    }
-
-    Optional<String> applicantName = civiformProfile.getApplicant().join().getApplicantName();
-
-    return ok(
-        editTiClientView.render(
-            /* tiGroup= */ trustedIntermediaryGroup.get(),
-            /* personalInfo= */ ApplicantPersonalInfo.ofLoggedInUser(
-                Representation.builder().setName(applicantName).build()),
-            /* request= */ request,
-            /* messages= */ messagesApi.preferred(request),
-            /* accountIdToEdit= */ Optional.empty(),
-            /* applicantIdOfTi= */ getTiApplicantIdFromCiviformProfile(civiformProfile),
-            /* tiClientInfoForm= */ Optional.empty(),
-            /* applicantIdOfNewlyAddedClient= */ null));
+    return renderAddClientPage(
+        request,
+        trustedIntermediaryGroup.get(),
+        /* submittedForm= */ Optional.empty(),
+        /* newClientApplicantId= */ Optional.empty());
   }
 
   @Secure(authorizers = Authorizers.Labels.TI)
@@ -258,27 +214,8 @@ public final class TrustedIntermediaryController {
       return forbidden();
     }
 
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      return renderEditClientPage(
-          request,
-          trustedIntermediaryGroup.get(),
-          accountId,
-          /* submittedForm= */ Optional.empty());
-    }
-
-    String applicantName =
-        accountRepository.lookupAccount(accountId).get().getApplicantDisplayName();
-    return ok(
-        editTiClientView.render(
-            /* tiGroup= */ trustedIntermediaryGroup.get(),
-            /* personalInfo= */ ApplicantPersonalInfo.ofLoggedInUser(
-                Representation.builder().setName(applicantName).build()),
-            /* request= */ request,
-            /* messages= */ messagesApi.preferred(request),
-            /* accountIdToEdit= */ Optional.of(accountId),
-            /* applicantIdOfTi= */ getTiApplicantIdFromCiviformProfile(civiformProfile),
-            /* tiClientInfoForm= */ Optional.empty(),
-            /* applicantIdOfNewlyAddedClient= */ null));
+    return renderEditClientPage(
+        request, trustedIntermediaryGroup.get(), accountId, /* submittedForm= */ Optional.empty());
   }
 
   @Secure(authorizers = Authorizers.Labels.TI)
@@ -299,28 +236,11 @@ public final class TrustedIntermediaryController {
             messagesApi.preferred(request));
     Form<TiClientInfoForm> form = addNewApplicantReturnObject.getForm();
 
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      return renderAddClientPage(
-          request,
-          trustedIntermediaryGroup.get(),
-          Optional.of(form),
-          Optional.ofNullable(addNewApplicantReturnObject.getApplicantId()));
-    }
-
-    return ok(
-        editTiClientView.render(
-            /* tiGroup= */ trustedIntermediaryGroup.get(),
-            /* personalInfo= */ ApplicantPersonalInfo.ofLoggedInUser(
-                Representation.builder()
-                    .setName(
-                        form.value().get().getFirstName() + " " + form.value().get().getLastName())
-                    .build()),
-            /* request= */ request,
-            /* messages= */ messagesApi.preferred(request),
-            /* accountIdToEdit= */ Optional.empty(),
-            /* applicantIdOfTi= */ getTiApplicantIdFromCiviformProfile(civiformProfile),
-            /* tiClientInfoForm= */ Optional.of(form),
-            /* applicantIdOfNewlyAddedClient= */ addNewApplicantReturnObject.getApplicantId()));
+    return renderAddClientPage(
+        request,
+        trustedIntermediaryGroup.get(),
+        Optional.of(form),
+        Optional.ofNullable(addNewApplicantReturnObject.getApplicantId()));
   }
 
   @Secure(authorizers = Authorizers.Labels.TI)
@@ -337,24 +257,7 @@ public final class TrustedIntermediaryController {
         tiService.updateClientInfo(
             form, trustedIntermediaryGroup.get(), id, messagesApi.preferred(request));
 
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      return renderEditClientPage(request, trustedIntermediaryGroup.get(), id, Optional.of(form));
-    }
-
-    return ok(
-        editTiClientView.render(
-            /* tiGroup= */ trustedIntermediaryGroup.get(),
-            /* personalInfo= */ ApplicantPersonalInfo.ofLoggedInUser(
-                Representation.builder()
-                    .setName(
-                        form.value().get().getFirstName() + " " + form.value().get().getLastName())
-                    .build()),
-            /* request= */ request,
-            /* messages= */ messagesApi.preferred(request),
-            /* accountIdToEdit= */ Optional.of(id),
-            /* applicantIdOfTi= */ getTiApplicantIdFromCiviformProfile(civiformProfile),
-            /* tiClientInfoForm= */ Optional.of(form),
-            /* applicantIdOfNewlyAddedClient= */ null));
+    return renderEditClientPage(request, trustedIntermediaryGroup.get(), id, Optional.of(form));
   }
 
   /** Renders the Thymeleaf add client page, on first show and after a submission. */
@@ -383,7 +286,6 @@ public final class TrustedIntermediaryController {
       TrustedIntermediaryGroupModel tiGroup,
       Long accountId,
       Optional<Form<TiClientInfoForm>> submittedForm) {
-    // The legacy view looked the account up the same way.
     AccountModel account = accountRepository.lookupAccount(accountId).get();
 
     TrustedIntermediaryEditClientPageViewModel model =
@@ -398,9 +300,5 @@ public final class TrustedIntermediaryController {
                 messagesApi.preferred(request));
 
     return ok(tiEditClientPageView.render(request, model)).as(Http.MimeTypes.HTML);
-  }
-
-  private Long getTiApplicantIdFromCiviformProfile(CiviFormProfile civiformProfile) {
-    return civiformProfile.getApplicant().toCompletableFuture().join().id;
   }
 }

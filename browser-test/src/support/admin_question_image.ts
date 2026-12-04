@@ -26,9 +26,7 @@ export class AdminQuestionImage {
   }
 
   getExistingAlert() {
-    return this.page
-      .getByRole('alert')
-      .filter({hasText: 'A file is currently uploaded for this question'})
+    return this.page.getByTestId('existing-image-alert')
   }
 
   getUpdateButton() {
@@ -36,15 +34,16 @@ export class AdminQuestionImage {
   }
 
   getImageUploadError() {
-    return this.page.getByRole('alert', {name: 'Image upload error'})
+    return this.page.getByTestId('question-image-upload-error')
   }
 
   async expectNoUploadError() {
-    await expect(this.getImageUploadError()).toBeHidden()
+    await expect(this.getImageUploadError()).toBeEmpty()
   }
 
   async expectUploadError(errorMessage: string) {
     await expect(this.getImageUploadError()).toBeVisible()
+    await expect(this.getImageUploadError()).toHaveAttribute('role', 'alert')
     await expect(this.getImageUploadError()).toContainText(errorMessage)
   }
 
@@ -96,23 +95,14 @@ export class AdminQuestionImage {
     return await uploadResponse
   }
 
-  async uploadImageFileWithMbSize(mbSize: number) {
+  async selectImageFileWithMbSize(mbSize: number) {
     const filePath = `image-size-${mbSize}-mb.png`
     const baseImage = readFileSync('src/assets/program-summary-image-wide.png')
     const targetSize = Math.floor(mbSize * 1024 * 1024)
     const padding = Buffer.alloc(Math.max(0, targetSize - baseImage.length))
     writeFileSync(filePath, Buffer.concat([baseImage, padding]))
     try {
-      // Selecting the file starts the upload. Wait for the server's response
-      // before deleting the file, because the browser reads it from disk while
-      // sending the request.
-      const uploadResponse = this.page.waitForResponse(
-        (response) =>
-          response.request().method() === 'POST' &&
-          response.url().includes('/image/upload'),
-      )
       await this.setImageFile(filePath)
-      await uploadResponse
     } finally {
       try {
         unlinkSync(filePath)
