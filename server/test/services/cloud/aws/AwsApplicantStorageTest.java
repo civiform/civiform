@@ -7,11 +7,16 @@ import static services.cloud.aws.AwsApplicantStorage.AWS_S3_FILE_LIMIT_CONF_PATH
 
 import com.typesafe.config.Config;
 import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.junit.Test;
 import play.Environment;
 import play.Mode;
 import play.inject.ApplicationLifecycle;
 import repository.ResetPostgres;
+import services.cloud.ApplicantFileNameFormatter;
 import software.amazon.awssdk.auth.credentials.AwsCredentials;
 import software.amazon.awssdk.auth.credentials.AwsSessionCredentials;
 
@@ -168,6 +173,29 @@ public final class AwsApplicantStorageTest extends ResetPostgres {
         awsApplicantStorage.getSignedUploadRequest("fileKey", "redirect");
 
     assertThat(uploadRequest.securityToken()).isEmpty();
+  }
+
+  @Test
+  public void getSignedUploadRequest_fileUploadQuestionKey_doesNotAllowEarlierUploadKey() {
+    AwsApplicantStorage awsApplicantStorage = instanceOf(AwsApplicantStorage.class);
+    String earlierUploadKey =
+        ApplicantFileNameFormatter.formatFileUploadQuestionFilename(
+                /* applicantId= */ 5L, /* programId= */ 12L, /* blockId= */ "3")
+            .replace("${filename}", "income.pdf");
+
+    SignedS3UploadRequest uploadRequest =
+        awsApplicantStorage.getSignedUploadRequest(
+            ApplicantFileNameFormatter.formatFileUploadQuestionFilename(
+                /* applicantId= */ 5L, /* programId= */ 12L, /* blockId= */ "3"),
+            "https://civiform.dev/redirect");
+
+    String policy =
+        new String(Base64.getDecoder().decode(uploadRequest.policy()), StandardCharsets.UTF_8);
+    Matcher keyCondition =
+        Pattern.compile("\\[\"starts-with\",\"\\$key\",\"([^\"]*)\"\\]").matcher(policy);
+    assertThat(keyCondition.find()).isTrue();
+    assertThat(keyCondition.group(1)).startsWith("applicant-5/program-12/block-3/");
+    assertThat(earlierUploadKey).doesNotStartWith(keyCondition.group(1));
   }
 
   /** Regression test for https://github.com/civiform/civiform/issues/6737. */

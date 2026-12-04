@@ -20,6 +20,10 @@ public final class ApplicantFileNameFormatter {
    * This key uniquely identifies the file to be uploaded by the applicant and will be persisted in
    * DB. It must be unique, so be cautious with changing the logic here.
    *
+   * <p>Each call returns a new random folder under the block, so uploading a file with the same
+   * name as an earlier upload gets a new key. Without it, a corrected file uploaded while editing a
+   * submitted application would replace the file the submitted application points to.
+   *
    * <p>If this key is changed, also check with {@link PublicFileNameFormatter} to verify that the
    * names don't conflict, and possibly update the check in {@link
    * PublicFileNameFormatter#isFileKeyForPublicProgramImage(String)}.
@@ -28,7 +32,8 @@ public final class ApplicantFileNameFormatter {
       long applicantId, long programId, String blockId) {
 
     return String.format(
-        "applicant-%d/program-%d/block-%s/${filename}", applicantId, programId, blockId);
+        "applicant-%d/program-%d/block-%s/%s/${filename}",
+        applicantId, programId, blockId, UUID.randomUUID());
   }
 
   /**
