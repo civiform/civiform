@@ -1002,7 +1002,8 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       // 44 px is the touch target size the team uses.
       for (const removeButton of await removeButtons.all()) {
         const box = await removeButton.boundingBox()
-        expect(box?.height).toBeGreaterThanOrEqual(44)
+        expect(box, 'the Remove file button should be visible').not.toBeNull()
+        expect(box?.height ?? 0).toBeGreaterThanOrEqual(44)
       }
     })
 
