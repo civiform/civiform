@@ -32,7 +32,7 @@ option.memorableDate.December=12 - December
   <div class="usa-memorable-date">
     <div class="usa-form-group usa-form-group--month usa-form-group--select">
       <label class="usa-label" for="date-of-birth-month"
-        >Month<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+        >Month<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
       >
       <select
         class="usa-input--error mt-2.5 py-1"
@@ -57,7 +57,7 @@ option.memorableDate.December=12 - December
     </div>
     <div class="usa-form-group usa-form-group--day">
       <label class="usa-label" for="date-of-birth-day"
-        >Day<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+        >Day<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
       >
       <input
         class="usa-input"
@@ -72,7 +72,7 @@ option.memorableDate.December=12 - December
     </div>
     <div class="usa-form-group usa-form-group--year">
       <label class="usa-label" for="date-of-birth-year"
-        >Year<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+        >Year<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
       >
       <input
         class="usa-input--error mt-2.5"

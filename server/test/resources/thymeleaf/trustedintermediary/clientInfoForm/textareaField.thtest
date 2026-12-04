@@ -9,7 +9,7 @@ field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("P
 %OUTPUT
 <div class="mb-2">
   <label for="ti-note-input" class="usa-label mt-0"
-    >Notes (optional)<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+    >Notes (optional)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
   >
   <div class="flex flex-col">
     <textarea

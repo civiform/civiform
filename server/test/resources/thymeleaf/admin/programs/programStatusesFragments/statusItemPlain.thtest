@@ -19,30 +19,32 @@ item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
 <svg th:fragment="iconDelete(classes)" th:text="|iconDelete(${classes})|"></svg>
 <svg th:fragment="iconEdit(classes)" th:text="|iconEdit(${classes})|"></svg>
 # ----------------------------------------------------------------------
-# The email and default-status columns stay as empty divs, as in the legacy
-# condWith rendering; only the template's indentation is left inside them once
-# th:if drops the <p>. The trigger button ids are the modal ids + "-button".
+# The email and default-status columns stay as empty divs so the row keeps its
+# grid; only the template's indentation is left inside them once th:if drops
+# the <p>. The trigger button ids are the modal ids + "-button".
 %OUTPUT
-<div class="cf-admin-program-status-item pl-7 pr-6 py-9 font-normal space-x-2 flex items-center">
-  <div class="w-1/4">
-    <span class="ml-2 break-words">Approved</span>
+<div
+  class="cf-admin-program-status-item grid-row grid-gap-2 flex-align-center padding-2 border-bottom-1px border-base-lighter"
+>
+  <div class="tablet:grid-col-3 text-bold">Approved</div>
+  <div class="tablet:grid-col-3 font-sans-xs">
   </div>
-  <div>
+  <div class="tablet:grid-col-3 font-sans-xs">
   </div>
-  <div class="flex-grow"></div>
-  <div>
+  <div class="tablet:grid-col-3 display-flex flex-justify-end">
+    <button
+      id="uuid-delete-button"
+      type="button"
+      class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-2"
+    >
+      <svg>iconDelete(usa-icon margin-right-05)</svg><span>Delete</span>
+    </button>
+    <button
+      id="uuid-edit-button"
+      type="button"
+      class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-0"
+    >
+      <svg>iconEdit(usa-icon margin-right-05)</svg><span>Edit</span>
+    </button>
   </div>
-  <div class="flex-grow"></div>
-  <button
-    id="uuid-delete-button"
-    class="flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200"
-  >
-    <svg>iconDelete(inline-block h-4.5 w-4.5)</svg><span class="text-left">Delete</span>
-  </button>
-  <button
-    id="uuid-edit-button"
-    class="flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200"
-  >
-    <svg>iconEdit(inline-block h-4.5 w-4.5)</svg><span class="text-left">Edit</span>
-  </button>
 </div>

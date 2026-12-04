@@ -8,12 +8,12 @@ import play.i18n.Messages;
 import play.mvc.Http;
 import services.cloud.PublicStorageClient;
 import views.admin.AdminLayout;
-import views.admin.LegacyTailwindLayoutBaseView;
+import views.admin.TransitionalLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /** Thymeleaf view for the new/edit question page, rendering QuestionFormPage.html. */
 public final class QuestionFormPageView
-    extends LegacyTailwindLayoutBaseView<QuestionFormPageViewModel> {
+    extends TransitionalLayoutBaseView<QuestionFormPageViewModel> {
 
   private final int questionImageMaxFileSizeMb;
 

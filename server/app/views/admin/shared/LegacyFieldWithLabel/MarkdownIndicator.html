@@ -4,15 +4,17 @@
 */-->
 <span
   th:fragment="markdownIndicator(text)"
-  class="flex flex-row mt-2 items-center"
+  class="usa-hint display-flex flex-align-center margin-top-1"
 >
-  <svg th:replace="~{admin/shared/LegacySvgFragments :: iconMarkdown}"></svg>
-  <span class="text-gray-600 text-sm"
+  <svg
+    th:replace="~{admin/shared/LegacySvgFragments :: iconMarkdownUswds('usa-icon usa-icon--size-3 margin-right-05')}"
+  ></svg>
+  <span
     >[[${text}]]<a
       href="https://docs.civiform.us/user-manual/civiform-admin-guide/using-markdown"
       target="_blank"
       rel="noopener noreferrer"
-      class="text-blue-600 hover:text-blue-500 inline-flex items-center"
+      class="usa-link usa-link--external"
       >see how it works</a
     ></span
   >
@@ -21,8 +23,10 @@
 <!--/* Link-less variant. */-->
 <span
   th:fragment="markdownIndicatorNoLink(text)"
-  class="flex flex-row mt-2 items-center"
+  class="usa-hint display-flex flex-align-center margin-top-1"
 >
-  <svg th:replace="~{admin/shared/LegacySvgFragments :: iconMarkdown}"></svg>
-  <span class="text-gray-600 text-sm" th:text="${text}"></span>
+  <svg
+    th:replace="~{admin/shared/LegacySvgFragments :: iconMarkdownUswds('usa-icon usa-icon--size-3 margin-right-05')}"
+  ></svg>
+  <span th:text="${text}"></span>
 </span>
