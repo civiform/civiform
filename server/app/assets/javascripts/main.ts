@@ -16,9 +16,11 @@ export function attachDropdown(elementId: string) {
   const element = document.getElementById(elementId)
   const dropdown = document.getElementById(dropdownId)
   if (dropdown && element) {
-    // Attach onclick event to element to toggle dropdown visibility.
     element.addEventListener('click', (e) => {
       e.stopPropagation()
+      // Close other open menus explicitly because stopPropagation 
+      // is necessary to keep this click from reaching the document listeners
+      hideAllDropdownsExcept(dropdownId)
       toggleElementVisibility(dropdownId)
       if (element.hasAttribute('aria-expanded')) {
         const dropdownIsVisible = !dropdown.classList.contains('hidden')
@@ -31,6 +33,19 @@ export function attachDropdown(elementId: string) {
       maybeHideElement(e, dropdownId, elementId),
     )
   }
+}
+
+function hideAllDropdownsExcept(openDropdownId: string) {
+  document.querySelectorAll('.cf-with-dropdown').forEach((trigger) => {
+    const panel = document.getElementById(`${trigger.id}-dropdown`)
+    if (!panel || panel.id === openDropdownId) {
+      return
+    }
+    panel.classList.add('hidden')
+    if (trigger.hasAttribute('aria-expanded')) {
+      trigger.setAttribute('aria-expanded', 'false')
+    }
+  })
 }
 
 function toggleElementVisibility(id: string) {
@@ -174,7 +189,6 @@ function disableEnterToSubmitBehaviorOnForms() {
 }
 
 export function init() {
-  attachDropdown('create-question-button')
   Array.from(document.querySelectorAll('.cf-with-dropdown')).forEach((el) => {
     attachDropdown(el.id)
   })
