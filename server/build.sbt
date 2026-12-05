@@ -164,7 +164,7 @@ lazy val root = (project in file("."))
       ),
       // Errorprone
       "com.google.errorprone" % "error_prone_core" % errorProneVersion,
-      "org.checkerframework" % "dataflow-errorprone" % "4.4.0",
+      "org.checkerframework" % "dataflow-errorprone" % "4.5.0",
 
       // Apache libraries for export
       "org.apache.commons" % "commons-csv" % "1.14.1",
