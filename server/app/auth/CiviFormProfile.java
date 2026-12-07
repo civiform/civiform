@@ -190,6 +190,35 @@ public class CiviFormProfile {
   }
 
   /**
+   * Synchronously sets the authority id for the associated {@link AccountModel} if none is set.
+   *
+   * <p>If an id is already present this may only be called with the same exact ID.
+   *
+   * @param authorityId ID that uniquely identifies the user of the Account.
+   * @throws ProfileMergeConflictException if the account already has a different authority id
+   */
+  public void setAuthorityIdSync(String authorityId) {
+    AccountModel account = getAccountSync();
+    Optional<String> existingAuthorityId = Optional.ofNullable(account.getAuthorityId());
+
+    // The authority id can never change once set.
+    if (existingAuthorityId.isPresent() && !existingAuthorityId.get().equals(authorityId)) {
+      throw new ProfileMergeConflictException(
+          String.format(
+              "Profile already contains an authority ID: %s - which is different from the new"
+                  + " authority ID address %s. If the 'iss' values of the authority ID are"
+                  + " different it is likely that the email address was used to create an account"
+                  + " using one authentication system (applicant/admin) and the new authority was"
+                  + " created in the other (applicant/admin). See"
+                  + " https://docs.civiform.us/it-manual/sre-playbook/troubleshooting-production#errors-related-to-authority-id",
+              existingAuthorityId, authorityId));
+    }
+
+    account.setAuthorityId(authorityId);
+    account.save();
+  }
+
+  /**
    * Set email address for the associated {@link AccountModel} if none is set.
    *
    * <p>If email address is present and different from the address to be set, a
@@ -221,10 +250,43 @@ public class CiviFormProfile {
             dbContext);
   }
 
+  /**
+   * Synchronously sets the email address for the associated {@link AccountModel} if none is set.
+   *
+   * @param emailAddress email address to be set for the account
+   * @throws ProfileMergeConflictException if the account already has a different email address
+   */
+  public void setEmailAddressSync(String emailAddress) {
+    AccountModel account = getAccountSync();
+    String existingEmail = account.getEmailAddress();
+
+    if (existingEmail != null && !existingEmail.equals(emailAddress)) {
+      throw new ProfileMergeConflictException(
+          String.format(
+              "Profile already contains an email address: %s - which is different from"
+                  + " the new email address %s.",
+              existingEmail, emailAddress));
+    }
+
+    account.setEmailAddress(emailAddress);
+    account.save();
+    profileData.setEmail(emailAddress);
+  }
+
   /** Returns the authority id from the {@link AccountModel} associated with the profile. */
   public CompletableFuture<String> getAuthorityId() {
     return this.getAccount()
         .thenApplyAsync(AccountModel::getAuthorityId, classLoaderExecutionContext.current());
+  }
+
+  /**
+   * Synchronously returns the authority id from the {@link AccountModel} associated with the
+   * profile.
+   *
+   * <p>This value could be null.
+   */
+  public String getAuthorityIdSync() {
+    return getAccountSync().getAuthorityId();
   }
 
   /**
@@ -244,6 +306,22 @@ public class CiviFormProfile {
     // If it's not present i.e. if user is a guest, fall back to the address in the database
     return this.getAccount()
         .thenApplyAsync(AccountModel::getEmailAddress, classLoaderExecutionContext.current());
+  }
+
+  /**
+   * Synchronously gets the email address from the session's {@link CiviFormProfileData} if present,
+   * otherwise gets it from the {@link AccountModel} associated with the profile.
+   *
+   * <p>This value could be null.
+   */
+  public String getEmailAddressSync() {
+    // Email address should be present in the profile for authenticated users
+    if (profileData.hasCanonicalEmail()) {
+      return profileData.getEmail();
+    }
+
+    // If it's not present i.e. if user is a guest, fall back to the address in the database
+    return getAccountSync().getEmailAddress();
   }
 
   /** Get the profile data. */
@@ -302,6 +380,40 @@ public class CiviFormProfile {
   }
 
   /**
+   * Synchronously checks if the profile is authorized to access the applicant's data.
+   *
+   * @param applicantId id of the applicant whose data is requested to be accessed
+   * @throws SecurityException if the profile is not authorized
+   */
+  public void checkAuthorizationSync(long applicantId) {
+    AccountModel currentUserAccount = getAccountSync();
+
+    // 1. SELF CHECK: If the current user owns this applicant profile, authorize immediately.
+    if (currentUserAccount.ownedApplicantIds().contains(applicantId)) {
+      return;
+    }
+
+    // 2. TI CHECK: If current user's TI group matches the applicant account's managed-by group.
+    Optional<ApplicantModel> maybeApplicant = accountRepository.lookupApplicantSync(applicantId);
+    Optional<Long> userTiGroupId = currentUserAccount.getMemberOfGroup().map(group -> group.id);
+
+    Optional<Long> applicantManagedByGroupId =
+        maybeApplicant
+            .map(ApplicantModel::getAccount)
+            .flatMap(AccountModel::getManagedByGroup)
+            .map(group -> group.id);
+
+    if (userTiGroupId.isPresent()
+        && applicantManagedByGroupId.isPresent()
+        && userTiGroupId.equals(applicantManagedByGroupId)) {
+      return; // Authorized
+    }
+
+    throw new SecurityException(
+        String.format("Account %s is not authorized to access applicant %d", getId(), applicantId));
+  }
+
+  /**
    * Check if the profile is authorized to access all applications of the program.
    *
    * <p>If the check does not pass, a `CompletionException` is thrown caused by a
@@ -326,6 +438,28 @@ public class CiviFormProfile {
                   String.format(
                       "Account %s is not authorized to access program %s.", getId(), programName));
             });
+  }
+
+  /**
+   * Synchronously checks if the profile is authorized to access all applications of the program.
+   *
+   * @param programName name of the program whose data is requested to be accessed
+   * @throws SecurityException if the profile is not authorized
+   */
+  public void checkProgramAuthorizationSync(String programName, Request request) {
+    AccountModel account = getAccountSync();
+
+    if (account.getGlobalAdmin() && settingsManifest.getAllowCiviformAdminAccessPrograms(request)) {
+      return;
+    }
+
+    if (account.getAdministeredProgramNames().stream()
+        .anyMatch(program -> program.equals(programName))) {
+      return;
+    }
+
+    throw new SecurityException(
+        String.format("Account %s is not authorized to access program %s.", getId(), programName));
   }
 
   /**
