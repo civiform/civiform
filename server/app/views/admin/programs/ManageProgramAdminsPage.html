@@ -41,7 +41,7 @@
   <div class="border border-gray-300 shadow-md w-1/2 mt-2 mb-6 p-4">
     <form method="POST" th:action="${model.addAdminUrl}">
       <div
-        th:replace="~{admin/shared/LegacyFieldWithLabel/EmailField :: emailField('admin-email-input', 'adminEmail', 'Admin email address (Email address is case-sensitive)', '', false)}"
+        th:replace="~{admin/shared/LegacyFieldWithLabel/EmailField :: emailField('admin-email-input', 'adminEmail', 'Admin email address (Email address is case-sensitive)', '', false, 'margin-top-0')}"
       ></div>
       <input
         hidden

@@ -2,7 +2,7 @@
 %TEMPLATE_MODE HTML
 # ----------------------------------------------------------------------
 %INPUT
-<div th:replace="~{admin/shared/LegacyFieldWithLabel/EmailField :: emailField('email-input', 'email', 'Email', '', false)}"></div>
+<div th:replace="~{admin/shared/LegacyFieldWithLabel/EmailField :: emailField('email-input', 'email', 'Email', '', false, '')}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
 <div class="usa-form-group">

@@ -6,9 +6,13 @@
   marked these fields required or disabled, so the required indicator is
   always rendered hidden.
 
+  Every caller lays the label out inline beside the input, so the label and
+  input drop their USWDS top margins to center on each other.
+
   Parameters:
     wrapperClasses - extra classes appended to the usa-form-group wrapper;
-                     pass '' for none.
+                     pass '' for none. Inline callers pass
+                     'display-flex flex-align-center'.
 
   Field ids: callers pass a fixed id, or generate a random 8-character
   alphabetic id so labels stay associated with inputs.
@@ -18,7 +22,7 @@
   class="usa-form-group"
   th:classappend="${wrapperClasses}"
 >
-  <label th:for="${id}" class="usa-label maxw-none margin-right-1"
+  <label th:for="${id}" class="usa-label maxw-none margin-top-0 margin-right-1"
     >[[${label}]]<span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
     ></span
@@ -30,7 +34,7 @@
       maxlength="10000"
       th:id="${id}"
       th:name="${name}"
-      class="usa-input maxw-full"
+      class="usa-input maxw-full margin-top-0"
     />
     <div th:id="|${id}-errors|" class="usa-error-message display-none"></div>
   </div>

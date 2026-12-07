@@ -8,7 +8,7 @@
 <div class="usa-form-group">
   <label
     for="AbCdEfGh"
-    class="usa-label maxw-none margin-right-1"
+    class="usa-label maxw-none margin-top-0 margin-right-1"
     >from:<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
   >
   <div class="display-flex flex-column">
@@ -18,7 +18,7 @@
       maxlength="10000"
       id="AbCdEfGh"
       name="fromDate"
-      class="usa-input maxw-full"
+      class="usa-input maxw-full margin-top-0"
     />
     <div id="AbCdEfGh-errors" class="usa-error-message display-none"></div>
   </div>
