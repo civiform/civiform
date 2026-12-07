@@ -181,14 +181,13 @@ public final class QuestionPreviewController extends CiviFormController {
       QuestionDefinition enumeratorDefinition) {
     return enumeratorDefinition
         .getEnumeratorInitialQuestionId()
-        .flatMap(id -> questionRepository.lookupQuestion(id).toCompletableFuture().join())
+        .flatMap(questionRepository::lookupQuestionSync)
         .map(questionRepository::getQuestionDefinition);
   }
 
   /** The newest version of the question: the draft if there is one, else the active one. */
   private Optional<QuestionModel> latestQuestionModel(long questionId) {
-    Optional<QuestionModel> questionModel =
-        questionRepository.lookupQuestion(questionId).toCompletableFuture().join();
+    Optional<QuestionModel> questionModel = questionRepository.lookupQuestionSync(questionId);
     if (questionModel.isEmpty()) {
       return Optional.empty();
     }

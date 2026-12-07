@@ -76,10 +76,6 @@ public final class QuestionRepository {
     return questionDefinition;
   }
 
-  public CompletionStage<Optional<QuestionModel>> lookupQuestion(long id) {
-    return supplyAsync(() -> lookupQuestionSync(id));
-  }
-
   public Optional<QuestionModel> lookupQuestionSync(long id) {
     return database
         .find(QuestionModel.class)

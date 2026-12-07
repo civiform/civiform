@@ -62,7 +62,7 @@ public final class QuestionRepositoryTest extends ResetPostgres {
 
   @Test
   public void lookupQuestion_returnsEmptyOptionalWhenQuestionNotFound() {
-    Optional<QuestionModel> found = repo.lookupQuestion(1L).toCompletableFuture().join();
+    Optional<QuestionModel> found = repo.lookupQuestionSync(1L);
 
     assertThat(found).isEmpty();
   }
@@ -72,7 +72,7 @@ public final class QuestionRepositoryTest extends ResetPostgres {
     resourceCreator.insertQuestion();
     QuestionModel existing = resourceCreator.insertQuestion();
 
-    Optional<QuestionModel> found = repo.lookupQuestion(existing.id).toCompletableFuture().join();
+    Optional<QuestionModel> found = repo.lookupQuestionSync(existing.id);
 
     assertThat(found).hasValue(existing);
   }
@@ -206,7 +206,7 @@ public final class QuestionRepositoryTest extends ResetPostgres {
   public void insertQuestion() {
     repo.insertQuestion(disconnectedQuestionBank.nameApplicantName()).toCompletableFuture().join();
     long id = testQuestionBank.nameApplicantName().id;
-    QuestionModel q = repo.lookupQuestion(id).toCompletableFuture().join().get();
+    QuestionModel q = repo.lookupQuestionSync(id).get();
 
     assertThat(q.id).isEqualTo(id);
     assertThat(q.getConcurrencyToken()).isNotNull();
@@ -225,7 +225,7 @@ public final class QuestionRepositoryTest extends ResetPostgres {
     QuestionModel question = new QuestionModel(questionDefinition);
 
     repo.insertQuestionSync(question);
-    QuestionModel q = repo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel q = repo.lookupQuestionSync(question.id).get();
 
     assertThat(q).isEqualTo(question);
   }
@@ -254,8 +254,7 @@ public final class QuestionRepositoryTest extends ResetPostgres {
             .build();
 
     repo.updateQuestion(new QuestionModel(initialQuestionDefinition)).toCompletableFuture().join();
-    QuestionModel retrievedQuestion =
-        repo.lookupQuestion(initialQuestion.id).toCompletableFuture().join().get();
+    QuestionModel retrievedQuestion = repo.lookupQuestionSync(initialQuestion.id).get();
     QuestionDefinition retrievedQuestionDefinition = retrievedQuestion.getQuestionDefinition();
 
     // assert concurrency token has changed
@@ -280,8 +279,7 @@ public final class QuestionRepositoryTest extends ResetPostgres {
             .build();
 
     repo.updateQuestionSync(new QuestionModel(initialQuestionDefinition));
-    QuestionModel retrievedQuestion =
-        repo.lookupQuestion(initialQuestion.id).toCompletableFuture().join().get();
+    QuestionModel retrievedQuestion = repo.lookupQuestionSync(initialQuestion.id).get();
     QuestionDefinition retrievedQuestionDefinition = retrievedQuestion.getQuestionDefinition();
 
     // assert concurrency token has changed
@@ -936,11 +934,7 @@ public final class QuestionRepositoryTest extends ResetPostgres {
 
   /** The definition stored under {@code id} itself, ignoring any newer revision. */
   private QuestionDefinition lookupDefinition(long id) {
-    return repo.lookupQuestion(id)
-        .toCompletableFuture()
-        .join()
-        .orElseThrow()
-        .getQuestionDefinition();
+    return repo.lookupQuestionSync(id).orElseThrow().getQuestionDefinition();
   }
 
   /** The draft revision of the question named by {@code id}, or the active one if there is none. */

@@ -54,7 +54,7 @@ public final class QuestionModelTest extends ResetPostgres {
 
     question.save();
 
-    QuestionModel found = repo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = repo.lookupQuestionSync(question.id).get();
 
     QuestionDefinition expected =
         new QuestionDefinitionBuilder(definition)
@@ -81,7 +81,7 @@ public final class QuestionModelTest extends ResetPostgres {
     question.save();
 
     QuestionDefinition persistedQuestionDefinition =
-        repo.lookupQuestion(question.id).toCompletableFuture().join().get().getQuestionDefinition();
+        repo.lookupQuestionSync(question.id).get().getQuestionDefinition();
 
     assertThat(persistedQuestionDefinition.getConcurrencyToken().get()).isEqualTo(initialToken);
   }
@@ -101,7 +101,7 @@ public final class QuestionModelTest extends ResetPostgres {
     question.save();
 
     QuestionDefinition persistedQuestionDefinition =
-        repo.lookupQuestion(question.id).toCompletableFuture().join().get().getQuestionDefinition();
+        repo.lookupQuestionSync(question.id).get().getQuestionDefinition();
 
     assertThat(persistedQuestionDefinition.getConcurrencyToken()).isPresent();
   }
@@ -138,7 +138,7 @@ public final class QuestionModelTest extends ResetPostgres {
     updatedQuestion.update();
 
     QuestionDefinition persistedQuestionDefinition =
-        repo.lookupQuestion(question.id).toCompletableFuture().join().get().getQuestionDefinition();
+        repo.lookupQuestionSync(question.id).get().getQuestionDefinition();
 
     assertThat(persistedQuestionDefinition.getConcurrencyToken().get()).isNotEqualTo(initialToken);
   }
@@ -189,7 +189,7 @@ public final class QuestionModelTest extends ResetPostgres {
     QuestionModel question = new QuestionModel(questionDefinition);
     question.save();
 
-    QuestionModel found = repo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = repo.lookupQuestionSync(question.id).get();
 
     assertThat(found.getQuestionDefinition().getEnumeratorId()).isEmpty();
   }
@@ -208,7 +208,7 @@ public final class QuestionModelTest extends ResetPostgres {
     QuestionModel question = new QuestionModel(questionDefinition);
     question.save();
 
-    QuestionModel found = repo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = repo.lookupQuestionSync(question.id).get();
 
     assertThat(found.getQuestionDefinition().getEnumeratorId()).hasValue(10L);
   }
@@ -227,7 +227,7 @@ public final class QuestionModelTest extends ResetPostgres {
 
     question.save();
 
-    QuestionModel found = repo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = repo.lookupQuestionSync(question.id).get();
 
     assertThat(found.getQuestionDefinition().getQuestionText())
         .isEqualTo(LocalizedStrings.of(Locale.US, "hello"));
@@ -249,7 +249,7 @@ public final class QuestionModelTest extends ResetPostgres {
 
     question.save();
 
-    QuestionModel found = repo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = repo.lookupQuestionSync(question.id).get();
 
     assertThat(found.getQuestionDefinition()).isInstanceOf(AddressQuestionDefinition.class);
   }
@@ -269,7 +269,7 @@ public final class QuestionModelTest extends ResetPostgres {
 
     question.save();
 
-    QuestionModel found = repo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = repo.lookupQuestionSync(question.id).get();
 
     // assert type field is saved to json blob
     assertThat(found.getQuestionDefinition().getValidationPredicatesAsString())
@@ -297,7 +297,7 @@ public final class QuestionModelTest extends ResetPostgres {
 
     question.save();
 
-    QuestionModel found = repo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = repo.lookupQuestionSync(question.id).get();
 
     assertThat(found.getQuestionDefinition().getQuestionType().isMultiOptionType()).isTrue();
     MultiOptionQuestionDefinition multiOption =
@@ -332,8 +332,7 @@ public final class QuestionModelTest extends ResetPostgres {
 
     question.save();
 
-    QuestionModel found =
-        repo.lookupQuestion(question.id).toCompletableFuture().join().orElseThrow();
+    QuestionModel found = repo.lookupQuestionSync(question.id).orElseThrow();
 
     EnumeratorQuestionDefinition enumerator =
         (EnumeratorQuestionDefinition) found.getQuestionDefinition();
@@ -362,8 +361,7 @@ public final class QuestionModelTest extends ResetPostgres {
     assertThat(initialQuestion.getQuestionDefinition().getLastModifiedTime()).isNotEmpty();
 
     // Ensure a freshly loaded copy has the same timestamps.
-    QuestionModel freshlyLoaded =
-        repo.lookupQuestion(initialQuestion.id).toCompletableFuture().join().get();
+    QuestionModel freshlyLoaded = repo.lookupQuestionSync(initialQuestion.id).get();
     assertThat(freshlyLoaded.getCreateTime()).isEqualTo(initialQuestion.getCreateTime());
     assertThat(freshlyLoaded.getQuestionDefinition().getLastModifiedTime())
         .isEqualTo(initialQuestion.getQuestionDefinition().getLastModifiedTime());
@@ -378,8 +376,7 @@ public final class QuestionModelTest extends ResetPostgres {
     freshlyLoaded.markAsDirty();
     freshlyLoaded.save();
 
-    QuestionModel afterUpdate =
-        repo.lookupQuestion(initialQuestion.id).toCompletableFuture().join().get();
+    QuestionModel afterUpdate = repo.lookupQuestionSync(initialQuestion.id).get();
     assertThat(afterUpdate.getCreateTime()).isEqualTo(initialQuestion.getCreateTime());
     assertThat(afterUpdate.getQuestionDefinition().getLastModifiedTime()).isPresent();
     assertThat(afterUpdate.getQuestionDefinition().getLastModifiedTime().get())
@@ -404,13 +401,11 @@ public final class QuestionModelTest extends ResetPostgres {
     QuestionModel nonUniversalQuestion = new QuestionModel(nonUniversalQuestionDefinition);
     nonUniversalQuestion.save();
 
-    QuestionModel universalFound =
-        repo.lookupQuestion(universalQuestion.id).toCompletableFuture().join().get();
+    QuestionModel universalFound = repo.lookupQuestionSync(universalQuestion.id).get();
     assertThat(universalFound.getQuestionDefinition().isUniversal()).isTrue();
     assertThat(universalFound.containsTag(QuestionTag.UNIVERSAL)).isTrue();
 
-    QuestionModel nonUniversalFound =
-        repo.lookupQuestion(nonUniversalQuestion.id).toCompletableFuture().join().get();
+    QuestionModel nonUniversalFound = repo.lookupQuestionSync(nonUniversalQuestion.id).get();
     assertThat(nonUniversalFound.getQuestionDefinition().isUniversal()).isFalse();
     assertThat(nonUniversalFound.containsTag(QuestionTag.UNIVERSAL)).isFalse();
   }
@@ -456,8 +451,7 @@ public final class QuestionModelTest extends ResetPostgres {
     QuestionModel phoneQuestion = new QuestionModel(phoneQuestionDefinition);
     phoneQuestion.save();
 
-    QuestionModel nameFound =
-        repo.lookupQuestion(nameQuestion.id).toCompletableFuture().join().get();
+    QuestionModel nameFound = repo.lookupQuestionSync(nameQuestion.id).get();
     assertThat(
             nameFound
                 .getQuestionDefinition()
@@ -466,8 +460,7 @@ public final class QuestionModelTest extends ResetPostgres {
     assertThat(nameFound.containsTag(PrimaryApplicantInfoTag.APPLICANT_NAME.getQuestionTag()))
         .isTrue();
 
-    QuestionModel dateFound =
-        repo.lookupQuestion(dateQuestion.id).toCompletableFuture().join().get();
+    QuestionModel dateFound = repo.lookupQuestionSync(dateQuestion.id).get();
     assertThat(
             dateFound
                 .getQuestionDefinition()
@@ -476,8 +469,7 @@ public final class QuestionModelTest extends ResetPostgres {
     assertThat(dateFound.containsTag(PrimaryApplicantInfoTag.APPLICANT_DOB.getQuestionTag()))
         .isTrue();
 
-    QuestionModel emailFound =
-        repo.lookupQuestion(emailQuestion.id).toCompletableFuture().join().get();
+    QuestionModel emailFound = repo.lookupQuestionSync(emailQuestion.id).get();
     assertThat(
             emailFound
                 .getQuestionDefinition()
@@ -486,8 +478,7 @@ public final class QuestionModelTest extends ResetPostgres {
     assertThat(emailFound.containsTag(PrimaryApplicantInfoTag.APPLICANT_EMAIL.getQuestionTag()))
         .isTrue();
 
-    QuestionModel phoneFound =
-        repo.lookupQuestion(phoneQuestion.id).toCompletableFuture().join().get();
+    QuestionModel phoneFound = repo.lookupQuestionSync(phoneQuestion.id).get();
     assertThat(
             phoneFound
                 .getQuestionDefinition()
@@ -515,7 +506,7 @@ public final class QuestionModelTest extends ResetPostgres {
 
     question.save();
 
-    QuestionModel found = repo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = repo.lookupQuestionSync(question.id).get();
     assertThat(found.getLocalizedImageDescription()).isEqualTo(description);
     assertThat(found.getQuestionDefinition().getLocalizedImageDescription()).hasValue(description);
   }
@@ -535,7 +526,7 @@ public final class QuestionModelTest extends ResetPostgres {
 
     question.save();
 
-    QuestionModel found = repo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = repo.lookupQuestionSync(question.id).get();
     assertThat(found.getLocalizedImageDescription()).isNull();
     assertThat(found.getQuestionDefinition().getLocalizedImageDescription()).isEmpty();
   }
@@ -557,7 +548,7 @@ public final class QuestionModelTest extends ResetPostgres {
 
     question.save();
 
-    QuestionModel found = repo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = repo.lookupQuestionSync(question.id).get();
     assertThat(found.getImageFileKey()).isEqualTo(imageFileKey);
     assertThat(found.getQuestionDefinition().getImageFileKey()).hasValue(imageFileKey);
   }
@@ -577,7 +568,7 @@ public final class QuestionModelTest extends ResetPostgres {
 
     question.save();
 
-    QuestionModel found = repo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = repo.lookupQuestionSync(question.id).get();
     assertThat(found.getImageFileKey()).isNull();
     assertThat(found.getQuestionDefinition().getImageFileKey()).isEmpty();
   }
