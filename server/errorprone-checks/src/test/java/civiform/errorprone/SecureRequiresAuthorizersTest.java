@@ -72,6 +72,29 @@ public final class SecureRequiresAuthorizersTest {
   }
 
   @Test
+  public void message_includesExample() {
+    compilationHelper
+        .addSourceLines(
+            "controllers/MyController.java",
+            "package controllers;",
+            "import org.pac4j.play.java.Secure;",
+            "public final class MyController {",
+            "  // BUG: Diagnostic matches: EXAMPLE",
+            "  @Secure",
+            "  public void action() {}",
+            "}")
+        .expectErrorMessage(
+            "EXAMPLE",
+            message ->
+                withoutJavacIndent(message)
+                    .contains(
+                        "For example:\n\n"
+                            + "  @Secure(authorizers = Authorizers.Labels.CIVIFORM_ADMIN)\n"
+                            + "  public Result index(Http.Request request) { ... }"))
+        .doTest();
+  }
+
+  @Test
   public void secureWithBlankAuthorizers_isFlagged() {
     compilationHelper
         .addSourceLines(
@@ -144,5 +167,10 @@ public final class SecureRequiresAuthorizersTest {
             "  public void action() {}",
             "}")
         .doTest();
+  }
+
+  /** javac indents each line after the first in a diagnostic by two spaces. */
+  private static String withoutJavacIndent(String message) {
+    return message.replace("\n  ", "\n");
   }
 }

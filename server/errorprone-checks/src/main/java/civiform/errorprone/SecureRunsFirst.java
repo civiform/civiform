@@ -19,6 +19,7 @@ import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.ModifiersTree;
 import com.sun.tools.javac.code.Symbol;
 import com.sun.tools.javac.code.Symbol.ClassSymbol;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -62,14 +63,16 @@ public final class SecureRunsFirst extends BugChecker
 
   @Override
   public Description matchClass(ClassTree tree, VisitorState state) {
-    return checkDeclarationOrder(tree.getModifiers(), state);
+    return checkDeclarationOrder(
+        tree.getModifiers(), "class " + tree.getSimpleName() + " { ... }", state);
   }
 
   @Override
   public Description matchMethod(MethodTree tree, VisitorState state) {
     ModifiersTree modifiers = tree.getModifiers();
+    String declaration = methodDeclaration(tree, state);
     if (findSecure(modifiers.getAnnotations(), state).isPresent()) {
-      return checkDeclarationOrder(modifiers, state);
+      return checkDeclarationOrder(modifiers, declaration, state);
     }
 
     ClassSymbol enclosingClass = ASTHelpers.getSymbol(tree).enclClass();
@@ -77,6 +80,18 @@ public final class SecureRunsFirst extends BugChecker
         || !ASTHelpers.hasAnnotation(enclosingClass, SECURE_ANNOTATION, state)) {
       return NO_MATCH;
     }
+
+    // Suggest repeating the class's @Secure on the method, ahead of its actions.
+    String classSecure =
+        Optional.ofNullable(state.findEnclosing(ClassTree.class))
+            .flatMap(classTree -> findSecure(classTree.getModifiers().getAnnotations(), state))
+            .map(state::getSourceForNode)
+            .orElse("@Secure(authorizers = ...)");
+    ImmutableList<String> fixedOrder =
+        ImmutableList.<String>builder()
+            .add(classSecure)
+            .addAll(modifiers.getAnnotations().stream().map(state::getSourceForNode).iterator())
+            .build();
 
     for (AnnotationTree annotation : modifiers.getAnnotations()) {
       if (isAction(annotation, state)) {
@@ -86,8 +101,10 @@ public final class SecureRunsFirst extends BugChecker
                     String.format(
                         "@%s runs before the class-level @Secure, because Play runs method-level"
                             + " actions before class-level ones by default. Add @Secure to the"
-                            + " method before it. %s",
-                        state.getSourceForNode(annotation.getAnnotationType()), message()))
+                            + " method before it. %s%s",
+                        state.getSourceForNode(annotation.getAnnotationType()),
+                        message(),
+                        example(fixedOrder, declaration)))
                 .build());
       }
     }
@@ -96,7 +113,8 @@ public final class SecureRunsFirst extends BugChecker
   }
 
   /** Reports {@code @Secure} if any action annotation is declared before it on the element. */
-  private Description checkDeclarationOrder(ModifiersTree modifiers, VisitorState state) {
+  private Description checkDeclarationOrder(
+      ModifiersTree modifiers, String declaration, VisitorState state) {
     List<? extends AnnotationTree> annotations = modifiers.getAnnotations();
     Optional<AnnotationTree> secure = findSecure(annotations, state);
     if (secure.isEmpty()) {
@@ -112,6 +130,10 @@ public final class SecureRunsFirst extends BugChecker
     }
 
     AnnotationTree firstAction = actionsBeforeSecure.get(0);
+    List<AnnotationTree> fixedOrder = new ArrayList<>(annotations);
+    fixedOrder.remove(secure.get());
+    fixedOrder.add(fixedOrder.indexOf(firstAction), secure.get());
+
     SuggestedFix fix =
         SuggestedFix.builder()
             .delete(secure.get())
@@ -123,10 +145,32 @@ public final class SecureRunsFirst extends BugChecker
     return buildDescription(secure.get())
         .setMessage(
             String.format(
-                "Declare @Secure before @%s. %s",
-                state.getSourceForNode(firstAction.getAnnotationType()), message()))
+                "Declare @Secure before @%s. %s%s",
+                state.getSourceForNode(firstAction.getAnnotationType()),
+                message(),
+                example(
+                    fixedOrder.stream()
+                        .map(state::getSourceForNode)
+                        .collect(ImmutableList.toImmutableList()),
+                    declaration)))
         .addFix(fix)
         .build();
+  }
+
+  /** A code sample showing the annotations, one a line, above the declaration. */
+  private static String example(ImmutableList<String> annotations, String declaration) {
+    StringBuilder example = new StringBuilder("\n\nFor example:\n\n");
+    for (String annotation : annotations) {
+      example.append("  ").append(annotation).append('\n');
+    }
+
+    return example.append("  ").append(declaration).toString();
+  }
+
+  private static String methodDeclaration(MethodTree tree, VisitorState state) {
+    String returnType =
+        tree.getReturnType() == null ? "" : state.getSourceForNode(tree.getReturnType()) + " ";
+    return returnType + tree.getName() + "(...) { ... }";
   }
 
   private static Optional<AnnotationTree> findSecure(

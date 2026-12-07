@@ -207,6 +207,63 @@ public final class SecureRunsFirstTest {
   }
 
   @Test
+  public void declarationOrderMessage_includesFixedExample() {
+    compilationHelper
+        .addSourceLines(
+            "controllers/MyController.java",
+            "package controllers;",
+            "import actions.Actions.AuditAction;",
+            "import org.pac4j.play.java.Secure;",
+            "import play.mvc.BodyParser;",
+            "import play.mvc.With;",
+            "public final class MyController {",
+            "  @BodyParser",
+            "  @With(AuditAction.class)",
+            "  // BUG: Diagnostic matches: EXAMPLE",
+            "  @Secure(authorizers = \"admin\")",
+            "  public void action() {}",
+            "}")
+        .expectErrorMessage(
+            "EXAMPLE",
+            message ->
+                withoutJavacIndent(message)
+                    .contains(
+                        "For example:\n\n"
+                            + "  @BodyParser\n"
+                            + "  @Secure(authorizers = \"admin\")\n"
+                            + "  @With(AuditAction.class)\n"
+                            + "  void action(...) { ... }"))
+        .doTest();
+  }
+
+  @Test
+  public void classLevelSecureMessage_includesMethodSecureExample() {
+    compilationHelper
+        .addSourceLines(
+            "controllers/MyController.java",
+            "package controllers;",
+            "import actions.Actions.AuditAction;",
+            "import org.pac4j.play.java.Secure;",
+            "import play.mvc.With;",
+            "@Secure(authorizers = \"admin\")",
+            "public final class MyController {",
+            "  // BUG: Diagnostic matches: EXAMPLE",
+            "  @With(AuditAction.class)",
+            "  public String action() { return \"\"; }",
+            "}")
+        .expectErrorMessage(
+            "EXAMPLE",
+            message ->
+                withoutJavacIndent(message)
+                    .contains(
+                        "For example:\n\n"
+                            + "  @Secure(authorizers = \"admin\")\n"
+                            + "  @With(AuditAction.class)\n"
+                            + "  String action(...) { ... }"))
+        .doTest();
+  }
+
+  @Test
   public void suppressWarnings_allowsActionBeforeSecure() {
     compilationHelper
         .addSourceLines(
@@ -254,5 +311,10 @@ public final class SecureRunsFirstTest {
             "  public void action() {}",
             "}")
         .doTest();
+  }
+
+  /** javac indents each line after the first in a diagnostic by two spaces. */
+  private static String withoutJavacIndent(String message) {
+    return message.replace("\n  ", "\n");
   }
 }

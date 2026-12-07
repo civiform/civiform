@@ -38,6 +38,16 @@ public final class SecureRequiresAuthorizers extends BugChecker implements Annot
 
   private static final String AUTHORIZERS = "authorizers";
 
+  private static final String EXAMPLE =
+      String.join(
+          "\n",
+          "",
+          "",
+          "For example:",
+          "",
+          "  @Secure(authorizers = Authorizers.Labels.CIVIFORM_ADMIN)",
+          "  public Result index(Http.Request request) { ... }");
+
   @Override
   public Description matchAnnotation(AnnotationTree tree, VisitorState state) {
     AnnotationMirror annotation = ASTHelpers.getAnnotationMirror(tree);
@@ -46,7 +56,9 @@ public final class SecureRequiresAuthorizers extends BugChecker implements Annot
       return NO_MATCH;
     }
 
-    return hasAuthorizers(annotation) ? NO_MATCH : describeMatch(tree);
+    return hasAuthorizers(annotation)
+        ? NO_MATCH
+        : buildDescription(tree).setMessage(message() + EXAMPLE).build();
   }
 
   /** Whether {@code authorizers} is set explicitly to a non-blank string. */
