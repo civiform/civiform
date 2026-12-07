@@ -2,7 +2,7 @@
 %TEMPLATE_MODE HTML
 # ----------------------------------------------------------------------
 %INPUT
-<div th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField('max-length', 'maxLength', 'Maximum length', null, null)}"></div>
+<div th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField('max-length', 'maxLength', 'Maximum length', null, null, '')}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
 <div class="usa-form-group">

@@ -2,7 +2,7 @@
 %TEMPLATE_MODE HTML
 # ----------------------------------------------------------------------
 %INPUT
-<div th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField('min-length', 'minLength', 'Minimum length', '5', '0')}"></div>
+<div th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField('min-length', 'minLength', 'Minimum length', '5', '0', '')}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
 <div class="usa-form-group">

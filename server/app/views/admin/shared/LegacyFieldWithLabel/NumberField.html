@@ -1,10 +1,16 @@
 <!--/* Number field for optional settings fields (never
      marked required). Pass value as a String or null; null omits the value
      attribute entirely (th:attr, unlike th:value, drops null attributes),
-     matching the legacy FieldWithLabel output. */-->
+     matching the legacy FieldWithLabel output.
+
+     wrapperClasses - extra classes appended to the usa-form-group wrapper;
+                      pass '' for none. The first field in a question settings
+                      box passes 'margin-top-0' so it sits at the top of the
+                      box. */-->
 <div
-  th:fragment="numberField(id, name, label, value, min)"
+  th:fragment="numberField(id, name, label, value, min, wrapperClasses)"
   class="usa-form-group"
+  th:classappend="${wrapperClasses}"
 >
   <label th:for="${id}" class="usa-label maxw-none"
     >[[${label}]]<span
