@@ -51,6 +51,34 @@ export function assertNotNull<T>(
   return value
 }
 
+/**
+ * Shows or hides an element with the USWDS `display-none` class.
+ *
+ * Hiding also adds the legacy Tailwind `hidden` class and showing removes it, so the
+ * same code works on pages that still load Tailwind. There, Tailwind loads after
+ * USWDS and a Tailwind display class such as `flex` would override `display-none`.
+ * The `hidden` class has no styles on USWDS-only pages. Drop it once Tailwind is gone.
+ */
+export function setElementHidden(element: Element, hidden: boolean) {
+  element.classList.toggle('display-none', hidden)
+  element.classList.toggle('hidden', hidden)
+}
+
+/** Toggles {@link setElementHidden}. Returns true if the element is now hidden. */
+export function toggleElementHidden(element: Element): boolean {
+  const hidden = !isElementHidden(element)
+  setElementHidden(element, hidden)
+  return hidden
+}
+
+/** True if the element carries the USWDS `display-none` or legacy Tailwind `hidden` class. */
+export function isElementHidden(element: Element): boolean {
+  return (
+    element.classList.contains('display-none') ||
+    element.classList.contains('hidden')
+  )
+}
+
 // Setup for formatText function
 const parser = new DOMParser()
 const md = new MarkdownIt({

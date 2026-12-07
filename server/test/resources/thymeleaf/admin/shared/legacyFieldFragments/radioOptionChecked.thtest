@@ -2,20 +2,18 @@
 %TEMPLATE_MODE HTML
 # ----------------------------------------------------------------------
 %INPUT
-<label th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption('date-any', 'dateValidationOption', 'Any date', 'ANY', true)}"></label>
+<div th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption('date-any', 'dateValidationOption', 'Any date', 'ANY', true)}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<label
-  class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue align-middle flex flex-row mb-2 cf-radio-option"
-  for="date-any"
-  ><input
+<div class="usa-radio">
+  <input
     type="radio"
-    value="ANY"
-    maxlength="10000"
-    aria-required="true"
+    class="usa-radio__input usa-radio__input--tile"
     id="date-any"
     name="dateValidationOption"
-    class="h-4 w-4 mr-4 align-middle self-center flex-none"
+    value="ANY"
     checked="checked"
-  />Any date</label
->
+    aria-required="true"
+  />
+  <label class="usa-radio__label" for="date-any">Any date</label>
+</div>

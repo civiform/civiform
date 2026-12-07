@@ -1,5 +1,12 @@
 import {describe, it, expect, beforeEach, afterEach} from 'vitest'
-import {addEventListenerToElements, assertNotNull, formatTextHtml} from '@/util'
+import {
+  addEventListenerToElements,
+  assertNotNull,
+  formatTextHtml,
+  isElementHidden,
+  setElementHidden,
+  toggleElementHidden,
+} from '@/util'
 
 describe('addEventListenerToElements', () => {
   let container: HTMLElement
@@ -122,5 +129,45 @@ describe('formatTextHtml', () => {
     expect(renderToHtml(text)).toContain(
       '<p>here is some markdown with an # h1 tag</p>',
     )
+  })
+})
+
+describe('setElementHidden', () => {
+  it('hides with display-none and the legacy hidden class', () => {
+    const el = document.createElement('div')
+
+    setElementHidden(el, true)
+
+    expect(el.classList.contains('display-none')).toBe(true)
+    expect(el.classList.contains('hidden')).toBe(true)
+    expect(isElementHidden(el)).toBe(true)
+  })
+
+  it('shows by removing display-none and the legacy hidden class', () => {
+    const el = document.createElement('div')
+    el.classList.add('hidden', 'display-none')
+
+    setElementHidden(el, false)
+
+    expect(el.classList.contains('display-none')).toBe(false)
+    expect(el.classList.contains('hidden')).toBe(false)
+    expect(isElementHidden(el)).toBe(false)
+  })
+})
+
+describe('toggleElementHidden', () => {
+  it('shows an element hidden with the legacy hidden class', () => {
+    const el = document.createElement('div')
+    el.classList.add('hidden')
+
+    expect(toggleElementHidden(el)).toBe(false)
+    expect(isElementHidden(el)).toBe(false)
+  })
+
+  it('hides a visible element', () => {
+    const el = document.createElement('div')
+
+    expect(toggleElementHidden(el)).toBe(true)
+    expect(el.classList.contains('display-none')).toBe(true)
   })
 })

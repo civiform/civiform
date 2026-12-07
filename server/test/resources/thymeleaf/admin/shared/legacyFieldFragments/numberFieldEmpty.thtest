@@ -5,13 +5,13 @@
 <div th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField('max-length', 'maxLength', 'Maximum length', null, null)}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="mb-2">
+<div class="usa-form-group">
   <label
     for="max-length"
-    class="pointer-events-none text-gray-600 text-base px-1 py-2"
-    >Maximum length<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+    class="usa-label"
+    >Maximum length<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
   >
-  <div class="flex flex-col">
+  <div class="display-flex flex-column">
     <input
       type="number"
       inputmode="decimal"
@@ -19,8 +19,8 @@
       maxlength="10000"
       id="max-length"
       name="maxLength"
-      class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue placeholder-gray-500"
+      class="usa-input maxw-full"
     />
-    <div id="max-length-errors" class="text-red-600 text-xs p-1 hidden"></div>
+    <div id="max-length-errors" class="usa-error-message display-none"></div>
   </div>
 </div>

@@ -9,7 +9,7 @@ field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field(""
 %OUTPUT
 <div class="mb-2">
   <label for="phone-number-input" class="usa-label mt-0"
-    >Phone number (optional)<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+    >Phone number (optional)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
   >
   <div class="flex flex-col">
     <input
