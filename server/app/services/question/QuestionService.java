@@ -204,7 +204,7 @@ public final class QuestionService {
         updatedDefinition.validate(previousDefinition, enumeratorImprovementsEnabled);
 
     Optional<QuestionModel> maybeQuestion =
-        questionRepository.lookupQuestionSync(updatedDefinition.getId());
+        questionRepository.lookupQuestion(updatedDefinition.getId());
     if (maybeQuestion.isEmpty()) {
       throw new InvalidUpdateException(
           String.format("question with id %d does not exist", updatedDefinition.getId()));
@@ -317,7 +317,7 @@ public final class QuestionService {
 
   /** If this question is archived but a new version has not been published yet, un-archive it. */
   public void restoreQuestion(Long id) throws InvalidUpdateException {
-    Optional<QuestionModel> question = questionRepository.lookupQuestionSync(id);
+    Optional<QuestionModel> question = questionRepository.lookupQuestion(id);
     if (question.isEmpty()) {
       throw new InvalidUpdateException("Did not find question.");
     }
@@ -337,7 +337,7 @@ public final class QuestionService {
 
   /** If this question is not used in any program, archive it. */
   public void archiveQuestion(Long id) throws InvalidUpdateException {
-    Optional<QuestionModel> question = questionRepository.lookupQuestionSync(id);
+    Optional<QuestionModel> question = questionRepository.lookupQuestion(id);
     if (question.isEmpty()) {
       throw new InvalidUpdateException("Did not find question.");
     }
@@ -370,7 +370,7 @@ public final class QuestionService {
   public void discardDraft(Long draftId) throws InvalidUpdateException {
     QuestionModel question =
         questionRepository
-            .lookupQuestionSync(draftId)
+            .lookupQuestion(draftId)
             .orElseThrow(() -> new InvalidUpdateException("Did not find question."));
 
     // Find the Active version.
@@ -423,7 +423,7 @@ public final class QuestionService {
   public void setExportState(QuestionDefinition questionDefinition, QuestionTag questionExportState)
       throws QuestionNotFoundException, InvalidUpdateException {
     Optional<QuestionModel> questionMaybe =
-        questionRepository.lookupQuestionSync(questionDefinition.getId());
+        questionRepository.lookupQuestion(questionDefinition.getId());
     if (questionMaybe.isEmpty()) {
       throw new QuestionNotFoundException(questionDefinition.getId());
     }
@@ -714,7 +714,7 @@ public final class QuestionService {
   public QuestionDefinition getQuestionDefinition(long questionId)
       throws QuestionNotFoundException {
     return questionRepository
-        .lookupQuestionSync(questionId)
+        .lookupQuestion(questionId)
         .map(questionRepository::getQuestionDefinition)
         .orElseThrow(() -> new QuestionNotFoundException(questionId));
   }

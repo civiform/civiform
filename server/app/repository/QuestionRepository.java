@@ -76,7 +76,7 @@ public final class QuestionRepository {
     return questionDefinition;
   }
 
-  public Optional<QuestionModel> lookupQuestionSync(long id) {
+  public Optional<QuestionModel> lookupQuestion(long id) {
     return database
         .find(QuestionModel.class)
         .setLabel("QuestionModel.findById")
@@ -282,7 +282,7 @@ public final class QuestionRepository {
    */
   public void updateEnumeratorQuestion(
       long enumeratorId, long newInitialQuestionId, long oldInitialQuestionId) {
-    lookupQuestionSync(enumeratorId)
+    lookupQuestion(enumeratorId)
         .map(QuestionModel::getQuestionDefinition)
         .filter(qd -> qd.getEnumeratorInitialQuestionId().equals(Optional.of(oldInitialQuestionId)))
         .map(qd -> updateEnumeratorInitialQuestionId(qd, newInitialQuestionId))

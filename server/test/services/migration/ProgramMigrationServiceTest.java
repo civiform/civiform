@@ -733,11 +733,11 @@ public final class ProgramMigrationServiceTest extends ResetPostgres {
             .getBlockDefinitionByIndex(0)
             .get()
             .programQuestionDefinitions();
-    QuestionModel savedQuestion1 = questionRepository.lookupQuestionSync(savedQs.get(0).id()).get();
+    QuestionModel savedQuestion1 = questionRepository.lookupQuestion(savedQs.get(0).id()).get();
     savedQuestion1.loadQuestionDefinition();
     assertThat(savedQuestion1.getQuestionDefinition().getName())
         .isEqualTo(QUESTION_1_NAME + " - copy");
-    QuestionModel savedQuestion2 = questionRepository.lookupQuestionSync(savedQs.get(1).id()).get();
+    QuestionModel savedQuestion2 = questionRepository.lookupQuestion(savedQs.get(1).id()).get();
     savedQuestion2.loadQuestionDefinition();
     assertThat(savedQuestion2.getQuestionDefinition().getName()).isEqualTo(QUESTION_2_NAME);
   }
@@ -770,14 +770,14 @@ public final class ProgramMigrationServiceTest extends ResetPostgres {
             .getBlockDefinitionByIndex(0)
             .get()
             .programQuestionDefinitions();
-    QuestionModel savedQuestion1 = questionRepository.lookupQuestionSync(savedQs.get(0).id()).get();
+    QuestionModel savedQuestion1 = questionRepository.lookupQuestion(savedQs.get(0).id()).get();
     savedQuestion1.loadQuestionDefinition();
     // Q1 was renamed with `- copy two` since Q3 had already "reserved" `- copy`
     assertThat(savedQuestion1.getQuestionDefinition().getName())
         .isEqualTo(QUESTION_1_NAME + " - copy two");
     assertThat(savedQuestion1.getQuestionDefinition().getQuestionType())
         .isEqualTo(QuestionType.TEXT);
-    QuestionModel savedQuestion2 = questionRepository.lookupQuestionSync(savedQs.get(1).id()).get();
+    QuestionModel savedQuestion2 = questionRepository.lookupQuestion(savedQs.get(1).id()).get();
     savedQuestion2.loadQuestionDefinition();
     assertThat(savedQuestion2.getQuestionDefinition().getName())
         .isEqualTo(QUESTION_1_NAME + " - copy");

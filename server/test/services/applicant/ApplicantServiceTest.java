@@ -3567,7 +3567,7 @@ public final class ApplicantServiceTest extends ResetPostgres {
         testQuestionBank.enumeratorWithInitialQuestion(QuestionType.TEXT).getQuestionDefinition();
     QuestionDefinition initialQuestion =
         instanceOf(QuestionRepository.class)
-            .lookupQuestionSync(enumeratorQuestion.getEnumeratorInitialQuestionId().orElseThrow())
+            .lookupQuestion(enumeratorQuestion.getEnumeratorInitialQuestionId().orElseThrow())
             .orElseThrow()
             .getQuestionDefinition();
     programDefinition =
