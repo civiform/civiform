@@ -9,7 +9,7 @@ errors = @com.google.common.collect.ImmutableList@of("Error: Too long")
 %OUTPUT
 <div class="mb-2">
   <label for="ijklmnop" class="pointer-events-none text-gray-600 text-base px-1 py-2"
-    >Email the applicant about the status change<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+    >Email the applicant about the status change<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
   >
   <div class="flex flex-col">
     <textarea

@@ -139,7 +139,12 @@ export class AdminQuestions {
   }
 
   selectorForExportOption(exportOption: string) {
-    return `label:has-text("${exportOption}") input`
+    // USWDS radios sit next to their label. The question form still has one
+    // legacy radio wrapped in its label.
+    return [
+      `.usa-radio:has(label:text-is("${exportOption}")) input`,
+      `label:text-is("${exportOption}") input`,
+    ].join(', ')
   }
 
   async expectAdminQuestionsPageWithSuccessToast(successText: string) {
@@ -240,9 +245,8 @@ export class AdminQuestions {
       throw new Error('A non-empty export option must be provided')
     }
 
-    await this.page
-      .getByRole('radio', {name: exportOption, exact: true})
-      .check()
+    // USWDS moves the radio input off-screen, so check it through its label.
+    await this.page.getByText(exportOption, {exact: true}).check()
   }
 
   async selectDisplayMode(displayMode: QuestionDisplayMode | null) {
@@ -250,7 +254,11 @@ export class AdminQuestions {
       throw new Error('A non-empty displayMode option must be provided')
     }
 
-    await this.page.getByRole('radio', {name: displayMode}).check()
+    // USWDS moves the radio input off-screen, so check it through its label.
+    await this.page
+      .getByRole('group', {name: 'Display Mode'})
+      .locator('label', {hasText: displayMode})
+      .check()
   }
 
   async updateQuestionText(updateText: string) {

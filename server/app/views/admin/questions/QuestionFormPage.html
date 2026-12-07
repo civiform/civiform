@@ -498,23 +498,22 @@
         </p>
         <!--/* This option's label contains an apostrophe, which the
                fragment-expression parameter parser cannot handle in a string
-               literal, so the radioOption markup is inlined with the label as
+               literal, so the radioOption markup is inlined here with the label as
                plain text. */-->
-        <label
-          th:with="fieldId=${model.randomFieldId()}"
-          class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue align-middle flex flex-row mb-2 cf-radio-option"
-          th:for="${fieldId}"
-          ><input
+        <div class="usa-radio" th:with="fieldId=${model.randomFieldId()}">
+          <input
             type="radio"
-            value="NON_DEMOGRAPHIC"
-            maxlength="10000"
-            aria-required="true"
+            class="usa-radio__input usa-radio__input--tile"
             th:id="${fieldId}"
             name="questionExportState"
-            class="h-4 w-4 mr-4 align-middle self-center flex-none"
+            value="NON_DEMOGRAPHIC"
             th:checked="${model.questionExportState == 'NON_DEMOGRAPHIC'}"
-          />Don't include in demographic export</label
-        >
+            aria-required="true"
+          />
+          <label class="usa-radio__label" th:for="${fieldId}"
+            >Don't include in demographic export</label
+          >
+        </div>
         <label
           th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'questionExportState', 'Include in demographic export', 'DEMOGRAPHIC', ${model.questionExportState == 'DEMOGRAPHIC'})}"
         ></label>

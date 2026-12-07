@@ -11,7 +11,7 @@ errors = @com.google.common.collect.ImmutableList@of("Error: This field is requi
 %OUTPUT
 <div class="mb-2">
   <label for="abcdefgh" class="pointer-events-none text-gray-600 text-base px-1 py-2"
-    >Status name (required)<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+    >Status name (required)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
   >
   <div class="flex flex-col">
     <input
