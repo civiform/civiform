@@ -2664,6 +2664,89 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           await expect(applicationSummary).not.toContainText('100')
         })
       })
+
+      test('enables and disables the add button for the maximum count and incomplete rows, across navigation', async ({
+        page,
+        applicantQuestions,
+      }) => {
+        const blockForm = page.locator('#cf-block-form')
+        const addPetsButton = blockForm.getByRole('button', {name: 'Add Pets'})
+
+        await applicantQuestions.applyProgram(programName)
+
+        await test.step('Add button is disabled when the maximum number of entities is entered', async () => {
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Bugs',
+            'Bunny',
+          )
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Daffy',
+            'Duck',
+          )
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Donald',
+            'Duck',
+          )
+          await expect(addPetsButton).toBeEnabled()
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Tweety',
+            'Bird',
+          )
+          await expect(addPetsButton).toBeDisabled()
+        })
+
+        await test.step('Add button is still disabled after navigating away and back', async () => {
+          await applicantQuestions.clickContinue()
+          await applicantQuestions.clickBack()
+          await expect(addPetsButton).toBeDisabled()
+        })
+
+        await test.step('Add button is enabled when below the maximum', async () => {
+          await applicantQuestions.removeNameInitialQuestionEntity(
+            'Tweety',
+            'Bird',
+          )
+          await expect(addPetsButton).toBeEnabled()
+        })
+
+        await test.step('Add button is disabled while the new last row is blank', async () => {
+          await applicantQuestions.clickAddInitialQuestionEntity('Pets')
+          await expect(addPetsButton).toBeDisabled()
+        })
+
+        await test.step('Add button is re-enabled when the blank row is removed', async () => {
+          await applicantQuestions.removeInitialQuestionEntityByIndex(4)
+          await expect(addPetsButton).toBeEnabled()
+        })
+
+        await test.step('Add button is still enabled after navigating away and back', async () => {
+          await applicantQuestions.clickContinue()
+          await applicantQuestions.clickBack()
+          await expect(addPetsButton).toBeEnabled()
+        })
+
+        const bugsFirstName = blockForm
+          .getByRole('group', {name: 'Pets #1'})
+          .getByRole('textbox', {name: 'First name'})
+
+        await test.step('Add button is disabled when an existing entity is blanked out', async () => {
+          await expect(bugsFirstName).toHaveValue('Bugs')
+          await bugsFirstName.fill('')
+          await expect(addPetsButton).toBeDisabled()
+        })
+
+        await test.step('Add button is still disabled after trying to save with an empty entity', async () => {
+          await applicantQuestions.clickContinue()
+          await expect(
+            blockForm.getByText('Error: Enter the first name for Pets #1.'),
+          ).toBeVisible()
+          await expect(addPetsButton).toBeDisabled()
+        })
+      })
     })
 
     test('keeps a blank radio button or date row on the screen with its error after continue', async ({
@@ -3355,62 +3438,6 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         })
 
         await logout(page)
-      })
-
-      test('applicant repeated entity add button is enabled/disabled correctly', async ({
-        page,
-        applicantQuestions,
-      }) => {
-        const addPetsButton = page.getByRole('button', {name: 'Add Pets'})
-        const errors = page.locator('.cf-applicant-question-errors')
-
-        await applicantQuestions.applyProgram(programName)
-
-        await test.step('Add button is disabled when the maximum number of entities is entered', async () => {
-          await addRepeatedEntity(page, 'Pets', 'Bugs')
-          await addRepeatedEntity(page, 'Pets', 'Daffy')
-          await addRepeatedEntity(page, 'Pets', 'Donald')
-          await addRepeatedEntity(page, 'Pets', 'Tweety')
-          await expect(addPetsButton).toBeDisabled()
-        })
-
-        await test.step('Add button is still disabled after navigating away and back', async () => {
-          await applicantQuestions.clickContinue()
-          await applicantQuestions.clickBack()
-          await expect(addPetsButton).toBeDisabled()
-        })
-
-        await test.step('Add button is enabled when below the maximum', async () => {
-          await applicantQuestions.deleteEnumeratorEntity('Tweety')
-          await expect(addPetsButton).toBeEnabled()
-        })
-
-        await test.step('Add button is disabled if an entity is blank', async () => {
-          await addRepeatedEntity(page, 'Pets', '')
-          await expect(addPetsButton).toBeDisabled()
-        })
-
-        await test.step('Add button is re-enabled when the blank entity is removed', async () => {
-          await applicantQuestions.deleteEnumeratorEntity('')
-          await expect(addPetsButton).toBeEnabled()
-        })
-
-        await test.step('Add button is still enabled after navigating away and back', async () => {
-          await applicantQuestions.clickContinue()
-          await applicantQuestions.clickBack()
-          await expect(addPetsButton).toBeEnabled()
-        })
-
-        await test.step('Add button is disabled when an existing entity is blanked out', async () => {
-          await applicantQuestions.editEnumeratorAnswer('Bugs', '')
-          await expect(addPetsButton).toBeDisabled()
-        })
-
-        await test.step('Add button is still disabled after trying to save with an empty entity', async () => {
-          await applicantQuestions.clickContinue()
-          await expect(errors).toBeVisible()
-          await expect(addPetsButton).toBeDisabled()
-        })
       })
 
       test('applicant can navigate to previous blocks', async ({
