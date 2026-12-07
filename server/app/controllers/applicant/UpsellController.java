@@ -121,7 +121,7 @@ public final class UpsellController extends CiviFormController {
 
               CompletableFuture<Boolean> isPreScreener =
                   programService
-                      .getFullProgramDefinitionAsync(programId)
+                      .getShallowProgramDefinitionAsync(programId)
                       .thenApplyAsync(ProgramDefinition::isPreScreenerForm)
                       .toCompletableFuture();
 

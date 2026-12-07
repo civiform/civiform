@@ -659,7 +659,7 @@ public final class ApplicantService {
     boolean enumeratorImprovementsEnabled =
         settingsManifest.getEnumeratorImprovementsEnabled(request);
     try {
-      ProgramDefinition pd = programService.getFullProgramDefinition(programId);
+      ProgramDefinition pd = programService.getShallowProgramDefinition(programId);
       if (submitterProfile.isTrustedIntermediary()) {
         return getReadOnlyApplicantProgramService(
                 applicantId, programId, enumeratorImprovementsEnabled)
@@ -978,7 +978,7 @@ public final class ApplicantService {
     }
 
     try {
-      if (!programService.getFullProgramDefinition(programId).eligibilityIsGating()) {
+      if (!programService.getShallowProgramDefinition(programId).eligibilityIsGating()) {
         return CompletableFuture.completedFuture(null);
       }
     } catch (ProgramNotFoundException e) {
@@ -998,7 +998,7 @@ public final class ApplicantService {
    */
   private CompletionStage<Void> updateStoredFileAclsForSubmit(long applicantId, long programId) {
     CompletableFuture<ProgramDefinition> programDefinitionCompletableFuture =
-        programService.getFullProgramDefinitionAsync(programId).toCompletableFuture();
+        programService.getShallowProgramDefinitionAsync(programId).toCompletableFuture();
 
     CompletableFuture<List<StoredFileModel>> storedFilesFuture =
         // The enumerator improvements flag only changes block completion and validation checks.

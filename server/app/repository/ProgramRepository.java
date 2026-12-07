@@ -122,7 +122,7 @@ public final class ProgramRepository {
         .exists();
   }
 
-  private Optional<ProgramModel> lookupProgramSync(long id) {
+  public Optional<ProgramModel> lookupProgramSync(long id) {
     return database
         .find(ProgramModel.class)
         .setLabel("ProgramModel.findById")

@@ -251,6 +251,57 @@ public final class ProgramService {
   }
 
   /**
+   * Get the shallow definition for a given program without syncing question associations or
+   * ordering blocks.
+   *
+   * <p>Checks the full-program-definition cache first, and falls back to loading just the {@link
+   * ProgramModel} row from the database. Use this instead of {@link
+   * #getFullProgramDefinition(long)} when the caller only needs program-level metadata or
+   * block/question IDs.
+   *
+   * @param id the ID of the program to retrieve
+   * @return the {@link ProgramDefinition} for the given ID if it exists
+   * @throws ProgramNotFoundException when ID does not correspond to a real Program
+   */
+  public ProgramDefinition getShallowProgramDefinition(long id) throws ProgramNotFoundException {
+    Optional<ProgramDefinition> cached = programRepository.getFullProgramDefinitionFromCache(id);
+    if (cached.isPresent()) {
+      return cached.get();
+    }
+    ProgramModel program =
+        programRepository.lookupProgramSync(id).orElseThrow(() -> new ProgramNotFoundException(id));
+    return programRepository.getShallowProgramDefinition(program);
+  }
+
+  /**
+   * Get the shallow definition of a given program asynchronously without syncing question
+   * associations or ordering blocks. The ID may correspond to any version.
+   *
+   * @param id the ID of the program to retrieve
+   * @return the {@link ProgramDefinition} for the given ID if it exists, or a failed future with
+   *     {@link ProgramNotFoundException} when ID does not correspond to a real Program
+   */
+  public CompletionStage<ProgramDefinition> getShallowProgramDefinitionAsync(long id) {
+    return programRepository
+        .getFullProgramDefinitionFromCache(id)
+        .map(CompletableFuture::completedStage)
+        .orElseGet(
+            () ->
+                programRepository
+                    .lookupProgram(id)
+                    .thenComposeAsync(
+                        programMaybe -> {
+                          if (programMaybe.isEmpty()) {
+                            return CompletableFuture.failedFuture(new ProgramNotFoundException(id));
+                          }
+
+                          return CompletableFuture.completedStage(
+                              programRepository.getShallowProgramDefinition(programMaybe.get()));
+                        },
+                        classLoaderExecutionContext.current()));
+  }
+
+  /**
    * Batch-loads default localized program names for the given program IDs without loading full
    * question associations or blocking on async futures.
    */
@@ -317,6 +368,22 @@ public final class ProgramService {
     return programRepository
         .getActiveProgramFromSlug(programSlug)
         .thenComposeAsync(this::getFullProgramDefinition, classLoaderExecutionContext.current());
+  }
+
+  /**
+   * Get the shallow definition of a given program asynchronously without syncing question
+   * associations or ordering blocks. Gets the active version for the slug.
+   *
+   * @param programSlug the slug of the program to retrieve
+   * @return the active shallow {@link ProgramDefinition} for the given slug if it exists, or a
+   *     failed future if the slug does not correspond to an active program
+   */
+  public CompletionStage<ProgramDefinition> getActiveShallowProgramDefinitionAsync(
+      String programSlug) {
+    return programRepository
+        .getActiveProgramFromSlug(programSlug)
+        .thenApplyAsync(
+            programRepository::getShallowProgramDefinition, classLoaderExecutionContext.current());
   }
 
   /**

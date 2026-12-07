@@ -153,10 +153,10 @@ public final class ProgramSlugHandler {
 
               if (programForExistingApplication.isPresent()) {
                 long programId = programForExistingApplication.get().id();
-                programDefinitionStage = programService.getFullProgramDefinitionAsync(programId);
+                programDefinitionStage = programService.getShallowProgramDefinitionAsync(programId);
               } else {
                 programDefinitionStage =
-                    programService.getActiveFullProgramDefinitionAsync(programSlug);
+                    programService.getActiveShallowProgramDefinitionAsync(programSlug);
               }
               return programDefinitionStage
                   .thenApply(

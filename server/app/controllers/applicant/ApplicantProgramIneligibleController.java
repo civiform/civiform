@@ -151,7 +151,7 @@ public final class ApplicantProgramIneligibleController extends CiviFormControll
                                       Optional<BlockDefinition> blockDefinition = Optional.empty();
                                       try {
                                         programDefinition =
-                                            programService.getFullProgramDefinition(programId);
+                                            programService.getShallowProgramDefinition(programId);
                                         if (blockId.isPresent()) {
                                           blockDefinition =
                                               Optional.of(

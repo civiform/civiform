@@ -1498,7 +1498,7 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
     }
 
     try {
-      ProgramDefinition programDefinition = programService.getFullProgramDefinition(programId);
+      ProgramDefinition programDefinition = programService.getShallowProgramDefinition(programId);
       if (shouldRenderIneligibleBlockView(roApplicantProgramService, programDefinition, blockId)) {
         if (settingsManifest.getProgramSlugUrlsEnabled(request)) {
           return supplyAsync(
