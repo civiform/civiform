@@ -8,7 +8,7 @@
 <div class="usa-form-group">
   <label
     for="email-input"
-    class="usa-label"
+    class="usa-label maxw-none"
     >Email<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
   >
   <div class="display-flex flex-column">

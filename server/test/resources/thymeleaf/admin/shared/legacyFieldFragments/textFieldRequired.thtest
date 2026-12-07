@@ -8,7 +8,7 @@
 <div class="usa-form-group">
   <label
     for="question-name"
-    class="usa-label"
+    class="usa-label maxw-none"
     >Administrative identifier<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
   >
   <div class="display-flex flex-column">

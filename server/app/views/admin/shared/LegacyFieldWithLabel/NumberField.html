@@ -6,7 +6,7 @@
   th:fragment="numberField(id, name, label, value, min)"
   class="usa-form-group"
 >
-  <label th:for="${id}" class="usa-label"
+  <label th:for="${id}" class="usa-label maxw-none"
     >[[${label}]]<span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
     ></span

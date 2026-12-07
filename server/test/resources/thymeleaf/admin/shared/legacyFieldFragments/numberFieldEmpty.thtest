@@ -8,7 +8,7 @@
 <div class="usa-form-group">
   <label
     for="max-length"
-    class="usa-label"
+    class="usa-label maxw-none"
     >Maximum length<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
   >
   <div class="display-flex flex-column">

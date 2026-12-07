@@ -22,7 +22,7 @@
   class="usa-form-group"
   th:classappend="${wrapperClasses}"
 >
-  <label th:for="${id}" class="usa-label"
+  <label th:for="${id}" class="usa-label maxw-none"
     >[[${label}]]<span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(${required})}"
     ></span

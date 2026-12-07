@@ -11,7 +11,7 @@
   th:fragment="emailField(id, name, label, value, required)"
   class="usa-form-group"
 >
-  <label th:for="${id}" class="usa-label"
+  <label th:for="${id}" class="usa-label maxw-none"
     >[[${label}]]<span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(${required})}"
     ></span

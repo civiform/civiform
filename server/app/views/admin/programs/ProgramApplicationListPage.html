@@ -26,10 +26,10 @@
         <legend class="ml-1 text-gray-600">Applications submitted</legend>
         <div class="flex space-x-3">
           <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField(${model.randomFieldId()}, 'fromDate', 'from:', ${model.fromDate}, 'flex')}"
+            th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField(${model.randomFieldId()}, 'fromDate', 'from:', ${model.fromDate}, 'display-flex flex-align-center margin-top-1')}"
           ></div>
           <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField(${model.randomFieldId()}, 'untilDate', 'until:', ${model.untilDate}, 'flex')}"
+            th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField(${model.randomFieldId()}, 'untilDate', 'until:', ${model.untilDate}, 'display-flex flex-align-center margin-top-1')}"
           ></div>
         </div>
       </fieldset>
