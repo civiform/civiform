@@ -138,7 +138,8 @@ public final class QuestionServiceTest extends ResetPostgres {
         questionService.createCopy(original, enumerator);
 
     assertThat(errorAndResult.isError()).isFalse();
-    assertThat(errorAndResult.getResult().getName()).isEqualTo("license date (pet list set) -_- a");
+    assertThat(errorAndResult.getResult().getName())
+        .isEqualTo("license date (pet list set) - copy");
   }
 
   @Test
