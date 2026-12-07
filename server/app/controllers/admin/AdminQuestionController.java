@@ -195,11 +195,7 @@ public final class AdminQuestionController extends CiviFormController {
     }
 
     ImmutableList<EnumeratorQuestionDefinition> enumeratorQuestionDefinitions =
-        service
-            .getReadOnlyQuestionService()
-            .toCompletableFuture()
-            .join()
-            .getUpToDateEnumeratorQuestions();
+        service.getReadOnlyQuestionServiceSync().getUpToDateEnumeratorQuestions();
 
     try {
       QuestionForm questionForm = QuestionFormBuilder.create(questionType);
@@ -217,8 +213,7 @@ public final class AdminQuestionController extends CiviFormController {
               questionForm.setEnumeratorSelectEnabled(false);
             });
       }
-      ReadOnlyQuestionService roService =
-          service.getReadOnlyQuestionService().toCompletableFuture().join();
+      ReadOnlyQuestionService roService = service.getReadOnlyQuestionServiceSync();
       MapQuestionSettingsPartialViewModel mapSettings = buildMapSettingsViewModel(questionForm);
       QuestionFormPageViewModel model =
           new QuestionFormPageMapper()
@@ -399,8 +394,7 @@ public final class AdminQuestionController extends CiviFormController {
             ? routes.AdminQuestionController.index(Optional.empty()).url()
             : questionForm.getRedirectUrl();
 
-    ReadOnlyQuestionService roService =
-        service.getReadOnlyQuestionService().toCompletableFuture().join();
+    ReadOnlyQuestionService roService = service.getReadOnlyQuestionServiceSync();
 
     // Resolve maybeExisting from the draft row when one already exists for this question name.
     // createOrUpdateDraft always targets the draft by name, not by the URL id. If the admin
@@ -501,8 +495,7 @@ public final class AdminQuestionController extends CiviFormController {
   /** Re-renders the new-question form with a form-level error. */
   private Result renderNewQuestionFormWithError(
       Request request, QuestionForm questionForm, String errorText) {
-    ReadOnlyQuestionService roService =
-        service.getReadOnlyQuestionService().toCompletableFuture().join();
+    ReadOnlyQuestionService roService = service.getReadOnlyQuestionServiceSync();
     ImmutableList<EnumeratorQuestionDefinition> enumeratorQuestionDefinitions =
         roService.getUpToDateEnumeratorQuestions();
 

@@ -182,9 +182,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     // 4. Look up the draft by name and verify the image key is still present.
     QuestionDefinition savedDraft =
         questionService
-            .getReadOnlyQuestionService()
-            .toCompletableFuture()
-            .join()
+            .getReadOnlyQuestionServiceSync()
             .getActiveAndDraftQuestions()
             .getDraftQuestionDefinition(activeDefinition.getName())
             .orElseThrow(() -> new AssertionError("No draft found for question"));
