@@ -149,7 +149,7 @@ public final class AdminQuestionImageController extends CiviFormController {
   }
 
   private Result renderError(String errorMessage) {
-    return badRequest(div(errorMessage).withClasses("text-red-600", "text-base", "py-2").toString())
+    return badRequest(div(errorMessage).withClass("usa-error-message").toString())
         .as(Http.MimeTypes.HTML);
   }
 }

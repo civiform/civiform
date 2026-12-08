@@ -139,12 +139,7 @@ export class AdminQuestions {
   }
 
   selectorForExportOption(exportOption: string) {
-    // USWDS radios sit next to their label. The question form still has one
-    // legacy radio wrapped in its label.
-    return [
-      `.usa-radio:has(label:text-is("${exportOption}")) input`,
-      `label:text-is("${exportOption}") input`,
-    ].join(', ')
+    return `.usa-radio:has(label:text-is("${exportOption}")) input`
   }
 
   async expectAdminQuestionsPageWithSuccessToast(successText: string) {
