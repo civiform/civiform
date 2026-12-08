@@ -289,6 +289,68 @@ public final class AccountRepositoryTest extends ResetPostgres {
   }
 
   @Test
+  public void updateApplicantSync() {
+    ApplicantModel applicant = new ApplicantModel();
+    applicant.save();
+    applicant.setDateOfBirth("2021-01-01");
+
+    repo.updateApplicantSync(applicant);
+
+    ApplicantModel found = repo.lookupApplicantSync(applicant.id).get();
+    assertThat(found.id).isEqualTo(applicant.id);
+    assertThat(found.getDateOfBirth().get().toString()).isEqualTo("2021-01-01");
+  }
+
+  @Test
+  public void lookupApplicantByAuthorityId_returnsEmptyOptionalWhenAccountNotFound() {
+    assertThat(repo.lookupApplicantByAuthorityId(AUTHORITY_ID)).isEmpty();
+  }
+
+  @Test
+  public void lookupApplicantByAuthorityId_findsCorrectApplicant() {
+    saveApplicant("Alice");
+    ApplicantModel two = saveApplicant("Bob");
+    two.getAccount().setAuthorityId(AUTHORITY_ID).save();
+
+    assertThat(repo.lookupApplicantByAuthorityId(AUTHORITY_ID)).hasValue(two);
+  }
+
+  @Test
+  public void lookupApplicantByAuthorityId_createsApplicantWhenAccountHasNone() {
+    AccountModel account = new AccountModel().setAuthorityId(AUTHORITY_ID);
+    account.save();
+
+    ApplicantModel created = repo.lookupApplicantByAuthorityId(AUTHORITY_ID).get();
+
+    assertThat(created.getAccount().id).isEqualTo(account.id);
+    assertThat(repo.lookupApplicantSync(created.id)).hasValue(created);
+  }
+
+  @Test
+  public void lookupApplicantByEmail_returnsEmptyOptionalWhenAccountNotFound() {
+    assertThat(repo.lookupApplicantByEmail(EMAIL)).isEmpty();
+  }
+
+  @Test
+  public void lookupApplicantByEmail_findsCorrectApplicant() {
+    saveApplicant("Alice");
+    ApplicantModel two = saveApplicant("Bob");
+
+    assertThat(repo.lookupApplicantByEmail("Bob@email.com")).hasValue(two);
+  }
+
+  @Test
+  public void lookupApplicantByEmail_createsApplicantWhenAccountHasNone() {
+    AccountModel account = new AccountModel().setEmailAddress(EMAIL);
+    account.save();
+
+    ApplicantModel created = repo.lookupApplicantByEmail(EMAIL).get();
+
+    assertThat(created.getAccount().id).isEqualTo(account.id);
+    assertThat(repo.lookupApplicantSync(created.id)).hasValue(created);
+  }
+
+  @Test
   public void lookupApplicantSync_returnsEmptyOptionalWhenApplicantNotFound() {
     Optional<ApplicantModel> found = repo.lookupApplicantSync(1L);
 
