@@ -167,17 +167,12 @@ public final class AccountRepository {
         });
   }
 
-  public CompletionStage<Optional<ApplicantModel>> lookupApplicantByAuthorityId(
-      String authorityId) {
-    return supplyAsync(
-        () -> lookupAccountByAuthorityId(authorityId).map(this::getOrCreateApplicant),
-        dbExecutionContext);
+  public Optional<ApplicantModel> lookupApplicantByAuthorityId(String authorityId) {
+    return lookupAccountByAuthorityId(authorityId).map(this::getOrCreateApplicant);
   }
 
-  public CompletionStage<Optional<ApplicantModel>> lookupApplicantByEmail(String emailAddress) {
-    return supplyAsync(
-        () -> lookupAccountByEmail(emailAddress).map(this::getOrCreateApplicant),
-        dbExecutionContext);
+  public Optional<ApplicantModel> lookupApplicantByEmail(String emailAddress) {
+    return lookupAccountByEmail(emailAddress).map(this::getOrCreateApplicant);
   }
 
   public CompletionStage<Void> insertApplicant(ApplicantModel applicant) {
