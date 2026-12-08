@@ -16,7 +16,7 @@ public final class TrustedIntermediaryClientInfoFormFragmentsTest {
   private static final String DIR = "trustedintermediary/clientInfoForm/";
 
   @Test
-  public void inputField_required_showsIndicatorAndSetsAriaRequired() {
+  public void inputField_required_showsIndicatorAndSetsRequired() {
     ThymeleafFragmentTester.run(DIR + "inputFieldRequired.thtest");
   }
 

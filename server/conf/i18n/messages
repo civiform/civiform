@@ -54,6 +54,8 @@ content.requiredFieldsNote=Note: Fields marked with a {0} are required.
 # Disclaimer at top of form explaining that asterisks mark required questions. The placeholder is the red, bold asterisk used throughout the page.
 content.requiredFieldsNoteNorthStar=Required fields are marked with an asterisk ({0}).
 content.optional=(optional)
+# Screen-reader-only required marker for controls (such as input type=date) where VoiceOver focuses internal steppers and does not announce the HTML required attribute.
+content.required=(required)
 toast.errorMessageOutline=Error: {0}
 # Description for an "X" button that will close a dialog, modal, or page.
 button.close=Close
