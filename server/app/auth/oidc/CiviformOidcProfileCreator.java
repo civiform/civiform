@@ -260,8 +260,7 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
 
     if (isTi || isProgramAdmin || isCiviFormAdmin) {
       // Log if the TI/Admin is using guest accounts to apply.
-      boolean guestHasApplications =
-          !guestProfile.getApplicant().join().getApplications().isEmpty();
+      boolean guestHasApplications = !guestProfile.getApplicantSync().getApplications().isEmpty();
       if (guestHasApplications) {
         String accountDescriptor = "";
         if (isTi) {
@@ -278,7 +277,7 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
                 + "in. This is typically undesired. The Guest account will not be merged.",
             accountDescriptor,
             accountId,
-            guestProfile.getAccount().join().id);
+            guestProfile.getAccountSync().id);
       }
       return true;
     }
