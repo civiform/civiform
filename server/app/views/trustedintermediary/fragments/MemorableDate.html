@@ -1,7 +1,8 @@
 <!--/*
   USWDS memorable date (month/day/year) with the incomplete-date error state,
   legacy ViewUtils.makeMemorableDate-parity markup with localized labels. The
-  date is never required here, so the required indicators render hidden.
+  per-part required indicators render hidden. The required param sets 
+  aria-required on each date part.
 
   With hasErrors, empty parts are outlined; when all parts are filled, only
   invalid parts are outlined (or all parts when they look valid but still
@@ -24,9 +25,11 @@
                                  error.incompleteDate (client-list search).
                                  Client forms pass false; fieldErrors owns the
                                  message.
+    required                   - set aria-required on each date part.
+    describedBy                - aria-describedby id, or null to omit.
 */-->
 <fieldset
-  th:fragment="memorableDate(idPrefix, monthName, monthValue, dayName, dayValue, yearName, yearValue, hasErrors, showIncompleteDateMessage)"
+  th:fragment="memorableDate(idPrefix, monthName, monthValue, dayName, dayValue, yearName, yearValue, hasErrors, showIncompleteDateMessage, required, describedBy)"
   th:with="monthEmpty=${#strings.isEmpty(monthValue)}, dayEmpty=${#strings.isEmpty(dayValue)}, yearEmpty=${#strings.isEmpty(yearValue)}, anyEmpty=${monthEmpty or dayEmpty or yearEmpty}, monthValid=${!monthEmpty and monthValue.matches('0?[1-9]|1[0-2]')}, yearValid=${!yearEmpty and yearValue.matches('[0-9]{4}')}, dayPatternOk=${!dayEmpty and dayValue.matches('0?[1-9]|[12][0-9]|3[01]')}, allPatternsOk=${monthValid and yearValid and dayPatternOk}, monthError=${hasErrors and (monthEmpty or (!anyEmpty and (!monthValid or allPatternsOk)))}, dayError=${hasErrors and (dayEmpty or (!anyEmpty and (!dayPatternOk or allPatternsOk)))}, yearError=${hasErrors and (yearEmpty or (!anyEmpty and (!yearValid or allPatternsOk)))}"
   th:id="|${idPrefix}-fieldset|"
   class="usa-fieldset"
@@ -48,7 +51,9 @@
         th:class="${monthError} ? 'usa-input--error mt-2.5 py-1' : 'usa-select'"
         th:id="|${idPrefix}-month|"
         th:name="${monthName}"
-        aria-describedby="mdHint"
+        th:aria-describedby="${describedBy}"
+        th:aria-invalid="${monthError} ? 'true'"
+        th:aria-required="${required} ? 'true'"
       >
         <option
           value=""
@@ -74,7 +79,9 @@
         th:class="${dayError} ? 'usa-input--error mt-2.5' : 'usa-input'"
         th:id="|${idPrefix}-day|"
         th:name="${dayName}"
-        aria-describedby="mdHint"
+        th:aria-describedby="${describedBy}"
+        th:aria-invalid="${dayError} ? 'true'"
+        th:aria-required="${required} ? 'true'"
         inputmode="numeric"
         maxlength="2"
         pattern="[0-9]*"
@@ -91,7 +98,9 @@
         th:class="${yearError} ? 'usa-input--error mt-2.5' : 'usa-input'"
         th:id="|${idPrefix}-year|"
         th:name="${yearName}"
-        aria-describedby="mdHint"
+        th:aria-describedby="${describedBy}"
+        th:aria-invalid="${yearError} ? 'true'"
+        th:aria-required="${required} ? 'true'"
         minlength="4"
         inputmode="numeric"
         maxlength="4"

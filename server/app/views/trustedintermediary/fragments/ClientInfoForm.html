@@ -166,7 +166,7 @@
   ></label>
   <div class="flex flex-col">
     <fieldset
-      th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', ${field.month()}, 'dobDay', ${field.day()}, 'dobYear', ${field.year()}, ${field.hasErrors()}, false)}"
+      th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', ${field.month()}, 'dobDay', ${field.day()}, 'dobYear', ${field.year()}, ${field.hasErrors()}, false, true, ${field.hasErrors()} ? 'date-of-birth-errors' : null)}"
     ></fieldset>
     <div th:replace="~{:: fieldErrors('date-of-birth', ${field})}"></div>
   </div>

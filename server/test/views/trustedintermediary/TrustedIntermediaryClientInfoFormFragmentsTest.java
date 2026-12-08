@@ -27,6 +27,15 @@ public final class TrustedIntermediaryClientInfoFormFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "inputFieldErrors.thtest");
   }
 
+  /**
+   * dobField with errors: aria-required on each memorable-date part, aria-describedby to
+   * date-of-birth-errors, aria-invalid on outlined parts, and fieldErrors below the fieldset.
+   */
+  @Test
+  public void dobField_withErrors_setsAriaRequiredAndAssociatesFieldErrors() {
+    ThymeleafFragmentTester.run(DIR + "dobFieldErrors.thtest");
+  }
+
   /** Legacy source: the phone field's inputmode attribute and placeholder text. */
   @Test
   public void inputField_withInputmodeAndPlaceholder_rendersBothAttributes() {

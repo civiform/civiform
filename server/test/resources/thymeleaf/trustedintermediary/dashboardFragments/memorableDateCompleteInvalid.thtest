@@ -20,9 +20,10 @@ option.memorableDate.November=11 - November
 option.memorableDate.December=12 - December
 # ----------------------------------------------------------------------
 %INPUT
-<fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', '1', 'dobDay', '33', 'dobYear', '2000', true, false)}"></fieldset>
+<fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', '1', 'dobDay', '33', 'dobYear', '2000', true, false, true, 'date-of-birth-errors')}"></fieldset>
 # ----------------------------------------------------------------------
-# hasErrors with all parts filled outlines only the invalid day.
+# hasErrors with all parts filled outlines only the invalid day. required and
+# describedBy match the add/edit ClientInfoForm dobField call.
 %OUTPUT
 <fieldset id="date-of-birth-fieldset" class="usa-fieldset">
   <div class="text-red-600 text-xs" id="memorable_date_error">
@@ -36,7 +37,8 @@ option.memorableDate.December=12 - December
         class="usa-select"
         id="date-of-birth-month"
         name="dobMonth"
-        aria-describedby="mdHint"
+        aria-describedby="date-of-birth-errors"
+        aria-required="true"
       >
         <option value="">- Select -</option>
         <option value="1" selected="selected">01 - January</option>
@@ -61,7 +63,9 @@ option.memorableDate.December=12 - December
         class="usa-input--error mt-2.5"
         id="date-of-birth-day"
         name="dobDay"
-        aria-describedby="mdHint"
+        aria-describedby="date-of-birth-errors"
+        aria-invalid="true"
+        aria-required="true"
         inputmode="numeric"
         maxlength="2"
         pattern="[0-9]*"
@@ -76,7 +80,8 @@ option.memorableDate.December=12 - December
         class="usa-input"
         id="date-of-birth-year"
         name="dobYear"
-        aria-describedby="mdHint"
+        aria-describedby="date-of-birth-errors"
+        aria-required="true"
         minlength="4"
         inputmode="numeric"
         maxlength="4"
