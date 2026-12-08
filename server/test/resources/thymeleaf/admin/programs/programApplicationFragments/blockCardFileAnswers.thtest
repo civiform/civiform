@@ -27,42 +27,37 @@ block = @views.admin.programs.ProgramApplicationPageViewModel$BlockCard@builder(
 %INPUT
 <div th:replace="~{admin/programs/fragments/ApplicationBlockCard :: blockCard(${block})}"></div>
 # ----------------------------------------------------------------------
-# Links in the multi-file list are styled; the single-file link is not.
+# Both the multi-file list and the single-file link are usa-link links.
 %OUTPUT
-<div class="cf-admin-application-block-card w-full shadow-lg mb-4">
-  <div class="border border-gray-300 bg-white rounded p-4">
-    <div class="flex">
-      <div>
-        <div class="text-black font-bold text-xl mb-2">Documents</div>
-      </div>
-      <p class="flex-grow"></p>
-      <p class="text-gray-700 italic"></p>
+<div class="usa-card cf-admin-application-block-card">
+  <div class="usa-card__container margin-x-0">
+    <div
+      class="usa-card__header display-flex flex-wrap flex-align-baseline flex-justify"
+    >
+      <h3 class="usa-card__heading margin-right-2">Documents</h3>
+      <p class="margin-0 text-base text-italic"></p>
     </div>
-    <div class="w-full">
-      <div class="flex">
-        <div class="mb-8">
-          <div class="text-gray-400 text-base line-clamp-3">files-q</div>
+    <div class="usa-card__body spacing-2">
+      <div class="grid-row grid-gap-2">
+        <div class="grid-col-12 tablet:grid-col-4 text-base-dark">files-q</div>
+        <div class="grid-col-12 tablet:grid-col-fill">
+          <a href="/admin/applicant-files/key-1" class="usa-link">a.pdf</a><span>, </span>
+          <a href="/admin/applicant-files/key-2" class="usa-link">b.pdf</a>
         </div>
-        <p class="w-8"></p>
-        <div class="text-gray-700 text-base">
-          <a href="/admin/applicant-files/key-1" class="text-blue-600">a.pdf</a><span>, </span>
-          <a href="/admin/applicant-files/key-2" class="text-blue-600">b.pdf</a>
-        </div>
-        <p class="flex-grow"></p>
-        <div class="flex-auto text-right font-light text-xs">
+        <div
+          class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base"
+        >
           <div class="cf-bt-date">Answered on 2024/01/01</div>
         </div>
       </div>
-      <div class="flex">
-        <div class="mb-8">
-          <div class="text-gray-400 text-base line-clamp-3">file-q</div>
+      <div class="grid-row grid-gap-2">
+        <div class="grid-col-12 tablet:grid-col-4 text-base-dark">file-q</div>
+        <div class="grid-col-12 tablet:grid-col-fill">
+          <a href="/admin/applicant-files/key-3" class="usa-link">resume.pdf</a>
         </div>
-        <p class="w-8"></p>
-        <div class="text-gray-700 text-base">
-          <a href="/admin/applicant-files/key-3">resume.pdf</a>
-        </div>
-        <p class="flex-grow"></p>
-        <div class="flex-auto text-right font-light text-xs">
+        <div
+          class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base"
+        >
           <div class="cf-bt-date">Answered on 2024/01/02</div>
         </div>
       </div>
