@@ -14,6 +14,7 @@ import play.mvc.Http;
 import services.ProgramBlockValidation;
 import services.question.types.QuestionType;
 import services.settings.SettingsManifest;
+import views.style.ReferenceClasses;
 import views.style.StyleUtils;
 
 /**
@@ -83,7 +84,8 @@ public final class CreateQuestionButton {
         button("Create new question")
             .withId(parentId)
             .withType("button")
-            .withClass(
+            .withClasses(
+                ReferenceClasses.WITH_DROPDOWN,
                 isPrimaryButton ? ButtonStyles.SOLID_BLUE : ButtonStyles.OUTLINED_WHITE_WITH_ICON);
     DivTag dropdown =
         div()
