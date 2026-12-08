@@ -1,12 +1,15 @@
 package controllers.admin;
 
 import auth.Authorizers;
+import auth.CiviFormProfile;
 import auth.ProfileUtils;
 import com.google.common.base.Preconditions;
+import com.google.common.collect.ImmutableSet;
 import com.typesafe.config.Config;
 import controllers.BadRequestException;
 import controllers.CiviFormController;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.concurrent.CompletionStage;
 import javax.inject.Inject;
 import org.pac4j.play.java.Secure;
@@ -15,6 +18,7 @@ import play.mvc.Result;
 import repository.VersionRepository;
 import services.program.ProgramService;
 import services.reporting.ReportingService;
+import services.reporting.ReportingService.MonthlyStats;
 import views.admin.reporting.AdminReportingPageView;
 import views.admin.reporting.AdminReportingPageViewModel;
 import views.admin.reporting.AdminReportingProgramPageView;
@@ -51,7 +55,7 @@ public final class AdminReportingController extends CiviFormController {
   public Result index(Http.Request request) {
     AdminReportingPageViewModel model =
         AdminReportingPageViewModel.builder()
-            .monthlyStats(reportingService.getMonthlyStats())
+            .monthlyStats(monthlyStatsForCurrentUser(request))
             .useDeterministicStats(useDeterministicStats)
             .build();
 
@@ -60,10 +64,14 @@ public final class AdminReportingController extends CiviFormController {
 
   @Secure(authorizers = Authorizers.Labels.ANY_ADMIN)
   public CompletionStage<Result> show(Http.Request request, String programSlug) {
+    Optional<ImmutableSet<String>> visiblePrograms = programsVisibleToCurrentUser(request);
     return programService
         .getActiveFullProgramDefinitionAsync(programSlug)
         .thenApply(
             programDefinition -> {
+              if (!canView(visiblePrograms, programDefinition.adminName())) {
+                return unauthorized();
+              }
               AdminReportingProgramPageViewModel model =
                   AdminReportingProgramPageViewModel.builder()
                       .monthlySubmissionsForProgram(
@@ -82,13 +90,17 @@ public final class AdminReportingController extends CiviFormController {
   }
 
   @Secure(authorizers = Authorizers.Labels.ANY_ADMIN)
-  public Result downloadProgramCsv(String programSlug) {
+  public Result downloadProgramCsv(Http.Request request, String programSlug) {
+    Optional<ImmutableSet<String>> visiblePrograms = programsVisibleToCurrentUser(request);
     String programName =
         programService
             .getActiveFullProgramDefinitionAsync(programSlug)
             .toCompletableFuture()
             .join()
             .adminName();
+    if (!canView(visiblePrograms, programName)) {
+      return unauthorized();
+    }
 
     String csv = reportingService.applicationsToProgramByMonthCsv(programName);
 
@@ -107,14 +119,16 @@ public final class AdminReportingController extends CiviFormController {
   }
 
   @Secure(authorizers = Authorizers.Labels.ANY_ADMIN)
-  public Result downloadCsv(String dataSetName) {
+  public Result downloadCsv(Http.Request request, String dataSetName) {
+    MonthlyStats stats = monthlyStatsForCurrentUser(request);
     String csv;
 
     try {
       csv =
           switch (DataSetName.valueOf(dataSetName)) {
-            case APPLICATION_COUNTS_BY_MONTH -> reportingService.applicationCountsByMonthCsv();
-            case APPLICATION_COUNTS_BY_PROGRAM -> reportingService.applicationCountsByProgramCsv();
+            case APPLICATION_COUNTS_BY_MONTH -> reportingService.applicationCountsByMonthCsv(stats);
+            case APPLICATION_COUNTS_BY_PROGRAM ->
+                reportingService.applicationCountsByProgramCsv(stats);
             default -> throw new BadRequestException("Unrecognized DataSetName: " + dataSetName);
           };
     } catch (IllegalArgumentException | NullPointerException e) {
@@ -128,5 +142,30 @@ public final class AdminReportingController extends CiviFormController {
             String.format(
                 "attachment; filename=\"%s\"",
                 String.format("CiviForm_%s.csv", dataSetName.toLowerCase(Locale.ROOT))));
+  }
+
+  /**
+   * Returns the admin names of the programs whose reporting the current user may see, or empty if
+   * they may see every program. CiviForm admins see every program; program admins only see the
+   * programs they administer, including in the all-program totals.
+   */
+  private Optional<ImmutableSet<String>> programsVisibleToCurrentUser(Http.Request request) {
+    CiviFormProfile profile = profileUtils.currentUserProfile(request);
+    if (profile.isCiviFormAdmin()) {
+      return Optional.empty();
+    }
+    return Optional.of(
+        ImmutableSet.copyOf(profile.getAccount().join().getAdministeredProgramNames()));
+  }
+
+  private MonthlyStats monthlyStatsForCurrentUser(Http.Request request) {
+    return programsVisibleToCurrentUser(request)
+        .map(reportingService::getMonthlyStatsForPrograms)
+        .orElseGet(reportingService::getMonthlyStats);
+  }
+
+  private static boolean canView(
+      Optional<ImmutableSet<String>> visiblePrograms, String programName) {
+    return visiblePrograms.map(programs -> programs.contains(programName)).orElse(true);
   }
 }
