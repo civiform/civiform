@@ -45,8 +45,11 @@ public final class TrustedIntermediaryDashboardFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "memorableDateValues.thtest");
   }
 
+  /**
+   * Incomplete memorable date outlines empty parts; incomplete-date copy is owned by the caller.
+   */
   @Test
-  public void memorableDate_incompleteDate_showsErrorAndOutlinesEmptyParts() {
+  public void memorableDate_incompleteDate_outlinesEmptyParts() {
     ThymeleafFragmentTester.run(DIR + "memorableDateError.thtest");
   }
 

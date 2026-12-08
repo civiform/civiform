@@ -588,7 +588,7 @@ test.describe('Trusted intermediaries', () => {
     await tiDashboard.fillDateOfBirth(client.dobDate)
 
     await page.getByRole('button', {name: 'Save'}).click()
-    await validateScreenshot(page, 'cannot-add-client-with-existing-email')
+    await validateScreenshot(page, 'cannot-add-client-invalid-email')
     await tiDashboard.gotoTIDashboardPage(page)
     await waitForPageJsLoad(page)
     await tiDashboard.expectDashboardNotContainClient(client)
@@ -627,7 +627,7 @@ test.describe('Trusted intermediaries', () => {
     await tiDashboard.fillDateOfBirth(client2.dobDate)
 
     await page.getByRole('button', {name: 'Save'}).click()
-    await validateScreenshot(page, 'cannot-add-client-invalid-email')
+    await validateScreenshot(page, 'cannot-add-client-with-existing-email')
   })
 
   test('ti landing page is the TI Dashboard', async ({page, tiDashboard}) => {

@@ -270,7 +270,7 @@ export class TIDashboard {
   }
 
   async expectDateSearchError() {
-    const errorDiv = await this.page.innerHTML('#memorable_date_error')
+    const errorDiv = await this.page.innerHTML('#date-of-birth-search-error')
     expect(errorDiv).toContain('Error:')
   }
 
