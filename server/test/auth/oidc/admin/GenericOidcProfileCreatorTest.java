@@ -1,11 +1,13 @@
 package auth.oidc.admin;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import auth.CiviFormProfile;
 import auth.CiviFormProfileData;
 import auth.IdentityProviderType;
 import auth.ProfileFactory;
+import auth.ProfileMergeConflictException;
 import auth.Role;
 import auth.oidc.OidcClientProviderParams;
 import com.google.common.collect.ImmutableList;
@@ -15,6 +17,7 @@ import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
 import java.util.Optional;
 import models.AccountModel;
+import models.ApplicantModel;
 import org.junit.Before;
 import org.junit.Test;
 import org.pac4j.oidc.client.OidcClient;
@@ -109,6 +112,32 @@ public final class GenericOidcProfileCreatorTest extends ResetPostgres {
             /* maybeCiviFormProfile= */ Optional.empty(), profile);
 
     assertThat(profileData.getRoles()).doesNotContain("ROLE_CIVIFORM_ADMIN");
+  }
+
+  @Test
+  public void mergeCiviFormProfile_otherIdentityWithSameEmail_leavesGlobalAdminUnchanged() {
+    AccountModel account = resourceCreator.insertAccount();
+    account
+        .setEmailAddress("email@example.com")
+        .setAuthorityId("iss: issuer sub: subject")
+        .setGlobalAdmin(true)
+        .save();
+    ApplicantModel applicant = resourceCreator.insertApplicant();
+    applicant.setAccount(account);
+    applicant.save();
+    OidcProfile otherIdentity = new OidcProfile();
+    otherIdentity.addAttribute("email", "email@example.com");
+    otherIdentity.addAttribute("groups", ImmutableList.of("NON_ADMIN_GROUP"));
+    otherIdentity.addAttribute("iss", "issuer");
+    otherIdentity.setId("other-subject");
+
+    assertThatThrownBy(
+            () ->
+                genericOidcProfileCreator.mergeCiviFormProfile(
+                    Optional.of(profileFactory.wrap(applicant)), otherIdentity))
+        .hasRootCauseInstanceOf(ProfileMergeConflictException.class);
+    account.refresh();
+    assertThat(account.getGlobalAdmin()).isTrue();
   }
 
   @Test

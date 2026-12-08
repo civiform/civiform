@@ -8,9 +8,7 @@
 */-->
 <th:block th:fragment="build(yesNoConfig)" xmlns:th="http://www.thymeleaf.org">
   <div th:if="${yesNoConfig.showLabel()}">
-    <label
-      data-testId="yes-no-options-label"
-      class="text-sm font-medium text-gray-700"
+    <label data-testId="yes-no-options-label" class="usa-label margin-top-0"
       >Select answer options<span
         th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
       ></span
@@ -18,7 +16,7 @@
   </div>
   <div
     th:each="row : ${yesNoConfig.options()}"
-    class="cf-multi-option-question-option grid items-center"
+    class="cf-multi-option-question-option"
   >
     <input
       name="optionIds[]"
@@ -35,27 +33,27 @@
       th:value="${row.optionText()}"
       class="display-none"
     />
-    <div
-      class="usa-checkbox flex-align-center border-width-1px border-base radius-md grid-row items-center padding-1 margin-1"
-    >
+    <div class="usa-checkbox">
       <input
         th:id="${row.adminName()}"
         type="checkbox"
         name="displayedOptionIds[]"
         th:value="${row.optionId()}"
-        class="usa-checkbox__input"
+        class="usa-checkbox__input usa-checkbox__input--tile"
         th:checked="${row.checked()}"
         th:disabled="${row.required()}"
       />
       <label
         th:for="${row.adminName()}"
         th:aria-label="${row.ariaLabel()}"
-        class="usa-checkbox__label margin-top-0 flex flex-align-center"
+        class="usa-checkbox__label"
       >
-        <div class="flex-column">
-          <div><strong>Admin ID: </strong>[[${row.adminName()}]]</div>
-          <div><strong>Option text: </strong>[[${row.optionText()}]]</div>
-        </div>
+        <span class="display-block"
+          ><strong>Admin ID: </strong>[[${row.adminName()}]]</span
+        >
+        <span class="display-block"
+          ><strong>Option text: </strong>[[${row.optionText()}]]</span
+        >
       </label>
     </div>
     <input

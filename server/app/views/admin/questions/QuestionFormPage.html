@@ -1,612 +1,635 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.questions.QuestionFormPageViewModel"*/-->
 <th:block th:fragment="content">
-  <!--/* The layout's <main> is the flex row (isWidescreen), so the form and
-       preview are its direct children, matching the legacy j2html DOM. */-->
-  <div
-    id="question-form"
-    hx-ext="response-targets"
-    class="border-gray-400 border-r p-6 flex flex-col h-full overflow-hidden overflow-y-auto relative w-2/5"
-  >
-    <h1 class="mb-4" th:text="${model.title}"></h1>
+  <div class="display-flex">
+    <div
+      id="question-form"
+      hx-ext="response-targets"
+      class="grid-col-5 padding-top-205 padding-x-3 border-right-1px border-base-lighter spacing-3"
+    >
+      <h1 th:text="${model.title}"></h1>
 
-    <!--/* Markup cloned by the client when adding a new multi-option answer. */-->
-    <template id="multi-option-question-answer-template">
-      <div
-        th:replace="~{admin/questions/fragments/MultiOptionRow :: multiOptionRow(true, '', '', '', ${model.randomFieldId()}, ${model.randomFieldId()}, ${model.randomFieldId()}, ${model.showScores}, null, ${model.randomFieldId()})}"
-      ></div>
-    </template>
-
-    <form id="full-edit-form" method="POST" th:action="${model.formActionUrl}">
-      <input hidden name="questionType" th:value="${model.questionTypeName}" />
-      <input hidden name="redirectUrl" th:value="${model.redirectUrl}" />
-      <input
-        hidden
-        name="concurrencyToken"
-        id="concurrencyToken"
-        th:value="${model.concurrencyToken}"
-      />
-      <p class="text-sm">
-        <span class="text-gray-600">Note: Fields marked with a </span
-        ><span class="text-red-600">*</span
-        ><span class="text-gray-600"> are required.</span>
-      </p>
-
-      <h2 class="py-2 mt-6 font-semibold">Visible to applicants</h2>
-
-      <!--/* Hidden by default; preview.ts reveals it when an enumerator is
-             selected. Rendered via th:text so the sentences stay contiguous
-             in the output regardless of source formatting. */-->
-      <div
-        id="repeated-question-information"
-        class="hidden text-blue-600 text-sm p-2 font-mono border-4 border-blue-400 space-y-4"
-      >
-        <p
-          th:text="${model.enumeratorImprovementsEnabled} ? #{text.repeatedQuestion.listSetInformation} : 'By selecting an enumerator, you are creating a repeated question - a question that is asked for each repeated entity enumerated by the applicant.'"
-        ></p>
-        <th:block th:unless="${model.enumeratorImprovementsEnabled}">
-          <p>
-            Please reference the applicant-defined repeated entity name to give
-            the applicant context on which repeated entity they are answering
-            the question for by using <em>"$this"</em> in the
-            <strong>question's text</strong> and optionally the
-            <strong>help text.</strong>
-          </p>
-          <p>
-            To reference the repeated entities containing this one, use
-            <em>"$this.parent"</em>, <em>"$this.parent.parent"</em>, etc.
-          </p>
-        </th:block>
-      </div>
-
-      <div
-        th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('question-text-textarea', 'questionText', 'Question text displayed to the applicant', ${model.questionText}, true, false, true, true, 'mb-2')}"
-      ></div>
-      <th:block th:if="${model.showHelpText}">
+      <!--/* Markup cloned by the client when adding a new multi-option answer. */-->
+      <template id="multi-option-question-answer-template">
         <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('question-help-text-textarea', 'questionHelpText', 'Question help text displayed to the applicant', ${model.questionHelpText}, false, false, true, true, 'mb-2')}"
+          th:replace="~{admin/questions/fragments/MultiOptionRow :: multiOptionRow(true, '', '', '', ${model.randomFieldId()}, ${model.randomFieldId()}, ${model.randomFieldId()}, ${model.showScores}, null, ${model.randomFieldId()})}"
         ></div>
-      </th:block>
+      </template>
 
-      <th:block
-        th:if="${model.editMode and model.imagesInQuestionFeatureEnabled}"
+      <form
+        id="full-edit-form"
+        method="POST"
+        th:action="${model.formActionUrl}"
+        class="spacing-4"
       >
-        <!-- 1. Alt-Text field -->
-        <cf:input
-          id="questionImageDescription"
-          name="questionImageDescription"
-          is-valid="true"
-          th:label="#{label.adminQuestionImage.altText}"
-          th:validation-message="#{validation.adminQuestionImage.altTextRequired}"
-          th:value="${model.questionImageDescription}"
-        />
+        <p class="usa-hint">
+          Note: Fields marked with a
+          <span class="usa-hint--required">*</span> are required.
+        </p>
 
-        <!-- 2. Image upload field (starts disabled if alt-text is empty) -->
-        <div class="usa-form-group">
-          <label
-            class="usa-label"
-            id="question-image-input-label"
-            for="question-image-input"
-            >Image upload</label
-          >
+        <div class="spacing-2">
+          <h2>Visible to applicants</h2>
 
+          <!--/* Hidden by default; preview.ts reveals it when an enumerator is
+                 selected. Rendered via th:text so the sentences stay contiguous
+                 in the output regardless of source formatting. */-->
           <div
-            id="existing-image-alert"
-            data-testid="existing-image-alert"
-            th:classappend="${model.hasExistingImage() ? '' : 'hidden'}"
-            class="usa-alert usa-alert--info usa-alert--slim mb-2"
+            id="repeated-question-information"
+            class="usa-alert usa-alert--info usa-alert--slim display-none"
           >
-            <div class="usa-alert__body">
-              <p class="usa-alert__text">
-                A file is currently uploaded for this question:
-                <span
-                  id="existing-image-filename"
-                  class="font-mono font-bold"
-                  th:text="${model.getExistingImageFileName().orElse('')}"
-                ></span
-                >. Selecting a new file will replace it.
-              </p>
+            <div class="usa-alert__body spacing-1">
+              <p
+                class="usa-alert__text"
+                th:text="${model.enumeratorImprovementsEnabled} ? #{text.repeatedQuestion.listSetInformation} : 'By selecting an enumerator, you are creating a repeated question - a question that is asked for each repeated entity enumerated by the applicant.'"
+              ></p>
+              <th:block th:unless="${model.enumeratorImprovementsEnabled}">
+                <p class="usa-alert__text">
+                  Please reference the applicant-defined repeated entity name to
+                  give the applicant context on which repeated entity they are
+                  answering the question for by using <em>"$this"</em> in the
+                  <strong>question's text</strong> and optionally the
+                  <strong>help text.</strong>
+                </p>
+                <p class="usa-alert__text">
+                  To reference the repeated entities containing this one, use
+                  <em>"$this.parent"</em>, <em>"$this.parent.parent"</em>, etc.
+                </p>
+              </th:block>
             </div>
           </div>
 
           <div
-            class="usa-hint"
-            id="question-image-file-input-hint"
-            th:text="|The maximum size for image upload is ${questionImageMaxFileSizeMb}MB.|"
+            th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('question-text-textarea', 'questionText', 'Question text displayed to the applicant', ${model.questionText}, true, false, true, true, '')}"
           ></div>
-          <!-- USWDS replaces the label with its own aria-label. See the comment on the file input in questiontypes/FileUploadQuestionFragment.html (#10438). -->
+          <th:block th:if="${model.showHelpText}">
+            <div
+              th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('question-help-text-textarea', 'questionHelpText', 'Question help text displayed to the applicant', ${model.questionHelpText}, false, false, true, true, '')}"
+            ></div>
+          </th:block>
+
+          <div
+            th:if="${model.editMode and model.imagesInQuestionFeatureEnabled}"
+            class="spacing-2"
+          >
+            <!-- 1. Alt-Text field -->
+            <cf:input
+              id="questionImageDescription"
+              name="questionImageDescription"
+              is-valid="true"
+              th:label="#{label.adminQuestionImage.altText}"
+              th:validation-message="#{validation.adminQuestionImage.altTextRequired}"
+              th:value="${model.questionImageDescription}"
+            />
+
+            <!-- 2. Image upload field (starts disabled if alt-text is empty) -->
+            <div class="usa-form-group">
+              <label
+                class="usa-label"
+                id="question-image-input-label"
+                for="question-image-input"
+                >Image upload</label
+              >
+
+              <div
+                id="existing-image-alert"
+                data-testid="existing-image-alert"
+                th:classappend="${model.hasExistingImage() ? '' : 'display-none'}"
+                class="usa-alert usa-alert--info usa-alert--slim margin-bottom-1"
+              >
+                <div class="usa-alert__body">
+                  <p class="usa-alert__text">
+                    A file is currently uploaded for this question:
+                    <span
+                      id="existing-image-filename"
+                      class="font-family-mono text-bold"
+                      th:text="${model.getExistingImageFileName().orElse('')}"
+                    ></span
+                    >. Selecting a new file will replace it.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="usa-hint"
+                id="question-image-file-input-hint"
+                th:text="|The maximum size for image upload is ${questionImageMaxFileSizeMb}MB.|"
+              ></div>
+              <!-- USWDS replaces the label with its own aria-label. See the comment on the file input in questiontypes/FileUploadQuestionFragment.html (#10438). -->
+              <input
+                accept="image/png,image/jpeg"
+                aria-labelledby="question-image-input-label question-image-input"
+                aria-describedby="question-image-file-input-hint"
+                class="usa-file-input"
+                id="question-image-input"
+                name="questionImage"
+                type="file"
+                th:disabled="${#strings.isEmpty(model.questionImageDescription)}"
+                th:data-has-existing-image="${model.hasExistingImage()}"
+                th:hx-post="${model.imageUploadUrl}"
+                hx-target="#question-image-file-input-errors"
+                hx-target-error="#question-image-file-input-errors"
+                hx-trigger="change"
+                hx-encoding="multipart/form-data"
+                hx-include="#questionImageDescription, [name='csrfToken']"
+                hx-swap="innerHTML"
+                th:data-file-limit-mb="${questionImageMaxFileSizeMb}"
+                th:data-file-too-large-message="#{validation.fileTooLarge(${questionImageMaxFileSizeMb})}"
+              />
+              <div
+                id="question-image-file-input-errors"
+                data-testid="question-image-upload-error"
+                role="alert"
+              ></div>
+            </div>
+
+            <!-- 3. Delete Image button: below the file upload section, only shown if an image file exists -->
+            <button
+              type="button"
+              id="delete-question-image-button"
+              class="usa-button usa-button--outline"
+              th:classappend="${model.hasExistingImage() ? '' : 'display-none'}"
+              th:hx-post="${model.imageDeleteUrl}"
+              hx-include="[name='csrfToken']"
+              hx-target="#question-image-file-input-errors"
+              hx-swap="innerHTML"
+            >
+              <cf:icon type="icon-delete" />
+              <span class="margin-left-05">Delete image</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="spacing-2">
+          <h2>Visible to administrators only</h2>
+
+          <!--/* Administrative identifier: editable on create, static when
+                 editing, with a hidden input carrying the value. */-->
+          <th:block th:unless="${model.editMode}">
+            <div class="usa-form-group">
+              <label for="question-name-input" class="usa-label"
+                >Administrative identifier. This value can't be changed
+                later<span
+                  th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
+                ></span
+              ></label>
+              <div id="question-name-input-hint" class="usa-hint">
+                This will be used to identify questions in the API and CSV
+                export. It will be formatted so that white spaces are replaced
+                with underscores, uppercase letters are converted to lowercase
+                and all non-alphabetic characters are stripped.
+              </div>
+              <div class="display-flex flex-column">
+                <input
+                  type="text"
+                  th:value="${model.questionName}"
+                  maxlength="10000"
+                  aria-required="true"
+                  aria-describedby="question-name-input-hint"
+                  id="question-name-input"
+                  name="questionName"
+                  class="usa-input maxw-full"
+                />
+                <div
+                  id="question-name-input-errors"
+                  class="usa-error-message display-none"
+                ></div>
+              </div>
+              <p id="question-name-preview" class="usa-hint margin-top-1">
+                <span>Visible in the API as: </span
+                ><span id="formatted-name" class="font-family-mono"></span>
+              </p>
+            </div>
+          </th:block>
+          <th:block th:if="${model.editMode}">
+            <div class="usa-form-group">
+              <p class="usa-label">
+                Administrative identifier. This value can't be changed
+              </p>
+              <p
+                id="question-name-input"
+                class="margin-top-1 font-family-mono"
+                th:text="${model.questionName}"
+              ></p>
+              <input
+                hidden
+                name="questionName"
+                th:value="${model.questionName}"
+              />
+            </div>
+          </th:block>
+
+          <div
+            th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField(${model.randomFieldId()}, 'questionDescription', 'Question note for administrative use only', ${model.questionDescription}, false, false, false, false, '')}"
+          ></div>
+
+          <!--/* The enumerator select is disabled when editing, or when the admin may not
+                 choose an enumerator (creating a repeated question under a fixed enumerator).
+                 A disabled select doesn't submit, so this hidden input carries the value. */-->
           <input
-            accept="image/png,image/jpeg"
-            aria-labelledby="question-image-input-label question-image-input"
-            aria-describedby="question-image-file-input-hint"
-            class="usa-file-input"
-            id="question-image-input"
-            name="questionImage"
-            type="file"
-            th:disabled="${#strings.isEmpty(model.questionImageDescription)}"
-            th:data-has-existing-image="${model.hasExistingImage()}"
-            th:hx-post="${model.imageUploadUrl}"
-            hx-target="#question-image-file-input-errors"
-            hx-target-error="#question-image-file-input-errors"
-            hx-trigger="change"
-            hx-encoding="multipart/form-data"
-            hx-include="#questionImageDescription, [name='csrfToken']"
-            hx-swap="innerHTML"
-            th:data-file-limit-mb="${questionImageMaxFileSizeMb}"
-            th:data-file-too-large-message="#{validation.fileTooLarge(${questionImageMaxFileSizeMb})}"
+            th:if="${model.editMode || !model.enumeratorSelectEnabled}"
+            hidden
+            name="enumeratorId"
+            th:value="${model.selectedEnumeratorId}"
           />
-          <div
-            id="question-image-file-input-errors"
-            data-testid="question-image-upload-error"
-            role="alert"
-          ></div>
+
+          <!--/* Question enumerator select. Locked when editing or when the admin may
+                 not choose an enumerator; the hidden input above carries the value. */-->
+          <div class="usa-form-group">
+            <label for="question-enumerator-select" class="usa-label"
+              ><th:block
+                th:text="${model.enumeratorImprovementsEnabled} ? #{label.repeatedQuestion.associatedListSet} : 'Question enumerator'"
+              ></th:block
+              ><span
+                th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
+              ></span
+            ></label>
+            <div class="display-flex flex-column">
+              <select
+                th:unless="${model.editMode}"
+                maxlength="10000"
+                aria-required="true"
+                class="usa-select maxw-full"
+                th:attr="id='question-enumerator-select',name='enumeratorId',disabled=${!model.enumeratorSelectEnabled} ? 'disabled'"
+              >
+                <option
+                  value=""
+                  hidden
+                  th:selected="${#strings.isEmpty(model.selectedEnumeratorId)}"
+                ></option>
+                <optgroup label="">
+                  <option
+                    th:each="opt : ${model.enumeratorOptions}"
+                    class="cf-multi-option-question-option cf-multi-option-value"
+                    th:value="${opt.value}"
+                    th:text="${opt.label}"
+                    th:selected="${opt.value == model.selectedEnumeratorId}"
+                  ></option>
+                </optgroup>
+              </select>
+              <select
+                th:if="${model.editMode}"
+                maxlength="10000"
+                aria-required="true"
+                class="usa-select maxw-full"
+                th:attr="id='question-enumerator-select',name='enumeratorId',disabled='disabled'"
+              >
+                <option
+                  value=""
+                  hidden
+                  th:selected="${#strings.isEmpty(model.selectedEnumeratorId)}"
+                ></option>
+                <optgroup label="">
+                  <option
+                    class="cf-multi-option-question-option cf-multi-option-value"
+                    th:value="${model.selectedEnumeratorId}"
+                    th:text="${model.enumeratorDisplayName}"
+                    selected
+                  ></option>
+                </optgroup>
+              </select>
+              <div
+                id="question-enumerator-select-errors"
+                class="usa-error-message display-none"
+              ></div>
+            </div>
+          </div>
+
+          <!--/* GeoJSON endpoint URL (MAP questions only; editable on create,
+                 read-only when editing). */-->
+          <div th:if="${model.mapQuestion}" class="usa-form-group">
+            <label for="geoJsonURL" class="usa-label"
+              >GeoJSON Endpoint URL<span
+                th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
+              ></span
+            ></label>
+            <div id="geoJsonURL-hint" class="usa-hint">
+              URL must be entered in order to configure question settings below.
+            </div>
+            <div class="display-flex flex-column">
+              <input
+                type="text"
+                th:hx-post="${model.geoJsonPostUrl}"
+                hx-target="#geoJsonOutput"
+                hx-target-error="#geoJsonURL-errors"
+                hx-swap="outerHTML"
+                hx-trigger="input changed delay:300ms"
+                th:value="${model.geoJsonEndpoint}"
+                maxlength="10000"
+                aria-required="true"
+                aria-describedby="geoJsonURL-hint"
+                id="geoJsonURL"
+                name="geoJsonEndpoint"
+                th:readonly="${model.editMode}"
+                class="usa-input maxw-full"
+                th:classappend="${model.editMode} ? 'bg-base-lightest'"
+              />
+              <div
+                id="geoJsonURL-errors"
+                class="usa-error-message display-none"
+              ></div>
+            </div>
+          </div>
         </div>
 
-        <!-- 3. Delete Image button: below the file upload section, only shown if an image file exists -->
-        <button
-          type="button"
-          id="delete-question-image-button"
-          class="usa-button usa-button--outline text-error border-error hover:bg-error-lighter margin-top-2"
-          th:classappend="${model.hasExistingImage() ? '' : 'hidden'}"
-          th:hx-post="${model.imageDeleteUrl}"
-          hx-include="[name='csrfToken']"
-          hx-target="#question-image-file-input-errors"
-          hx-swap="innerHTML"
-        >
-          <cf:icon type="icon-delete" />
-          <span class="margin-left-05">Delete image</span>
-        </button>
-      </th:block>
+        <div class="spacing-2">
+          <h2>Question settings</h2>
 
-      <h2 class="py-2 mt-6 font-semibold">Visible to administrators only</h2>
-
-      <!--/* Administrative identifier: editable on create, with the info
-             tooltip in the label (FieldWithLabel with tooltip uses the
-             non-pointer-events label class). Static when editing, with a
-             hidden input carrying the value. */-->
-      <th:block th:unless="${model.editMode}">
-        <div class="mb-2">
-          <!--/* The prettier-ignore below keeps the label on one line with no
-                 whitespace between the required indicator, the tooltip div,
-                 and the svg: because the div is display inline, a text node
-                 there renders as a visible space and shifts the icon right of
-                 the legacy j2html output. */-->
-          <!-- prettier-ignore -->
-          <label for="question-name-input" class="text-gray-600 text-base px-1 py-2">Administrative identifier. This value can't be changed later <span th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"></span><span><div class="group inline"><svg th:replace="~{admin/shared/LegacySvgFragments :: iconInfo('inline-block w-5 relative')}"></svg><span class="hidden z-50 group-hover:block bg-white rounded-3xl p-2 px-4 text-black absolute border-gray-200 border text-left w-96 text-sm font-normal whitespace-normal max-w-fit mt-2.5" th:text="'This will be used to identify questions in the API and CSV export.  It will be formatted so that white spaces are replaced with underscores, uppercase letters are converted to lowercase and all non-alphabetic characters are stripped.'"></span></div></span></label>
-          <div class="flex flex-col">
-            <input
-              type="text"
-              th:value="${model.questionName}"
-              maxlength="10000"
-              aria-required="true"
-              id="question-name-input"
-              name="questionName"
-              class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue placeholder-gray-500"
-            />
+          <!--/* Type-specific question settings. The th:replace is nested
+                 INSIDE the th:case on purpose: fragment inclusion runs before
+                 conditional evaluation, so combining them on one element would
+                 include every fragment regardless of the match. */-->
+          <div th:if="${model.hasQuestionConfig()}" class="cf-question-config">
             <div
-              id="question-name-input-errors"
-              class="text-red-600 text-xs p-1 hidden"
-            ></div>
+              id="question-settings"
+              data-testid="question-settings"
+              class="bg-base-lightest border-1px border-base-lighter radius-md padding-2 spacing-2"
+            >
+              <th:block th:switch="${model.questionTypeName}">
+                <th:block th:case="'ADDRESS'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/AddressFragment :: build(${model.questionForm})}"
+                  ></th:block>
+                </th:block>
+                <th:block th:case="'CHECKBOX'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/CheckboxFragment :: build(${model.questionForm})}"
+                  ></th:block>
+                </th:block>
+                <th:block th:case="'DATE'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/DateFragment :: build(${model.questionForm})}"
+                  ></th:block>
+                </th:block>
+                <th:block th:case="'DROPDOWN'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/MultiOptionContainerFragment :: build(${model.questionForm})}"
+                  ></th:block>
+                </th:block>
+                <th:block th:case="'ENUMERATOR'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/EnumeratorFragment :: build(${model.questionForm})}"
+                  ></th:block>
+                </th:block>
+                <th:block th:case="'FILEUPLOAD'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/FileUploadFragment :: build(${model.questionForm})}"
+                  ></th:block>
+                </th:block>
+                <th:block th:case="'ID'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/IdFragment :: build(${model.questionForm})}"
+                  ></th:block>
+                </th:block>
+                <th:block th:case="'MAP'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/MapFragment :: build(${model.mapSettings})}"
+                  ></th:block>
+                </th:block>
+                <th:block th:case="'NUMBER'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/NumberFragment :: build(${model.questionForm})}"
+                  ></th:block>
+                </th:block>
+                <th:block th:case="'PHONE'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/PhoneFragment :: build(${model.questionForm})}"
+                  ></th:block>
+                </th:block>
+                <th:block th:case="'RADIO_BUTTON'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/MultiOptionContainerFragment :: build(${model.questionForm})}"
+                  ></th:block>
+                </th:block>
+                <th:block th:case="'TEXT'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/TextFragment :: build(${model.questionForm})}"
+                  ></th:block>
+                </th:block>
+                <th:block th:case="'YES_NO'">
+                  <th:block
+                    th:replace="~{admin/questions/fragments/YesNoFragment :: build(${model.yesNoConfig})}"
+                  ></th:block>
+                </th:block>
+              </th:block>
+            </div>
           </div>
-        </div>
-        <p id="question-name-preview" class="text-xs text-gray-500 pb-3">
-          <span>Visible in the API as: </span><span id="formatted-name"></span>
-        </p>
-      </th:block>
-      <th:block th:if="${model.editMode}">
-        <div class="mb-2">
-          <p class="pointer-events-none text-gray-600 text-base px-1 py-2">
-            Administrative identifier. This value can't be changed
-          </p>
-          <p
-            id="question-name-input"
-            class="px-3 bg-white text-black text-lg"
-            th:text="${model.questionName}"
-          ></p>
-          <input hidden name="questionName" th:value="${model.questionName}" />
-        </div>
-      </th:block>
 
-      <div
-        th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField(${model.randomFieldId()}, 'questionDescription', 'Question note for administrative use only', ${model.questionDescription}, false, false, false, false, 'mb-2')}"
-      ></div>
-
-      <!--/* The enumerator select is disabled when editing, or when the admin may not
-             choose an enumerator (creating a repeated question under a fixed enumerator).
-             A disabled select doesn't submit, so this hidden input carries the value. */-->
-      <input
-        th:if="${model.editMode || !model.enumeratorSelectEnabled}"
-        hidden
-        name="enumeratorId"
-        th:value="${model.selectedEnumeratorId}"
-      />
-
-      <!--/* Question enumerator select. Locked when editing or when the admin may
-             not choose an enumerator; the hidden input above carries the value. */-->
-      <div class="mb-2">
-        <label
-          for="question-enumerator-select"
-          class="pointer-events-none text-gray-600 text-base px-1 py-2"
-          ><th:block
-            th:text="${model.enumeratorImprovementsEnabled} ? #{label.repeatedQuestion.associatedListSet} : 'Question enumerator'"
-          ></th:block
-          ><span
-            th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-          ></span
-        ></label>
-        <div class="flex flex-col">
-          <select
-            th:unless="${model.editMode}"
-            maxlength="10000"
-            aria-required="true"
-            class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue placeholder-gray-500 h-11.5"
-            th:classappend="${!model.enumeratorSelectEnabled} ? 'disabled:text-gray-500 disabled:bg-gray-100'"
-            th:attr="id='question-enumerator-select',name='enumeratorId',disabled=${!model.enumeratorSelectEnabled} ? 'disabled'"
-          >
-            <option
-              value=""
-              hidden
-              th:selected="${#strings.isEmpty(model.selectedEnumeratorId)}"
-            ></option>
-            <optgroup label="">
-              <option
-                th:each="opt : ${model.enumeratorOptions}"
-                class="cf-multi-option-question-option cf-multi-option-value"
-                th:value="${opt.value}"
-                th:text="${opt.label}"
-                th:selected="${opt.value == model.selectedEnumeratorId}"
-              ></option>
-            </optgroup>
-          </select>
-          <select
-            th:if="${model.editMode}"
-            maxlength="10000"
-            aria-required="true"
-            class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue placeholder-gray-500 h-11.5 disabled:text-gray-500 disabled:bg-gray-100"
-            th:attr="id='question-enumerator-select',name='enumeratorId',disabled='disabled'"
-          >
-            <option
-              value=""
-              hidden
-              th:selected="${#strings.isEmpty(model.selectedEnumeratorId)}"
-            ></option>
-            <optgroup label="">
-              <option
-                class="cf-multi-option-question-option cf-multi-option-value"
-                th:value="${model.selectedEnumeratorId}"
-                th:text="${model.enumeratorDisplayName}"
-                selected
-              ></option>
-            </optgroup>
-          </select>
+          <!--/* Read-only initial question for an enumerator question. */-->
           <div
-            id="question-enumerator-select-errors"
-            class="text-red-600 text-xs p-1 hidden"
-          ></div>
-        </div>
-      </div>
-
-      <!--/* GeoJSON endpoint URL (MAP questions only; editable on create,
-             read-only when editing). */-->
-      <th:block th:if="${model.mapQuestion}">
-        <div class="mb-2">
-          <label
-            for="geoJsonURL"
-            class="pointer-events-none text-gray-600 text-base px-1 py-2"
-            >GeoJSON Endpoint URL<span
-              th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-            ></span
-          ></label>
-          <p class="text-xs text-gray-500 pb-3 text-base px-1">
-            <span
-              th:text="'URL must be entered in order to configure question settings below.'"
-            ></span>
-          </p>
-          <div class="flex flex-col">
-            <input
-              type="text"
-              th:hx-post="${model.geoJsonPostUrl}"
-              hx-target="#geoJsonOutput"
-              hx-target-error="#geoJsonURL-errors"
-              hx-swap="outerHTML"
-              hx-trigger="input changed delay:300ms"
-              th:value="${model.geoJsonEndpoint}"
-              maxlength="10000"
-              aria-required="true"
-              id="geoJsonURL"
-              name="geoJsonEndpoint"
-              th:readonly="${model.editMode}"
-              class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue placeholder-gray-500"
-              th:classappend="${model.editMode} ? 'read-only:text-gray-500 read-only:bg-gray-100'"
-            />
+            th:if="${model.hasInitialQuestion()}"
+            id="initial-question-section"
+            class="spacing-1"
+          >
+            <h3 th:text="#{label.repeatedSet.initialQuestion}"></h3>
             <div
-              id="geoJsonURL-errors"
-              class="text-red-600 text-xs p-1 hidden"
-            ></div>
+              class="bg-base-lightest border-1px border-base-lighter radius-md padding-2 spacing-1"
+            >
+              <p>
+                <strong
+                  th:text="#{label.repeatedSet.initialQuestionAdminId}"
+                ></strong>
+                <th:block
+                  th:text="' ' + ${model.initialQuestionAdminName.get()}"
+                ></th:block>
+              </p>
+              <p
+                class="text-base"
+                th:text="#{description.repeatedSet.initialQuestionAdminId}"
+              ></p>
+            </div>
           </div>
-        </div>
-      </th:block>
 
-      <h2 class="py-2 mt-6 font-semibold">Question settings</h2>
-
-      <!--/* Type-specific question settings. The th:replace is nested
-             INSIDE the th:case on purpose: fragment inclusion runs before
-             conditional evaluation, so combining them on one element would
-             include every fragment regardless of the match. */-->
-      <div th:if="${model.hasQuestionConfig()}" class="cf-question-config">
-        <div class="w-full pt-0 -mt-4">
-          <div
-            id="question-settings"
-            data-testid="question-settings"
-            class="border bg-gray-100 p-4 m-4 border-gray-200"
-          >
-            <th:block th:switch="${model.questionTypeName}">
-              <th:block th:case="'ADDRESS'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/AddressFragment :: build(${model.questionForm})}"
-                ></th:block>
-              </th:block>
-              <th:block th:case="'CHECKBOX'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/CheckboxFragment :: build(${model.questionForm})}"
-                ></th:block>
-              </th:block>
-              <th:block th:case="'DATE'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/DateFragment :: build(${model.questionForm})}"
-                ></th:block>
-              </th:block>
-              <th:block th:case="'DROPDOWN'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/MultiOptionContainerFragment :: build(${model.questionForm})}"
-                ></th:block>
-              </th:block>
-              <th:block th:case="'ENUMERATOR'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/EnumeratorFragment :: build(${model.questionForm})}"
-                ></th:block>
-              </th:block>
-              <th:block th:case="'FILEUPLOAD'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/FileUploadFragment :: build(${model.questionForm})}"
-                ></th:block>
-              </th:block>
-              <th:block th:case="'ID'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/IdFragment :: build(${model.questionForm})}"
-                ></th:block>
-              </th:block>
-              <th:block th:case="'MAP'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/MapFragment :: build(${model.mapSettings})}"
-                ></th:block>
-              </th:block>
-              <th:block th:case="'NUMBER'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/NumberFragment :: build(${model.questionForm})}"
-                ></th:block>
-              </th:block>
-              <th:block th:case="'PHONE'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/PhoneFragment :: build(${model.questionForm})}"
-                ></th:block>
-              </th:block>
-              <th:block th:case="'RADIO_BUTTON'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/MultiOptionContainerFragment :: build(${model.questionForm})}"
-                ></th:block>
-              </th:block>
-              <th:block th:case="'TEXT'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/TextFragment :: build(${model.questionForm})}"
-                ></th:block>
-              </th:block>
-              <th:block th:case="'YES_NO'">
-                <th:block
-                  th:replace="~{admin/questions/fragments/YesNoFragment :: build(${model.yesNoConfig})}"
-                ></th:block>
-              </th:block>
-            </th:block>
-          </div>
-        </div>
-      </div>
-
-      <!--/* Read-only initial question for an enumerator question. */-->
-      <div th:if="${model.hasInitialQuestion()}" id="initial-question-section">
-        <h3
-          class="px-1 py-2 mt-6 font-semibold"
-          th:text="#{label.repeatedSet.initialQuestion}"
-        ></h3>
-        <div class="w-full pt-0 -mt-4">
-          <div class="border bg-gray-100 p-4 m-4 border-gray-200">
-            <p>
-              <strong
-                th:text="#{label.repeatedSet.initialQuestionAdminId}"
-              ></strong>
-              <th:block
-                th:text="' ' + ${model.initialQuestionAdminName.get()}"
-              ></th:block>
+          <!--/* Universal question */-->
+          <fieldset class="usa-fieldset spacing-1">
+            <legend class="usa-legend">Universal question</legend>
+            <p class="usa-hint">
+              Universal questions will be recommended as a standardized type of
+              question to be added to all programs.
             </p>
-            <p
-              class="mt-2 text-gray-600"
-              th:text="#{description.repeatedSet.initialQuestionAdminId}"
-            ></p>
-          </div>
+            <div
+              th:replace="~{admin/shared/LegacyFieldWithLabel/Toggle :: toggle('isUniversal', 'universal', ${model.currentlyUniversal}, false, 'Set as a universal question')}"
+            ></div>
+          </fieldset>
+
+          <!--/* Primary applicant information */-->
+          <fieldset
+            th:if="${model.showPrimaryApplicantInfo}"
+            id="primary-applicant-info"
+            class="usa-fieldset spacing-2"
+          >
+            <legend class="usa-legend">Primary applicant information</legend>
+            <div
+              th:each="tag : ${model.paiTags}"
+              class="cf-primary-applicant-info-subsection spacing-1"
+            >
+              <p class="usa-hint" th:text="${tag.description}"></p>
+              <div
+                th:replace="~{admin/shared/LegacyFieldWithLabel/Toggle :: toggle(${tag.fieldName}, ${tag.fieldName}, ${tag.enabled}, ${tag.toggleHidden}, ${tag.displayName})}"
+              ></div>
+              <th:block th:unless="${tag.differentQuestionHasTag}">
+                <div
+                  th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert('You cannot make this question a Primary applicant information question because the question is not a Universal question.', ${model.currentlyUniversal}, 'cf-pai-not-universal-alert')}"
+                ></div>
+              </th:block>
+              <th:block th:if="${tag.differentQuestionHasTag}">
+                <div
+                  th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(${tag.alreadySetAlertText}, ${!model.currentlyUniversal}, 'cf-pai-tag-set-alert')}"
+                ></div>
+                <div
+                  th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(${tag.notUniversalAlreadySetAlertText}, ${model.currentlyUniversal}, 'cf-pai-tag-set-not-universal-alert')}"
+                ></div>
+              </th:block>
+            </div>
+          </fieldset>
+
+          <!--/* Demographic data privacy settings */-->
+          <fieldset
+            th:if="${model.showDemographicFields}"
+            class="usa-fieldset spacing-1"
+          >
+            <legend class="usa-legend">
+              Demographic data privacy settings<span
+                th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
+              ></span>
+            </legend>
+            <p class="usa-hint">
+              The setting below only controls what is exported in the
+              demographic export. Answers are always exported via the API.
+            </p>
+            <div>
+              <!--/* This option's label contains an apostrophe, which the
+                     fragment-expression parameter parser cannot handle in a
+                     string literal, so the radioOption markup is inlined with
+                     the label as plain text. */-->
+              <div class="usa-radio" th:with="fieldId=${model.randomFieldId()}">
+                <input
+                  type="radio"
+                  class="usa-radio__input usa-radio__input--tile"
+                  th:id="${fieldId}"
+                  name="questionExportState"
+                  value="NON_DEMOGRAPHIC"
+                  th:checked="${model.questionExportState == 'NON_DEMOGRAPHIC'}"
+                  aria-required="true"
+                />
+                <label class="usa-radio__label" th:for="${fieldId}"
+                  >Don't include in demographic export</label
+                >
+              </div>
+              <div
+                th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'questionExportState', 'Include in demographic export', 'DEMOGRAPHIC', ${model.questionExportState == 'DEMOGRAPHIC'})}"
+              ></div>
+              <div
+                th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'questionExportState', 'Obfuscate and include in demographic export', 'DEMOGRAPHIC_PII', ${model.questionExportState == 'DEMOGRAPHIC_PII'})}"
+              ></div>
+            </div>
+            <p class="usa-hint">
+              Learn more about each of the demographic data export settings in
+              the
+              <a
+                href="https://docs.civiform.us/user-manual/civiform-admin-guide/manage-questions#question-export-settings"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="usa-link usa-link--external"
+                >documentation</a
+              >.
+            </p>
+          </fieldset>
+
+          <!--/* Display mode */-->
+          <fieldset
+            th:if="${model.showDisplayModeFields}"
+            class="usa-fieldset spacing-1"
+          >
+            <legend class="usa-legend">
+              Display Mode<span
+                th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
+              ></span>
+            </legend>
+            <p class="usa-hint">
+              This controls whether or not the question is visible to
+              Applicants.
+            </p>
+            <div>
+              <div
+                th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'displayMode', 'Visible - Shown to Applicants', 'VISIBLE', ${model.displayMode == 'VISIBLE'})}"
+              ></div>
+              <div
+                th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'displayMode', 'Hidden - Not shown to Applicants', 'HIDDEN', ${model.displayMode == 'HIDDEN'})}"
+              ></div>
+            </div>
+          </fieldset>
         </div>
-      </div>
 
-      <!--/* Universal question */-->
-      <fieldset>
-        <legend class="pointer-events-none text-gray-600 text-base px-1 py-2">
-          Universal question
-        </legend>
-        <p class="px-1 pb-2 text-sm text-gray-600">
-          <span
-            th:text="'Universal questions will be recommended as a standardized type of question to be added to all programs.'"
-          ></span>
-        </p>
-        <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/Toggle :: toggle('isUniversal', 'universal', ${model.currentlyUniversal}, false, 'Set as a universal question')}"
-        ></div>
-      </fieldset>
-
-      <!--/* Primary applicant information */-->
-      <fieldset
-        th:if="${model.showPrimaryApplicantInfo}"
-        id="primary-applicant-info"
-      >
-        <legend class="pointer-events-none text-gray-600 text-base px-1 py-2">
-          Primary applicant information
-        </legend>
-        <div
-          th:each="tag : ${model.paiTags}"
-          class="cf-primary-applicant-info-subsection"
-        >
-          <p class="px-1 pb-2 text-sm text-gray-600">
-            <span th:text="${tag.description}"></span>
-            <div
-              th:replace="~{admin/shared/LegacyFieldWithLabel/Toggle :: toggle(${tag.fieldName}, ${tag.fieldName}, ${tag.enabled}, ${tag.toggleHidden}, ${tag.displayName})}"
-            ></div>
-          </p>
-          <th:block th:unless="${tag.differentQuestionHasTag}">
-            <div
-              th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert('You cannot make this question a Primary applicant information question because the question is not a Universal question.', ${model.currentlyUniversal}, 'cf-pai-not-universal-alert usa-alert-remove-top-margin')}"
-            ></div>
+        <!--/* In edit mode the Update button opens the unset-universal
+               confirmation modal (admin_question_edit.ts decides whether to
+               show the modal or submit directly). */-->
+        <ul class="usa-button-group">
+          <th:block th:unless="${model.editMode}">
+            <li class="usa-button-group__item">
+              <button
+                type="button"
+                th:data-redirect-to="${model.cancelUrl}"
+                class="usa-button usa-button--outline"
+              >
+                Cancel
+              </button>
+            </li>
+            <li class="usa-button-group__item">
+              <button type="submit" class="usa-button">Create</button>
+            </li>
           </th:block>
-          <th:block th:if="${tag.differentQuestionHasTag}">
-            <div
-              th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(${tag.alreadySetAlertText}, ${!model.currentlyUniversal}, 'cf-pai-tag-set-alert usa-alert-remove-top-margin')}"
-            ></div>
-            <div
-              th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(${tag.notUniversalAlreadySetAlertText}, ${model.currentlyUniversal}, 'cf-pai-tag-set-not-universal-alert usa-alert-remove-top-margin')}"
-            ></div>
-          </th:block>
-        </div>
-      </fieldset>
+          <li th:if="${model.editMode}" class="usa-button-group__item">
+            <button
+              type="button"
+              class="usa-button"
+              id="confirm-question-updates-modal-button"
+            >
+              Update
+            </button>
+          </li>
+        </ul>
+        <input
+          hidden
+          name="questionType"
+          th:value="${model.questionTypeName}"
+        />
+        <input hidden name="redirectUrl" th:value="${model.redirectUrl}" />
+        <input
+          hidden
+          name="concurrencyToken"
+          id="concurrencyToken"
+          th:value="${model.concurrencyToken}"
+        />
+        <input
+          hidden
+          th:value="${templateGlobals.csrfToken()}"
+          name="csrfToken"
+        />
+      </form>
 
-      <!--/* Demographic data privacy settings */-->
-      <fieldset th:if="${model.showDemographicFields}">
-        <legend class="pointer-events-none text-gray-600 text-base px-1 py-2">
-          Demographic data privacy settings<span
-            th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-          ></span>
-        </legend>
-        <p class="px-1 pb-2 text-sm text-gray-600">
-          <span
-            th:text="'The setting below only controls what is exported in the demographic export. Answers are always exported via the API.'"
-          ></span>
-        </p>
-        <!--/* This option's label contains an apostrophe, which the
-               fragment-expression parameter parser cannot handle in a string
-               literal, so the radioOption markup is inlined with the label as
-               plain text. */-->
-        <label
-          th:with="fieldId=${model.randomFieldId()}"
-          class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue align-middle flex flex-row mb-2 cf-radio-option"
-          th:for="${fieldId}"
-          ><input
-            type="radio"
-            value="NON_DEMOGRAPHIC"
-            maxlength="10000"
-            aria-required="true"
-            th:id="${fieldId}"
-            name="questionExportState"
-            class="h-4 w-4 mr-4 align-middle self-center flex-none"
-            th:checked="${model.questionExportState == 'NON_DEMOGRAPHIC'}"
-          />Don't include in demographic export</label
-        >
-        <label
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'questionExportState', 'Include in demographic export', 'DEMOGRAPHIC', ${model.questionExportState == 'DEMOGRAPHIC'})}"
-        ></label>
-        <label
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'questionExportState', 'Obfuscate and include in demographic export', 'DEMOGRAPHIC_PII', ${model.questionExportState == 'DEMOGRAPHIC_PII'})}"
-        ></label>
-        <span
-          >Learn more about each of the demographic data export settings in the </span
-        ><a
-          href="https://docs.civiform.us/user-manual/civiform-admin-guide/manage-questions#question-export-settings"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-blue-600 hover:text-blue-500 inline-flex items-center"
-          >documentation</a
-        ><span>.</span>
-      </fieldset>
+      <!--/* Error toast (form validation errors and, in edit mode, the
+             concurrent update notice), consumed by toast.ts. */-->
+      <div
+        th:if="${model.errorMessage.isPresent()}"
+        class="display-none cf-toast-data"
+        th:id="${model.errorToastId}"
+        canDismiss="true"
+        canIgnore="false"
+        toastDuration="0"
+        condOnStorageKey
+        toastType="ERROR"
+        th:text="${model.errorMessage.get()}"
+      ></div>
+    </div>
 
-      <!--/* Display mode */-->
-      <fieldset th:if="${model.showDisplayModeFields}">
-        <legend class="pointer-events-none text-gray-600 text-base px-1 py-2">
-          Display Mode<span
-            th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-          ></span>
-        </legend>
-        <p class="px-1 pb-2 text-sm text-gray-600">
-          <span
-            th:text="'This controls whether or not the question is visible to Applicants.'"
-          ></span>
-        </p>
-        <label
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'displayMode', 'Visible - Shown to Applicants', 'VISIBLE', ${model.displayMode == 'VISIBLE'})}"
-        ></label>
-        <label
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'displayMode', 'Hidden - Not shown to Applicants', 'HIDDEN', ${model.displayMode == 'HIDDEN'})}"
-        ></label>
-      </fieldset>
-
-      <div th:unless="${model.editMode}" class="flex space-x-2 mt-3">
-        <div class="flex-grow"></div>
-        <button
-          type="button"
-          th:data-redirect-to="${model.cancelUrl}"
-          class="font-semibold block py-2 text-center rounded-full border text-civiform-blue border-civiform-blue hover:bg-blue-100 flex items-center font-medium space-x-2 bg-white hover:bg-gray-200"
-        >
-          Cancel
-        </button>
-        <button
-          type="submit"
-          class="block py-2 text-center rounded-full border bg-civiform-blue border-transparent text-white rounded-full font-semibold px-8 hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-base"
-        >
-          Create
-        </button>
-      </div>
-      <!--/* In edit mode the Update button opens the unset-universal
-             confirmation modal (admin_question_edit.ts decides whether to
-             show the modal or submit directly). */-->
-      <button
-        th:if="${model.editMode}"
-        type="button"
-        class="ml-2 block py-2 text-center rounded-full border bg-civiform-blue border-transparent text-white rounded-full font-semibold px-8 hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-base"
-        id="confirm-question-updates-modal-button"
-      >
-        Update
-      </button>
-      <input
-        hidden
-        th:value="${templateGlobals.csrfToken()}"
-        name="csrfToken"
-      />
-    </form>
-
-    <!--/* Error toast (form validation errors and, in edit mode, the
-           concurrent update notice), consumed by toast.ts. */-->
+    <!--/* Question preview, loaded over HTMX. */-->
     <div
-      th:if="${model.errorMessage.isPresent()}"
-      class="hidden cf-toast-data"
-      th:id="${model.errorToastId}"
-      canDismiss="true"
-      canIgnore="false"
-      toastDuration="0"
-      condOnStorageKey
-      toastType="ERROR"
-      th:text="${model.errorMessage.get()}"
+      class="flex-fill"
+      hx-swap="outerHTML"
+      th:hx-get="${model.previewUrl}"
+      hx-trigger="load"
     ></div>
   </div>
-
-  <!--/* Question preview, loaded over HTMX. */-->
-  <div
-    hx-swap="outerHTML"
-    th:hx-get="${model.previewUrl}"
-    hx-trigger="load"
-  ></div>
 </th:block>
 
 <th:block th:fragment="modals">
@@ -615,49 +638,49 @@
     id="confirm-question-updates-modal"
     aria-labelledby="confirm-question-updates-modal-title"
     tabindex="0"
-    class="cf-modal hidden absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-3xl shadow-xl bg-white max-h-screen overflow-y-auto w-11/12 lg:w-1/3 top-1/2"
+    class="cf-modal cf-modal--centered display-none maxw-mobile-lg maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
   >
     <div
       id="confirm-question-updates-modal-title"
-      class="sticky top-0 px-2 pt-2 flex gap-4 place-items-center"
+      class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
     >
-      <div class="text-2xl text-gray-600 my-5 mx-4">
+      <div class="font-sans-lg text-base-dark">
         Are you sure you want to remove this question from the universal
         questions set?
       </div>
-      <div class="w-12"></div>
     </div>
-    <div class="my-5 mx-6">
-      <form>
-        <div
-          class="mb-8"
-          th:text="|This question will no longer be set as a recommended ${model.questionTypeLabel} question.|"
-        ></div>
-        <div class="flex flex-col md:flex-row">
+    <div class="padding-x-3 padding-bottom-3 spacing-3">
+      <p
+        th:text="|This question will no longer be set as a recommended ${model.questionTypeLabel} question.|"
+      ></p>
+      <ul class="usa-button-group">
+        <li class="usa-button-group__item">
           <button
             type="submit"
             id="accept-question-updates-button"
             form="full-edit-form"
-            class="block py-2 text-center rounded-full border bg-civiform-blue border-transparent text-white rounded-full font-semibold px-8 hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-base"
+            class="usa-button"
           >
             Remove from universal questions
           </button>
+        </li>
+        <li class="usa-button-group__item">
           <button
             type="button"
-            class="text-blue-900 font-bold opacity-75 underline hover:opacity-100 border-none hover:bg-opacity-0 bg-transparent cf-modal-close"
+            class="usa-button usa-button--unstyled cf-modal-close"
           >
             Cancel
           </button>
-        </div>
-      </form>
+        </li>
+      </ul>
     </div>
     <button
       type="button"
       aria-label="Close"
-      class="cf-modal-close flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200 top-0 right-0 absolute my-6 mx-4"
+      class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
     >
       <svg
-        th:replace="~{admin/shared/LegacySvgFragments :: iconClose('w-6 h-6 cursor-pointer')}"
+        th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-3')}"
       ></svg>
     </button>
   </div>

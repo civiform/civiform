@@ -148,11 +148,11 @@ test.describe('normal question lifecycle', () => {
     )
 
     const downButtons = page.locator(
-      '.cf-multi-option-question-option-editable:not(.hidden) > .multi-option-question-field-move-down-button',
+      '.cf-multi-option-question-option-editable .multi-option-question-field-move-down-button',
     )
 
     const upButtons = page.locator(
-      '.cf-multi-option-question-option-editable:not(.hidden) > .multi-option-question-field-move-up-button',
+      '.cf-multi-option-question-option-editable .multi-option-question-field-move-up-button',
     )
 
     await expect(upButtons).toHaveCount(4)
@@ -176,7 +176,7 @@ test.describe('normal question lifecycle', () => {
       text: 'option5',
     })
     const newUpButtons = page.locator(
-      '.cf-multi-option-question-option-editable:not(.hidden) > .multi-option-question-field-move-up-button',
+      '.cf-multi-option-question-option-editable .multi-option-question-field-move-up-button',
     )
 
     await expect(newUpButtons).toHaveCount(5)

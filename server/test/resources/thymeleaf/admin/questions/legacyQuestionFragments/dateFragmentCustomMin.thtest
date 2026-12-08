@@ -33,13 +33,13 @@ questionForm = (#form = new forms.questions.DateQuestionForm(), \
 ></fieldset>
 # ----------------------------------------------------------------------
 %OUTPUT
-<legend class="pointer-events-none text-gray-600 text-base px-1 py-2">
-  Validation parameters
-</legend>
-<p class="px-1 pb-2 text-sm text-gray-600">
-  <span>Set the parameters for allowable values for this date question below.</span>
-</p>
-<div>dateTypeSelect(min-date-type, minDateType, Start date, Any past date, CUSTOM)</div>
-<fieldset>memorableDate(min-custom-date, hidden=false, minCustomMonth=1, minCustomDay=2, minCustomYear=2024)</fieldset>
-<div>dateTypeSelect(max-date-type, maxDateType, End date, Any future date, ANY)</div>
-<fieldset>memorableDate(max-custom-date, hidden=true, maxCustomMonth=, maxCustomDay=, maxCustomYear=)</fieldset>
+<fieldset class="usa-fieldset spacing-2">
+  <legend class="usa-legend">Validation parameters</legend>
+  <p class="usa-hint">
+    Set the parameters for allowable values for this date question below.
+  </p>
+  <div>dateTypeSelect(min-date-type, minDateType, Start date, Any past date, CUSTOM)</div>
+  <fieldset>memorableDate(min-custom-date, hidden=false, minCustomMonth=1, minCustomDay=2, minCustomYear=2024)</fieldset>
+  <div>dateTypeSelect(max-date-type, maxDateType, End date, Any future date, ANY)</div>
+  <fieldset>memorableDate(max-custom-date, hidden=true, maxCustomMonth=, maxCustomDay=, maxCustomYear=)</fieldset>
+</fieldset>

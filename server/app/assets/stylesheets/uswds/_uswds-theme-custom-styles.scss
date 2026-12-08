@@ -26,6 +26,44 @@ See the radio-option below as an example.
 @use 'usa-label' as *;
 @use 'usa-error-message' as *;
 
+/*
+ * Tailwind's base reset zeroed <p> margins on the question form and its
+ * preview. Keep that here, including for the bare <p> tags TextFormatter
+ * renders from markdown, which templates can't attach utility classes to.
+ * :where() keeps specificity at (0,0,1) so spacing-*, utility classes and USWDS
+ * component rules win.
+ */
+:where(#question-form, #sample-question) p {
+  margin: 0;
+}
+
+// The spacing-* classes drop the gap between a label and its input. Put it back
+// so the input's focus outline doesn't cover the label.
+#question-form .usa-input {
+  @include u-margin-top(1);
+}
+
+// Checkbox tiles in the question settings box. The box's spacing-* class handles
+// the gap between tiles, and the checkbox centers on labels with multiple lines.
+.cf-question-config .usa-checkbox__label {
+  @include u-margin-top(0);
+
+  &::before {
+    margin-top: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+// Centers a legacy modal (modal.ts) in the viewport-sized #modal-container.
+.cf-modal--centered {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 2rem);
+  height: fit-content;
+}
+
 .cf-radio-option:focus-within {
   @include u-border('blue-40v');
 }

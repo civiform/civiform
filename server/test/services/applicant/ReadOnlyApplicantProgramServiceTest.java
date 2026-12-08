@@ -1643,7 +1643,7 @@ public final class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
         testQuestionBank.enumeratorWithInitialQuestion(QuestionType.TEXT).getQuestionDefinition();
     QuestionDefinition initialQuestionDefinition =
         instanceOf(QuestionRepository.class)
-            .lookupQuestionSync(
+            .lookupQuestion(
                 newFlowEnumeratorQuestionDefinition.getEnumeratorInitialQuestionId().orElseThrow())
             .orElseThrow()
             .getQuestionDefinition();
@@ -2260,7 +2260,7 @@ public final class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
         testQuestionBank.enumeratorWithInitialQuestion(QuestionType.TEXT).getQuestionDefinition();
     initialQuestion =
         instanceOf(QuestionRepository.class)
-            .lookupQuestionSync(
+            .lookupQuestion(
                 initialQuestionEnumerator.getEnumeratorInitialQuestionId().orElseThrow())
             .orElseThrow()
             .getQuestionDefinition();

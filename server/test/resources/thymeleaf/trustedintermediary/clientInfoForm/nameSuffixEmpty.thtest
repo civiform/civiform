@@ -16,7 +16,7 @@ label.nameSuffix=Suffix
 %OUTPUT
 <div class="mb-2">
   <label for="name-suffix-select" class="usa-label mt-0"
-    >Suffix<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+    >Suffix<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
   >
   <div class="flex flex-col">
     <select

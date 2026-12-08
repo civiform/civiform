@@ -22,7 +22,7 @@ templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").bui
         <input hidden value="token" name="csrfToken" />
         <div class="hidden">
           <label for="admin-email-to-delete" class="sr-only"
-            ><span class="usa-hint--required hidden" aria-hidden="true"
+            ><span class="usa-hint--required display-none" aria-hidden="true"
               >&nbsp;*</span
             ></label
           >

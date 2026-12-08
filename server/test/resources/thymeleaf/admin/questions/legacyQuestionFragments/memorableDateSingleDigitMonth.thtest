@@ -26,8 +26,8 @@ option.memorableDate.December=12 - December
 <fieldset th:replace="~{admin/questions/fragments/MemorableDate :: memorableDate('min-custom-date', false, 'minCustomMonth', '3', 'minCustomDay', '15', 'minCustomYear', '2026')}"></fieldset>
 # ----------------------------------------------------------------------
 %OUTPUT
-<fieldset id="min-custom-date-fieldset" class="pb-2">
-  <div class="text-red-600 text-xs" id="memorable_date_error"></div>
+<fieldset id="min-custom-date-fieldset" class="usa-fieldset">
+  <div class="usa-error-message" id="memorable_date_error"></div>
   <div class="usa-memorable-date">
     <div class="usa-form-group usa-form-group--month usa-form-group--select">
       <label class="usa-label" for="min-custom-date-month"

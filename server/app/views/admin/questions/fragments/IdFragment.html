@@ -3,9 +3,9 @@
      fields. */-->
 <th:block th:fragment="build(questionForm)" xmlns:th="http://www.thymeleaf.org">
   <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'minLength', 'Minimum length', ${questionForm.getMinLength().isPresent() ? questionForm.getMinLength().getAsInt() : null}, '0')}"
+    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'minLength', 'Minimum length', ${questionForm.getMinLength().isPresent() ? questionForm.getMinLength().getAsInt() : null}, '0', 'margin-top-0')}"
   ></div>
   <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'maxLength', 'Maximum length', ${questionForm.getMaxLength().isPresent() ? questionForm.getMaxLength().getAsInt() : null}, '1')}"
+    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'maxLength', 'Maximum length', ${questionForm.getMaxLength().isPresent() ? questionForm.getMaxLength().getAsInt() : null}, '1', '')}"
   ></div>
 </th:block>
