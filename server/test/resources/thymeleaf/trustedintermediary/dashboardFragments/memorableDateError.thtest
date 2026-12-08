@@ -20,7 +20,7 @@ option.memorableDate.November=11 - November
 option.memorableDate.December=12 - December
 # ----------------------------------------------------------------------
 %INPUT
-<fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', '', 'dayQuery', '28', 'yearQuery', '', true)}"></fieldset>
+<fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', '', 'dayQuery', '28', 'yearQuery', '', true, true)}"></fieldset>
 # ----------------------------------------------------------------------
 # The outlined month and year lose their usa-select / usa-input class: the
 # legacy withCondClass call replaced the class attribute.

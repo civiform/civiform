@@ -9,7 +9,6 @@ import static play.test.Helpers.stubMessagesApi;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import forms.TiClientInfoForm;
-import java.time.Clock;
 import java.time.LocalDate;
 import java.util.Optional;
 import models.AccountModel;
@@ -20,9 +19,9 @@ import play.data.Form;
 import play.data.validation.ValidationError;
 import play.i18n.Lang;
 import play.i18n.Messages;
-import services.DateConverter;
 import services.ti.TrustedIntermediaryService;
 import views.trustedintermediary.TrustedIntermediaryClientInfoForm;
+import views.trustedintermediary.TrustedIntermediaryClientInfoForm.DateOfBirthField;
 import views.trustedintermediary.TrustedIntermediaryClientInfoForm.Field;
 import views.trustedintermediary.TrustedIntermediaryClientInfoForm.SuffixOption;
 
@@ -32,18 +31,20 @@ public final class TrustedIntermediaryClientInfoFormMapperTest {
   private static final String ACTION_URL = "/admin/tiDash/editClient/7";
 
   private TrustedIntermediaryClientInfoFormMapper mapper;
-  private DateConverter dateConverter;
   private Messages messages;
 
   @Before
   public void setup() {
     mapper = new TrustedIntermediaryClientInfoFormMapper();
-    dateConverter = new DateConverter(Clock.systemUTC());
     messages = stubMessagesApi().preferred(ImmutableSet.of(Lang.defaultLang()));
   }
 
   private static Field emptyField() {
     return new Field("", ImmutableList.of());
+  }
+
+  private static DateOfBirthField emptyDob() {
+    return new DateOfBirthField("", "", "", ImmutableList.of());
   }
 
   /** A client account whose representative applicant has every field filled in. */
@@ -77,13 +78,7 @@ public final class TrustedIntermediaryClientInfoFormMapperTest {
   private TrustedIntermediaryClientInfoForm map(
       Optional<AccountModel> account, Optional<Form<TiClientInfoForm>> submittedForm) {
     return mapper.map(
-        FORM_ID,
-        ACTION_URL,
-        account,
-        submittedForm,
-        /* showNameSuffix= */ false,
-        dateConverter,
-        messages);
+        FORM_ID, ACTION_URL, account, submittedForm, /* showNameSuffix= */ false, messages);
   }
 
   @Test
@@ -104,7 +99,6 @@ public final class TrustedIntermediaryClientInfoFormMapperTest {
             /* account= */ Optional.empty(),
             /* submittedForm= */ Optional.empty(),
             /* showNameSuffix= */ true,
-            dateConverter,
             messages);
 
     assertThat(form.isShowNameSuffix()).isTrue();
@@ -123,9 +117,9 @@ public final class TrustedIntermediaryClientInfoFormMapperTest {
                 form.getNameSuffix(),
                 form.getPhoneNumber(),
                 form.getEmailAddress(),
-                form.getDateOfBirth(),
                 form.getTiNote()))
         .containsOnly(emptyField());
+    assertThat(form.getDateOfBirth()).isEqualTo(emptyDob());
   }
 
   @Test
@@ -142,11 +136,13 @@ public final class TrustedIntermediaryClientInfoFormMapperTest {
   }
 
   @Test
-  public void map_withAccount_formatsDateOfBirthAsIsoDate() {
+  public void map_withAccount_splitsDateOfBirthIntoMemorableParts() {
     TrustedIntermediaryClientInfoForm form =
         map(Optional.of(completeAccount()), /* submittedForm= */ Optional.empty());
 
-    assertThat(form.getDateOfBirth().value()).isEqualTo("1815-12-10");
+    assertThat(form.getDateOfBirth().month()).isEqualTo("12");
+    assertThat(form.getDateOfBirth().day()).isEqualTo("10");
+    assertThat(form.getDateOfBirth().year()).isEqualTo("1815");
   }
 
   @Test
@@ -167,7 +163,7 @@ public final class TrustedIntermediaryClientInfoFormMapperTest {
         map(Optional.of(account), /* submittedForm= */ Optional.empty());
 
     assertThat(form.getFirstName()).isEqualTo(emptyField());
-    assertThat(form.getDateOfBirth()).isEqualTo(emptyField());
+    assertThat(form.getDateOfBirth()).isEqualTo(emptyDob());
     assertThat(form.getTiNote().value()).isEqualTo("Prefers email");
   }
 
@@ -192,7 +188,9 @@ public final class TrustedIntermediaryClientInfoFormMapperTest {
     data.setNameSuffix("JR");
     data.setPhoneNumber("2065550199");
     data.setEmailAddress("grace@example.com");
-    data.setDob("1906-12-09");
+    data.setDobMonth("12");
+    data.setDobDay("9");
+    data.setDobYear("1906");
     data.setTiNote("New note");
 
     TrustedIntermediaryClientInfoForm form =
@@ -204,7 +202,9 @@ public final class TrustedIntermediaryClientInfoFormMapperTest {
     assertThat(form.getNameSuffix().value()).isEqualTo("JR");
     assertThat(form.getPhoneNumber().value()).isEqualTo("2065550199");
     assertThat(form.getEmailAddress().value()).isEqualTo("grace@example.com");
-    assertThat(form.getDateOfBirth().value()).isEqualTo("1906-12-09");
+    assertThat(form.getDateOfBirth().month()).isEqualTo("12");
+    assertThat(form.getDateOfBirth().day()).isEqualTo("9");
+    assertThat(form.getDateOfBirth().year()).isEqualTo("1906");
     assertThat(form.getTiNote().value()).isEqualTo("New note");
   }
 

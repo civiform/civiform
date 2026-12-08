@@ -784,6 +784,8 @@ validation.phoneMustBeLocalToCountry=The phone you have provided does not belong
 #----------------------------------------------------------------------------------------------------------#
 
 validation.invalidDateFormat=Please enter a date in the correct format
+# Validation error when month, day, or year is missing from a memorable date (without the "Error: " prefix; fieldErrors adds that).
+validation.incompleteDate=Please enter month, day and year.
 # Date cannot be over specified years in past.
 validation.dateBeyondAllowablePast=Please enter a date in the last {0} years
 # Date cannot be over specified years in future.

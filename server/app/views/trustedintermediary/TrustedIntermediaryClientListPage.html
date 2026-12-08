@@ -73,7 +73,7 @@
             ></span>
           </div>
           <fieldset
-            th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', ${model.monthQuery}, 'dayQuery', ${model.dayQuery}, 'yearQuery', ${model.yearQuery}, ${!model.validSearch})}"
+            th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', ${model.monthQuery}, 'dayQuery', ${model.dayQuery}, 'yearQuery', ${model.yearQuery}, ${!model.validSearch}, ${!model.validSearch})}"
           ></fieldset>
         </div>
         <!--/* Hidden through the hidden attribute, as j2html's isHidden() did. */-->

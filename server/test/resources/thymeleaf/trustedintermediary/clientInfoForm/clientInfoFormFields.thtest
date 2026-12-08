@@ -11,14 +11,13 @@ form = @views.trustedintermediary.TrustedIntermediaryClientInfoForm@builder() \
     .nameSuffix(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("", @com.google.common.collect.ImmutableList@of())) \
     .phoneNumber(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("2065550123", @com.google.common.collect.ImmutableList@of())) \
     .emailAddress(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("ada@example.com", @com.google.common.collect.ImmutableList@of())) \
-    .dateOfBirth(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("1815-12-10", @com.google.common.collect.ImmutableList@of())) \
+    .dateOfBirth(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$DateOfBirthField("12", "10", "1815", @com.google.common.collect.ImmutableList@of())) \
     .tiNote(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("Note", @com.google.common.collect.ImmutableList@of())) \
     .suffixOptions(@com.google.common.collect.ImmutableList@of()) \
     .build()
 %MESSAGES
 content.requiredFieldsNote=Note: Fields marked with a {0} are required.
 content.optional=(optional)
-content.required=(required)
 content.emailTooltip=Add an email address.
 label.firstName=First name
 label.middleName=Middle name
@@ -27,6 +26,22 @@ label.phoneNum=Phone number
 label.email=Email
 label.dob=Date of birth
 label.notes=Notes
+label.month=Month
+label.day=Day
+label.year=Year
+placeholder.memorableDate=Select
+option.memorableDate.January=01 - January
+option.memorableDate.February=02 - February
+option.memorableDate.March=03 - March
+option.memorableDate.April=04 - April
+option.memorableDate.May=05 - May
+option.memorableDate.June=06 - June
+option.memorableDate.July=07 - July
+option.memorableDate.August=08 - August
+option.memorableDate.September=09 - September
+option.memorableDate.October=10 - October
+option.memorableDate.November=11 - November
+option.memorableDate.December=12 - December
 button.save=Save
 button.cancel=Cancel
 # ----------------------------------------------------------------------
@@ -97,12 +112,73 @@ button.cancel=Cancel
         </div>
       </div>
       <div class="mb-2">
-        <label for="date-of-birth-input" class="usa-label mt-0"
-          >Date of birth<span class="usa-sr-only">(required)</span><span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
+        <label class="usa-label mt-0" for="date-of-birth-month"
+          >Date of birth<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
         >
         <div class="flex flex-col">
-          <input type="date" value="1815-12-10" maxlength="10000" required="required" id="date-of-birth-input" name="dob" class="usa-input" />
-          <div id="date-of-birth-input-errors" class="text-red-600 text-xs p-1 hidden">
+          <fieldset id="date-of-birth-fieldset" class="usa-fieldset">
+            <div class="text-red-600 text-xs" id="memorable_date_error">
+            </div>
+            <div class="usa-memorable-date">
+              <div class="usa-form-group usa-form-group--month usa-form-group--select">
+                <label class="usa-label" for="date-of-birth-month"
+                  >Month<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+                >
+                <select
+                  class="usa-select"
+                  id="date-of-birth-month"
+                  name="dobMonth"
+                  aria-describedby="mdHint"
+                >
+                  <option value="">- Select -</option>
+                  <option value="1">01 - January</option>
+                  <option value="2">02 - February</option>
+                  <option value="3">03 - March</option>
+                  <option value="4">04 - April</option>
+                  <option value="5">05 - May</option>
+                  <option value="6">06 - June</option>
+                  <option value="7">07 - July</option>
+                  <option value="8">08 - August</option>
+                  <option value="9">09 - September</option>
+                  <option value="10">10 - October</option>
+                  <option value="11">11 - November</option>
+                  <option value="12" selected="selected">12 - December</option>
+                </select>
+              </div>
+              <div class="usa-form-group usa-form-group--day">
+                <label class="usa-label" for="date-of-birth-day"
+                  >Day<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+                >
+                <input
+                  class="usa-input"
+                  id="date-of-birth-day"
+                  name="dobDay"
+                  aria-describedby="mdHint"
+                  inputmode="numeric"
+                  maxlength="2"
+                  pattern="[0-9]*"
+                  value="10"
+                />
+              </div>
+              <div class="usa-form-group usa-form-group--year">
+                <label class="usa-label" for="date-of-birth-year"
+                  >Year<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+                >
+                <input
+                  class="usa-input"
+                  id="date-of-birth-year"
+                  name="dobYear"
+                  aria-describedby="mdHint"
+                  minlength="4"
+                  inputmode="numeric"
+                  maxlength="4"
+                  pattern="[0-9]*"
+                  value="1815"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <div id="date-of-birth-errors" class="text-red-600 text-xs p-1 hidden">
           </div>
         </div>
       </div>

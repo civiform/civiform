@@ -274,7 +274,6 @@ public final class TrustedIntermediaryController {
                 newClientApplicantId,
                 settingsManifest.getNameSuffixDropdownEnabled(request),
                 settingsManifest.getBaseUrl().orElse(""),
-                dateConverter,
                 messagesApi.preferred(request));
 
     return ok(tiAddClientPageView.render(request, model)).as(Http.MimeTypes.HTML);
@@ -296,7 +295,6 @@ public final class TrustedIntermediaryController {
                 submittedForm,
                 settingsManifest.getNameSuffixDropdownEnabled(request),
                 settingsManifest.getBaseUrl().orElse(""),
-                dateConverter,
                 messagesApi.preferred(request));
 
     return ok(tiEditClientPageView.render(request, model)).as(Http.MimeTypes.HTML);

@@ -20,7 +20,7 @@ option.memorableDate.November=11 - November
 option.memorableDate.December=12 - December
 # ----------------------------------------------------------------------
 %INPUT
-<fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', '1', 'dayQuery', '28', 'yearQuery', '1986', false)}"></fieldset>
+<fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', '1', 'dayQuery', '28', 'yearQuery', '1986', false, false)}"></fieldset>
 # ----------------------------------------------------------------------
 # The error div holds only whitespace where the legacy one was empty; it is a
 # block element, so it renders the same.

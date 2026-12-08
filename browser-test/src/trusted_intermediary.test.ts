@@ -309,7 +309,7 @@ test.describe('Trusted intermediaries', () => {
     await page.fill('#first-name-input', client.firstName)
     await page.fill('#middle-name-input', client.middleName)
     await page.fill('#last-name-input', client.lastName)
-    await page.fill('#date-of-birth-input', client.dobDate)
+    await tiDashboard.fillDateOfBirth(client.dobDate)
 
     await page.getByRole('button', {name: 'Save'}).click()
     await waitForPageJsLoad(page)
@@ -340,7 +340,7 @@ test.describe('Trusted intermediaries', () => {
     await page.fill('#first-name-input', client.firstName)
     await page.fill('#middle-name-input', client.middleName)
     await page.fill('#last-name-input', client.lastName)
-    await page.fill('#date-of-birth-input', client.dobDate)
+    await tiDashboard.fillDateOfBirth(client.dobDate)
 
     await page.getByRole('button', {name: 'Save'}).click()
     await validateScreenshot(page, 'add-client-invalid-dob')
@@ -529,7 +529,7 @@ test.describe('Trusted intermediaries', () => {
     await waitForPageJsLoad(page)
     await tiDashboard.expectEditHeadingToBeVisible()
     // update client dob
-    await page.fill('#date-of-birth-input', '2022-10-13')
+    await tiDashboard.fillDateOfBirth('2022-10-13')
 
     await page.click('text=Cancel')
     await waitForPageJsLoad(page)
@@ -557,7 +557,7 @@ test.describe('Trusted intermediaries', () => {
       .click()
     await waitForPageJsLoad(page)
     await tiDashboard.expectEditHeadingToBeVisible()
-    await page.fill('#date-of-birth-input', '2027-12-20')
+    await tiDashboard.fillDateOfBirth('2027-12-20')
     await page.click('text="Save"')
 
     await tiDashboard.expectSuccessAlertNotPresent()
@@ -585,7 +585,7 @@ test.describe('Trusted intermediaries', () => {
     await page.fill('#first-name-input', client.firstName)
     await page.fill('#middle-name-input', client.middleName)
     await page.fill('#last-name-input', client.lastName)
-    await page.fill('#date-of-birth-input', client.dobDate)
+    await tiDashboard.fillDateOfBirth(client.dobDate)
 
     await page.getByRole('button', {name: 'Save'}).click()
     await validateScreenshot(page, 'cannot-add-client-with-existing-email')
@@ -624,7 +624,7 @@ test.describe('Trusted intermediaries', () => {
     await page.fill('#first-name-input', client2.firstName)
     await page.fill('#middle-name-input', client2.middleName)
     await page.fill('#last-name-input', client2.lastName)
-    await page.fill('#date-of-birth-input', client2.dobDate)
+    await tiDashboard.fillDateOfBirth(client2.dobDate)
 
     await page.getByRole('button', {name: 'Save'}).click()
     await validateScreenshot(page, 'cannot-add-client-invalid-email')

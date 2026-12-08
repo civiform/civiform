@@ -157,6 +157,21 @@
   </div>
 </div>
 
+<!--/* Date of birth memorable date; fieldErrors owns the message (below, like inputField). */-->
+<div th:fragment="dobField(field)" class="mb-2">
+  <label class="usa-label mt-0" for="date-of-birth-month"
+    >[[#{label.dob}]]<span
+      th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
+    ></span
+  ></label>
+  <div class="flex flex-col">
+    <fieldset
+      th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', ${field.month()}, 'dobDay', ${field.day()}, 'dobYear', ${field.year()}, ${field.hasErrors()}, false)}"
+    ></fieldset>
+    <div th:replace="~{:: fieldErrors('date-of-birth', ${field})}"></div>
+  </div>
+</div>
+
 <!--/*
   Info icon with a tooltip shown on hover, legacy ViewUtils.makeSvgToolTip.
   No whitespace between the elements: the div is display inline, so a text
@@ -215,9 +230,7 @@
       <div
         th:replace="~{:: inputField('email', 'email-input', 'emailAddress', |#{label.email} #{content.optional}|, false, ${form.emailAddress}, null, null, #{content.emailTooltip})}"
       ></div>
-      <div
-        th:replace="~{:: inputField('date', 'date-of-birth-input', 'dob', #{label.dob}, true, ${form.dateOfBirth}, null, null, null)}"
-      ></div>
+      <div th:replace="~{:: dobField(${form.dateOfBirth})}"></div>
       <div
         th:replace="~{:: textareaField('ti-note-input', 'tiNote', |#{label.notes} #{content.optional}|, ${form.tiNote})}"
       ></div>

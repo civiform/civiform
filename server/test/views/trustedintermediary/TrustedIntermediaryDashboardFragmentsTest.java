@@ -58,4 +58,10 @@ public final class TrustedIntermediaryDashboardFragmentsTest {
   public void memorableDate_incompleteDate_showsErrorAndOutlinesEmptyParts() {
     ThymeleafFragmentTester.run(DIR + "memorableDateError.thtest");
   }
+
+  /** Complete but invalid day (e.g. 33) outlines only the day input. */
+  @Test
+  public void memorableDate_completeInvalidDay_outlinesOnlyDay() {
+    ThymeleafFragmentTester.run(DIR + "memorableDateCompleteInvalid.thtest");
+  }
 }
