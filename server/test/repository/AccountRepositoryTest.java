@@ -302,49 +302,49 @@ public final class AccountRepositoryTest extends ResetPostgres {
   }
 
   @Test
-  public void lookupApplicantByAuthorityIdSync_returnsEmptyOptionalWhenAccountNotFound() {
-    assertThat(repo.lookupApplicantByAuthorityIdSync(AUTHORITY_ID)).isEmpty();
+  public void lookupApplicantByAuthorityId_returnsEmptyOptionalWhenAccountNotFound() {
+    assertThat(repo.lookupApplicantByAuthorityId(AUTHORITY_ID)).isEmpty();
   }
 
   @Test
-  public void lookupApplicantByAuthorityIdSync_findsCorrectApplicant() {
+  public void lookupApplicantByAuthorityId_findsCorrectApplicant() {
     saveApplicant("Alice");
     ApplicantModel two = saveApplicant("Bob");
     two.getAccount().setAuthorityId(AUTHORITY_ID).save();
 
-    assertThat(repo.lookupApplicantByAuthorityIdSync(AUTHORITY_ID)).hasValue(two);
+    assertThat(repo.lookupApplicantByAuthorityId(AUTHORITY_ID)).hasValue(two);
   }
 
   @Test
-  public void lookupApplicantByAuthorityIdSync_createsApplicantWhenAccountHasNone() {
+  public void lookupApplicantByAuthorityId_createsApplicantWhenAccountHasNone() {
     AccountModel account = new AccountModel().setAuthorityId(AUTHORITY_ID);
     account.save();
 
-    ApplicantModel created = repo.lookupApplicantByAuthorityIdSync(AUTHORITY_ID).get();
+    ApplicantModel created = repo.lookupApplicantByAuthorityId(AUTHORITY_ID).get();
 
     assertThat(created.getAccount().id).isEqualTo(account.id);
     assertThat(repo.lookupApplicantSync(created.id)).hasValue(created);
   }
 
   @Test
-  public void lookupApplicantByEmailSync_returnsEmptyOptionalWhenAccountNotFound() {
-    assertThat(repo.lookupApplicantByEmailSync(EMAIL)).isEmpty();
+  public void lookupApplicantByEmail_returnsEmptyOptionalWhenAccountNotFound() {
+    assertThat(repo.lookupApplicantByEmail(EMAIL)).isEmpty();
   }
 
   @Test
-  public void lookupApplicantByEmailSync_findsCorrectApplicant() {
+  public void lookupApplicantByEmail_findsCorrectApplicant() {
     saveApplicant("Alice");
     ApplicantModel two = saveApplicant("Bob");
 
-    assertThat(repo.lookupApplicantByEmailSync("Bob@email.com")).hasValue(two);
+    assertThat(repo.lookupApplicantByEmail("Bob@email.com")).hasValue(two);
   }
 
   @Test
-  public void lookupApplicantByEmailSync_createsApplicantWhenAccountHasNone() {
+  public void lookupApplicantByEmail_createsApplicantWhenAccountHasNone() {
     AccountModel account = new AccountModel().setEmailAddress(EMAIL);
     account.save();
 
-    ApplicantModel created = repo.lookupApplicantByEmailSync(EMAIL).get();
+    ApplicantModel created = repo.lookupApplicantByEmail(EMAIL).get();
 
     assertThat(created.getAccount().id).isEqualTo(account.id);
     assertThat(repo.lookupApplicantSync(created.id)).hasValue(created);

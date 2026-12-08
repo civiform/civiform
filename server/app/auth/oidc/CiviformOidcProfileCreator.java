@@ -311,11 +311,7 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
                 () -> new InvalidOidcProfileException("Unable to get authority ID from profile."));
 
     Optional<ApplicantModel> applicantOpt =
-        accountRepositoryProvider
-            .get()
-            .lookupApplicantByAuthorityId(authorityId)
-            .toCompletableFuture()
-            .join();
+        accountRepositoryProvider.get().lookupApplicantByAuthorityId(authorityId);
     if (applicantOpt.isPresent()) {
       logger.debug("Found user using authority ID: {}", authorityId);
       return applicantOpt;
@@ -342,11 +338,7 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
     }
     String userEmail = profile.getAttribute(emailAttributeName(), String.class);
     logger.debug("Looking up user using email {}", userEmail);
-    return accountRepositoryProvider
-        .get()
-        .lookupApplicantByEmail(userEmail)
-        .toCompletableFuture()
-        .join();
+    return accountRepositoryProvider.get().lookupApplicantByEmail(userEmail);
   }
 
   /** Returns the {@code email_verified} claim, or empty if it is missing or not true or false. */
