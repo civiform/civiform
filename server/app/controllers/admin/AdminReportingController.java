@@ -9,7 +9,6 @@ import com.typesafe.config.Config;
 import controllers.BadRequestException;
 import controllers.CiviFormController;
 import java.util.Locale;
-import java.util.Optional;
 import java.util.concurrent.CompletionStage;
 import javax.inject.Inject;
 import org.pac4j.play.java.Secure;
@@ -64,12 +63,12 @@ public final class AdminReportingController extends CiviFormController {
 
   @Secure(authorizers = Authorizers.Labels.ANY_ADMIN)
   public CompletionStage<Result> show(Http.Request request, String programSlug) {
-    Optional<ImmutableSet<String>> visiblePrograms = programsVisibleToCurrentUser(request);
+    VisiblePrograms visiblePrograms = programsVisibleToCurrentUser(request);
     return programService
         .getActiveFullProgramDefinitionAsync(programSlug)
         .thenApply(
             programDefinition -> {
-              if (!canView(visiblePrograms, programDefinition.adminName())) {
+              if (!visiblePrograms.canView(programDefinition.adminName())) {
                 return unauthorized();
               }
               AdminReportingProgramPageViewModel model =
@@ -91,14 +90,14 @@ public final class AdminReportingController extends CiviFormController {
 
   @Secure(authorizers = Authorizers.Labels.ANY_ADMIN)
   public Result downloadProgramCsv(Http.Request request, String programSlug) {
-    Optional<ImmutableSet<String>> visiblePrograms = programsVisibleToCurrentUser(request);
+    VisiblePrograms visiblePrograms = programsVisibleToCurrentUser(request);
     String programName =
         programService
             .getActiveFullProgramDefinitionAsync(programSlug)
             .toCompletableFuture()
             .join()
             .adminName();
-    if (!canView(visiblePrograms, programName)) {
+    if (!visiblePrograms.canView(programName)) {
       return unauthorized();
     }
 
@@ -145,26 +144,38 @@ public final class AdminReportingController extends CiviFormController {
   }
 
   /**
-   * Returns the admin names of the programs whose reporting the current user may see, or empty if
-   * they may see every program. CiviForm admins see every program; program admins only see the
-   * programs they administer, including in the all-program totals.
+   * The programs whose reporting a user may see.
+   *
+   * @param canAccessAll true if the user may see every program
+   * @param canOnlyAccess admin names of the only programs the user may see, when {@code
+   *     canAccessAll} is false
    */
-  private Optional<ImmutableSet<String>> programsVisibleToCurrentUser(Http.Request request) {
+  private record VisiblePrograms(boolean canAccessAll, ImmutableSet<String> canOnlyAccess) {
+    boolean canView(String programName) {
+      return canAccessAll || canOnlyAccess.contains(programName);
+    }
+  }
+
+  /**
+   * Returns the programs whose reporting the current user may see. CiviForm admins see every
+   * program; program admins only see the programs they administer, including in the all-program
+   * totals.
+   */
+  private VisiblePrograms programsVisibleToCurrentUser(Http.Request request) {
     CiviFormProfile profile = profileUtils.currentUserProfile(request);
     if (profile.isCiviFormAdmin()) {
-      return Optional.empty();
+      return new VisiblePrograms(/* canAccessAll= */ true, ImmutableSet.of());
     }
-    return Optional.of(ImmutableSet.copyOf(profile.getAccountSync().getAdministeredProgramNames()));
+    return new VisiblePrograms(
+        /* canAccessAll= */ false,
+        ImmutableSet.copyOf(profile.getAccountSync().getAdministeredProgramNames()));
   }
 
   private MonthlyStats monthlyStatsForCurrentUser(Http.Request request) {
-    return programsVisibleToCurrentUser(request)
-        .map(reportingService::getMonthlyStatsForPrograms)
-        .orElseGet(reportingService::getMonthlyStats);
-  }
-
-  private static boolean canView(
-      Optional<ImmutableSet<String>> visiblePrograms, String programName) {
-    return visiblePrograms.map(programs -> programs.contains(programName)).orElse(true);
+    VisiblePrograms visiblePrograms = programsVisibleToCurrentUser(request);
+    if (visiblePrograms.canAccessAll()) {
+      return reportingService.getMonthlyStats();
+    }
+    return reportingService.getMonthlyStatsForPrograms(visiblePrograms.canOnlyAccess());
   }
 }
