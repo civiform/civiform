@@ -151,25 +151,6 @@
 </div>
 
 <!--/*
-  Date of birth memorable date; fieldErrors owns the message (below, like
-  inputField). Title id date-of-birth-label and errors id date-of-birth-errors
-  match MemorableDate's idPrefix conventions.
-*/-->
-<div th:fragment="dobField(field)" class="mb-2">
-  <p id="date-of-birth-label" class="usa-label mt-0">
-    [[#{label.dob}]]<span
-      th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-    ></span>
-  </p>
-  <div class="flex flex-col">
-    <fieldset
-      th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', ${field.month()}, 'dobDay', ${field.day()}, 'dobYear', ${field.year()}, ${field.hasErrors()}, true)}"
-    ></fieldset>
-    <div th:replace="~{:: fieldErrors('date-of-birth', ${field})}"></div>
-  </div>
-</div>
-
-<!--/*
   Info icon with a tooltip shown on hover, legacy ViewUtils.makeSvgToolTip.
   No whitespace between the elements: the div is display inline, so a text
   node would render as a visible space. The prettier-ignore comment sits
@@ -227,7 +208,19 @@
       <div
         th:replace="~{:: inputField('email', 'email-input', 'emailAddress', |#{label.email} #{content.optional}|, false, ${form.emailAddress}, null, null, #{content.emailTooltip})}"
       ></div>
-      <div th:replace="~{:: dobField(${form.dateOfBirth})}"></div>
+      <div class="mb-2" th:with="dob=${form.dateOfBirth}">
+        <p id="date-of-birth-label" class="usa-label mt-0">
+          [[#{label.dob}]]<span
+            th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
+          ></span>
+        </p>
+        <div class="flex flex-col">
+          <fieldset
+            th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', ${dob.month()}, 'dobDay', ${dob.day()}, 'dobYear', ${dob.year()}, ${dob.hasErrors()}, true)}"
+          ></fieldset>
+          <div th:replace="~{:: fieldErrors('date-of-birth', ${dob})}"></div>
+        </div>
+      </div>
       <div
         th:replace="~{:: textareaField('ti-note-input', 'tiNote', |#{label.notes} #{content.optional}|, ${form.tiNote})}"
       ></div>

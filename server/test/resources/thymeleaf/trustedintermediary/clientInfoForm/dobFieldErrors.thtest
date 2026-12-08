@@ -1,7 +1,7 @@
-%NAME dobField - memorable date with errors sets required, outlines empty parts, and associates fieldErrors
+%NAME clientInfoForm DOB - memorable date with errors sets required, outlines empty parts, and associates fieldErrors
 %TEMPLATE_MODE HTML
 %CONTEXT
-field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$DateOfBirthField("", "", "", \
+dob = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$DateOfBirthField("", "", "", \
     @com.google.common.collect.ImmutableList@of("Date of birth required"))
 %MESSAGES
 toast.errorMessageOutline=Error: {0}
@@ -24,7 +24,21 @@ option.memorableDate.November=11 - November
 option.memorableDate.December=12 - December
 # ----------------------------------------------------------------------
 %INPUT
-<div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: dobField(${field})}"></div>
+<div class="mb-2">
+  <p id="date-of-birth-label" class="usa-label mt-0"
+    >[[#{label.dob}]]<span
+      th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
+    ></span
+  ></p>
+  <div class="flex flex-col">
+    <fieldset
+      th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', ${dob.month()}, 'dobDay', ${dob.day()}, 'dobYear', ${dob.year()}, ${dob.hasErrors()}, true)}"
+    ></fieldset>
+    <div
+      th:replace="~{trustedintermediary/fragments/ClientInfoForm :: fieldErrors('date-of-birth', ${dob})}"
+    ></div>
+  </div>
+</div>
 # ----------------------------------------------------------------------
 %OUTPUT
 <div class="mb-2">

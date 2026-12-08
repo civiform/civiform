@@ -32,7 +32,7 @@ public final class TrustedIntermediaryClientInfoFormFragmentsTest {
    * date-of-birth-errors, aria-invalid on outlined parts, and fieldErrors below the fieldset.
    */
   @Test
-  public void dobField_withErrors_setsRequiredAndAssociatesFieldErrors() {
+  public void clientInfoFormDob_withErrors_setsRequiredAndAssociatesFieldErrors() {
     ThymeleafFragmentTester.run(DIR + "dobFieldErrors.thtest");
   }
 
