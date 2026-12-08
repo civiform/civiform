@@ -8,6 +8,7 @@ import {
   resetUswdsFileInput,
 } from '@/file_upload_util'
 import {HtmxAfterRequestEvent} from '@/types/htmx'
+import htmx from 'htmx.org'
 
 // Shows the question's "Uploading…" badge on the question container during upload
 const CF_FILE_UPLOADING_CLASS = 'cf-file-uploading'
@@ -74,7 +75,7 @@ export const init = () => {
         fileUploadContainer?.querySelector<HTMLElement>(
           FILE_LIMIT_REACHED_ERROR_SELECTOR,
         ) as HTMLElement,
-        /* canReplaceInput= */ fileUploadsInProgress === 0,
+        replacementInputProcessor(),
       )
       event.preventDefault()
       return
@@ -255,8 +256,14 @@ const resetFileInput = (event: HtmxAfterRequestEvent) => {
   ) as HTMLElement
   if (!fileUploadContainer) return
 
-  resetUswdsFileInput(
-    fileUploadContainer,
-    /* canReplaceInput= */ fileUploadsInProgress === 0,
-  )
+  resetUswdsFileInput(fileUploadContainer, replacementInputProcessor())
 }
+
+/**
+ * What to do with an input that replaces the file input, or nothing while an upload may still be
+ * running. See resetUswdsFileInput.
+ */
+const replacementInputProcessor = () =>
+  fileUploadsInProgress === 0
+    ? (input: HTMLInputElement) => htmx.process(input)
+    : undefined

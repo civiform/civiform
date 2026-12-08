@@ -38,7 +38,6 @@ function headingCount(): number {
 describe('resetUswdsFileInput', () => {
   beforeEach(() => {
     htmxProcess.mockClear()
-    ;(window as unknown as {htmx: unknown}).htmx = {process: htmxProcess}
   })
 
   afterEach(() => {
@@ -51,7 +50,7 @@ describe('resetUswdsFileInput', () => {
     expect(headingCount()).toBe(1)
 
     for (let reset = 1; reset <= 5; reset++) {
-      resetUswdsFileInput(container)
+      resetUswdsFileInput(container, htmxProcess)
       expect(headingCount()).toBe(0)
 
       await chooseFile(getInput(container), 'a.pdf')
@@ -67,7 +66,7 @@ describe('resetUswdsFileInput', () => {
       container.querySelector('.usa-file-input__instructions') as HTMLElement
     expect(instructions().hasAttribute('hidden')).toBe(true)
 
-    resetUswdsFileInput(container)
+    resetUswdsFileInput(container, htmxProcess)
 
     expect(instructions().hasAttribute('hidden')).toBe(false)
   })
@@ -76,7 +75,7 @@ describe('resetUswdsFileInput', () => {
     const container = setUp()
     const oldInput = getInput(container)
 
-    const newInput = resetUswdsFileInput(container)
+    const newInput = resetUswdsFileInput(container, htmxProcess)
 
     expect(newInput).not.toBe(oldInput)
     expect(getInput(container)).toBe(newInput)
@@ -89,7 +88,7 @@ describe('resetUswdsFileInput', () => {
     const container = setUp()
     getInput(container).classList.add('htmx-request', 'htmx-settling')
 
-    const newInput = resetUswdsFileInput(container)
+    const newInput = resetUswdsFileInput(container, htmxProcess)
 
     expect(newInput?.classList).not.toContain('htmx-request')
     expect(newInput?.classList).not.toContain('htmx-settling')
@@ -99,7 +98,7 @@ describe('resetUswdsFileInput', () => {
     const container = setUp()
     getInput(container).focus()
 
-    const newInput = resetUswdsFileInput(container)
+    const newInput = resetUswdsFileInput(container, htmxProcess)
 
     expect(document.activeElement).toBe(newInput)
   })
@@ -107,7 +106,7 @@ describe('resetUswdsFileInput', () => {
   it('does not take focus if the input did not have it', () => {
     const container = setUp()
 
-    const newInput = resetUswdsFileInput(container)
+    const newInput = resetUswdsFileInput(container, htmxProcess)
 
     expect(document.activeElement).not.toBe(newInput)
   })
@@ -117,14 +116,23 @@ describe('resetUswdsFileInput', () => {
     const oldInput = getInput(container)
     await chooseFile(oldInput, 'a.pdf')
 
-    const sameInput = resetUswdsFileInput(
-      container,
-      /* canReplaceInput= */ false,
-    )
+    const sameInput = resetUswdsFileInput(container)
 
     expect(sameInput).toBe(oldInput)
     expect(htmxProcess).not.toHaveBeenCalled()
     expect(headingCount()).toBe(0)
+  })
+
+  it('sets USWDS up again even if telling htmx about the new input fails', async () => {
+    const container = setUp()
+    const failing = vi.fn(() => {
+      throw new Error('htmx failed')
+    })
+
+    expect(() => resetUswdsFileInput(container, failing)).toThrow('htmx failed')
+
+    await chooseFile(getInput(container), 'a.pdf')
+    expect(headingCount()).toBe(1)
   })
 
   it('returns null when the question has no file input', () => {

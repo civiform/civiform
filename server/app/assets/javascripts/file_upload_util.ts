@@ -174,15 +174,17 @@ const HTMX_WORKING_CLASSES = [
  * not remove it. Setting the input up again only with off() and on() leaves every earlier listener
  * on the input, and each one adds its own "Selected file" heading when a file is chosen, so the
  * number of headings grows with every reset. Replacing the input with a copy drops all of its
- * listeners, and htmx is told about the copy so that choosing a file still starts an upload.
+ * listeners.
  *
- * @param canReplaceInput false while an upload from this input may still be running. That upload's
- *   events refer to the old input, and a replaced input is no longer on the page for them to find
- *   the question from, so the earlier listeners are kept instead.
+ * @param processReplacementInput tells htmx about the copy so that choosing a file still starts an
+ *   upload. The input is only replaced when this is given. Leave it out while an upload from this
+ *   input may still be running: that upload's events refer to the old input, and a replaced input
+ *   is no longer on the page for them to find the question from, so the earlier listeners are kept
+ *   instead.
  */
 export const resetUswdsFileInput = (
   fileUploadContainer: HTMLElement,
-  canReplaceInput = true,
+  processReplacementInput?: (input: HTMLInputElement) => void,
 ): HTMLInputElement | null => {
   const fileInput =
     fileUploadContainer.querySelector<HTMLInputElement>('input[type=file]')
@@ -196,18 +198,17 @@ export const resetUswdsFileInput = (
   uswdsFileInput.off(fileUploadContainer)
 
   let resetInput = fileInput
-  if (canReplaceInput) {
-    resetInput = fileInput.cloneNode(true) as HTMLInputElement
-    resetInput.classList.remove(...HTMX_WORKING_CLASSES)
-    fileInput.replaceWith(resetInput)
-    // window.htmx is declared as something other than the htmx API, so only the part used here is
-    // typed.
-    const pageHtmx = (
-      window as unknown as {htmx?: {process: (element: Element) => void}}
-    ).htmx
-    pageHtmx?.process(resetInput)
+  try {
+    if (processReplacementInput != null) {
+      resetInput = fileInput.cloneNode(true) as HTMLInputElement
+      resetInput.classList.remove(...HTMX_WORKING_CLASSES)
+      fileInput.replaceWith(resetInput)
+      processReplacementInput(resetInput)
+    }
+  } finally {
+    // The input must always be set up again, or the question is left without its drop zone.
+    uswdsFileInput.on(fileUploadContainer)
   }
-  uswdsFileInput.on(fileUploadContainer)
   if (hadFocus) {
     resetInput.focus()
   }
@@ -218,7 +219,7 @@ export const maybeShowFileLimitError = (
   fileUploadContainer: HTMLElement,
   fileInput: HTMLInputElement,
   errorMessageContainer: HTMLElement,
-  canReplaceInput = true,
+  processReplacementInput?: (input: HTMLInputElement) => void,
 ) => {
   const canUploadMore = canUploadMoreFiles(fileUploadContainer)
   if (canUploadMore) {
@@ -231,7 +232,7 @@ export const maybeShowFileLimitError = (
 
   const resetFileInput = resetUswdsFileInput(
     fileUploadContainer,
-    canReplaceInput,
+    processReplacementInput,
   )
 
   if (document.activeElement !== resetFileInput) {
