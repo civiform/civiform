@@ -487,7 +487,7 @@ public abstract class AbstractExporterTest extends ResetPostgres {
         testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdMembers();
     QuestionModel initialQuestion =
         instanceOf(QuestionRepository.class)
-            .lookupQuestionSync(
+            .lookupQuestion(
                 enumerator.getQuestionDefinition().getEnumeratorInitialQuestionId().orElseThrow())
             .orElseThrow();
     return ProgramBuilder.newActiveProgram()

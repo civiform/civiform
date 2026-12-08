@@ -28,6 +28,48 @@ test.describe('Program list page.', () => {
     await expect(programCard.getByText('Active')).toBeHidden()
   })
 
+  test('opening one program extra-actions menu closes another', async ({
+    page,
+    adminPrograms,
+  }) => {
+    await loginAsAdmin(page)
+
+    const firstProgram = 'First program'
+    const secondProgram = 'Second program'
+    await adminPrograms.addProgram(firstProgram)
+    await adminPrograms.addProgram(secondProgram)
+    await adminPrograms.gotoAdminProgramsPage()
+
+    await adminPrograms
+      .getProgramExtraActionsButton(firstProgram, ProgramLifecycle.DRAFT)
+      .click()
+    await expect(
+      adminPrograms.getProgramExtraAction(
+        firstProgram,
+        ProgramLifecycle.DRAFT,
+        ProgramExtraAction.MANAGE_TRANSLATIONS,
+      ),
+    ).toBeVisible()
+
+    await adminPrograms
+      .getProgramExtraActionsButton(secondProgram, ProgramLifecycle.DRAFT)
+      .click()
+    await expect(
+      adminPrograms.getProgramExtraAction(
+        secondProgram,
+        ProgramLifecycle.DRAFT,
+        ProgramExtraAction.MANAGE_TRANSLATIONS,
+      ),
+    ).toBeVisible()
+    await expect(
+      adminPrograms.getProgramExtraAction(
+        firstProgram,
+        ProgramLifecycle.DRAFT,
+        ProgramExtraAction.MANAGE_TRANSLATIONS,
+      ),
+    ).toBeHidden()
+  })
+
   test('view active program', async ({page, adminPrograms}) => {
     await loginAsAdmin(page)
 
