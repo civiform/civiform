@@ -8,7 +8,13 @@
  *  - TBD
  */
 
-import {addEventListenerToElements, assertNotNull} from '@/util'
+import {
+  addEventListenerToElements,
+  assertNotNull,
+  isElementHidden,
+  setElementHidden,
+  toggleElementHidden,
+} from '@/util'
 import {MultiOptionQuestion} from '@/multi_option_question'
 
 export function attachDropdown(elementId: string) {
@@ -21,7 +27,7 @@ export function attachDropdown(elementId: string) {
       e.stopPropagation()
       toggleElementVisibility(dropdownId)
       if (element.hasAttribute('aria-expanded')) {
-        const dropdownIsVisible = !dropdown.classList.contains('hidden')
+        const dropdownIsVisible = !isElementHidden(dropdown)
         element.setAttribute('aria-expanded', dropdownIsVisible.toString())
       }
     })
@@ -36,7 +42,7 @@ export function attachDropdown(elementId: string) {
 function toggleElementVisibility(id: string) {
   const element = document.getElementById(id)
   if (element) {
-    element.classList.toggle('hidden')
+    toggleElementHidden(element)
   }
 }
 
@@ -46,7 +52,11 @@ function maybeHideElement(e: Event, id: string, parentId: string) {
     if (parent && !parent.contains(e.target)) {
       const elementToHide = document.getElementById(id)
       if (elementToHide) {
-        elementToHide.classList.add('hidden')
+        setElementHidden(elementToHide, true)
+      }
+
+      if (parent.hasAttribute('aria-expanded')) {
+        parent.setAttribute('aria-expanded', 'false')
       }
     }
   }
@@ -188,10 +198,8 @@ export function init() {
   }
 
   // Wire add/remove/reorder for multi-option question answers on the admin
-  // question form. The question editor is still the j2html page even when the
-  // SC migration flag is on, and no other bundle wires these handlers, so this
-  // must run unconditionally. init() is idempotent (options are tracked in a
-  // WeakSet), so there is no double-binding risk.
+  // question form. No other bundle wires these handlers. init() is idempotent
+  // (options are tracked in a WeakSet), so there is no double-binding risk.
   new MultiOptionQuestion().init()
 
   // Note that this formatting logic mimics QuestionDefinition.getQuestionNameKey()

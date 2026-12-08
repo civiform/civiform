@@ -1,22 +1,20 @@
 <!--/* Date validation type select shared by the question new/edit pages. */-->
 <div
   th:fragment="dateTypeSelect(id, name, label, anyLabel, value)"
-  class="mb-2"
+  class="usa-form-group"
 >
-  <label
-    th:for="${id}"
-    class="pointer-events-none text-gray-600 text-base px-1 py-2"
+  <label th:for="${id}" class="usa-label"
     >[[${label}]]<span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
     ></span
   ></label>
-  <div class="flex flex-col">
+  <div class="display-flex flex-column">
     <select
       maxlength="10000"
       aria-required="true"
       th:id="${id}"
       th:name="${name}"
-      class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue placeholder-gray-500 h-11.5"
+      class="usa-select maxw-full"
     >
       <option value="" hidden th:selected="${#strings.isEmpty(value)}"></option>
       <optgroup label="">
@@ -42,6 +40,6 @@
         </option>
       </optgroup>
     </select>
-    <div th:id="|${id}-errors|" class="text-red-600 text-xs p-1 hidden"></div>
+    <div th:id="|${id}-errors|" class="usa-error-message display-none"></div>
   </div>
 </div>

@@ -2,11 +2,12 @@
  * Client-side behavior for the admin multi-option question editor (checkbox,
  * dropdown, radio): adding, removing, and reordering answer options.
  *
- * Shared by the legacy J2HTML page (wired in {@link module:main}) and the
- * Thymeleaf page (wired in pages/admin/question_edit_page). Both DOMs expose the
- * same contract: a `#multi-option-container` holding `.cf-multi-option-question-option`
- * rows, an `#add-new-option` button, and a `<template id="multi-option-question-answer-template">`.
+ * Wired in {@link module:main}. The page exposes a `#multi-option-container`
+ * holding `.cf-multi-option-question-option` rows, an `#add-new-option` button,
+ * and a `<template id="multi-option-question-answer-template">`.
  */
+import {isElementHidden} from '@/util'
+
 export class MultiOptionQuestion {
   private readonly containerId: string
   private readonly templateId: string
@@ -68,8 +69,7 @@ export class MultiOptionQuestion {
     if (template == null) return
 
     const newField = template.content.firstElementChild?.cloneNode(true) as
-      | HTMLDivElement
-      | undefined
+      HTMLDivElement | undefined
     if (newField == null) return
 
     document.getElementById(this.containerId)?.appendChild(newField)
@@ -137,8 +137,8 @@ export class MultiOptionQuestion {
   private getEditableOptions(): HTMLElement[] {
     return Array.from(
       document.querySelectorAll<HTMLElement>(
-        'div.cf-multi-option-question-option-editable:not(.hidden)',
+        'div.cf-multi-option-question-option-editable',
       ),
-    )
+    ).filter((option) => !isElementHidden(option))
   }
 }

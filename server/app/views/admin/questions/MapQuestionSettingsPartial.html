@@ -24,8 +24,14 @@
 
   <fieldset class="usa-fieldset margin-top-3">
     <legend class="usa-legend text-base-dark margin-top-105">
-      <h3 class="font-body-sm" th:text="#{map.addFiltersTitle}"></h3>
-      <h4 class="font-body-2xs" th:text="#{map.addFiltersSubtitle}"></h4>
+      <h3
+        class="font-body-sm text-normal"
+        th:text="#{map.addFiltersTitle}"
+      ></h3>
+      <h4
+        class="font-body-2xs text-normal"
+        th:text="#{map.addFiltersSubtitle}"
+      ></h4>
     </legend>
     <div id="filters">
       <div th:each="filter, i : ${model.filters}">
@@ -43,7 +49,7 @@
     hx-target="#filters"
     id="add-map-filter-button"
     type="button"
-    class="add-map-filter usa-button usa-button--outline margin-top-3"
+    class="add-map-filter usa-button usa-button--outline bg-white margin-top-3"
     th:inline="text"
   >
     <cf:icon type="icon-add" />[[#{map.addFilterButton}]]
