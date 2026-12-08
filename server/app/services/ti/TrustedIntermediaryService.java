@@ -83,18 +83,33 @@ public final class TrustedIntermediaryService {
 
   private Form<TiClientInfoForm> validateDateOfBirth(
       Form<TiClientInfoForm> form, Messages messages) {
-    String dob = form.value().get().getDob();
-    if (Strings.isNullOrEmpty(dob)) {
+    TiClientInfoForm data = form.value().get();
+    String month = Strings.nullToEmpty(data.getDobMonth()).trim();
+    String day = Strings.nullToEmpty(data.getDobDay()).trim();
+    String year = Strings.nullToEmpty(data.getDobYear()).trim();
+
+    boolean monthEmpty = month.isEmpty();
+    boolean dayEmpty = day.isEmpty();
+    boolean yearEmpty = year.isEmpty();
+
+    if (monthEmpty && dayEmpty && yearEmpty) {
       return form.withError(
           FORM_FIELD_NAME_DOB, messages.at(MessageKey.DOB_ERROR_LABEL.getKeyName()));
     }
+    if (monthEmpty || dayEmpty || yearEmpty) {
+      return form.withError(
+          FORM_FIELD_NAME_DOB,
+          messages.at(MessageKey.DATE_VALIDATION_INCOMPLETE_DATE.getKeyName()));
+    }
+
     final LocalDate currentDob;
     try {
-      currentDob = dateConverter.parseIso8601DateToLocalDate(dob);
+      currentDob = dateConverter.parseDayMonthYearToLocalDate(day, month, year);
+      data.setDob(currentDob.toString());
     } catch (DateTimeParseException e) {
       return form.withError(
           FORM_FIELD_NAME_DOB,
-          messages.at(MessageKey.DATE_VALIDATION_INVALID_DATE_FORMAT.getKeyName()));
+          messages.at(invalidDobPartsMessageKey(month, day, year).getKeyName()));
     }
     if (!currentDob.isBefore(dateConverter.getCurrentDateForZoneId())) {
       return form.withError(
@@ -106,6 +121,23 @@ public final class TrustedIntermediaryService {
           FORM_FIELD_NAME_DOB, messages.at(MessageKey.DATE_VALIDATION_IMPOSSIBLE_DOB.getKeyName()));
     }
     return form;
+  }
+
+  /**
+   * Applicant DateQuestion-parity message for a complete but unparsable memorable date. Field order
+   * is month → day → year so the leftmost problem is reported first.
+   */
+  private static MessageKey invalidDobPartsMessageKey(String month, String day, String year) {
+    boolean yearValid = year.matches("\\d{4}");
+    boolean dayInRange = day.matches("0?[1-9]|[12]\\d|3[01]");
+    if (!month.matches("0?[1-9]|1[0-2]")) {
+      return MessageKey.DATE_VALIDATION_MONTH_REQUIRED;
+    }
+    // Day out of 1-31, or calendar-invalid (e.g. Feb 31) when year looks valid.
+    if (!dayInRange || yearValid) {
+      return MessageKey.DATE_VALIDATION_DAY_INVALID;
+    }
+    return MessageKey.DATE_VALIDATION_YEAR_MUST_BE_FOUR_DIGITS;
   }
 
   private Form<TiClientInfoForm> validateFirstNameForEditClient(

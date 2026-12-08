@@ -4,6 +4,7 @@ import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import controllers.ti.routes;
 import forms.TiClientInfoForm;
+import java.time.LocalDate;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -11,9 +12,9 @@ import models.AccountModel;
 import models.ApplicantModel;
 import play.data.Form;
 import play.i18n.Messages;
-import services.DateConverter;
 import services.ti.TrustedIntermediaryService;
 import views.trustedintermediary.TrustedIntermediaryClientInfoForm;
+import views.trustedintermediary.TrustedIntermediaryClientInfoForm.DateOfBirthField;
 import views.trustedintermediary.TrustedIntermediaryClientInfoForm.Field;
 import views.trustedintermediary.TrustedIntermediaryClientInfoForm.SuffixOption;
 
@@ -33,7 +34,6 @@ public final class TrustedIntermediaryClientInfoFormMapper {
    * @param submittedForm the form the trusted intermediary submitted; when present its values and
    *     errors replace the stored information
    * @param showNameSuffix show the name suffix select
-   * @param dateConverter formats the stored date of birth
    * @param messages localizes the validation errors
    */
   public TrustedIntermediaryClientInfoForm map(
@@ -42,7 +42,6 @@ public final class TrustedIntermediaryClientInfoFormMapper {
       Optional<AccountModel> account,
       Optional<Form<TiClientInfoForm>> submittedForm,
       boolean showNameSuffix,
-      DateConverter dateConverter,
       Messages messages) {
     Optional<ApplicantModel> applicant = account.flatMap(AccountModel::representativeApplicant);
     FieldMapper fields = new FieldMapper(submittedForm, messages);
@@ -83,14 +82,7 @@ public final class TrustedIntermediaryClientInfoFormMapper {
                 TrustedIntermediaryService.FORM_FIELD_NAME_EMAIL_ADDRESS,
                 TiClientInfoForm::getEmailAddress,
                 applicant.flatMap(ApplicantModel::getEmailAddress).orElse("")))
-        .dateOfBirth(
-            fields.map(
-                TrustedIntermediaryService.FORM_FIELD_NAME_DOB,
-                TiClientInfoForm::getDob,
-                applicant
-                    .flatMap(ApplicantModel::getDateOfBirth)
-                    .map(dateConverter::formatIso8601Date)
-                    .orElse("")))
+        .dateOfBirth(fields.mapDateOfBirth(applicant.flatMap(ApplicantModel::getDateOfBirth)))
         .tiNote(
             fields.map(
                 TrustedIntermediaryService.FORM_FIELD_NAME_TI_NOTES,
@@ -145,6 +137,37 @@ public final class TrustedIntermediaryClientInfoFormMapper {
               .collect(ImmutableList.toImmutableList());
 
       return new Field(value, errors);
+    }
+
+    DateOfBirthField mapDateOfBirth(Optional<LocalDate> storedDob) {
+      ImmutableList<String> errors =
+          submittedForm
+              .map(
+                  form ->
+                      form.errors(TrustedIntermediaryService.FORM_FIELD_NAME_DOB).stream()
+                          .map(error -> error.format(messages))
+                          .collect(ImmutableList.toImmutableList()))
+              .orElse(ImmutableList.of());
+
+      if (submittedForm.isPresent()) {
+        TiClientInfoForm data = submittedForm.get().value().get();
+        return new DateOfBirthField(
+            Strings.nullToEmpty(data.getDobMonth()),
+            Strings.nullToEmpty(data.getDobDay()),
+            Strings.nullToEmpty(data.getDobYear()),
+            errors);
+      }
+
+      if (storedDob.isEmpty()) {
+        return new DateOfBirthField("", "", "", errors);
+      }
+
+      LocalDate date = storedDob.get();
+      return new DateOfBirthField(
+          String.valueOf(date.getMonthValue()),
+          String.valueOf(date.getDayOfMonth()),
+          String.valueOf(date.getYear()),
+          errors);
     }
   }
 }
