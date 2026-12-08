@@ -122,6 +122,19 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
   /** Merge the two provided profiles into a new CiviFormProfileData. */
   protected CiviFormProfileData mergeCiviFormProfile(
       CiviFormProfile civiformProfile, OidcProfile oidcProfile) {
+    String emailAddress =
+        getEmail(oidcProfile)
+            .orElseThrow(
+                () -> new InvalidOidcProfileException("Unable to get email from profile."));
+    String authorityId =
+        getAuthorityId(oidcProfile)
+            .orElseThrow(
+                () -> new InvalidOidcProfileException("Unable to get authority ID from profile."));
+
+    // These throw if the account already belongs to a different email or identity, so they run
+    // before anything else on the account changes.
+    civiformProfile.setEmailAddress(emailAddress).join();
+    civiformProfile.setAuthorityId(authorityId).join();
 
     // Meaning: whatever you signed in with most recently is the role you have.
     ImmutableSet<Role> roles = roles(civiformProfile, oidcProfile);
@@ -129,32 +142,6 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
         .map(Role::toString)
         .forEach(role -> civiformProfile.getProfileData().addRole(role));
     adaptForRole(civiformProfile, roles);
-
-    String emailAddress =
-        getEmail(oidcProfile)
-            .orElseThrow(
-                () -> new InvalidOidcProfileException("Unable to get email from profile."));
-
-    // If the civiformProfile is a trusted intermediary, bypass remaining merging because
-    // we don't want to actually merge the guest profile into theirs.
-    if (isTrustedIntermediary(civiformProfile)) {
-      if (enhancedLogoutEnabled()) {
-        handleEnhancedLogout(civiformProfile, oidcProfile, roles);
-      }
-      // Setting the email here ensures the canonical email field is populated
-      // regardless of what the identity provider uses. See comment on
-      // CiviFormProfileData.setEmail() for more info.
-      return civiformProfile.getProfileData().setEmail(emailAddress);
-    }
-
-    civiformProfile.setEmailAddress(emailAddress).join();
-
-    String authorityId =
-        getAuthorityId(oidcProfile)
-            .orElseThrow(
-                () -> new InvalidOidcProfileException("Unable to get authority ID from profile."));
-
-    civiformProfile.setAuthorityId(authorityId).join();
 
     civiformProfile.getProfileData().addAttribute(CommonProfileDefinition.EMAIL, emailAddress);
 
