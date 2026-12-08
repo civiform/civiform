@@ -170,6 +170,26 @@ public final class TrustedIntermediaryServiceTest extends WithMockedProfiles {
   }
 
   @Test
+  public void addClient_withInvalidEmailFormat() {
+    var clientData = new HashMap<>(CLIENT_DATA);
+    clientData.put("emailAddress", "bademail");
+    Http.RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(clientData);
+    Form<TiClientInfoForm> form =
+        formFactory.form(TiClientInfoForm.class).bindFromRequest(requestBuilder.build());
+    Form<TiClientInfoForm> returnedForm =
+        service
+            .addNewClient(form, tiGroup, messagesApi.preferred(requestBuilder.build()))
+            .getForm();
+    assertThat(returnedForm.error("emailAddress").orElseThrow().message())
+        .isEqualTo("Please enter a valid email address");
+    // Submitted values must survive withError so the form can redisplay them.
+    assertThat(returnedForm.value()).isPresent();
+    assertThat(returnedForm.value().get().getEmailAddress()).isEqualTo("bademail");
+    assertThat(returnedForm.value().get().getFirstName()).isEqualTo("clientFirst");
+    assertThat(returnedForm.rawData().get("emailAddress")).isEqualTo("bademail");
+  }
+
+  @Test
   public void addClient_withEmptyEmailAddress() {
     var clientData = new HashMap<>(CLIENT_DATA);
     clientData.put("emailAddress", "");
@@ -443,6 +463,40 @@ public final class TrustedIntermediaryServiceTest extends WithMockedProfiles {
         service.updateClientInfo(
             form, tiGroup, testAccount.id, messagesApi.preferred(requestBuilder.build()));
     assertThat(returnForm).isEqualTo(form);
+  }
+
+  @Test
+  public void editTiClientInfo_invalidEmailFormat_validationFails()
+      throws ApplicantNotFoundException {
+    var clientData = new HashMap<>(CLIENT_DATA);
+    clientData.put("emailAddress", "bademail");
+    Http.RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(clientData);
+    Form<TiClientInfoForm> form =
+        formFactory.form(TiClientInfoForm.class).bindFromRequest(requestBuilder.build());
+    Form<TiClientInfoForm> returnForm =
+        service.updateClientInfo(
+            form, tiGroup, testAccount.id, messagesApi.preferred(requestBuilder.build()));
+    assertThat(returnForm.error("emailAddress").orElseThrow().message())
+        .isEqualTo("Please enter a valid email address");
+  }
+
+  @Test
+  public void editTiClientInfo_duplicateEmail_validationFails() throws ApplicantNotFoundException {
+    setupTiClientAccount("taken@example.com", tiGroup);
+    AccountModel account = setupTiClientAccount("emailOld", tiGroup);
+    setTiClientApplicant(account, "clientFirst", "2021-12-12");
+
+    var clientData = new HashMap<>(CLIENT_DATA);
+    clientData.put("emailAddress", "taken@example.com");
+    Http.RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(clientData);
+    Form<TiClientInfoForm> form =
+        formFactory.form(TiClientInfoForm.class).bindFromRequest(requestBuilder.build());
+    Form<TiClientInfoForm> returnForm =
+        service.updateClientInfo(
+            form, tiGroup, account.id, messagesApi.preferred(requestBuilder.build()));
+    assertThat(returnForm.error("emailAddress").orElseThrow().message())
+        .isEqualTo(
+            "Email address already in use. Cannot update applicant if an account already exists.");
   }
 
   @Test

@@ -130,6 +130,7 @@ public enum MessageKey {
   ERROR_EMAIL_IN_USE_CLIENT_EDIT("label.errorEmailInUseForClientEdit"),
   ERROR_FIRST_NAME("label.errorFirstName"),
   ERROR_LAST_NAME("label.errorLastName"),
+  EMAIL_VALIDATION_INVALID_EMAIL_ADDRESS("validation.invalidEmailAddress"),
   DATE_VALIDATION_INVALID_DATE_FORMAT("validation.invalidDateFormat"),
   DATE_VALIDATION_INVALID_DATE_FORMAT_FOR_LIST_ITEM("validation.invalidDateFormat.listItem"),
   DATE_VALIDATION_YEAR_MUST_BE_FOUR_DIGITS("validation.yearMustBeFourDigits"),

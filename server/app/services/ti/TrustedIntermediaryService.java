@@ -14,6 +14,7 @@ import javax.inject.Inject;
 import models.AccountModel;
 import models.ApplicantModel;
 import models.TrustedIntermediaryGroupModel;
+import org.apache.commons.validator.routines.EmailValidator;
 import play.data.Form;
 import play.i18n.Messages;
 import repository.AccountRepository;
@@ -62,6 +63,7 @@ public final class TrustedIntermediaryService {
     form = validateFirstNameForEditClient(form, preferredLanguage);
     form = validateLastNameForEditClient(form, preferredLanguage);
     form = validatePhoneNumber(form, preferredLanguage);
+    form = validateEmailFormat(form, preferredLanguage);
     form = validateDateOfBirth(form, preferredLanguage);
     if (form.hasErrors()) {
       return new AddNewApplicantReturnObject(form);
@@ -147,6 +149,21 @@ public final class TrustedIntermediaryService {
     return form;
   }
 
+  private Form<TiClientInfoForm> validateEmailFormat(
+      Form<TiClientInfoForm> form, Messages messages) {
+    String email = form.value().get().getEmailAddress();
+    // Email is optional for TI clients.
+    if (Strings.isNullOrEmpty(email)) {
+      return form;
+    }
+    if (!EmailValidator.getInstance().isValid(email)) {
+      return form.withError(
+          FORM_FIELD_NAME_EMAIL_ADDRESS,
+          messages.at(MessageKey.EMAIL_VALIDATION_INVALID_EMAIL_ADDRESS.getKeyName()));
+    }
+    return form;
+  }
+
   private Form<TiClientInfoForm> validateEmailAddress(
       Form<TiClientInfoForm> form, AccountModel currentAccount, Messages messages) {
     String newEmail = form.get().getEmailAddress();
@@ -185,6 +202,7 @@ public final class TrustedIntermediaryService {
     form = validateFirstNameForEditClient(form, preferredLanguage);
     form = validateLastNameForEditClient(form, preferredLanguage);
     form = validatePhoneNumber(form, preferredLanguage);
+    form = validateEmailFormat(form, preferredLanguage);
     form = validateDateOfBirth(form, preferredLanguage);
     if (form.hasErrors()) {
       return form;
