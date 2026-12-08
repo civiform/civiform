@@ -1,5 +1,6 @@
 import {default as uswdsFileInput} from '@uswds/uswds/js/usa-file-input'
 import {hideError, isFileTooLarge, showError} from '@/file_upload_util'
+import {setElementHidden} from '@/util'
 
 const FILE_INPUT_ID = 'question-image-input'
 const FILE_TOO_LARGE_MESSAGE_ATTR = 'data-file-too-large-message'
@@ -49,7 +50,7 @@ export function init() {
 
     const renderError = () => {
       const errorDiv = document.createElement('div')
-      errorDiv.className = 'text-red-600 text-base py-2'
+      errorDiv.className = 'usa-error-message'
       errorDiv.textContent = message
       uploadErrors.replaceChildren(errorDiv)
     }
@@ -101,8 +102,12 @@ export function init() {
     fileInput.value = ''
     fileInput.setAttribute('data-has-existing-image', 'false')
 
-    deleteButton?.classList.add('hidden')
-    existingAlert?.classList.add('hidden')
+    if (deleteButton) {
+      setElementHidden(deleteButton, true)
+    }
+    if (existingAlert) {
+      setElementHidden(existingAlert, true)
+    }
 
     // Clean up previews and restore USWDS instructions
     const dropzone =
@@ -179,7 +184,9 @@ export function init() {
       resetImageState()
     } else if (target.id === FILE_INPUT_ID && status === 200) {
       fileInput.setAttribute('data-has-existing-image', 'true')
-      deleteButton?.classList.remove('hidden')
+      if (deleteButton) {
+        setElementHidden(deleteButton, false)
+      }
       syncAndValidate()
     }
   })

@@ -174,10 +174,26 @@ public final class AccountRepository {
         dbExecutionContext);
   }
 
+  /**
+   * Synchronously finds the oldest applicant for the account with the given authority ID, creating
+   * the applicant if the account has none.
+   */
+  public Optional<ApplicantModel> lookupApplicantByAuthorityIdSync(String authorityId) {
+    return lookupAccountByAuthorityId(authorityId).map(this::getOrCreateApplicant);
+  }
+
   public CompletionStage<Optional<ApplicantModel>> lookupApplicantByEmail(String emailAddress) {
     return supplyAsync(
         () -> lookupAccountByEmail(emailAddress).map(this::getOrCreateApplicant),
         dbExecutionContext);
+  }
+
+  /**
+   * Synchronously finds the oldest applicant for the account with the given email address, creating
+   * the applicant if the account has none.
+   */
+  public Optional<ApplicantModel> lookupApplicantByEmailSync(String emailAddress) {
+    return lookupAccountByEmail(emailAddress).map(this::getOrCreateApplicant);
   }
 
   public CompletionStage<Void> insertApplicant(ApplicantModel applicant) {
@@ -196,6 +212,11 @@ public final class AccountRepository {
           return null;
         },
         dbExecutionContext);
+  }
+
+  /** Synchronously updates an existing applicant. */
+  public void updateApplicantSync(ApplicantModel applicant) {
+    database.update(applicant);
   }
 
   public void updateTiClient(
