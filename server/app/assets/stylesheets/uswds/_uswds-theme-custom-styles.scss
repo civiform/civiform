@@ -64,6 +64,48 @@ See the radio-option below as an example.
   height: fit-content;
 }
 
+// Zero the <p> margins on the question list cards, as Tailwind's base reset did.
+// This covers the bare <p> tags rendered from markdown. :where() keeps the
+// specificity low so utility classes win.
+:where(.cf-admin-question-table-row) p {
+  margin: 0;
+}
+
+// Keep icons on the list cards full size when the text beside them wraps.
+:is(.cf-admin-program-card, .cf-admin-question-table-row) .usa-icon {
+  flex-shrink: 0;
+}
+
+// Draft, active and archived pills on the program and question lists. The fixed
+// width keeps the columns after the pill aligned between rows. The colors are the
+// CiviForm brand colors, which have no matching USWDS tokens.
+.cf-lifecycle-pill {
+  @include u-radius('pill');
+  @include u-height(5);
+  align-items: center;
+  display: flex;
+  flex: none;
+  font-weight: 500;
+  gap: 0.5rem;
+  justify-content: center;
+  width: 8rem;
+}
+
+.cf-lifecycle-pill--active {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+}
+
+.cf-lifecycle-pill--draft {
+  background-color: #f3e5f5;
+  color: #4a148c;
+}
+
+.cf-lifecycle-pill--archived {
+  background-color: #ffefc9;
+  color: #6b4b00;
+}
+
 .cf-radio-option:focus-within {
   @include u-border('blue-40v');
 }

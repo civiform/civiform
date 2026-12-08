@@ -195,10 +195,6 @@ test.describe('Program list page.', () => {
   }) => {
     await loginAsAdmin(page)
 
-    const activeElementClassList =
-      'text-blue-600 hover:text-blue-500 inline-flex items-center m-2 border-blue-400 border-b-2'
-    const inactiveElementClassList =
-      'text-blue-600 hover:text-blue-500 inline-flex items-center m-2'
     const publicProgram = 'List test public program'
     const disabledProgram = 'List test disabled program'
     await adminPrograms.addProgram(publicProgram)
@@ -206,12 +202,13 @@ test.describe('Program list page.', () => {
 
     // in use programs
     await expectProgramListElements(adminPrograms, [publicProgram])
-    await expect(page.getByRole('link', {name: 'In use'})).toHaveClass(
-      activeElementClassList,
+    await expect(page.getByRole('link', {name: 'In use'})).toHaveAttribute(
+      'aria-current',
+      'page',
     )
-    await expect(page.getByRole('link', {name: 'Disabled'})).toHaveClass(
-      inactiveElementClassList,
-    )
+    await expect(
+      page.getByRole('link', {name: 'Disabled'}),
+    ).not.toHaveAttribute('aria-current')
 
     // disabled programs
     await expectProgramListElements(
@@ -219,11 +216,12 @@ test.describe('Program list page.', () => {
       [disabledProgram],
       /* isProgramDisabled = */ true,
     )
-    await expect(page.getByRole('link', {name: 'In use'})).toHaveClass(
-      inactiveElementClassList,
+    await expect(page.getByRole('link', {name: 'In use'})).not.toHaveAttribute(
+      'aria-current',
     )
-    await expect(page.getByRole('link', {name: 'Disabled'})).toHaveClass(
-      activeElementClassList,
+    await expect(page.getByRole('link', {name: 'Disabled'})).toHaveAttribute(
+      'aria-current',
+      'page',
     )
   })
 
