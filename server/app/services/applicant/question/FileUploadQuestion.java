@@ -6,7 +6,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import java.util.Optional;
-import java.util.concurrent.CompletionStage;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
@@ -15,7 +14,6 @@ import play.api.libs.json.JsArray;
 import play.api.libs.json.JsString;
 import play.api.libs.json.JsValue;
 import play.libs.Scala;
-import repository.StoredFileRepository;
 import services.MessageKey;
 import services.Path;
 import services.applicant.ValidationErrorMessage;
@@ -153,17 +151,6 @@ public final class FileUploadQuestion extends AbstractQuestion {
             .collect(toImmutableList());
 
     return new JsArray(Scala.toSeq(fileNames));
-  }
-
-  /**
-   * Looks up the original file name for a given file key by querying the database for the
-   * corresponding {@link StoredFileModel}.
-   */
-  public static CompletionStage<Optional<String>> getOriginalFileNameForFileKey(
-      StoredFileRepository storedFileRepository, String fileKey) {
-    return storedFileRepository
-        .lookupFile(fileKey)
-        .thenApply(maybeFile -> maybeFile.flatMap(StoredFileModel::getOriginalFileName));
   }
 
   public FileUploadQuestionDefinition getQuestionDefinition() {
