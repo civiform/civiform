@@ -28,18 +28,21 @@ See the radio-option below as an example.
 
 /*
  * Tailwind's base reset zeroed <p> margins on the question form and its
- * preview. Keep that here, including for the bare <p> tags TextFormatter
- * renders from markdown, which templates can't attach utility classes to.
+ * preview, and the confirmation message preview. Keep that here, including for
+ * the bare <p> tags rendered from markdown, which templates can't attach utility
+ * classes to.
  * :where() keeps specificity at (0,0,1) so spacing-*, utility classes and USWDS
  * component rules win.
  */
-:where(#question-form, #sample-question) p {
+:where(#question-form, #sample-question, #program-confirmation-message-preview)
+  p {
   margin: 0;
 }
 
 // The spacing-* classes drop the gap between a label and its input. Put it back
 // so the input's focus outline doesn't cover the label.
-#question-form .usa-input {
+#question-form .usa-input,
+#program-details-form .usa-input {
   @include u-margin-top(1);
 }
 
