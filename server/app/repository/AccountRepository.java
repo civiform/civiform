@@ -518,6 +518,8 @@ public final class AccountRepository {
     // (no authority_id), and older than the minimum age. Then delete those applicants. Finally,
     // only delete accounts where ALL applicants have been removed — this handles the case where
     // an Account has multiple Applicants and only some qualify for cleanup.
+    // Trusted intermediaries and the clients they manage aren't guests, even without an
+    // authority_id.
     String sql =
         "WITH unused_applicants AS ( "
             + "  SELECT applicants.account_id AS account_id, applicants.id AS applicant_id "
@@ -526,6 +528,8 @@ public final class AccountRepository {
             + "  LEFT JOIN accounts ON accounts.id = applicants.account_id "
             + "  WHERE applications.applicant_id IS NULL "
             + "  AND accounts.authority_id IS NULL "
+            + "  AND accounts.member_of_group_id IS NULL "
+            + "  AND accounts.managed_by_group_id IS NULL "
             + "  AND applicants.when_created < CURRENT_DATE - INTERVAL '"
             + minAgeInDays
             + " days' "

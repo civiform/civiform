@@ -667,6 +667,44 @@ public final class AccountRepositoryTest extends ResetPostgres {
   }
 
   @Test
+  public void deleteUnusedGuestAccounts_oldSignedInTiWithoutAuthorityId_isNotDeleted() {
+    TrustedIntermediaryGroupModel group = repo.createNewTrustedIntermediaryGroup("group", "desc");
+    repo.addTrustedIntermediaryToGroup(group.id, "ti@example.com");
+    AccountModel tiAccount = repo.lookupAccountByEmail("ti@example.com").orElseThrow();
+    // A TI who has signed in has an applicant.
+    ApplicantModel tiApplicant = new ApplicantModel().setAccount(tiAccount);
+    tiApplicant.save();
+    tiApplicant.setWhenCreated(daysAgo(10)).save();
+
+    repo.deleteUnusedGuestAccounts(/* minAgeInDays= */ 5);
+
+    assertThat(repo.listAccounts()).contains(tiAccount);
+    assertThat(repo.lookupAccount(tiAccount.id).orElseThrow().getMemberOfGroup()).isPresent();
+  }
+
+  @Test
+  public void deleteUnusedGuestAccounts_oldTiClientWithoutApplications_isNotDeleted() {
+    TrustedIntermediaryGroupModel group = repo.createNewTrustedIntermediaryGroup("group", "desc");
+    AccountModel clientAccount = new AccountModel();
+    clientAccount.setEmailAddress("client@example.com");
+    clientAccount.setManagedByGroup(group).save();
+    ApplicantModel client = new ApplicantModel().setAccount(clientAccount);
+    client.save();
+    client.setWhenCreated(daysAgo(10)).save();
+
+    repo.deleteUnusedGuestAccounts(/* minAgeInDays= */ 5);
+
+    assertThat(repo.listAccounts()).contains(clientAccount);
+    assertThat(repo.listApplicants().toCompletableFuture().join()).contains(client);
+  }
+
+  private static Instant daysAgo(int days) {
+    return LocalDateTime.now(Clock.systemUTC())
+        .minus(days, ChronoUnit.DAYS)
+        .toInstant(ZoneOffset.UTC);
+  }
+
+  @Test
   public void listTrustedIntermediaryGroups_test() {
     String dummyDesc = "something";
     repo.createNewTrustedIntermediaryGroup("bbc", dummyDesc);
