@@ -85,8 +85,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     assertThat(editResult.status()).isEqualTo(OK);
 
     // Re-fetch the question from the database to confirm persistence
-    QuestionModel found =
-        questionRepo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = questionRepo.lookupQuestion(question.id).get();
     QuestionDefinition foundDefinition = found.getQuestionDefinition();
 
     // Verify the persisted question has the correct image file key and alt text
@@ -217,8 +216,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     ImmutableSet<Long> questionIdsAfter = retrieveAllQuestionIds();
     assertThat(questionIdsAfter.size()).isEqualTo(questionIdsBefore.size() + 1);
     Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
-    QuestionModel newQuestion =
-        questionRepo.lookupQuestion(newQuestionId).toCompletableFuture().join().get();
+    QuestionModel newQuestion = questionRepo.lookupQuestion(newQuestionId).get();
     assertThat(newQuestion.getQuestionDefinition().getName()).isEqualTo("name");
     assertThat(newQuestion.getQuestionDefinition().getDescription()).isEqualTo("desc");
     assertThat(newQuestion.getQuestionDefinition().getEnumeratorId()).isEqualTo(Optional.empty());
@@ -249,8 +247,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     ImmutableSet<Long> questionIdsAfter = retrieveAllQuestionIds();
     assertThat(questionIdsAfter.size()).isEqualTo(questionIdsBefore.size() + 1);
     Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
-    QuestionModel newQuestion =
-        questionRepo.lookupQuestion(newQuestionId).toCompletableFuture().join().get();
+    QuestionModel newQuestion = questionRepo.lookupQuestion(newQuestionId).get();
     assertThat(newQuestion.getQuestionDefinition().getName()).isEqualTo("name");
     assertThat(newQuestion.getQuestionDefinition().getDescription()).isEqualTo("desc");
     assertThat(newQuestion.getQuestionDefinition().getEnumeratorId()).isEqualTo(Optional.empty());
@@ -282,8 +279,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     ImmutableSet<Long> questionIdsAfter = retrieveAllQuestionIds();
     assertThat(questionIdsAfter.size()).isEqualTo(questionIdsBefore.size() + 1);
     Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
-    QuestionModel newQuestion =
-        questionRepo.lookupQuestion(newQuestionId).toCompletableFuture().join().get();
+    QuestionModel newQuestion = questionRepo.lookupQuestion(newQuestionId).get();
     assertThat(newQuestion.getQuestionDefinition().getName()).isEqualTo("name");
     assertThat(newQuestion.getQuestionDefinition().getDescription()).isEqualTo("desc");
     assertThat(newQuestion.getQuestionDefinition().getEnumeratorId())
@@ -696,11 +692,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     assertThat(result.flash().get(FlashKey.SUCCESS).get()).contains("updated");
 
     QuestionModel updatedNameQuestion =
-        questionRepo
-            .lookupQuestion(originalNameQuestion.getQuestionDefinition().getId())
-            .toCompletableFuture()
-            .join()
-            .get();
+        questionRepo.lookupQuestion(originalNameQuestion.getQuestionDefinition().getId()).get();
 
     assertThat(updatedNameQuestion.getQuestionDefinition().getDescription())
         .isEqualTo("a new description");
@@ -761,11 +753,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     assertThat(result.status()).isEqualTo(SEE_OTHER);
 
     QuestionModel updatedEnumerator =
-        questionRepo
-            .lookupQuestion(enumeratorQuestion.getQuestionDefinition().getId())
-            .toCompletableFuture()
-            .join()
-            .get();
+        questionRepo.lookupQuestion(enumeratorQuestion.getQuestionDefinition().getId()).get();
 
     // Verify the description has been updated
     assertThat(updatedEnumerator.getQuestionDefinition().getDescription())
@@ -1029,8 +1017,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
             requestBuilder.build(), question.id, definition.getQuestionType().toString());
 
     assertThat(result.status()).isEqualTo(SEE_OTHER);
-    QuestionModel found =
-        questionRepo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = questionRepo.lookupQuestion(question.id).get();
 
     assertThat(found.getQuestionDefinition().getQuestionText().translations())
         .containsExactlyInAnyOrderEntriesOf(
@@ -1126,8 +1113,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(formData);
 
     controller.update(requestBuilder.build(), question.id, definition.getQuestionType().toString());
-    QuestionModel found =
-        questionRepo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = questionRepo.lookupQuestion(question.id).get();
 
     ImmutableList<QuestionOption> expectedOptions =
         ImmutableList.of(
@@ -1204,8 +1190,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(formData);
 
     controller.update(requestBuilder.build(), question.id, definition.getQuestionType().toString());
-    QuestionModel found =
-        questionRepo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = questionRepo.lookupQuestion(question.id).get();
 
     ImmutableList<QuestionOption> expectedOptions =
         ImmutableList.of(
@@ -1282,8 +1267,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(formData);
 
     controller.update(requestBuilder.build(), question.id, definition.getQuestionType().toString());
-    QuestionModel found =
-        questionRepo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = questionRepo.lookupQuestion(question.id).get();
 
     ImmutableList<QuestionOption> expectedOptions =
         ImmutableList.of(
@@ -1333,12 +1317,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
     MultiOptionQuestionDefinition definition =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(newQuestionId)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(newQuestionId).get().getQuestionDefinition();
     assertThat(definition.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.of(5.5), Optional.of(7.25));
   }
@@ -1372,12 +1351,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
     MultiOptionQuestionDefinition definition =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(newQuestionId)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(newQuestionId).get().getQuestionDefinition();
     assertThat(definition.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.empty(), Optional.empty());
   }
@@ -1405,12 +1379,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
     MultiOptionQuestionDefinition definition =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(newQuestionId)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(newQuestionId).get().getQuestionDefinition();
     assertThat(definition.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.empty());
   }
@@ -1513,12 +1482,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     assertThat(result.status()).isEqualTo(SEE_OTHER);
     MultiOptionQuestionDefinition found =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(question.id).get().getQuestionDefinition();
     // Option 1's score is updated; option 2's blank input clears its stored score.
     assertThat(found.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.of(9.75), Optional.of(10.0));
@@ -1560,12 +1524,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     assertThat(result.status()).isEqualTo(SEE_OTHER);
     MultiOptionQuestionDefinition found =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(question.id).get().getQuestionDefinition();
     // Option 1's score is updated; option 2's blank input clears its stored score.
     assertThat(found.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.empty(), Optional.empty());
@@ -1605,12 +1564,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     assertThat(result.status()).isEqualTo(SEE_OTHER);
     MultiOptionQuestionDefinition found =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(question.id).get().getQuestionDefinition();
     // The stored scores survive the flag-off edit; the crafted values are discarded.
     assertThat(found.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.of(3.5), Optional.of(5.0));
@@ -1655,12 +1609,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     assertThat(unescaped).contains("The number of option scores must match the number of options");
     MultiOptionQuestionDefinition found =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(found.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.of(3.5), Optional.of(5.0));
   }
@@ -1704,12 +1653,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     assertThat(unescaped).contains("Option score 'NaN' must be a number");
     MultiOptionQuestionDefinition found =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(found.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.of(3.5), Optional.of(5.0));
   }
@@ -1754,12 +1698,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
         .contains("When creating a scored question, all options must include scores");
     MultiOptionQuestionDefinition found =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(found.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.of(3.5), Optional.of(5.0));
   }
