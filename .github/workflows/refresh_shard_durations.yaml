@@ -83,21 +83,18 @@ jobs:
             exit 0
           fi
 
-          # Start the branch from main again, replacing any earlier refresh.
           main_sha="$(git rev-parse HEAD)"
-          if gh api "repos/${REPO}/git/refs/heads/${BRANCH}" --silent 2>/dev/null; then
-            gh api -X PATCH "repos/${REPO}/git/refs/heads/${BRANCH}" \
-              -f sha="${main_sha}" -F force=true --silent
-          else
-            gh api -X POST "repos/${REPO}/git/refs" \
-              -f ref="refs/heads/${BRANCH}" -f sha="${main_sha}" --silent
-          fi
 
+          # Build the commit request first. The file is too big to pass to jq
+          # as an argument (Linux allows about 128 KB per argument), so jq reads
+          # the base64 from a file.
+          request="${RUNNER_TEMP}/commit-request.json"
+          base64 -w0 browser-test/shard-durations.json > "${RUNNER_TEMP}/contents.b64"
           jq -n \
             --arg repo "${REPO}" \
             --arg branch "${BRANCH}" \
             --arg head "${main_sha}" \
-            --arg contents "$(base64 -w0 browser-test/shard-durations.json)" \
+            --rawfile contents "${RUNNER_TEMP}/contents.b64" \
             '{
               query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
               variables: {input: {
@@ -106,7 +103,18 @@ jobs:
                 message: {headline: "Refresh browser test shard durations"},
                 fileChanges: {additions: [{path: "browser-test/shard-durations.json", contents: $contents}]}
               }}
-            }' | gh api graphql --input - --silent
+            }' > "${request}"
+
+          # Start the branch from main again, replacing any earlier refresh.
+          if gh api "repos/${REPO}/git/refs/heads/${BRANCH}" --silent 2>/dev/null; then
+            gh api -X PATCH "repos/${REPO}/git/refs/heads/${BRANCH}" \
+              -f sha="${main_sha}" -F force=true --silent
+          else
+            gh api -X POST "repos/${REPO}/git/refs" \
+              -f ref="refs/heads/${BRANCH}" -f sha="${main_sha}" --silent
+          fi
+
+          gh api graphql --input "${request}" --silent
 
           body="${RUNNER_TEMP}/body.md"
           {
