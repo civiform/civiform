@@ -25,9 +25,7 @@ option.memorableDate.December=12 - December
 <fieldset id="date-of-birth-fieldset" aria-labelledby="date-of-birth-label" class="usa-fieldset">
   <div class="usa-memorable-date">
     <div class="usa-form-group usa-form-group--month usa-form-group--select">
-      <label class="usa-label" for="date-of-birth-month"
-        >Month<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
-      >
+      <label class="usa-label" for="date-of-birth-month">Month</label>
       <select
         class="usa-select"
         id="date-of-birth-month"
@@ -50,9 +48,7 @@ option.memorableDate.December=12 - December
       </select>
     </div>
     <div class="usa-form-group usa-form-group--day">
-      <label class="usa-label" for="date-of-birth-day"
-        >Day<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
-      >
+      <label class="usa-label" for="date-of-birth-day">Day</label>
       <input
         class="usa-input"
         id="date-of-birth-day"
@@ -65,9 +61,7 @@ option.memorableDate.December=12 - December
       />
     </div>
     <div class="usa-form-group usa-form-group--year">
-      <label class="usa-label" for="date-of-birth-year"
-        >Year<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
-      >
+      <label class="usa-label" for="date-of-birth-year">Year</label>
       <input
         class="usa-input"
         id="date-of-birth-year"
