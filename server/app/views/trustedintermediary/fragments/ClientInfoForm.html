@@ -210,7 +210,8 @@
       ></div>
       <div class="mb-2" th:with="dob=${form.dateOfBirth}">
         <p id="date-of-birth-label" class="usa-label mt-0">
-          [[#{label.dob}]]<span
+          <th:block th:text="#{label.dob}"></th:block
+          ><span
             th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
           ></span>
         </p>

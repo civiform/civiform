@@ -1,27 +1,9 @@
 <!--/*
-  USWDS memorable date (month/day/year) with localized labels. Per-part
-  required indicators stay hidden. Callers own group labeling, hints, and
-  error copy; this fragment only renders the three parts and outlines.
-
-  Callers should provide:
-    <idPrefix>-label        - group name (fieldset aria-labelledby)
-    <idPrefix>-hint         - hint when required is false and there are no
-                              errors (search); used as aria-describedby
-    <idPrefix>-search-error - incomplete-date (or similar) message when
-                              required is false and hasErrors; used as
-                              aria-describedby
-    <idPrefix>-errors       - error region when required is true and
-                              hasErrors; used as aria-describedby
-
-  With hasErrors, empty parts are outlined; when all parts are filled, only
-  invalid parts are outlined (or all parts when they look valid but still
-  failed, e.g. a future DOB). The legacy withCondClass call replaced the class
-  attribute instead of adding to it, so an outlined part loses its usa-input /
-  usa-select class.
+  USWDS memorable date (month/day/year). Callers own label/hint/error copy
+  via idPrefix (-label, -hint, -search-error, -errors).
 
   Parameters:
-    idPrefix   - prefix of the element ids: <idPrefix>-fieldset, -month,
-                 -day and -year (and the -label / -hint / -errors convention)
+    idPrefix   - id prefix for fieldset/parts and caller-owned a11y ids
     monthName  - name of the month select
     monthValue - selected month, '1' to '12', or '' for the placeholder
     dayName    - name of the day input
@@ -29,13 +11,22 @@
     yearName   - name of the year input
     yearValue  - value of the year input
     hasErrors  - outline invalid/empty parts when true
-    required   - set the HTML required attribute on each date part (pair
-                 with form novalidate so the browser does not show native
-                 constraint UI)
+    required   - HTML required on each part (pair with form novalidate)
 */-->
 <fieldset
   th:fragment="memorableDate(idPrefix, monthName, monthValue, dayName, dayValue, yearName, yearValue, hasErrors, required)"
-  th:with="monthEmpty=${#strings.isEmpty(monthValue)}, dayEmpty=${#strings.isEmpty(dayValue)}, yearEmpty=${#strings.isEmpty(yearValue)}, anyEmpty=${monthEmpty or dayEmpty or yearEmpty}, monthValid=${!monthEmpty and monthValue.matches('0?[1-9]|1[0-2]')}, yearValid=${!yearEmpty and yearValue.matches('[0-9]{4}')}, dayPatternOk=${!dayEmpty and dayValue.matches('0?[1-9]|[12][0-9]|3[01]')}, allPatternsOk=${monthValid and yearValid and dayPatternOk}, monthError=${hasErrors and (monthEmpty or (!anyEmpty and (!monthValid or allPatternsOk)))}, dayError=${hasErrors and (dayEmpty or (!anyEmpty and (!dayPatternOk or allPatternsOk)))}, yearError=${hasErrors and (yearEmpty or (!anyEmpty and (!yearValid or allPatternsOk)))}, describedBy=${required} ? (${hasErrors} ? |${idPrefix}-errors| : null) : (${hasErrors} ? |${idPrefix}-search-error| : |${idPrefix}-hint|)"
+  th:with="monthEmpty=${#strings.isEmpty(monthValue)},
+    dayEmpty=${#strings.isEmpty(dayValue)},
+    yearEmpty=${#strings.isEmpty(yearValue)},
+    anyEmpty=${monthEmpty or dayEmpty or yearEmpty},
+    monthValid=${!monthEmpty and monthValue.matches('0?[1-9]|1[0-2]')},
+    yearValid=${!yearEmpty and yearValue.matches('[0-9]{4}')},
+    dayPatternOk=${!dayEmpty and dayValue.matches('0?[1-9]|[12][0-9]|3[01]')},
+    allPatternsOk=${monthValid and yearValid and dayPatternOk},
+    monthError=${hasErrors and (monthEmpty or (!anyEmpty and (!monthValid or allPatternsOk)))},
+    dayError=${hasErrors and (dayEmpty or (!anyEmpty and (!dayPatternOk or allPatternsOk)))},
+    yearError=${hasErrors and (yearEmpty or (!anyEmpty and (!yearValid or allPatternsOk)))},
+    describedBy=${required} ? (${hasErrors} ? |${idPrefix}-errors| : null) : (${hasErrors} ? |${idPrefix}-search-error| : |${idPrefix}-hint|)"
   th:id="|${idPrefix}-fieldset|"
   th:aria-labelledby="|${idPrefix}-label|"
   class="usa-fieldset"
