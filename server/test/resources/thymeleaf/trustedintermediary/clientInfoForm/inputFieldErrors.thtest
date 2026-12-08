@@ -5,6 +5,7 @@ field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field(""
     @com.google.common.collect.ImmutableList@of("Date of birth required", "Second error"))
 %MESSAGES
 toast.errorMessageOutline=Error: {0}
+content.required=(required)
 # ----------------------------------------------------------------------
 %INPUT
 <div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: inputField('date', 'date-of-birth-input', 'dob', 'Date of birth', true, ${field}, null, null, null)}"></div>
@@ -12,7 +13,7 @@ toast.errorMessageOutline=Error: {0}
 %OUTPUT
 <div class="mb-2">
   <label for="date-of-birth-input" class="usa-label mt-0"
-    >Date of birth<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
+    >Date of birth<span class="usa-sr-only">(required)</span><span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
   >
   <div class="flex flex-col">
     <input
@@ -21,7 +22,7 @@ toast.errorMessageOutline=Error: {0}
       aria-describedby="date-of-birth-input-errors"
       aria-invalid="true"
       maxlength="10000"
-      aria-required="true"
+      required="required"
       id="date-of-birth-input"
       name="dob"
       class="usa-input usa-input--error"

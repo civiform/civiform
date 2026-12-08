@@ -17,7 +17,7 @@ public final class TrustedIntermediaryClientInfoFormFragmentsTest {
 
   /** Legacy source: FieldWithLabel.input().setRequired(true).getUSWDSInputTag(). */
   @Test
-  public void inputField_required_showsIndicatorAndSetsAriaRequired() {
+  public void inputField_required_showsIndicatorAndSetsRequired() {
     ThymeleafFragmentTester.run(DIR + "inputFieldRequired.thtest");
   }
 

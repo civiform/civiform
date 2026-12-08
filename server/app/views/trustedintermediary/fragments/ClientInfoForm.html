@@ -34,7 +34,9 @@
     id          - id of the input
     name        - name of the input
     label       - label text
-    required    - show the required indicator and set aria-required
+    required    - show the required indicator and set the HTML required attribute.
+                  For type=date, also add an sr-only "(required)" in the label so
+                  VoiceOver announces it when focus is on the date steppers.
     field       - TrustedIntermediaryClientInfoForm.Field
     inputmode   - inputmode attribute, or null for none
     placeholder - placeholder attribute, or null for none
@@ -48,6 +50,11 @@
 >
   <label th:for="${id}" class="usa-label mt-0"
     >[[${tooltip == null ? label : label + ' '}]]<span
+      th:if="${required and type == 'date'}"
+      class="usa-sr-only"
+      th:text="#{content.required}"
+    ></span
+    ><span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(${required})}"
     ></span
     ><th:block th:if="${tooltip != null}"
@@ -62,7 +69,7 @@
       th:aria-describedby="${field.hasErrors()} ? |${id}-errors|"
       th:aria-invalid="${field.hasErrors()} ? 'true'"
       maxlength="10000"
-      th:aria-required="${required} ? 'true'"
+      th:required="${required}"
       th:id="${id}"
       th:name="${name}"
       th:placeholder="${placeholder}"
@@ -188,6 +195,7 @@
       method="POST"
       th:action="${form.actionUrl}"
       class="w-1/2 mt-6"
+      novalidate
     >
       <div
         th:replace="~{:: inputField('text', 'first-name-input', 'firstName', #{label.firstName}, true, ${form.firstName}, null, null, null)}"

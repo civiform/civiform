@@ -18,6 +18,7 @@ form = @views.trustedintermediary.TrustedIntermediaryClientInfoForm@builder() \
 %MESSAGES
 content.requiredFieldsNote=Note: Fields marked with a {0} are required.
 content.optional=(optional)
+content.required=(required)
 content.emailTooltip=Add an email address.
 label.firstName=First name
 label.middleName=Middle name
@@ -45,13 +46,14 @@ button.cancel=Cancel
       method="POST"
       action="/admin/tiDash/editClient/7"
       class="w-1/2 mt-6"
+      novalidate
     >
       <div class="mb-2">
         <label for="first-name-input" class="usa-label mt-0"
           >First name<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
         >
         <div class="flex flex-col">
-          <input type="text" value="Ada" maxlength="10000" aria-required="true" id="first-name-input" name="firstName" class="usa-input" />
+          <input type="text" value="Ada" maxlength="10000" required="required" id="first-name-input" name="firstName" class="usa-input" />
           <div id="first-name-input-errors" class="text-red-600 text-xs p-1 hidden">
           </div>
         </div>
@@ -71,7 +73,7 @@ button.cancel=Cancel
           >Last name<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
         >
         <div class="flex flex-col">
-          <input type="text" value="Lovelace" maxlength="10000" aria-required="true" id="last-name-input" name="lastName" class="usa-input" />
+          <input type="text" value="Lovelace" maxlength="10000" required="required" id="last-name-input" name="lastName" class="usa-input" />
           <div id="last-name-input-errors" class="text-red-600 text-xs p-1 hidden">
           </div>
         </div>
@@ -96,10 +98,10 @@ button.cancel=Cancel
       </div>
       <div class="mb-2">
         <label for="date-of-birth-input" class="usa-label mt-0"
-          >Date of birth<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
+          >Date of birth<span class="usa-sr-only">(required)</span><span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
         >
         <div class="flex flex-col">
-          <input type="date" value="1815-12-10" maxlength="10000" aria-required="true" id="date-of-birth-input" name="dob" class="usa-input" />
+          <input type="date" value="1815-12-10" maxlength="10000" required="required" id="date-of-birth-input" name="dob" class="usa-input" />
           <div id="date-of-birth-input-errors" class="text-red-600 text-xs p-1 hidden">
           </div>
         </div>
