@@ -154,8 +154,7 @@ public final class AdminReportingController extends CiviFormController {
     if (profile.isCiviFormAdmin()) {
       return Optional.empty();
     }
-    return Optional.of(
-        ImmutableSet.copyOf(profile.getAccount().join().getAdministeredProgramNames()));
+    return Optional.of(ImmutableSet.copyOf(profile.getAccountSync().getAdministeredProgramNames()));
   }
 
   private MonthlyStats monthlyStatsForCurrentUser(Http.Request request) {
