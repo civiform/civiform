@@ -40,8 +40,12 @@ public final class TrustedIntermediaryServiceTest extends WithMockedProfiles {
           "middle",
           "lastName",
           "ClientLast",
-          "dob",
-          "2022-07-07",
+          "dobMonth",
+          "7",
+          "dobDay",
+          "7",
+          "dobYear",
+          "2022",
           "emailAddress",
           "fake@email.com",
           "tiNote",
@@ -99,15 +103,26 @@ public final class TrustedIntermediaryServiceTest extends WithMockedProfiles {
     tiGroup2.delete();
   }
 
+  @SuppressWarnings("unused") // Used by @Parameters
+  private Object[][] dobErrorCases() {
+    return new Object[][] {
+      {"", "", "", "Date of birth required"},
+      {"7", "7", "", "Please enter month, day and year."},
+      {"7", "33", "2001", "Please enter a valid day from 1 to 31."},
+      {"2", "31", "2001", "Please enter a valid day from 1 to 31."},
+      {"7", "7", "20", "Please enter a 4-digit year, for example 1996."},
+      {"20", "20", "20", "Please select a month."},
+      {"7", "7", "1850", "Date of Birth should be less than 150 years ago"}
+    };
+  }
+
   @Test
-  @Parameters({
-    ", Date of birth required",
-    "1850-07-07, Date of Birth should be less than 150 years ago",
-    "20-20-20, Please enter a date in the correct format"
-  })
-  public void addClient_withDobError(String dob, String wantError) {
+  @Parameters(method = "dobErrorCases")
+  public void addClient_withDobError(String month, String day, String year, String wantError) {
     var clientData = new HashMap<>(CLIENT_DATA);
-    clientData.put("dob", dob);
+    clientData.put("dobMonth", month);
+    clientData.put("dobDay", day);
+    clientData.put("dobYear", year);
     Http.RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(clientData);
     Form<TiClientInfoForm> form =
         formFactory.form(TiClientInfoForm.class).bindFromRequest(requestBuilder.build());
@@ -162,11 +177,31 @@ public final class TrustedIntermediaryServiceTest extends WithMockedProfiles {
             .addNewClient(form, tiGroup, messagesApi.preferred(requestBuilder.build()))
             .getForm();
     // The first form is successful
-    assertThat(returnedForm1).isEqualTo(form);
+    assertThat(returnedForm1.errors()).isEmpty();
     // The second form has the same emailAddress, so it errors
     assertThat(returnedForm2.error("emailAddress").orElseThrow().message())
         .isEqualTo(
             "Email address already in use. Cannot create applicant if an account already exists.");
+  }
+
+  @Test
+  public void addClient_withInvalidEmailFormat() {
+    var clientData = new HashMap<>(CLIENT_DATA);
+    clientData.put("emailAddress", "bademail");
+    Http.RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(clientData);
+    Form<TiClientInfoForm> form =
+        formFactory.form(TiClientInfoForm.class).bindFromRequest(requestBuilder.build());
+    Form<TiClientInfoForm> returnedForm =
+        service
+            .addNewClient(form, tiGroup, messagesApi.preferred(requestBuilder.build()))
+            .getForm();
+    assertThat(returnedForm.error("emailAddress").orElseThrow().message())
+        .isEqualTo("Please enter a valid email address");
+    // Submitted values must survive withError so the form can redisplay them.
+    assertThat(returnedForm.value()).isPresent();
+    assertThat(returnedForm.value().get().getEmailAddress()).isEqualTo("bademail");
+    assertThat(returnedForm.value().get().getFirstName()).isEqualTo("clientFirst");
+    assertThat(returnedForm.rawData().get("emailAddress")).isEqualTo("bademail");
   }
 
   @Test
@@ -204,7 +239,7 @@ public final class TrustedIntermediaryServiceTest extends WithMockedProfiles {
     AddNewApplicantReturnObject returnObject =
         service.addNewClient(form, tiGroup, messagesApi.preferred(requestBuilder.build()));
     Form<TiClientInfoForm> returnedForm = returnObject.getForm();
-    assertThat(returnedForm).isEqualTo(form);
+    assertThat(returnedForm.errors()).isEmpty();
     AccountModel account = repo.lookupAccountByEmail(CLIENT_DATA.get("emailAddress")).orElseThrow();
 
     ApplicantModel applicant = account.getApplicants().get(0);
@@ -376,13 +411,12 @@ public final class TrustedIntermediaryServiceTest extends WithMockedProfiles {
         service.updateClientInfo(
             form, tiGroup, account.id, messagesApi.preferred(requestBuilder.build()));
 
-    assertThat(returnForm).isEqualTo(form);
+    assertThat(returnForm.errors()).isEmpty();
     AccountModel accountFinal = repo.lookupAccount(account.id).orElseThrow();
     ApplicantModel applicantFinal = repo.lookupApplicantSync(applicant.id).orElseThrow();
 
     assertThat(accountFinal.getTiNote()).isEqualTo(CLIENT_DATA.get("tiNote"));
-    assertThat(applicantFinal.getDateOfBirth().orElseThrow().toString())
-        .isEqualTo(CLIENT_DATA.get("dob"));
+    assertThat(applicantFinal.getDateOfBirth().orElseThrow().toString()).isEqualTo("2022-07-07");
     assertThat(applicantFinal.getPhoneNumber()).hasValue(CLIENT_DATA.get("phoneNumber"));
     assertThat(applicantFinal.getApplicantName()).hasValue("ClientLast, clientFirst");
     assertThat(accountFinal.getEmailAddress()).isEqualTo(CLIENT_DATA.get("emailAddress"));
@@ -394,7 +428,7 @@ public final class TrustedIntermediaryServiceTest extends WithMockedProfiles {
     ApplicantModel applicant = setTiClientApplicant(account, "clientFirst", "2021-12-12");
     // Add a newer guest with different data.
     final String GUEST_BIRTHDAY = "2022-01-01";
-    final String WANT_BIRTHDAY = CLIENT_DATA.get("dob");
+    final String WANT_BIRTHDAY = "2022-07-07";
     assertThat(WANT_BIRTHDAY).isNotEqualTo(GUEST_BIRTHDAY);
     addGuestApplicant(account, GUEST_BIRTHDAY);
 
@@ -405,7 +439,7 @@ public final class TrustedIntermediaryServiceTest extends WithMockedProfiles {
         service.updateClientInfo(
             form, tiGroup, account.id, messagesApi.preferred(requestBuilder.build()));
 
-    assertThat(returnForm).isEqualTo(form);
+    assertThat(returnForm.errors()).isEmpty();
     ApplicantModel applicantFinal = repo.lookupApplicantSync(applicant.id).orElseThrow();
 
     assertThat(applicantFinal.getDateOfBirth().orElseThrow().toString()).isEqualTo(WANT_BIRTHDAY);
@@ -442,7 +476,41 @@ public final class TrustedIntermediaryServiceTest extends WithMockedProfiles {
     Form<TiClientInfoForm> returnForm =
         service.updateClientInfo(
             form, tiGroup, testAccount.id, messagesApi.preferred(requestBuilder.build()));
-    assertThat(returnForm).isEqualTo(form);
+    assertThat(returnForm.errors()).isEmpty();
+  }
+
+  @Test
+  public void editTiClientInfo_invalidEmailFormat_validationFails()
+      throws ApplicantNotFoundException {
+    var clientData = new HashMap<>(CLIENT_DATA);
+    clientData.put("emailAddress", "bademail");
+    Http.RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(clientData);
+    Form<TiClientInfoForm> form =
+        formFactory.form(TiClientInfoForm.class).bindFromRequest(requestBuilder.build());
+    Form<TiClientInfoForm> returnForm =
+        service.updateClientInfo(
+            form, tiGroup, testAccount.id, messagesApi.preferred(requestBuilder.build()));
+    assertThat(returnForm.error("emailAddress").orElseThrow().message())
+        .isEqualTo("Please enter a valid email address");
+  }
+
+  @Test
+  public void editTiClientInfo_duplicateEmail_validationFails() throws ApplicantNotFoundException {
+    setupTiClientAccount("taken@example.com", tiGroup);
+    AccountModel account = setupTiClientAccount("emailOld", tiGroup);
+    setTiClientApplicant(account, "clientFirst", "2021-12-12");
+
+    var clientData = new HashMap<>(CLIENT_DATA);
+    clientData.put("emailAddress", "taken@example.com");
+    Http.RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(clientData);
+    Form<TiClientInfoForm> form =
+        formFactory.form(TiClientInfoForm.class).bindFromRequest(requestBuilder.build());
+    Form<TiClientInfoForm> returnForm =
+        service.updateClientInfo(
+            form, tiGroup, account.id, messagesApi.preferred(requestBuilder.build()));
+    assertThat(returnForm.error("emailAddress").orElseThrow().message())
+        .isEqualTo(
+            "Email address already in use. Cannot update applicant if an account already exists.");
   }
 
   @Test
@@ -450,7 +518,9 @@ public final class TrustedIntermediaryServiceTest extends WithMockedProfiles {
     AccountModel account = setupTiClientAccount("email1123", tiGroup);
     ApplicantModel applicant = setTiClientApplicant(account, "clientFirst", "2021-12-12");
     var clientData = new HashMap<>(CLIENT_DATA);
-    clientData.put("dob", "2040-07-07");
+    clientData.put("dobMonth", "7");
+    clientData.put("dobDay", "7");
+    clientData.put("dobYear", "2040");
 
     Http.RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(clientData);
     Form<TiClientInfoForm> form =

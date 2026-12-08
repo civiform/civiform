@@ -537,10 +537,17 @@ fieldset .usa-error-message {
   display: none;
 }
 
-// Add asterisk for required fields
-.usa-label:has(~ input.usa-input[required]:enabled)::after,
-.usa-label:has(~ textarea.usa-textarea[required]:enabled)::after,
-.usa-label:has(~ select.usa-select[required]:enabled)::after,
+// Add asterisk for required fields (skip memorable-date part labels;
+// group-level marker stays on the caller, e.g. Date of birth *)
+.usa-label:not(:where(.usa-memorable-date .usa-label)):has(
+    ~ input.usa-input[required]:enabled
+  )::after,
+.usa-label:not(:where(.usa-memorable-date .usa-label)):has(
+    ~ textarea.usa-textarea[required]:enabled
+  )::after,
+.usa-label:not(:where(.usa-memorable-date .usa-label)):has(
+    ~ select.usa-select[required]:enabled
+  )::after,
 .usa-legend:has(
     ~ .checkbox-group
       .usa-checkbox

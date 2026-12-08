@@ -301,6 +301,8 @@ label.errorLastName=Last name required
 label.errorEmailInUseForClientCreate=Email address already in use. Cannot create applicant if an account already exists.
 # Validation error message below email input when the TI tries to edit a client with an email that is already in use.
 label.errorEmailInUseForClientEdit=Email address already in use. Cannot update applicant if an account already exists.
+# Validation error shown when a TI enters an email that is not a valid email address format.
+validation.invalidEmailAddress=Please enter a valid email address
 # The label above the dropdown select field for the month of the client birth date.
 label.month=Month
 # Label above the "Name" column of the community-based organization members table. Each entry will be listed as "Last name, First name".
@@ -780,6 +782,8 @@ validation.phoneMustBeLocalToCountry=The phone you have provided does not belong
 #----------------------------------------------------------------------------------------------------------#
 
 validation.invalidDateFormat=Please enter a date in the correct format
+# Validation error when month, day, or year is missing from a memorable date (without the "Error: " prefix; fieldErrors adds that).
+validation.incompleteDate=Please enter month, day and year.
 # Date cannot be over specified years in past.
 validation.dateBeyondAllowablePast=Please enter a date in the last {0} years
 # Date cannot be over specified years in future.

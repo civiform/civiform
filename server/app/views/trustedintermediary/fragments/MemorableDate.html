@@ -1,43 +1,50 @@
 <!--/*
-  USWDS memorable date (month/day/year) with the incomplete-date error state,
-  legacy ViewUtils.makeMemorableDate-parity markup with localized labels. The
-  date is never required here, so the required indicators render hidden.
-
-  With showError the error message appears and every empty part is outlined.
-  The legacy withCondClass call replaced the class attribute instead of adding
-  to it, so an outlined part loses its usa-input / usa-select class.
+  USWDS memorable date (month/day/year). Callers own label/hint/error copy
+  via idPrefix (-label, -hint, -search-error, -errors).
 
   Parameters:
-    idPrefix   - prefix of the element ids: <idPrefix>-fieldset, -month, -day
-                 and -year
+    idPrefix   - id prefix for fieldset/parts and caller-owned a11y ids
     monthName  - name of the month select
     monthValue - selected month, '1' to '12', or '' for the placeholder
     dayName    - name of the day input
     dayValue   - value of the day input
     yearName   - name of the year input
     yearValue  - value of the year input
-    showError  - show the incomplete-date error
+    hasErrors  - outline invalid/empty parts when true
+    required   - HTML required on each part (pair with form novalidate)
 */-->
 <fieldset
-  th:fragment="memorableDate(idPrefix, monthName, monthValue, dayName, dayValue, yearName, yearValue, showError)"
+  th:fragment="memorableDate(idPrefix, monthName, monthValue, dayName, dayValue, yearName, yearValue, hasErrors, required)"
+  th:with="monthEmpty=${#strings.isEmpty(monthValue)},
+    dayEmpty=${#strings.isEmpty(dayValue)},
+    yearEmpty=${#strings.isEmpty(yearValue)},
+    anyEmpty=${monthEmpty or dayEmpty or yearEmpty},
+    monthValid=${!monthEmpty and monthValue.matches('0?[1-9]|1[0-2]')},
+    yearValid=${!yearEmpty and yearValue.matches('[0-9]{4}')},
+    dayPatternOk=${!dayEmpty and dayValue.matches('0?[1-9]|[12][0-9]|3[01]')},
+    allPatternsOk=${monthValid and yearValid and dayPatternOk},
+    monthError=${hasErrors and (monthEmpty or (!anyEmpty and (!monthValid or allPatternsOk)))},
+    dayError=${hasErrors and (dayEmpty or (!anyEmpty and (!dayPatternOk or allPatternsOk)))},
+    yearError=${hasErrors and (yearEmpty or (!anyEmpty and (!yearValid or allPatternsOk)))},
+    describedBy=${required} ? (${hasErrors} ? |${idPrefix}-errors| : null) : (${hasErrors} ? |${idPrefix}-search-error| : |${idPrefix}-hint|)"
   th:id="|${idPrefix}-fieldset|"
+  th:aria-labelledby="|${idPrefix}-label|"
   class="usa-fieldset"
 >
-  <div class="text-red-600 text-xs" id="memorable_date_error">
-    <span th:if="${showError}" th:text="#{error.incompleteDate}"></span>
-  </div>
   <div class="usa-memorable-date">
     <div class="usa-form-group usa-form-group--month usa-form-group--select">
-      <label class="usa-label" th:for="|${idPrefix}-month|"
-        >[[#{label.month}]]<span
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
-        ></span
+      <label
+        class="usa-label"
+        th:for="|${idPrefix}-month|"
+        th:text="#{label.month}"
       ></label>
       <select
-        th:class="${showError and #strings.isEmpty(monthValue)} ? 'usa-input--error mt-2.5 py-1' : 'usa-select'"
+        th:class="${monthError} ? 'usa-input--error mt-2.5 py-1' : 'usa-select'"
         th:id="|${idPrefix}-month|"
         th:name="${monthName}"
-        aria-describedby="mdHint"
+        th:aria-describedby="${describedBy}"
+        th:aria-invalid="${monthError} ? 'true'"
+        th:required="${required}"
       >
         <option
           value=""
@@ -54,16 +61,18 @@
       </select>
     </div>
     <div class="usa-form-group usa-form-group--day">
-      <label class="usa-label" th:for="|${idPrefix}-day|"
-        >[[#{label.day}]]<span
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
-        ></span
+      <label
+        class="usa-label"
+        th:for="|${idPrefix}-day|"
+        th:text="#{label.day}"
       ></label>
       <input
-        th:class="${showError and #strings.isEmpty(dayValue)} ? 'usa-input--error mt-2.5' : 'usa-input'"
+        th:class="${dayError} ? 'usa-input--error mt-2.5' : 'usa-input'"
         th:id="|${idPrefix}-day|"
         th:name="${dayName}"
-        aria-describedby="mdHint"
+        th:aria-describedby="${describedBy}"
+        th:aria-invalid="${dayError} ? 'true'"
+        th:required="${required}"
         inputmode="numeric"
         maxlength="2"
         pattern="[0-9]*"
@@ -71,16 +80,18 @@
       />
     </div>
     <div class="usa-form-group usa-form-group--year">
-      <label class="usa-label" th:for="|${idPrefix}-year|"
-        >[[#{label.year}]]<span
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
-        ></span
+      <label
+        class="usa-label"
+        th:for="|${idPrefix}-year|"
+        th:text="#{label.year}"
       ></label>
       <input
-        th:class="${showError and #strings.isEmpty(yearValue)} ? 'usa-input--error mt-2.5' : 'usa-input'"
+        th:class="${yearError} ? 'usa-input--error mt-2.5' : 'usa-input'"
         th:id="|${idPrefix}-year|"
         th:name="${yearName}"
-        aria-describedby="mdHint"
+        th:aria-describedby="${describedBy}"
+        th:aria-invalid="${yearError} ? 'true'"
+        th:required="${required}"
         minlength="4"
         inputmode="numeric"
         maxlength="4"

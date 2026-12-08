@@ -1,11 +1,10 @@
-%NAME memorableDate - incomplete date shows the error and outlines the empty month and year
+%NAME memorableDate - incomplete date outlines the empty month and year
 %TEMPLATE_MODE HTML
 %MESSAGES
 label.month=Month
 label.day=Day
 label.year=Year
 placeholder.memorableDate=Select
-error.incompleteDate=Error: Please enter month, day and year.
 option.memorableDate.January=01 - January
 option.memorableDate.February=02 - February
 option.memorableDate.March=03 - March
@@ -20,25 +19,23 @@ option.memorableDate.November=11 - November
 option.memorableDate.December=12 - December
 # ----------------------------------------------------------------------
 %INPUT
-<fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', '', 'dayQuery', '28', 'yearQuery', '', true)}"></fieldset>
+<fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', '', 'dayQuery', '28', 'yearQuery', '', true, false)}"></fieldset>
 # ----------------------------------------------------------------------
+# Search path: required=false + hasErrors so aria-describedby uses
+# <idPrefix>-search-error. Incomplete-date copy lives on ClientListPage.
 # The outlined month and year lose their usa-select / usa-input class: the
 # legacy withCondClass call replaced the class attribute.
 %OUTPUT
-<fieldset id="date-of-birth-fieldset" class="usa-fieldset">
-  <div class="text-red-600 text-xs" id="memorable_date_error">
-    <span>Error: Please enter month, day and year.</span>
-  </div>
+<fieldset id="date-of-birth-fieldset" aria-labelledby="date-of-birth-label" class="usa-fieldset">
   <div class="usa-memorable-date">
     <div class="usa-form-group usa-form-group--month usa-form-group--select">
-      <label class="usa-label" for="date-of-birth-month"
-        >Month<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
-      >
+      <label class="usa-label" for="date-of-birth-month">Month</label>
       <select
         class="usa-input--error mt-2.5 py-1"
         id="date-of-birth-month"
         name="monthQuery"
-        aria-describedby="mdHint"
+        aria-describedby="date-of-birth-search-error"
+        aria-invalid="true"
       >
         <option value="" selected="selected">- Select -</option>
         <option value="1">01 - January</option>
@@ -56,14 +53,12 @@ option.memorableDate.December=12 - December
       </select>
     </div>
     <div class="usa-form-group usa-form-group--day">
-      <label class="usa-label" for="date-of-birth-day"
-        >Day<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
-      >
+      <label class="usa-label" for="date-of-birth-day">Day</label>
       <input
         class="usa-input"
         id="date-of-birth-day"
         name="dayQuery"
-        aria-describedby="mdHint"
+        aria-describedby="date-of-birth-search-error"
         inputmode="numeric"
         maxlength="2"
         pattern="[0-9]*"
@@ -71,14 +66,13 @@ option.memorableDate.December=12 - December
       />
     </div>
     <div class="usa-form-group usa-form-group--year">
-      <label class="usa-label" for="date-of-birth-year"
-        >Year<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
-      >
+      <label class="usa-label" for="date-of-birth-year">Year</label>
       <input
         class="usa-input--error mt-2.5"
         id="date-of-birth-year"
         name="yearQuery"
-        aria-describedby="mdHint"
+        aria-describedby="date-of-birth-search-error"
+        aria-invalid="true"
         minlength="4"
         inputmode="numeric"
         maxlength="4"

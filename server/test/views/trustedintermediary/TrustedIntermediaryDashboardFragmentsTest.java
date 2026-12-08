@@ -53,9 +53,17 @@ public final class TrustedIntermediaryDashboardFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "memorableDateValues.thtest");
   }
 
-  /** Legacy source: ViewUtils.makeMemorableDate with showError true. */
+  /**
+   * Incomplete memorable date outlines empty parts; incomplete-date copy is owned by the caller.
+   */
   @Test
-  public void memorableDate_incompleteDate_showsErrorAndOutlinesEmptyParts() {
+  public void memorableDate_incompleteDate_outlinesEmptyParts() {
     ThymeleafFragmentTester.run(DIR + "memorableDateError.thtest");
+  }
+
+  /** Complete but invalid day (e.g. 33) outlines only the day input. */
+  @Test
+  public void memorableDate_completeInvalidDay_outlinesOnlyDay() {
+    ThymeleafFragmentTester.run(DIR + "memorableDateCompleteInvalid.thtest");
   }
 }

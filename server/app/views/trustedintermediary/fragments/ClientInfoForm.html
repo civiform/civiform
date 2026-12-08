@@ -30,11 +30,11 @@
   Labeled USWDS input, legacy FieldWithLabel.getUSWDSInputTag.
 
   Parameters:
-    type        - 'text', 'email' or 'date'
+    type        - 'text' or 'email'
     id          - id of the input
     name        - name of the input
     label       - label text
-    required    - show the required indicator and set aria-required
+    required    - show the required indicator and set the HTML required attribute
     field       - TrustedIntermediaryClientInfoForm.Field
     inputmode   - inputmode attribute, or null for none
     placeholder - placeholder attribute, or null for none
@@ -62,7 +62,7 @@
       th:aria-describedby="${field.hasErrors()} ? |${id}-errors|"
       th:aria-invalid="${field.hasErrors()} ? 'true'"
       maxlength="10000"
-      th:aria-required="${required} ? 'true'"
+      th:required="${required}"
       th:id="${id}"
       th:name="${name}"
       th:placeholder="${placeholder}"
@@ -188,6 +188,7 @@
       method="POST"
       th:action="${form.actionUrl}"
       class="w-1/2 mt-6"
+      novalidate
     >
       <div
         th:replace="~{:: inputField('text', 'first-name-input', 'firstName', #{label.firstName}, true, ${form.firstName}, null, null, null)}"
@@ -207,9 +208,20 @@
       <div
         th:replace="~{:: inputField('email', 'email-input', 'emailAddress', |#{label.email} #{content.optional}|, false, ${form.emailAddress}, null, null, #{content.emailTooltip})}"
       ></div>
-      <div
-        th:replace="~{:: inputField('date', 'date-of-birth-input', 'dob', #{label.dob}, true, ${form.dateOfBirth}, null, null, null)}"
-      ></div>
+      <div class="mb-2" th:with="dob=${form.dateOfBirth}">
+        <p id="date-of-birth-label" class="usa-label mt-0">
+          <th:block th:text="#{label.dob}"></th:block
+          ><span
+            th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
+          ></span>
+        </p>
+        <div class="flex flex-col">
+          <fieldset
+            th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', ${dob.month()}, 'dobDay', ${dob.day()}, 'dobYear', ${dob.year()}, ${dob.hasErrors()}, true)}"
+          ></fieldset>
+          <div th:replace="~{:: fieldErrors('date-of-birth', ${dob})}"></div>
+        </div>
+      </div>
       <div
         th:replace="~{:: textareaField('ti-note-input', 'tiNote', |#{label.notes} #{content.optional}|, ${form.tiNote})}"
       ></div>

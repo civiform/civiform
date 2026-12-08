@@ -7,7 +7,6 @@ import java.util.Optional;
 import models.TrustedIntermediaryGroupModel;
 import play.data.Form;
 import play.i18n.Messages;
-import services.DateConverter;
 import views.trustedintermediary.TrustedIntermediaryAddClientPageViewModel;
 
 /** Maps the add client form state to the TrustedIntermediaryAddClientPageViewModel. */
@@ -21,7 +20,6 @@ public final class TrustedIntermediaryAddClientPageMapper {
    * @param newClientApplicantId the applicant created for the saved client, empty until saved
    * @param showNameSuffix show the name suffix select
    * @param baseUrl the URL of the CiviForm deployment, prefixed to the client list links
-   * @param dateConverter passed to the shared form mapper
    * @param messages localizes the validation errors
    */
   public TrustedIntermediaryAddClientPageViewModel map(
@@ -30,7 +28,6 @@ public final class TrustedIntermediaryAddClientPageMapper {
       Optional<Long> newClientApplicantId,
       boolean showNameSuffix,
       String baseUrl,
-      DateConverter dateConverter,
       Messages messages) {
     boolean isSuccessfulSave = submittedForm.isPresent() && !submittedForm.get().hasErrors();
 
@@ -68,7 +65,6 @@ public final class TrustedIntermediaryAddClientPageMapper {
                     /* account= */ Optional.empty(),
                     submittedForm,
                     showNameSuffix,
-                    dateConverter,
                     messages))
         .build();
   }

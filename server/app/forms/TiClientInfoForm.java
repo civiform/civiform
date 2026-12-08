@@ -7,6 +7,9 @@ public final class TiClientInfoForm {
   private String lastName;
   private String nameSuffix;
   private String dob;
+  private String dobMonth;
+  private String dobDay;
+  private String dobYear;
   private String emailAddress;
   private String tiNote;
   private String phoneNumber;
@@ -49,6 +52,30 @@ public final class TiClientInfoForm {
 
   public void setDob(String dob) {
     this.dob = dob;
+  }
+
+  public String getDobMonth() {
+    return dobMonth;
+  }
+
+  public void setDobMonth(String dobMonth) {
+    this.dobMonth = dobMonth;
+  }
+
+  public String getDobDay() {
+    return dobDay;
+  }
+
+  public void setDobDay(String dobDay) {
+    this.dobDay = dobDay;
+  }
+
+  public String getDobYear() {
+    return dobYear;
+  }
+
+  public void setDobYear(String dobYear) {
+    this.dobYear = dobYear;
   }
 
   public String getEmailAddress() {
