@@ -112,13 +112,11 @@ button.cancel=Cancel
         </div>
       </div>
       <div class="mb-2">
-        <label class="usa-label mt-0" for="date-of-birth-month"
-          >Date of birth<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
+        <p id="date-of-birth-label" class="usa-label mt-0"
+          >Date of birth<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></p
         >
         <div class="flex flex-col">
-          <fieldset id="date-of-birth-fieldset" class="usa-fieldset">
-            <div class="text-red-600 text-xs" id="memorable_date_error">
-            </div>
+          <fieldset id="date-of-birth-fieldset" aria-labelledby="date-of-birth-label" class="usa-fieldset">
             <div class="usa-memorable-date">
               <div class="usa-form-group usa-form-group--month usa-form-group--select">
                 <label class="usa-label" for="date-of-birth-month"
@@ -128,7 +126,7 @@ button.cancel=Cancel
                   class="usa-select"
                   id="date-of-birth-month"
                   name="dobMonth"
-                  aria-required="true"
+                  required="required"
                 >
                   <option value="">- Select -</option>
                   <option value="1">01 - January</option>
@@ -153,7 +151,7 @@ button.cancel=Cancel
                   class="usa-input"
                   id="date-of-birth-day"
                   name="dobDay"
-                  aria-required="true"
+                  required="required"
                   inputmode="numeric"
                   maxlength="2"
                   pattern="[0-9]*"
@@ -168,7 +166,7 @@ button.cancel=Cancel
                   class="usa-input"
                   id="date-of-birth-year"
                   name="dobYear"
-                  aria-required="true"
+                  required="required"
                   minlength="4"
                   inputmode="numeric"
                   maxlength="4"

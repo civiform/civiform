@@ -30,13 +30,11 @@
   Labeled USWDS input, legacy FieldWithLabel.getUSWDSInputTag.
 
   Parameters:
-    type        - 'text', 'email' or 'date'
+    type        - 'text' or 'email'
     id          - id of the input
     name        - name of the input
     label       - label text
-    required    - show the required indicator and set the HTML required attribute.
-                  For type=date, also add an sr-only "(required)" in the label so
-                  VoiceOver announces it when focus is on the date steppers.
+    required    - show the required indicator and set the HTML required attribute
     field       - TrustedIntermediaryClientInfoForm.Field
     inputmode   - inputmode attribute, or null for none
     placeholder - placeholder attribute, or null for none
@@ -50,11 +48,6 @@
 >
   <label th:for="${id}" class="usa-label mt-0"
     >[[${tooltip == null ? label : label + ' '}]]<span
-      th:if="${required and type == 'date'}"
-      class="usa-sr-only"
-      th:text="#{content.required}"
-    ></span
-    ><span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(${required})}"
     ></span
     ><th:block th:if="${tooltip != null}"
@@ -157,16 +150,20 @@
   </div>
 </div>
 
-<!--/* Date of birth memorable date; fieldErrors owns the message (below, like inputField). */-->
+<!--/*
+  Date of birth memorable date; fieldErrors owns the message (below, like
+  inputField). Title id date-of-birth-label and errors id date-of-birth-errors
+  match MemorableDate's idPrefix conventions.
+*/-->
 <div th:fragment="dobField(field)" class="mb-2">
-  <label class="usa-label mt-0" for="date-of-birth-month"
-    >[[#{label.dob}]]<span
+  <p id="date-of-birth-label" class="usa-label mt-0">
+    [[#{label.dob}]]<span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-    ></span
-  ></label>
+    ></span>
+  </p>
   <div class="flex flex-col">
     <fieldset
-      th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', ${field.month()}, 'dobDay', ${field.day()}, 'dobYear', ${field.year()}, ${field.hasErrors()}, false, true, ${field.hasErrors()} ? 'date-of-birth-errors' : null)}"
+      th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', ${field.month()}, 'dobDay', ${field.day()}, 'dobYear', ${field.year()}, ${field.hasErrors()}, true)}"
     ></fieldset>
     <div th:replace="~{:: fieldErrors('date-of-birth', ${field})}"></div>
   </div>

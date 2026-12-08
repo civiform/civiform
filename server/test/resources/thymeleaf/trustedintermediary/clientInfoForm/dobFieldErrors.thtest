@@ -1,4 +1,4 @@
-%NAME dobField - memorable date with errors sets aria-required, outlines empty parts, and associates fieldErrors
+%NAME dobField - memorable date with errors sets required, outlines empty parts, and associates fieldErrors
 %TEMPLATE_MODE HTML
 %CONTEXT
 field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$DateOfBirthField("", "", "", \
@@ -28,13 +28,11 @@ option.memorableDate.December=12 - December
 # ----------------------------------------------------------------------
 %OUTPUT
 <div class="mb-2">
-  <label class="usa-label mt-0" for="date-of-birth-month"
-    >Date of birth<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
+  <p id="date-of-birth-label" class="usa-label mt-0"
+    >Date of birth<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></p
   >
   <div class="flex flex-col">
-    <fieldset id="date-of-birth-fieldset" class="usa-fieldset">
-      <div class="text-red-600 text-xs" id="memorable_date_error">
-      </div>
+    <fieldset id="date-of-birth-fieldset" aria-labelledby="date-of-birth-label" class="usa-fieldset">
       <div class="usa-memorable-date">
         <div class="usa-form-group usa-form-group--month usa-form-group--select">
           <label class="usa-label" for="date-of-birth-month"
@@ -46,7 +44,7 @@ option.memorableDate.December=12 - December
             name="dobMonth"
             aria-describedby="date-of-birth-errors"
             aria-invalid="true"
-            aria-required="true"
+            required="required"
           >
             <option value="" selected="selected">- Select -</option>
             <option value="1">01 - January</option>
@@ -73,7 +71,7 @@ option.memorableDate.December=12 - December
             name="dobDay"
             aria-describedby="date-of-birth-errors"
             aria-invalid="true"
-            aria-required="true"
+            required="required"
             inputmode="numeric"
             maxlength="2"
             pattern="[0-9]*"
@@ -90,7 +88,7 @@ option.memorableDate.December=12 - December
             name="dobYear"
             aria-describedby="date-of-birth-errors"
             aria-invalid="true"
-            aria-required="true"
+            required="required"
             minlength="4"
             inputmode="numeric"
             maxlength="4"

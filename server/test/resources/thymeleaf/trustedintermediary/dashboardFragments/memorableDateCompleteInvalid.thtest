@@ -5,7 +5,6 @@ label.month=Month
 label.day=Day
 label.year=Year
 placeholder.memorableDate=Select
-error.incompleteDate=Error: Please enter month, day and year.
 option.memorableDate.January=01 - January
 option.memorableDate.February=02 - February
 option.memorableDate.March=03 - March
@@ -20,14 +19,12 @@ option.memorableDate.November=11 - November
 option.memorableDate.December=12 - December
 # ----------------------------------------------------------------------
 %INPUT
-<fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', '1', 'dobDay', '33', 'dobYear', '2000', true, false, true, 'date-of-birth-errors')}"></fieldset>
+<fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'dobMonth', '1', 'dobDay', '33', 'dobYear', '2000', true, true)}"></fieldset>
 # ----------------------------------------------------------------------
-# hasErrors with all parts filled outlines only the invalid day. required and
-# describedBy match the add/edit ClientInfoForm dobField call.
+# hasErrors with all parts filled outlines only the invalid day. required=true
+# so aria-describedby uses <idPrefix>-errors (add/edit ClientInfoForm path).
 %OUTPUT
-<fieldset id="date-of-birth-fieldset" class="usa-fieldset">
-  <div class="text-red-600 text-xs" id="memorable_date_error">
-  </div>
+<fieldset id="date-of-birth-fieldset" aria-labelledby="date-of-birth-label" class="usa-fieldset">
   <div class="usa-memorable-date">
     <div class="usa-form-group usa-form-group--month usa-form-group--select">
       <label class="usa-label" for="date-of-birth-month"
@@ -38,7 +35,7 @@ option.memorableDate.December=12 - December
         id="date-of-birth-month"
         name="dobMonth"
         aria-describedby="date-of-birth-errors"
-        aria-required="true"
+        required="required"
       >
         <option value="">- Select -</option>
         <option value="1" selected="selected">01 - January</option>
@@ -65,7 +62,7 @@ option.memorableDate.December=12 - December
         name="dobDay"
         aria-describedby="date-of-birth-errors"
         aria-invalid="true"
-        aria-required="true"
+        required="required"
         inputmode="numeric"
         maxlength="2"
         pattern="[0-9]*"
@@ -81,7 +78,7 @@ option.memorableDate.December=12 - December
         id="date-of-birth-year"
         name="dobYear"
         aria-describedby="date-of-birth-errors"
-        aria-required="true"
+        required="required"
         minlength="4"
         inputmode="numeric"
         maxlength="4"

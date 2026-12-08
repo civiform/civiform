@@ -5,7 +5,6 @@ label.month=Month
 label.day=Day
 label.year=Year
 placeholder.memorableDate=Select
-error.incompleteDate=Error: Please enter month, day and year.
 option.memorableDate.January=01 - January
 option.memorableDate.February=02 - February
 option.memorableDate.March=03 - March
@@ -20,14 +19,10 @@ option.memorableDate.November=11 - November
 option.memorableDate.December=12 - December
 # ----------------------------------------------------------------------
 %INPUT
-<fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', '1', 'dayQuery', '28', 'yearQuery', '1986', false, false, false, 'mdHint')}"></fieldset>
+<fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', '1', 'dayQuery', '28', 'yearQuery', '1986', false, false)}"></fieldset>
 # ----------------------------------------------------------------------
-# The error div holds only whitespace where the legacy one was empty; it is a
-# block element, so it renders the same.
 %OUTPUT
-<fieldset id="date-of-birth-fieldset" class="usa-fieldset">
-  <div class="text-red-600 text-xs" id="memorable_date_error">
-  </div>
+<fieldset id="date-of-birth-fieldset" aria-labelledby="date-of-birth-label" class="usa-fieldset">
   <div class="usa-memorable-date">
     <div class="usa-form-group usa-form-group--month usa-form-group--select">
       <label class="usa-label" for="date-of-birth-month"
@@ -37,7 +32,7 @@ option.memorableDate.December=12 - December
         class="usa-select"
         id="date-of-birth-month"
         name="monthQuery"
-        aria-describedby="mdHint"
+        aria-describedby="date-of-birth-hint"
       >
         <option value="">- Select -</option>
         <option value="1" selected="selected">01 - January</option>
@@ -62,7 +57,7 @@ option.memorableDate.December=12 - December
         class="usa-input"
         id="date-of-birth-day"
         name="dayQuery"
-        aria-describedby="mdHint"
+        aria-describedby="date-of-birth-hint"
         inputmode="numeric"
         maxlength="2"
         pattern="[0-9]*"
@@ -77,7 +72,7 @@ option.memorableDate.December=12 - December
         class="usa-input"
         id="date-of-birth-year"
         name="yearQuery"
-        aria-describedby="mdHint"
+        aria-describedby="date-of-birth-hint"
         minlength="4"
         inputmode="numeric"
         maxlength="4"
