@@ -9,8 +9,10 @@
       name="disallowPoBox"
       th:checked="${questionForm.getDisallowPoBox()}"
     />
-    <label class="usa-checkbox__label" th:for="${fieldId}"
-      >Disallow post office boxes</label
-    >
+    <label
+      class="usa-checkbox__label"
+      th:for="${fieldId}"
+      th:text="#{adminQuestionForm.address.disallowPoBox}"
+    ></label>
   </div>
 </th:block>

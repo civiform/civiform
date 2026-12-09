@@ -15,7 +15,7 @@
 
   <div class="padding-x-4 padding-y-2 spacing-3">
     <div class="display-flex flex-align-center flex-justify">
-      <h1>All questions</h1>
+      <h1 th:text="#{adminQuestionsList.heading}"></h1>
       <!--/* "Create new question" button and dropdown, toggled by main.ts
            attachDropdown. */-->
       <div class="position-relative">
@@ -23,9 +23,8 @@
           id="create-question-button"
           type="button"
           class="cf-with-dropdown usa-button margin-right-0"
-        >
-          Create new question
-        </button>
+          th:text="#{adminQuestionsList.createQuestion}"
+        ></button>
         <div
           id="create-question-button-dropdown"
           data-testid="create-question-button-dropdown"
@@ -52,25 +51,29 @@
     <!--/* Filter (questionBank.ts) and sort (sort_selector.ts). */-->
     <div class="grid-row grid-gap-2 flex-align-end">
       <div class="grid-col-fill">
-        <label for="question-bank-filter" class="usa-sr-only"
-          >Search questions</label
-        >
+        <label
+          for="question-bank-filter"
+          class="usa-sr-only"
+          th:text="#{adminQuestionsList.search}"
+        ></label>
         <input
           id="question-bank-filter"
           type="text"
           name="questionFilter"
-          placeholder="Search questions"
+          th:placeholder="#{adminQuestionsList.search}"
           th:value="${model.filterValue}"
           class="usa-input maxw-full"
         />
       </div>
       <div class="grid-col-auto">
-        <label for="question-bank-sort" class="usa-label margin-top-0"
-          >Sort by:</label
-        >
+        <label
+          for="question-bank-sort"
+          class="usa-label margin-top-0"
+          th:text="#{adminQuestionsList.sortBy}"
+        ></label>
         <select id="question-bank-sort" name="" class="usa-select">
           <option value="" hidden></option>
-          <optgroup label="Sort by:">
+          <optgroup th:label="#{adminQuestionsList.sortBy}">
             <option
               th:each="sortOption : ${model.sortOptions}"
               class="cf-multi-option-question-option cf-multi-option-value"
@@ -90,17 +93,17 @@
       id="questions-list-universal"
       class="cf-sortable-questions spacing-2"
     >
-      <h2>Universal questions</h2>
+      <h2 th:text="#{adminQuestionsList.universal.heading}"></h2>
       <div
         class="usa-alert usa-alert--info usa-alert--slim"
         aria-live="polite"
         role="alert"
       >
         <div class="usa-alert__body">
-          <p class="usa-alert__text">
-            We recommend using Universal questions in your program for all
-            personal and contact information questions.
-          </p>
+          <p
+            class="usa-alert__text"
+            th:text="#{adminQuestionsList.universal.recommendation}"
+          ></p>
         </div>
       </div>
       <th:block th:each="row : ${model.universalRows}">
@@ -111,7 +114,10 @@
       id="questions-list-non-universal"
       class="cf-sortable-questions spacing-2"
     >
-      <h2 th:if="${!model.universalRows.isEmpty()}">All other questions</h2>
+      <h2
+        th:if="${!model.universalRows.isEmpty()}"
+        th:text="#{adminQuestionsList.other.heading}"
+      ></h2>
       <th:block th:each="row : ${model.otherRows}">
         <div th:replace="~{:: questionCard(${row})}"></div>
       </th:block>
@@ -121,14 +127,14 @@
       id="questions-list-archived"
       class="spacing-2"
     >
-      <h2>Marked for archival</h2>
+      <h2 th:text="#{adminQuestionsList.archived.heading}"></h2>
       <th:block th:each="row : ${model.archivedRows}">
         <div th:replace="~{:: questionCard(${row})}"></div>
       </th:block>
     </div>
     <p
       class="text-right"
-      th:text="|Total questions: ${model.totalQuestionCount}|"
+      th:text="#{adminQuestionsList.total(${#strings.toString(model.totalQuestionCount)})}"
     ></p>
   </div>
 </th:block>
@@ -164,7 +170,7 @@
     <!--/* Last, so screen readers do not land on it first. */-->
     <button
       type="button"
-      aria-label="Close"
+      th:aria-label="#{adminQuestionsList.modal.close}"
       class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
     >
       <svg
@@ -183,7 +189,7 @@
     <div class="usa-alert__body">
       <p
         class="usa-alert__text"
-        th:text="'This question cannot be archived since there are still programs using it. Please remove all usages from the below programs before attempting to archive.'"
+        th:text="#{adminQuestionsList.programs.cannotArchive}"
       ></p>
     </div>
   </div>
@@ -191,7 +197,7 @@
     th:if="${!modal.usedProgramNames.isEmpty()}"
     class="cf-admin-question-program-reference-counts-used spacing-1"
   >
-    <p class="text-bold">This question is used in:</p>
+    <p class="text-bold" th:text="#{adminQuestionsList.programs.used}"></p>
     <ul class="usa-list">
       <li th:each="name : ${modal.usedProgramNames}" th:text="${name}"></li>
     </ul>
@@ -200,7 +206,7 @@
     th:if="${!modal.addedProgramNames.isEmpty()}"
     class="cf-admin-question-program-reference-counts-added spacing-1"
   >
-    <p class="text-bold">This question is added to:</p>
+    <p class="text-bold" th:text="#{adminQuestionsList.programs.added}"></p>
     <ul class="usa-list">
       <li th:each="name : ${modal.addedProgramNames}" th:text="${name}"></li>
     </ul>
@@ -209,25 +215,21 @@
     th:if="${!modal.removedProgramNames.isEmpty()}"
     class="cf-admin-question-program-reference-counts-removed spacing-1"
   >
-    <p class="text-bold">This question is removed from:</p>
+    <p class="text-bold" th:text="#{adminQuestionsList.programs.removed}"></p>
     <ul class="usa-list">
       <li th:each="name : ${modal.removedProgramNames}" th:text="${name}"></li>
     </ul>
   </div>
-  <!--/* Plain text (not a th:text string literal) because the sentence
-       contains an apostrophe, which would prematurely close a single-quoted
-       Thymeleaf expression. */-->
-  <p class="font-sans-xs">
-    Note: This list does not automatically refresh. If edits are made to a
-    program in a separate tab, they won't be reflected until the page has been
-    refreshed.
-  </p>
+  <p
+    class="font-sans-xs"
+    th:text="#{adminQuestionsList.programs.refreshNote}"
+  ></p>
 </div>
 
 <!--/* Content of the "Discard draft?" confirmation modal. The hidden POST form
      sits inside the button, which submits it through the form attribute. */-->
 <div th:fragment="discardDraftModalContent(modal)" class="spacing-3">
-  <p>Are you sure you want to discard this draft?</p>
+  <p th:text="#{adminQuestionsList.discard.confirm}"></p>
   <button
     id="discard-button"
     class="usa-button display-inline-flex flex-align-center"
@@ -236,7 +238,7 @@
     <svg
       th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-05')}"
     ></svg
-    ><span>Discard</span>
+    ><span th:text="#{adminQuestionsList.discard.button}"></span>
     <form
       th:id="${modal.discardFormId}"
       class="display-none"
@@ -307,9 +309,8 @@
         th:id="${row.seeListTriggerId}"
         type="button"
         class="usa-button usa-button--unstyled"
-      >
-        See list
-      </button>
+        th:text="#{adminQuestionsList.card.seeList}"
+      ></button>
     </div>
     <div class="tablet:grid-col-6">
       <th:block th:if="${row.draftRow != null}">
@@ -321,10 +322,13 @@
     </div>
   </div>
   <div>
-    <span class="text-bold" th:text="'Admin ID: '"></span
+    <span
+      class="text-bold"
+      th:text="|#{adminQuestionsList.card.adminId} |"
+    ></span
     ><span th:text="${row.adminName}"></span><br /><span
       class="text-bold"
-      th:text="'Admin note: '"
+      th:text="|#{adminQuestionsList.card.adminNote} |"
     ></span
     ><span th:text="${row.adminDescription}"></span>
   </div>
@@ -344,7 +348,7 @@
   </span>
   <div class="flex-1 margin-left-2 spacing-05">
     <p>
-      <span th:text="'Edited on '"></span
+      <span th:text="|#{adminQuestionsList.card.editedOn} |"></span
       ><span
         class="cf-bt-date text-bold display-none desktop:display-inline"
         th:text="${v.editedOnTimeText}"
@@ -358,7 +362,7 @@
       th:if="${v.translationComplete}"
       class="display-flex flex-align-center"
     >
-      Translation complete<svg
+      [[#{adminQuestionsList.card.translationComplete}]]<svg
         th:replace="~{admin/shared/LegacySvgFragments :: iconCheck('usa-icon margin-left-05')}"
       ></svg>
     </div>
@@ -366,7 +370,7 @@
       th:if="${!v.translationComplete}"
       class="display-flex flex-align-center"
     >
-      Translation incomplete<svg
+      [[#{adminQuestionsList.card.translationIncomplete}]]<svg
         th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon margin-left-05')}"
       ></svg>
     </div>
@@ -383,13 +387,13 @@
       <svg
         th:replace="~{admin/shared/LegacySvgFragments :: iconEdit('usa-icon margin-right-05')}"
       ></svg
-      ><span>Edit</span>
+      ><span th:text="#{adminQuestionsList.card.edit}"></span>
     </button>
     <div th:if="${v.hasExtraActions}" class="position-relative">
       <button
         th:id="${v.extraActionsButtonId}"
         type="button"
-        aria-label="More actions"
+        th:aria-label="#{adminQuestionsList.card.moreActions}"
         class="cf-with-dropdown usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto"
       >
         <svg
@@ -411,7 +415,9 @@
                 <svg
                   th:replace="~{admin/shared/LegacySvgFragments :: iconTranslate('usa-icon margin-right-1')}"
                 ></svg
-                ><span>Manage translations</span>
+                ><span
+                  th:text="#{adminQuestionsList.card.manageTranslations}"
+                ></span>
               </button>
             </th:block>
             <th:block th:case="'DISCARD'">
@@ -423,7 +429,7 @@
                 <svg
                   th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-1')}"
                 ></svg
-                ><span>Discard Draft</span>
+                ><span th:text="#{adminQuestionsList.card.discardDraft}"></span>
               </button>
             </th:block>
             <th:block th:case="'ARCHIVE'">
@@ -434,7 +440,7 @@
                 <svg
                   th:replace="~{admin/shared/LegacySvgFragments :: iconArchive('usa-icon margin-right-1')}"
                 ></svg
-                ><span>Archive</span>
+                ><span th:text="#{adminQuestionsList.card.archive}"></span>
                 <form
                   th:id="${action.formId}"
                   class="display-none"
@@ -457,7 +463,7 @@
                 <svg
                   th:replace="~{admin/shared/LegacySvgFragments :: iconUnarchive('usa-icon margin-right-1')}"
                 ></svg
-                ><span>Restore archived</span>
+                ><span th:text="#{adminQuestionsList.card.restore}"></span>
                 <form
                   th:id="${action.formId}"
                   class="display-none"
@@ -481,7 +487,7 @@
                 <svg
                   th:replace="~{admin/shared/LegacySvgFragments :: iconArchive('usa-icon margin-right-1')}"
                 ></svg
-                ><span>Archive</span>
+                ><span th:text="#{adminQuestionsList.card.archive}"></span>
               </button>
             </th:block>
           </th:block>
