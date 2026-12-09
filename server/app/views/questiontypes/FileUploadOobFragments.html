@@ -23,6 +23,27 @@
   ></div>
 </div>
 
+<!--/* Visually-hidden status that screen readers use to describe the file input.
+     The span's id is referenced by aria-describedby on the input. It sits outside the file
+     list because a <ul> may only contain <li> elements. The server swaps this wrapper after
+     every upload/remove, so the text updates without any JavaScript. When no files are
+     uploaded the span is absent so the browser-native "No file selected" text is used. It has
+     tabindex="-1" so file_upload.ts can focus it, which makes screen readers read the count. */-->
+<div
+  th:fragment="file-status(fileUploadQuestion, oob)"
+  th:hx-swap-oob="${oob} ? 'true'"
+  th:id="'cf-fileupload-status-' + ${fileUploadQuestion.getQuestionDefinition().getId()}"
+>
+  <span
+    th:if="${fileUploadQuestion.getFileKeyListValue().isPresent() and !fileUploadQuestion.getFileKeyListValue().get().isEmpty()}"
+    th:id="'cf-fileupload-sr-status-' + ${fileUploadQuestion.getQuestionDefinition().getId()}"
+    class="usa-sr-only"
+    tabindex="-1"
+    th:with="fileCount=${fileUploadQuestion.getFileKeyListValue().get().size()}"
+    th:text="${fileCount == 1} ? #{input.filesAlreadyUploadedAriaLabel.singular} : #{input.filesAlreadyUploadedAriaLabel.plural(${fileCount})}"
+  ></span>
+</div>
+
 <!--/* Visible list of uploaded files with remove buttons. */-->
 <ul
   th:fragment="file-list-display(fileUploadQuestion, oob)"
@@ -33,18 +54,6 @@
   th:data-uploaded-files="${fileUploadQuestion.getUploadedFileData()}"
   th:data-can-upload-file="${fileUploadQuestion.canUploadFile()}"
 >
-  <!--/* Visually-hidden span that screen readers use to describe the file input.
-       Its id is referenced by aria-describedby on the input. Because this <ul> is
-       OOB-swapped by the server after every upload/remove, this text updates
-       automatically without any JavaScript. When no files are uploaded the span
-       is absent so the browser-native "No file selected" text is used instead. */-->
-  <span
-    th:if="${fileUploadQuestion.getFileKeyListValue().isPresent() and !fileUploadQuestion.getFileKeyListValue().get().isEmpty()}"
-    th:id="'cf-fileupload-sr-status-' + ${fileUploadQuestion.getQuestionDefinition().getId()}"
-    class="usa-sr-only"
-    th:with="fileCount=${fileUploadQuestion.getFileKeyListValue().get().size()}"
-    th:text="${fileCount == 1} ? #{input.filesAlreadyUploadedAriaLabel.singular} : #{input.filesAlreadyUploadedAriaLabel.plural(${fileCount})}"
-  ></span>
   <th:block th:if="${fileUploadQuestion.getFileKeyListValue().isPresent()}">
     <li
       class="grid-row margin-y-1"

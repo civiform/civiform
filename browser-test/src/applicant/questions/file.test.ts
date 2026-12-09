@@ -116,6 +116,9 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
 
         await expect(srStatus).toBeVisible()
         await expect(srStatus).toContainText('1 file already uploaded')
+        // Focus is on the status so screen readers read the file count.
+        await expect(srStatus).toBeFocused()
+        await validateAccessibility(page)
       })
 
       await test.step('After 2 files: SR span shows plural count', async () => {
@@ -127,6 +130,7 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
 
         await expect(srStatus).toBeVisible()
         await expect(srStatus).toContainText('2 files already uploaded')
+        await expect(srStatus).toBeFocused()
       })
     })
 

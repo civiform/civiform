@@ -140,6 +140,10 @@
   />
   <th:block
     th:if="${!isPreview}"
+    th:replace="~{questiontypes/FileUploadOobFragments :: file-status(${fileUploadQuestion}, false)}"
+  />
+  <th:block
+    th:if="${!isPreview}"
     th:replace="~{questiontypes/FileUploadOobFragments :: file-list-display(${fileUploadQuestion}, false)}"
   />
 </div>

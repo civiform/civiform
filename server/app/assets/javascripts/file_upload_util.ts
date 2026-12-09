@@ -8,6 +8,11 @@ import {default as uswdsFileInput} from '@uswds/uswds/js/usa-file-input'
 // This should be kept in sync with views/fileupload/FileUploadViewStrategy.FILE_LIMIT_ATTR.
 const MAX_FILE_SIZE_MB_ATTR = 'data-file-limit-mb'
 const CAN_UPLOAD_FILE_ATTR = 'data-can-upload-file'
+// The visually hidden text the server renders with the number of files uploaded.
+const FILE_STATUS_SELECTOR = '[id^="cf-fileupload-sr-status-"]'
+// How long to wait before moving focus, so the page title that screen readers read when the file
+// dialog closes finishes first.
+const FOCUS_DELAY_MS = 300
 
 // Matches a file name with a number "-<number>" at the end. For example "file-2.png"
 // Groups are: [1] The file name [2] The "-<number>" [3] - The file type, if it exists (e.g. .png), null otherwise.
@@ -189,4 +194,27 @@ export const maybeHideFileLimitError = (
   if (canUploadMore) {
     hideError(errorMessageContainer, fileInput)
   }
+}
+
+/**
+ * Moves focus to the file status text after an upload or removal so screen readers read how many
+ * files are uploaded. With no files uploaded there is no status text, so focus goes to the file
+ * input.
+ *
+ * Changes to a live region were not read reliably in Firefox with VoiceOver. Focusing the file
+ * input instead reads its whole description, which is too long to hear after every upload.
+ */
+export const focusFileStatusAfterSwap = (
+  fileUploadContainer: HTMLElement,
+  fileInput: HTMLInputElement,
+  delayMs = FOCUS_DELAY_MS,
+) => {
+  setTimeout(() => {
+    const status =
+      fileUploadContainer.querySelector<HTMLElement>(FILE_STATUS_SELECTOR)
+    const target = status ?? fileInput
+    if (target.isConnected) {
+      target.focus()
+    }
+  }, delayMs)
 }
