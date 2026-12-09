@@ -1,6 +1,6 @@
 <!--/*
-  Tab links under the group name on the trusted intermediary dashboard pages
-  (legacy TrustedIntermediaryDashboardView.renderTabButtons).
+  Tab links under the group name on the trusted intermediary dashboard pages.
+  Every tab has a bottom border so that the text doesn't move on hover.
 
   Parameters:
     clientListUrl      - target of the "Client list" tab
@@ -10,15 +10,15 @@
 */-->
 <nav
   th:fragment="tabButtons(clientListUrl, accountSettingsUrl, currentTab)"
-  th:with="currentTabClasses='border-b-4 border-blue-600 text-bold', otherTabClasses='hover:border-b-4 hover:border-blue-600 hover:text-blue-600'"
-  class="px-20 text-sm tracking-tight flex"
+  th:with="currentTabClasses='border-primary text-ink text-bold', otherTabClasses='border-transparent text-ink hover:border-primary hover:text-primary'"
+  class="display-flex padding-x-10"
   aria-label="Trusted Intermediary"
   data-testid="ti-nav"
 >
   <a
     id="client-list-link"
     th:href="${clientListUrl}"
-    class="mr-10 py-4"
+    class="margin-right-5 padding-y-2 border-bottom-05 text-no-underline"
     th:classappend="${currentTab == 'CLIENT_LIST'} ? ${currentTabClasses} : ${otherTabClasses}"
     th:attr="aria-current=${currentTab == 'CLIENT_LIST'} ? 'page'"
     th:text="#{header.clientList}"
@@ -26,7 +26,7 @@
   <a
     id="account-settings-link"
     th:href="${accountSettingsUrl}"
-    class="py-4"
+    class="padding-y-2 border-bottom-05 text-no-underline"
     th:classappend="${currentTab == 'ACCOUNT_SETTINGS'} ? ${currentTabClasses} : ${otherTabClasses}"
     th:attr="aria-current=${currentTab == 'ACCOUNT_SETTINGS'} ? 'page'"
     th:text="#{header.acctSettings}"
