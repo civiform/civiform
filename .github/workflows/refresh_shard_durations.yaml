@@ -83,11 +83,30 @@ jobs:
             exit 0
           fi
 
+          pr="$(gh pr list --repo "${REPO}" --head "${BRANCH}" --state open --json number --jq '.[0].number // empty')"
+
+          # A refresh PR that conflicts with main can't be fixed by adding a
+          # commit, so close it and start again from main. GitHub reports
+          # mergeable as null until it has checked, so ask a few times.
+          if [[ -n "${pr}" ]]; then
+            mergeable=null
+            for _ in 1 2 3; do
+              mergeable="$(gh api "repos/${REPO}/pulls/${pr}" --jq .mergeable)"
+              [[ "${mergeable}" != "null" ]] && break
+              sleep 5
+            done
+            if [[ "${mergeable}" == "false" ]]; then
+              gh api -X POST "repos/${REPO}/issues/${pr}/comments" --silent \
+                -f body="This conflicts with main, so the [refresh workflow](${GITHUB_SERVER_URL}/${REPO}/actions/runs/${GITHUB_RUN_ID}) closed it and opened a new refresh PR from main."
+              gh api -X PATCH "repos/${REPO}/pulls/${pr}" -f state=closed --silent
+              pr=""
+            fi
+          fi
+
           # If a refresh PR is already open, add the new file on top of its
           # branch so the PR and its review stay open. Resetting that branch to
           # main would leave the PR with no changes, and GitHub would close it.
           # Otherwise start the branch from main again.
-          pr="$(gh pr list --repo "${REPO}" --head "${BRANCH}" --state open --json number --jq '.[0].number // empty')"
           if [[ -n "${pr}" ]]; then
             head_sha="$(gh api "repos/${REPO}/git/refs/heads/${BRANCH}" --jq .object.sha)"
           else
