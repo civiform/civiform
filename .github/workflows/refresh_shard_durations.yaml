@@ -83,7 +83,23 @@ jobs:
             exit 0
           fi
 
-          main_sha="$(git rev-parse HEAD)"
+          # If a refresh PR is already open, add the new file on top of its
+          # branch so the PR and its review stay open. Resetting that branch to
+          # main would leave the PR with no changes, and GitHub would close it.
+          # Otherwise start the branch from main again.
+          pr="$(gh pr list --repo "${REPO}" --head "${BRANCH}" --state open --json number --jq '.[0].number // empty')"
+          if [[ -n "${pr}" ]]; then
+            head_sha="$(gh api "repos/${REPO}/git/refs/heads/${BRANCH}" --jq .object.sha)"
+          else
+            head_sha="$(git rev-parse HEAD)"
+            if gh api "repos/${REPO}/git/refs/heads/${BRANCH}" --silent 2>/dev/null; then
+              gh api -X PATCH "repos/${REPO}/git/refs/heads/${BRANCH}" \
+                -f sha="${head_sha}" -F force=true --silent
+            else
+              gh api -X POST "repos/${REPO}/git/refs" \
+                -f ref="refs/heads/${BRANCH}" -f sha="${head_sha}" --silent
+            fi
+          fi
 
           # Build the commit request first. The file is too big to pass to jq
           # as an argument (Linux allows about 128 KB per argument), so jq reads
@@ -93,7 +109,7 @@ jobs:
           jq -n \
             --arg repo "${REPO}" \
             --arg branch "${BRANCH}" \
-            --arg head "${main_sha}" \
+            --arg head "${head_sha}" \
             --rawfile contents "${RUNNER_TEMP}/contents.b64" \
             '{
               query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
@@ -104,15 +120,6 @@ jobs:
                 fileChanges: {additions: [{path: "browser-test/shard-durations.json", contents: $contents}]}
               }}
             }' > "${request}"
-
-          # Start the branch from main again, replacing any earlier refresh.
-          if gh api "repos/${REPO}/git/refs/heads/${BRANCH}" --silent 2>/dev/null; then
-            gh api -X PATCH "repos/${REPO}/git/refs/heads/${BRANCH}" \
-              -f sha="${main_sha}" -F force=true --silent
-          else
-            gh api -X POST "repos/${REPO}/git/refs" \
-              -f ref="refs/heads/${BRANCH}" -f sha="${main_sha}" --silent
-          fi
 
           gh api graphql --input "${request}" --silent
 
@@ -133,7 +140,6 @@ jobs:
             echo "To check it, look for green browser test shards. Each shard prints its expected time and the heaviest shard's in the \`run_browser_tests\` logs."
           } > "${body}"
 
-          pr="$(gh pr list --repo "${REPO}" --head "${BRANCH}" --state open --json number --jq '.[0].number')"
           if [[ -n "${pr}" ]]; then
             gh pr edit "${pr}" --repo "${REPO}" --body-file "${body}"
           else
