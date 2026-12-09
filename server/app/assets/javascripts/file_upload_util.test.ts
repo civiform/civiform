@@ -1,5 +1,5 @@
 import {afterEach, beforeEach, describe, it, expect, vi} from 'vitest'
-import {announceUploadedFilesStatus, getUniqueName} from '@/file_upload_util'
+import {focusFileStatusAfterSwap, getUniqueName} from '@/file_upload_util'
 
 vi.mock('@uswds/uswds/js/usa-file-input', () => ({
   default: {on: vi.fn(), off: vi.fn()},
@@ -57,22 +57,20 @@ describe('getUniqueName', () => {
   })
 })
 
-describe('announceUploadedFilesStatus', () => {
+describe('focusFileStatusAfterSwap', () => {
   let container: HTMLElement
-  let liveRegion: HTMLElement
+  let input: HTMLInputElement
 
-  const setUp = (statusText: string | null) => {
+  const setUp = (withStatus: boolean) => {
     document.body.innerHTML = `
       <div id="question">
-        <div role="status" data-fileupload-live-region></div>
-        <ul>
-          ${statusText ? `<span id="cf-fileupload-sr-status-1">${statusText}</span>` : ''}
-        </ul>
+        <button id="other">Other</button>
+        <input type="file" />
+        ${withStatus ? '<span id="cf-fileupload-sr-status-1" tabindex="-1">1 file already uploaded.</span>' : ''}
       </div>`
     container = document.getElementById('question') as HTMLElement
-    liveRegion = container.querySelector(
-      '[data-fileupload-live-region]',
-    ) as HTMLElement
+    input = container.querySelector('input') as HTMLInputElement
+    document.getElementById('other')?.focus()
   }
 
   beforeEach(() => {
@@ -83,42 +81,36 @@ describe('announceUploadedFilesStatus', () => {
     vi.useRealTimers()
   })
 
-  it('puts the file status into the live region', () => {
-    setUp('1 file already uploaded. Select a file to upload more.')
+  it('focuses the file status after the delay', () => {
+    setUp(true)
 
-    announceUploadedFilesStatus(container)
-    vi.advanceTimersByTime(50)
+    focusFileStatusAfterSwap(container, input, 300)
 
-    expect(liveRegion.textContent).toBe(
-      '1 file already uploaded. Select a file to upload more.',
+    expect(document.activeElement).not.toBe(
+      document.getElementById('cf-fileupload-sr-status-1'),
+    )
+    vi.advanceTimersByTime(300)
+    expect(document.activeElement).toBe(
+      document.getElementById('cf-fileupload-sr-status-1'),
     )
   })
 
-  it('clears the live region first so the same text is announced again', () => {
-    setUp('1 file already uploaded.')
-    liveRegion.textContent = '1 file already uploaded.'
+  it('focuses the file input when there is no file status', () => {
+    setUp(false)
 
-    announceUploadedFilesStatus(container)
+    focusFileStatusAfterSwap(container, input, 300)
+    vi.advanceTimersByTime(300)
 
-    expect(liveRegion.textContent).toBe('')
-    vi.advanceTimersByTime(50)
-    expect(liveRegion.textContent).toBe('1 file already uploaded.')
+    expect(document.activeElement).toBe(input)
   })
 
-  it('leaves the live region empty when no files are uploaded', () => {
-    setUp(null)
-    liveRegion.textContent = '1 file already uploaded.'
+  it('does nothing if the file input has left the page', () => {
+    setUp(false)
 
-    announceUploadedFilesStatus(container)
-    vi.advanceTimersByTime(50)
+    focusFileStatusAfterSwap(container, input, 300)
+    input.remove()
+    vi.advanceTimersByTime(300)
 
-    expect(liveRegion.textContent).toBe('')
-  })
-
-  it('does nothing when the question has no live region', () => {
-    document.body.innerHTML = '<div id="question"></div>'
-    container = document.getElementById('question') as HTMLElement
-
-    expect(() => announceUploadedFilesStatus(container)).not.toThrow()
+    expect(document.activeElement).toBe(document.getElementById('other'))
   })
 })

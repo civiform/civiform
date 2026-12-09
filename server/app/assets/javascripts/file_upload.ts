@@ -1,5 +1,5 @@
 import {
-  announceUploadedFilesStatus,
+  focusFileStatusAfterSwap,
   hideError,
   isFileTooLarge,
   showError,
@@ -154,7 +154,7 @@ export const init = () => {
         fileInput,
         fileLimitReachedErrorContainer,
       )
-      announceUploadedFilesStatus(fileUploadContainer)
+      focusFileStatusAfterSwap(fileUploadContainer, fileInput)
     }
   })
 

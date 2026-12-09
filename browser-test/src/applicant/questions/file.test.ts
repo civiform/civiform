@@ -102,8 +102,6 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       // Note: usa-sr-only hides elements via CSS (position/clip), not display:none,
       // so Playwright treats the span as visible even though it is visually hidden.
       const srStatus = page.locator('[id^="cf-fileupload-sr-status-"]')
-      // Screen readers announce changes inside this live region, which is not swapped.
-      const liveRegion = page.locator('[data-fileupload-live-region]')
 
       await test.step('Before upload: SR span is absent so browser uses native "No file selected"', async () => {
         await expect(srStatus).not.toBeAttached()
@@ -118,7 +116,9 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
 
         await expect(srStatus).toBeVisible()
         await expect(srStatus).toContainText('1 file already uploaded')
-        await expect(liveRegion).toContainText('1 file already uploaded')
+        // Focus is on the status so screen readers read the file count.
+        await expect(srStatus).toBeFocused()
+        await validateAccessibility(page)
       })
 
       await test.step('After 2 files: SR span shows plural count', async () => {
@@ -130,7 +130,7 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
 
         await expect(srStatus).toBeVisible()
         await expect(srStatus).toContainText('2 files already uploaded')
-        await expect(liveRegion).toContainText('2 files already uploaded')
+        await expect(srStatus).toBeFocused()
       })
     })
 

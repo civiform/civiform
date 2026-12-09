@@ -138,10 +138,10 @@
     th:if="${!isPreview}"
     th:replace="~{questiontypes/FileUploadOobFragments :: file-key-field(${fileUploadQuestion}, false)}"
   />
-  <!--/* Screen readers are told how an upload or removal turned out through this live region.
-       It stays on the page when the file list below is swapped, because a live region that is
-       swapped in is not reliably announced. file_upload.ts copies the file status into it. */-->
-  <div class="usa-sr-only" role="status" data-fileupload-live-region></div>
+  <th:block
+    th:if="${!isPreview}"
+    th:replace="~{questiontypes/FileUploadOobFragments :: file-status(${fileUploadQuestion}, false)}"
+  />
   <th:block
     th:if="${!isPreview}"
     th:replace="~{questiontypes/FileUploadOobFragments :: file-list-display(${fileUploadQuestion}, false)}"

@@ -5,6 +5,9 @@
     th:replace="~{questiontypes/FileUploadOobFragments :: file-key-field(${fileUploadQuestion}, true)}"
   />
   <th:block
+    th:replace="~{questiontypes/FileUploadOobFragments :: file-status(${fileUploadQuestion}, true)}"
+  />
+  <th:block
     th:replace="~{questiontypes/FileUploadOobFragments :: file-list-display(${fileUploadQuestion}, true)}"
   />
   <th:block
