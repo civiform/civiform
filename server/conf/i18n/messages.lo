@@ -1072,6 +1072,10 @@ map.addTagButton=ເພິ່ມແທັກ
 map.addTagSubtitle=ເພິ່ມແທັກທີ່ສະແດງໃນບາງຕຳແໜ່ງໂດຍທີ່ຈຸດທີ່ເລືອກກົງກັບຄ່າທີ່ກຳນົດ ເມື່ອຜູ້ສະໝັກເລືອກສະຖານທີ່ເຫລົ່ານີ້ຢ່າງໜ້ອຍໜຶ່ງແຫ່ງ ສາມາດເລືອກສະແດງການແຈ້ງເຕືອນໃນພື້ນທີ່ສະຖານທີ່ທີ່ເລືອກໄດ້
 # Title for tag section
 map.addTagTitle=ແທັກ
+# Screen reader label of the button that deletes a filter
+map.deleteFilterAriaLabel=Delete filter
+# Screen reader label of the button that deletes a tag
+map.deleteTagAriaLabel=Delete tag
 # Label for display name field
 map.displayNameLabel=ຊື່ທີ່ສະແດງ
 # Label for key field
@@ -1092,12 +1096,265 @@ map.locationNameHelpText=ເລືອກຈຸດທີ່ສະແດງເຖ�
 map.locationNameLabel=ຊື່ລະຫັດ
 # Label for maximum number of locations field
 map.maxLocationSelectionsLabel=ຈຳນວນສະຖານທີ່ເລືອກໄດ້ສູງສຸດ
+# Tooltip on the asterisk that marks a required field.
+map.requiredTooltip=required
 # Label for setting text field
 map.settingTextLabel=ຂໍ້ຄວາມແຈ້ງເຕືອນ
 # Label for value field
 map.valueLabel=ຄ່າ
 # Text on a grey square that indicates where a map will appear once a question has been published
 map.mapPreviewText=ແຜນທີ່ຈະສະແດງທີ່ນີ້
+
+#------------------------------------------------------------------------------#
+#  ADMIN QUESTIONS LIST                                                        #
+#------------------------------------------------------------------------------#
+
+# Heading of the page that lists all questions.
+adminQuestionsList.heading=All questions
+# Button that opens a menu of question types to create.
+adminQuestionsList.createQuestion=Create new question
+# Label and placeholder of the field that filters the list of questions.
+adminQuestionsList.search=Search questions
+# Label of the selector that changes the order of the questions.
+adminQuestionsList.sortBy=Sort by:
+# Heading above the universal questions, which are standardized questions recommended for all programs.
+adminQuestionsList.universal.heading=Universal questions
+# Advice shown above the list of universal questions.
+adminQuestionsList.universal.recommendation=We recommend using Universal questions in your program for all personal and contact information questions.
+# Heading above the questions that are not universal questions.
+adminQuestionsList.other.heading=All other questions
+# Heading above the questions that will be archived the next time programs are published.
+adminQuestionsList.archived.heading=Marked for archival
+# Number of questions in the list. {0} is a number.
+adminQuestionsList.total=Total questions: {0}
+# Screen reader label of the button that closes a dialog.
+adminQuestionsList.modal.close=Close
+# Warning shown above the list of programs that use a question the admin tried to archive.
+adminQuestionsList.programs.cannotArchive=This question cannot be archived since there are still programs using it. Please remove all usages from the below programs before attempting to archive.
+# Text preceding a list of programs that use a question.
+adminQuestionsList.programs.used=This question is used in:
+# Text preceding a list of programs whose draft adds a question.
+adminQuestionsList.programs.added=This question is added to:
+# Text preceding a list of programs whose draft removes a question.
+adminQuestionsList.programs.removed=This question is removed from:
+# Note shown below the list of programs that use a question.
+adminQuestionsList.programs.refreshNote=Note: This list does not automatically refresh. If edits are made to a program in a separate tab, they won''t be reflected until the page has been refreshed.
+# Question asked before a draft of a question is discarded.
+adminQuestionsList.discard.confirm=Are you sure you want to discard this draft?
+# Button that confirms discarding a draft of a question.
+adminQuestionsList.discard.button=Discard
+# Button that shows which programs use a question.
+adminQuestionsList.card.seeList=See list
+# Label preceding the administrative identifier of a question.
+adminQuestionsList.card.adminId=Admin ID:
+# Label preceding the note admins wrote about a question.
+adminQuestionsList.card.adminNote=Admin note:
+# Text preceding the date a question was last edited.
+adminQuestionsList.card.editedOn=Edited on
+# Shown when a question has been translated into all supported languages.
+adminQuestionsList.card.translationComplete=Translation complete
+# Shown when a question is missing translations.
+adminQuestionsList.card.translationIncomplete=Translation incomplete
+# Button that opens the form for editing a question.
+adminQuestionsList.card.edit=Edit
+# Screen reader label of the button that opens a menu of actions for a question.
+adminQuestionsList.card.moreActions=More actions
+# Menu item that opens the translations of a question.
+adminQuestionsList.card.manageTranslations=Manage translations
+# Menu item that discards the draft of a question.
+adminQuestionsList.card.discardDraft=Discard Draft
+# Menu item that archives a question.
+adminQuestionsList.card.archive=Archive
+# Menu item that restores an archived question.
+adminQuestionsList.card.restore=Restore archived
+
+#------------------------------------------------------------------------------#
+#  ADMIN QUESTION FORM - text for creating and editing questions               #
+#------------------------------------------------------------------------------#
+
+# Note at the top of the question form. {0} is a red asterisk.
+adminQuestionForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
+# Heading above the fields applicants can see.
+adminQuestionForm.applicantSection.heading=Visible to applicants
+# Explanation shown when a question belongs to an enumerator, a question that asks applicants to list entities such as household members.
+adminQuestionForm.repeated.description=By selecting an enumerator, you are creating a repeated question - a question that is asked for each repeated entity enumerated by the applicant.
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part before "$this".
+adminQuestionForm.repeated.reference.beforeThis=Please reference the applicant-defined repeated entity name to give the applicant context on which repeated entity they are answering the question for by using
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "$this" and "question's text".
+adminQuestionForm.repeated.reference.beforeQuestionText=in the
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the first field.
+adminQuestionForm.repeated.reference.questionText=question''s text
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "question's text" and "help text."
+adminQuestionForm.repeated.reference.beforeHelpText=and optionally the
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the second field.
+adminQuestionForm.repeated.reference.helpText=help text.
+# Text before the examples "$this.parent" and "$this.parent.parent".
+adminQuestionForm.repeated.parents.beforeExamples=To reference the repeated entities containing this one, use
+# Text after the examples "$this.parent" and "$this.parent.parent".
+adminQuestionForm.repeated.parents.afterExamples=, etc.
+# Label of the field for the question applicants are asked.
+adminQuestionForm.questionText=Question text displayed to the applicant
+# Label of the field for text that helps applicants answer the question.
+adminQuestionForm.helpText=Question help text displayed to the applicant
+# Label of the field for uploading an image shown with the question.
+adminQuestionForm.image.upload=Image upload
+# Text before the name of the image already uploaded for the question.
+adminQuestionForm.image.existing.beforeFileName=A file is currently uploaded for this question:
+# Text after the name of the image already uploaded for the question.
+adminQuestionForm.image.existing.afterFileName=. Selecting a new file will replace it.
+# Hint for the image upload field. {0} is a number of megabytes.
+adminQuestionForm.image.maxSize=The maximum size for image upload is {0}MB.
+# Button that deletes the image uploaded for the question.
+adminQuestionForm.image.delete=Delete image
+# Heading above the fields applicants cannot see.
+adminQuestionForm.adminSection.heading=Visible to administrators only
+# Label of the field for the unique name of a new question.
+adminQuestionForm.adminId.new=Administrative identifier. This value can''t be changed later
+# Hint for the field for the unique name of a new question.
+adminQuestionForm.adminId.hint=This will be used to identify questions in the API and CSV export. It will be formatted so that white spaces are replaced with underscores, uppercase letters are converted to lowercase and all non-alphabetic characters are stripped.
+# Text preceding a preview of how the unique name of the question appears in the API.
+adminQuestionForm.adminId.apiPreview=Visible in the API as:
+# Label of the unique name of an existing question.
+adminQuestionForm.adminId.existing=Administrative identifier. This value can''t be changed
+# Label of the field for a note about the question that only admins see.
+adminQuestionForm.adminNote=Question note for administrative use only
+# Label of the selector for the enumerator the question belongs to.
+adminQuestionForm.enumerator=Question enumerator
+# Label of the field for the URL that provides the locations of a map question.
+adminQuestionForm.geoJson.url=GeoJSON Endpoint URL
+# Hint for the field for the URL that provides the locations of a map question.
+adminQuestionForm.geoJson.hint=URL must be entered in order to configure question settings below.
+# Heading above the settings of the question.
+adminQuestionForm.settings.heading=Question settings
+# Heading above the setting that makes the question a universal question.
+adminQuestionForm.universal.heading=Universal question
+# Explanation of universal questions.
+adminQuestionForm.universal.description=Universal questions will be recommended as a standardized type of question to be added to all programs.
+# Label of the toggle that makes the question a universal question.
+adminQuestionForm.universal.toggle=Set as a universal question
+# Heading above settings that mark the question as asking for information about the applicant, such as their name or email.
+adminQuestionForm.primaryApplicantInfo.heading=Primary applicant information
+# Shown when the primary applicant information settings are unavailable.
+adminQuestionForm.primaryApplicantInfo.notUniversal=You cannot make this question a Primary applicant information question because the question is not a Universal question.
+# Heading above the settings that control whether answers are in the demographic export.
+adminQuestionForm.demographic.heading=Demographic data privacy settings
+# Explanation of the demographic export settings.
+adminQuestionForm.demographic.description=The setting below only controls what is exported in the demographic export. Answers are always exported via the API.
+# Option that leaves answers out of the demographic export.
+adminQuestionForm.demographic.exclude=Don''t include in demographic export
+# Option that includes answers in the demographic export.
+adminQuestionForm.demographic.include=Include in demographic export
+# Option that includes answers in the demographic export in a form that hides their original value.
+adminQuestionForm.demographic.obfuscate=Obfuscate and include in demographic export
+# Text before the documentation link below the demographic export settings.
+adminQuestionForm.demographic.learnMore.beforeLink=Learn more about each of the demographic data export settings in the
+# Visible text of the documentation link below the demographic export settings.
+adminQuestionForm.demographic.learnMore.linkText=documentation
+# Text after the documentation link below the demographic export settings.
+adminQuestionForm.demographic.learnMore.afterLink=.
+# Heading above the settings that control whether applicants see the question.
+adminQuestionForm.displayMode.heading=Display Mode
+# Explanation of the display mode settings.
+adminQuestionForm.displayMode.description=This controls whether or not the question is visible to Applicants.
+# Option that shows the question to applicants.
+adminQuestionForm.displayMode.visible=Visible - Shown to Applicants
+# Option that hides the question from applicants.
+adminQuestionForm.displayMode.hidden=Hidden - Not shown to Applicants
+# Button that leaves the question form or closes a dialog without saving.
+adminQuestionForm.cancel=Cancel
+# Button that creates the question.
+adminQuestionForm.create=Create
+# Button that saves changes to the question.
+adminQuestionForm.update=Update
+# Question asked before a question stops being a universal question.
+adminQuestionForm.removeUniversal.heading=Are you sure you want to remove this question from the universal questions set?
+# Explains what happens when a question stops being a universal question. {0} is the type of question, such as "Text".
+adminQuestionForm.removeUniversal.description=This question will no longer be set as a recommended {0} question.
+# Button that confirms a question should stop being a universal question.
+adminQuestionForm.removeUniversal.confirm=Remove from universal questions
+# Screen reader label of the button that closes a dialog.
+adminQuestionForm.close=Close
+# Label of the field for the unique name of an answer option.
+adminQuestionForm.option.adminId=Admin ID
+# Label of the field for the text of an answer option.
+adminQuestionForm.option.text=Option Text
+# Text before a "see how it works" link. Markdown is a format for styling text.
+adminQuestionForm.option.markdown=Some markdown is supported,
+# Label of the field for the number of points an answer option is worth.
+adminQuestionForm.option.score=Score
+# Screen reader label of the button that moves an answer option up in the list.
+adminQuestionForm.option.moveUp=move up
+# Screen reader label of the button that deletes an answer option.
+adminQuestionForm.option.delete=delete
+# Screen reader label of the button that moves an answer option down in the list.
+adminQuestionForm.option.moveDown=move down
+# Button that adds an answer option to the question.
+adminQuestionForm.option.add=Add answer option
+# Label of the setting that rejects post office box addresses.
+adminQuestionForm.address.disallowPoBox=Disallow post office boxes
+# Label of the field for the fewest options applicants must select.
+adminQuestionForm.checkbox.minChoices=Minimum number of choices required
+# Label of the field for the most options applicants can select.
+adminQuestionForm.checkbox.maxChoices=Maximum number of choices allowed
+# Heading above the settings that limit which dates applicants can enter.
+adminQuestionForm.date.heading=Validation parameters
+# Explanation of the settings that limit which dates applicants can enter.
+adminQuestionForm.date.description=Set the parameters for allowable values for this date question below.
+# Label of the selector for the earliest date applicants can enter.
+adminQuestionForm.date.start=Start date
+# Option that sets no limit on the earliest date.
+adminQuestionForm.date.anyPast=Any past date
+# Label of the selector for the latest date applicants can enter.
+adminQuestionForm.date.end=End date
+# Option that sets no limit on the latest date.
+adminQuestionForm.date.anyFuture=Any future date
+# Option that limits dates to the day the applicant applies.
+adminQuestionForm.date.applicationDate=Current date of application
+# Option that limits dates to one the admin enters.
+adminQuestionForm.date.custom=Custom date
+# Label of the field for what applicants are asked to list, such as household members.
+adminQuestionForm.enumerator.entityType=Repeated entity type (What are we enumerating?)
+# Label of the field for the most files applicants can upload.
+adminQuestionForm.fileUpload.maxFiles=Maximum number of file uploads
+# Label of the field for the fewest characters an answer can have.
+adminQuestionForm.text.minLength=Minimum length
+# Label of the field for the most characters an answer can have.
+adminQuestionForm.text.maxLength=Maximum length
+# Label of the field for the smallest number applicants can enter.
+adminQuestionForm.number.min=Minimum value
+# Label of the field for the largest number applicants can enter.
+adminQuestionForm.number.max=Maximum value
+# Explanation of which phone numbers a phone question accepts.
+adminQuestionForm.phone.description=This supports only US and CA phone numbers. If you need other international numbers, please use a Text question.
+# Label above the answer options a yes/no question can show.
+adminQuestionForm.yesNo.selectOptions=Select answer options
+# Label preceding the unique name of an answer option.
+adminQuestionForm.yesNo.adminId=Admin ID:
+# Label preceding the text of an answer option.
+adminQuestionForm.yesNo.optionText=Option text:
+
+#------------------------------------------------------------------------------#
+#  ADMIN QUESTION TRANSLATIONS                                                 #
+#------------------------------------------------------------------------------#
+
+# Screen reader label of the links that switch which language is being translated.
+adminQuestionTranslations.languageNav.ariaLabel=Translation language
+# Heading above the question text that can be translated.
+adminQuestionTranslations.details.heading=Applicant-visible question details
+# Link to edit the original English text of the question.
+adminQuestionTranslations.details.editDefault=(edit default)
+# Shown instead of answer options for yes/no questions, which are already translated.
+adminQuestionTranslations.yesNoNote=Yes/No question options are pre-translated.
+# Heading above the answer options that can be translated.
+adminQuestionTranslations.answerOptions.heading=Answer options
+# Heading above the map question settings that can be translated.
+adminQuestionTranslations.settings.heading=Settings
+# Text before the "see how it works" link. Markdown is a format for styling text.
+adminQuestionTranslations.markdown.beforeLink=Markdown is supported,
+# Visible text of the link to an explanation of markdown.
+adminQuestionTranslations.markdown.linkText=see how it works
+# Label above the original English text of a field being translated.
+adminQuestionTranslations.englishText=English text:
 
 #---------------------------------------------------------------------#
 # MULTI OPTION QUESTION ADMIN EDIT - text specific when creating/editing a multi option question. #
@@ -1581,6 +1838,110 @@ adminSchemaViewer.selectVersion=ຮູບແບບຂອງ OpenApi
 adminSchemaViewer.yamlError=ບໍ່ສາມາດສ້າງ OpenAPI ເວີຊັນ ‘{0}’ ສຳລັບໂປຣແກຣມ ‘{1}’ ໃນຂັ້ນຕອນ ‘{2}’ ໄດ້
 
 #------------------------------------------------------------------------------#
+#  ADMIN API KEYS                                                              #
+#------------------------------------------------------------------------------#
+
+# Button on the API keys list page that opens the form for creating an API key.
+adminApiKeys.index.newKey=New API key
+# Screen reader label for the links that filter the API keys list by active, retired, or expired.
+adminApiKeys.index.statusNav.ariaLabel=API key status
+# Message shown when the API keys list is empty. {0} is the lowercase status being viewed, such as "active".
+adminApiKeys.index.noKeysFound=No {0} API keys found.
+# The ID of an API key. {0} is the ID.
+adminApiKeys.card.id=ID: {0}
+# The IP subnets allowed to use an API key. {0} is a comma-separated list of subnets.
+adminApiKeys.card.allowedSubnets=Allowed subnets: {0}
+# When an API key expires. {0} is a date.
+adminApiKeys.card.expiresOn=Expires on: {0}
+# When an API key was created. {0} is a date.
+adminApiKeys.card.created=Created {0}
+# Who created an API key. {0} identifies the admin who created it.
+adminApiKeys.card.createdBy=Created by {0}
+# The IP address that last used an API key. {0} is an IP address, or "N/A" if the key has not been used.
+adminApiKeys.card.lastUsedBy=Last used by {0}
+# How many times an API key has been used. {0} is a number.
+adminApiKeys.card.callCount=Call count: {0}
+# When an API key was retired. {0} is a date.
+adminApiKeys.card.retired=Retired {0}
+# Column header for the name of a program an API key can access.
+adminApiKeys.card.programName=Program name
+# Column header for the URL-friendly identifier of a program an API key can access.
+adminApiKeys.card.programSlug=Program slug
+# Column header for the type of access an API key has to a program.
+adminApiKeys.card.permission=Permission
+# Button that permanently disables an API key.
+adminApiKeys.card.retireKey=Retire key
+# Message shown instead of the new API key form when there are no published programs.
+adminApiKeys.new.noPrograms=You must create and publish a program before creating an API Key.
+# Heading for the name section of the new API key form.
+adminApiKeys.new.name.heading=Name
+# Description of the name section of the new API key form.
+adminApiKeys.new.name.description=A human-readable name for identifying this API key in the UI.
+# Label for the name field on the new API key form.
+adminApiKeys.new.name.label=API key name
+# Heading for the expiration section of the new API key form.
+adminApiKeys.new.expiration.heading=Expiration date
+# Description of the expiration section of the new API key form.
+adminApiKeys.new.expiration.description=Specify a date when this API key will no longer be valid. The expiration date may be edited after the API key is created. It is strongly recommended to allow API keys to expire and create new ones to ensure that if a key has been stolen, malicious users will eventually lose access. For highly sensitive data, expiring keys once a week or once a month is recommended. Once a year is acceptable in most situations.
+# Label for the expiration date field on the new API key form.
+adminApiKeys.new.expiration.label=Expiration date
+# Heading for the allowed IP addresses section of the new API key form.
+adminApiKeys.new.subnet.heading=Allowed IP addresses
+# Description of the allowed IP addresses section as text before the CIDR notation link.
+adminApiKeys.new.subnet.description.beforeLink=Specify one or more comma-separated subnets using
+# Visible text of the link to an explanation of CIDR notation, a format for writing IP address ranges.
+adminApiKeys.new.subnet.description.linkText=CIDR notation
+# Description of the allowed IP addresses section as text after the CIDR notation link.
+adminApiKeys.new.subnet.description.afterLink=that is allowed to call the API. The subnet may not be edited after the API key is created. A single IP address can be specified with a mask of /32. For example, "8.8.8.8/32" allows only the IP 8.8.8.8 to use the API key. All IP addresses can be allowed, but this is strongly discouraged for security reasons because it would allow any computer connected to the internet to use the key if they obtain it. All IP addresses can be allowed with a value of 0.0.0.0/0, though this is not recommended.
+# Label for the allowed subnets field on the new API key form.
+adminApiKeys.new.subnet.label=API key subnet
+# Heading for the allowed programs section of the new API key form.
+adminApiKeys.new.programs.heading=Allowed programs
+# Description of the allowed programs section of the new API key form.
+adminApiKeys.new.programs.description=Select the programs this key grants read access to.
+# Error shown when the new API key form is submitted with no programs selected.
+adminApiKeys.new.programs.error=Error: You must select at least one program.
+# Button that submits the new API key form.
+adminApiKeys.new.save=Save
+# Heading on the page that shows the credentials of a newly created API key.
+adminApiKeys.credentials.heading=Credentials
+# Warning that the credentials of a newly created API key are only shown once.
+adminApiKeys.credentials.copyWarning=Please copy your API credentials and store them somewhere secure. This is your only opportunity to copy the secret from CiviForm, if you refresh the page or navigate away you will not be able to recover the secret value and will need to create a new key instead.
+# Explanation of the credential formats as text before the API documentation link.
+adminApiKeys.credentials.usage.beforeLink=The API credentials are available as both a single token (the "API Secret Token") or a username/password combination, depending on the needs of your API client. See the
+# Visible text of the API documentation link on the credentials page.
+adminApiKeys.credentials.usage.linkText=API documentation
+# Explanation of the credential formats as text after the API documentation link.
+adminApiKeys.credentials.usage.afterLink=for details.
+# Label preceding the secret token of a newly created API key.
+adminApiKeys.credentials.secretToken=API secret token:
+# Label preceding the username of a newly created API key.
+adminApiKeys.credentials.username=API username:
+# Label preceding the password of a newly created API key.
+adminApiKeys.credentials.password=API password:
+
+#------------------------------------------------------------------------------#
+#  ADMIN SETTINGS                                                              #
+#------------------------------------------------------------------------------#
+
+# Heading of the admin settings page.
+adminSettings.heading=Settings
+# Screen reader label for the side navigation that links to each section of the admin settings page.
+adminSettings.sectionsNav.ariaLabel=Settings sections
+# Button that saves the admin settings form.
+adminSettings.saveChanges=Save changes
+# Error shown when the admin settings form could not be saved because of invalid values.
+adminSettings.saveError=That update didn''t look quite right. Please fix the errors in the form and try saving again.
+# Placeholder shown in a setting field that has no value.
+adminSettings.emptyPlaceholder=empty
+# Option that turns a setting on.
+adminSettings.true=True
+# Option that turns a setting off.
+adminSettings.false=False
+# Note shown under a setting that cannot be edited.
+adminSettings.readOnly=Read-only
+
+#------------------------------------------------------------------------------#
 #  DEV TOOLS - text for the developer tools page                               #
 #------------------------------------------------------------------------------#
 # The text on the button to go to the home page from the dev tools page.
@@ -1653,3 +2014,82 @@ devtools.debug.title=Debug Tools
 devtools.debug.description=Debugging aids
 # Button text to log blank lines to the server console.
 devtools.debug.logBlankLines=Log blank lines to console
+
+#------------------------------------------------------------------------------#
+#  DEV ADDRESS CHECKER - text for the developer address tools page             #
+#------------------------------------------------------------------------------#
+
+# Link from the address tools page back to the dev tools page.
+devtools.addressChecker.back=Back to dev tools
+# Heading for the summary of the current address settings.
+devtools.addressChecker.settings.heading=Current Address Settings
+# Label preceding whether address correction is enabled.
+devtools.addressChecker.settings.correction=Address Correction:
+# Label preceding whether address validation is enabled.
+devtools.addressChecker.settings.validation=Address Validation:
+# Shown when an address setting is turned on.
+devtools.addressChecker.settings.enabled=Enabled
+# Shown when an address setting is turned off.
+devtools.addressChecker.settings.disabled=Disabled
+# Heading for the list of URLs used to look up address candidates.
+devtools.addressChecker.settings.findCandidatesUrls=Find Address Candidates Url(s)
+# Heading for the list of URLs used to validate service areas.
+devtools.addressChecker.settings.serviceAreaUrls=Service Area Validation Url(s)
+# Heading and submit button of the form that looks up corrections for an address.
+devtools.addressChecker.correctAddress=Correct Address
+# Heading and submit button of the form that checks whether a location is in a service area.
+devtools.addressChecker.checkServiceArea=Check Service Area
+# Button that clears a form on the address tools page.
+devtools.addressChecker.reset=Reset
+# Tooltip on the asterisk that marks a required field.
+devtools.addressChecker.required=required
+# Text preceding the list of reasons an address tool is unavailable.
+devtools.addressChecker.likelyReasons=Likely reasons:
+# Reason an address tool is unavailable. {0} is the name of a server setting.
+devtools.addressChecker.noEndpoints={0} has no endpoints
+# Reason an address tool is unavailable. {0} is the name of a server setting.
+devtools.addressChecker.notEnabled={0} is not enabled
+# Label for the latitude of a location.
+devtools.addressChecker.latitude=Latitude/Y
+# Label for the longitude of a location.
+devtools.addressChecker.longitude=Longitude/X
+# Label for the field for the well-known ID, a number identifying the coordinate system of a location.
+devtools.addressChecker.wellKnownId=Well Known ID
+# Label for the selector of the service area to check.
+devtools.addressChecker.validation=Validation
+# Hint explaining how the options in the service area selector are written.
+devtools.addressChecker.validation.hint=Format: label (attribute=id)
+# Screen reader label for the address correction form.
+devtools.addressChecker.correction.form.ariaLabel=Find Correction Results
+# Label for the first address line.
+devtools.addressChecker.correction.address1=Address 1
+# Label for the second address line.
+devtools.addressChecker.correction.address2=Address 2
+# Label for the city of an address.
+devtools.addressChecker.correction.city=City
+# Label for the state of an address.
+devtools.addressChecker.correction.state=State
+# Label for the zip code of an address.
+devtools.addressChecker.correction.zip=Zip Code
+# Heading of the alert shown when the address correction form is unavailable.
+devtools.addressChecker.correction.unavailable=Cannot show address correction tool
+# Heading for the results of an address correction lookup.
+devtools.addressChecker.correction.results.heading=Address Correction Results
+# Message shown when an address correction lookup has no results.
+devtools.addressChecker.correction.results.none=No results found
+# Row header for the well-known ID of an address correction result.
+devtools.addressChecker.correction.results.wellKnownId=WellKnownId
+# Row header for how closely an address correction result matches the address entered.
+devtools.addressChecker.correction.results.score=Score
+# Screen reader label for the service area form.
+devtools.addressChecker.serviceArea.form.ariaLabel=Search Service Area
+# Heading of the alert shown when the service area form is unavailable.
+devtools.addressChecker.serviceArea.unavailable=Cannot show service area validation tool
+# Heading preceding the result of a service area check.
+devtools.addressChecker.serviceArea.results.heading=Validation Result:
+# Heading for the table of service area results.
+devtools.addressChecker.serviceArea.results.details=Result Details
+# Column header for the ID of a service area.
+devtools.addressChecker.serviceArea.results.id=ServiceAreaId
+# Column header for whether a location is in a service area. This is a status, not a US state.
+devtools.addressChecker.serviceArea.results.state=State
