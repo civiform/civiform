@@ -13,27 +13,31 @@
     >
       <use href="/assets/Images/uswds/sprite.svg#arrow_back"></use>
     </svg>
-    Back to dev tools
+    [[#{devtools.addressChecker.back}]]
   </a>
 
   <section class="bg-base-lightest padding-3 margin-top-2 margin-bottom-5">
-    <h2 class="margin-0">Current Address Settings</h2>
+    <h2
+      class="margin-0"
+      th:text="#{devtools.addressChecker.settings.heading}"
+    ></h2>
     <p class="margin-top-2 margin-bottom-1">
-      <strong>Address Correction:</strong>
+      <strong th:text="#{devtools.addressChecker.settings.correction}"></strong>
       <span
-        th:text="${model.addressCorrectionEnabled} ? 'Enabled' : 'Disabled'"
+        th:text="${model.addressCorrectionEnabled} ? #{devtools.addressChecker.settings.enabled} : #{devtools.addressChecker.settings.disabled}"
       ></span>
     </p>
     <p class="margin-0">
-      <strong>Address Validation:</strong>
+      <strong th:text="#{devtools.addressChecker.settings.validation}"></strong>
       <span
-        th:text="${model.addressValidationEnabled} ? 'Enabled' : 'Disabled'"
+        th:text="${model.addressValidationEnabled} ? #{devtools.addressChecker.settings.enabled} : #{devtools.addressChecker.settings.disabled}"
       ></span>
     </p>
     <th:block th:if="${model.findAddressCandidatesUrls.present}">
-      <h3 class="margin-top-2 margin-bottom-05">
-        Find Address Candidates Url(s)
-      </h3>
+      <h3
+        class="margin-top-2 margin-bottom-05"
+        th:text="#{devtools.addressChecker.settings.findCandidatesUrls}"
+      ></h3>
       <div
         th:each="url : ${model.findAddressCandidatesUrls.get()}"
         th:text="${url}"
@@ -41,9 +45,10 @@
       ></div>
     </th:block>
     <th:block th:if="${model.addressServiceAreaValidationUrls.present}">
-      <h3 class="margin-top-2 margin-bottom-05">
-        Service Area Validation Url(s)
-      </h3>
+      <h3
+        class="margin-top-2 margin-bottom-05"
+        th:text="#{devtools.addressChecker.settings.serviceAreaUrls}"
+      ></h3>
       <div
         th:each="url : ${model.addressServiceAreaValidationUrls.get()}"
         th:text="${url}"
@@ -56,14 +61,17 @@
     <!-- Address Correction -->
     <div class="tablet:grid-col-6">
       <th:block th:if="${model.showCorrectAddressForm()}">
-        <h2 class="margin-top-0">Correct Address</h2>
+        <h2
+          class="margin-top-0"
+          th:text="#{devtools.addressChecker.correctAddress}"
+        ></h2>
         <form
           method="post"
           th:action="${model.correctAddressActionUrl}"
           th:attr="hx-post=${model.correctAddressActionUrl}"
           hx-target="#correctAddressDebugOutput"
           hx-swap="innerHTML"
-          aria-label="Find Correction Results"
+          th:aria-label="#{devtools.addressChecker.correction.form.ariaLabel}"
         >
           <input
             type="hidden"
@@ -71,7 +79,11 @@
             th:value="${templateGlobals.csrfToken()}"
           />
           <div class="usa-form-group">
-            <label class="usa-label" for="address1">Address 1</label>
+            <label
+              class="usa-label"
+              for="address1"
+              th:text="#{devtools.addressChecker.correction.address1}"
+            ></label>
             <input
               class="usa-input"
               id="address1"
@@ -81,7 +93,11 @@
             />
           </div>
           <div class="usa-form-group">
-            <label class="usa-label" for="address2">Address 2</label>
+            <label
+              class="usa-label"
+              for="address2"
+              th:text="#{devtools.addressChecker.correction.address2}"
+            ></label>
             <input
               class="usa-input"
               id="address2"
@@ -91,7 +107,11 @@
             />
           </div>
           <div class="usa-form-group">
-            <label class="usa-label" for="city">City</label>
+            <label
+              class="usa-label"
+              for="city"
+              th:text="#{devtools.addressChecker.correction.city}"
+            ></label>
             <input
               class="usa-input"
               id="city"
@@ -101,7 +121,11 @@
             />
           </div>
           <div class="usa-form-group">
-            <label class="usa-label" for="state">State</label>
+            <label
+              class="usa-label"
+              for="state"
+              th:text="#{devtools.addressChecker.correction.state}"
+            ></label>
             <input
               class="usa-input"
               id="state"
@@ -111,7 +135,11 @@
             />
           </div>
           <div class="usa-form-group">
-            <label class="usa-label" for="zip">Zip Code</label>
+            <label
+              class="usa-label"
+              for="zip"
+              th:text="#{devtools.addressChecker.correction.zip}"
+            ></label>
             <input
               class="usa-input"
               id="zip"
@@ -122,12 +150,18 @@
           </div>
           <ul class="usa-button-group margin-top-4">
             <li class="usa-button-group__item">
-              <button class="usa-button" type="submit">Correct Address</button>
+              <button
+                class="usa-button"
+                type="submit"
+                th:text="#{devtools.addressChecker.correctAddress}"
+              ></button>
             </li>
             <li class="usa-button-group__item">
-              <button class="usa-button usa-button--outline" type="reset">
-                Reset
-              </button>
+              <button
+                class="usa-button usa-button--outline"
+                type="reset"
+                th:text="#{devtools.addressChecker.reset}"
+              ></button>
             </li>
           </ul>
         </form>
@@ -138,13 +172,21 @@
         role="alert"
       >
         <div class="usa-alert__body">
-          <h2 class="usa-alert__heading">
-            Cannot show address correction tool
-          </h2>
-          <p class="usa-alert__text">Likely reasons:</p>
+          <h2
+            class="usa-alert__heading"
+            th:text="#{devtools.addressChecker.correction.unavailable}"
+          ></h2>
+          <p
+            class="usa-alert__text"
+            th:text="#{devtools.addressChecker.likelyReasons}"
+          ></p>
           <ul class="usa-list">
-            <li>ESRI_FIND_ADDRESS_CANDIDATES_URLS has no endpoints</li>
-            <li>ESRI_ADDRESS_CORRECTION_ENABLED is not enabled</li>
+            <li
+              th:text="#{devtools.addressChecker.noEndpoints('ESRI_FIND_ADDRESS_CANDIDATES_URLS')}"
+            ></li>
+            <li
+              th:text="#{devtools.addressChecker.notEnabled('ESRI_ADDRESS_CORRECTION_ENABLED')}"
+            ></li>
           </ul>
         </div>
       </div>
@@ -154,14 +196,17 @@
     <!-- Service Area Validation -->
     <div class="tablet:grid-col-6">
       <th:block th:if="${model.showCheckServiceAreaForm()}">
-        <h2 class="margin-top-0">Check Service Area</h2>
+        <h2
+          class="margin-top-0"
+          th:text="#{devtools.addressChecker.checkServiceArea}"
+        ></h2>
         <form
           method="post"
           th:action="${model.checkServiceAreaActionUrl}"
           th:attr="hx-post=${model.checkServiceAreaActionUrl}"
           hx-target="#checkServiceAreaDebugOutput"
           hx-swap="innerHTML"
-          aria-label="Search Service Area"
+          th:aria-label="#{devtools.addressChecker.serviceArea.form.ariaLabel}"
         >
           <input
             type="hidden"
@@ -170,8 +215,10 @@
           />
           <div class="usa-form-group">
             <label class="usa-label" for="latitude">
-              Latitude/Y
-              <abbr title="required" class="usa-hint usa-hint--required"
+              [[#{devtools.addressChecker.latitude}]]
+              <abbr
+                th:title="#{devtools.addressChecker.required}"
+                class="usa-hint usa-hint--required"
                 >*</abbr
               >
             </label>
@@ -185,8 +232,10 @@
           </div>
           <div class="usa-form-group">
             <label class="usa-label" for="longitude">
-              Longitude/X
-              <abbr title="required" class="usa-hint usa-hint--required"
+              [[#{devtools.addressChecker.longitude}]]
+              <abbr
+                th:title="#{devtools.addressChecker.required}"
+                class="usa-hint usa-hint--required"
                 >*</abbr
               >
             </label>
@@ -200,8 +249,10 @@
           </div>
           <div class="usa-form-group">
             <label class="usa-label" for="wellKnownId">
-              Well Known ID
-              <abbr title="required" class="usa-hint usa-hint--required"
+              [[#{devtools.addressChecker.wellKnownId}]]
+              <abbr
+                th:title="#{devtools.addressChecker.required}"
+                class="usa-hint usa-hint--required"
                 >*</abbr
               >
             </label>
@@ -215,14 +266,18 @@
           </div>
           <div class="usa-form-group">
             <label class="usa-label" for="validationOption">
-              Validation
-              <abbr title="required" class="usa-hint usa-hint--required"
+              [[#{devtools.addressChecker.validation}]]
+              <abbr
+                th:title="#{devtools.addressChecker.required}"
+                class="usa-hint usa-hint--required"
                 >*</abbr
               >
             </label>
-            <div class="usa-hint" id="validationOption-hint">
-              Format: label (attribute=id)
-            </div>
+            <div
+              class="usa-hint"
+              id="validationOption-hint"
+              th:text="#{devtools.addressChecker.validation.hint}"
+            ></div>
             <select
               class="usa-select"
               id="validationOption"
@@ -239,14 +294,18 @@
           </div>
           <ul class="usa-button-group margin-top-4">
             <li class="usa-button-group__item">
-              <button class="usa-button" type="submit">
-                Check Service Area
-              </button>
+              <button
+                class="usa-button"
+                type="submit"
+                th:text="#{devtools.addressChecker.checkServiceArea}"
+              ></button>
             </li>
             <li class="usa-button-group__item">
-              <button class="usa-button usa-button--outline" type="reset">
-                Reset
-              </button>
+              <button
+                class="usa-button usa-button--outline"
+                type="reset"
+                th:text="#{devtools.addressChecker.reset}"
+              ></button>
             </li>
           </ul>
         </form>
@@ -257,13 +316,21 @@
         role="alert"
       >
         <div class="usa-alert__body">
-          <h2 class="usa-alert__heading">
-            Cannot show service area validation tool
-          </h2>
-          <p class="usa-alert__text">Likely reasons:</p>
+          <h2
+            class="usa-alert__heading"
+            th:text="#{devtools.addressChecker.serviceArea.unavailable}"
+          ></h2>
+          <p
+            class="usa-alert__text"
+            th:text="#{devtools.addressChecker.likelyReasons}"
+          ></p>
           <ul class="usa-list">
-            <li>ESRI_ADDRESS_SERVICE_AREA_VALIDATION_URLS has no endpoints</li>
-            <li>ESRI_ADDRESS_SERVICE_AREA_VALIDATION_ENABLED is not enabled</li>
+            <li
+              th:text="#{devtools.addressChecker.noEndpoints('ESRI_ADDRESS_SERVICE_AREA_VALIDATION_URLS')}"
+            ></li>
+            <li
+              th:text="#{devtools.addressChecker.notEnabled('ESRI_ADDRESS_SERVICE_AREA_VALIDATION_ENABLED')}"
+            ></li>
           </ul>
         </div>
       </div>

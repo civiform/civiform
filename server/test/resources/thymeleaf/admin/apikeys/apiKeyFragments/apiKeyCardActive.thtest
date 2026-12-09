@@ -1,5 +1,18 @@
 %NAME apiKeyCard - active key shows the retire form and its program grants
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminApiKeys.card.id=ID: {0}
+adminApiKeys.card.allowedSubnets=Allowed subnets: {0}
+adminApiKeys.card.expiresOn=Expires on: {0}
+adminApiKeys.card.created=Created {0}
+adminApiKeys.card.createdBy=Created by {0}
+adminApiKeys.card.lastUsedBy=Last used by {0}
+adminApiKeys.card.callCount=Call count: {0}
+adminApiKeys.card.retired=Retired {0}
+adminApiKeys.card.programName=Program name
+adminApiKeys.card.programSlug=Program slug
+adminApiKeys.card.permission=Permission
+adminApiKeys.card.retireKey=Retire key
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
 apiKey = @views.admin.apikeys.ApiKeyIndexPageViewModel$ApiKey@builder() \

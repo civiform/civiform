@@ -19,39 +19,43 @@
 
   <div class="display-flex flex-justify flex-wrap">
     <div>
-      <p class="margin-0 cf-bt-api-key-id" th:text="|ID: ${apiKey.keyId}|"></p>
+      <p
+        class="margin-0 cf-bt-api-key-id"
+        th:text="#{adminApiKeys.card.id(${apiKey.keyId})}"
+      ></p>
       <p
         class="margin-0 text-base-dark font-sans-xs"
-        th:text="|Allowed subnets: ${apiKey.subnets}|"
+        th:text="#{adminApiKeys.card.allowedSubnets(${apiKey.subnets})}"
       ></p>
       <p
         class="margin-0 text-base-dark font-sans-xs cf-bt-date"
-        th:text="|Expires on: ${apiKey.expirationDate}|"
+        th:text="#{adminApiKeys.card.expiresOn(${apiKey.expirationDate})}"
       ></p>
     </div>
     <div class="font-sans-3xs">
       <p
         class="margin-0 cf-bt-date"
-        th:text="|Created ${apiKey.createdDate}|"
+        th:text="#{adminApiKeys.card.created(${apiKey.createdDate})}"
       ></p>
       <p
         class="margin-0 cf-bt-api-key-created-by"
-        th:text="|Created by ${apiKey.createdBy}|"
+        th:text="#{adminApiKeys.card.createdBy(${apiKey.createdBy})}"
       ></p>
       <p
         class="margin-0"
         th:id="|${apiKey.nameSlug}-last-call-ip|"
-        th:text="|Last used by ${apiKey.lastCallIp}|"
+        th:text="#{adminApiKeys.card.lastUsedBy(${apiKey.lastCallIp})}"
       ></p>
+      <!--/* Passed as a string so MessageFormat does not add digit grouping. */-->
       <p
         class="margin-0"
         th:id="|${apiKey.nameSlug}-call-count|"
-        th:text="|Call count: ${apiKey.callCount}|"
+        th:text="#{adminApiKeys.card.callCount(${#strings.toString(apiKey.callCount)})}"
       ></p>
       <p
         class="margin-0"
         th:if="${apiKey.retired}"
-        th:text="|Retired ${apiKey.retiredDate}|"
+        th:text="#{adminApiKeys.card.retired(${apiKey.retiredDate})}"
       ></p>
     </div>
   </div>
@@ -63,13 +67,21 @@
       <table class="width-full text-left">
         <thead>
           <tr>
-            <th scope="col" class="padding-y-05 padding-right-2">
-              Program name
-            </th>
-            <th scope="col" class="padding-y-05 padding-right-2">
-              Program slug
-            </th>
-            <th scope="col" class="padding-y-05">Permission</th>
+            <th
+              scope="col"
+              class="padding-y-05 padding-right-2"
+              th:text="#{adminApiKeys.card.programName}"
+            ></th>
+            <th
+              scope="col"
+              class="padding-y-05 padding-right-2"
+              th:text="#{adminApiKeys.card.programSlug}"
+            ></th>
+            <th
+              scope="col"
+              class="padding-y-05"
+              th:text="#{adminApiKeys.card.permission}"
+            ></th>
           </tr>
         </thead>
         <tbody>
@@ -110,7 +122,7 @@
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-05')}"
         ></svg>
-        <span>Retire key</span>
+        <span th:text="#{adminApiKeys.card.retireKey}"></span>
       </button>
     </form>
   </div>
