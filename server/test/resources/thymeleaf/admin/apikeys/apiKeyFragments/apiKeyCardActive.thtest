@@ -85,10 +85,7 @@ apiKey = @views.admin.apikeys.ApiKeyIndexPageViewModel$ApiKey@builder() \
       class="retire-key-form"
     >
       <input hidden value="token" name="csrfToken" />
-      <button
-        type="submit"
-        class="usa-button usa-button--outline display-flex flex-align-center margin-right-0"
-      >
+      <button type="submit" class="usa-button usa-button--outline">
         <svg>iconDelete(usa-icon margin-right-05)</svg>
         <span>Retire key</span>
       </button>

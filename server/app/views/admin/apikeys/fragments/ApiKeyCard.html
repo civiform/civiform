@@ -115,15 +115,12 @@
         th:value="${templateGlobals.csrfToken()}"
         name="csrfToken"
       />
-      <button
-        type="submit"
-        class="usa-button usa-button--outline display-flex flex-align-center margin-right-0"
-      >
+      <cf:button type="submit" variant="outline">
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-05')}"
         ></svg>
         <span th:text="#{adminApiKeys.card.retireKey}"></span>
-      </button>
+      </cf:button>
     </form>
   </div>
 </div>

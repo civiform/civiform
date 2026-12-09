@@ -44,11 +44,11 @@
 // The rules above force every button to the primary color, which hides
 // usa-button--secondary. The dev tools clear-database button opts back into
 // the secondary color.
-.usa-button.usa-button--secondary.cf-dev-tools-clear-button {
+.usa-button.usa-button--secondary[data-dev-tools-clear-button] {
   background-color: color('secondary');
 }
 
-.usa-button.usa-button--secondary.cf-dev-tools-clear-button:hover {
+.usa-button.usa-button--secondary[data-dev-tools-clear-button]:hover {
   background-color: color('secondary-dark');
 }
 

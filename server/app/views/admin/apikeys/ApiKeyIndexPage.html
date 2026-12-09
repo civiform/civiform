@@ -8,17 +8,16 @@
       <h1 class="margin-0" th:text="${model.title}"></h1>
       <!--/* data-redirect-to is picked up by main.ts, as
              BaseHtmlView.asRedirectElement intended. */-->
-      <button
+      <cf:button
         id="new-api-key-button"
         type="button"
-        class="usa-button display-flex flex-align-center margin-right-0"
         th:data-redirect-to="${model.newKeyUrl}"
       >
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconPlus('usa-icon margin-right-05')}"
         ></svg>
         <span th:text="#{adminApiKeys.index.newKey}"></span>
-      </button>
+      </cf:button>
     </div>
 
     <!--/* Status filters, styled the same as the API docs / schema tabs.

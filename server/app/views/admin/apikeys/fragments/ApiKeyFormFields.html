@@ -1,45 +1,33 @@
 <!--/*
   Form fields for the new API key page.
 
-  These are not the shared admin/shared/LegacyFieldWithLabel fragments because
-  those render neither an input type nor the field errors a rejected form
-  carries, both of which this page needs.
+  inputField wraps cf:input so the page passes one positional call per field.
+
+  programCheckbox stays a raw checkbox: each program posts its own
+  grant-program-read[slug] field, and cf:checkbox renders a group that shares
+  one name.
 */-->
 
 <!--/*
   id: the form key, used as both the input id and name, as in the legacy view.
   errorMessage: null when the field has no error, already prefixed "Error: ".
 */-->
-<div
+<th:block
   th:fragment="inputField(id, label, type, value, errorMessage)"
-  th:with="hasError=${errorMessage != null}"
-  class="usa-form-group"
-  th:classappend="${hasError} ? 'usa-form-group--error'"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:cf="https://civiform.us/thymeleaf/cf"
 >
-  <label
-    th:for="${id}"
-    class="usa-label"
-    th:classappend="${hasError} ? 'usa-label--error'"
-    th:text="${label}"
-  ></label>
-  <span
-    th:if="${hasError}"
-    th:id="|${id}-errors|"
-    class="usa-error-message"
-    th:text="${errorMessage}"
-  ></span>
-  <!--/* The a11y attributes only appear when the field has an error. */-->
-  <input
-    th:type="${type}"
-    th:value="${value}"
-    th:attr="aria-describedby=${hasError} ? |${id}-errors|, aria-invalid=${hasError} ? 'true'"
-    maxlength="10000"
+  <cf:input
     th:id="${id}"
     th:name="${id}"
-    class="usa-input"
-    th:classappend="${hasError} ? 'usa-input--error'"
+    th:label="${label}"
+    th:type="${type}"
+    th:value="${value}"
+    th:is-valid="${errorMessage == null}"
+    th:validation-message="${errorMessage}"
+    maxlength="10000"
   />
-</div>
+</th:block>
 
 <!--/*@thymesVar id="program" type="views.admin.apikeys.ApiKeyNewOnePageViewModel.ProgramCheckbox"*/-->
 <div th:fragment="programCheckbox(program)" class="usa-checkbox">

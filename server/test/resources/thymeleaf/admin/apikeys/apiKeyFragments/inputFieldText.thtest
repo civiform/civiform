@@ -3,16 +3,17 @@
 %INPUT
 <div th:replace="~{admin/apikeys/fragments/ApiKeyFormFields :: inputField('keyName', 'API key name', 'text', 'my key', null)}"></div>
 # ----------------------------------------------------------------------
-# No error means no a11y attributes and no error message.
+# No error means no a11y attributes and a hidden, empty error message.
 %OUTPUT
 <div class="usa-form-group">
-  <label for="keyName" class="usa-label">API key name</label>
+  <label class="usa-label" for="keyName">API key name</label>
+  <span id="error-message-keyName" class="usa-error-message" role="alert" hidden="hidden"></span>
   <input
     type="text"
-    value="my key"
-    maxlength="10000"
+    class="usa-input"
     id="keyName"
     name="keyName"
-    class="usa-input"
+    value="my key"
+    maxlength="10000"
   />
 </div>

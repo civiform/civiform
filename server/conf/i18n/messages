@@ -2658,8 +2658,6 @@ devtools.addressChecker.correctAddress=Correct Address
 devtools.addressChecker.checkServiceArea=Check Service Area
 # Button that clears a form on the address tools page.
 devtools.addressChecker.reset=Reset
-# Tooltip on the asterisk that marks a required field.
-devtools.addressChecker.required=required
 # Text preceding the list of reasons an address tool is unavailable.
 devtools.addressChecker.likelyReasons=Likely reasons:
 # Reason an address tool is unavailable. {0} is the name of a server setting.

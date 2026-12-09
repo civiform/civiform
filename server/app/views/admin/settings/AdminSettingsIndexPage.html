@@ -26,12 +26,13 @@
               </li>
             </ul>
           </nav>
-          <button
-            type="submit"
-            class="usa-button margin-top-4"
-            form="settings-update-form"
-            th:text="#{adminSettings.saveChanges}"
-          ></button>
+          <div class="margin-top-4">
+            <cf:button
+              type="submit"
+              form="settings-update-form"
+              th:text="#{adminSettings.saveChanges}"
+            ></cf:button>
+          </div>
         </div>
       </div>
       <form

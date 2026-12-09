@@ -3,20 +3,19 @@
 %INPUT
 <div th:replace="~{admin/apikeys/fragments/ApiKeyFormFields :: inputField('expiration', 'Expiration date', 'date', '', 'Error: Expiration cannot be blank.')}"></div>
 # ----------------------------------------------------------------------
-# An error adds the a11y attributes ahead of maxlength, the USWDS error
-# modifiers, and the error message between the label and the input.
+# An error adds the form-group error modifier, the visible error message, and
+# the a11y attributes pointing at it. A blank value omits the attribute.
 %OUTPUT
 <div class="usa-form-group usa-form-group--error">
-  <label for="expiration" class="usa-label usa-label--error">Expiration date</label>
-  <span id="expiration-errors" class="usa-error-message">Error: Expiration cannot be blank.</span>
+  <label class="usa-label" for="expiration">Expiration date</label>
+  <span id="error-message-expiration" class="usa-error-message" role="alert">Error: Expiration cannot be blank.</span>
   <input
     type="date"
-    value=""
-    aria-describedby="expiration-errors"
-    aria-invalid="true"
-    maxlength="10000"
+    class="usa-input"
     id="expiration"
     name="expiration"
-    class="usa-input usa-input--error"
+    aria-describedby="error-message-expiration"
+    aria-invalid="true"
+    maxlength="10000"
   />
 </div>

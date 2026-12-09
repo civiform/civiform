@@ -37,9 +37,9 @@
                   name="csrfToken"
                   th:value="${templateGlobals.csrfToken()}"
                 />
-                <button class="usa-button width-full" type="submit">
+                <cf:button type="submit">
                   [[#{devtools.seed.programs}]]
-                </button>
+                </cf:button>
               </form>
             </li>
             <li class="usa-button-group__item margin-x-0">
@@ -49,9 +49,9 @@
                   name="csrfToken"
                   th:value="${templateGlobals.csrfToken()}"
                 />
-                <button class="usa-button width-full" type="submit">
+                <cf:button type="submit">
                   [[#{devtools.seed.questions}]]
-                </button>
+                </cf:button>
               </form>
             </li>
             <li class="usa-button-group__item margin-x-0">
@@ -61,12 +61,13 @@
                   name="csrfToken"
                   th:value="${templateGlobals.csrfToken()}"
                 />
-                <button
-                  class="usa-button usa-button--secondary width-full cf-dev-tools-clear-button"
+                <cf:button
                   type="submit"
+                  variant="secondary"
+                  data-dev-tools-clear-button="true"
                 >
                   [[#{devtools.seed.clear}]]
-                </button>
+                </cf:button>
               </form>
             </li>
           </ul>
@@ -88,25 +89,22 @@
               name="csrfToken"
               th:value="${templateGlobals.csrfToken()}"
             />
-            <label class="usa-label" for="durable-job-select"
-              >[[#{devtools.jobs.select}]]</label
-            >
-            <select
+            <cf:select
               id="durable-job-select"
               name="durableJobSelect"
-              class="usa-select maxw-none"
+              th:label="#{devtools.jobs.select}"
             >
               <option
                 th:each="option : ${model.durableJobOptions}"
                 th:value="${option}"
                 th:text="${option}"
               ></option>
-            </select>
+            </cf:select>
             <ul class="usa-button-group flex-column margin-top-2">
               <li class="usa-button-group__item margin-x-0">
-                <button class="usa-button width-full" type="submit">
+                <cf:button type="submit">
                   [[#{devtools.jobs.run}]]
-                </button>
+                </cf:button>
               </li>
             </ul>
           </form>
@@ -130,9 +128,9 @@
                   name="csrfToken"
                   th:value="${templateGlobals.csrfToken()}"
                 />
-                <button class="usa-button width-full" type="submit">
+                <cf:button type="submit">
                   💵 [[#{devtools.cache.clear}]]
-                </button>
+                </cf:button>
               </form>
             </li>
           </ul>

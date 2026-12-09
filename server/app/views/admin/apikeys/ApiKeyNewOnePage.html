@@ -63,12 +63,13 @@
         ></div>
       </th:block>
 
-      <button
-        type="submit"
-        class="usa-button margin-top-3"
-        id="apikey-submit-button"
-        th:text="#{adminApiKeys.new.save}"
-      ></button>
+      <div class="margin-top-3">
+        <cf:button
+          type="submit"
+          id="apikey-submit-button"
+          th:text="#{adminApiKeys.new.save}"
+        ></cf:button>
+      </div>
     </form>
   </div>
 </th:block>

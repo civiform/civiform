@@ -72,35 +72,24 @@
     </table>
 
     <th:block th:if="${model.serviceAreaValidationEnabled()}">
-      <div class="usa-form-group">
-        <label
-          class="usa-label"
-          th:for="|validationOption-${stat.index}|"
-          th:text="#{devtools.addressChecker.validation}"
-        ></label>
-        <div
-          class="usa-hint"
-          th:id="|validationOption-${stat.index}-hint|"
-          th:text="#{devtools.addressChecker.validation.hint}"
-        ></div>
-        <select
-          class="usa-select"
-          th:id="|validationOption-${stat.index}|"
-          name="validationOption"
-          th:aria-describedby="|validationOption-${stat.index}-hint|"
-        >
-          <option
-            th:each="entry : ${model.serviceAreaValidationOptions().entrySet()}"
-            th:value="${entry.key}"
-            th:text="${entry.value.label + ' (' + entry.value.attribute + '=' + entry.value.id + ')'}"
-          ></option>
-        </select>
+      <cf:select
+        th:id="|validationOption-${stat.index}|"
+        name="validationOption"
+        th:label="#{devtools.addressChecker.validation}"
+        th:help-text="#{devtools.addressChecker.validation.hint}"
+      >
+        <option
+          th:each="entry : ${model.serviceAreaValidationOptions().entrySet()}"
+          th:value="${entry.key}"
+          th:text="${entry.value.label + ' (' + entry.value.attribute + '=' + entry.value.id + ')'}"
+        ></option>
+      </cf:select>
+      <div class="margin-top-2">
+        <cf:button
+          type="submit"
+          th:text="#{devtools.addressChecker.checkServiceArea}"
+        ></cf:button>
       </div>
-      <button
-        class="usa-button margin-top-2"
-        type="submit"
-        th:text="#{devtools.addressChecker.checkServiceArea}"
-      ></button>
     </th:block>
   </form>
 </div>

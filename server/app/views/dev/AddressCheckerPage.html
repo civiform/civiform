@@ -78,90 +78,44 @@
             name="csrfToken"
             th:value="${templateGlobals.csrfToken()}"
           />
-          <div class="usa-form-group">
-            <label
-              class="usa-label"
-              for="address1"
-              th:text="#{devtools.addressChecker.correction.address1}"
-            ></label>
-            <input
-              class="usa-input"
-              id="address1"
-              name="address1"
-              type="text"
-              autocomplete="address-line1"
-            />
-          </div>
-          <div class="usa-form-group">
-            <label
-              class="usa-label"
-              for="address2"
-              th:text="#{devtools.addressChecker.correction.address2}"
-            ></label>
-            <input
-              class="usa-input"
-              id="address2"
-              name="address2"
-              type="text"
-              autocomplete="address-line2"
-            />
-          </div>
-          <div class="usa-form-group">
-            <label
-              class="usa-label"
-              for="city"
-              th:text="#{devtools.addressChecker.correction.city}"
-            ></label>
-            <input
-              class="usa-input"
-              id="city"
-              name="city"
-              type="text"
-              autocomplete="address-level2"
-            />
-          </div>
-          <div class="usa-form-group">
-            <label
-              class="usa-label"
-              for="state"
-              th:text="#{devtools.addressChecker.correction.state}"
-            ></label>
-            <input
-              class="usa-input"
-              id="state"
-              name="state"
-              type="text"
-              autocomplete="address-level1"
-            />
-          </div>
-          <div class="usa-form-group">
-            <label
-              class="usa-label"
-              for="zip"
-              th:text="#{devtools.addressChecker.correction.zip}"
-            ></label>
-            <input
-              class="usa-input"
-              id="zip"
-              name="zip"
-              type="text"
-              autocomplete="postal-code"
-            />
-          </div>
+          <cf:input
+            id="address1"
+            name="address1"
+            th:label="#{devtools.addressChecker.correction.address1}"
+          />
+          <cf:input
+            id="address2"
+            name="address2"
+            th:label="#{devtools.addressChecker.correction.address2}"
+          />
+          <cf:input
+            id="city"
+            name="city"
+            th:label="#{devtools.addressChecker.correction.city}"
+          />
+          <cf:input
+            id="state"
+            name="state"
+            th:label="#{devtools.addressChecker.correction.state}"
+          />
+          <cf:input
+            id="zip"
+            name="zip"
+            th:label="#{devtools.addressChecker.correction.zip}"
+          />
           <ul class="usa-button-group margin-top-4">
             <li class="usa-button-group__item">
-              <button
-                class="usa-button"
+              <cf:button
                 type="submit"
                 th:text="#{devtools.addressChecker.correctAddress}"
-              ></button>
+              ></cf:button>
             </li>
             <li class="usa-button-group__item">
-              <button
-                class="usa-button usa-button--outline"
+              <cf:button
                 type="reset"
+                variant="outline"
                 th:text="#{devtools.addressChecker.reset}"
-              ></button>
+              ></cf:button>
             </li>
           </ul>
         </form>
@@ -213,99 +167,51 @@
             name="csrfToken"
             th:value="${templateGlobals.csrfToken()}"
           />
-          <div class="usa-form-group">
-            <label class="usa-label" for="latitude">
-              [[#{devtools.addressChecker.latitude}]]
-              <abbr
-                th:title="#{devtools.addressChecker.required}"
-                class="usa-hint usa-hint--required"
-                >*</abbr
-              >
-            </label>
-            <input
-              class="usa-input"
-              id="latitude"
-              name="latitude"
-              type="text"
-              required
-            />
-          </div>
-          <div class="usa-form-group">
-            <label class="usa-label" for="longitude">
-              [[#{devtools.addressChecker.longitude}]]
-              <abbr
-                th:title="#{devtools.addressChecker.required}"
-                class="usa-hint usa-hint--required"
-                >*</abbr
-              >
-            </label>
-            <input
-              class="usa-input"
-              id="longitude"
-              name="longitude"
-              type="text"
-              required
-            />
-          </div>
-          <div class="usa-form-group">
-            <label class="usa-label" for="wellKnownId">
-              [[#{devtools.addressChecker.wellKnownId}]]
-              <abbr
-                th:title="#{devtools.addressChecker.required}"
-                class="usa-hint usa-hint--required"
-                >*</abbr
-              >
-            </label>
-            <input
-              class="usa-input"
-              id="wellKnownId"
-              name="wellKnownId"
-              type="number"
-              required
-            />
-          </div>
-          <div class="usa-form-group">
-            <label class="usa-label" for="validationOption">
-              [[#{devtools.addressChecker.validation}]]
-              <abbr
-                th:title="#{devtools.addressChecker.required}"
-                class="usa-hint usa-hint--required"
-                >*</abbr
-              >
-            </label>
-            <div
-              class="usa-hint"
-              id="validationOption-hint"
-              th:text="#{devtools.addressChecker.validation.hint}"
-            ></div>
-            <select
-              class="usa-select"
-              id="validationOption"
-              name="validationOption"
-              aria-describedby="validationOption-hint"
-              required
-            >
-              <option
-                th:each="entry : ${model.serviceAreaValidationConfigMap.entrySet()}"
-                th:value="${entry.key}"
-                th:text="${entry.value.label + ' (' + entry.value.attribute + '=' + entry.value.id + ')'}"
-              ></option>
-            </select>
-          </div>
+          <cf:input
+            id="latitude"
+            name="latitude"
+            th:label="#{devtools.addressChecker.latitude}"
+            required="true"
+          />
+          <cf:input
+            id="longitude"
+            name="longitude"
+            th:label="#{devtools.addressChecker.longitude}"
+            required="true"
+          />
+          <cf:input
+            id="wellKnownId"
+            name="wellKnownId"
+            th:label="#{devtools.addressChecker.wellKnownId}"
+            type="number"
+            required="true"
+          />
+          <cf:select
+            id="validationOption"
+            name="validationOption"
+            th:label="#{devtools.addressChecker.validation}"
+            th:help-text="#{devtools.addressChecker.validation.hint}"
+            required="true"
+          >
+            <option
+              th:each="entry : ${model.serviceAreaValidationConfigMap.entrySet()}"
+              th:value="${entry.key}"
+              th:text="${entry.value.label + ' (' + entry.value.attribute + '=' + entry.value.id + ')'}"
+            ></option>
+          </cf:select>
           <ul class="usa-button-group margin-top-4">
             <li class="usa-button-group__item">
-              <button
-                class="usa-button"
+              <cf:button
                 type="submit"
                 th:text="#{devtools.addressChecker.checkServiceArea}"
-              ></button>
+              ></cf:button>
             </li>
             <li class="usa-button-group__item">
-              <button
-                class="usa-button usa-button--outline"
+              <cf:button
                 type="reset"
+                variant="outline"
                 th:text="#{devtools.addressChecker.reset}"
-              ></button>
+              ></cf:button>
             </li>
           </ul>
         </form>
