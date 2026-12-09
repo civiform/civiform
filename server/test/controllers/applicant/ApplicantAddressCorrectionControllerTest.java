@@ -34,7 +34,6 @@ import services.applicant.ApplicantService;
 import services.applicant.question.Scalar;
 import services.cloud.ApplicantStorageClient;
 import services.monitoring.MonitoringMetricCounters;
-import services.program.ProgramService;
 import services.settings.SettingsManifest;
 import support.ProgramBuilder;
 import views.applicant.addresscorrection.AddressCorrectionBlockView;
@@ -76,7 +75,6 @@ public final class ApplicantAddressCorrectionControllerTest extends WithMockedPr
             instanceOf(Config.class),
             settingsManifest,
             instanceOf(AddressSuggestionJsonSerializer.class),
-            instanceOf(ProgramService.class),
             instanceOf(VersionRepository.class),
             instanceOf(ProgramSlugHandler.class),
             instanceOf(ApplicantRoutes.class),

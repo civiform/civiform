@@ -27,7 +27,6 @@ import repository.VersionRepository;
 import services.LocalizedStrings;
 import services.applicant.ApplicantService;
 import services.monitoring.MonitoringMetricCounters;
-import services.program.ProgramService;
 import services.settings.SettingsManifest;
 import support.ProgramBuilder;
 import views.applicant.ineligible.ApplicantIneligibleView;
@@ -59,7 +58,6 @@ public final class ApplicantProgramIneligibleControllerTest extends WithMockedPr
             instanceOf(ApplicantIneligibleView.class),
             instanceOf(ProfileUtils.class),
             settingsManifest,
-            instanceOf(ProgramService.class),
             instanceOf(VersionRepository.class),
             instanceOf(ProgramSlugHandler.class),
             instanceOf(MonitoringMetricCounters.class));

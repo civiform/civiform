@@ -62,7 +62,6 @@ import services.cloud.ApplicantStorageClient;
 import services.geo.AddressLocation;
 import services.geo.AddressSuggestion;
 import services.monitoring.MonitoringMetricCounters;
-import services.program.ProgramService;
 import services.question.QuestionAnswerer;
 import services.question.types.FileUploadQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
@@ -112,7 +111,6 @@ public final class ApplicantProgramBlocksControllerTest extends WithMockedProfil
             instanceOf(Config.class),
             settingsManifest,
             addressSuggestionJsonSerializer,
-            instanceOf(ProgramService.class),
             instanceOf(VersionRepository.class),
             instanceOf(ProgramSlugHandler.class),
             instanceOf(ApplicantRoutes.class),
