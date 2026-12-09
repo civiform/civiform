@@ -9,6 +9,7 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.OptionalLong;
+import java.util.stream.IntStream;
 import junitparams.JUnitParamsRunner;
 import models.ApplicantModel;
 import org.junit.Before;
@@ -273,12 +274,6 @@ public final class FileUploadQuestionTest extends ResetPostgres {
     assertThat(fileUploadQuestion.canUploadFile()).isFalse();
   }
 
-  private static ImmutableList<String> fileKeys(int count) {
-    return java.util.stream.IntStream.rangeClosed(1, count)
-        .mapToObj(i -> "filekey" + i)
-        .collect(ImmutableList.toImmutableList());
-  }
-
   @Test
   public void getUniqueName_nullName_throws() {
     assertThrows(
@@ -367,5 +362,11 @@ public final class FileUploadQuestionTest extends ResetPostgres {
             FileUploadQuestion.getUniqueName(
                 ".gitignore", ImmutableList.of(".gitignore", ".gitignore-2")))
         .isEqualTo(".gitignore-3");
+  }
+
+  private static ImmutableList<String> fileKeys(int count) {
+    return IntStream.rangeClosed(1, count)
+        .mapToObj(i -> "filekey" + i)
+        .collect(ImmutableList.toImmutableList());
   }
 }
