@@ -11,6 +11,7 @@ import com.google.common.collect.ImmutableList;
 import com.nimbusds.jwt.JWT;
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.PlainJWT;
+import io.ebean.DB;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -773,5 +774,24 @@ public final class AccountRepositoryTest extends ResetPostgres {
     accountUpdateTest.setEmailAddress("test@test.com");
     accountUpdateTest.save();
     return accountUpdateTest;
+  }
+
+  @Test
+  public void getOrCreateApplicant_readsApplicantsCommittedAfterAccountWasLoaded() {
+    AccountModel account = new AccountModel().setAuthorityId(AUTHORITY_ID);
+    account.insert();
+
+    // Load the account's applicants while it has none, as a rolled back attempt would have.
+    AccountModel staleAccount = repo.lookupAccount(account.id).orElseThrow();
+    assertThat(staleAccount.getApplicants()).isEmpty();
+
+    ApplicantModel existingApplicant = new ApplicantModel().setAccount(account);
+    existingApplicant.save();
+
+    ApplicantModel applicant = repo.getOrCreateApplicant(staleAccount);
+
+    assertThat(applicant.id).isEqualTo(existingApplicant.id);
+    assertThat(DB.find(ApplicantModel.class).where().eq("account.id", account.id).findCount())
+        .isEqualTo(1);
   }
 }
