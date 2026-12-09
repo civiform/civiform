@@ -304,6 +304,10 @@ public final class VersionRepository {
       active.setLifecycleStage(LifecycleStage.OBSOLETE);
       draft.setLifecycleStage(LifecycleStage.ACTIVE);
 
+      // Use *WithoutCache here because draft's lifecycleStage was just set to ACTIVE in memory
+      // before draft.save() flushes tombstoned removals and before transaction.commit(). Calling
+      // getProgramsForVersion/getQuestionsForVersion here would poison the caches with stale or
+      // uncommitted data.
       Preconditions.checkState(
           !getProgramsForVersionWithoutCache(draft).isEmpty()
               || !getQuestionsForVersionWithoutCache(draft).isEmpty(),
@@ -697,14 +701,14 @@ public final class VersionRepository {
     return getProgramsForVersionWithoutCache(version);
   }
 
-  private static boolean isCacheableVersion(VersionModel version) {
-    return version.getLifecycleStage() == LifecycleStage.ACTIVE
-        || version.getLifecycleStage() == LifecycleStage.OBSOLETE;
-  }
-
   /** Returns the programs for a version if the version is present. */
   public ImmutableList<ProgramModel> getProgramsForVersion(Optional<VersionModel> version) {
     return version.isPresent() ? getProgramsForVersion(version.get()) : ImmutableList.of();
+  }
+
+  private static boolean isCacheableVersion(VersionModel version) {
+    return version.getLifecycleStage() == LifecycleStage.ACTIVE
+        || version.getLifecycleStage() == LifecycleStage.OBSOLETE;
   }
 
   /** Returns the programs for a version without using the cache. */

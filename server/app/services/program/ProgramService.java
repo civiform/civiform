@@ -34,6 +34,7 @@ import models.ApplicationModel;
 import models.ApplicationStep;
 import models.CategoryModel;
 import models.DisplayMode;
+import models.LifecycleStage;
 import models.ProgramModel;
 import models.ProgramNotificationPreference;
 import models.VersionModel;
@@ -426,13 +427,11 @@ public final class ProgramService {
    * definition from the cache.
    */
   private CompletionStage<ProgramDefinition> syncProgramAssociations(ProgramModel program) {
-    VersionModel activeVersion = versionRepository.getActiveVersion();
     VersionModel maxVersionForProgram =
         programRepository.getVersionsForProgram(program).stream()
             .max(Comparator.comparingLong(p -> p.id))
             .orElseThrow();
-    // If the max version is greater than the active version, it is a draft
-    if (maxVersionForProgram.id > activeVersion.id) {
+    if (maxVersionForProgram.getLifecycleStage() == LifecycleStage.DRAFT) {
       // This method makes multiple calls to get questions for the active and
       // draft versions, so we should only call it if we're syncing program
       // associations for a draft program (which means we're in the admin flow).
