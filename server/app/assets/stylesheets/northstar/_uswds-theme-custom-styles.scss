@@ -922,6 +922,13 @@ main {
   }
 }
 
+/* Applicant File Upload Improvements: the Remove file button in the uploaded file list. The list
+   is inside a USWDS form, and USWDS gives every .usa-button in a form a top margin, which pushed
+   this button below its file name. */
+.usa-form .usa-button.cf-file-list-remove-button {
+  margin-top: 0;
+}
+
 /* Applicant File Upload Improvements: disable nav and file actions while any upload is in flight */
 .cf-file-upload-in-progress {
   .cf-disable-when-uploading {

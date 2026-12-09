@@ -1005,6 +1005,22 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
         expect(box, 'the Remove file button should be visible').not.toBeNull()
         expect(box?.height ?? 0).toBeGreaterThanOrEqual(44)
       }
+
+      // Each file name sits level with its button, not above it.
+      const rows = page
+        .getByRole('list', {name: 'Uploaded files'})
+        .locator('li')
+      for (const row of await rows.all()) {
+        const nameBox = await row.locator('span').first().boundingBox()
+        const buttonBox = await row.getByRole('button').boundingBox()
+        expect(nameBox).not.toBeNull()
+        expect(buttonBox).not.toBeNull()
+        const middle = (box: {y: number; height: number} | null) =>
+          (box?.y ?? 0) + (box?.height ?? 0) / 2
+        expect(
+          Math.abs(middle(nameBox) - middle(buttonBox)),
+        ).toBeLessThanOrEqual(2)
+      }
     })
 
     test('remove button has correct aria-label', async ({
