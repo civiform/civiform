@@ -2319,8 +2319,8 @@ adminProgramImport.saved.importAnother=Import another program
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
-# Caption for the table showing submissions by program
-caption.submissionsByProgram=Mga isinumite ayon sa programa (lahat ng programa)
+# Caption for the table showing submissions by program. CiviForm admins see every program; program admins see only the programs they administer.
+caption.submissionsByProgram.v2=Submissions by program
 # Column header for program name
 content.program=Programa
 # Column header for number of submissions
@@ -2335,8 +2335,8 @@ content.timeToCompleteP75=Oras upang kumpletuhin (p75)
 content.timeToCompleteP99=Oras upang kumpletuhin (p99)
 # Text on button to download CSV file
 button.downloadCsv=I-download ang CSV
-# Caption for the table showing submissions by month
-caption.submissionsByMonth=Mga isinumite ayon sa buwan (lahat ng programa)
+# Caption for the table showing submissions by month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
+caption.submissionsByMonth.v2=Submissions by month
 # Column header for month
 content.month=Buwan
 # Heading above the numbered notes that explain the time to complete columns in a reporting table
