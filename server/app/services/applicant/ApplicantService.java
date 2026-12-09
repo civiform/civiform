@@ -658,45 +658,17 @@ public final class ApplicantService {
       boolean answerOptionScoringEnabled) {
     boolean enumeratorImprovementsEnabled =
         settingsManifest.getEnumeratorImprovementsEnabled(request);
-    try {
-      ProgramDefinition pd = programService.getShallowProgramDefinition(programId);
-      if (submitterProfile.isTrustedIntermediary()) {
-        return getReadOnlyApplicantProgramService(
-                applicantId, programId, enumeratorImprovementsEnabled)
-            .thenCompose(
-                ro ->
-                    validateApplicationForSubmission(ro, programId)
-                        .thenComposeAsync(
-                            v -> submitterProfile.getAccount(),
-                            classLoaderExecutionContext.current())
-                        .thenComposeAsync(
-                            tiAccount -> {
-                              EligibilityDetermination eligibilityDetermination =
-                                  calculateEligibilityDetermination(pd, ro);
-                              Optional<ApplicationScores> scores =
-                                  calculateScores(pd, ro, answerOptionScoringEnabled);
-                              return submitApplication(
-                                  applicantId,
-                                  programId,
-                                  // /* tiSubmitterEmail= */
-                                  // If the TI is submitting for themselves, don't set the
-                                  // tiSubmitterEmail. See #5325 for more.
-                                  tiAccount.ownedApplicantIds().contains(applicantId)
-                                      ? Optional.empty()
-                                      : Optional.of(tiAccount.getEmailAddress()),
-                                  eligibilityDetermination,
-                                  scores);
-                            },
-                            classLoaderExecutionContext.current()));
-      }
-
+    if (submitterProfile.isTrustedIntermediary()) {
       return getReadOnlyApplicantProgramService(
               applicantId, programId, enumeratorImprovementsEnabled)
           .thenCompose(
               ro ->
-                  validateApplicationForSubmission(ro, programId)
-                      .thenCompose(
-                          v -> {
+                  validateApplicationForSubmission(ro)
+                      .thenComposeAsync(
+                          v -> submitterProfile.getAccount(), classLoaderExecutionContext.current())
+                      .thenComposeAsync(
+                          tiAccount -> {
+                            ProgramDefinition pd = ro.getProgramDefinition();
                             EligibilityDetermination eligibilityDetermination =
                                 calculateEligibilityDetermination(pd, ro);
                             Optional<ApplicationScores> scores =
@@ -704,13 +676,36 @@ public final class ApplicantService {
                             return submitApplication(
                                 applicantId,
                                 programId,
-                                /* tiSubmitterEmail= */ Optional.empty(),
+                                // /* tiSubmitterEmail= */
+                                // If the TI is submitting for themselves, don't set the
+                                // tiSubmitterEmail. See #5325 for more.
+                                tiAccount.ownedApplicantIds().contains(applicantId)
+                                    ? Optional.empty()
+                                    : Optional.of(tiAccount.getEmailAddress()),
                                 eligibilityDetermination,
                                 scores);
-                          }));
-    } catch (ProgramNotFoundException e) {
-      throw new RuntimeException("Could not find program.", e);
+                          },
+                          classLoaderExecutionContext.current()));
     }
+
+    return getReadOnlyApplicantProgramService(applicantId, programId, enumeratorImprovementsEnabled)
+        .thenCompose(
+            ro ->
+                validateApplicationForSubmission(ro)
+                    .thenCompose(
+                        v -> {
+                          ProgramDefinition pd = ro.getProgramDefinition();
+                          EligibilityDetermination eligibilityDetermination =
+                              calculateEligibilityDetermination(pd, ro);
+                          Optional<ApplicationScores> scores =
+                              calculateScores(pd, ro, answerOptionScoringEnabled);
+                          return submitApplication(
+                              applicantId,
+                              programId,
+                              /* tiSubmitterEmail= */ Optional.empty(),
+                              eligibilityDetermination,
+                              scores);
+                        }));
   }
 
   public EligibilityDetermination calculateEligibilityDetermination(
@@ -969,7 +964,7 @@ public final class ApplicantService {
    *     wrapped in a failed future with a user visible message for the issue.
    */
   private CompletableFuture<Void> validateApplicationForSubmission(
-      ReadOnlyApplicantProgramService roApplicantProgramService, long programId) {
+      ReadOnlyApplicantProgramService roApplicantProgramService) {
     // Check that all blocks have been answered.
     if (!roApplicantProgramService
         .getFirstBlockRequiringAction(/* includeStatic= */ false)
@@ -977,11 +972,7 @@ public final class ApplicantService {
       throw new ApplicationOutOfDateException();
     }
 
-    try {
-      if (!programService.getShallowProgramDefinition(programId).eligibilityIsGating()) {
-        return CompletableFuture.completedFuture(null);
-      }
-    } catch (ProgramNotFoundException e) {
+    if (!roApplicantProgramService.getProgramDefinition().eligibilityIsGating()) {
       return CompletableFuture.completedFuture(null);
     }
 
@@ -997,52 +988,48 @@ public final class ApplicantService {
    * the application.
    */
   private CompletionStage<Void> updateStoredFileAclsForSubmit(long applicantId, long programId) {
-    CompletableFuture<ProgramDefinition> programDefinitionCompletableFuture =
-        programService.getShallowProgramDefinitionAsync(programId).toCompletableFuture();
-
-    CompletableFuture<List<StoredFileModel>> storedFilesFuture =
-        // The enumerator improvements flag only changes block completion and validation checks.
-        // The stored file keys come from the answers to file upload questions, so the value
-        // doesn't matter.
-        getReadOnlyApplicantProgramService(
-                applicantId, programId, /* enumeratorImprovementsEnabled= */ false)
-            .thenApplyAsync(
-                applicantService -> applicantService.getStoredFileKeys(),
-                classLoaderExecutionContext.current())
-            .thenComposeAsync(
-                storedFileRepository::lookupFiles, classLoaderExecutionContext.current())
-            .toCompletableFuture();
-
-    return CompletableFuture.allOf(programDefinitionCompletableFuture, storedFilesFuture)
+    // The enumerator improvements flag only changes block completion and validation checks.
+    // The stored file keys come from the answers to file upload questions, so the value
+    // doesn't matter.
+    return getReadOnlyApplicantProgramService(
+            applicantId, programId, /* enumeratorImprovementsEnabled= */ false)
         .thenComposeAsync(
-            (ignoreVoid) -> {
-              List<StoredFileModel> storedFiles = storedFilesFuture.join();
-              ProgramDefinition programDefinition = programDefinitionCompletableFuture.join();
-              CompletableFuture<Void> future = CompletableFuture.completedFuture(null);
+            roApplicantProgramService ->
+                storedFileRepository
+                    .lookupFiles(roApplicantProgramService.getStoredFileKeys())
+                    .thenComposeAsync(
+                        storedFiles -> {
+                          ProgramDefinition programDefinition =
+                              roApplicantProgramService.getProgramDefinition();
+                          CompletableFuture<Void> future = CompletableFuture.completedFuture(null);
 
-              for (StoredFileModel file : storedFiles) {
-                // Only grant the program read access to files this applicant may read; a
-                // referenced key the applicant neither owns nor was granted must not
-                // delegate the file to the program's admins.
-                boolean applicantCanReadFile =
-                    ApplicantFileNameFormatter.isApplicantOwnedFileKey(file.getName(), applicantId)
-                        || file.getAcls().hasApplicantReadPermission(applicantId);
-                if (!applicantCanReadFile) {
-                  logger.warn(
-                      "Applicant {} referenced a stored file it is not authorized to read while"
-                          + " submitting program {}; skipping program ACL grant.",
-                      applicantId,
-                      programId);
-                  continue;
-                }
-                file.getAcls().addProgramToReaders(programDefinition);
-                future =
-                    CompletableFuture.allOf(
-                        future, storedFileRepository.update(file).toCompletableFuture());
-              }
+                          for (StoredFileModel file : storedFiles) {
+                            // Only grant the program read access to files this applicant may read;
+                            // a referenced key the applicant neither owns nor was granted must not
+                            // delegate the file to the program's admins.
+                            boolean applicantCanReadFile =
+                                ApplicantFileNameFormatter.isApplicantOwnedFileKey(
+                                        file.getName(), applicantId)
+                                    || file.getAcls().hasApplicantReadPermission(applicantId);
+                            if (!applicantCanReadFile) {
+                              logger.warn(
+                                  "Applicant {} referenced a stored file it is not authorized to"
+                                      + " read while submitting program {}; skipping program ACL"
+                                      + " grant.",
+                                  applicantId,
+                                  programId);
+                              continue;
+                            }
+                            file.getAcls().addProgramToReaders(programDefinition);
+                            future =
+                                CompletableFuture.allOf(
+                                    future,
+                                    storedFileRepository.update(file).toCompletableFuture());
+                          }
 
-              return future;
-            },
+                          return future;
+                        },
+                        classLoaderExecutionContext.current()),
             classLoaderExecutionContext.current());
   }
 

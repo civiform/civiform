@@ -31,7 +31,6 @@ import services.program.BlockDefinition;
 import services.program.ProgramBlockDefinitionNotFoundException;
 import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
-import services.program.ProgramService;
 import services.settings.SettingsManifest;
 import views.applicant.ineligible.ApplicantIneligibleView;
 
@@ -45,7 +44,6 @@ public final class ApplicantProgramIneligibleController extends CiviFormControll
   private final MessagesApi messagesApi;
   private final ApplicantIneligibleView applicantIneligibleView;
   private final SettingsManifest settingsManifest;
-  private final ProgramService programService;
   private final ProgramSlugHandler programSlugHandler;
   private final MonitoringMetricCounters metricCounters;
 
@@ -56,7 +54,6 @@ public final class ApplicantProgramIneligibleController extends CiviFormControll
       ApplicantIneligibleView applicantIneligibleView,
       ProfileUtils profileUtils,
       SettingsManifest settingsManifest,
-      ProgramService programService,
       VersionRepository versionRepository,
       ProgramSlugHandler programSlugHandler,
       MonitoringMetricCounters metricCounters) {
@@ -65,7 +62,6 @@ public final class ApplicantProgramIneligibleController extends CiviFormControll
     this.messagesApi = checkNotNull(messagesApi);
     this.applicantIneligibleView = checkNotNull(applicantIneligibleView);
     this.settingsManifest = checkNotNull(settingsManifest);
-    this.programService = checkNotNull(programService);
     this.programSlugHandler = checkNotNull(programSlugHandler);
     this.metricCounters = checkNotNull(metricCounters);
   }
@@ -147,19 +143,17 @@ public final class ApplicantProgramIneligibleController extends CiviFormControll
                                               .toCompletableFuture()
                                               .join();
 
-                                      ProgramDefinition programDefinition;
+                                      ProgramDefinition programDefinition =
+                                          roApplicantProgramService.getProgramDefinition();
                                       Optional<BlockDefinition> blockDefinition = Optional.empty();
                                       try {
-                                        programDefinition =
-                                            programService.getShallowProgramDefinition(programId);
                                         if (blockId.isPresent()) {
                                           blockDefinition =
                                               Optional.of(
                                                   programDefinition.getBlockDefinition(
                                                       blockId.get()));
                                         }
-                                      } catch (ProgramNotFoundException
-                                          | ProgramBlockDefinitionNotFoundException
+                                      } catch (ProgramBlockDefinitionNotFoundException
                                           | NoSuchElementException e) {
                                         return notFound();
                                       }

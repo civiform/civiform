@@ -144,6 +144,11 @@ public final class ProgramService {
     return programRepository.getSlug(programId);
   }
 
+  /** Get the slug of {@code programId} asynchronously. */
+  public CompletionStage<String> getSlugAsync(long programId) {
+    return programRepository.getSlugAsync(programId);
+  }
+
   /** Get the slugs for all programs excluding external programs. */
   public ImmutableSet<String> getAllNonExternalProgramSlugs() {
     return getAllNonExternalProgramNames().stream()

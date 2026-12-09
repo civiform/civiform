@@ -115,8 +115,8 @@ public final class ProgramDisabledAction extends Action.Simple {
       if (StringUtils.isNumeric(programParam)) {
         long programId = Long.parseLong(programParam);
         return programService
-            .getShallowProgramDefinitionAsync(programId)
-            .thenApply(program -> Optional.of(program.slug()))
+            .getSlugAsync(programId)
+            .thenApply(Optional::of)
             .exceptionally(e -> Optional.empty());
       }
 
@@ -133,8 +133,8 @@ public final class ProgramDisabledAction extends Action.Simple {
     try {
       Long programId = routeExtractor.getParamLongValue("programId");
       return programService
-          .getShallowProgramDefinitionAsync(programId)
-          .thenApply(program -> Optional.of(program.slug()))
+          .getSlugAsync(programId)
+          .thenApply(Optional::of)
           .exceptionally(e -> Optional.empty());
     } catch (RuntimeException e) {
       return CompletableFuture.completedStage(Optional.empty());

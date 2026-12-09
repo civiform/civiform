@@ -4,6 +4,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import static java.util.concurrent.CompletableFuture.supplyAsync;
 
 import com.google.common.base.Preconditions;
+import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -34,6 +35,7 @@ import models.ApplicationModel;
 import models.LifecycleStage;
 import models.ProgramModel;
 import models.VersionModel;
+import modules.MainModule;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import play.cache.NamedCache;
@@ -388,15 +390,48 @@ public final class ProgramRepository {
       return cachedProgram.get().slug();
     }
 
-    // Lookup the slug
+    // Lookup the slug (falling back to slugifying name when the nullable slug column is empty)
     Optional<SqlRow> maybeRow =
         database
-            .sqlQuery(String.format("SELECT slug FROM programs WHERE id = %d", programId))
+            .sqlQuery("SELECT slug, name FROM programs WHERE id = :id")
+            .setParameter("id", programId)
             .findOneOrEmpty();
 
     return maybeRow
-        .map(row -> row.getString("slug"))
+        .map(ProgramRepository::extractSlugFromRow)
         .orElseThrow(() -> new ProgramNotFoundException(programId));
+  }
+
+  /** Returns the slug of {@code programId} asynchronously. */
+  public CompletionStage<String> getSlugAsync(long programId) {
+    Optional<ProgramDefinition> cachedProgram = getFullProgramDefinitionFromCache(programId);
+    if (cachedProgram.isPresent()) {
+      return CompletableFuture.completedStage(cachedProgram.get().slug());
+    }
+
+    return supplyAsync(
+            () ->
+                database
+                    .sqlQuery("SELECT slug, name FROM programs WHERE id = :id")
+                    .setParameter("id", programId)
+                    .findOneOrEmpty(),
+            dbExecutionContext)
+        .thenCompose(
+            maybeRow ->
+                maybeRow
+                    .map(row -> CompletableFuture.completedStage(extractSlugFromRow(row)))
+                    .orElseGet(
+                        () ->
+                            CompletableFuture.failedStage(
+                                new ProgramNotFoundException(programId))));
+  }
+
+  private static String extractSlugFromRow(SqlRow row) {
+    String slug = row.getString("slug");
+    if (Strings.isNullOrEmpty(slug)) {
+      return MainModule.SLUGIFIER.slugify(row.getString("name"));
+    }
+    return slug;
   }
 
   /** Get the current active program with the provided slug. */

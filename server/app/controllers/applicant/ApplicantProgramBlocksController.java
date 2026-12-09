@@ -60,9 +60,7 @@ import services.geo.AddressSuggestion;
 import services.geo.AddressSuggestionGroup;
 import services.monitoring.MonitoringMetricCounters;
 import services.program.PathNotInBlockException;
-import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
-import services.program.ProgramService;
 import services.question.exceptions.UnsupportedScalarTypeException;
 import services.question.types.QuestionType;
 import services.settings.SettingsManifest;
@@ -97,7 +95,6 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
   private final SettingsManifest settingsManifest;
   private final String baseUrl;
   private final AddressSuggestionJsonSerializer addressSuggestionJsonSerializer;
-  private final ProgramService programService;
   private final ProgramSlugHandler programSlugHandler;
   private final ApplicantRoutes applicantRoutes;
   private final EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator;
@@ -118,7 +115,6 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
       Config configuration,
       SettingsManifest settingsManifest,
       AddressSuggestionJsonSerializer addressSuggestionJsonSerializer,
-      ProgramService programService,
       VersionRepository versionRepository,
       ProgramSlugHandler programSlugHandler,
       ApplicantRoutes applicantRoutes,
@@ -137,7 +133,6 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
     this.applicantRoutes = checkNotNull(applicantRoutes);
     this.eligibilityAlertSettingsCalculator = checkNotNull(eligibilityAlertSettingsCalculator);
     this.applicantProgramBlockEditView = checkNotNull(applicantProgramBlockEditView);
-    this.programService = checkNotNull(programService);
     this.programSlugHandler = checkNotNull(programSlugHandler);
     this.metricCounters = checkNotNull(metricCounters);
   }
@@ -1497,27 +1492,22 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
       }
     }
 
-    try {
-      ProgramDefinition programDefinition = programService.getShallowProgramDefinition(programId);
-      if (shouldRenderIneligibleBlockView(roApplicantProgramService, programDefinition, blockId)) {
-        if (settingsManifest.getProgramSlugUrlsEnabled(request)) {
-          return supplyAsync(
-              () ->
-                  redirect(
-                      applicantRoutes.showIneligible(
-                          submittingProfile,
-                          applicantId,
-                          programSlugHandler.getProgramSlug(String.valueOf(programId)),
-                          Optional.of(blockId))));
-        }
+    if (shouldRenderIneligibleBlockView(roApplicantProgramService, blockId)) {
+      if (settingsManifest.getProgramSlugUrlsEnabled(request)) {
         return supplyAsync(
             () ->
                 redirect(
                     applicantRoutes.showIneligible(
-                        submittingProfile, applicantId, programId, Optional.of(blockId))));
+                        submittingProfile,
+                        applicantId,
+                        programSlugHandler.getProgramSlug(String.valueOf(programId)),
+                        Optional.of(blockId))));
       }
-    } catch (ProgramNotFoundException e) {
-      return supplyAsync(() -> notFound());
+      return supplyAsync(
+          () ->
+              redirect(
+                  applicantRoutes.showIneligible(
+                      submittingProfile, applicantId, programId, Optional.of(blockId))));
     }
 
     Map<String, String> flashingMap = new HashMap<>();
@@ -1675,10 +1665,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
 
   /** Returns true if eligibility is gating and the block is ineligible, false otherwise. */
   private boolean shouldRenderIneligibleBlockView(
-      ReadOnlyApplicantProgramService roApplicantProgramService,
-      ProgramDefinition programDefinition,
-      String blockId) {
-    if (programDefinition.eligibilityIsGating()) {
+      ReadOnlyApplicantProgramService roApplicantProgramService, String blockId) {
+    if (roApplicantProgramService.getProgramDefinition().eligibilityIsGating()) {
       return !roApplicantProgramService.isActiveBlockEligible(blockId);
     }
     return false;

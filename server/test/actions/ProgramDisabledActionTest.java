@@ -1,5 +1,6 @@
 package actions;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.mockito.Mockito.mock;
@@ -12,6 +13,7 @@ import com.google.common.collect.ImmutableList;
 import controllers.FlashKey;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicReference;
 import models.ApplicationStep;
 import models.DisplayMode;
 import models.LifecycleStage;
@@ -220,5 +222,68 @@ public final class ProgramDisabledActionTest extends ResetPostgres {
     Result result = action.call(request).toCompletableFuture().join();
 
     assertNull(result);
+  }
+
+  @Test
+  public void testDraftOnlyProgramFromUriPathProgramParam_delegatesOffDatabaseDispatcher() {
+    ProgramModel program = createProgram(DisplayMode.DISABLED, LifecycleStage.DRAFT);
+
+    var routePattern = "/programs/$programParam<[^/]+>/edit";
+    var path = String.format("/programs/%s/edit", program.getSlug());
+
+    Request request =
+        fakeRequestBuilder()
+            .location("GET", path)
+            .build()
+            .addAttr(
+                Router.Attrs.HANDLER_DEF,
+                createHandlerDef(getClass().getClassLoader(), routePattern));
+
+    ProgramDisabledAction action = instanceOf(ProgramDisabledAction.class);
+    AtomicReference<String> delegateThreadName = new AtomicReference<>();
+    Action.Simple delegateMock = mock(Action.Simple.class);
+    when(delegateMock.call(request))
+        .thenAnswer(
+            invocation -> {
+              delegateThreadName.set(Thread.currentThread().getName());
+              return CompletableFuture.completedFuture(null);
+            });
+    action.delegate = delegateMock;
+
+    Result result = action.call(request).toCompletableFuture().join();
+
+    assertNull(result);
+    assertThat(delegateThreadName.get()).isNotNull().doesNotContain("database.dispatcher");
+  }
+
+  @Test
+  public void testMissingProgramIdFromUriPath_delegatesOffDatabaseDispatcher() {
+    var routePattern =
+        "/programs/$programId<[^/]+>/applicant/$applicantId<[^/]+>/blocks/$blockId<[^/]+>/edit";
+    var path = "/programs/999999/applicant/a/blocks/2/edit";
+
+    Request request =
+        fakeRequestBuilder()
+            .location("GET", path)
+            .build()
+            .addAttr(
+                Router.Attrs.HANDLER_DEF,
+                createHandlerDef(getClass().getClassLoader(), routePattern));
+
+    ProgramDisabledAction action = instanceOf(ProgramDisabledAction.class);
+    AtomicReference<String> delegateThreadName = new AtomicReference<>();
+    Action.Simple delegateMock = mock(Action.Simple.class);
+    when(delegateMock.call(request))
+        .thenAnswer(
+            invocation -> {
+              delegateThreadName.set(Thread.currentThread().getName());
+              return CompletableFuture.completedFuture(null);
+            });
+    action.delegate = delegateMock;
+
+    Result result = action.call(request).toCompletableFuture().join();
+
+    assertNull(result);
+    assertThat(delegateThreadName.get()).isNotNull().doesNotContain("database.dispatcher");
   }
 }

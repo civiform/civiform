@@ -152,8 +152,8 @@ public final class ProgramSlugHandler {
               CompletionStage<ProgramDefinition> programDefinitionStage;
 
               if (programForExistingApplication.isPresent()) {
-                long programId = programForExistingApplication.get().id();
-                programDefinitionStage = programService.getShallowProgramDefinitionAsync(programId);
+                programDefinitionStage =
+                    CompletableFuture.completedStage(programForExistingApplication.get());
               } else {
                 programDefinitionStage =
                     programService.getActiveShallowProgramDefinitionAsync(programSlug);
