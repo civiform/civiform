@@ -166,26 +166,15 @@ it is around the label */
 }
 
 /*
- * Add padding to the left of the group question when there is an error
- * to make room for the error border.
+ * Keep content off the error border:
+ * - Group questions put the error class on the cf-question-* container.
+ * - Question-level errors put both classes on the outer container.
+ * - Field-level errors on compound questions (name, address) put the error
+ *   border on the inner field, which does not also have
+ *   cf-applicant-question-field.
  */
-[class^='cf-question'].cf-question-field-with-error {
-  @include u-padding-left('105');
-}
-
-/*
- * Question-level errors put both classes on the outer container. Match the
- * group-question padding above so the border does not sit against the content.
- */
-.cf-applicant-question-field.cf-question-field-with-error {
-  @include u-padding-left('105');
-}
-
-/*
- * Field-level errors on compound questions (name, address) put the error
- * border on the inner field, which does not also have
- * cf-applicant-question-field. Keep that field's content off the border.
- */
+[class^='cf-question'].cf-question-field-with-error,
+.cf-applicant-question-field.cf-question-field-with-error,
 .cf-applicant-question-field .cf-question-field-with-error {
   @include u-padding-left('105');
 }
@@ -591,10 +580,8 @@ main {
     color: color('white');
     display: block;
     line-height: line-height($theme-navigation-font-family, 3);
-    padding: 0;
     padding: units(1);
     text-decoration: none;
-    display: block;
     width: 100%;
   }
 }
@@ -871,34 +858,24 @@ main {
   }
 }
 
-/* Legacy: When a file is being uploaded... */
-.cf-file-uploading {
-  /* Legacy: Show the file uploading tag */
-  .cf-file-uploading-tag {
-    display: inline-block;
-  }
-
-  /* Legacy: Apply disabled styling to any interactive elements */
-  .cf-disable-when-uploading {
-    @include u-bg('white');
-    @include u-text('base-light');
-    @include u-border('base-light');
-    @include u-border('1px');
-    pointer-events: none;
-    cursor: default;
-  }
+/* Legacy: Show the file uploading tag while a file is being uploaded */
+.cf-file-uploading .cf-file-uploading-tag {
+  display: inline-block;
 }
 
-/* Applicant File Upload Improvements: disable nav and file actions while any upload is in flight */
-.cf-file-upload-in-progress {
-  .cf-disable-when-uploading {
-    @include u-bg('white');
-    @include u-text('base-light');
-    @include u-border('base-light');
-    @include u-border('1px');
-    pointer-events: none;
-    cursor: default;
-  }
+/*
+ * Disable interactive elements while a file is uploading. cf-file-uploading is
+ * the legacy flow; cf-file-upload-in-progress is set by Applicant File Upload
+ * Improvements while any upload is in flight.
+ */
+.cf-file-uploading .cf-disable-when-uploading,
+.cf-file-upload-in-progress .cf-disable-when-uploading {
+  @include u-bg('white');
+  @include u-text('base-light');
+  @include u-border('base-light');
+  @include u-border('1px');
+  pointer-events: none;
+  cursor: default;
 }
 
 // Toast notification styles
