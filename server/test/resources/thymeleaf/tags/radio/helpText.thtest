@@ -1,0 +1,34 @@
+%NAME cf:radio - help text via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'shipping'
+name = 'shipping'
+label = 'Shipping Method'
+helpText = 'Select your preferred shipping method'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:help-text="${helpText}">
+  <item id="standard" value="standard" label="Standard"/>
+  <item id="express" value="express" label="Express"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Shipping Method</legend
+    ><div id="help-text-shipping" class="usa-hint">Select your preferred shipping method</div
+    ><span id="error-message-shipping" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="standard" name="shipping" value="standard"
+      /><label class="usa-radio__label" for="standard">Standard</label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="express" name="shipping" value="express"
+      /><label class="usa-radio__label" for="express">Express</label
+    ></div
+  ></fieldset
+></div>

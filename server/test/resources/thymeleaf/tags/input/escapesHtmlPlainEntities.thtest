@@ -1,0 +1,19 @@
+%NAME cf:input - plain HTML attributes with entities are not double-escaped and quotes are escaped
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  id="plainInput"
+  name="plainInput"
+  label="Terms &amp; Conditions"
+  value="Bill with &quot;Account number&quot; circled"
+  placeholder='Example "placeholder"'
+  data-note='Contains "quotes" &amp; stuff'
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="plainInput">Terms &amp; Conditions</label
+  ><span id="error-message-plainInput" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input" id="plainInput" name="plainInput" value="Bill with &quot;Account number&quot; circled" placeholder="Example &quot;placeholder&quot;" data-note="Contains &quot;quotes&quot; &amp; stuff"
+/></div>

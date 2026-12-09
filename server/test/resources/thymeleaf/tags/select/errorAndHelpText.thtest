@@ -1,0 +1,36 @@
+%NAME cf:select - validation error combined with help text
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'priority'
+name = 'priority'
+label = 'Priority'
+helpText = 'Select the priority level'
+isValid = 'false'
+validationMessage = 'Priority is required'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:help-text="${helpText}"
+  th:is-valid="${isValid}"
+  th:validation-message="${validationMessage}">
+  <option value="">Select priority</option>
+  <option value="high">High</option>
+  <option value="medium">Medium</option>
+  <option value="low">Low</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group usa-form-group--error"
+  ><label class="usa-label" for="priority">Priority</label
+  ><div id="help-text-priority" class="usa-hint">Select the priority level</div
+  ><span id="error-message-priority" class="usa-error-message" role="alert">Priority is required</span
+  ><select class="usa-select" id="priority" name="priority" aria-describedby="error-message-priority help-text-priority" aria-invalid="true">
+    <option value="">Select priority</option>
+    <option value="high">High</option>
+    <option value="medium">Medium</option>
+    <option value="low">Low</option>
+  </select
+></div>

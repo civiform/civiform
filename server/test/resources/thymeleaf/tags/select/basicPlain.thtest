@@ -1,0 +1,23 @@
+%NAME cf:select - basic select via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  id="country"
+  name="country"
+  label="Country">
+  <option value="">Select a country</option>
+  <option value="us">United States</option>
+  <option value="ca">Canada</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="country">Country</label
+  ><span id="error-message-country" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select" id="country" name="country">
+    <option value="">Select a country</option>
+    <option value="us">United States</option>
+    <option value="ca">Canada</option>
+  </select
+></div>

@@ -1,0 +1,26 @@
+%NAME cf:radio - item attributes via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'items'
+name = 'items'
+label = 'Items'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <item th:id="${id}" th:value="${id}" th:label="${label}"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Items</legend
+    ><span id="error-message-items" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="items" name="items" value="items"
+      /><label class="usa-radio__label" for="items">Items</label
+    ></div
+  ></fieldset
+></div>
