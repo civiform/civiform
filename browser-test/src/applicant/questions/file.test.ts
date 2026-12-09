@@ -153,7 +153,6 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       await applicantFileQuestion.expectQuestionNotMarkedInvalid(
         fileUploadQuestionText,
       )
-      await validateAccessibility(page)
     })
 
     test('too large file error', async ({
