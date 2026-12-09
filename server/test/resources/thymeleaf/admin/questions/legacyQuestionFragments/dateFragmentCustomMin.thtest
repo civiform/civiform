@@ -42,9 +42,7 @@ questionForm = (#form = new forms.questions.DateQuestionForm(), \
 %OUTPUT
 <fieldset class="usa-fieldset spacing-2">
   <legend class="usa-legend">Validation parameters</legend>
-  <p class="usa-hint">
-    Set the parameters for allowable values for this date question below.
-  </p>
+  <p class="usa-hint">Set the parameters for allowable values for this date question below.</p>
   <div>dateTypeSelect(min-date-type, minDateType, Start date, Any past date, CUSTOM)</div>
   <fieldset>memorableDate(min-custom-date, hidden=false, minCustomMonth=1, minCustomDay=2, minCustomYear=2024)</fieldset>
   <div>dateTypeSelect(max-date-type, maxDateType, End date, Any future date, ANY)</div>
