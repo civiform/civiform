@@ -1445,8 +1445,6 @@ tooltip.removeEnumeratorQuestionDisabled=This question cannot be removed because
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
-# Caption for the table showing submissions by program
-caption.submissionsByProgram=Submissions by program (all programs)
 # Caption for the table showing submissions by program. CiviForm admins see every program; program admins see only the programs they administer.
 caption.submissionsByProgram.v2=Submissions by program
 # Column header for program name
@@ -1463,8 +1461,6 @@ content.timeToCompleteP75=Time to complete (p75)
 content.timeToCompleteP99=Time to complete (p99)
 # Text on button to download CSV file
 button.downloadCsv=Download CSV
-# Caption for the table showing submissions by month
-caption.submissionsByMonth=Submissions by month (all programs)
 # Caption for the table showing submissions by month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
 caption.submissionsByMonth.v2=Submissions by month
 # Column header for month

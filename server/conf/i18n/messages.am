@@ -1304,8 +1304,6 @@ tooltip.removeEnumeratorQuestionDisabled=
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
-# Caption for the table showing submissions by program
-caption.submissionsByProgram=በፕሮግራም የተደራጁ ማመልከቻዎች (ሁሉም ፕሮግራሞች)
 # Column header for program name
 content.program=ፕሮግራም
 # Column header for number of submissions
@@ -1320,8 +1318,6 @@ content.timeToCompleteP75=ማጠናቀቂያ ጊዜ (ገጽ75)
 content.timeToCompleteP99=ማጠናቀቂያ ጊዜ (ገጽ99)
 # Text on button to download CSV file
 button.downloadCsv=CSV አውርድ
-# Caption for the table showing submissions by month
-caption.submissionsByMonth=በወር የተደራጁ ማመለክቻዎች (ሁሉም ፕሮግራሞች)
 # Column header for month
 content.month=ወር
 
