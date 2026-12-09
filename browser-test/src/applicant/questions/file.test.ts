@@ -1001,8 +1001,8 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       await expect(removeButtons).toHaveCount(2)
       // 44 px is the touch target size the team uses.
       for (const removeButton of await removeButtons.all()) {
+        await expect(removeButton).toBeVisible()
         const box = await removeButton.boundingBox()
-        expect(box, 'the Remove file button should be visible').not.toBeNull()
         expect(box?.height ?? 0).toBeGreaterThanOrEqual(44)
       }
 
@@ -1011,10 +1011,12 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
         .getByRole('list', {name: 'Uploaded files'})
         .locator('li')
       for (const row of await rows.all()) {
-        const nameBox = await row.locator('span').first().boundingBox()
-        const buttonBox = await row.getByRole('button').boundingBox()
-        expect(nameBox).not.toBeNull()
-        expect(buttonBox).not.toBeNull()
+        const name = row.locator('span').first()
+        const button = row.getByRole('button')
+        await expect(name).toBeVisible()
+        await expect(button).toBeVisible()
+        const nameBox = await name.boundingBox()
+        const buttonBox = await button.boundingBox()
         const middle = (box: {y: number; height: number} | null) =>
           (box?.y ?? 0) + (box?.height ?? 0) / 2
         expect(
