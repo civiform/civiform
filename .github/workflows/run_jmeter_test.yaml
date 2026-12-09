@@ -45,7 +45,7 @@ jobs:
         with:
           ref: ${{ github.event.inputs.branch_name }}
       - name: JMeter Test - ${{ github.event.inputs.test_to_run }}
-        uses: QAInsights/PerfAction@d16221318a6d261b1546b9dec9c0bb1739e3d480 # v5.6.3
+        uses: QAInsights/PerfAction@3a1a757a918fb9bc9bf420019bb7385b8c8a28d2 # v5.6.3
         with:
           test-plan-path: load-test/${{ github.event.inputs.test_to_run }}.jmx
           args: -JciviformUrl=${{ github.event.inputs.civiform_url }} -Jusers=${{ github.event.inputs.num_users }}

@@ -16,7 +16,7 @@ jobs:
         with:
           ref: ${{ github.event.inputs.branch_name }}
       - name: JMeter Test
-        uses: QAInsights/PerfAction@d16221318a6d261b1546b9dec9c0bb1739e3d480 # v5.6.3
+        uses: QAInsights/PerfAction@3a1a757a918fb9bc9bf420019bb7385b8c8a28d2 # v5.6.3
         with:
           test-plan-path: load-test/applicant_landing_page.jmx
           args: -JciviformUrl=staging-aws.civiform.dev
