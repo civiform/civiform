@@ -63,8 +63,8 @@
 
     <!--/* Main */-->
     <main
-      class="bg-white shadow-2 width-full margin-x-auto"
-      th:classappend="${layoutParams.isWidescreen() ? 'admin-widescreen-main': 'admin-normal-main'}"
+      class="bg-white shadow-2 width-full"
+      th:classappend="${layoutParams.isWidescreen() ? 'admin-widescreen-main padding-y-9 margin-x-0 maxw-full' : 'padding-x-4 padding-y-9 margin-x-auto maxw-widescreen'}"
     >
       <th:block
         th:insert="~{${layoutParams.pageTemplate()} :: content}"
