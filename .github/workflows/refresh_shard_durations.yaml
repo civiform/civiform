@@ -141,7 +141,9 @@ jobs:
           } > "${body}"
 
           if [[ -n "${pr}" ]]; then
-            gh pr edit "${pr}" --repo "${REPO}" --body-file "${body}"
+            # Through the REST API: gh pr edit also asks for read:org, which
+            # the token doesn't have.
+            gh api -X PATCH "repos/${REPO}/pulls/${pr}" -F body=@"${body}" --silent
           else
             gh pr create --repo "${REPO}" --base main --head "${BRANCH}" \
               --title "Refresh browser test shard durations" \
