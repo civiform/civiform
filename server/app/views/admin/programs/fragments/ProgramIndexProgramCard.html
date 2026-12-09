@@ -28,7 +28,7 @@
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconCheck('usa-icon margin-right-05')}"
         ></svg>
-        <span>Pre-Screener</span>
+        <span th:text="#{adminProgramCard.preScreener}"></span>
       </div>
       <div
         th:case="'EXTERNAL'"
@@ -37,23 +37,29 @@
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconLabel('usa-icon margin-right-05')}"
         ></svg>
-        <span>External program</span>
+        <span th:text="#{adminProgramCard.externalProgram}"></span>
       </div>
     </th:block>
 
     <!--/* The label spans hug their value spans so no whitespace text node
            lands between them. The labels' trailing spaces (and the two after
-           "Categories:") are intentional, hence the th:text literals. */-->
+           "Categories:") are intentional, so they are outside the messages. */-->
     <div th:if="${card.adminNote != null}">
-      <span class="text-bold" th:text="'Admin note: '"></span
+      <span class="text-bold" th:text="|#{adminProgramCard.adminNote} |"></span
       ><span th:text="${card.adminNote}"></span>
     </div>
     <div>
-      <span class="text-bold" th:text="'Visibility state: '"></span
+      <span
+        class="text-bold"
+        th:text="|#{adminProgramCard.visibilityState} |"
+      ></span
       ><span th:text="${card.visibilityState}"></span>
     </div>
     <div>
-      <span class="text-bold" th:text="'Categories:  '"></span
+      <span
+        class="text-bold"
+        th:text="|#{adminProgramCard.categories}  |"
+      ></span
       ><span th:text="${card.categoriesText}"></span>
     </div>
   </div>
@@ -105,13 +111,17 @@
     <svg
       th:replace="~{admin/shared/LegacySvgFragments :: iconNoiseControlOff('usa-icon')}"
     ></svg
-    ><span th:text="${row.active} ? 'Active' : 'Draft'"></span>
+    ><span
+      th:text="${row.active} ? #{adminProgramCard.active} : #{adminProgramCard.draft}"
+    ></span>
   </span>
 
   <div class="flex-1 margin-left-2 spacing-05">
     <!--/* Date and time on wide screens, date only on narrow ones. */-->
     <div>
-      <span th:text="${row.active} ? 'Published on ' : 'Edited on '"></span
+      <span
+        th:text="${row.active} ? |#{adminProgramCard.publishedOn} | : |#{adminProgramCard.editedOn} |"
+      ></span
       ><span
         class="cf-bt-date text-bold display-none desktop:display-inline"
         th:text="${row.updatedDateTime}"
@@ -124,11 +134,11 @@
     <div>
       <span class="text-bold" th:text="${row.blockCount}"></span
       ><span
-        th:text="${row.blockCount == 1} ? ' screen, ' : ' screens, '"
+        th:text="${row.blockCount == 1} ? | #{adminProgramCard.screen} | : | #{adminProgramCard.screens} |"
       ></span
       ><span class="text-bold" th:text="${row.questionCount}"></span
       ><span
-        th:text="${row.questionCount == 1} ? ' question' : ' questions'"
+        th:text="${row.questionCount == 1} ? | #{adminProgramCard.question}| : | #{adminProgramCard.questions}|"
       ></span>
     </div>
     <div
@@ -137,7 +147,7 @@
     ></div>
     <div class="display-flex flex-align-center">
       <th:block
-        th:text="${row.translationComplete} ? 'Translation complete' : 'Translation incomplete'"
+        th:text="${row.translationComplete} ? #{adminProgramCard.translationComplete} : #{adminProgramCard.translationIncomplete}"
       ></th:block>
       <th:block th:if="${row.translationComplete}">
         <svg
@@ -163,7 +173,7 @@
       <button
         th:id="|extra-actions-${row.id}|"
         type="button"
-        aria-label="More actions"
+        th:aria-label="#{adminProgramCard.moreActions}"
         aria-expanded="false"
         th:attr="aria-controls=|extra-actions-${row.id}-dropdown|"
         class="cf-with-dropdown usa-button usa-button--unstyled display-flex flex-align-center width-auto margin-left-2 padding-1"

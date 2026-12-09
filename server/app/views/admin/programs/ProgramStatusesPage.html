@@ -21,7 +21,7 @@
   <div class="padding-x-4 padding-y-2 spacing-3">
     <div class="display-flex flex-align-center flex-justify flex-wrap">
       <div>
-        <h1 class="margin-0">Manage application status</h1>
+        <h1 class="margin-0" th:text="#{adminProgramStatuses.heading}"></h1>
         <h2
           class="margin-top-05 margin-bottom-0"
           th:text="${model.programDisplayName}"
@@ -38,7 +38,7 @@
           <svg
             th:replace="~{admin/shared/LegacySvgFragments :: iconLanguage('usa-icon margin-right-05')}"
           ></svg
-          ><span>Manage translations</span>
+          ><span th:text="#{adminProgramStatuses.manageTranslations}"></span>
         </button>
         <button
           th:id="|${model.createStatusModal.id}-button|"
@@ -48,7 +48,7 @@
           <svg
             th:replace="~{admin/shared/LegacySvgFragments :: iconPlus('usa-icon margin-right-05')}"
           ></svg
-          ><span>Create a new status</span>
+          ><span th:text="#{adminProgramStatuses.create}"></span>
         </button>
       </div>
     </div>
@@ -56,7 +56,7 @@
     <div class="cf-admin-program-status-list spacing-2">
       <p
         th:with="count=${#lists.size(model.statusItems)}"
-        th:text="${count == 1} ? '1 result' : |${count} results|"
+        th:text="${count == 1} ? #{adminProgramStatuses.oneResult} : #{adminProgramStatuses.results(${#strings.toString(count)})}"
       ></p>
       <div class="border-x-1px border-top-1px border-base-lighter">
         <th:block th:each="item : ${model.statusItems}">
@@ -67,7 +67,7 @@
         <p
           th:if="${model.statusItems.isEmpty()}"
           class="padding-2 border-bottom-1px border-base-lighter"
-          th:text="'No statuses have been created yet'"
+          th:text="#{adminProgramStatuses.none}"
         ></p>
       </div>
     </div>

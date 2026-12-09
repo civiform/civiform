@@ -1,5 +1,19 @@
 %NAME programCard - draft row above a bordered active row
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramCard.adminNote=Admin note:
+adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.categories=Categories:
+adminProgramCard.active=Active
+adminProgramCard.draft=Draft
+adminProgramCard.publishedOn=Published on
+adminProgramCard.editedOn=Edited on
+adminProgramCard.screen=screen,
+adminProgramCard.screens=screens,
+adminProgramCard.question=question
+adminProgramCard.questions=questions
+adminProgramCard.translationComplete=Translation complete
+adminProgramCard.moreActions=More actions
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
 card = @views.admin.programs.ProgramIndexPageViewModel$ProgramCard@builder() \

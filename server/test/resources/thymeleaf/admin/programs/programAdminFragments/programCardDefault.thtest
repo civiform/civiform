@@ -1,5 +1,15 @@
 %NAME programCard - default program seen by a program admin: share link, applications button, no type indicator
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.categories=Categories:
+adminProgramCard.active=Active
+adminProgramCard.publishedOn=Published on
+adminProgramCard.screens=screens,
+adminProgramCard.question=question
+adminProgramCard.questions=questions
+adminProgramCard.shareLink=Share link
+adminProgramCard.applications=Applications
 %CONTEXT
 card = @views.admin.programs.ProgramAdminIndexPageViewModel$ProgramCard@builder() \
     .id(1L).title("Utility Discount").shortDescription("Help with utilities") \

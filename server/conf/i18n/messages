@@ -1442,6 +1442,552 @@ tooltip.deleteScreenDisabled=This screen cannot be deleted because there are rep
 tooltip.removeEnumeratorQuestionDisabled=This question cannot be removed because there are follow-up questions attached to it.
 
 #------------------------------------------------------------------------------#
+#  ADMIN PROGRAMS LIST                                                         #
+#------------------------------------------------------------------------------#
+
+# Button that opens the demographic data dialog, and the button in it that downloads the data.
+adminProgramsList.demographics.download=Download demographic data (CSV)
+# Button that opens the form for creating a program.
+adminProgramsList.createProgram=Create new program
+# Button that opens a dialog for publishing every draft program.
+adminProgramsList.publishAllDrafts=Publish all drafts
+# Link to the page for importing a program from another CiviForm environment.
+adminProgramsList.importProgram=Import existing program
+# Describes the order of the programs in the list.
+adminProgramsList.sortOrder=Sorting by most recently updated
+# Screen reader label of the links that switch between programs in use and disabled programs.
+adminProgramsList.statusNav.ariaLabel=Program status
+# Screen reader label of the button that closes a dialog.
+adminProgramsList.close=Close
+# Explanation shown in the demographic data dialog.
+adminProgramsList.demographics.description=This will download demographic data for all applications for all programs. Use the filters below to select a date range for the exported data. If you select a large date range or leave it blank, the data could be slow to export.
+# Heading above the date range that limits which applications are in the demographic data.
+adminProgramsList.demographics.dateRange=Applications submitted
+# Label of the field for the start of the date range.
+adminProgramsList.demographics.from=From:
+# Label of the field for the end of the date range.
+adminProgramsList.demographics.until=Until:
+# Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
+adminProgramsList.publish.missingUniversalQuestions=Warning: This program does not use all recommended universal questions.
+# Advice shown below the warning about universal questions.
+adminProgramsList.publish.universalQuestionsAdvice=We recommend using all universal questions when possible to create consistent reuse of data and question formatting.
+# Button that publishes one program.
+adminProgramsList.publish.confirm=Publish program
+# Heading of the warning shown before publishing every draft program.
+adminProgramsList.publishAll.warning.heading=All draft questions in programs will be published.
+# Explanation in the warning shown before publishing every draft program.
+adminProgramsList.publishAll.warning.description=Due to the nature of shared questions and versioning, all questions and programs will need to be published together.
+# Shown when there are no draft programs or no draft questions to publish.
+adminProgramsList.publishAll.none=None
+# Link to edit a draft program or draft question that is about to be published.
+adminProgramsList.publishAll.edit=Edit
+# Button that publishes every draft program and question.
+adminProgramsList.publishAll.confirm=Publish all draft programs and questions
+# Button that closes a dialog without publishing.
+adminProgramsList.cancel=Cancel
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM CARD - text for a program in the program lists                #
+#------------------------------------------------------------------------------#
+
+# Marks the program that helps applicants find other programs.
+adminProgramCard.preScreener=Pre-Screener
+# Marks a program that is hosted on another website.
+adminProgramCard.externalProgram=External program
+# Label preceding the note admins wrote about a program.
+adminProgramCard.adminNote=Admin note:
+# Label preceding who can see a program.
+adminProgramCard.visibilityState=Visibility state:
+# Label preceding the categories a program is tagged with.
+adminProgramCard.categories=Categories:
+# Follows the number 1. The full text reads "1 screen, 5 questions".
+adminProgramCard.screen=screen,
+# Follows a number other than 1. The full text reads "3 screens, 5 questions".
+adminProgramCard.screens=screens,
+# Follows the number 1. The full text reads "3 screens, 1 question".
+adminProgramCard.question=question
+# Follows a number other than 1. The full text reads "3 screens, 5 questions".
+adminProgramCard.questions=questions
+# Marks the published version of a program.
+adminProgramCard.active=Active
+# Text preceding the date a program was published.
+adminProgramCard.publishedOn=Published on
+# Marks the unpublished version of a program.
+adminProgramCard.draft=Draft
+# Text preceding the date a draft program was last edited.
+adminProgramCard.editedOn=Edited on
+# Shown when a program has been translated into all supported languages.
+adminProgramCard.translationComplete=Translation complete
+# Shown when a program is missing translations.
+adminProgramCard.translationIncomplete=Translation incomplete
+# Screen reader label of the button that opens a menu of actions for a program.
+adminProgramCard.moreActions=More actions
+# Button that copies the link to a program.
+adminProgramCard.shareLink=Share link
+# Button that opens the forms submitted to the pre-screener.
+adminProgramCard.forms=Forms
+# Button that opens the applications submitted to a program.
+adminProgramCard.applications=Applications
+
+#------------------------------------------------------------------------------#
+#  ADMIN APPLICATIONS LIST                                                     #
+#------------------------------------------------------------------------------#
+
+# Heading above the date range that filters the list of applications.
+adminApplicationsList.filter.dateRange=Applications submitted
+# Label of the field for the start of the date range.
+adminApplicationsList.filter.from=from:
+# Label of the field for the end of the date range.
+adminApplicationsList.filter.until=until:
+# Label of the search field that filters the list of applications.
+adminApplicationsList.filter.search=Search by name, email, phone number, or application ID
+# Label of the selector that filters applications by status.
+adminApplicationsList.filter.status=Application status
+# Heading above the options that are not a specific status.
+adminApplicationsList.filter.status.general=General
+# Option that shows applications with any status.
+adminApplicationsList.filter.status.any=Any application status
+# Option that shows applications that have no status.
+adminApplicationsList.filter.status.none=Only applications without a status
+# Heading above the specific statuses.
+adminApplicationsList.filter.status.specific=Application statuses
+# Button that applies the filters.
+adminApplicationsList.filter.apply=Filter
+# Link that removes the filters.
+adminApplicationsList.filter.clear=Clear
+# Button that opens the dialog for downloading applications.
+adminApplicationsList.download.open=Download
+# Screen reader label of the selector for the status to give the selected applications.
+adminApplicationsList.bulkStatus.label=New status
+# Label of the checkbox that emails applicants about their new status.
+adminApplicationsList.bulkStatus.sendNotification=Send notification
+# Button that changes the status of the selected applications.
+adminApplicationsList.bulkStatus.submit=Status change
+# Heading of the message shown after changing the status of the selected applications.
+adminApplicationsList.bulkStatus.result=Status Update
+# Screen reader label of the checkbox that selects every application.
+adminApplicationsList.table.selectAll=Select all applications
+# Column header for the name of the applicant.
+adminApplicationsList.table.name=Name
+# Column header for whether the applicant is eligible.
+adminApplicationsList.table.eligibility=Eligibility
+# Column header for the status of the application.
+adminApplicationsList.table.status=Status
+# Column header for the date the application was submitted.
+adminApplicationsList.table.submissionDate=Submission date
+# Column header for the email address of whoever submitted the application.
+adminApplicationsList.table.submittedBy=Submitted by
+# Screen reader label of the checkbox that selects one application. {0} is the name of the applicant and the application ID.
+adminApplicationsList.table.select=Select {0}
+# Shown when the applicant meets the eligibility requirements.
+adminApplicationsList.table.eligible=Meets eligibility
+# Shown when the applicant does not meet the eligibility requirements.
+adminApplicationsList.table.notEligible=Doesn''t meet eligibility
+# Heading of the dialog for downloading applications.
+adminApplicationsList.download.heading=Download application data
+# Screen reader heading above the options for which applications to download.
+adminApplicationsList.download.choose=Applications to download
+# Option that downloads only the applications that match the filters.
+adminApplicationsList.download.currentResults=Current results
+# Option that downloads every application.
+adminApplicationsList.download.all=All data
+# Button that downloads applications as a CSV file.
+adminApplicationsList.download.csv=Download CSV
+# Button that downloads applications as a JSON file.
+adminApplicationsList.download.json=Download JSON
+# Screen reader label of the button that closes a dialog.
+adminApplicationsList.close=Close
+
+#------------------------------------------------------------------------------#
+#  ADMIN APPLICATION - text for viewing one submitted application              #
+#------------------------------------------------------------------------------#
+
+# Link back to the list of applications.
+adminApplication.back=Back
+# Heading with the program the application is for. {0} is the name of the program.
+adminApplication.program=Program: {0}
+# Label of the selector for the status of the application.
+adminApplication.status=Status:
+# Placeholder of the selector for the status of the application.
+adminApplication.status.placeholder=Choose an option:
+# Button that opens the note about the application, and the heading of the dialog it opens.
+adminApplication.note.edit=Edit note
+# Button that opens a dialog for writing a note about the application.
+adminApplication.note.add=Add note
+# Button that downloads the application as a PDF file.
+adminApplication.exportPdf=Export to PDF
+# Shown instead of the date the application was submitted when the date is unknown.
+adminApplication.noSubmitTime=Application submitted without submission time marked.
+# Heading of the dialog that confirms a status change.
+adminApplication.statusChange.heading=Change the status of this application?
+# When the applicant answered a question. {0} is a date.
+adminApplication.answeredOn=Answered on {0}
+# Shown when an answer meets the eligibility requirements.
+adminApplication.eligible=Meets eligibility
+# Shown when an answer does not meet the eligibility requirements.
+adminApplication.notEligible=Doesn''t meet eligibility
+# Screen reader label of the field for the note about the application.
+adminApplication.note.label=Note
+# Button that closes a dialog without saving.
+adminApplication.cancel=Cancel
+# Button that saves the note about the application.
+adminApplication.note.save=Save
+# Screen reader label of the button that closes a dialog.
+adminApplication.close=Close
+# Label preceding the old and new status of the application.
+adminApplication.statusChange.label=Status Change:
+# Follows the new status of the application.
+adminApplication.statusChange.visible=(visible to applicant)
+# Label preceding the name of the applicant.
+adminApplication.statusChange.applicant=Applicant:
+# Label preceding the name of the program.
+adminApplication.statusChange.program=Program:
+# Follows the name of the applicant.
+adminApplication.statusChange.noEmailContent=will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.
+# Follows the name of the applicant.
+adminApplication.statusChange.noApplicantEmail=will not receive an email for this change since they have not provided an email address.
+# Label of a checkbox, as text before the name of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
+adminApplication.statusChange.notify.beforeName=Notify
+# Label of a checkbox, as text between the name and email address of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
+adminApplication.statusChange.notify.beforeEmail=of this change at
+# Button that confirms a status change.
+adminApplication.statusChange.confirm=Confirm
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM STATUSES                                                      #
+#------------------------------------------------------------------------------#
+
+# Heading of the page for managing the statuses applications to a program can have.
+adminProgramStatuses.heading=Manage application status
+# Button that opens the translations of the program.
+adminProgramStatuses.manageTranslations=Manage translations
+# Button that opens the dialog for creating a status, and the heading of that dialog.
+adminProgramStatuses.create=Create a new status
+# Number of statuses when there is exactly one.
+adminProgramStatuses.oneResult=1 result
+# Number of statuses when there is not exactly one. {0} is a number.
+adminProgramStatuses.results={0} results
+# Shown when the program has no statuses.
+adminProgramStatuses.none=No statuses have been created yet
+# Marks a status that emails applicants when they are given it.
+adminProgramStatuses.emailAdded=Applicant notification email added
+# Marks the status new applications are given.
+adminProgramStatuses.defaultStatus=Default status
+# Button that deletes a status.
+adminProgramStatuses.delete=Delete
+# Button that opens the dialog for editing a status.
+adminProgramStatuses.edit=Edit
+# Heading of the dialog for editing a status.
+adminProgramStatuses.edit.heading=Edit this status
+# Part of a sentence asking to confirm a change of the default status. It is followed by the new default status. {0} is the old default status.
+adminProgramStatuses.defaultChange.from=from {0} to
+# Part of a sentence asking to confirm the default status when there was none before. It is followed by the new default status.
+adminProgramStatuses.defaultChange.to=to
+# Warning shown when editing a status that emails applicants.
+adminProgramStatuses.emailDeletionWarning=Please be aware that clearing the email body will also clear any associated translations
+# Label of the checkbox that gives new applications this status.
+adminProgramStatuses.setDefault=Set as default status
+# Button that saves a status.
+adminProgramStatuses.confirm=Confirm
+# Screen reader label of the button that closes a dialog.
+adminProgramStatuses.close=Close
+# Heading of the dialog that confirms deleting a status.
+adminProgramStatuses.delete.heading=Delete this status
+# Warning shown before deleting a status.
+adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
+# Label of the field for the name of a status.
+adminProgramStatuses.name=Status name (required)
+# Label of the field for the email applicants get when they are given a status.
+adminProgramStatuses.emailBody=Email the applicant about the status change
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM TRANSLATIONS                                                  #
+#------------------------------------------------------------------------------#
+
+# Instructions at the top of the program translations page.
+adminProgramTranslations.instructions=Enter text in the language(s) you want to translate to
+# Screen reader label of the links that switch which language is being translated.
+adminProgramTranslations.languageNav.ariaLabel=Translation language
+# Heading above the program text that can be translated.
+adminProgramTranslations.details.heading=Applicant-visible program details
+# Link to edit the original English text.
+adminProgramTranslations.editDefault=(edit default)
+# Label of the field for the translated name of the program.
+adminProgramTranslations.details.name=Program name
+# Label of the field for the translated description of the program.
+adminProgramTranslations.details.description=Program description
+# Label of the field for the translated message shown after applying to the program.
+adminProgramTranslations.details.confirmationMessage=Custom confirmation screen message
+# Label of the field for the translated description of the program image.
+adminProgramTranslations.details.imageDescription=Program image description
+# Label of the field for the translated short description of the program.
+adminProgramTranslations.details.shortDescription=Short program description
+# Heading above one step of how to apply. {0} is the number of the step.
+adminProgramTranslations.step.heading=Application step {0}
+# Label of the field for the translated title of a step.
+adminProgramTranslations.step.title=Title
+# Label of the field for the translated description of a step.
+adminProgramTranslations.step.description=Description
+# Heading above one application status. {0} is the name of the status.
+adminProgramTranslations.status.heading=Application status: {0}
+# Label of the field for the translated name of a status.
+adminProgramTranslations.status.name=Status name
+# Label of the field for the translated email applicants get when they are given a status.
+adminProgramTranslations.status.email=Email content
+# Heading above one screen of the application. {0} is the number of the screen.
+adminProgramTranslations.screen.heading=Screen {0}
+# Label of the field for the translated name of a screen.
+adminProgramTranslations.screen.name=Screen name
+# Label of the field for the translated description of a screen.
+adminProgramTranslations.screen.description=Screen description
+# Label of the field for the translated message shown to applicants who are not eligible because of their answers on a screen.
+adminProgramTranslations.screen.eligibilityMessage=Screen eligibility message
+# Button that saves the translations. {0} is the name of a language.
+adminProgramTranslations.save=Save {0} updates
+# Label above the original English text of a field being translated.
+adminProgramTranslations.englishText=English text:
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM FORM - text for creating and editing programs                 #
+#------------------------------------------------------------------------------#
+
+# Note at the top of the program form. {0} is a red asterisk.
+adminProgramForm.requiredFieldsNote=Fields marked with a {0} are required.
+# Heading above the main settings of the program.
+adminProgramForm.setup.heading=Program setup
+# Label of the field for the name of the program.
+adminProgramForm.name=Program name
+# Label of the field for the short description of the program.
+adminProgramForm.shortDescription=Short description of this program for the public. Maximum 100 characters.
+# Label of the field for the unique identifier of a new program.
+adminProgramForm.slug.new=Create a program slug. This slug can only contain lowercase letters, numbers, and dashes. It will be used in the program''s applicant-facing URL (except for external programs), and it can''t be changed later.
+# Label of the unique identifier of a program hosted on another website.
+adminProgramForm.slug.external=The program ID. This ID can''t be changed.
+# Label of the URL of the program.
+adminProgramForm.slug.url=The URL for this program. This URL can''t be changed
+# Label of the field for a note about the program that only admins see.
+adminProgramForm.adminNote=Program note for administrative use only
+# Heading above the types a program can have.
+adminProgramForm.type.heading=Program type
+# Option for a program applicants apply to in CiviForm.
+adminProgramForm.type.default=CiviForm program
+# Explanation of the CiviForm program option.
+adminProgramForm.type.default.description=This program''s informational card will open program details on the CiviForm website.
+# Option for a program that is hosted on another website.
+adminProgramForm.type.external=External program
+# Explanation of the external program option.
+adminProgramForm.type.external.description=This program''s informational card will open program details on an external website.
+# Option for the program that helps applicants find other programs.
+adminProgramForm.type.preScreener=Pre-screener
+# Explanation of the pre-screener option.
+adminProgramForm.type.preScreener.description=This program informational card will always appear at the top of the Programs and Services page. Only one program can be a screener.
+# Heading above the options for whether applicants who are not eligible can apply.
+adminProgramForm.eligibility.heading=Program eligibility gating
+# Option that stops applicants who are not eligible from applying.
+adminProgramForm.eligibility.gating=Only allow residents to submit applications if they meet all eligibility requirements
+# Option that lets applicants who are not eligible apply.
+adminProgramForm.eligibility.notGating=Allow residents to submit applications even if they don''t meet eligibility requirements
+# Heading above the setting that scores applications based on their answers.
+adminProgramForm.scoring.heading=Application scoring - apply answer option scores to submitted applications
+# Label of the checkbox that scores applications based on their answers.
+adminProgramForm.scoring.enable=Enable application scoring
+# Heading above the categories a program can be tagged with.
+adminProgramForm.categories.heading=Tag this program with 1 or more categories to make it easier to find
+# Heading above the options for who can see the program.
+adminProgramForm.visibility.heading=Program visibility
+# Option that shows the program to everyone.
+adminProgramForm.visibility.public=Publicly visible
+# Option that leaves the program out of the list applicants see.
+adminProgramForm.visibility.hidden=Hide from applicants. Only individuals with the unique program link can access this program
+# Option that shows the program only to trusted intermediaries, who apply on behalf of clients.
+adminProgramForm.visibility.tiOnly=Trusted intermediaries only
+# Option that shows the program only to trusted intermediaries the admin selects.
+adminProgramForm.visibility.selectedTi=Visible to selected trusted intermediaries only
+# Option that turns off the program.
+adminProgramForm.visibility.disabled=Disabled
+# Label of the field for the URL of a program hosted on another website.
+adminProgramForm.externalLink=Link to program website
+# Heading above the email notification setting.
+adminProgramForm.notifications.heading=Email notifications
+# Label of the checkbox that emails program admins about new applications.
+adminProgramForm.notifications.allSubmissions=Send Program Admins an email notification every time an application is submitted
+# Heading above the setting that requires applicants to log in.
+adminProgramForm.loginOnly.heading=Login only applications
+# Label of the checkbox that requires applicants to log in.
+adminProgramForm.loginOnly.require=Require applicants to log in to apply to this program
+# Heading above the long description of the program.
+adminProgramForm.overview.heading=Program overview
+# Label of the field for the long description of the program.
+adminProgramForm.overview.description=Long program description
+# Heading above the steps that tell applicants how to apply.
+adminProgramForm.steps.heading=How to apply
+# Label of the field for the title of a step. {0} is the number of the step.
+adminProgramForm.steps.title=Step {0} title
+# Label of the field for the description of a step. {0} is the number of the step.
+adminProgramForm.steps.description=Step {0} description
+# Heading above the message shown after an application is submitted.
+adminProgramForm.confirmation.heading=Confirmation message
+# Heading above a preview of the confirmation message.
+adminProgramForm.confirmation.preview=Current confirmation message preview:
+# Label of the field for the confirmation message.
+adminProgramForm.confirmation.message=A custom message that will be shown on the confirmation page after an application has been submitted. You can use this message to explain next steps of the application process and/or highlight other programs to apply for.
+# Button that saves a new program and goes to the next step of creating it.
+adminProgramForm.saveAndContinue=Save and continue to next step
+# Button that saves changes to the program.
+adminProgramForm.save=Save
+# Link to the questions in the program. It is followed by an arrow.
+adminProgramForm.manageQuestions=Manage questions
+# Heading of the dialog shown when another program is already the pre-screener.
+adminProgramForm.preScreenerChange.heading=Confirm pre-screener change?
+# Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
+adminProgramForm.preScreenerChange.beforeName=The pre-screener will be updated from
+# Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
+adminProgramForm.preScreenerChange.afterName=to the current program.
+# Question asked before changing which program is the pre-screener.
+adminProgramForm.preScreenerChange.question=Would you like to confirm the change?
+# Button that confirms changing which program is the pre-screener.
+adminProgramForm.preScreenerChange.confirm=Confirm
+# Screen reader label of the button that closes a dialog.
+adminProgramForm.close=Close
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM ADMINS - text for managing who administers a program          #
+#------------------------------------------------------------------------------#
+
+# Link back to the list of programs.
+adminProgramAdmins.back=Back
+# Heading of the page for managing who administers a program. {0} is the name of the program.
+adminProgramAdmins.heading=Manage admins for program: {0}
+# Heading above the form for adding an admin to the program.
+adminProgramAdmins.add.heading=Add new admin
+# Label of the field for the email address of an admin to add to the program.
+adminProgramAdmins.add.email=Admin email address (Email address is case-sensitive)
+# Button that adds an admin to the program.
+adminProgramAdmins.add.submit=Add
+# Heading above the list of admins of the program.
+adminProgramAdmins.existing.heading=Existing admins
+# Column header for the email address of an admin.
+adminProgramAdmins.existing.email=Admin email
+# Column header for the button that removes an admin.
+adminProgramAdmins.existing.actions=Actions
+# Button that removes an admin from the program.
+adminProgramAdmins.existing.delete=Delete
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM EXPORT                                                        #
+#------------------------------------------------------------------------------#
+
+# Link back to the list of programs.
+adminProgramExport.back=Back to all programs
+# Heading of the page for exporting a program to another CiviForm environment.
+adminProgramExport.heading=Export a program
+# Instructions for exporting a program.
+adminProgramExport.description=To export a program, either copy the JSON file content or download the JSON file to your local device.
+# Heading above the exported program. {0} is the name of the program.
+adminProgramExport.json.heading=JSON export for {0}
+# Button that copies the exported program.
+adminProgramExport.json.copy=Copy JSON
+# Button that downloads the exported program.
+adminProgramExport.json.download=Download JSON
+# Screen reader label of the field that contains the exported program.
+adminProgramExport.json.label=Program JSON
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM IMPORT                                                        #
+#------------------------------------------------------------------------------#
+
+# Link back to the list of programs.
+adminProgramImport.back=Back to all programs
+# Heading of the page for importing a program from another CiviForm environment.
+adminProgramImport.heading=Import an existing program
+# Explanation of importing a program.
+adminProgramImport.description=Import a program that exists in another environment into this environment.
+# Heading above the steps for importing a program.
+adminProgramImport.steps.heading=How to import a program
+# Title of a step for importing a program.
+adminProgramImport.steps.export.heading=Export your program from your other environment
+# Description of a step for importing a program.
+adminProgramImport.steps.export.description=Find your program and choose the "Export program" option from the overflow menu. Then either copy or download the JSON code.
+# Title of a step for importing a program.
+adminProgramImport.steps.paste.heading=Paste the JSON code in the field below
+# Description of a step for importing a program.
+adminProgramImport.steps.paste.description=Locate the JSON code in your browser or on your local device. Copy and paste the code into the field below.
+# Title of a step for importing a program.
+adminProgramImport.steps.preview.heading=Preview program before saving
+# Description of a step for importing a program.
+adminProgramImport.steps.preview.description=Review your program information, name and questions, for any errors. If something looks out of place, you can delete and start the process over.
+# Title of a step for importing a program.
+adminProgramImport.steps.save.heading=Save your program
+# Description of a step for importing a program.
+adminProgramImport.steps.save.description=Click Save to save the program to this environment. You should now be able to view the program in your program list.
+# Heading above the form for importing a program.
+adminProgramImport.json.heading=Program import
+# Instructions above the form for importing a program.
+adminProgramImport.json.instructions=To import a program, copy the JSON file content and paste into the box below.
+# Note about the largest program that can be imported.
+adminProgramImport.json.sizeNote=Note: Programs larger than 256,000 characters will cause an error. If you need to import a larger program, please contact the engineering team.
+# Screen reader label of the field for the program to import.
+adminProgramImport.json.label=Program JSON
+# Placeholder of the field for the program to import.
+adminProgramImport.json.placeholder=Paste the JSON file contents into this box.
+# Button that shows a preview of the program to import.
+adminProgramImport.json.preview=Preview program
+# Button that restarts importing a program after an error.
+adminProgramImport.tryAgain=Try again
+# Heading above the preview of the program to import.
+adminProgramImport.preview.heading=Program preview
+# Instructions above the preview of the program to import.
+adminProgramImport.preview.review=Please review the program name and details before saving.
+# Unique name of the program to import. {0} is the name.
+adminProgramImport.preview.adminName=Admin name: {0}
+# Heading above options for all questions that already exist in this environment.
+adminProgramImport.duplicates.all.heading=How do you want to handle all duplicate questions?
+# Explanation of the options for all questions that already exist in this environment.
+adminProgramImport.duplicates.all.description=Selecting an option for any individual question will override this selection
+# Option to choose what to do with each question that already exists.
+adminProgramImport.duplicates.all.decideForEach=Decide for each duplicate question individually
+# Option to use the questions that already exist.
+adminProgramImport.duplicates.all.useExisting=Use the existing questions
+# Option to create copies of the questions that already exist.
+adminProgramImport.duplicates.all.createDuplicates=Create new duplicate questions
+# Option to replace the questions that already exist.
+adminProgramImport.duplicates.all.overwrite=Overwrite all instances of the existing questions
+# Button that saves the imported program.
+adminProgramImport.preview.save=Save
+# Button that discards the preview and restarts importing a program.
+adminProgramImport.preview.startOver=Delete and start over
+# Marks a question that already exists in this environment.
+adminProgramImport.question.duplicate=Duplicate Question
+# Marks a question that does not exist in this environment yet.
+adminProgramImport.question.new=New Question
+# Unique name of a question. {0} is the name.
+adminProgramImport.question.adminId=Admin ID: {0}
+# Follows an answer option. {0} is the number of points the option is worth.
+adminProgramImport.question.score=(Score: {0})
+# Heading above options for one question that already exists in this environment.
+adminProgramImport.duplicates.one.heading=How do you want to handle this duplicate question?
+# Note shown for an enumerator, a question that asks applicants to list entities such as household members.
+adminProgramImport.duplicates.one.repeatedAlsoDuplicated=Duplicate repeated questions of this enumerator will also be set to ''Create a new duplicate question.''
+# Note shown for a question that is repeated for each entity listed in an enumerator.
+adminProgramImport.duplicates.one.optionsDisabled=Some options are disabled because the associated enumerator is set to ''Create a new duplicate question.''
+# Option as text before the "existing question" link.
+adminProgramImport.duplicates.one.useExisting.beforeLink=Use the
+# Option to create a copy of a question that already exists.
+adminProgramImport.duplicates.one.createDuplicate=Create a new duplicate question
+# Option as text before the "existing question" link.
+adminProgramImport.duplicates.one.overwrite.beforeLink=Overwrite all instances of the
+# Visible text of the link to a question that already exists.
+adminProgramImport.duplicates.one.linkText=existing question
+# Heading shown after a program is imported.
+adminProgramImport.saved.heading=Your program has been successfully imported
+# Message shown after a program is imported. {0} is the name of the program.
+adminProgramImport.saved.description={0} and its questions have been imported to your program dashboard. To view it, visit the program dashboard.
+# Button that opens the imported program.
+adminProgramImport.saved.viewProgram=View program
+# Button that restarts the import page for another program.
+adminProgramImport.saved.importAnother=Import another program
+
+#------------------------------------------------------------------------------#
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 

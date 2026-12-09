@@ -14,7 +14,11 @@
 >
   <input name="programId" th:value="${programId}" hidden />
   <input name="applicationId" th:value="${applicationId}" hidden />
-  <label th:for="${modal.fieldId}" class="usa-sr-only">Note</label>
+  <label
+    th:for="${modal.fieldId}"
+    class="usa-sr-only"
+    th:text="#{adminApplication.note.label}"
+  ></label>
   <textarea
     rows="8"
     maxlength="10000"
@@ -29,10 +33,16 @@
     class="usa-error-message display-none"
   ></div>
   <div class="display-flex flex-justify-end margin-top-2">
-    <button type="button" class="cf-modal-close usa-button usa-button--outline">
-      Cancel
-    </button>
-    <button type="submit" class="usa-button margin-right-0">Save</button>
+    <button
+      type="button"
+      class="cf-modal-close usa-button usa-button--outline"
+      th:text="#{adminApplication.cancel}"
+    ></button>
+    <button
+      type="submit"
+      class="usa-button margin-right-0"
+      th:text="#{adminApplication.note.save}"
+    ></button>
     <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
   </div>
 </form>
