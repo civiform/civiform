@@ -15,7 +15,7 @@
       ></a>
     </div>
 
-    <ul class="zero-padding usa-list--unstyled">
+    <ul class="usa-list--unstyled">
       <li th:each="answerData : ${blockSummary.answerData()}">
         <div
           th:replace="~{applicant/review/QuestionSummaryFragment :: questionSummaryFragment(${answerData})}"

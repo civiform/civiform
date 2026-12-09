@@ -76,22 +76,6 @@ html {
   font-weight: font-weight('bold');
 }
 
-// -- start
-// Backwards compatible step for migrating tailwind to keep some SVGs correctly
-// sized. This is shared in admin and applicant sides so until we rewrite SVG
-// support or migrate the admin we'll use the same settings from tailwind.
-svg {
-  &.w-auto {
-    width: auto;
-  }
-
-  &.h-5 {
-    height: 1.25rem;
-  }
-}
-
-// -- end
-
 /* Override margin values to support RTL languages. */
 .usa-identifier__logos {
   margin-right: 0;
@@ -146,14 +130,6 @@ it is around the label */
 .cf-location-checkbox-input[aria-disabled='true'] + label {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-/*
- * Make the file input element for program image upload fill the area it's given.
- * (This overrides the default USWDS style of a max-width of 30rem.)
- */
-#program-image-upload-file-input .usa-file-input {
-  max-width: none;
 }
 
 .cf-question-error-message {
@@ -448,11 +424,6 @@ ol.usa-list {
 
 // Styles for mobile
 @media (max-width: 47.9em) {
-  // Use a single column on mobile
-  .grid-container {
-    grid-template-columns: 1fr;
-  }
-
   .mobile-truncate-3 {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -486,10 +457,6 @@ h1.usa-step-indicator__heading {
 
 .usa-footer__primary-content .usa-footer__primary-link {
   text-decoration: underline;
-}
-
-.expanding-div {
-  flex-grow: 1;
 }
 
 .cf-block-form {
