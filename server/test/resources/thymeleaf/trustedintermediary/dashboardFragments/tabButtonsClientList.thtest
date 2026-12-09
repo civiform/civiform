@@ -1,6 +1,7 @@
 %NAME tabButtons - client list is the current tab
 %TEMPLATE_MODE HTML
 %MESSAGES
+tiAccount.nav.ariaLabel=Trusted Intermediary
 header.clientList=Client list
 header.acctSettings=Account settings
 # ----------------------------------------------------------------------
