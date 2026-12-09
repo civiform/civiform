@@ -1,6 +1,6 @@
 <th:block th:fragment="blockSummaryFragment(blockSummary)">
-  <div class="block-summary">
-    <div class="usa-prose block-summary-header">
+  <div class="block-summary margin-top-4 padding-y-2">
+    <div class="usa-prose display-flex flex-justify flex-align-start">
       <!-- We want h3 style, but using h3 directly is an accessibility violation. -->
       <span
         class="left-align cf-prose-h3"
@@ -8,7 +8,7 @@
         th:text="${blockSummary.block().getLocalizedName(preferredLanguage.toLocale())}"
       ></span>
       <a
-        class="usa-button usa-button--outline right-align auto-width summary-edit-button margin-left-0"
+        class="usa-button usa-button--outline right-align width-auto summary-edit-button margin-right-0 margin-top-0 margin-left-0"
         th:href="${blockSummary.editUrl()}"
         th:text="#{button.edit}"
         th:aria-describedby="'block-summary-header-' + ${blockSummary.block().getId()}"

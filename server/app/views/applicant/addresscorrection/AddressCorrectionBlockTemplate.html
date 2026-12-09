@@ -23,7 +23,7 @@
             <div
               th:replace="~{components/ToastFragment :: devOrStagingToast(${isDevOrStaging})}"
             ></div>
-            <div class="section-external">
+            <div class="margin-top-4">
               <div
                 th:replace="~{applicant/blocks/ProgressBarFragment :: progressBar(${progressBar})}"
               ></div>
@@ -32,7 +32,7 @@
             <div class="usa-prose">
               <h2 th:text="#{title.confirmAddress}"></h2>
             </div>
-            <div class="section usa-prose">
+            <div class="margin-y-3 usa-prose">
               <div
                 th:replace="~{components/AlertFragment :: alert(alertSettings=${addressAlertSettings}, headingLevel='H3')}"
               ></div>
@@ -50,7 +50,7 @@
                 name="addressJson"
                 th:value="${addressJson}"
               />
-              <fieldset class="cf-no-margin-padding border-0">
+              <fieldset class="margin-0 padding-0 border-0">
                 <legend
                   class="usa-sr-only"
                   th:text="#{title.confirmAddress}"
@@ -72,10 +72,7 @@
                 </div>
 
                 <!--/* Render suggested addresses */-->
-                <div
-                  th:if="${anySuggestions}"
-                  class="usa-prose section-internal"
-                >
+                <div th:if="${anySuggestions}" class="usa-prose margin-top-3">
                   <h4
                     id="suggested-address-heading"
                     th:if="${suggestions.size() == 1}"
@@ -104,7 +101,7 @@
               </fieldset>
 
               <!--/* Bottom nav buttons */-->
-              <div class="section-external">
+              <div class="margin-top-4">
                 <div>
                   <button
                     class="usa-button usa-button--outline margin-bottom-1"

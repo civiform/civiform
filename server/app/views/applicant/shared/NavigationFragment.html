@@ -269,7 +269,7 @@
   >
     <div class="usa-alert" aria-role="status">
       <div class="usa-alert__body">
-        <div class="ti-banner-internal">
+        <div class="display-inline">
           <span
             class="usa-alert__text"
             th:text="#{banner.viewApplication(${applicantDisplayName})}"
@@ -499,7 +499,7 @@
 
 <section
   th:fragment="adminPreviewBackButton(goBackToAdminUrl)"
-  class="grid-container section"
+  class="grid-container margin-y-3"
   th:if="${userIsAdmin}"
 >
   <div class="grid-row">
