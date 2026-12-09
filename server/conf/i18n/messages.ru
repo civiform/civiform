@@ -2319,8 +2319,8 @@ adminProgramImport.saved.importAnother=Import another program
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
-# Caption for the table showing submissions by program
-caption.submissionsByProgram=Заявки по программам (все программы)
+# Caption for the table showing submissions by program. CiviForm admins see every program; program admins see only the programs they administer.
+caption.submissionsByProgram.v2=Submissions by program
 # Column header for program name
 content.program=Программа
 # Column header for number of submissions
@@ -2335,8 +2335,8 @@ content.timeToCompleteP75=Время завершения (p75)
 content.timeToCompleteP99=Время завершения (p99)
 # Text on button to download CSV file
 button.downloadCsv=Скачать CSV
-# Caption for the table showing submissions by month
-caption.submissionsByMonth=Заявки по месяцам (все программы)
+# Caption for the table showing submissions by month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
+caption.submissionsByMonth.v2=Submissions by month
 # Column header for month
 content.month=Месяц
 # Heading above the numbered notes that explain the time to complete columns in a reporting table
