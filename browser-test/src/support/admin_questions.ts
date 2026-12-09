@@ -327,7 +327,7 @@ export class AdminQuestions {
     questionName: string,
   ): Promise<ElementHandle<HTMLElement>> {
     await this.page.click(
-      this.selectProgramReferencesFromRow(questionName) + ' a',
+      this.selectProgramReferencesFromRow(questionName) + ' button',
     )
 
     const modal = await waitForAnyModal(this.page)

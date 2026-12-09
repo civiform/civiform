@@ -48,7 +48,7 @@ function hideAllDropdownsExcept(openDropdownId: string) {
     if (!panel || panel.id === openDropdownId) {
       return
     }
-    panel.classList.add('hidden')
+    setElementHidden(panel, true)
     if (trigger.hasAttribute('aria-expanded')) {
       trigger.setAttribute('aria-expanded', 'false')
     }

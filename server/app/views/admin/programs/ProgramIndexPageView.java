@@ -3,17 +3,17 @@ package views.admin.programs;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.LegacyTailwindLayoutBaseView;
+import views.admin.TransitionalLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /**
  * Thymeleaf view for the CiviForm admin's program list page, rendering ProgramIndexPage.html.
  *
- * <p>Uses the transitional {@link LegacyTailwindLayoutBaseView} and is slated for replacement by an
+ * <p>Uses the transitional {@link TransitionalLayoutBaseView} and is slated for replacement by an
  * {@code AdminLayoutBaseView} page in the admin redesign.
  */
 public final class ProgramIndexPageView
-    extends LegacyTailwindLayoutBaseView<ProgramIndexPageViewModel> {
+    extends TransitionalLayoutBaseView<ProgramIndexPageViewModel> {
 
   @Inject
   public ProgramIndexPageView(LayoutDeps layoutDeps) {
