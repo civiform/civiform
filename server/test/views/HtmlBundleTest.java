@@ -7,6 +7,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static support.FakeRequestBuilder.fakeRequest;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
+import com.google.common.collect.ImmutableList;
 import j2html.tags.specialized.DivTag;
 import org.junit.Before;
 import org.junit.Test;
@@ -104,7 +105,7 @@ public final class HtmlBundleTest extends ResetPostgres {
                                 p("Modal content"))));
 
     bundle
-        .addUswdsModals(modal)
+        .addUswdsModals(ImmutableList.of(modal))
         .setJsBundle(JsBundle.APPLICANT)
         .setBundledAssetsFinder(bundledAssetsFinder);
 
@@ -128,7 +129,7 @@ public final class HtmlBundleTest extends ResetPostgres {
     DivTag modal2 = div().withClass("usa-modal").withId("test-modal-2").with(p("Second modal"));
 
     bundle
-        .addUswdsModals(modal1, modal2)
+        .addUswdsModals(ImmutableList.of(modal1, modal2))
         .setJsBundle(JsBundle.APPLICANT)
         .setBundledAssetsFinder(bundledAssetsFinder);
 

@@ -8,7 +8,6 @@ import com.google.auto.value.AutoValue;
 import j2html.tags.ContainerTag;
 import j2html.tags.specialized.ButtonTag;
 import j2html.tags.specialized.DivTag;
-import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 import play.i18n.Messages;
@@ -31,15 +30,6 @@ public abstract class Modal {
 
   public abstract String modalId();
 
-  /**
-   * Informs where this modal is seen.
-   *
-   * <p>If the location is {@code Location.APPLICANT_FACING}, then {@code messages()} is required to
-   * be present so that the modal is correctly localized.
-   */
-  public abstract Location location();
-
-  /** Required to be set if this modal is applicant-facing; optional otherwise. */
   public abstract Optional<Messages> messages();
 
   public abstract ContainerTag<?> content();
@@ -50,21 +40,13 @@ public abstract class Modal {
 
   public abstract Width width();
 
-  public abstract RepeatOpenBehavior repeatOpenBehavior();
-
   public static Modal.RequiredModalId builder() {
     // Set some defaults before the user sets their own values.
-    return new AutoValue_Modal.Builder()
-        .setWidth(Width.DEFAULT)
-        .setRepeatOpenBehavior(RepeatOpenBehavior.alwaysShow());
+    return new AutoValue_Modal.Builder().setWidth(Width.DEFAULT);
   }
 
   public interface RequiredModalId {
-    RequiredLocation setModalId(String modalId);
-  }
-
-  public interface RequiredLocation {
-    RequiredContent setLocation(Location location);
+    RequiredContent setModalId(String modalId);
   }
 
   public interface RequiredContent {
@@ -76,24 +58,17 @@ public abstract class Modal {
   }
 
   @AutoValue.Builder
-  public abstract static class Builder
-      implements RequiredModalId, RequiredLocation, RequiredTitle, RequiredContent {
+  public abstract static class Builder implements RequiredModalId, RequiredTitle, RequiredContent {
     public abstract Builder setMessages(Messages messages);
 
     public abstract Builder setTriggerButtonContent(ButtonTag triggerButtonContent);
 
     public abstract Builder setWidth(Width width);
 
-    public abstract Builder setRepeatOpenBehavior(RepeatOpenBehavior repeatOpenBehavior);
-
     // Effectively private (here and below). Java does not allow private abstract methods.
     abstract String modalTitle();
 
     abstract String modalId();
-
-    abstract Location location();
-
-    abstract Optional<Messages> messages();
 
     // This is the build method that AutoValue will generate an implementation for.
     abstract Modal autoBuild();
@@ -104,19 +79,13 @@ public abstract class Modal {
       if (modalTitle() == null) {
         setModalTitle(modalId());
       }
-      if (location() == Location.APPLICANT_FACING && messages().isEmpty()) {
-        throw new IllegalArgumentException("Messages must be set if the modal is applicant-facing");
-      }
       return autoBuild();
     }
   }
 
   public enum Width {
     DEFAULT("w-auto"),
-    HALF("w-1/2"),
-    THIRD("w-1/3"),
-    FOURTH("w-1/4"),
-    THREE_FOURTHS("w-9/12");
+    THIRD("w-1/3");
 
     private final String width;
 
@@ -126,59 +95,6 @@ public abstract class Modal {
 
     public String getStyle() {
       return this.width;
-    }
-  }
-
-  /** Describes where this modal will be seen. */
-  public enum Location {
-    /** This modal is seen by applicants. */
-    APPLICANT_FACING,
-    /** This modal is only seen by admins, never applicants. */
-    ADMIN_FACING,
-    /** This modal is only seen when debug mode is enabled. */
-    DEBUG,
-  }
-
-  /**
-   * Governs the behavior of the Modal if it were to be opened more than once. By default, shows the
-   * Modal every time it is triggered. By setting showOnlyOnce to true, the Modal will only be shown
-   * once.
-   *
-   * <p>In addition, setting the bypassUrl will allow the user to be redirected somewhere else
-   * (presumably where they would have gone after dismissing the Modal) if the modal were opened
-   * again when showOnlyOnce is true.
-   */
-  @AutoValue
-  public abstract static class RepeatOpenBehavior {
-    // Whether to limit displaying the Modal to once. Defaults to false.
-    public abstract boolean showOnlyOnce();
-
-    // Where to redirect the user if they try to open the Modal again when showOnlyOnce is true.
-    // If empty, nothing will happen upon trying to open the Modal again.
-    public abstract Optional<String> bypassUrl();
-
-    // The group for this Modal. If two Modals have the same group, then opening one
-    // of them will prevent any Modal in the group from being shown again.
-    public abstract Group group();
-
-    public enum Group {
-      NONE,
-      PROGRAMS_INDEX_LOGIN_PROMPT,
-      PROGRAM_SLUG_LOGIN_PROMPT;
-    }
-
-    public static RepeatOpenBehavior alwaysShow() {
-      return new AutoValue_Modal_RepeatOpenBehavior(
-          /* showOnlyOnce= */ false, /* bypassUrl= */ Optional.empty(), Group.NONE);
-    }
-
-    public static RepeatOpenBehavior showOnlyOnce(Group group) {
-      return new AutoValue_Modal_RepeatOpenBehavior(
-          /* showOnlyOnce= */ true, /* bypassUrl= */ Optional.empty(), group);
-    }
-
-    public static RepeatOpenBehavior showOnlyOnce(Group group, String bypassUrl) {
-      return new AutoValue_Modal_RepeatOpenBehavior(true, Optional.of(bypassUrl), group);
     }
   }
 
@@ -203,13 +119,6 @@ public abstract class Modal {
             "lg:" + width().getStyle(),
             "top-1/2");
     divTag.withClasses(modalStyles);
-    if (repeatOpenBehavior().showOnlyOnce()) {
-      divTag.attr(
-          "only-show-once-group", repeatOpenBehavior().group().name().toLowerCase(Locale.ROOT));
-      if (repeatOpenBehavior().bypassUrl().isPresent()) {
-        divTag.attr("bypass-url", repeatOpenBehavior().bypassUrl().get());
-      }
-    }
 
     return divTag;
   }

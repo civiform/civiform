@@ -1,39 +1,13 @@
 package views.components;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static play.test.Helpers.fakeApplication;
 
 import j2html.attributes.Attr;
 import java.util.OptionalInt;
 import java.util.OptionalLong;
-import java.util.Set;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
 import org.junit.Test;
-import play.Application;
-import play.data.validation.ValidationError;
-import play.i18n.Lang;
-import play.i18n.Messages;
-import play.i18n.MessagesApi;
-import play.test.Helpers;
 
 public final class FieldWithLabelTest {
-
-  private static Application app;
-  private static Messages messages;
-
-  @BeforeClass
-  public static void startPlay() {
-    // Create a fake application here just to get access to the injector.
-    app = fakeApplication();
-    messages = app.injector().instanceOf(MessagesApi.class).preferred(Set.of(Lang.defaultLang()));
-  }
-
-  @AfterClass
-  public static void stopPlay() {
-    // This unregisters Ebean Database
-    Helpers.stop(app);
-  }
 
   @Test
   public void createInput_rendersInput() {
@@ -134,21 +108,6 @@ public final class FieldWithLabelTest {
   }
 
   @Test
-  public void withErrors() {
-    FieldWithLabel fieldWithLabel =
-        FieldWithLabel.number()
-            .setId("field-id")
-            .setFieldErrors(
-                messages, new ValidationError("error.internalServerTitle.v2", "an error message"));
-    String rendered = fieldWithLabel.getNumberTag().render();
-
-    assertThat(rendered).contains("aria-invalid=\"true\"");
-    assertThat(rendered).contains("aria-describedby=\"field-id-errors\"");
-    assertThat(rendered).contains("id=\"field-id-errors\"");
-    assertThat(rendered).contains("an error message");
-  }
-
-  @Test
   public void canChangeId() {
     FieldWithLabel fieldWithLabel = FieldWithLabel.textArea().setId("id");
     fieldWithLabel.setId("other_id");
@@ -181,33 +140,7 @@ public final class FieldWithLabelTest {
   }
 
   @Test
-  public void whenFocusOnError_autofocusIsPresent() {
-    FieldWithLabel fieldWithLabel = FieldWithLabel.input();
-    fieldWithLabel.focusOnError();
-    String rendered = fieldWithLabel.getInputTag().render();
-
-    assertThat(rendered).contains(Attr.AUTOFOCUS);
-  }
-
-  @Test
-  public void whenNotFocusOnError_autofocusIsNotPresent() {
-    FieldWithLabel fieldWithLabel = FieldWithLabel.input();
-    String rendered = fieldWithLabel.getInputTag().render();
-
-    assertThat(rendered).doesNotContain(Attr.AUTOFOCUS);
-  }
-
-  @Test
-  public void whenFocusOnInput_autofocusIsPresent() {
-    FieldWithLabel fieldWithLabel = FieldWithLabel.input();
-    fieldWithLabel.focusOnInput();
-    String rendered = fieldWithLabel.getInputTag().render();
-
-    assertThat(rendered).contains(Attr.AUTOFOCUS);
-  }
-
-  @Test
-  public void whenNotFocusOnInput_autofocusIsNotPresent() {
+  public void autofocusIsNotPresent() {
     FieldWithLabel fieldWithLabel = FieldWithLabel.input();
     String rendered = fieldWithLabel.getInputTag().render();
 

@@ -24,24 +24,6 @@ public final class CreateQuestionButton {
 
   /**
    * Renders the "Create new question" button with a question type dropdown, customized for the
-   * standalone admin questions list page.
-   */
-  public static DivTag renderCreateQuestionButtonForQuestionListPage(
-      SettingsManifest settingsManifest, Http.Request request) {
-    return renderCreateQuestionButton(
-        controllers.admin.routes.AdminQuestionController.index(Optional.empty()).url(),
-        /* isPrimaryButton= */ true,
-        /* enumeratorQuestion= */ Optional.empty(),
-        /* isRepeatingBlock= */ true,
-        settingsManifest,
-        request,
-        /* isEmptyBlock= */ true,
-        /* isProgramPage= */ false,
-        /* isInitialQuestion= */ false);
-  }
-
-  /**
-   * Renders the "Create new question" button with a question type dropdown, customized for the
    * program block edit page's question bank sidebar.
    */
   public static DivTag renderCreateQuestionButtonForProgramQuestionBank(

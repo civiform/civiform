@@ -107,10 +107,6 @@ public final class HtmlBundle {
     return this;
   }
 
-  public HtmlBundle addUswdsModals(DivTag... modalTags) {
-    return addUswdsModals(Arrays.asList(modalTags));
-  }
-
   public HtmlBundle addUswdsModals(Collection<DivTag> modalTags) {
     uswdsModals.addAll(modalTags);
     return this;
