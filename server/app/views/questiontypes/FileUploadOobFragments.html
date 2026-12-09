@@ -47,7 +47,7 @@
   ></span>
   <th:block th:if="${fileUploadQuestion.getFileKeyListValue().isPresent()}">
     <li
-      class="grid-row margin-y-1"
+      class="grid-row flex-align-center margin-y-1"
       th:each="fileKey, iter : ${fileUploadQuestion.getFileKeyListValue().get()}"
       th:if="${!#strings.isEmpty(fileKey)}"
       th:with="fileName=${fileUploadQuestion.getFileNameForIndex(iter.index).orElse(fileKey)}"
@@ -57,7 +57,7 @@
         th:text="${fileName}"
       ></span>
       <button
-        class="usa-button usa-button--unstyled cf-disable-when-uploading"
+        class="usa-button usa-button--unstyled minh-6 zero-top-margin cf-disable-when-uploading"
         hx-swap="none"
         th:aria-label="#{link.removeFileSr(${fileName})}"
         th:hx-post="${hxRemoveFileUrl}"

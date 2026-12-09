@@ -139,7 +139,7 @@ export class AdminQuestions {
   }
 
   selectorForExportOption(exportOption: string) {
-    return `label:has-text("${exportOption}") input`
+    return `.usa-radio:has(label:text-is("${exportOption}")) input`
   }
 
   async expectAdminQuestionsPageWithSuccessToast(successText: string) {
@@ -240,9 +240,8 @@ export class AdminQuestions {
       throw new Error('A non-empty export option must be provided')
     }
 
-    await this.page
-      .getByRole('radio', {name: exportOption, exact: true})
-      .check()
+    // USWDS moves the radio input off-screen, so check it through its label.
+    await this.page.getByText(exportOption, {exact: true}).check()
   }
 
   async selectDisplayMode(displayMode: QuestionDisplayMode | null) {
@@ -250,7 +249,11 @@ export class AdminQuestions {
       throw new Error('A non-empty displayMode option must be provided')
     }
 
-    await this.page.getByRole('radio', {name: displayMode}).check()
+    // USWDS moves the radio input off-screen, so check it through its label.
+    await this.page
+      .getByRole('group', {name: 'Display Mode'})
+      .locator('label', {hasText: displayMode})
+      .check()
   }
 
   async updateQuestionText(updateText: string) {
@@ -324,7 +327,7 @@ export class AdminQuestions {
     questionName: string,
   ): Promise<ElementHandle<HTMLElement>> {
     await this.page.click(
-      this.selectProgramReferencesFromRow(questionName) + ' a',
+      this.selectProgramReferencesFromRow(questionName) + ' button',
     )
 
     const modal = await waitForAnyModal(this.page)

@@ -99,19 +99,19 @@ lazy val root = (project in file("."))
       "com.googlecode.owasp-java-html-sanitizer" % "owasp-java-html-sanitizer" % "20261110.1",
 
       // Amazon AWS SDK
-      "software.amazon.awssdk" % "s3" % "2.59.11",
-      "software.amazon.awssdk" % "ses" % "2.59.11",
+      "software.amazon.awssdk" % "s3" % "2.60.0",
+      "software.amazon.awssdk" % "ses" % "2.60.0",
 
       // Microsoft Azure SDK
-      "com.azure" % "azure-identity" % "1.18.1",
-      "com.azure" % "azure-storage-blob" % "12.32.0",
+      "com.azure" % "azure-identity" % "1.19.0",
+      "com.azure" % "azure-storage-blob" % "12.37.2",
 
       // Graph API
       "com.microsoft.graph" % "microsoft-graph" % "6.74.0",
 
       // Database and database testing libraries
       "org.postgresql" % "postgresql" % "42.7.15",
-      "com.google.cloud.sql" % "postgres-socket-factory" % "1.31.1",
+      "com.google.cloud.sql" % "postgres-socket-factory" % "1.31.2",
       "com.h2database" % "h2" % "2.5.252" % Test,
 
       // Metrics collection and export for Prometheus. See filters.PrometheusRequestMetricsFilter
@@ -164,7 +164,7 @@ lazy val root = (project in file("."))
       ),
       // Errorprone
       "com.google.errorprone" % "error_prone_core" % errorProneVersion,
-      "org.checkerframework" % "dataflow-errorprone" % "4.4.0",
+      "org.checkerframework" % "dataflow-errorprone" % "4.5.0",
 
       // Apache libraries for export
       "org.apache.commons" % "commons-csv" % "1.14.1",
@@ -173,7 +173,7 @@ lazy val root = (project in file("."))
       // pdf library for export
       "com.itextpdf" % "itextpdf" % "5.5.13.7",
       // Phone number formatting and validation dependency
-      "com.googlecode.libphonenumber" % "libphonenumber" % "9.0.44",
+      "com.googlecode.libphonenumber" % "libphonenumber" % "9.0.45",
 
       // Slugs for deeplinking.
       "com.github.slugify" % "slugify" % "4.0.1",

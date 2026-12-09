@@ -380,11 +380,7 @@ public final class ApplicantProgramBlocksControllerTest extends WithMockedProfil
     long initialQuestionId =
         enumeratorQuestion.getQuestionDefinition().getEnumeratorInitialQuestionId().orElseThrow();
     QuestionModel initialQuestion =
-        instanceOf(QuestionRepository.class)
-            .lookupQuestion(initialQuestionId)
-            .toCompletableFuture()
-            .join()
-            .orElseThrow();
+        instanceOf(QuestionRepository.class).lookupQuestion(initialQuestionId).orElseThrow();
     return ProgramBuilder.newActiveProgram()
         .withBlock()
         .withRequiredQuestions(enumeratorQuestion, initialQuestion)

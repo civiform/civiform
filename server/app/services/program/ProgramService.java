@@ -1619,10 +1619,8 @@ public final class ProgramService {
           "Something happened to the program's block while trying to move it", e);
     }
     return syncProgramDefinitionQuestions(
-            programRepository.getShallowProgramDefinition(
-                programRepository.updateProgramSync(program)))
-        .toCompletableFuture()
-        .join();
+        programRepository.getShallowProgramDefinition(programRepository.updateProgramSync(program)),
+        questionService.getReadOnlyQuestionServiceSync());
   }
 
   /**
@@ -1751,8 +1749,7 @@ public final class ProgramService {
     // Add existing block questions.
     updatedBlockQuestions.addAll(blockDefinition.programQuestionDefinitions());
 
-    ReadOnlyQuestionService roQuestionService =
-        questionService.getReadOnlyQuestionService().toCompletableFuture().join();
+    ReadOnlyQuestionService roQuestionService = questionService.getReadOnlyQuestionServiceSync();
 
     Set<Long> newFlowEnumIds = new HashSet<>();
     for (long questionId : questionIds) {

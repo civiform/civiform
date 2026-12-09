@@ -1,39 +1,41 @@
 <!--/*
-  Labeled date input field, legacy FieldWithLabel-parity markup for migrated admin pages.
+  Labeled date input field, USWDS markup for migrated admin pages.
 
   Mirrors TextField.html, but emits the <input type="date"> that
   FieldWithLabel.date().getDateTag() produced. The legacy callers never
   marked these fields required or disabled, so the required indicator is
   always rendered hidden.
 
+  Every caller lays the label out inline beside the input, so the label and
+  input drop their USWDS top margins to center on each other.
+
   Parameters:
-    wrapperClasses - the wrapper's full class attribute; 'mb-2' is the
-                     default, callers that chained .withClasses(...) on the
-                     tag replaced it.
+    wrapperClasses - extra classes appended to the usa-form-group wrapper;
+                     pass '' for none. Inline callers pass
+                     'display-flex flex-align-center'.
 
   Field ids: callers pass a fixed id, or generate a random 8-character
   alphabetic id so labels stay associated with inputs.
 */-->
 <div
   th:fragment="dateField(id, name, label, value, wrapperClasses)"
-  th:class="${wrapperClasses}"
+  class="usa-form-group"
+  th:classappend="${wrapperClasses}"
 >
-  <label
-    th:for="${id}"
-    class="pointer-events-none text-gray-600 text-base px-1 py-2"
+  <label th:for="${id}" class="usa-label maxw-none margin-top-0 margin-right-1"
     >[[${label}]]<span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
     ></span
   ></label>
-  <div class="flex flex-col">
+  <div class="display-flex flex-column">
     <input
       type="date"
       th:value="${value}"
       maxlength="10000"
       th:id="${id}"
       th:name="${name}"
-      class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue placeholder-gray-500"
+      class="usa-input maxw-full margin-top-0"
     />
-    <div th:id="|${id}-errors|" class="text-red-600 text-xs p-1 hidden"></div>
+    <div th:id="|${id}-errors|" class="usa-error-message display-none"></div>
   </div>
 </div>
