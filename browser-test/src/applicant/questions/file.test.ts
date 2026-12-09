@@ -132,6 +132,7 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
 
     /** Regression test for https://github.com/civiform/civiform/issues/6516. */
     test('missing file error disappears when file uploaded', async ({
+      page,
       applicantQuestions,
       applicantFileQuestion,
     }) => {
@@ -142,6 +143,7 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       await applicantFileQuestion.expectQuestionMarkedInvalid(
         fileUploadQuestionText,
       )
+      await validateAccessibility(page)
 
       await applicantQuestions.answerFileUploadQuestionFromAssets(
         'file-upload.png',
@@ -151,6 +153,7 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       await applicantFileQuestion.expectQuestionNotMarkedInvalid(
         fileUploadQuestionText,
       )
+      await validateAccessibility(page)
     })
 
     test('too large file error', async ({
