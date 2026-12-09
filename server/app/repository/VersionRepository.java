@@ -305,7 +305,8 @@ public final class VersionRepository {
       draft.setLifecycleStage(LifecycleStage.ACTIVE);
 
       Preconditions.checkState(
-          !getProgramsForVersion(draft).isEmpty() || !getQuestionsForVersion(draft).isEmpty(),
+          !getProgramsForVersionWithoutCache(draft).isEmpty()
+              || !getQuestionsForVersionWithoutCache(draft).isEmpty(),
           "Must have at least 1 program or question in the draft version.");
       draft.save();
       active.save();
@@ -614,7 +615,7 @@ public final class VersionRepository {
    */
   public ImmutableList<QuestionModel> getQuestionsForVersion(VersionModel version) {
     // Only set the version cache for active and obsolete versions
-    if (settingsManifest.getVersionCacheEnabled() && version.id <= getActiveVersion().id) {
+    if (settingsManifest.getVersionCacheEnabled() && isCacheableVersion(version)) {
       return questionsByVersionCache.getOrElseUpdate(
           String.valueOf(version.id), version::getQuestions);
     }
@@ -689,11 +690,16 @@ public final class VersionRepository {
    */
   public ImmutableList<ProgramModel> getProgramsForVersion(VersionModel version) {
     // Only set the version cache for active and obsolete versions
-    if (settingsManifest.getVersionCacheEnabled() && version.id <= getActiveVersion().id) {
+    if (settingsManifest.getVersionCacheEnabled() && isCacheableVersion(version)) {
       return programsByVersionCache.getOrElseUpdate(
           String.valueOf(version.id), () -> getProgramsForVersionWithoutCache(version));
     }
     return getProgramsForVersionWithoutCache(version);
+  }
+
+  private static boolean isCacheableVersion(VersionModel version) {
+    return version.getLifecycleStage() == LifecycleStage.ACTIVE
+        || version.getLifecycleStage() == LifecycleStage.OBSOLETE;
   }
 
   /** Returns the programs for a version if the version is present. */

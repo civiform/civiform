@@ -1379,6 +1379,54 @@ public final class VersionRepositoryTest extends ResetPostgres {
   }
 
   @Test
+  public void getProgramsForVersion_cacheHit_doesNotQueryDatabase() {
+    Mockito.when(mockSettingsManifest.getVersionCacheEnabled()).thenReturn(true);
+    versionRepository.getDraftVersionOrCreate();
+    resourceCreator.insertDraftProgram("first-program");
+    versionRepository.publishNewSynchronizedVersion();
+    VersionModel activeVersion = versionRepository.getActiveVersion();
+
+    ImmutableList<ProgramModel> initial = versionRepository.getProgramsForVersion(activeVersion);
+
+    sqlStatementsSinceLastCount();
+    ImmutableList<ProgramModel> cached = versionRepository.getProgramsForVersion(activeVersion);
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+    assertThat(cached).isEqualTo(initial);
+  }
+
+  @Test
+  public void getQuestionsForVersion_cacheHit_doesNotQueryDatabase() {
+    Mockito.when(mockSettingsManifest.getVersionCacheEnabled()).thenReturn(true);
+    VersionModel version1 = versionRepository.getDraftVersionOrCreate();
+    QuestionModel question = resourceCreator.insertQuestion("first-question");
+    question.addVersion(version1).save();
+    versionRepository.publishNewSynchronizedVersion();
+    VersionModel activeVersion = versionRepository.getActiveVersion();
+
+    ImmutableList<QuestionModel> initial = versionRepository.getQuestionsForVersion(activeVersion);
+
+    sqlStatementsSinceLastCount();
+    ImmutableList<QuestionModel> cached = versionRepository.getQuestionsForVersion(activeVersion);
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+    assertThat(cached).isEqualTo(initial);
+  }
+
+  @Test
+  public void publishNewSynchronizedVersion_doesNotPopulateVersionCaches() {
+    Mockito.when(mockSettingsManifest.getVersionCacheEnabled()).thenReturn(true);
+    VersionModel draftVersion = versionRepository.getDraftVersionOrCreate();
+    resourceCreator.insertDraftProgram("first-program");
+    QuestionModel question = resourceCreator.insertQuestion("first-question");
+    question.addVersion(draftVersion).save();
+
+    versionRepository.publishNewSynchronizedVersion();
+
+    String versionKey = String.valueOf(draftVersion.id);
+    assertThat(programsByVersionCache.get(versionKey)).isEmpty();
+    assertThat(questionsByVersionCache.get(versionKey)).isEmpty();
+  }
+
+  @Test
   public void testAnyDisabledPrograms_activeProgramDisabled() {
     // When no programs, there are no disabled programs
     assertThat(versionRepository.anyDisabledPrograms()).isFalse();
