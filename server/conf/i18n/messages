@@ -340,6 +340,77 @@ title.tiDashboard=Trusted Intermediary - Manage Clients - CiviForm
 # HTML document title for the trusted intermediary account settings page
 title.tiAccountSettings=Trusted Intermediary - View Account Settings - CiviForm
 
+#------------------------------------------------------------------------------#
+#  TRUSTED INTERMEDIARY NAVIGATION AND ACCOUNT SETTINGS                        #
+#------------------------------------------------------------------------------#
+
+# Screen reader label of the client list and account settings links on the trusted intermediary dashboard.
+tiAccount.nav.ariaLabel=Trusted Intermediary
+# Shown instead of the email address of an organization member who does not have one.
+tiAccount.noEmailAddress=(no email address)
+# Status of an organization member who has signed in.
+tiAccount.signedIn=OK
+# Status of an organization member who has never signed in.
+tiAccount.notSignedIn=Not yet signed in.
+
+#------------------------------------------------------------------------------#
+#  ADMIN TRUSTED INTERMEDIARY GROUPS                                           #
+#------------------------------------------------------------------------------#
+
+# Heading above the form for creating a trusted intermediary group, an organization that applies on behalf of clients.
+adminTiGroups.create.heading=Create new trusted intermediary
+# Label of the field for the name of a trusted intermediary group.
+adminTiGroups.create.name=Name
+# Label of the field for the description of a trusted intermediary group.
+adminTiGroups.create.description=Description
+# Button that creates a trusted intermediary group.
+adminTiGroups.create.submit=Create
+# Heading above the list of trusted intermediary groups.
+adminTiGroups.list.heading=Existing trusted intermediaries
+# Column header for the name and description of a trusted intermediary group.
+adminTiGroups.list.nameAndDescription=Name / Description
+# Column header for the number of members and clients a trusted intermediary group has.
+adminTiGroups.list.size=Size
+# Column header for the buttons that edit or delete a trusted intermediary group.
+adminTiGroups.list.actions=Actions
+# Button that opens the members of a trusted intermediary group.
+adminTiGroups.list.editMembers=Edit members
+# Button that deletes a trusted intermediary group.
+adminTiGroups.list.delete=Delete
+# Label of the selector that changes the order of the trusted intermediary groups.
+adminTiGroups.list.sortBy=Sort by:
+# Number of members in a trusted intermediary group. {0} is a number.
+adminTiGroups.list.members=Members: {0}
+# Number of clients a trusted intermediary group has. {0} is a number.
+adminTiGroups.list.clients=Clients: {0}
+# Placeholder of the selector that changes the order of the trusted intermediary groups.
+adminTiGroups.list.selectSort=-- Select sort --
+# Button that applies the selected order.
+adminTiGroups.list.sort=Sort
+
+#------------------------------------------------------------------------------#
+#  ADMIN TRUSTED INTERMEDIARY GROUP MEMBERS                                    #
+#------------------------------------------------------------------------------#
+
+# Link back to the list of trusted intermediary groups.
+adminTiGroupMembers.back=Back to all intermediaries
+# Label of the field for the email address of a member to add to the group.
+adminTiGroupMembers.emailAddress=Member email address
+# Button that adds a member to the group.
+adminTiGroupMembers.add=Add
+# Column header for the name and email address of a group member.
+adminTiGroupMembers.members=Members
+# Column header for whether a group member has signed in.
+adminTiGroupMembers.status=Status
+# Column header for the button that removes a group member.
+adminTiGroupMembers.actions=Actions
+# Status of a group member who has signed in.
+adminTiGroupMembers.signedIn=OK
+# Status of a group member who has never signed in.
+adminTiGroupMembers.notSignedIn=Not yet signed in.
+# Button that removes a member from the group.
+adminTiGroupMembers.delete=Delete
+
 #------------------------------------------------------------------------#
 # APPLICANT APPLICATION REVIEW PAGE - text when reviewing an application #
 #------------------------------------------------------------------------#

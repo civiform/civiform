@@ -18,7 +18,7 @@
     th:text="${model.errorMessage}"
   ></div>
 
-  <h1>Create new trusted intermediary</h1>
+  <h1 th:text="#{adminTiGroups.create.heading}"></h1>
   <div
     class="maxw-tablet margin-top-3 padding-x-2 padding-bottom-3 border-1px border-base-lighter shadow-2"
   >
@@ -27,7 +27,11 @@
              value attribute. These values are user submitted text sent back
              through the flash after a failed create. */-->
       <div class="usa-form-group">
-        <label class="usa-label" for="group-name-input">Name</label>
+        <label
+          class="usa-label"
+          for="group-name-input"
+          th:text="#{adminTiGroups.create.name}"
+        ></label>
         <input
           type="text"
           id="group-name-input"
@@ -38,9 +42,11 @@
         />
       </div>
       <div class="usa-form-group">
-        <label class="usa-label" for="group-description-input"
-          >Description</label
-        >
+        <label
+          class="usa-label"
+          for="group-description-input"
+          th:text="#{adminTiGroups.create.description}"
+        ></label>
         <input
           type="text"
           id="group-description-input"
@@ -55,21 +61,29 @@
         th:value="${templateGlobals.csrfToken()}"
         name="csrfToken"
       />
-      <button type="submit" class="usa-button margin-top-3">Create</button>
+      <button
+        type="submit"
+        class="usa-button margin-top-3"
+        th:text="#{adminTiGroups.create.submit}"
+      ></button>
     </form>
   </div>
 
   <div
     class="display-flex flex-align-end flex-justify flex-wrap margin-top-6 margin-bottom-1"
   >
-    <h2 class="margin-0">Existing trusted intermediaries</h2>
+    <h2 class="margin-0" th:text="#{adminTiGroups.list.heading}"></h2>
     <!--/* Sort select, wired up by admin_trusted_intermediary_list.ts through
          the cf-ti-list id and the cf-ti-sublist / cf-ti-element classes below. */-->
     <div>
-      <label for="cf-ti-list" class="usa-label margin-top-0">Sort by:</label>
+      <label
+        for="cf-ti-list"
+        class="usa-label margin-top-0"
+        th:text="#{adminTiGroups.list.sortBy}"
+      ></label>
       <select id="cf-ti-list" name="" class="usa-select">
         <option value="" hidden></option>
-        <optgroup label="Sort by:">
+        <optgroup th:label="#{adminTiGroups.list.sortBy}">
           <option
             th:each="sortOption : ${model.sortOptions}"
             class="cf-multi-option-question-option cf-multi-option-value"
@@ -85,9 +99,13 @@
   <table class="usa-table usa-table--striped width-full">
     <thead>
       <tr>
-        <th scope="col">Name / Description</th>
-        <th scope="col">Size</th>
-        <th scope="col" class="text-right">Actions</th>
+        <th scope="col" th:text="#{adminTiGroups.list.nameAndDescription}"></th>
+        <th scope="col" th:text="#{adminTiGroups.list.size}"></th>
+        <th
+          scope="col"
+          class="text-right"
+          th:text="#{adminTiGroups.list.actions}"
+        ></th>
       </tr>
     </thead>
     <!--/* cf-ti-sublist goes on tbody, not table. The sort script appends the
@@ -110,11 +128,11 @@
         <td data-testid="ti-member">
           <div
             class="text-semibold"
-            th:text="|Members: ${group.memberCount}|"
+            th:text="#{adminTiGroups.list.members(${#strings.toString(group.memberCount)})}"
           ></div>
           <div
             class="font-sans-xs"
-            th:text="|Clients: ${group.clientCount}|"
+            th:text="#{adminTiGroups.list.clients(${#strings.toString(group.clientCount)})}"
           ></div>
         </td>
         <td>
@@ -129,7 +147,7 @@
               <svg
                 th:replace="~{admin/shared/LegacySvgFragments :: iconEdit('usa-icon margin-right-05')}"
               ></svg>
-              <span>Edit members</span>
+              <span th:text="#{adminTiGroups.list.editMembers}"></span>
             </button>
             <form method="POST" th:action="${group.deleteUrl}">
               <input
@@ -144,7 +162,7 @@
                 <svg
                   th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-05')}"
                 ></svg>
-                <span>Delete</span>
+                <span th:text="#{adminTiGroups.list.delete}"></span>
               </button>
             </form>
           </div>
