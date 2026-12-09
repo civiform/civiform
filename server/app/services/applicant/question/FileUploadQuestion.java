@@ -86,12 +86,8 @@ public final class FileUploadQuestion extends AbstractQuestion {
       return true;
     }
 
-    // No max, so we can always upload.
-    if (!getQuestionDefinition().getMaxFiles().isPresent()) {
-      return true;
-    }
-
-    return getFileKeyListValue().get().size() < getQuestionDefinition().getMaxFiles().getAsInt();
+    // A question with no maximum is held to the most files any question can take.
+    return getFileKeyListValue().get().size() < getQuestionDefinition().getEffectiveMaxFiles();
   }
 
   public Optional<String> getOriginalFileName() {

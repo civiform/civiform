@@ -1,7 +1,6 @@
 package forms.questions;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertThrows;
 
 import java.util.Locale;
 import java.util.OptionalInt;
@@ -82,9 +81,47 @@ public final class FileUploadQuestionFormTest {
   }
 
   @Test
-  public void setMaxFiles_invalidStringThrowsException() throws Exception {
+  public void setMaxFiles_emptyValue_isUnset() {
     FileUploadQuestionForm form = new FileUploadQuestionForm();
 
-    assertThrows(NumberFormatException.class, () -> form.setMaxFiles("four"));
+    form.setMaxFiles("");
+
+    assertThat(form.getMaxFiles()).isEmpty();
+  }
+
+  @Test
+  public void setMaxFiles_valueWithSpaces_isTrimmed() {
+    FileUploadQuestionForm form = new FileUploadQuestionForm();
+
+    form.setMaxFiles(" 12 ");
+
+    assertThat(form.getMaxFiles()).hasValue(12);
+  }
+
+  @Test
+  public void setMaxFiles_numberTooLargeForAnInt_doesNotThrowAndIsLargerThanTheLimit() {
+    FileUploadQuestionForm form = new FileUploadQuestionForm();
+
+    form.setMaxFiles("1000000000000000000000000000");
+
+    assertThat(form.getMaxFiles()).hasValue(Integer.MAX_VALUE);
+  }
+
+  @Test
+  public void setMaxFiles_hugeNegativeNumber_doesNotThrowAndIsBelowOne() {
+    FileUploadQuestionForm form = new FileUploadQuestionForm();
+
+    form.setMaxFiles("-1000000000000000000000000000");
+
+    assertThat(form.getMaxFiles()).hasValue(Integer.MIN_VALUE);
+  }
+
+  @Test
+  public void setMaxFiles_notANumber_doesNotThrowAndIsLargerThanTheLimit() {
+    FileUploadQuestionForm form = new FileUploadQuestionForm();
+
+    form.setMaxFiles("many");
+
+    assertThat(form.getMaxFiles()).hasValue(Integer.MAX_VALUE);
   }
 }

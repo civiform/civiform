@@ -25,13 +25,26 @@ public final class FileUploadQuestionForm extends QuestionForm {
 
   /**
    * We use a string parameter here so that if the field is empty (i.e. unset), we can correctly set
-   * to an empty OptionalInt. Since the HTML input is type "number", we can be sure this string is
-   * in fact an integer when we parse it. If we instead used an int here, we see an "Invalid value"
-   * error when binding the empty value in the form.
+   * to an empty OptionalInt. If we instead used an int here, we see an "Invalid value" error when
+   * binding the empty value in the form.
+   *
+   * <p>The HTML input is type "number", but a value can still be too large for an int, or not a
+   * number if the request was not made with the form. Such a value is kept as the largest or
+   * smallest int, so that {@link FileUploadQuestionDefinition} rejects it with its message about
+   * the allowed range, instead of the server failing to bind the form.
    */
   public void setMaxFiles(String maxFiles) {
-    this.maxFiles =
-        maxFiles.isEmpty() ? OptionalInt.empty() : OptionalInt.of(Integer.parseInt(maxFiles));
+    String trimmedMaxFiles = maxFiles.trim();
+    if (trimmedMaxFiles.isEmpty()) {
+      this.maxFiles = OptionalInt.empty();
+      return;
+    }
+    try {
+      this.maxFiles = OptionalInt.of(Integer.parseInt(trimmedMaxFiles));
+    } catch (NumberFormatException e) {
+      this.maxFiles =
+          OptionalInt.of(trimmedMaxFiles.startsWith("-") ? Integer.MIN_VALUE : Integer.MAX_VALUE);
+    }
   }
 
   @Override
