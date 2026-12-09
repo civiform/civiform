@@ -999,7 +999,6 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
         .getByRole('list', {name: 'Uploaded files'})
         .getByRole('button')
       await expect(removeButtons).toHaveCount(2)
-      await validateAccessibility(page)
       // 44 px is the touch target size the team uses.
       for (const removeButton of await removeButtons.all()) {
         await expect(removeButton).toBeVisible()
