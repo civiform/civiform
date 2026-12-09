@@ -9,20 +9,20 @@ header.acctSettings=Account settings
 # ----------------------------------------------------------------------
 %OUTPUT
 <nav
-  class="px-20 text-sm tracking-tight flex"
+  class="display-flex padding-x-10"
   aria-label="Trusted Intermediary"
   data-testid="ti-nav"
 >
   <a
     id="client-list-link"
     href="https://civiform.example.com/admin/tiDash?page=1"
-    class="mr-10 py-4 hover:border-b-4 hover:border-blue-600 hover:text-blue-600"
+    class="margin-right-5 padding-y-2 border-bottom-05 text-no-underline border-transparent text-ink hover:border-primary hover:text-primary"
     >Client list</a
   >
   <a
     id="account-settings-link"
     href="https://civiform.example.com/admin/tiDash/accountSettings"
-    class="py-4 border-b-4 border-blue-600 text-bold"
+    class="padding-y-2 border-bottom-05 text-no-underline border-primary text-ink text-bold"
     aria-current="page"
     >Account settings</a
   >

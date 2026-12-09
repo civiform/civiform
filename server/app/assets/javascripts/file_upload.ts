@@ -6,6 +6,7 @@ import {
   maybeHideFileLimitError,
   maybeShowFileLimitError,
   resetUswdsFileInput,
+  syncServerErrorState,
 } from '@/file_upload_util'
 import {HtmxAfterRequestEvent} from '@/types/htmx'
 import htmx from 'htmx.org'
@@ -155,6 +156,7 @@ export const init = () => {
         fileInput,
         fileLimitReachedErrorContainer,
       )
+      syncServerErrorState(fileUploadContainer, fileInput)
     }
   })
 

@@ -6,7 +6,6 @@ package views;
  */
 public enum LayoutTemplate {
   ADMIN_LAYOUT("admin/AdminLayout.html"),
-  LEGACY_TAILWIND_LAYOUT("admin/LegacyTailwindLayout.html"),
   TRANSITIONAL_LAYOUT("admin/TransitionalLayout.html"),
   TRUSTED_INTERMEDIARY_LAYOUT("trustedintermediary/TrustedIntermediaryLayout.html"),
   UNAUTHENTICATED_LAYOUT("shared/UnauthenticatedLayout.html");

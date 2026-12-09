@@ -130,6 +130,10 @@ public abstract class ApplicantProfileCreator extends CiviformOidcProfileCreator
   @Override
   protected final CiviFormProfileData mergeCiviFormProfile(
       CiviFormProfile civiformProfile, OidcProfile oidcProfile) {
+    // The parent rejects a login that belongs to a different account, so it runs before the
+    // applicant's details change.
+    CiviFormProfileData profileData = super.mergeCiviFormProfile(civiformProfile, oidcProfile);
+
     final Optional<String> maybeLocale = getLocale(oidcProfile);
     final Optional<String> maybeName = getName(oidcProfile);
     final Optional<String> maybePhoneNumber = getPhoneNumber(oidcProfile);
@@ -156,7 +160,7 @@ public abstract class ApplicantProfileCreator extends CiviformOidcProfileCreator
           .join();
     }
 
-    return super.mergeCiviFormProfile(civiformProfile, oidcProfile);
+    return profileData;
   }
 
   @Override

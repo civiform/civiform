@@ -19,7 +19,7 @@ card = @views.admin.programs.ProgramIndexPageViewModel$ProgramCard@builder() \
         .extraActions(@com.google.common.collect.ImmutableList@of( \
             @views.admin.programs.ProgramIndexPageViewModel$Action@builder() \
                 .label("Export program").iconFragment("iconDownload") \
-                .dropdownStyle(true).redirectUrl("/export").build())) \
+                .redirectUrl("/export").build())) \
         .build()) \
     .activeRow(@views.admin.programs.ProgramIndexPageViewModel$ProgramRow@builder() \
         .id(1L).active(true).secondRow(true) \
@@ -50,119 +50,105 @@ card = @views.admin.programs.ProgramIndexPageViewModel$ProgramCard@builder() \
 <svg th:fragment="iconContentCopy(classes)" th:text="|iconContentCopy(${classes})|"></svg>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="cf-admin-program-card w-full my-4 pl-6 border border-gray-300 rounded-lg">
-  <div class="flex">
-    <div class="w-1/4 py-7 pr-2">
-      <p class="cf-program-title text-black font-bold text-xl">Utility Discount</p>
-      <div class="cf-program-description line-clamp-2 text-sm lg:text-base mb-4">
-        <span>Help with utilities</span>
-      </div>
-      <p class="line-clamp-3 text-sm lg:text-base">
-        <span class="font-semibold">Admin note: </span><span>Internal note</span>
-      </p>
-      <p class="text-sm lg:text-base mb-4">
-        <span class="font-semibold">Visibility state: </span><span>Public</span>
-      </p>
-      <p class="text-sm lg:text-base">
-        <span class="font-semibold">Categories:  </span><span>Food, Housing</span>
-      </p>
+<div class="cf-admin-program-card grid-row padding-left-3 bg-white border-1px border-base-lighter radius-md shadow-1">
+  <div class="grid-col-12 desktop:grid-col-3 padding-y-3 padding-right-2 spacing-1">
+    <div class="cf-program-title font-sans-lg text-bold">Utility Discount</div>
+    <div class="cf-program-description text-base-dark">
+      <span>Help with utilities</span>
     </div>
-    <div class="flex-grow text-sm lg:text-base">
-      <div data-lifecycle-stage="draft" class="py-7 flex flex-row hover:bg-gray-100">
+    <div>
+      <span class="text-bold">Admin note: </span><span>Internal note</span>
+    </div>
+    <div>
+      <span class="text-bold">Visibility state: </span><span>Public</span>
+    </div>
+    <div>
+      <span class="text-bold">Categories:  </span><span>Food, Housing</span>
+    </div>
+  </div>
+  <div class="grid-col-12 desktop:grid-col-fill">
+    <div data-lifecycle-stage="draft" class="display-flex flex-align-center padding-y-3 padding-right-3 hover:bg-base-lightest">
+      <div class="width-8 flex-auto display-flex flex-justify-center">
+        <svg>iconImage(usa-icon usa-icon--size-5 text-base-lighter)</svg>
+      </div>
+      <span class="cf-lifecycle-pill margin-left-2 cf-lifecycle-pill--draft">
+        <svg>iconNoiseControlOff(usa-icon)</svg><span>Draft</span>
+      </span>
+      <div class="flex-1 margin-left-2 spacing-05">
         <div>
-          <svg>iconImage(w-16 h-9 text-gray-300)</svg>
+          <span>Edited on </span><span class="cf-bt-date text-bold display-none desktop:display-inline">2024/02/02 at 9:00 AM PST</span><span class="cf-bt-date text-bold desktop:display-none">2024/02/02</span>
         </div>
-        <p class="font-medium rounded-full flex flex-row gap-x-2 place-items-center justify-center h-10 w-32 ml-2 xl:ml-8 bg-civiform-purple-light text-civiform-purple">
-          <svg>iconNoiseControlOff(inline-block w-5 h-5)</svg><span class="mr-1">Draft</span>
-        </p>
-        <div class="ml-4 xl:ml-10">
-          <p>
-            <span>Edited on </span><span class="cf-bt-date font-semibold hidden lg:inline">2024/02/02 at 9:00 AM PST</span><span class="cf-bt-date font-semibold lg:hidden">2024/02/02</span>
-          </p>
-          <p>
-            <span class="font-semibold">1</span><span> screen, </span><span class="font-semibold">1</span><span> question</span>
-          </p>
-          <p>Contains all universal questions </p>
-          <div class="flex items-center gap-1">
-            Translation complete
-            <svg>iconCheck(h-4 w-4)</svg>
-          </div>
+        <div>
+          <span class="text-bold">1</span><span> screen, </span><span class="text-bold">1</span><span> question</span>
         </div>
-        <div class="flex-grow"></div>
-        <div class="flex space-x-2 pr-6 font-medium">
+        <div>Contains all universal questions </div>
+        <div class="display-flex flex-align-center">
+          Translation complete
+          <svg>iconCheck(usa-icon margin-left-05)</svg>
+        </div>
+      </div>
+      <div class="display-flex flex-align-center flex-auto">
+        <button
+          id="publish-modal-utility-discount-button"
+          class="usa-button usa-button--unstyled display-flex flex-align-center width-auto margin-left-2"
+        >
+          <svg>iconPublish(usa-icon margin-right-05)</svg>
+          <span>Publish</span>
+        </button>
+        <div class="position-relative">
           <button
-            id="publish-modal-utility-discount-button"
-            class="flex items-center font-medium space-x-2 border-none bg-transparent text-civiform-blue hover:bg-gray-200 rounded-full"
+            id="extra-actions-2"
+            type="button"
+            aria-label="More actions"
+            aria-expanded="false"
+            aria-controls="extra-actions-2-dropdown"
+            class="cf-with-dropdown usa-button usa-button--unstyled display-flex flex-align-center width-auto margin-left-2 padding-1"
           >
-            <svg>iconPublish(inline-block h-4.5 w-4.5)</svg>
-            <span class="text-left">Publish</span>
+            <svg>iconMoreVert(usa-icon usa-icon--size-3)</svg>
           </button>
-          <div class="relative">
+          <div
+            id="extra-actions-2-dropdown"
+            class="display-none position-absolute right-0 z-100 width-card-lg padding-y-05 bg-white border-1px border-base-lighter radius-md shadow-2"
+          >
             <button
-              id="extra-actions-2"
-              class="flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200 cf-with-dropdown h-12"
+              data-redirect-to="/export"
+              class="usa-button usa-button--unstyled display-flex flex-align-center width-full margin-0 padding-x-2 padding-y-1 text-no-underline hover:bg-base-lightest"
             >
-              <svg>iconMoreVert(inline-block h-4.5 w-4.5)</svg>
-              <span class="text-left"></span>
+              <svg>iconDownload(usa-icon margin-right-05)</svg>
+              <span>Export program</span>
             </button>
-            <div
-              id="extra-actions-2-dropdown"
-              class="hidden flex flex-col border bg-white absolute right-0 w-56 z-50 border-gray-200"
-            >
-              <button
-                data-redirect-to="/export"
-                class="flex items-center font-medium space-x-2 border-none bg-transparent text-civiform-blue hover:bg-gray-200"
-              >
-                <svg>iconDownload(inline-block h-4.5 w-4.5)</svg>
-                <span class="text-left">Export program</span>
-              </button>
-            </div>
           </div>
         </div>
       </div>
-      <div data-lifecycle-stage="active" class="py-7 flex flex-row hover:bg-gray-100 border-t">
+    </div>
+    <div data-lifecycle-stage="active" class="display-flex flex-align-center padding-y-3 padding-right-3 hover:bg-base-lightest border-top-1px border-base-lighter">
+      <div class="width-8 flex-auto display-flex flex-justify-center">
+        <svg>iconImage(usa-icon usa-icon--size-5 text-base-lighter)</svg>
+      </div>
+      <span class="cf-lifecycle-pill margin-left-2 cf-lifecycle-pill--active">
+        <svg>iconNoiseControlOff(usa-icon)</svg><span>Active</span>
+      </span>
+      <div class="flex-1 margin-left-2 spacing-05">
         <div>
-          <svg>iconImage(w-16 h-9 text-gray-300)</svg>
+          <span>Published on </span><span class="cf-bt-date text-bold display-none desktop:display-inline">2024/01/01 at 9:00 AM PST</span><span class="cf-bt-date text-bold desktop:display-none">2024/01/01</span>
         </div>
-        <p class="font-medium rounded-full flex flex-row gap-x-2 place-items-center justify-center h-10 w-32 ml-2 xl:ml-8 bg-civiform-green-light text-civiform-green">
-          <svg>iconNoiseControlOff(inline-block w-5 h-5)</svg><span class="mr-1">Active</span>
-        </p>
-        <div class="ml-4 xl:ml-10">
-          <p>
-            <span>Published on </span><span class="cf-bt-date font-semibold hidden lg:inline">2024/01/01 at 9:00 AM PST</span><span class="cf-bt-date font-semibold lg:hidden">2024/01/01</span>
-          </p>
-          <p>
-            <span class="font-semibold">3</span><span> screens, </span><span class="font-semibold">5</span><span> questions</span>
-          </p>
-          <div class="flex items-center gap-1">
-            Translation complete
-            <svg>iconCheck(h-4 w-4)</svg>
-          </div>
+        <div>
+          <span class="text-bold">3</span><span> screens, </span><span class="text-bold">5</span><span> questions</span>
         </div>
-        <div class="flex-grow"></div>
-        <div class="flex space-x-2 pr-6 font-medium">
-          <button
-            data-copyable-program-link="https://example.com/programs/utility-discount"
-            class="flex items-center font-medium space-x-2 border-none bg-transparent text-civiform-blue hover:bg-gray-200 rounded-full"
-          >
-            <svg>iconContentCopy(inline-block h-4.5 w-4.5)</svg>
-            <span class="text-left">Share link</span>
-          </button>
-          <div class="relative">
-            <button
-              id="extra-actions-1"
-              class="flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200 cf-with-dropdown h-12 invisible"
-            >
-              <svg>iconMoreVert(inline-block h-4.5 w-4.5)</svg>
-              <span class="text-left"></span>
-            </button>
-            <div
-              id="extra-actions-1-dropdown"
-              class="hidden flex flex-col border bg-white absolute right-0 w-56 z-50 border-gray-200"
-            >
-            </div>
-          </div>
+        <div class="display-flex flex-align-center">
+          Translation complete
+          <svg>iconCheck(usa-icon margin-left-05)</svg>
         </div>
+      </div>
+      <div class="display-flex flex-align-center flex-auto">
+        <button
+          data-copyable-program-link="https://example.com/programs/utility-discount"
+          class="usa-button usa-button--unstyled display-flex flex-align-center width-auto margin-left-2"
+        >
+          <svg>iconContentCopy(usa-icon margin-right-05)</svg>
+          <span>Share link</span>
+        </button>
+        <div class="width-7"></div>
       </div>
     </div>
   </div>

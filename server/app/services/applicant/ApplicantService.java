@@ -423,7 +423,8 @@ public final class ApplicantService {
         addressServiceAreaValidationEnabled,
         forceUpdate,
         apiBridgeEnabled,
-        enumeratorImprovementsEnabled);
+        enumeratorImprovementsEnabled,
+        allowAddressDerivedScalars);
   }
 
   /**
@@ -482,7 +483,8 @@ public final class ApplicantService {
       boolean addressServiceAreaValidationEnabled,
       boolean forceUpdate,
       boolean apiBridgeEnabled,
-      boolean enumeratorImprovementsEnabled) {
+      boolean enumeratorImprovementsEnabled,
+      boolean allowAddressDerivedScalars) {
     CompletableFuture<Optional<ApplicantModel>> applicantCompletableFuture =
         accountRepository.lookupApplicant(applicantId).toCompletableFuture();
 
@@ -500,11 +502,12 @@ public final class ApplicantService {
 
               // Create a ReadOnlyApplicantProgramService and get the current block.
               ProgramDefinition programDefinition = programDefinitionCompletableFuture.join();
+              ApplicantData applicantData = applicant.getApplicantData();
               ReadOnlyApplicantProgramService readOnlyApplicantProgramServiceBeforeUpdate =
                   new ReadOnlyApplicantProgramService(
                       jsonPathPredicateGeneratorFactory,
                       applicant,
-                      applicant.getApplicantData(),
+                      applicantData,
                       programDefinition,
                       /* failedUpdates= */ ImmutableMap.of(),
                       enumeratorImprovementsEnabled);
@@ -536,6 +539,10 @@ public final class ApplicantService {
                     shouldCheckServiceAreaValidation
                         && (addressQuestion.hasChanges(updateMap)
                             || addressQuestion.needsAddressCorrection());
+              }
+
+              if (!allowAddressDerivedScalars) {
+                clearStaleAddressDerivedData(applicantData, blockBeforeUpdate, updateMap);
               }
 
               if (shouldCheckServiceAreaValidation) {
@@ -572,6 +579,29 @@ public final class ApplicantService {
                 applicationRepository
                     .createOrUpdateDraft(applicantId, programId)
                     .thenApplyAsync(appDraft -> v));
+  }
+
+  /**
+   * Removes the corrected address, coordinates and service area results for each address question
+   * whose address the update changes. They describe the old address, and the address correction
+   * flow and service area check write new ones. Only applies to updates from outside the address
+   * correction flow, and only saves if the update does.
+   */
+  private static void clearStaleAddressDerivedData(
+      ApplicantData applicantData, Block block, ImmutableMap<String, String> updateMap) {
+    block.getVisibleQuestions().stream()
+        .filter(question -> question.getType() == QuestionType.ADDRESS)
+        .map(ApplicantQuestion::createAddressQuestion)
+        .filter(addressQuestion -> addressQuestion.hasChanges(updateMap))
+        .flatMap(
+            addressQuestion ->
+                Stream.of(
+                    addressQuestion.getCorrectedPath(),
+                    addressQuestion.getLatitudePath(),
+                    addressQuestion.getLongitudePath(),
+                    addressQuestion.getWellKnownIdPath(),
+                    addressQuestion.getServiceAreasPath()))
+        .forEach(applicantData::maybeDelete);
   }
 
   private CompletionStage<ReadOnlyApplicantProgramService> stageAndUpdateIfValid(

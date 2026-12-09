@@ -313,7 +313,7 @@ public final class ProgramMigrationServiceTest extends ResetPostgres {
         service.maybeOverwriteQuestionName(questionsTwo);
 
     // "id-test" should have been updated by the method
-    assertThat(updatedQuestions.get("id-test").getName()).isEqualTo("id-test -_- a");
+    assertThat(updatedQuestions.get("id-test").getName()).isEqualTo("id-test - copy");
     // "new text test" should have not have been changed
     assertThat(updatedQuestions.get("new text test").getName()).isEqualTo("new text test");
   }
@@ -733,13 +733,11 @@ public final class ProgramMigrationServiceTest extends ResetPostgres {
             .getBlockDefinitionByIndex(0)
             .get()
             .programQuestionDefinitions();
-    QuestionModel savedQuestion1 =
-        questionRepository.lookupQuestion(savedQs.get(0).id()).toCompletableFuture().join().get();
+    QuestionModel savedQuestion1 = questionRepository.lookupQuestion(savedQs.get(0).id()).get();
     savedQuestion1.loadQuestionDefinition();
     assertThat(savedQuestion1.getQuestionDefinition().getName())
-        .isEqualTo(QUESTION_1_NAME + " -_- a");
-    QuestionModel savedQuestion2 =
-        questionRepository.lookupQuestion(savedQs.get(1).id()).toCompletableFuture().join().get();
+        .isEqualTo(QUESTION_1_NAME + " - copy");
+    QuestionModel savedQuestion2 = questionRepository.lookupQuestion(savedQs.get(1).id()).get();
     savedQuestion2.loadQuestionDefinition();
     assertThat(savedQuestion2.getQuestionDefinition().getName()).isEqualTo(QUESTION_2_NAME);
   }
@@ -749,7 +747,7 @@ public final class ProgramMigrationServiceTest extends ResetPostgres {
       throws Exception {
     // Q3 has the same name as Q1 would have after adding a deduping suffix
     QuestionDefinition question3 =
-        createQuestionDefinition(QUESTION_1_NAME + " -_- a", 3L, QuestionType.ADDRESS);
+        createQuestionDefinition(QUESTION_1_NAME + " - copy", 3L, QuestionType.ADDRESS);
     ProgramDefinition programDefinition =
         ProgramBuilder.newProgram("program1", PROGRAM_ID_1)
             .withBlock("Block A")
@@ -772,19 +770,17 @@ public final class ProgramMigrationServiceTest extends ResetPostgres {
             .getBlockDefinitionByIndex(0)
             .get()
             .programQuestionDefinitions();
-    QuestionModel savedQuestion1 =
-        questionRepository.lookupQuestion(savedQs.get(0).id()).toCompletableFuture().join().get();
+    QuestionModel savedQuestion1 = questionRepository.lookupQuestion(savedQs.get(0).id()).get();
     savedQuestion1.loadQuestionDefinition();
-    // Q1 was renamed with `-_- b` since Q3 had already "reserved" `-_- a`
+    // Q1 was renamed with `- copy two` since Q3 had already "reserved" `- copy`
     assertThat(savedQuestion1.getQuestionDefinition().getName())
-        .isEqualTo(QUESTION_1_NAME + " -_- b");
+        .isEqualTo(QUESTION_1_NAME + " - copy two");
     assertThat(savedQuestion1.getQuestionDefinition().getQuestionType())
         .isEqualTo(QuestionType.TEXT);
-    QuestionModel savedQuestion2 =
-        questionRepository.lookupQuestion(savedQs.get(1).id()).toCompletableFuture().join().get();
+    QuestionModel savedQuestion2 = questionRepository.lookupQuestion(savedQs.get(1).id()).get();
     savedQuestion2.loadQuestionDefinition();
     assertThat(savedQuestion2.getQuestionDefinition().getName())
-        .isEqualTo(QUESTION_1_NAME + " -_- a");
+        .isEqualTo(QUESTION_1_NAME + " - copy");
     assertThat(savedQuestion2.getQuestionDefinition().getQuestionType())
         .isEqualTo(QuestionType.ADDRESS);
   }
@@ -1436,12 +1432,12 @@ public final class ProgramMigrationServiceTest extends ResetPostgres {
     assertThat(result.isError()).isFalse();
     ImmutableMap<String, QuestionDefinition> savedQuestions =
         questionRepository.getExistingQuestions(
-            ImmutableSet.of("static-image-q", "static-image-q -_- a"));
+            ImmutableSet.of("static-image-q", "static-image-q - copy"));
     assertThat(savedQuestions.get("static-image-q").getImageFileKey()).contains(existingFileKey);
     assertThat(savedQuestions.get("static-image-q").getLocalizedImageDescription())
         .contains(altText);
-    assertThat(savedQuestions.get("static-image-q -_- a").getImageFileKey()).isEmpty();
-    assertThat(savedQuestions.get("static-image-q -_- a").getLocalizedImageDescription())
+    assertThat(savedQuestions.get("static-image-q - copy").getImageFileKey()).isEmpty();
+    assertThat(savedQuestions.get("static-image-q - copy").getLocalizedImageDescription())
         .contains(altText);
   }
 }

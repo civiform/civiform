@@ -167,17 +167,20 @@ public final class AccountRepository {
         });
   }
 
-  public CompletionStage<Optional<ApplicantModel>> lookupApplicantByAuthorityId(
-      String authorityId) {
-    return supplyAsync(
-        () -> lookupAccountByAuthorityId(authorityId).map(this::getOrCreateApplicant),
-        dbExecutionContext);
+  /**
+   * Synchronously finds the oldest applicant for the account with the given authority ID, creating
+   * the applicant if the account has none.
+   */
+  public Optional<ApplicantModel> lookupApplicantByAuthorityId(String authorityId) {
+    return lookupAccountByAuthorityId(authorityId).map(this::getOrCreateApplicant);
   }
 
-  public CompletionStage<Optional<ApplicantModel>> lookupApplicantByEmail(String emailAddress) {
-    return supplyAsync(
-        () -> lookupAccountByEmail(emailAddress).map(this::getOrCreateApplicant),
-        dbExecutionContext);
+  /**
+   * Synchronously finds the oldest applicant for the account with the given email address, creating
+   * the applicant if the account has none.
+   */
+  public Optional<ApplicantModel> lookupApplicantByEmail(String emailAddress) {
+    return lookupAccountByEmail(emailAddress).map(this::getOrCreateApplicant);
   }
 
   public CompletionStage<Void> insertApplicant(ApplicantModel applicant) {
@@ -196,6 +199,11 @@ public final class AccountRepository {
           return null;
         },
         dbExecutionContext);
+  }
+
+  /** Synchronously updates an existing applicant. */
+  public void updateApplicantSync(ApplicantModel applicant) {
+    database.update(applicant);
   }
 
   public void updateTiClient(
@@ -510,6 +518,8 @@ public final class AccountRepository {
     // (no authority_id), and older than the minimum age. Then delete those applicants. Finally,
     // only delete accounts where ALL applicants have been removed — this handles the case where
     // an Account has multiple Applicants and only some qualify for cleanup.
+    // Trusted intermediaries and the clients they manage aren't guests, even without an
+    // authority_id.
     String sql =
         "WITH unused_applicants AS ( "
             + "  SELECT applicants.account_id AS account_id, applicants.id AS applicant_id "
@@ -518,6 +528,8 @@ public final class AccountRepository {
             + "  LEFT JOIN accounts ON accounts.id = applicants.account_id "
             + "  WHERE applications.applicant_id IS NULL "
             + "  AND accounts.authority_id IS NULL "
+            + "  AND accounts.member_of_group_id IS NULL "
+            + "  AND accounts.managed_by_group_id IS NULL "
             + "  AND applicants.when_created < CURRENT_DATE - INTERVAL '"
             + minAgeInDays
             + " days' "

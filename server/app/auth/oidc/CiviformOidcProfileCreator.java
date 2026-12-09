@@ -122,6 +122,19 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
   /** Merge the two provided profiles into a new CiviFormProfileData. */
   protected CiviFormProfileData mergeCiviFormProfile(
       CiviFormProfile civiformProfile, OidcProfile oidcProfile) {
+    String emailAddress =
+        getEmail(oidcProfile)
+            .orElseThrow(
+                () -> new InvalidOidcProfileException("Unable to get email from profile."));
+    String authorityId =
+        getAuthorityId(oidcProfile)
+            .orElseThrow(
+                () -> new InvalidOidcProfileException("Unable to get authority ID from profile."));
+
+    // These throw if the account already belongs to a different email or identity, so they run
+    // before anything else on the account changes.
+    civiformProfile.setEmailAddress(emailAddress).join();
+    civiformProfile.setAuthorityId(authorityId).join();
 
     // Meaning: whatever you signed in with most recently is the role you have.
     ImmutableSet<Role> roles = roles(civiformProfile, oidcProfile);
@@ -129,32 +142,6 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
         .map(Role::toString)
         .forEach(role -> civiformProfile.getProfileData().addRole(role));
     adaptForRole(civiformProfile, roles);
-
-    String emailAddress =
-        getEmail(oidcProfile)
-            .orElseThrow(
-                () -> new InvalidOidcProfileException("Unable to get email from profile."));
-
-    // If the civiformProfile is a trusted intermediary, bypass remaining merging because
-    // we don't want to actually merge the guest profile into theirs.
-    if (isTrustedIntermediary(civiformProfile)) {
-      if (enhancedLogoutEnabled()) {
-        handleEnhancedLogout(civiformProfile, oidcProfile, roles);
-      }
-      // Setting the email here ensures the canonical email field is populated
-      // regardless of what the identity provider uses. See comment on
-      // CiviFormProfileData.setEmail() for more info.
-      return civiformProfile.getProfileData().setEmail(emailAddress);
-    }
-
-    civiformProfile.setEmailAddress(emailAddress).join();
-
-    String authorityId =
-        getAuthorityId(oidcProfile)
-            .orElseThrow(
-                () -> new InvalidOidcProfileException("Unable to get authority ID from profile."));
-
-    civiformProfile.setAuthorityId(authorityId).join();
 
     civiformProfile.getProfileData().addAttribute(CommonProfileDefinition.EMAIL, emailAddress);
 
@@ -273,8 +260,7 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
 
     if (isTi || isProgramAdmin || isCiviFormAdmin) {
       // Log if the TI/Admin is using guest accounts to apply.
-      boolean guestHasApplications =
-          !guestProfile.getApplicant().join().getApplications().isEmpty();
+      boolean guestHasApplications = !guestProfile.getApplicantSync().getApplications().isEmpty();
       if (guestHasApplications) {
         String accountDescriptor = "";
         if (isTi) {
@@ -291,7 +277,7 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
                 + "in. This is typically undesired. The Guest account will not be merged.",
             accountDescriptor,
             accountId,
-            guestProfile.getAccount().join().id);
+            guestProfile.getAccountSync().id);
       }
       return true;
     }
@@ -311,11 +297,7 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
                 () -> new InvalidOidcProfileException("Unable to get authority ID from profile."));
 
     Optional<ApplicantModel> applicantOpt =
-        accountRepositoryProvider
-            .get()
-            .lookupApplicantByAuthorityId(authorityId)
-            .toCompletableFuture()
-            .join();
+        accountRepositoryProvider.get().lookupApplicantByAuthorityId(authorityId);
     if (applicantOpt.isPresent()) {
       logger.debug("Found user using authority ID: {}", authorityId);
       return applicantOpt;
@@ -342,11 +324,7 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
     }
     String userEmail = profile.getAttribute(emailAttributeName(), String.class);
     logger.debug("Looking up user using email {}", userEmail);
-    return accountRepositoryProvider
-        .get()
-        .lookupApplicantByEmail(userEmail)
-        .toCompletableFuture()
-        .join();
+    return accountRepositoryProvider.get().lookupApplicantByEmail(userEmail);
   }
 
   /** Returns the {@code email_verified} claim, or empty if it is missing or not true or false. */

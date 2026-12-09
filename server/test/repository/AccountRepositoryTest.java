@@ -289,6 +289,68 @@ public final class AccountRepositoryTest extends ResetPostgres {
   }
 
   @Test
+  public void updateApplicantSync() {
+    ApplicantModel applicant = new ApplicantModel();
+    applicant.save();
+    applicant.setDateOfBirth("2021-01-01");
+
+    repo.updateApplicantSync(applicant);
+
+    ApplicantModel found = repo.lookupApplicantSync(applicant.id).get();
+    assertThat(found.id).isEqualTo(applicant.id);
+    assertThat(found.getDateOfBirth().get().toString()).isEqualTo("2021-01-01");
+  }
+
+  @Test
+  public void lookupApplicantByAuthorityId_returnsEmptyOptionalWhenAccountNotFound() {
+    assertThat(repo.lookupApplicantByAuthorityId(AUTHORITY_ID)).isEmpty();
+  }
+
+  @Test
+  public void lookupApplicantByAuthorityId_findsCorrectApplicant() {
+    saveApplicant("Alice");
+    ApplicantModel two = saveApplicant("Bob");
+    two.getAccount().setAuthorityId(AUTHORITY_ID).save();
+
+    assertThat(repo.lookupApplicantByAuthorityId(AUTHORITY_ID)).hasValue(two);
+  }
+
+  @Test
+  public void lookupApplicantByAuthorityId_createsApplicantWhenAccountHasNone() {
+    AccountModel account = new AccountModel().setAuthorityId(AUTHORITY_ID);
+    account.save();
+
+    ApplicantModel created = repo.lookupApplicantByAuthorityId(AUTHORITY_ID).get();
+
+    assertThat(created.getAccount().id).isEqualTo(account.id);
+    assertThat(repo.lookupApplicantSync(created.id)).hasValue(created);
+  }
+
+  @Test
+  public void lookupApplicantByEmail_returnsEmptyOptionalWhenAccountNotFound() {
+    assertThat(repo.lookupApplicantByEmail(EMAIL)).isEmpty();
+  }
+
+  @Test
+  public void lookupApplicantByEmail_findsCorrectApplicant() {
+    saveApplicant("Alice");
+    ApplicantModel two = saveApplicant("Bob");
+
+    assertThat(repo.lookupApplicantByEmail("Bob@email.com")).hasValue(two);
+  }
+
+  @Test
+  public void lookupApplicantByEmail_createsApplicantWhenAccountHasNone() {
+    AccountModel account = new AccountModel().setEmailAddress(EMAIL);
+    account.save();
+
+    ApplicantModel created = repo.lookupApplicantByEmail(EMAIL).get();
+
+    assertThat(created.getAccount().id).isEqualTo(account.id);
+    assertThat(repo.lookupApplicantSync(created.id)).hasValue(created);
+  }
+
+  @Test
   public void lookupApplicantSync_returnsEmptyOptionalWhenApplicantNotFound() {
     Optional<ApplicantModel> found = repo.lookupApplicantSync(1L);
 
@@ -602,6 +664,44 @@ public final class AccountRepositoryTest extends ResetPostgres {
             "Session ID not found in account when adding ID token. Adding new session for account"
                 + " with ID: "
                 + account.id);
+  }
+
+  @Test
+  public void deleteUnusedGuestAccounts_oldSignedInTiWithoutAuthorityId_isNotDeleted() {
+    TrustedIntermediaryGroupModel group = repo.createNewTrustedIntermediaryGroup("group", "desc");
+    repo.addTrustedIntermediaryToGroup(group.id, "ti@example.com");
+    AccountModel tiAccount = repo.lookupAccountByEmail("ti@example.com").orElseThrow();
+    // A TI who has signed in has an applicant.
+    ApplicantModel tiApplicant = new ApplicantModel().setAccount(tiAccount);
+    tiApplicant.save();
+    tiApplicant.setWhenCreated(daysAgo(10)).save();
+
+    repo.deleteUnusedGuestAccounts(/* minAgeInDays= */ 5);
+
+    assertThat(repo.listAccounts()).contains(tiAccount);
+    assertThat(repo.lookupAccount(tiAccount.id).orElseThrow().getMemberOfGroup()).isPresent();
+  }
+
+  @Test
+  public void deleteUnusedGuestAccounts_oldTiClientWithoutApplications_isNotDeleted() {
+    TrustedIntermediaryGroupModel group = repo.createNewTrustedIntermediaryGroup("group", "desc");
+    AccountModel clientAccount = new AccountModel();
+    clientAccount.setEmailAddress("client@example.com");
+    clientAccount.setManagedByGroup(group).save();
+    ApplicantModel client = new ApplicantModel().setAccount(clientAccount);
+    client.save();
+    client.setWhenCreated(daysAgo(10)).save();
+
+    repo.deleteUnusedGuestAccounts(/* minAgeInDays= */ 5);
+
+    assertThat(repo.listAccounts()).contains(clientAccount);
+    assertThat(repo.listApplicants().toCompletableFuture().join()).contains(client);
+  }
+
+  private static Instant daysAgo(int days) {
+    return LocalDateTime.now(Clock.systemUTC())
+        .minus(days, ChronoUnit.DAYS)
+        .toInstant(ZoneOffset.UTC);
   }
 
   @Test
