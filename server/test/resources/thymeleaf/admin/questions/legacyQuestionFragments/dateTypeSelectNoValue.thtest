@@ -1,5 +1,8 @@
 %NAME dateTypeSelect - no value selects the empty placeholder option
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminQuestionForm.date.applicationDate=Current date of application
+adminQuestionForm.date.custom=Custom date
 # ----------------------------------------------------------------------
 %INPUT
 <div th:replace="~{admin/questions/fragments/DateTypeSelect :: dateTypeSelect('min-date-type', 'minDateType', 'Start date', 'Any past date', '')}"></div>

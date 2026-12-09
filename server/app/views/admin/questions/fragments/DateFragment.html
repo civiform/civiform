@@ -11,18 +11,19 @@
            maxDateType=${questionForm.getMaxDateType().isPresent() ? questionForm.getMaxDateType().get().name() : 'ANY'}"
 >
   <fieldset class="usa-fieldset spacing-2">
-    <legend class="usa-legend">Validation parameters</legend>
-    <p class="usa-hint">
-      Set the parameters for allowable values for this date question below.
-    </p>
+    <legend
+      class="usa-legend"
+      th:text="#{adminQuestionForm.date.heading}"
+    ></legend>
+    <p class="usa-hint" th:text="#{adminQuestionForm.date.description}"></p>
     <div
-      th:replace="~{admin/questions/fragments/DateTypeSelect :: dateTypeSelect('min-date-type', 'minDateType', 'Start date', 'Any past date', ${minDateType})}"
+      th:replace="~{admin/questions/fragments/DateTypeSelect :: dateTypeSelect('min-date-type', 'minDateType', #{adminQuestionForm.date.start}, #{adminQuestionForm.date.anyPast}, ${minDateType})}"
     ></div>
     <fieldset
       th:replace="~{admin/questions/fragments/MemorableDate :: memorableDate('min-custom-date', ${minDateType != 'CUSTOM'}, 'minCustomMonth', ${questionForm.getMinCustomMonth().orElse('')}, 'minCustomDay', ${questionForm.getMinCustomDay().orElse('')}, 'minCustomYear', ${questionForm.getMinCustomYear().orElse('')})}"
     ></fieldset>
     <div
-      th:replace="~{admin/questions/fragments/DateTypeSelect :: dateTypeSelect('max-date-type', 'maxDateType', 'End date', 'Any future date', ${maxDateType})}"
+      th:replace="~{admin/questions/fragments/DateTypeSelect :: dateTypeSelect('max-date-type', 'maxDateType', #{adminQuestionForm.date.end}, #{adminQuestionForm.date.anyFuture}, ${maxDateType})}"
     ></div>
     <fieldset
       th:replace="~{admin/questions/fragments/MemorableDate :: memorableDate('max-custom-date', ${maxDateType != 'CUSTOM'}, 'maxCustomMonth', ${questionForm.getMaxCustomMonth().orElse('')}, 'maxCustomDay', ${questionForm.getMaxCustomDay().orElse('')}, 'maxCustomYear', ${questionForm.getMaxCustomYear().orElse('')})}"

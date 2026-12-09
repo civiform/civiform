@@ -1,6 +1,13 @@
 %NAME multiOptionRow - showScores renders an editable score input
 %TEMPLATE_MODE HTML
 %MESSAGES
+adminQuestionForm.option.adminId=Admin ID
+adminQuestionForm.option.text=Option Text
+adminQuestionForm.option.markdown=Some markdown is supported,
+adminQuestionForm.option.score=Score
+adminQuestionForm.option.moveUp=move up
+adminQuestionForm.option.delete=delete
+adminQuestionForm.option.moveDown=move down
 toast.errorMessageOutline=Error: {0}
 adminValidation.multiOptionAdminError=Admin names can only contain lowercase letters, numbers, underscores, and dashes.
 adminValidation.multiOptionEmpty=Multi option questions cannot have blank options.

@@ -13,7 +13,11 @@
     >
       <div class="font-body-sm">
         [[#{${labelKey}}]]
-        <span title="required" class="usa-hint usa-hint--required">*</span>
+        <span
+          th:title="#{map.requiredTooltip}"
+          class="usa-hint usa-hint--required"
+          >*</span
+        >
       </div>
       <div class="font-body-2xs" th:text="#{${helpTextKey}}"></div>
     </label>
@@ -58,7 +62,11 @@
         th:inline="text"
       >
         [[#{map.keyLabel}]]
-        <span title="required" class="usa-hint usa-hint--required">*</span>
+        <span
+          th:title="#{map.requiredTooltip}"
+          class="usa-hint usa-hint--required"
+          >*</span
+        >
       </label>
       <span
         th:if="${hasKeyError}"
@@ -88,7 +96,11 @@
         th:inline="text"
       >
         [[#{map.displayNameLabel}]]
-        <span title="required" class="usa-hint usa-hint--required">*</span>
+        <span
+          th:title="#{map.requiredTooltip}"
+          class="usa-hint usa-hint--required"
+          >*</span
+        >
       </label>
       <input
         data-testid="display-name-input"
@@ -101,7 +113,7 @@
     <button
       type="button"
       class="cf-map-question-filter-button usa-button usa-button--unstyled flex-align-self-end"
-      aria-label="Delete filter"
+      th:aria-label="#{map.deleteFilterAriaLabel}"
       th:hx-post="${hxDeleteMapFilterEndpoint}"
       th:hx-vals='|{"filterIndex": ${index}}|'
       hx-include="closest form"
@@ -141,7 +153,11 @@
             th:inline="text"
           >
             [[#{map.keyLabel}]]
-            <span title="required" class="usa-hint usa-hint--required">*</span>
+            <span
+              th:title="#{map.requiredTooltip}"
+              class="usa-hint usa-hint--required"
+              >*</span
+            >
           </label>
           <span
             th:if="${hasKeyError}"
@@ -171,7 +187,11 @@
             th:inline="text"
           >
             [[#{map.valueLabel}]]
-            <span title="required" class="usa-hint usa-hint--required">*</span>
+            <span
+              th:title="#{map.requiredTooltip}"
+              class="usa-hint usa-hint--required"
+              >*</span
+            >
           </label>
           <input
             data-testid="tag-value-input"
@@ -186,7 +206,11 @@
             th:inline="text"
           >
             [[#{map.displayNameLabel}]]
-            <span title="required" class="usa-hint usa-hint--required">*</span>
+            <span
+              th:title="#{map.requiredTooltip}"
+              class="usa-hint usa-hint--required"
+              >*</span
+            >
           </label>
           <input
             data-testid="tag-display-name-input"
@@ -212,7 +236,7 @@
         <button
           type="button"
           class="cf-map-question-filter-button usa-button usa-button--unstyled flex-align-self-end"
-          aria-label="Delete tag"
+          th:aria-label="#{map.deleteTagAriaLabel}"
           id="delete-map-tag-button"
         >
           <cf:icon type="icon-delete" />

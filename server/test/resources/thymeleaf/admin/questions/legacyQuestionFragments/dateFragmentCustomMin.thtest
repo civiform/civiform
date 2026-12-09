@@ -1,5 +1,12 @@
 %NAME dateFragment - CUSTOM min shows its picker, unset max falls back to ANY and hides it
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminQuestionForm.date.heading=Validation parameters
+adminQuestionForm.date.description=Set the parameters for allowable values for this date question below.
+adminQuestionForm.date.start=Start date
+adminQuestionForm.date.anyPast=Any past date
+adminQuestionForm.date.end=End date
+adminQuestionForm.date.anyFuture=Any future date
 # DateFragment just wires up DateTypeSelect and MemorableDate, so both are
 # faked here and only the wiring is checked: an unset date type becomes
 # ANY, and each picker is hidden unless its type is CUSTOM.

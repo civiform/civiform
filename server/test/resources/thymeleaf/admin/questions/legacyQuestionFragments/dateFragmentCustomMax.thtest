@@ -1,5 +1,12 @@
 %NAME dateFragment - CUSTOM max shows its picker, unset min falls back to ANY and hides it
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminQuestionForm.date.heading=Validation parameters
+adminQuestionForm.date.description=Set the parameters for allowable values for this date question below.
+adminQuestionForm.date.start=Start date
+adminQuestionForm.date.anyPast=Any past date
+adminQuestionForm.date.end=End date
+adminQuestionForm.date.anyFuture=Any future date
 # Mirror of dateFragmentCustomMin.thtest, flipped so the max side runs
 # too — the min/max code in DateFragment is copy-paste symmetric.
 %CONTEXT

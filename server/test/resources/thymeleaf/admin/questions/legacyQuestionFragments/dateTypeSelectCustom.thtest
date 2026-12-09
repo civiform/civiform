@@ -1,5 +1,8 @@
 %NAME dateTypeSelect - CUSTOM value selects the custom date option
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminQuestionForm.date.applicationDate=Current date of application
+adminQuestionForm.date.custom=Custom date
 # ----------------------------------------------------------------------
 %INPUT
 <div th:replace="~{admin/questions/fragments/DateTypeSelect :: dateTypeSelect('max-date-type', 'maxDateType', 'End date', 'Any future date', 'CUSTOM')}"></div>

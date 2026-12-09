@@ -1072,6 +1072,10 @@ map.addTagButton=Add tag
 map.addTagSubtitle=Add a tag to be displayed on certain locations where a selected key matches a certain value. When an applicant selects at least one of these locations, optionally display an alert in the Selected Locations area.
 # Title for tag section
 map.addTagTitle=Tag
+# Screen reader label of the button that deletes a filter
+map.deleteFilterAriaLabel=Delete filter
+# Screen reader label of the button that deletes a tag
+map.deleteTagAriaLabel=Delete tag
 # Label for display name field
 map.displayNameLabel=Display name
 # Label for key field
@@ -1092,12 +1096,265 @@ map.locationNameHelpText=Select which key represents the location name.
 map.locationNameLabel=Name key
 # Label for maximum number of locations field
 map.maxLocationSelectionsLabel=Maximum location selections
+# Tooltip on the asterisk that marks a required field.
+map.requiredTooltip=required
 # Label for setting text field
 map.settingTextLabel=Alert text
 # Label for value field
 map.valueLabel=Value
 # Text on a grey square that indicates where a map will appear once a question has been published
 map.mapPreviewText=Map will display here
+
+#------------------------------------------------------------------------------#
+#  ADMIN QUESTIONS LIST                                                        #
+#------------------------------------------------------------------------------#
+
+# Heading of the page that lists all questions.
+adminQuestionsList.heading=All questions
+# Button that opens a menu of question types to create.
+adminQuestionsList.createQuestion=Create new question
+# Label and placeholder of the field that filters the list of questions.
+adminQuestionsList.search=Search questions
+# Label of the selector that changes the order of the questions.
+adminQuestionsList.sortBy=Sort by:
+# Heading above the universal questions, which are standardized questions recommended for all programs.
+adminQuestionsList.universal.heading=Universal questions
+# Advice shown above the list of universal questions.
+adminQuestionsList.universal.recommendation=We recommend using Universal questions in your program for all personal and contact information questions.
+# Heading above the questions that are not universal questions.
+adminQuestionsList.other.heading=All other questions
+# Heading above the questions that will be archived the next time programs are published.
+adminQuestionsList.archived.heading=Marked for archival
+# Number of questions in the list. {0} is a number.
+adminQuestionsList.total=Total questions: {0}
+# Screen reader label of the button that closes a dialog.
+adminQuestionsList.modal.close=Close
+# Warning shown above the list of programs that use a question the admin tried to archive.
+adminQuestionsList.programs.cannotArchive=This question cannot be archived since there are still programs using it. Please remove all usages from the below programs before attempting to archive.
+# Text preceding a list of programs that use a question.
+adminQuestionsList.programs.used=This question is used in:
+# Text preceding a list of programs whose draft adds a question.
+adminQuestionsList.programs.added=This question is added to:
+# Text preceding a list of programs whose draft removes a question.
+adminQuestionsList.programs.removed=This question is removed from:
+# Note shown below the list of programs that use a question.
+adminQuestionsList.programs.refreshNote=Note: This list does not automatically refresh. If edits are made to a program in a separate tab, they won''t be reflected until the page has been refreshed.
+# Question asked before a draft of a question is discarded.
+adminQuestionsList.discard.confirm=Are you sure you want to discard this draft?
+# Button that confirms discarding a draft of a question.
+adminQuestionsList.discard.button=Discard
+# Button that shows which programs use a question.
+adminQuestionsList.card.seeList=See list
+# Label preceding the administrative identifier of a question.
+adminQuestionsList.card.adminId=Admin ID:
+# Label preceding the note admins wrote about a question.
+adminQuestionsList.card.adminNote=Admin note:
+# Text preceding the date a question was last edited.
+adminQuestionsList.card.editedOn=Edited on
+# Shown when a question has been translated into all supported languages.
+adminQuestionsList.card.translationComplete=Translation complete
+# Shown when a question is missing translations.
+adminQuestionsList.card.translationIncomplete=Translation incomplete
+# Button that opens the form for editing a question.
+adminQuestionsList.card.edit=Edit
+# Screen reader label of the button that opens a menu of actions for a question.
+adminQuestionsList.card.moreActions=More actions
+# Menu item that opens the translations of a question.
+adminQuestionsList.card.manageTranslations=Manage translations
+# Menu item that discards the draft of a question.
+adminQuestionsList.card.discardDraft=Discard Draft
+# Menu item that archives a question.
+adminQuestionsList.card.archive=Archive
+# Menu item that restores an archived question.
+adminQuestionsList.card.restore=Restore archived
+
+#------------------------------------------------------------------------------#
+#  ADMIN QUESTION FORM - text for creating and editing questions               #
+#------------------------------------------------------------------------------#
+
+# Note at the top of the question form. {0} is a red asterisk.
+adminQuestionForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
+# Heading above the fields applicants can see.
+adminQuestionForm.applicantSection.heading=Visible to applicants
+# Explanation shown when a question belongs to an enumerator, a question that asks applicants to list entities such as household members.
+adminQuestionForm.repeated.description=By selecting an enumerator, you are creating a repeated question - a question that is asked for each repeated entity enumerated by the applicant.
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part before "$this".
+adminQuestionForm.repeated.reference.beforeThis=Please reference the applicant-defined repeated entity name to give the applicant context on which repeated entity they are answering the question for by using
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "$this" and "question's text".
+adminQuestionForm.repeated.reference.beforeQuestionText=in the
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the first field.
+adminQuestionForm.repeated.reference.questionText=question''s text
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "question's text" and "help text."
+adminQuestionForm.repeated.reference.beforeHelpText=and optionally the
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the second field.
+adminQuestionForm.repeated.reference.helpText=help text.
+# Text before the examples "$this.parent" and "$this.parent.parent".
+adminQuestionForm.repeated.parents.beforeExamples=To reference the repeated entities containing this one, use
+# Text after the examples "$this.parent" and "$this.parent.parent".
+adminQuestionForm.repeated.parents.afterExamples=, etc.
+# Label of the field for the question applicants are asked.
+adminQuestionForm.questionText=Question text displayed to the applicant
+# Label of the field for text that helps applicants answer the question.
+adminQuestionForm.helpText=Question help text displayed to the applicant
+# Label of the field for uploading an image shown with the question.
+adminQuestionForm.image.upload=Image upload
+# Text before the name of the image already uploaded for the question.
+adminQuestionForm.image.existing.beforeFileName=A file is currently uploaded for this question:
+# Text after the name of the image already uploaded for the question.
+adminQuestionForm.image.existing.afterFileName=. Selecting a new file will replace it.
+# Hint for the image upload field. {0} is a number of megabytes.
+adminQuestionForm.image.maxSize=The maximum size for image upload is {0}MB.
+# Button that deletes the image uploaded for the question.
+adminQuestionForm.image.delete=Delete image
+# Heading above the fields applicants cannot see.
+adminQuestionForm.adminSection.heading=Visible to administrators only
+# Label of the field for the unique name of a new question.
+adminQuestionForm.adminId.new=Administrative identifier. This value can''t be changed later
+# Hint for the field for the unique name of a new question.
+adminQuestionForm.adminId.hint=This will be used to identify questions in the API and CSV export. It will be formatted so that white spaces are replaced with underscores, uppercase letters are converted to lowercase and all non-alphabetic characters are stripped.
+# Text preceding a preview of how the unique name of the question appears in the API.
+adminQuestionForm.adminId.apiPreview=Visible in the API as:
+# Label of the unique name of an existing question.
+adminQuestionForm.adminId.existing=Administrative identifier. This value can''t be changed
+# Label of the field for a note about the question that only admins see.
+adminQuestionForm.adminNote=Question note for administrative use only
+# Label of the selector for the enumerator the question belongs to.
+adminQuestionForm.enumerator=Question enumerator
+# Label of the field for the URL that provides the locations of a map question.
+adminQuestionForm.geoJson.url=GeoJSON Endpoint URL
+# Hint for the field for the URL that provides the locations of a map question.
+adminQuestionForm.geoJson.hint=URL must be entered in order to configure question settings below.
+# Heading above the settings of the question.
+adminQuestionForm.settings.heading=Question settings
+# Heading above the setting that makes the question a universal question.
+adminQuestionForm.universal.heading=Universal question
+# Explanation of universal questions.
+adminQuestionForm.universal.description=Universal questions will be recommended as a standardized type of question to be added to all programs.
+# Label of the toggle that makes the question a universal question.
+adminQuestionForm.universal.toggle=Set as a universal question
+# Heading above settings that mark the question as asking for information about the applicant, such as their name or email.
+adminQuestionForm.primaryApplicantInfo.heading=Primary applicant information
+# Shown when the primary applicant information settings are unavailable.
+adminQuestionForm.primaryApplicantInfo.notUniversal=You cannot make this question a Primary applicant information question because the question is not a Universal question.
+# Heading above the settings that control whether answers are in the demographic export.
+adminQuestionForm.demographic.heading=Demographic data privacy settings
+# Explanation of the demographic export settings.
+adminQuestionForm.demographic.description=The setting below only controls what is exported in the demographic export. Answers are always exported via the API.
+# Option that leaves answers out of the demographic export.
+adminQuestionForm.demographic.exclude=Don''t include in demographic export
+# Option that includes answers in the demographic export.
+adminQuestionForm.demographic.include=Include in demographic export
+# Option that includes answers in the demographic export in a form that hides their original value.
+adminQuestionForm.demographic.obfuscate=Obfuscate and include in demographic export
+# Text before the documentation link below the demographic export settings.
+adminQuestionForm.demographic.learnMore.beforeLink=Learn more about each of the demographic data export settings in the
+# Visible text of the documentation link below the demographic export settings.
+adminQuestionForm.demographic.learnMore.linkText=documentation
+# Text after the documentation link below the demographic export settings.
+adminQuestionForm.demographic.learnMore.afterLink=.
+# Heading above the settings that control whether applicants see the question.
+adminQuestionForm.displayMode.heading=Display Mode
+# Explanation of the display mode settings.
+adminQuestionForm.displayMode.description=This controls whether or not the question is visible to Applicants.
+# Option that shows the question to applicants.
+adminQuestionForm.displayMode.visible=Visible - Shown to Applicants
+# Option that hides the question from applicants.
+adminQuestionForm.displayMode.hidden=Hidden - Not shown to Applicants
+# Button that leaves the question form or closes a dialog without saving.
+adminQuestionForm.cancel=Cancel
+# Button that creates the question.
+adminQuestionForm.create=Create
+# Button that saves changes to the question.
+adminQuestionForm.update=Update
+# Question asked before a question stops being a universal question.
+adminQuestionForm.removeUniversal.heading=Are you sure you want to remove this question from the universal questions set?
+# Explains what happens when a question stops being a universal question. {0} is the type of question, such as "Text".
+adminQuestionForm.removeUniversal.description=This question will no longer be set as a recommended {0} question.
+# Button that confirms a question should stop being a universal question.
+adminQuestionForm.removeUniversal.confirm=Remove from universal questions
+# Screen reader label of the button that closes a dialog.
+adminQuestionForm.close=Close
+# Label of the field for the unique name of an answer option.
+adminQuestionForm.option.adminId=Admin ID
+# Label of the field for the text of an answer option.
+adminQuestionForm.option.text=Option Text
+# Text before a "see how it works" link. Markdown is a format for styling text.
+adminQuestionForm.option.markdown=Some markdown is supported,
+# Label of the field for the number of points an answer option is worth.
+adminQuestionForm.option.score=Score
+# Screen reader label of the button that moves an answer option up in the list.
+adminQuestionForm.option.moveUp=move up
+# Screen reader label of the button that deletes an answer option.
+adminQuestionForm.option.delete=delete
+# Screen reader label of the button that moves an answer option down in the list.
+adminQuestionForm.option.moveDown=move down
+# Button that adds an answer option to the question.
+adminQuestionForm.option.add=Add answer option
+# Label of the setting that rejects post office box addresses.
+adminQuestionForm.address.disallowPoBox=Disallow post office boxes
+# Label of the field for the fewest options applicants must select.
+adminQuestionForm.checkbox.minChoices=Minimum number of choices required
+# Label of the field for the most options applicants can select.
+adminQuestionForm.checkbox.maxChoices=Maximum number of choices allowed
+# Heading above the settings that limit which dates applicants can enter.
+adminQuestionForm.date.heading=Validation parameters
+# Explanation of the settings that limit which dates applicants can enter.
+adminQuestionForm.date.description=Set the parameters for allowable values for this date question below.
+# Label of the selector for the earliest date applicants can enter.
+adminQuestionForm.date.start=Start date
+# Option that sets no limit on the earliest date.
+adminQuestionForm.date.anyPast=Any past date
+# Label of the selector for the latest date applicants can enter.
+adminQuestionForm.date.end=End date
+# Option that sets no limit on the latest date.
+adminQuestionForm.date.anyFuture=Any future date
+# Option that limits dates to the day the applicant applies.
+adminQuestionForm.date.applicationDate=Current date of application
+# Option that limits dates to one the admin enters.
+adminQuestionForm.date.custom=Custom date
+# Label of the field for what applicants are asked to list, such as household members.
+adminQuestionForm.enumerator.entityType=Repeated entity type (What are we enumerating?)
+# Label of the field for the most files applicants can upload.
+adminQuestionForm.fileUpload.maxFiles=Maximum number of file uploads
+# Label of the field for the fewest characters an answer can have.
+adminQuestionForm.text.minLength=Minimum length
+# Label of the field for the most characters an answer can have.
+adminQuestionForm.text.maxLength=Maximum length
+# Label of the field for the smallest number applicants can enter.
+adminQuestionForm.number.min=Minimum value
+# Label of the field for the largest number applicants can enter.
+adminQuestionForm.number.max=Maximum value
+# Explanation of which phone numbers a phone question accepts.
+adminQuestionForm.phone.description=This supports only US and CA phone numbers. If you need other international numbers, please use a Text question.
+# Label above the answer options a yes/no question can show.
+adminQuestionForm.yesNo.selectOptions=Select answer options
+# Label preceding the unique name of an answer option.
+adminQuestionForm.yesNo.adminId=Admin ID:
+# Label preceding the text of an answer option.
+adminQuestionForm.yesNo.optionText=Option text:
+
+#------------------------------------------------------------------------------#
+#  ADMIN QUESTION TRANSLATIONS                                                 #
+#------------------------------------------------------------------------------#
+
+# Screen reader label of the links that switch which language is being translated.
+adminQuestionTranslations.languageNav.ariaLabel=Translation language
+# Heading above the question text that can be translated.
+adminQuestionTranslations.details.heading=Applicant-visible question details
+# Link to edit the original English text of the question.
+adminQuestionTranslations.details.editDefault=(edit default)
+# Shown instead of answer options for yes/no questions, which are already translated.
+adminQuestionTranslations.yesNoNote=Yes/No question options are pre-translated.
+# Heading above the answer options that can be translated.
+adminQuestionTranslations.answerOptions.heading=Answer options
+# Heading above the map question settings that can be translated.
+adminQuestionTranslations.settings.heading=Settings
+# Text before the "see how it works" link. Markdown is a format for styling text.
+adminQuestionTranslations.markdown.beforeLink=Markdown is supported,
+# Visible text of the link to an explanation of markdown.
+adminQuestionTranslations.markdown.linkText=see how it works
+# Label above the original English text of a field being translated.
+adminQuestionTranslations.englishText=English text:
 
 #---------------------------------------------------------------------#
 # MULTI OPTION QUESTION ADMIN EDIT - text specific when creating/editing a multi option question. #

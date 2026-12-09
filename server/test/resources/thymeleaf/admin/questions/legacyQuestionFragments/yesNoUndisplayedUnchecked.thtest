@@ -1,5 +1,9 @@
 %NAME yesNo - existing question hides the label; undisplayed option is unchecked
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminQuestionForm.yesNo.selectOptions=Select answer options
+adminQuestionForm.yesNo.adminId=Admin ID:
+adminQuestionForm.yesNo.optionText=Option text:
 # Existing question: no label, saved options keep their saved state. The
 # admin hid "maybe", so it renders unchecked. Required "yes" is still
 # locked and checked, with its hidden posting input.
