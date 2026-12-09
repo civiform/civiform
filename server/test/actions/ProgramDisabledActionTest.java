@@ -286,4 +286,37 @@ public final class ProgramDisabledActionTest extends ResetPostgres {
     assertNull(result);
     assertThat(delegateThreadName.get()).isNotNull().doesNotContain("database.dispatcher");
   }
+
+  @Test
+  public void testNonDisabledProgramFromUriPathProgramId_delegatesOffDatabaseDispatcher() {
+    ProgramModel program = createProgram(DisplayMode.PUBLIC, LifecycleStage.ACTIVE);
+
+    var routePattern =
+        "/programs/$programId<[^/]+>/applicant/$applicantId<[^/]+>/blocks/$blockId<[^/]+>/edit";
+    var path = String.format("/programs/%d/applicant/a/blocks/2/edit", program.id);
+
+    Request request =
+        fakeRequestBuilder()
+            .location("GET", path)
+            .build()
+            .addAttr(
+                Router.Attrs.HANDLER_DEF,
+                createHandlerDef(getClass().getClassLoader(), routePattern));
+
+    ProgramDisabledAction action = instanceOf(ProgramDisabledAction.class);
+    AtomicReference<String> delegateThreadName = new AtomicReference<>();
+    Action.Simple delegateMock = mock(Action.Simple.class);
+    when(delegateMock.call(request))
+        .thenAnswer(
+            invocation -> {
+              delegateThreadName.set(Thread.currentThread().getName());
+              return CompletableFuture.completedFuture(null);
+            });
+    action.delegate = delegateMock;
+
+    Result result = action.call(request).toCompletableFuture().join();
+
+    assertNull(result);
+    assertThat(delegateThreadName.get()).isNotNull().doesNotContain("database.dispatcher");
+  }
 }

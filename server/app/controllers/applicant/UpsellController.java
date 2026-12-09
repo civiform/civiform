@@ -170,8 +170,7 @@ public final class UpsellController extends CiviFormController {
                                 .setApplicationId(applicationId)
                                 .setMessages(messagesApi.preferred(request))
                                 .setCompletedProgramId(programId)
-                                .setCompletedProgramSlug(
-                                    programSlugHandler.getProgramSlug(programParam))
+                                .setCompletedProgramSlug(roService.getProgramSlug())
                                 .setCustomConfirmationMessage(
                                     roService.getCustomConfirmationMessage())
                                 .setApplicantId(appApplicantId)

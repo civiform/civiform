@@ -88,13 +88,6 @@ public final class ProgramRepository {
   }
 
   public CompletionStage<Optional<ProgramModel>> lookupProgram(long id) {
-    // Use the cache if it is enabled and there isn't a draft version in progress.
-    if (settingsManifest.getProgramCacheEnabled()
-        && versionRepository.get().getDraftVersion().isEmpty()) {
-      return supplyAsync(
-          () -> programCache.getOrElseUpdate(String.valueOf(id), () -> lookupProgramSync(id)),
-          dbExecutionContext);
-    }
     return supplyAsync(() -> lookupProgramSync(id), dbExecutionContext);
   }
 
@@ -124,7 +117,21 @@ public final class ProgramRepository {
         .exists();
   }
 
+  /**
+   * Looks up a {@link ProgramModel} by ID, checking {@code programCache} first when caching is
+   * enabled and no draft version is in progress.
+   */
   public Optional<ProgramModel> lookupProgramSync(long id) {
+    // Use the cache if it is enabled and there isn't a draft version in progress.
+    if (settingsManifest.getProgramCacheEnabled()
+        && versionRepository.get().getDraftVersion().isEmpty()) {
+      return programCache.getOrElseUpdate(
+          String.valueOf(id), () -> lookupProgramFromDatabaseSync(id));
+    }
+    return lookupProgramFromDatabaseSync(id);
+  }
+
+  private Optional<ProgramModel> lookupProgramFromDatabaseSync(long id) {
     return database
         .find(ProgramModel.class)
         .setLabel("ProgramModel.findById")
@@ -382,7 +389,7 @@ public final class ProgramRepository {
     }
   }
 
-  /** Returns the slug of {@code} programId. */
+  /** Returns the slug of {@code programId}. */
   public String getSlug(long programId) throws ProgramNotFoundException {
     // Check the cache first
     Optional<ProgramDefinition> cachedProgram = getFullProgramDefinitionFromCache(programId);
@@ -391,13 +398,7 @@ public final class ProgramRepository {
     }
 
     // Lookup the slug (falling back to slugifying name when the nullable slug column is empty)
-    Optional<SqlRow> maybeRow =
-        database
-            .sqlQuery("SELECT slug, name FROM programs WHERE id = :id")
-            .setParameter("id", programId)
-            .findOneOrEmpty();
-
-    return maybeRow
+    return lookupSlugRow(programId)
         .map(ProgramRepository::extractSlugFromRow)
         .orElseThrow(() -> new ProgramNotFoundException(programId));
   }
@@ -409,13 +410,7 @@ public final class ProgramRepository {
       return CompletableFuture.completedStage(cachedProgram.get().slug());
     }
 
-    return supplyAsync(
-            () ->
-                database
-                    .sqlQuery("SELECT slug, name FROM programs WHERE id = :id")
-                    .setParameter("id", programId)
-                    .findOneOrEmpty(),
-            dbExecutionContext)
+    return supplyAsync(() -> lookupSlugRow(programId), dbExecutionContext.current())
         .thenCompose(
             maybeRow ->
                 maybeRow
@@ -424,6 +419,14 @@ public final class ProgramRepository {
                         () ->
                             CompletableFuture.failedStage(
                                 new ProgramNotFoundException(programId))));
+  }
+
+  private Optional<SqlRow> lookupSlugRow(long programId) {
+    return database
+        .sqlQuery("SELECT slug, name FROM programs WHERE id = :id")
+        .setLabel("ProgramRepository.getSlug")
+        .setParameter("id", programId)
+        .findOneOrEmpty();
   }
 
   private static String extractSlugFromRow(SqlRow row) {

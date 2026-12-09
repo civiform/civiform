@@ -146,7 +146,14 @@ public final class ProgramService {
 
   /** Get the slug of {@code programId} asynchronously. */
   public CompletionStage<String> getSlugAsync(long programId) {
-    return programRepository.getSlugAsync(programId);
+    Optional<ProgramDefinition> cached =
+        programRepository.getFullProgramDefinitionFromCache(programId);
+    if (cached.isPresent()) {
+      return CompletableFuture.completedStage(cached.get().slug());
+    }
+    return programRepository
+        .getSlugAsync(programId)
+        .thenApplyAsync(slug -> slug, classLoaderExecutionContext.current());
   }
 
   /** Get the slugs for all programs excluding external programs. */
@@ -275,35 +282,7 @@ public final class ProgramService {
     }
     ProgramModel program =
         programRepository.lookupProgramSync(id).orElseThrow(() -> new ProgramNotFoundException(id));
-    return programRepository.getShallowProgramDefinition(program);
-  }
-
-  /**
-   * Get the shallow definition of a given program asynchronously without syncing question
-   * associations or ordering blocks. The ID may correspond to any version.
-   *
-   * @param id the ID of the program to retrieve
-   * @return the {@link ProgramDefinition} for the given ID if it exists, or a failed future with
-   *     {@link ProgramNotFoundException} when ID does not correspond to a real Program
-   */
-  public CompletionStage<ProgramDefinition> getShallowProgramDefinitionAsync(long id) {
-    return programRepository
-        .getFullProgramDefinitionFromCache(id)
-        .map(CompletableFuture::completedStage)
-        .orElseGet(
-            () ->
-                programRepository
-                    .lookupProgram(id)
-                    .thenComposeAsync(
-                        programMaybe -> {
-                          if (programMaybe.isEmpty()) {
-                            return CompletableFuture.failedFuture(new ProgramNotFoundException(id));
-                          }
-
-                          return CompletableFuture.completedStage(
-                              programRepository.getShallowProgramDefinition(programMaybe.get()));
-                        },
-                        classLoaderExecutionContext.current()));
+    return program.getProgramDefinition();
   }
 
   /**
@@ -381,7 +360,9 @@ public final class ProgramService {
    *
    * @param programSlug the slug of the program to retrieve
    * @return the active shallow {@link ProgramDefinition} for the given slug if it exists, or a
-   *     failed future if the slug does not correspond to an active program
+   *     {@link RuntimeException} wrapping {@link ProgramNotFoundException} when the future
+   *     completes and the slug does not correspond to an active program (note: on failure the stage
+   *     may complete on {@code database.dispatcher})
    */
   public CompletionStage<ProgramDefinition> getActiveShallowProgramDefinitionAsync(
       String programSlug) {

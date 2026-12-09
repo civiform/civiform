@@ -20,9 +20,7 @@ import services.program.ProgramService;
 /**
  * Action that ensures the program the user is trying to access is not disabled.
  *
- * <p>The action will redirect the request to the home page if the the program is disabled.
- *
- * <p>
+ * <p>The action will redirect the request to the home page if the program is disabled.
  */
 public final class ProgramDisabledAction extends Action.Simple {
   private final ProgramService programService;
@@ -37,12 +35,11 @@ public final class ProgramDisabledAction extends Action.Simple {
 
   @Override
   public CompletionStage<Result> call(Request req) {
-    // Capture the executor on the request thread. The lookups below can complete on a
-    // database.dispatcher thread (e.g. when no active program matches the slug, the failed future
-    // skips the class loader hop), so hop back exactly once before running the delegated
-    // controller action, so it never runs on the fixed-size database pool.
+    // Capture the executor on the request thread so that async continuations (such as
+    // getActiveShallowProgramDefinitionAsync and delegate.call) never capture or run on
+    // database.dispatcher, including when a lookup fails on a database.dispatcher thread.
     Executor executor = classLoaderExecutionContext.current();
-    return getDisabledProgramSlug(req)
+    return getDisabledProgramSlug(req, executor)
         .thenComposeAsync(
             disabledProgramSlug -> {
               if (disabledProgramSlug.isPresent()) {
@@ -59,12 +56,14 @@ public final class ProgramDisabledAction extends Action.Simple {
   }
 
   /**
-   * Returns the program slug if the request targets a disabled program, or empty otherwise. Only
-   * does lightweight work in its callbacks, so it is safe to run on any thread.
+   * Returns the program slug if the request targets a disabled program, or empty otherwise. Hopping
+   * onto {@code executor} after {@code getProgramSlug} ensures {@code programIsDisabled} runs on
+   * the request's class loader executor rather than {@code database.dispatcher}.
    */
-  private CompletionStage<Optional<String>> getDisabledProgramSlug(Request request) {
+  private CompletionStage<Optional<String>> getDisabledProgramSlug(
+      Request request, Executor executor) {
     return getProgramSlug(request)
-        .thenCompose(
+        .thenComposeAsync(
             programSlugOptional -> {
               if (programSlugOptional.isEmpty()) {
                 return CompletableFuture.completedStage(Optional.<String>empty());
@@ -74,7 +73,8 @@ public final class ProgramDisabledAction extends Action.Simple {
               return programIsDisabled(programSlug)
                   .thenApply(
                       isDisabled -> isDisabled ? Optional.of(programSlug) : Optional.empty());
-            });
+            },
+            executor);
   }
 
   /** Extracts the program slug from the HTTP request flash key or route parameter. */

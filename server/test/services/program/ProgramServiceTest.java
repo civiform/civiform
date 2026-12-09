@@ -2230,45 +2230,8 @@ public final class ProgramServiceTest extends ResetPostgres {
 
     sqlStatementsSinceLastCount();
     ProgramDefinition syncResult = ps.getShallowProgramDefinition(program.id);
-    ProgramDefinition asyncResult =
-        ps.getShallowProgramDefinitionAsync(program.id).toCompletableFuture().join();
     assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
     assertThat(syncResult).isEqualTo(initial);
-    assertThat(asyncResult).isEqualTo(initial);
-  }
-
-  @Test
-  public void getShallowProgramDefinitionAsync_doesNotHydrateQuestionDefinitions() {
-    QuestionDefinition question = nameQuestion;
-    ProgramModel program =
-        ProgramBuilder.newActiveProgram()
-            .withBlock()
-            .withRequiredQuestionDefinition(question)
-            .build();
-
-    ProgramDefinition found =
-        ps.getShallowProgramDefinitionAsync(program.id).toCompletableFuture().join();
-
-    assertThat(found.id()).isEqualTo(program.id);
-    assertThat(
-            found
-                .blockDefinitions()
-                .get(0)
-                .programQuestionDefinitions()
-                .get(0)
-                .hasQuestionDefinition())
-        .isFalse();
-    assertThat(programDefCache.get(String.valueOf(program.id))).isEmpty();
-  }
-
-  @Test
-  public void getShallowProgramDefinitionAsync_cannotFindRequestedProgram_throwsException() {
-    CompletionStage<ProgramDefinition> found = ps.getShallowProgramDefinitionAsync(9999L);
-
-    assertThatThrownBy(() -> found.toCompletableFuture().join())
-        .isInstanceOf(CompletionException.class)
-        .hasRootCauseInstanceOf(ProgramNotFoundException.class)
-        .hasMessageContaining("Program not found for ID");
   }
 
   @Test
@@ -2338,6 +2301,7 @@ public final class ProgramServiceTest extends ResetPostgres {
                 .get(0)
                 .hasQuestionDefinition())
         .isFalse();
+    assertThat(programDefCache.get(String.valueOf(programDefinition.id()))).isEmpty();
   }
 
   @Test

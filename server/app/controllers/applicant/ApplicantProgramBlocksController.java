@@ -1494,20 +1494,18 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
 
     if (shouldRenderIneligibleBlockView(roApplicantProgramService, blockId)) {
       if (settingsManifest.getProgramSlugUrlsEnabled(request)) {
-        return supplyAsync(
-            () ->
-                redirect(
-                    applicantRoutes.showIneligible(
-                        submittingProfile,
-                        applicantId,
-                        programSlugHandler.getProgramSlug(String.valueOf(programId)),
-                        Optional.of(blockId))));
+        return completedFuture(
+            redirect(
+                applicantRoutes.showIneligible(
+                    submittingProfile,
+                    applicantId,
+                    roApplicantProgramService.getProgramSlug(),
+                    Optional.of(blockId))));
       }
-      return supplyAsync(
-          () ->
-              redirect(
-                  applicantRoutes.showIneligible(
-                      submittingProfile, applicantId, programId, Optional.of(blockId))));
+      return completedFuture(
+          redirect(
+              applicantRoutes.showIneligible(
+                  submittingProfile, applicantId, programId, Optional.of(blockId))));
     }
 
     Map<String, String> flashingMap = new HashMap<>();

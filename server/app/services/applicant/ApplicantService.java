@@ -29,6 +29,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
+import java.util.concurrent.Executor;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import javax.inject.Inject;
@@ -706,7 +707,7 @@ public final class ApplicantService {
                             return submitApplication(
                                 applicantId,
                                 programId,
-                                // /* tiSubmitterEmail= */
+                                /* tiSubmitterEmail= */
                                 // If the TI is submitting for themselves, don't set the
                                 // tiSubmitterEmail. See #5325 for more.
                                 tiAccount.ownedApplicantIds().contains(applicantId)
@@ -1018,6 +1019,7 @@ public final class ApplicantService {
    * the application.
    */
   private CompletionStage<Void> updateStoredFileAclsForSubmit(long applicantId, long programId) {
+    Executor executor = classLoaderExecutionContext.current();
     // The enumerator improvements flag only changes block completion and validation checks.
     // The stored file keys come from the answers to file upload questions, so the value
     // doesn't matter.
@@ -1059,8 +1061,8 @@ public final class ApplicantService {
 
                           return future;
                         },
-                        classLoaderExecutionContext.current()),
-            classLoaderExecutionContext.current());
+                        executor),
+            executor);
   }
 
   /**
