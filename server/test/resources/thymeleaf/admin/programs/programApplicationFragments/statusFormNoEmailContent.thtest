@@ -1,5 +1,13 @@
 %NAME statusUpdateForm - status without email content: hidden sendEmail checkbox and explanation, "Unset" previous status
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminApplication.statusChange.label=Status Change:
+adminApplication.statusChange.visible=(visible to applicant)
+adminApplication.statusChange.applicant=Applicant:
+adminApplication.statusChange.program=Program:
+adminApplication.statusChange.noEmailContent=will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.
+adminApplication.cancel=Cancel
+adminApplication.statusChange.confirm=Confirm
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
 modal = @views.admin.programs.ProgramApplicationPageViewModel$StatusModal@builder() \
@@ -37,9 +45,7 @@ modal = @views.admin.programs.ProgramApplicationPageViewModel$StatusModal@builde
     </div>
   </div>
   <div class="display-flex flex-justify-end margin-top-3">
-    <button type="button" class="cf-modal-close usa-button usa-button--outline">
-      Cancel
-    </button>
+    <button type="button" class="cf-modal-close usa-button usa-button--outline">Cancel</button>
     <button type="submit" class="usa-button margin-right-0">Confirm</button>
     <input hidden value="token" name="csrfToken" />
   </div>

@@ -14,24 +14,24 @@
 >
   <input name="programId" th:value="${programId}" hidden />
   <input name="applicationId" th:value="${applicationId}" hidden />
-  <!--/* Leading/trailing spaces inside the literals let the span texts run
+  <!--/* Leading/trailing spaces around the messages let the span texts run
          together into one sentence. */-->
   <p>
-    <span th:text="'Status Change: '"></span
+    <span th:text="|#{adminApplication.statusChange.label} |"></span
     ><span class="text-bold" th:text="${modal.previousStatusDisplay}"></span
     ><span class="text-bold" th:text="' -> '"></span
     ><span class="text-bold" th:text="${modal.statusText}"></span
-    ><span th:text="' (visible to applicant)'"></span>
+    ><span th:text="| #{adminApplication.statusChange.visible}|"></span>
   </p>
   <p>
-    <span th:text="'Applicant: '"></span
+    <span th:text="|#{adminApplication.statusChange.applicant} |"></span
     ><span
       class="text-bold cf-application-id"
       th:text="${applicantNameWithApplicationId}"
     ></span>
   </p>
   <p>
-    <span th:text="'Program: '"></span
+    <span th:text="|#{adminApplication.statusChange.program} |"></span
     ><span class="text-bold" th:text="${programName}"></span>
   </p>
   <div class="margin-top-2">
@@ -54,7 +54,7 @@
               th:text="${applicantNameWithApplicationId}"
             ></span
             ><span
-              th:text="' will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.'"
+              th:text="| #{adminApplication.statusChange.noEmailContent}|"
             ></span>
           </p>
         </div>
@@ -68,7 +68,7 @@
               th:text="${applicantNameWithApplicationId}"
             ></span
             ><span
-              th:text="' will not receive an email for this change since they have not provided an email address.'"
+              th:text="| #{adminApplication.statusChange.noApplicantEmail}|"
             ></span>
           </p>
         </div>
@@ -84,12 +84,16 @@
             checked
           />
           <span
-            ><span th:text="'Notify '"></span
+            ><span
+              th:text="|#{adminApplication.statusChange.notify.beforeName} |"
+            ></span
             ><span
               class="text-bold cf-application-id"
               th:text="${applicantNameWithApplicationId}"
             ></span
-            ><span th:text="' of this change at '"></span
+            ><span
+              th:text="| #{adminApplication.statusChange.notify.beforeEmail} |"
+            ></span
             ><span class="text-bold" th:text="${modal.emailAddresses}"></span
           ></span>
         </label>
@@ -97,10 +101,16 @@
     </th:block>
   </div>
   <div class="display-flex flex-justify-end margin-top-3">
-    <button type="button" class="cf-modal-close usa-button usa-button--outline">
-      Cancel
-    </button>
-    <button type="submit" class="usa-button margin-right-0">Confirm</button>
+    <button
+      type="button"
+      class="cf-modal-close usa-button usa-button--outline"
+      th:text="#{adminApplication.cancel}"
+    ></button>
+    <button
+      type="submit"
+      class="usa-button margin-right-0"
+      th:text="#{adminApplication.statusChange.confirm}"
+    ></button>
     <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
   </div>
 </form>

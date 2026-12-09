@@ -1,5 +1,8 @@
 %NAME answer - eligibility text shown for an ineligible answer
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminApplication.answeredOn=Answered on {0}
+adminApplication.notEligible=Doesn''t meet eligibility
 %CONTEXT
 answer = @views.admin.programs.ProgramApplicationPageViewModel$Answer@builder() \
     .questionName("income-q") \
@@ -21,6 +24,6 @@ answer = @views.admin.programs.ProgramApplicationPageViewModel$Answer@builder() 
     class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base"
   >
     <div class="cf-bt-date">Answered on 2024/01/01</div>
-    <div>Doesn't meet eligibility</div>
+    <div>Doesn&#39;t meet eligibility</div>
   </div>
 </div>

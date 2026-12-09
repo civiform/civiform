@@ -1,5 +1,9 @@
 %NAME statusItem - status without email or default flag
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramStatuses.delete=Delete
+adminProgramStatuses.edit=Edit
+adminProgramStatuses.defaultChange.to=to
 %CONTEXT
 item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
     .statusText("Approved").hasEmail(false).defaultStatus(false) \

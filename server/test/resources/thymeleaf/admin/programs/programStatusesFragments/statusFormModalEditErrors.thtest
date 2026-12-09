@@ -1,5 +1,16 @@
 %NAME statusFormModal - rejected edit re-rendered on load with global and field errors, email warning, default checked
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramStatuses.edit=Edit
+adminProgramStatuses.edit.heading=Edit this status
+adminProgramStatuses.defaultChange.from=from {0} to
+adminProgramStatuses.defaultChange.to=to
+adminProgramStatuses.emailDeletionWarning=Please be aware that clearing the email body will also clear any associated translations
+adminProgramStatuses.setDefault=Set as default status
+adminProgramStatuses.confirm=Confirm
+adminProgramStatuses.close=Close
+adminProgramStatuses.name=Status name (required)
+adminProgramStatuses.emailBody=Email the applicant about the status change
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
 modal = @views.admin.programs.ProgramStatusesPageViewModel$StatusFormModal@builder() \

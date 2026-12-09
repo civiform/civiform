@@ -1,5 +1,11 @@
 %NAME deleteStatusModal - delete confirmation posting the status text
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramStatuses.delete=Delete
+adminProgramStatuses.defaultChange.to=to
+adminProgramStatuses.close=Close
+adminProgramStatuses.delete.heading=Delete this status
+adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
 # ----------------------------------------------------------------------
@@ -26,9 +32,7 @@ templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").bui
     <form method="POST" action="/admin/programs/7/statuses/delete" class="spacing-3">
       <p>Warning: This will also remove any translated content for the status and email body.</p>
       <div>
-        <button type="submit" class="usa-button usa-button--secondary">
-          Delete
-        </button>
+        <button type="submit" class="usa-button usa-button--secondary">Delete</button>
       </div>
       <input type="hidden" value="token" name="csrfToken" />
       <input type="hidden" name="deleteStatusText" value="Approved" />

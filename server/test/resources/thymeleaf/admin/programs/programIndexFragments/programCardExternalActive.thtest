@@ -1,5 +1,15 @@
 %NAME programCard - external active row with an image and no extra actions dropdown
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramCard.externalProgram=External program
+adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.categories=Categories:
+adminProgramCard.active=Active
+adminProgramCard.publishedOn=Published on
+adminProgramCard.screens=screens,
+adminProgramCard.question=question
+adminProgramCard.questions=questions
+adminProgramCard.translationIncomplete=Translation incomplete
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
 card = @views.admin.programs.ProgramIndexPageViewModel$ProgramCard@builder() \

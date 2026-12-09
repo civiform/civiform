@@ -1,5 +1,7 @@
 %NAME emailBodyField - textarea carrying a validation error keeps its value
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramStatuses.emailBody=Email the applicant about the status change
 %CONTEXT
 errors = @com.google.common.collect.ImmutableList@of("Error: Too long")
 # ----------------------------------------------------------------------

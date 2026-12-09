@@ -66,10 +66,19 @@
   <div
     class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base"
   >
-    <div class="cf-bt-date" th:text="|Answered on ${answer.answeredOn}|"></div>
+    <div
+      class="cf-bt-date"
+      th:text="#{adminApplication.answeredOn(${answer.answeredOn})}"
+    ></div>
     <th:block th:if="${answer.showEligibilityText}">
-      <div th:if="${answer.eligible}">Meets eligibility</div>
-      <div th:unless="${answer.eligible}">Doesn't meet eligibility</div>
+      <div
+        th:if="${answer.eligible}"
+        th:text="#{adminApplication.eligible}"
+      ></div>
+      <div
+        th:unless="${answer.eligible}"
+        th:text="#{adminApplication.notEligible}"
+      ></div>
     </th:block>
   </div>
 </div>

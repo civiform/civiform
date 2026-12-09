@@ -32,11 +32,11 @@
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
         ></svg>
-        <span>Back</span>
+        <span th:text="#{adminApplication.back}"></span>
       </a>
     </div>
 
-    <h2 th:text="|Program: ${model.programName}|"></h2>
+    <h2 th:text="#{adminApplication.program(${model.programName})}"></h2>
 
     <div class="spacing-1">
       <div class="display-flex flex-wrap flex-align-center flex-justify">
@@ -56,8 +56,8 @@
               <label
                 class="usa-label margin-top-0 margin-right-1"
                 th:for="${model.statusSelectorId}"
-                >Status:</label
-              >
+                th:text="#{adminApplication.status}"
+              ></label>
               <select
                 th:id="${model.statusSelectorId}"
                 class="usa-select width-auto margin-top-0"
@@ -66,7 +66,7 @@
                 <option
                   disabled
                   th:selected="${model.noStatusSelected}"
-                  th:text="'Choose an option:'"
+                  th:text="#{adminApplication.status.placeholder}"
                 ></option>
                 <option
                   th:each="status : ${model.statusOptions}"
@@ -86,7 +86,7 @@
                 th:replace="~{admin/shared/LegacySvgFragments :: iconEdit('usa-icon margin-right-05')}"
               ></svg>
               <span
-                th:text="${model.hasNote} ? 'Edit note' : 'Add note'"
+                th:text="${model.hasNote} ? #{adminApplication.note.edit} : #{adminApplication.note.add}"
               ></span>
             </button>
           </div>
@@ -101,14 +101,14 @@
             <svg
               th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('usa-icon margin-right-05')}"
             ></svg>
-            <span>Export to PDF</span>
+            <span th:text="#{adminApplication.exportPdf}"></span>
           </button>
         </div>
       </div>
 
       <p class="font-sans-2xs text-base margin-bottom-0 cf-bt-date">
         <span
-          th:text="${model.submitTime} ?: 'Application submitted without submission time marked.'"
+          th:text="${model.submitTime} ?: #{adminApplication.noSubmitTime}"
         ></span>
       </p>
     </div>
@@ -137,11 +137,11 @@
        first, then one confirmation modal per status. */-->
 <th:block th:fragment="modals">
   <div
-    th:replace="~{admin/programs/fragments/LegacyModal :: modal(${model.noteModal.id}, 'Edit note', ~{admin/programs/fragments/ApplicationNoteModal :: noteForm(${model.programId}, ${model.applicationId}, ${model.noteModal})})}"
+    th:replace="~{admin/programs/fragments/LegacyModal :: modal(${model.noteModal.id}, #{adminApplication.note.edit}, ~{admin/programs/fragments/ApplicationNoteModal :: noteForm(${model.programId}, ${model.applicationId}, ${model.noteModal})})}"
   ></div>
   <th:block th:each="modal : ${model.statusModals}">
     <div
-      th:replace="~{admin/programs/fragments/LegacyModal :: modal(${modal.id}, 'Change the status of this application?', ~{admin/programs/fragments/ApplicationStatusModal :: statusUpdateForm(${model.programId}, ${model.applicationId}, ${model.programName}, ${model.applicantNameWithApplicationId}, ${modal})})}"
+      th:replace="~{admin/programs/fragments/LegacyModal :: modal(${modal.id}, #{adminApplication.statusChange.heading}, ~{admin/programs/fragments/ApplicationStatusModal :: statusUpdateForm(${model.programId}, ${model.applicationId}, ${model.programName}, ${model.applicantNameWithApplicationId}, ${modal})})}"
     ></div>
   </th:block>
 </th:block>

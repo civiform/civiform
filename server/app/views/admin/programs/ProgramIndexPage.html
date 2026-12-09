@@ -30,7 +30,7 @@
               <svg
                 th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('usa-icon margin-right-05')}"
               ></svg>
-              <span>Download demographic data (CSV)</span>
+              <span th:text="#{adminProgramsList.demographics.download}"></span>
             </button>
           </li>
           <li class="usa-button-group__item">
@@ -44,7 +44,7 @@
               <svg
                 th:replace="~{admin/shared/LegacySvgFragments :: iconAdd('usa-icon margin-right-05')}"
               ></svg>
-              <span>Create new program</span>
+              <span th:text="#{adminProgramsList.createProgram}"></span>
             </button>
           </li>
           <li
@@ -59,21 +59,24 @@
               <svg
                 th:replace="~{admin/shared/LegacySvgFragments :: iconPublish('usa-icon margin-right-05')}"
               ></svg>
-              <span>Publish all drafts</span>
+              <span th:text="#{adminProgramsList.publishAllDrafts}"></span>
             </button>
           </li>
         </ul>
-        <a class="usa-link" th:href="${model.importProgramUrl}"
-          >Import existing program</a
-        >
+        <a
+          class="usa-link"
+          th:href="${model.importProgramUrl}"
+          th:text="#{adminProgramsList.importProgram}"
+        ></a>
       </div>
     </div>
 
     <div class="display-flex flex-wrap flex-justify flex-align-end">
       <h2 class="margin-right-2" th:text="${model.explanation}"></h2>
-      <p class="margin-0 font-sans-xs text-base-dark">
-        Sorting by most recently updated
-      </p>
+      <p
+        class="margin-0 font-sans-xs text-base-dark"
+        th:text="#{adminProgramsList.sortOrder}"
+      ></p>
     </div>
 
     <div>
@@ -83,7 +86,7 @@
              font-body-lg goes on the children. */-->
       <nav
         th:unless="${model.tabs.isEmpty()}"
-        aria-label="Program status"
+        th:aria-label="#{adminProgramsList.statusNav.ariaLabel}"
         class="cf-navigation-tabs"
       >
         <th:block th:each="tab, iter : ${model.tabs}">
@@ -147,7 +150,7 @@
     </div>
     <button
       type="button"
-      aria-label="Close"
+      th:aria-label="#{adminProgramsList.close}"
       class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
     >
       <svg
@@ -164,22 +167,20 @@
   th:action="${modal.actionUrl}"
   class="spacing-3"
 >
-  <p>
-    This will download demographic data for all applications for all programs.
-    Use the filters below to select a date range for the exported data. If you
-    select a large date range or leave it blank, the data could be slow to
-    export.
-  </p>
+  <p th:text="#{adminProgramsList.demographics.description}"></p>
   <fieldset class="usa-fieldset">
-    <legend class="usa-legend">Applications submitted</legend>
+    <legend
+      class="usa-legend"
+      th:text="#{adminProgramsList.demographics.dateRange}"
+    ></legend>
     <!--/* The field names should be kept in sync with
            AdminApplicationController.downloadDemographics. */-->
     <div class="display-flex flex-wrap">
       <div
-        th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField('demographics-from-date', 'fromDate', 'From:', '', 'margin-right-4 display-flex flex-align-center')}"
+        th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField('demographics-from-date', 'fromDate', #{adminProgramsList.demographics.from}, '', 'margin-right-4 display-flex flex-align-center')}"
       ></div>
       <div
-        th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField('demographics-until-date', 'untilDate', 'Until:', '', 'display-flex flex-align-center')}"
+        th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField('demographics-until-date', 'untilDate', #{adminProgramsList.demographics.until}, '', 'display-flex flex-align-center')}"
       ></div>
     </div>
   </fieldset>
@@ -187,7 +188,7 @@
     <svg
       th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('usa-icon margin-right-05')}"
     ></svg>
-    <span>Download demographic data (CSV)</span>
+    <span th:text="#{adminProgramsList.demographics.download}"></span>
   </button>
 </form>
 
@@ -200,16 +201,17 @@
 >
   <th:block th:if="${modal.missingUniversalQuestions}">
     <div
-      th:replace="~{:: warningAlert(null, 'Warning: This program does not use all recommended universal questions.')}"
+      th:replace="~{:: warningAlert(null, #{adminProgramsList.publish.missingUniversalQuestions})}"
     ></div>
-    <p>
-      We recommend using all universal questions when possible to create
-      consistent reuse of data and question formatting.
-    </p>
+    <p th:text="#{adminProgramsList.publish.universalQuestionsAdvice}"></p>
   </th:block>
   <ul class="usa-button-group">
     <li class="usa-button-group__item">
-      <button type="submit" class="usa-button">Publish program</button>
+      <button
+        type="submit"
+        class="usa-button"
+        th:text="#{adminProgramsList.publish.confirm}"
+      ></button>
     </li>
     <li class="usa-button-group__item">
       <button th:replace="~{:: cancelButton}"></button>
@@ -221,12 +223,16 @@
 <!--/* Content of the modal that publishes all draft programs and questions. */-->
 <div th:fragment="publishAllModalContent(modal)" class="spacing-3">
   <div
-    th:replace="~{:: warningAlert('All draft questions in programs will be published.', 'Due to the nature of shared questions and versioning, all questions and programs will need to be published together.')}"
+    th:replace="~{:: warningAlert(#{adminProgramsList.publishAll.warning.heading}, #{adminProgramsList.publishAll.warning.description})}"
   ></div>
 
   <div class="cf-admin-publish-references-program spacing-1">
     <p class="text-bold font-sans-md" th:text="${modal.programsHeading}"></p>
-    <p th:if="${modal.draftPrograms.isEmpty()}" class="padding-left-2">None</p>
+    <p
+      th:if="${modal.draftPrograms.isEmpty()}"
+      class="padding-left-2"
+      th:text="#{adminProgramsList.publishAll.none}"
+    ></p>
     <ul th:unless="${modal.draftPrograms.isEmpty()}" class="usa-list">
       <!--/* The spans and link hug each other so no whitespace text node lands
              between them; browser tests compare the items' exact text. */-->
@@ -237,14 +243,22 @@
             th:if="${program.universalQuestionsText != null}"
             th:text="|- ${program.universalQuestionsText}|"
           ></span></span
-        ><a class="usa-link" th:href="${program.editUrl}">Edit</a>
+        ><a
+          class="usa-link"
+          th:href="${program.editUrl}"
+          th:text="#{adminProgramsList.publishAll.edit}"
+        ></a>
       </li>
     </ul>
   </div>
 
   <div class="cf-admin-publish-references-question spacing-1">
     <p class="text-bold font-sans-md" th:text="${modal.questionsHeading}"></p>
-    <p th:if="${modal.draftQuestions.isEmpty()}" class="padding-left-2">None</p>
+    <p
+      th:if="${modal.draftQuestions.isEmpty()}"
+      class="padding-left-2"
+      th:text="#{adminProgramsList.publishAll.none}"
+    ></p>
     <ul th:unless="${modal.draftQuestions.isEmpty()}" class="usa-list">
       <li th:each="question : ${modal.draftQuestions}">
         <span class="text-bold" th:text="${question.text}"></span
@@ -253,8 +267,8 @@
           class="usa-link"
           th:href="${question.editUrl}"
           th:attr="data-testid=${question.adminName}"
-          >Edit</a
-        >
+          th:text="#{adminProgramsList.publishAll.edit}"
+        ></a>
       </li>
     </ul>
   </div>
@@ -267,9 +281,11 @@
           th:value="${templateGlobals.csrfToken()}"
           name="csrfToken"
         />
-        <button type="submit" class="usa-button">
-          Publish all draft programs and questions
-        </button>
+        <button
+          type="submit"
+          class="usa-button"
+          th:text="#{adminProgramsList.publishAll.confirm}"
+        ></button>
       </form>
     </li>
     <li class="usa-button-group__item">
@@ -300,6 +316,5 @@
   th:fragment="cancelButton"
   type="button"
   class="usa-button usa-button--unstyled cf-modal-close"
->
-  Cancel
-</button>
+  th:text="#{adminProgramsList.cancel}"
+></button>

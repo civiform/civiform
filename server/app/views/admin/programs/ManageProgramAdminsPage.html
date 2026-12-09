@@ -30,26 +30,31 @@
           <svg
             th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-05')}"
           ></svg>
-          <span>Back</span>
+          <span th:text="#{adminProgramAdmins.back}"></span>
         </a>
       </div>
-      <!--/* Keep the prefix in sync with ManageProgramAdminsPageView.PAGE_TITLE_PREFIX. */-->
-      <h1 th:text="|Manage admins for program: ${model.programAdminName}|"></h1>
+      <!--/* Keep the message in sync with ManageProgramAdminsPageView.PAGE_TITLE_PREFIX. */-->
+      <h1
+        th:text="#{adminProgramAdmins.heading(${model.programAdminName})}"
+      ></h1>
     </div>
 
     <section class="spacing-2">
-      <h2>Add new admin</h2>
+      <h2 th:text="#{adminProgramAdmins.add.heading}"></h2>
       <form
         method="POST"
         th:action="${model.addAdminUrl}"
         class="maxw-tablet spacing-2"
       >
         <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/EmailField :: emailField('admin-email-input', 'adminEmail', 'Admin email address (Email address is case-sensitive)', '', false, 'margin-top-0')}"
+          th:replace="~{admin/shared/LegacyFieldWithLabel/EmailField :: emailField('admin-email-input', 'adminEmail', #{adminProgramAdmins.add.email}, '', false, 'margin-top-0')}"
         ></div>
-        <button type="submit" id="add-admin-button" class="usa-button">
-          Add
-        </button>
+        <button
+          type="submit"
+          id="add-admin-button"
+          class="usa-button"
+          th:text="#{adminProgramAdmins.add.submit}"
+        ></button>
         <input
           hidden
           th:value="${templateGlobals.csrfToken()}"
@@ -59,12 +64,16 @@
     </section>
 
     <section class="spacing-2">
-      <h2>Existing admins</h2>
+      <h2 th:text="#{adminProgramAdmins.existing.heading}"></h2>
       <table class="usa-table width-full">
         <thead>
           <tr>
-            <th scope="col">Admin email</th>
-            <th scope="col" class="text-right">Actions</th>
+            <th scope="col" th:text="#{adminProgramAdmins.existing.email}"></th>
+            <th
+              scope="col"
+              class="text-right"
+              th:text="#{adminProgramAdmins.existing.actions}"
+            ></th>
           </tr>
         </thead>
         <tbody>

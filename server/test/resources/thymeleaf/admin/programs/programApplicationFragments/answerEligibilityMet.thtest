@@ -1,5 +1,8 @@
 %NAME answer - eligibility text shown for an eligible answer
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminApplication.answeredOn=Answered on {0}
+adminApplication.eligible=Meets eligibility
 %CONTEXT
 answer = @views.admin.programs.ProgramApplicationPageViewModel$Answer@builder() \
     .questionName("income-q") \
