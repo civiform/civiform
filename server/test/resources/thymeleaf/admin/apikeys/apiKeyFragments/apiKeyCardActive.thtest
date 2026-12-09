@@ -63,12 +63,8 @@ apiKey = @views.admin.apikeys.ApiKeyIndexPageViewModel$ApiKey@builder() \
       <table class="width-full text-left">
         <thead>
           <tr>
-            <th scope="col" class="padding-y-05 padding-right-2">
-              Program name
-            </th>
-            <th scope="col" class="padding-y-05 padding-right-2">
-              Program slug
-            </th>
+            <th scope="col" class="padding-y-05 padding-right-2">Program name</th>
+            <th scope="col" class="padding-y-05 padding-right-2">Program slug</th>
             <th scope="col" class="padding-y-05">Permission</th>
           </tr>
         </thead>
