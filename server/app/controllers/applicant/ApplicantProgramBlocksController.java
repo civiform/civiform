@@ -10,9 +10,11 @@ import static views.questiontypes.ApplicantQuestionRendererParams.ErrorDisplayMo
 import static views.questiontypes.ApplicantQuestionRendererParams.ErrorDisplayMode.DISPLAY_ERRORS_WITH_MODAL_PREVIOUS;
 import static views.questiontypes.ApplicantQuestionRendererParams.ErrorDisplayMode.DISPLAY_ERRORS_WITH_MODAL_REVIEW;
 
+import actions.ProgramDisabledAction;
 import auth.Authorizers;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -42,6 +44,7 @@ import play.libs.concurrent.ClassLoaderExecutionContext;
 import play.mvc.Http;
 import play.mvc.Http.Request;
 import play.mvc.Result;
+import play.mvc.With;
 import repository.StoredFileRepository;
 import repository.VersionRepository;
 import services.AlertSettings;
@@ -73,6 +76,7 @@ import views.trustedintermediary.ApplicationBaseViewParams;
  * Controller for handling an applicant filling out a single program. CAUTION: you must explicitly
  * check the current profile so that an unauthorized user cannot access another applicant's data!
  */
+@With(ProgramDisabledAction.class)
 public final class ApplicantProgramBlocksController extends CiviFormController {
   // "file" is stripped because file uploads are handled separately
   // not by the form submission.
@@ -102,6 +106,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
 
   private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+  private final ProgramAccessChecks programAccessChecks;
+
   @Inject
   public ApplicantProgramBlocksController(
       ApplicantService applicantService,
@@ -119,7 +125,9 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
       ProgramSlugHandler programSlugHandler,
       ApplicantRoutes applicantRoutes,
       EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator,
-      MonitoringMetricCounters metricCounters) {
+      MonitoringMetricCounters metricCounters,
+      ProgramAccessChecks programAccessChecks) {
+    this.programAccessChecks = checkNotNull(programAccessChecks);
     super(profileUtils, versionRepository);
     this.applicantService = checkNotNull(applicantService);
     this.messagesApi = checkNotNull(messagesApi);
@@ -369,7 +377,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
 
     return CompletableFuture.allOf(
             checkApplicantAuthorization(request, applicantId), applicantStage)
-        .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+        .thenComposeAsync(
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId))
         .thenComposeAsync(
             v ->
                 applicantService.getCorrectedAddress(
@@ -459,7 +468,10 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
               CompletableFuture<ReadOnlyApplicantProgramService>
                   applicantProgramServiceCompletableFuture =
                       applicantStage
-                          .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+                          .thenComposeAsync(
+                              v ->
+                                  programAccessChecks.checkProgramAuthorization(
+                                      request, applicantId, programId))
                           .thenComposeAsync(
                               v ->
                                   applicantService.getReadOnlyApplicantProgramService(
@@ -587,7 +599,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
         .thenComposeAsync(
             v -> checkApplicantAuthorization(request, applicantId),
             classLoaderExecutionContext.current())
-        .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+        .thenComposeAsync(
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId))
         .thenComposeAsync(
             v ->
                 applicantService.getReadOnlyApplicantProgramService(
@@ -699,7 +712,7 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
             v -> checkApplicantAuthorization(request, applicantId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
-            v -> checkProgramAuthorization(request, programId),
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
             v ->
@@ -851,7 +864,7 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
 
     return checkApplicantAuthorization(request, applicantId)
         .thenComposeAsync(
-            v -> checkProgramAuthorization(request, programId),
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
             v ->
@@ -984,7 +997,7 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
             v -> checkApplicantAuthorization(request, applicantId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
-            v -> checkProgramAuthorization(request, programId),
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
             v ->
@@ -1229,7 +1242,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
     CompletableFuture<ImmutableMap<String, String>> formDataCompletableFuture =
         CompletableFuture.allOf(
                 applicantStage.toCompletableFuture(), applicantProgramServiceCompletableFuture)
-            .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+            .thenComposeAsync(
+                v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId))
             .thenComposeAsync(
                 v -> {
                   ReadOnlyApplicantProgramService readOnlyApplicantProgramService =
