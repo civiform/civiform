@@ -1,0 +1,33 @@
+%NAME cf:checkbox - items with label descriptions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'plans'
+name = 'plans'
+label = 'Select Plans'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:checkbox
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <item id="basic" value="basic" label="Basic Plan" description="$10/month - Essential features"/>
+  <item id="pro" value="pro" label="Pro Plan" description="$20/month - All features included"/>
+</cf:checkbox>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Select Plans</legend
+    ><span id="error-message-plans" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="checkbox-group"
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="basic" name="plans" value="basic"
+        /><label class="usa-checkbox__label" for="basic">Basic Plan<span class="usa-checkbox__label-description">$10/month - Essential features</span></label
+      ></div
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="pro" name="plans" value="pro"
+        /><label class="usa-checkbox__label" for="pro">Pro Plan<span class="usa-checkbox__label-description">$20/month - All features included</span></label
+      ></div
+    ></div
+  ></fieldset
+></div>

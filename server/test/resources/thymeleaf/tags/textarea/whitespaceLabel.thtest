@@ -1,0 +1,11 @@
+%NAME cf:textarea - whitespace-only label throws IllegalStateException
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  id="test"
+  name="test"
+  label="   "
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

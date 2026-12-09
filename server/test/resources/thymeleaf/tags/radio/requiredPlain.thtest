@@ -1,0 +1,28 @@
+%NAME cf:radio - required via plain boolean attribute
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  id="terms"
+  name="terms"
+  label="Accept Terms"
+  required="true">
+  <item id="yes" value="yes" label="Yes"/>
+  <item id="no" value="no" label="No"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Accept Terms</legend
+    ><span id="error-message-terms" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="yes" name="terms" value="yes" required="required"
+      /><label class="usa-radio__label" for="yes">Yes</label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="no" name="terms" value="no" required="required"
+      /><label class="usa-radio__label" for="no">No</label
+    ></div
+  ></fieldset
+></div>

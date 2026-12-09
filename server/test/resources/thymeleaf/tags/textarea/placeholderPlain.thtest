@@ -1,0 +1,17 @@
+%NAME cf:textarea - placeholder via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  id="notes"
+  name="notes"
+  label="Notes"
+  placeholder="Enter your notes here"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="notes">Notes</label
+  ><span id="error-message-notes" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea" id="notes" name="notes" placeholder="Enter your notes here"></textarea
+></div>

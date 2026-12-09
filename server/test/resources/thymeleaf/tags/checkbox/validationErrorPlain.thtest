@@ -1,0 +1,26 @@
+%NAME cf:checkbox - validation error via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:checkbox
+  id="terms"
+  name="terms"
+  label="Terms and Conditions"
+  is-valid="false"
+  validation-message="You must accept the terms">
+  <item id="accept" value="accept" label="I accept the terms and conditions"/>
+</cf:checkbox>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group usa-form-group--error"
+  ><fieldset class="usa-fieldset" data-required-message="You must accept the terms"
+    ><legend class="usa-legend">Terms and Conditions</legend
+    ><span id="error-message-terms" class="usa-error-message" role="alert">You must accept the terms</span
+    ><div class="checkbox-group"
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile usa-checkbox__input--error" id="accept" name="terms" value="accept" aria-describedby="error-message-terms" aria-invalid="true"
+        /><label class="usa-checkbox__label" for="accept">I accept the terms and conditions</label
+      ></div
+    ></div
+  ></fieldset
+></div>

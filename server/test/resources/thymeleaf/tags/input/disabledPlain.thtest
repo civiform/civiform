@@ -1,0 +1,17 @@
+%NAME cf:input - disabled via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  id="firstName"
+  name="firstName"
+  label="First Name"
+  disabled="true"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="firstName">First Name</label
+  ><span id="error-message-firstName" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input" id="firstName" name="firstName" disabled="disabled"
+/></div>

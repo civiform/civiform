@@ -1,0 +1,16 @@
+%NAME cf:textarea - basic textarea via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  id="description"
+  name="description"
+  label="Description"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="description">Description</label
+  ><span id="error-message-description" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea" id="description" name="description"></textarea
+></div>

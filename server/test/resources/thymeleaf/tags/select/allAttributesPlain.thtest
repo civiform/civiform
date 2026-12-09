@@ -1,0 +1,29 @@
+%NAME cf:select - all attributes via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  id="language"
+  name="language"
+  label="Language"
+  help-text="Select your preferred language"
+  required="true"
+  size="md">
+  <option value="">Select language</option>
+  <option value="en">English</option>
+  <option value="es">Spanish</option>
+  <option value="fr">French</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="language">Language</label
+  ><div id="help-text-language" class="usa-hint">Select your preferred language</div
+  ><span id="error-message-language" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select usa-input--md" id="language" name="language" required="required" aria-describedby="help-text-language">
+    <option value="">Select language</option>
+    <option value="en">English</option>
+    <option value="es">Spanish</option>
+    <option value="fr">French</option>
+  </select
+></div>

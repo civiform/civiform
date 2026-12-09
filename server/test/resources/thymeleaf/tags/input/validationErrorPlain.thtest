@@ -1,0 +1,18 @@
+%NAME cf:input - validation error via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  id="email"
+  name="email"
+  label="Email Address"
+  is-valid="false"
+  validation-message="Please enter a valid email address"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group usa-form-group--error"
+  ><label class="usa-label" for="email">Email Address</label
+  ><span id="error-message-email" class="usa-error-message" role="alert">Please enter a valid email address</span
+  ><input type="text" class="usa-input" id="email" name="email" aria-describedby="error-message-email" aria-invalid="true"
+/></div>

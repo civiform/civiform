@@ -1,0 +1,10 @@
+%NAME cf:input - missing label throws IllegalStateException
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  id="test"
+  name="test"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

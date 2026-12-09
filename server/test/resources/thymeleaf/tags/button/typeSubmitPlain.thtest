@@ -1,0 +1,8 @@
+%NAME cf:button - type submit via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button type="submit" text="Submit Form" />
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="submit" class="usa-button">Submit Form</button>

@@ -1,0 +1,14 @@
+%NAME cf:textarea - validation-field without validation-class throws IllegalStateException
+%TEMPLATE_MODE HTML
+%CONTEXT
+validationField = 'myField'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  id="test"
+  name="test"
+  label="Test"
+  th:validation-field="${validationField}"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

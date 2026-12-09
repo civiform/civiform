@@ -1,0 +1,10 @@
+%NAME cf:input - missing id throws IllegalStateException
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  name="test"
+  label="Test Label"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

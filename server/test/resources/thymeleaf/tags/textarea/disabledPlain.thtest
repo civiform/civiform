@@ -1,0 +1,17 @@
+%NAME cf:textarea - disabled via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  id="comments"
+  name="comments"
+  label="Comments"
+  disabled="true"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="comments">Comments</label
+  ><span id="error-message-comments" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea" id="comments" name="comments" disabled="disabled"></textarea
+></div>

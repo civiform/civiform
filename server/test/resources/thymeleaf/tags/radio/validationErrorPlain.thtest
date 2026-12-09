@@ -1,0 +1,29 @@
+%NAME cf:radio - validation error via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  id="gender"
+  name="gender"
+  label="Gender"
+  is-valid="false"
+  validation-message="Please select a gender">
+  <item id="male" value="male" label="Male"/>
+  <item id="female" value="female" label="Female"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group usa-form-group--error"
+  ><fieldset class="usa-fieldset" data-required-message="Please select a gender"
+    ><legend class="usa-legend">Gender</legend
+    ><span id="error-message-gender" class="usa-error-message" role="alert">Please select a gender</span
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile usa-radio__input--error" id="male" name="gender" value="male" aria-describedby="error-message-gender" aria-invalid="true"
+      /><label class="usa-radio__label" for="male">Male</label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile usa-radio__input--error" id="female" name="gender" value="female" aria-describedby="error-message-gender" aria-invalid="true"
+      /><label class="usa-radio__label" for="female">Female</label
+    ></div
+  ></fieldset
+></div>

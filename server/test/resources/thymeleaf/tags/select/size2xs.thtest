@@ -1,0 +1,25 @@
+%NAME cf:select - 2xs size
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'tiny'
+name = 'tiny'
+label = 'Tiny'
+size = '2xs'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:size="${size}">
+  <option value="">Select</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="tiny">Tiny</label
+  ><span id="error-message-tiny" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select usa-input--2xs" id="tiny" name="tiny">
+    <option value="">Select</option>
+  </select
+></div>

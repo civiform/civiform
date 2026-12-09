@@ -1,0 +1,25 @@
+%NAME cf:select - help text via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  id="state"
+  name="state"
+  label="State"
+  help-text="Select your state of residence">
+  <option value="">Select a state</option>
+  <option value="ny">New York</option>
+  <option value="ca">California</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="state">State</label
+  ><div id="help-text-state" class="usa-hint">Select your state of residence</div
+  ><span id="error-message-state" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select" id="state" name="state" aria-describedby="help-text-state">
+    <option value="">Select a state</option>
+    <option value="ny">New York</option>
+    <option value="ca">California</option>
+  </select
+></div>

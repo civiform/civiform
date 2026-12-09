@@ -1,0 +1,17 @@
+%NAME cf:textarea - small size via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  id="summary"
+  name="summary"
+  label="Summary"
+  size="small"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="summary">Summary</label
+  ><span id="error-message-summary" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea usa-input--small" id="summary" name="summary"></textarea
+></div>

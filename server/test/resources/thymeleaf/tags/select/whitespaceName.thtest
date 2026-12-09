@@ -1,0 +1,12 @@
+%NAME cf:select - whitespace-only name throws IllegalStateException
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  id="test"
+  name="   "
+  label="Test">
+  <option value="">Select</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

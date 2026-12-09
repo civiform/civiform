@@ -1,0 +1,11 @@
+%NAME cf:select - missing id throws IllegalStateException
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  name="test"
+  label="Test Label">
+  <option value="">Select</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

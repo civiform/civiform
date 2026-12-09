@@ -1,0 +1,15 @@
+%NAME cf:textarea - null th:label throws IllegalStateException
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'test'
+name = 'test'
+label = null
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

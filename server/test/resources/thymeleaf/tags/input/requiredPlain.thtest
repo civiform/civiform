@@ -1,0 +1,17 @@
+%NAME cf:input - required via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  id="password"
+  name="password"
+  label="Password"
+  required="true"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="password">Password</label
+  ><span id="error-message-password" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input" id="password" name="password" required="required"
+/></div>

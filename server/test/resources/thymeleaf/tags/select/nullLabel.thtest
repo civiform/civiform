@@ -1,0 +1,16 @@
+%NAME cf:select - null th:label throws IllegalStateException
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'test'
+name = 'test'
+label = null
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <option value="">Select</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

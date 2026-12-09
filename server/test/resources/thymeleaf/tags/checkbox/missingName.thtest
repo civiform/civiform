@@ -1,0 +1,11 @@
+%NAME cf:checkbox - missing name throws IllegalStateException
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:checkbox
+  id="test"
+  label="Test Label">
+  <item id="item1" value="item1" label="Item 1"/>
+</cf:checkbox>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

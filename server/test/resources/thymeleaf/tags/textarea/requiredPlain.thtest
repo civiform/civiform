@@ -1,0 +1,17 @@
+%NAME cf:textarea - required via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  id="terms"
+  name="terms"
+  label="Terms"
+  required="true"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="terms">Terms</label
+  ><span id="error-message-terms" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea" id="terms" name="terms" required="required"></textarea
+></div>

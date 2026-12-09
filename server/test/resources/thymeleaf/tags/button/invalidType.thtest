@@ -1,0 +1,13 @@
+%NAME cf:button - invalid type throws IllegalArgumentException
+%TEMPLATE_MODE HTML
+%CONTEXT
+type = 'primary'
+text = 'Button'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button
+  th:type="${type}"
+  th:text="${text}"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalArgumentException

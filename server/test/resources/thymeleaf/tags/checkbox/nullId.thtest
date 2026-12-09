@@ -1,0 +1,16 @@
+%NAME cf:checkbox - null th:id throws IllegalStateException
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = null
+name = 'test'
+label = 'Test'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:checkbox
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <item id="item1" value="item1" label="Item 1"/>
+</cf:checkbox>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

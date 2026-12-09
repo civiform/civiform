@@ -1,0 +1,11 @@
+%NAME cf:input - whitespace-only name throws IllegalStateException
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  id="test"
+  name="   "
+  label="Test"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

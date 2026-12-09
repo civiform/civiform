@@ -1,0 +1,10 @@
+%NAME cf:textarea - missing name throws IllegalStateException
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  id="test"
+  label="Test Label"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

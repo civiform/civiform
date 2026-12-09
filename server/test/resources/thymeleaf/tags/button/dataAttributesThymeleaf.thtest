@@ -1,0 +1,16 @@
+%NAME cf:button - Thymeleaf th:data-* attributes
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'myButton'
+text = 'Button'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button
+  th:id="${id}"
+  th:text="${text}"
+  th:data-testid="${id}"
+  th:data-target="'#' + ${id}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="button" class="usa-button" id="myButton" data-testid="myButton" data-target="#myButton">Button</button>
