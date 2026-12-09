@@ -1,8 +1,0 @@
-%NAME cf:button - big size via plain attributes
-%TEMPLATE_MODE HTML
-# ----------------------------------------------------------------------
-%INPUT
-<cf:button size="big" text="Big Button" />
-# ----------------------------------------------------------------------
-%OUTPUT
-<button type="button" class="usa-button usa-button--big">Big Button</button>

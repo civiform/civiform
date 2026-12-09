@@ -9,3 +9,4 @@
 />
 # ----------------------------------------------------------------------
 %EXCEPTION java.lang.IllegalStateException
+%EXCEPTION_MESSAGE_PATTERN (?s).*Attribute 'name' is blank\..*

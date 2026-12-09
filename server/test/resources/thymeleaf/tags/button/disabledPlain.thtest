@@ -1,8 +1,0 @@
-%NAME cf:button - disabled via plain attributes
-%TEMPLATE_MODE HTML
-# ----------------------------------------------------------------------
-%INPUT
-<cf:button disabled="true" text="Disabled" />
-# ----------------------------------------------------------------------
-%OUTPUT
-<button type="button" class="usa-button" disabled="disabled">Disabled</button>

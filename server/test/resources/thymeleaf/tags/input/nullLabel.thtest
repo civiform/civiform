@@ -13,3 +13,4 @@ label = null
 />
 # ----------------------------------------------------------------------
 %EXCEPTION java.lang.IllegalStateException
+%EXCEPTION_MESSAGE_PATTERN (?s).*Attribute 'label' is blank\..*

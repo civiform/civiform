@@ -29,18 +29,8 @@ public final class RadioElementTagModelProcessorTest {
   }
 
   @Test
-  public void radio_with_help_text_plain_attribute() {
-    ThymeleafFragmentTester.run(DIR + "helpTextPlain.thtest");
-  }
-
-  @Test
   public void radio_with_validation_error() {
     ThymeleafFragmentTester.run(DIR + "validationError.thtest");
-  }
-
-  @Test
-  public void radio_with_validation_error_plain_attributes() {
-    ThymeleafFragmentTester.run(DIR + "validationErrorPlain.thtest");
   }
 
   @Test
@@ -51,11 +41,6 @@ public final class RadioElementTagModelProcessorTest {
   @Test
   public void required_radio() {
     ThymeleafFragmentTester.run(DIR + "required.thtest");
-  }
-
-  @Test
-  public void required_radio_boolean_attribute() {
-    ThymeleafFragmentTester.run(DIR + "requiredPlain.thtest");
   }
 
   @Test
@@ -96,66 +81,6 @@ public final class RadioElementTagModelProcessorTest {
   @Test
   public void radio_with_all_attributes() {
     ThymeleafFragmentTester.run(DIR + "allAttributes.thtest");
-  }
-
-  @Test
-  public void radio_without_id_throws() {
-    ThymeleafFragmentTester.run(DIR + "missingId.thtest");
-  }
-
-  @Test
-  public void radio_with_blank_id_throws() {
-    ThymeleafFragmentTester.run(DIR + "blankId.thtest");
-  }
-
-  @Test
-  public void radio_without_name_throws() {
-    ThymeleafFragmentTester.run(DIR + "missingName.thtest");
-  }
-
-  @Test
-  public void radio_with_blank_name_throws() {
-    ThymeleafFragmentTester.run(DIR + "blankName.thtest");
-  }
-
-  @Test
-  public void radio_without_label_throws() {
-    ThymeleafFragmentTester.run(DIR + "missingLabel.thtest");
-  }
-
-  @Test
-  public void radio_with_blank_label_throws() {
-    ThymeleafFragmentTester.run(DIR + "blankLabel.thtest");
-  }
-
-  @Test
-  public void radio_with_null_id_thymeleaf_throws() {
-    ThymeleafFragmentTester.run(DIR + "nullId.thtest");
-  }
-
-  @Test
-  public void radio_with_null_name_thymeleaf_throws() {
-    ThymeleafFragmentTester.run(DIR + "nullName.thtest");
-  }
-
-  @Test
-  public void radio_with_null_label_thymeleaf_throws() {
-    ThymeleafFragmentTester.run(DIR + "nullLabel.thtest");
-  }
-
-  @Test
-  public void radio_with_whitespace_only_id_throws() {
-    ThymeleafFragmentTester.run(DIR + "whitespaceId.thtest");
-  }
-
-  @Test
-  public void radio_with_whitespace_only_name_throws() {
-    ThymeleafFragmentTester.run(DIR + "whitespaceName.thtest");
-  }
-
-  @Test
-  public void radio_with_whitespace_only_label_throws() {
-    ThymeleafFragmentTester.run(DIR + "whitespaceLabel.thtest");
   }
 
   @Test

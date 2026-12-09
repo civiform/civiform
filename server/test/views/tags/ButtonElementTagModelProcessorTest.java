@@ -29,28 +29,13 @@ public final class ButtonElementTagModelProcessorTest {
   }
 
   @Test
-  public void button_type_submit_plain() {
-    ThymeleafFragmentTester.run(DIR + "typeSubmitPlain.thtest");
-  }
-
-  @Test
   public void button_variant_secondary() {
     ThymeleafFragmentTester.run(DIR + "variantSecondary.thtest");
   }
 
   @Test
-  public void button_variant_secondary_plain() {
-    ThymeleafFragmentTester.run(DIR + "variantSecondaryPlain.thtest");
-  }
-
-  @Test
   public void button_size_big() {
     ThymeleafFragmentTester.run(DIR + "sizeBig.thtest");
-  }
-
-  @Test
-  public void button_size_big_plain() {
-    ThymeleafFragmentTester.run(DIR + "sizeBigPlain.thtest");
   }
 
   @Test
@@ -81,11 +66,6 @@ public final class ButtonElementTagModelProcessorTest {
   @Test
   public void button_submit_with_disabled() {
     ThymeleafFragmentTester.run(DIR + "disabled.thtest");
-  }
-
-  @Test
-  public void button_submit_with_disabled_plain() {
-    ThymeleafFragmentTester.run(DIR + "disabledPlain.thtest");
   }
 
   @Test

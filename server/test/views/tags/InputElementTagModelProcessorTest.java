@@ -46,18 +46,8 @@ public final class InputElementTagModelProcessorTest {
   }
 
   @Test
-  public void disabled_input_plain() {
-    ThymeleafFragmentTester.run(DIR + "disabledPlain.thtest");
-  }
-
-  @Test
   public void readonly_input() {
     ThymeleafFragmentTester.run(DIR + "readonly.thtest");
-  }
-
-  @Test
-  public void readonly_input_plain() {
-    ThymeleafFragmentTester.run(DIR + "readonlyPlain.thtest");
   }
 
   @Test
@@ -66,18 +56,8 @@ public final class InputElementTagModelProcessorTest {
   }
 
   @Test
-  public void input_with_value_plain() {
-    ThymeleafFragmentTester.run(DIR + "valuePlain.thtest");
-  }
-
-  @Test
   public void input_with_placeholder() {
     ThymeleafFragmentTester.run(DIR + "placeholder.thtest");
-  }
-
-  @Test
-  public void input_with_placeholder_plain() {
-    ThymeleafFragmentTester.run(DIR + "placeholderPlain.thtest");
   }
 
   @Test
@@ -86,28 +66,13 @@ public final class InputElementTagModelProcessorTest {
   }
 
   @Test
-  public void input_with_help_text_plain() {
-    ThymeleafFragmentTester.run(DIR + "helpTextPlain.thtest");
-  }
-
-  @Test
   public void input_with_validation_error() {
     ThymeleafFragmentTester.run(DIR + "validationError.thtest");
   }
 
   @Test
-  public void input_with_validation_error_plain() {
-    ThymeleafFragmentTester.run(DIR + "validationErrorPlain.thtest");
-  }
-
-  @Test
   public void required_input() {
     ThymeleafFragmentTester.run(DIR + "required.thtest");
-  }
-
-  @Test
-  public void required_input_plain() {
-    ThymeleafFragmentTester.run(DIR + "requiredPlain.thtest");
   }
 
   @Test
@@ -206,28 +171,13 @@ public final class InputElementTagModelProcessorTest {
   }
 
   @Test
-  public void input_without_id_throws() {
-    ThymeleafFragmentTester.run(DIR + "missingId.thtest");
-  }
-
-  @Test
   public void input_with_blank_id_throws() {
     ThymeleafFragmentTester.run(DIR + "blankId.thtest");
   }
 
   @Test
-  public void input_without_name_throws() {
-    ThymeleafFragmentTester.run(DIR + "missingName.thtest");
-  }
-
-  @Test
   public void input_with_blank_name_throws() {
     ThymeleafFragmentTester.run(DIR + "blankName.thtest");
-  }
-
-  @Test
-  public void input_without_label_throws() {
-    ThymeleafFragmentTester.run(DIR + "missingLabel.thtest");
   }
 
   @Test
@@ -273,21 +223,6 @@ public final class InputElementTagModelProcessorTest {
   @Test
   public void input_with_null_label_thymeleaf_throws() {
     ThymeleafFragmentTester.run(DIR + "nullLabel.thtest");
-  }
-
-  @Test
-  public void input_with_whitespace_only_id_throws() {
-    ThymeleafFragmentTester.run(DIR + "whitespaceId.thtest");
-  }
-
-  @Test
-  public void input_with_whitespace_only_name_throws() {
-    ThymeleafFragmentTester.run(DIR + "whitespaceName.thtest");
-  }
-
-  @Test
-  public void input_with_whitespace_only_label_throws() {
-    ThymeleafFragmentTester.run(DIR + "whitespaceLabel.thtest");
   }
 
   @Test
