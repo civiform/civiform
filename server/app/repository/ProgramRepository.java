@@ -437,18 +437,79 @@ public final class ProgramRepository {
     return slug;
   }
 
+  /** Get the current active program with the provided slug synchronously. */
+  public ProgramModel getActiveProgramFromSlugSync(String slug) throws ProgramNotFoundException {
+    VersionModel activeVersion = versionRepository.get().getActiveVersion();
+    if (activeVersion == null) {
+      throw new ProgramNotFoundException(slug);
+    }
+
+    // If the active version's program list is already in cache, scan it without querying the
+    // programs table.
+    Optional<ImmutableList<ProgramModel>> cachedActivePrograms =
+        versionRepository.get().getProgramsForVersionFromCache(activeVersion);
+    if (cachedActivePrograms.isPresent()) {
+      return cachedActivePrograms.get().stream()
+          .filter(activeProgram -> activeProgram.getSlug().equals(slug))
+          .findFirst()
+          .orElseThrow(() -> new ProgramNotFoundException(slug));
+    }
+
+    // Targeted query for the single matching program in the active version.
+    // Use findList().stream().findFirst() rather than findOneOrEmpty() so Ebean keeps the SQL
+    // join for categories without maxRows/LIMIT 1 interference.
+    Optional<ProgramModel> bySlug =
+        database
+            .find(ProgramModel.class)
+            .setLabel("ProgramRepository.getActiveProgramFromSlug")
+            .setProfileLocation(queryProfileLocationBuilder.create("getActiveProgramFromSlug"))
+            .fetch("categories")
+            .where()
+            .eq("versions.id", activeVersion.id)
+            .eq("slug", slug)
+            .findList()
+            .stream()
+            .findFirst();
+    if (bySlug.isPresent()) {
+      ProgramModel program = bySlug.get();
+      // @PostLoad fires before Ebean merges eager-fetched categories (#14055).
+      program.loadProgramDefinition();
+      return program;
+    }
+
+    // Fallback for legacy/un-updated rows whose nullable slug column is NULL or empty in DB.
+    List<ProgramModel> nullSlugPrograms =
+        database
+            .find(ProgramModel.class)
+            .setLabel("ProgramRepository.getActiveProgramFromSlug.nullSlugFallback")
+            .setProfileLocation(queryProfileLocationBuilder.create("getActiveProgramFromSlug"))
+            .fetch("categories")
+            .where()
+            .eq("versions.id", activeVersion.id)
+            .or()
+            .isNull("slug")
+            .eq("slug", "")
+            .endOr()
+            .findList();
+    for (ProgramModel program : nullSlugPrograms) {
+      program.loadProgramDefinition();
+      if (program.getSlug().equals(slug)) {
+        return program;
+      }
+    }
+
+    throw new ProgramNotFoundException(slug);
+  }
+
   /** Get the current active program with the provided slug. */
   public CompletableFuture<ProgramModel> getActiveProgramFromSlug(String slug) {
     return supplyAsync(
         () -> {
-          ImmutableList<ProgramModel> activePrograms =
-              versionRepository
-                  .get()
-                  .getProgramsForVersion(versionRepository.get().getActiveVersion());
-          return activePrograms.stream()
-              .filter(activeProgram -> activeProgram.getSlug().equals(slug))
-              .findFirst()
-              .orElseThrow(() -> new RuntimeException(new ProgramNotFoundException(slug)));
+          try {
+            return getActiveProgramFromSlugSync(slug);
+          } catch (ProgramNotFoundException e) {
+            throw new RuntimeException(e);
+          }
         },
         dbExecutionContext.current());
   }

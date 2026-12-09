@@ -696,6 +696,19 @@ public final class VersionRepository {
     return getProgramsForVersionWithoutCache(version);
   }
 
+  /**
+   * Returns the cached programs for a non-draft version if version caching is enabled and the entry
+   * is already present in cache, without querying the database.
+   */
+  public Optional<ImmutableList<ProgramModel>> getProgramsForVersionFromCache(
+      VersionModel version) {
+    if (settingsManifest.getVersionCacheEnabled()
+        && version.getLifecycleStage() != LifecycleStage.DRAFT) {
+      return programsByVersionCache.get(String.valueOf(version.id));
+    }
+    return Optional.empty();
+  }
+
   /** Returns the programs for a version if the version is present. */
   public ImmutableList<ProgramModel> getProgramsForVersion(Optional<VersionModel> version) {
     return version.isPresent() ? getProgramsForVersion(version.get()) : ImmutableList.of();

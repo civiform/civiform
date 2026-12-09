@@ -13,11 +13,13 @@ import io.ebean.DataIntegrityException;
 import java.time.Instant;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.TimeUnit;
 import models.AccountModel;
 import models.ApplicantModel;
 import models.ApplicationModel;
 import models.ApplicationStep;
+import models.CategoryModel;
 import models.DisplayMode;
 import models.LifecycleStage;
 import models.ProgramModel;
@@ -1261,5 +1263,103 @@ public final class ProgramRepositoryTest extends ResetPostgres {
     String asyncSlugFromCache = repo.getSlugAsync(program.id).toCompletableFuture().join();
     assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
     assertThat(asyncSlugFromCache).isEqualTo("my-test-program");
+  }
+
+  @Test
+  public void
+      getActiveProgramFromSlug_targetedQueryLoadsProgramWithCategoriesWithoutPopulatingVersionCache() {
+    ImmutableList<CategoryModel> categories =
+        resourceCreator.insertCategoriesFromParser().stream()
+            .limit(2)
+            .collect(ImmutableList.toImmutableList());
+    ProgramModel targetProgram = resourceCreator.insertActiveProgram("Target Program");
+    targetProgram =
+        repo.updateProgramSync(
+            new ProgramModel(
+                targetProgram.getProgramDefinition().toBuilder()
+                    .setCategories(categories)
+                    .build()));
+    resourceCreator.insertActiveProgram("Other Active Program");
+
+    assertThat(versionRepo.getProgramsForVersionFromCache(versionRepo.getActiveVersion()))
+        .isEmpty();
+
+    sqlStatementsSinceLastCount();
+    ProgramModel found =
+        repo.getActiveProgramFromSlug("target-program").toCompletableFuture().join();
+
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(2));
+    assertThat(found).isEqualTo(targetProgram);
+    assertThat(found.getProgramDefinition().categories())
+        .containsExactlyInAnyOrderElementsOf(categories);
+    assertThat(versionRepo.getProgramsForVersionFromCache(versionRepo.getActiveVersion()))
+        .isEmpty();
+  }
+
+  @Test
+  public void getActiveProgramFromSlug_nullSlugColumnFallbackFindsProgramWithCategories() {
+    ImmutableList<CategoryModel> categories =
+        resourceCreator.insertCategoriesFromParser().stream()
+            .limit(2)
+            .collect(ImmutableList.toImmutableList());
+    ProgramModel program = resourceCreator.insertActiveProgram("Null Slug Program");
+    program =
+        repo.updateProgramSync(
+            new ProgramModel(
+                program.getProgramDefinition().toBuilder().setCategories(categories).build()));
+    DB.sqlUpdate("UPDATE programs SET slug = NULL WHERE id = :id")
+        .setParameter("id", program.id)
+        .execute();
+
+    ProgramModel found =
+        repo.getActiveProgramFromSlug("null-slug-program").toCompletableFuture().join();
+
+    assertThat(found).isEqualTo(program);
+    assertThat(found.getProgramDefinition().categories())
+        .containsExactlyInAnyOrderElementsOf(categories);
+  }
+
+  @Test
+  public void getActiveProgramFromSlug_usesVersionCacheWhenWarm() {
+    ProgramModel target = resourceCreator.insertActiveProgram("Cached Target Program");
+    resourceCreator.insertActiveProgram("Another Program");
+
+    // Warm programsByVersionCache.
+    versionRepo.getProgramsForVersion(versionRepo.getActiveVersion());
+    assertThat(versionRepo.getProgramsForVersionFromCache(versionRepo.getActiveVersion()))
+        .isPresent();
+
+    sqlStatementsSinceLastCount();
+    ProgramModel found =
+        repo.getActiveProgramFromSlug("cached-target-program").toCompletableFuture().join();
+
+    // Only getActiveVersion() queries the DB; the programs table is not queried.
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(1));
+    assertThat(found).isEqualTo(target);
+  }
+
+  @Test
+  public void getActiveProgramFromSlug_draftOrMissingProgram_throwsProgramNotFoundException() {
+    resourceCreator.insertDraftProgram("Draft Only Program");
+
+    assertThatThrownBy(() -> repo.getActiveProgramFromSlugSync("draft-only-program"))
+        .isInstanceOf(ProgramNotFoundException.class)
+        .hasMessageContaining("Program not found for slug: draft-only-program");
+
+    assertThatThrownBy(
+            () -> repo.getActiveProgramFromSlug("draft-only-program").toCompletableFuture().join())
+        .isInstanceOf(CompletionException.class)
+        .hasRootCauseInstanceOf(ProgramNotFoundException.class)
+        .hasMessageContaining("Program not found for slug: draft-only-program");
+
+    assertThatThrownBy(() -> repo.getActiveProgramFromSlugSync("does-not-exist"))
+        .isInstanceOf(ProgramNotFoundException.class)
+        .hasMessageContaining("Program not found for slug: does-not-exist");
+
+    assertThatThrownBy(
+            () -> repo.getActiveProgramFromSlug("does-not-exist").toCompletableFuture().join())
+        .isInstanceOf(CompletionException.class)
+        .hasRootCauseInstanceOf(ProgramNotFoundException.class)
+        .hasMessageContaining("Program not found for slug: does-not-exist");
   }
 }

@@ -30,6 +30,7 @@ import java.util.NoSuchElementException;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import models.ApiBridgeConfigurationModel.ApiBridgeDefinition;
+import modules.MainModule;
 import play.data.validation.Constraints;
 import services.LocalizedStrings;
 import services.program.BlockDefinition;
@@ -186,6 +187,7 @@ public class ProgramModel extends BaseModel {
     this.programDefinition = definition;
     this.id = definition.id();
     this.name = definition.adminName();
+    this.slug = definition.slug();
     this.description = definition.adminDescription();
     this.externalLink = definition.externalLink();
     this.localizedName = definition.localizedName();
@@ -242,6 +244,7 @@ public class ProgramModel extends BaseModel {
       ImmutableList<CategoryModel> categories,
       ImmutableList<ApplicationStep> applicationSteps) {
     this.name = adminName;
+    this.slug = Strings.isNullOrEmpty(adminName) ? null : MainModule.SLUGIFIER.slugify(adminName);
     this.description = adminDescription;
 
     // A program is always created with the default CiviForm locale first, then localized.
