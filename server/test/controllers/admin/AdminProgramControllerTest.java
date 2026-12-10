@@ -144,7 +144,7 @@ public final class AdminProgramControllerTest extends WithMockedProfiles {
 
     Result result = controller.index(fakeRequest());
     // Guards against query count regressions on the admin program list.
-    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(54));
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(37));
 
     assertThat(result.status()).isEqualTo(OK);
     assertThat(contentAsString(result)).contains("one");
@@ -157,7 +157,7 @@ public final class AdminProgramControllerTest extends WithMockedProfiles {
     Result warmResult = controller.index(fakeRequest());
     assertThat(warmResult.status()).isEqualTo(OK);
 
-    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(46));
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(31));
   }
 
   @Test
