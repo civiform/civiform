@@ -1,63 +1,47 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.apikeys.ApiKeyIndexPageViewModel"*/-->
+
+<!--/* "New API key" button below the H1. data-redirect-to is picked up by
+       main.ts, as BaseHtmlView.asRedirectElement intended. */-->
+<th:block th:fragment="callToAction">
+  <button
+    id="new-api-key-button"
+    type="button"
+    class="usa-button display-flex flex-align-center flex-justify-center width-full mobile-lg:width-auto margin-right-0"
+    th:data-redirect-to="${model.newKeyUrl}"
+  >
+    <svg
+      th:replace="~{admin/shared/LegacySvgFragments :: iconPlus('usa-icon margin-right-1')}"
+    ></svg>
+    <span th:text="#{adminApiKeys.index.newKey}"></span>
+  </button>
+</th:block>
+
 <th:block th:fragment="content">
-  <div class="padding-x-4">
+  <!--/* Status filters in h2-sized sans type. The current filter is ink with
+         a primary underline bar and is marked with aria-current="page". */-->
+  <nav
+    th:aria-label="#{adminApiKeys.index.statusNav.ariaLabel}"
+    class="font-sans-xl text-bold margin-top-5 margin-bottom-3"
+  >
+    <th:block th:each="link, iter : ${model.filterLinks}">
+      <span th:unless="${iter.first}" aria-hidden="true"> / </span>
+      <a
+        th:href="${link.href}"
+        th:class="${link.selected} ? 'display-inline-block text-ink text-no-underline border-bottom-05 border-primary padding-bottom-05' : 'usa-link text-no-underline'"
+        th:attr="aria-current=${link.selected} ? 'page' : null"
+        th:text="${link.text}"
+      ></a>
+    </th:block>
+  </nav>
+
+  <p
+    th:unless="${model.hasApiKeys}"
+    th:text="#{adminApiKeys.index.noKeysFound(${model.selectedStatusLowercase})}"
+  ></p>
+  <th:block th:each="apiKey : ${model.apiKeys}">
     <div
-      class="display-flex flex-align-center flex-justify margin-y-4 flex-wrap"
-    >
-      <h1 class="margin-0" th:text="${model.title}"></h1>
-      <!--/* data-redirect-to is picked up by main.ts, as
-             BaseHtmlView.asRedirectElement intended. */-->
-      <button
-        id="new-api-key-button"
-        type="button"
-        class="usa-button display-flex flex-align-center margin-right-0"
-        th:data-redirect-to="${model.newKeyUrl}"
-      >
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconPlus('usa-icon margin-right-05')}"
-        ></svg>
-        <span th:text="#{adminApiKeys.index.newKey}"></span>
-      </button>
-    </div>
-
-    <!--/* Status filters, styled the same as the API docs / schema tabs.
-           cf-navigation-tabs underlines the link with aria-current="page".
-           It sets an h2-sized font on the nav, so font-body-lg goes
-           on the children, where it wins over the inherited size. */-->
-    <nav
-      th:aria-label="#{adminApiKeys.index.statusNav.ariaLabel}"
-      class="cf-navigation-tabs"
-    >
-      <th:block th:each="link, iter : ${model.filterLinks}">
-        <span
-          th:unless="${iter.first}"
-          class="cf-navigation-tabs__separator font-body-lg"
-          aria-hidden="true"
-        >
-          /
-        </span>
-        <a
-          th:href="${link.href}"
-          class="font-body-lg"
-          th:classappend="${link.selected} ? null : 'usa-link'"
-          th:attr="aria-current=${link.selected} ? 'page' : null"
-          th:text="${link.text}"
-        ></a>
-      </th:block>
-    </nav>
-
-    <div>
-      <p
-        th:unless="${model.hasApiKeys}"
-        class="padding-2"
-        th:text="#{adminApiKeys.index.noKeysFound(${model.selectedStatusLowercase})}"
-      ></p>
-      <th:block th:each="apiKey : ${model.apiKeys}">
-        <div
-          th:replace="~{admin/apikeys/fragments/ApiKeyCard :: apiKeyCard(${apiKey})}"
-        ></div>
-      </th:block>
-    </div>
-  </div>
+      th:replace="~{admin/apikeys/fragments/ApiKeyCard :: apiKeyCard(${apiKey})}"
+    ></div>
+  </th:block>
 </th:block>
