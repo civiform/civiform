@@ -71,12 +71,9 @@
       class="display-flex flex-align-center padding-y-3 padding-right-3 hover:bg-base-lightest"
     >
       <!--/* Active lifecycle badge. */-->
-      <span class="cf-lifecycle-pill cf-lifecycle-pill--active">
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconNoiseControlOff('usa-icon')}"
-        ></svg
-        ><span th:text="#{adminProgramCard.active}"></span>
-      </span>
+      <span
+        th:replace="~{admin/shared/LifecycleTag :: lifecycleTag('active', #{adminProgramCard.active})}"
+      ></span>
 
       <div class="flex-1 margin-left-2 spacing-05">
         <!--/* Date and time on wide screens, date only on narrow ones. */-->
