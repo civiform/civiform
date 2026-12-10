@@ -4,7 +4,9 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import static java.util.concurrent.CompletableFuture.supplyAsync;
 
 import com.google.common.base.Preconditions;
+import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import io.ebean.DB;
 import io.ebean.Database;
@@ -16,8 +18,13 @@ import io.ebean.SqlRow;
 import io.ebean.Transaction;
 import io.ebean.TxScope;
 import io.ebean.annotation.TxIsolation;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.stream.Collectors;
@@ -28,6 +35,7 @@ import models.ApplicationModel;
 import models.LifecycleStage;
 import models.ProgramModel;
 import models.VersionModel;
+import modules.MainModule;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import play.cache.NamedCache;
@@ -80,13 +88,6 @@ public final class ProgramRepository {
   }
 
   public CompletionStage<Optional<ProgramModel>> lookupProgram(long id) {
-    // Use the cache if it is enabled and there isn't a draft version in progress.
-    if (settingsManifest.getProgramCacheEnabled()
-        && versionRepository.get().getDraftVersion().isEmpty()) {
-      return supplyAsync(
-          () -> programCache.getOrElseUpdate(String.valueOf(id), () -> lookupProgramSync(id)),
-          dbExecutionContext);
-    }
     return supplyAsync(() -> lookupProgramSync(id), dbExecutionContext);
   }
 
@@ -116,7 +117,21 @@ public final class ProgramRepository {
         .exists();
   }
 
-  private Optional<ProgramModel> lookupProgramSync(long id) {
+  /**
+   * Looks up a {@link ProgramModel} by ID, checking {@code programCache} first when caching is
+   * enabled and no draft version is in progress.
+   */
+  public Optional<ProgramModel> lookupProgramSync(long id) {
+    // Use the cache if it is enabled and there isn't a draft version in progress.
+    if (settingsManifest.getProgramCacheEnabled()
+        && versionRepository.get().getDraftVersion().isEmpty()) {
+      return programCache.getOrElseUpdate(
+          String.valueOf(id), () -> lookupProgramFromDatabaseSync(id));
+    }
+    return lookupProgramFromDatabaseSync(id);
+  }
+
+  private Optional<ProgramModel> lookupProgramFromDatabaseSync(long id) {
     return database
         .find(ProgramModel.class)
         .setLabel("ProgramModel.findById")
@@ -125,6 +140,51 @@ public final class ProgramRepository {
         .where()
         .eq("id", id)
         .findOneOrEmpty();
+  }
+
+  /**
+   * Returns a map of program ID to default localized program name for the given program IDs.
+   *
+   * <p>Checks the full-program-definition cache first and fetches any remaining IDs in a single
+   * batch query, avoiding per-program lookups and question-association loading.
+   */
+  public ImmutableMap<Long, String> getDefaultLocalizedProgramNames(Collection<Long> programIds) {
+    if (programIds.isEmpty()) {
+      return ImmutableMap.of();
+    }
+
+    Map<Long, String> namesById = new HashMap<>();
+    Set<Long> uncachedIds = new HashSet<>();
+
+    for (Long id : programIds) {
+      if (id == null || namesById.containsKey(id)) {
+        continue;
+      }
+      Optional<ProgramDefinition> cached = getFullProgramDefinitionFromCache(id);
+      if (cached.isPresent()) {
+        namesById.put(id, cached.get().localizedName().getDefault());
+      } else {
+        uncachedIds.add(id);
+      }
+    }
+
+    if (!uncachedIds.isEmpty()) {
+      List<ProgramModel> programs =
+          database
+              .find(ProgramModel.class)
+              .setLabel("ProgramModel.findByIds")
+              .setProfileLocation(
+                  queryProfileLocationBuilder.create("getDefaultLocalizedProgramNames"))
+              .fetch("categories")
+              .where()
+              .idIn(uncachedIds)
+              .findList();
+      for (ProgramModel program : programs) {
+        namesById.put(program.id, program.getProgramDefinition().localizedName().getDefault());
+      }
+    }
+
+    return ImmutableMap.copyOf(namesById);
   }
 
   public ProgramModel insertProgramSync(ProgramModel program) {
@@ -329,7 +389,7 @@ public final class ProgramRepository {
     }
   }
 
-  /** Returns the slug of {@code} programId. */
+  /** Returns the slug of {@code programId}. */
   public String getSlug(long programId) throws ProgramNotFoundException {
     // Check the cache first
     Optional<ProgramDefinition> cachedProgram = getFullProgramDefinitionFromCache(programId);
@@ -337,15 +397,44 @@ public final class ProgramRepository {
       return cachedProgram.get().slug();
     }
 
-    // Lookup the slug
-    Optional<SqlRow> maybeRow =
-        database
-            .sqlQuery(String.format("SELECT slug FROM programs WHERE id = %d", programId))
-            .findOneOrEmpty();
-
-    return maybeRow
-        .map(row -> row.getString("slug"))
+    // Lookup the slug (falling back to slugifying name when the nullable slug column is empty)
+    return lookupSlugRow(programId)
+        .map(ProgramRepository::extractSlugFromRow)
         .orElseThrow(() -> new ProgramNotFoundException(programId));
+  }
+
+  /** Returns the slug of {@code programId} asynchronously. */
+  public CompletionStage<String> getSlugAsync(long programId) {
+    Optional<ProgramDefinition> cachedProgram = getFullProgramDefinitionFromCache(programId);
+    if (cachedProgram.isPresent()) {
+      return CompletableFuture.completedStage(cachedProgram.get().slug());
+    }
+
+    return supplyAsync(() -> lookupSlugRow(programId), dbExecutionContext.current())
+        .thenCompose(
+            maybeRow ->
+                maybeRow
+                    .map(row -> CompletableFuture.completedStage(extractSlugFromRow(row)))
+                    .orElseGet(
+                        () ->
+                            CompletableFuture.failedStage(
+                                new ProgramNotFoundException(programId))));
+  }
+
+  private Optional<SqlRow> lookupSlugRow(long programId) {
+    return database
+        .sqlQuery("SELECT slug, name FROM programs WHERE id = :id")
+        .setLabel("ProgramRepository.getSlug")
+        .setParameter("id", programId)
+        .findOneOrEmpty();
+  }
+
+  private static String extractSlugFromRow(SqlRow row) {
+    String slug = row.getString("slug");
+    if (Strings.isNullOrEmpty(slug)) {
+      return MainModule.SLUGIFIER.slugify(row.getString("name"));
+    }
+    return slug;
   }
 
   /** Get the current active program with the provided slug. */

@@ -376,7 +376,7 @@ public final class ProgramIndexPageMapperTest {
   }
 
   @Test
-  public void map_draftRow_hasPublishAndEditThenExtraActionsInLegacyOrder() {
+  public void map_draftRow_hasPublishAndEditThenExtraActionsInOrder() {
     givenProgram(null, programBuilder(7L, "my-program").build());
 
     ProgramRow row = onlyCard(mapper.map(params().build())).getDraftRow();
@@ -556,7 +556,7 @@ public final class ProgramIndexPageMapperTest {
     ModalModel demographics = result.getModals().get(0);
     assertThat(demographics.getType()).isEqualTo(ModalModel.Type.DEMOGRAPHICS_CSV);
     assertThat(demographics.getId()).isEqualTo("download-demographics-csv-modal");
-    assertThat(demographics.getWidthClass()).isEqualTo("lg:w-auto");
+    assertThat(demographics.getWidthClass()).isEqualTo("maxw-tablet-lg");
     assertThat(demographics.getActionUrl()).startsWith("/admin/demographics");
   }
 
@@ -567,7 +567,7 @@ public final class ProgramIndexPageMapperTest {
     ModalModel publish = modal(mapper.map(params().build()), ModalModel.Type.PUBLISH_PROGRAM);
 
     assertThat(publish.getId()).isEqualTo("publish-modal-my-program");
-    assertThat(publish.getWidthClass()).isEqualTo("lg:w-1/3");
+    assertThat(publish.getWidthClass()).isEqualTo("maxw-mobile-lg");
     assertThat(publish.getActionUrl()).isEqualTo("/admin/programs/5/publish");
     assertThat(publish.getTitle())
         .isEqualTo(

@@ -2,10 +2,9 @@
 <!--/*@thymesVar id="layoutParams" type="views.shared.LayoutParams"*/-->
 <!--/*@thymesVar id="tiLayout" type="views.trustedintermediary.TrustedIntermediaryLayoutParams"*/-->
 <!--/*
-  Transitional layout for trusted intermediary pages migrated 1:1 from j2html.
-  Those pages rendered in the applicant-side skeleton (ApplicantLayout), not
-  the admin one, so this mirrors that skeleton instead of
-  admin/LegacyTailwindLayout.html, which it is otherwise modeled on.
+  Transitional layout for trusted intermediary pages. It has its own header and
+  footer and loads the applicant JS bundle, and is otherwise modeled on
+  admin/TransitionalLayout.html.
 */-->
 <!doctype html>
 <html th:lang="${tiLayout.language()}" xmlns:th="http://www.thymeleaf.org">
@@ -69,16 +68,9 @@
     ></script>
   </head>
 
-  <!--/*
-    Body, main and footer classes match the legacy j2html applicant skeleton
-    exactly: ApplicantStyles.BODY, the "bg-white" main style every trusted
-    intermediary view added, and the "mt-24" footer style ApplicantLayout
-    added, all rendered by HtmlBundle. Keep the body classes in sync with
-    views/style/ApplicantStyles.java.
-  */-->
   <!--/* Body sets HTMX header so the CSRF token is always there */-->
   <body
-    class="bg-civiform-white h-full w-full flex flex-col"
+    class="display-flex flex-column minh-viewport bg-gray-3"
     th:hx-headers='|{"CSRF-TOKEN":"${templateGlobals.csrfToken()}"}|'
   >
     <!--/* Not-production banner, the first child of the body when enabled */-->
@@ -92,7 +84,7 @@
       <div
         th:if="${tiLayout.isDevOrStaging()}"
         id="warning-message"
-        class="hidden cf-toast-data"
+        class="display-none cf-toast-data"
         canDismiss="true"
         canIgnore="true"
         toastDuration="0"
@@ -120,10 +112,14 @@
       ></th:block>
     </main>
 
-    <div id="modal-container" class="hidden fixed h-screen w-screen z-20">
+    <!--/* Legacy modals (modal.ts) */-->
+    <div
+      id="modal-container"
+      class="display-none position-fixed top-0 left-0 width-full height-viewport z-500"
+    >
       <div
         id="modal-glass-pane"
-        class="fixed h-screen w-screen bg-gray-400 opacity-75"
+        class="position-fixed top-0 left-0 width-full height-viewport bg-base opacity-70"
       ></div>
       <th:block
         th:replace="~{trustedintermediary/shared/TrustedIntermediaryLayoutModals :: devToolsModal}"
@@ -134,7 +130,7 @@
     </div>
 
     <th:block
-      th:replace="~{trustedintermediary/shared/TrustedIntermediaryLayoutModals :: sessionTimeoutModals}"
+      th:replace="~{shared/SessionTimeoutModals :: sessionTimeoutModals(${tiLayout.showSessionTimeoutModals()}, ${tiLayout.extendSessionUrl()})}"
     ></th:block>
 
     <!--/* Google Tag Manager */-->
@@ -144,25 +140,18 @@
 
     <!--/* Support contact, then the scripts to be added at the end, inside the
            footer as the legacy layout did */-->
-    <footer class="mt-24">
-      <div class="flex flex-col">
-        <div class="mx-auto">
-          <!--/* The legacy span ended with a space separating it from the link. */-->
-          <span
-            class="text-gray-600"
-            th:text="|#{footer.supportLinkDescription} |"
-          ></span
-          ><a
-            th:href="|mailto:${tiLayout.supportEmail()}|"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm text-blue-900 font-bold opacity-75 underline hover:opacity-100"
-            th:text="${tiLayout.supportEmail()}"
-          ></a>
-        </div>
-        <!--/* Empty: trusted intermediary pages never showed the admin login prompt. */-->
-        <div class="mx-auto"></div>
-      </div>
+    <footer class="padding-y-5 text-center">
+      <span
+        class="text-base-darker"
+        th:text="#{footer.supportLinkDescription}"
+      ></span>
+      <a
+        th:href="|mailto:${tiLayout.supportEmail()}|"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="usa-link"
+        th:text="${tiLayout.supportEmail()}"
+      ></a>
 
       <script
         th:each="script: ${layoutParams.bodyScripts()}"

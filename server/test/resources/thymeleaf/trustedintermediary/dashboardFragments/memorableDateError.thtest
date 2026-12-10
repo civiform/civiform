@@ -22,20 +22,18 @@ option.memorableDate.December=12 - December
 %INPUT
 <fieldset th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', '', 'dayQuery', '28', 'yearQuery', '', true)}"></fieldset>
 # ----------------------------------------------------------------------
-# The outlined month and year lose their usa-select / usa-input class: the
-# legacy withCondClass call replaced the class attribute.
 %OUTPUT
 <fieldset id="date-of-birth-fieldset" class="usa-fieldset">
-  <div class="text-red-600 text-xs" id="memorable_date_error">
+  <div class="usa-error-message" id="memorable_date_error">
     <span>Error: Please enter month, day and year.</span>
   </div>
   <div class="usa-memorable-date">
     <div class="usa-form-group usa-form-group--month usa-form-group--select">
       <label class="usa-label" for="date-of-birth-month"
-        >Month<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+        >Month<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
       >
       <select
-        class="usa-input--error mt-2.5 py-1"
+        class="usa-select usa-input--error"
         id="date-of-birth-month"
         name="monthQuery"
         aria-describedby="mdHint"
@@ -57,7 +55,7 @@ option.memorableDate.December=12 - December
     </div>
     <div class="usa-form-group usa-form-group--day">
       <label class="usa-label" for="date-of-birth-day"
-        >Day<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+        >Day<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
       >
       <input
         class="usa-input"
@@ -72,10 +70,10 @@ option.memorableDate.December=12 - December
     </div>
     <div class="usa-form-group usa-form-group--year">
       <label class="usa-label" for="date-of-birth-year"
-        >Year<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+        >Year<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
       >
       <input
-        class="usa-input--error mt-2.5"
+        class="usa-input usa-input--error"
         id="date-of-birth-year"
         name="yearQuery"
         aria-describedby="mdHint"

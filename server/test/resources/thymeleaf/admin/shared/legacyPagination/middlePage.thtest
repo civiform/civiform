@@ -25,7 +25,7 @@ pagination = @views.admin.shared.LegacyPagination@builder() \
   <ul class="usa-pagination__list">
     <li class="usa-pagination__item usa-pagination__arrow">
       <a class="usa-pagination__link usa-pagination__previous-page" aria-label="Previous page" href="/list?page=4">
-        <svg>iconNavigateBefore(usa-icon h-4 w-4)</svg>
+        <svg>iconNavigateBefore(usa-icon)</svg>
         <span class="usa-pagination__link-text">Previous</span>
       </a>
     </li>
@@ -53,7 +53,7 @@ pagination = @views.admin.shared.LegacyPagination@builder() \
     <li class="usa-pagination__item usa-pagination__arrow">
       <a class="usa-pagination__link usa-pagination__next-page" aria-label="Next page" href="/list?page=6">
         <span class="usa-pagination__link-text">Next</span>
-        <svg>iconNavigateNext(usa-icon h-4 w-4)</svg>
+        <svg>iconNavigateNext(usa-icon)</svg>
       </a>
     </li>
   </ul>

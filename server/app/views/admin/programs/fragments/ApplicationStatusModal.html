@@ -2,7 +2,6 @@
   Body of the "Change the status of this application?" confirmation modal, one
   per program status.
 
-  Legacy counterpart: ProgramApplicationView#renderStatusUpdateConfirmationModal.
   The form has no action: admin_application_view.ts intercepts the submit,
   reads the inputs and posts them to the main frame, which builds the real
   update-status request.
@@ -15,27 +14,27 @@
 >
   <input name="programId" th:value="${programId}" hidden />
   <input name="applicationId" th:value="${applicationId}" hidden />
-  <!--/* Leading/trailing spaces inside the literals keep the legacy span
-         texts, which were written to run together into one sentence. */-->
+  <!--/* Leading/trailing spaces around the messages let the span texts run
+         together into one sentence. */-->
   <p>
-    <span th:text="'Status Change: '"></span
-    ><span class="font-semibold" th:text="${modal.previousStatusDisplay}"></span
-    ><span class="font-semibold" th:text="' -> '"></span
-    ><span class="font-semibold" th:text="${modal.statusText}"></span
-    ><span th:text="' (visible to applicant)'"></span>
+    <span th:text="|#{adminApplication.statusChange.label} |"></span
+    ><span class="text-bold" th:text="${modal.previousStatusDisplay}"></span
+    ><span class="text-bold" th:text="' -> '"></span
+    ><span class="text-bold" th:text="${modal.statusText}"></span
+    ><span th:text="| #{adminApplication.statusChange.visible}|"></span>
   </p>
   <p>
-    <span th:text="'Applicant: '"></span
+    <span th:text="|#{adminApplication.statusChange.applicant} |"></span
     ><span
-      class="font-semibold cf-application-id"
+      class="text-bold cf-application-id"
       th:text="${applicantNameWithApplicationId}"
     ></span>
   </p>
   <p>
-    <span th:text="'Program: '"></span
-    ><span class="font-semibold" th:text="${programName}"></span>
+    <span th:text="|#{adminApplication.statusChange.program} |"></span
+    ><span class="text-bold" th:text="${programName}"></span>
   </p>
-  <div class="mt-4">
+  <div class="margin-top-2">
     <!--/* The new status, and the status this UI was generated for so the
            server can detect a concurrent change. */-->
     <input hidden type="text" name="newStatus" th:value="${modal.statusText}" />
@@ -48,76 +47,70 @@
     <th:block th:switch="${modal.emailMode.name()}">
       <th:block th:case="'NO_EMAIL_CONTENT'">
         <div>
-          <input
-            type="checkbox"
-            name="sendEmail"
-            class="h-4 w-4 mr-4 align-middle self-center flex-none"
-            hidden
-          />
+          <input type="checkbox" name="sendEmail" hidden />
           <p>
             <span
-              class="font-semibold cf-application-id"
+              class="text-bold cf-application-id"
               th:text="${applicantNameWithApplicationId}"
             ></span
             ><span
-              th:text="' will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.'"
+              th:text="| #{adminApplication.statusChange.noEmailContent}|"
             ></span>
           </p>
         </div>
       </th:block>
       <th:block th:case="'NO_APPLICANT_EMAIL'">
         <div>
-          <input
-            type="checkbox"
-            name="sendEmail"
-            class="h-4 w-4 mr-4 align-middle self-center flex-none"
-            hidden
-          />
+          <input type="checkbox" name="sendEmail" hidden />
           <p>
             <span
-              class="font-semibold"
+              class="text-bold"
               th:text="${applicantNameWithApplicationId}"
             ></span
             ><span
-              th:text="' will not receive an email for this change since they have not provided an email address.'"
+              th:text="| #{adminApplication.statusChange.noApplicantEmail}|"
             ></span>
           </p>
         </div>
       </th:block>
       <th:block th:case="'NOTIFY'">
-        <!--/* Checked by default when visible. */-->
-        <label>
+        <!--/* Checked by default when visible. A native checkbox rather than
+               usa-checkbox, whose input is moved off screen. */-->
+        <label class="display-flex flex-align-start">
           <input
             type="checkbox"
             name="sendEmail"
-            class="h-4 w-4 mr-4 align-middle self-center flex-none"
+            class="margin-right-1 margin-top-05"
             checked
           />
-          <span th:text="'Notify '"></span
-          ><span
-            class="font-semibold cf-application-id"
-            th:text="${applicantNameWithApplicationId}"
-          ></span
-          ><span th:text="' of this change at '"></span
-          ><span class="font-semibold" th:text="${modal.emailAddresses}"></span>
+          <span
+            ><span
+              th:text="|#{adminApplication.statusChange.notify.beforeName} |"
+            ></span
+            ><span
+              class="text-bold cf-application-id"
+              th:text="${applicantNameWithApplicationId}"
+            ></span
+            ><span
+              th:text="| #{adminApplication.statusChange.notify.beforeEmail} |"
+            ></span
+            ><span class="text-bold" th:text="${modal.emailAddresses}"></span
+          ></span>
         </label>
       </th:block>
     </th:block>
   </div>
-  <div class="flex mt-5 space-x-2">
-    <div class="flex-grow"></div>
+  <div class="display-flex flex-justify-end margin-top-3">
     <button
       type="button"
-      class="cf-modal-close flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200"
-    >
-      Cancel
-    </button>
+      class="cf-modal-close usa-button usa-button--outline"
+      th:text="#{adminApplication.cancel}"
+    ></button>
     <button
       type="submit"
-      class="flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200"
-    >
-      Confirm
-    </button>
+      class="usa-button margin-right-0"
+      th:text="#{adminApplication.statusChange.confirm}"
+    ></button>
     <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
   </div>
 </form>

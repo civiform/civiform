@@ -15,7 +15,7 @@ import services.cloud.generic_s3.AbstractS3ApplicantStorage;
 public final class GcpApplicantStorage extends AbstractS3ApplicantStorage {
 
   private static final String GCP_S3_BUCKET_CONF_PATH = "gcp.s3.bucket";
-  @VisibleForTesting static final String GCP_S3_FILE_LIMIT_CONF_PATH = "gcp.s3.filelimitmb";
+  @VisibleForTesting static final String GCP_S3_FILE_LIMIT_CONF_PATH = "gcp.s3.file_limit_mb";
 
   @Inject
   public GcpApplicantStorage(
@@ -34,7 +34,7 @@ public final class GcpApplicantStorage extends AbstractS3ApplicantStorage {
     return GCP_S3_BUCKET_CONF_PATH;
   }
 
-  /** The filelimitmb path in the conf file */
+  /** The file limit path in the conf file */
   @Override
   protected String getFileLimitMbPath() {
     return GCP_S3_FILE_LIMIT_CONF_PATH;

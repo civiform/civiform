@@ -109,11 +109,7 @@ public final class SamlProfileCreator extends AuthenticatorProfileCreator {
             .orElseThrow(
                 () -> new InvalidSamlProfileException("Unable to get authority ID from profile."));
 
-    return applicantRepositoryProvider
-        .get()
-        .lookupApplicantByAuthorityId(authorityId)
-        .toCompletableFuture()
-        .join();
+    return applicantRepositoryProvider.get().lookupApplicantByAuthorityId(authorityId);
   }
 
   Optional<String> getAuthorityId(SAML2Profile profile) {

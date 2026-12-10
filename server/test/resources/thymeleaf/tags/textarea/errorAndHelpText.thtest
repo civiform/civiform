@@ -1,0 +1,27 @@
+%NAME cf:textarea - validation error combined with help text
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'feedback'
+name = 'feedback'
+label = 'Feedback'
+helpText = 'Tell us what you think'
+isValid = 'false'
+validationMessage = 'Feedback cannot be empty'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:help-text="${helpText}"
+  th:is-valid="${isValid}"
+  th:validation-message="${validationMessage}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group usa-form-group--error"
+  ><label class="usa-label" for="feedback">Feedback</label
+  ><div id="help-text-feedback" class="usa-hint">Tell us what you think</div
+  ><span id="error-message-feedback" class="usa-error-message" role="alert">Feedback cannot be empty</span
+  ><textarea class="usa-textarea" id="feedback" name="feedback" aria-describedby="error-message-feedback help-text-feedback" aria-invalid="true"></textarea
+></div>

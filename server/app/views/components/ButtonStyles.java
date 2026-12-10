@@ -1,6 +1,5 @@
 package views.components;
 
-import views.style.ApplicantStyles;
 import views.style.BaseStyles;
 import views.style.StyleUtils;
 
@@ -42,10 +41,6 @@ public final class ButtonStyles {
 
   // ---------------- CLIENT-FACING STYLES BELOW ----------------
 
-  public static final String SOLID_WHITE =
-      StyleUtils.joinStyles(
-          BUTTON_BASE_OUTLINE_SEMIBOLD, BaseStyles.BG_CIVIFORM_WHITE, "text-blue-900");
-
   public static final String SOLID_BLUE =
       StyleUtils.joinStyles(BUTTON_BASE_SOLID_BLUE_SEMIBOLD, "text-base");
 
@@ -55,15 +50,6 @@ public final class ButtonStyles {
           StyleUtils.removeStyles(BUTTON_BASE_SOLID_BLUE_SEMIBOLD, "px-8"),
           "text-base",
           "space-x-2");
-
-  public static final String SOLID_BLUE_TEXT_SM =
-      StyleUtils.joinStyles(BUTTON_BASE_SOLID_BLUE_SEMIBOLD, "text-sm");
-
-  public static final String SOLID_BLUE_TEXT_XL =
-      StyleUtils.joinStyles(BUTTON_BASE_SOLID_BLUE_SEMIBOLD, "text-xl");
-
-  public static final String OUTLINED_TRANSPARENT =
-      StyleUtils.joinStyles(BUTTON_BASE_OUTLINE_SEMIBOLD, "text-base", "bg-transparent");
 
   public static final String OUTLINED_WHITE_WITH_ICON =
       StyleUtils.joinStyles(
@@ -87,18 +73,4 @@ public final class ButtonStyles {
           "bg-transparent",
           BaseStyles.TEXT_CIVIFORM_BLUE,
           StyleUtils.hover("bg-gray-200"));
-
-  // Just like CLEAR_WITH_ICON, but in dropdowns we want to remove the rounded corners.
-  public static final String CLEAR_WITH_ICON_FOR_DROPDOWN =
-      StyleUtils.removeStyles(CLEAR_WITH_ICON, "rounded-full");
-
-  // Use the base link styles and override default background, border, and hover button styles
-  public static final String LINK_STYLE =
-      StyleUtils.joinStyles(
-          StyleUtils.removeStyles(ApplicantStyles.LINK, "text-sm"),
-          "border-none",
-          "hover:bg-opacity-0");
-
-  public static final String LINK_STYLE_WITH_TRANSPARENCY =
-      StyleUtils.joinStyles(LINK_STYLE, "bg-transparent");
 }

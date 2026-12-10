@@ -1,11 +1,9 @@
 <!--/*
-  USWDS memorable date (month/day/year) with the incomplete-date error state,
-  legacy ViewUtils.makeMemorableDate-parity markup with localized labels. The
-  date is never required here, so the required indicators render hidden.
+  USWDS memorable date (month/day/year) with the incomplete-date error state
+  and localized labels. The date is never required here, so the required
+  indicators render hidden.
 
   With showError the error message appears and every empty part is outlined.
-  The legacy withCondClass call replaced the class attribute instead of adding
-  to it, so an outlined part loses its usa-input / usa-select class.
 
   Parameters:
     idPrefix   - prefix of the element ids: <idPrefix>-fieldset, -month, -day
@@ -23,7 +21,7 @@
   th:id="|${idPrefix}-fieldset|"
   class="usa-fieldset"
 >
-  <div class="text-red-600 text-xs" id="memorable_date_error">
+  <div class="usa-error-message" id="memorable_date_error">
     <span th:if="${showError}" th:text="#{error.incompleteDate}"></span>
   </div>
   <div class="usa-memorable-date">
@@ -34,7 +32,7 @@
         ></span
       ></label>
       <select
-        th:class="${showError and #strings.isEmpty(monthValue)} ? 'usa-input--error mt-2.5 py-1' : 'usa-select'"
+        th:class="${showError and #strings.isEmpty(monthValue)} ? 'usa-select usa-input--error' : 'usa-select'"
         th:id="|${idPrefix}-month|"
         th:name="${monthName}"
         aria-describedby="mdHint"
@@ -60,7 +58,7 @@
         ></span
       ></label>
       <input
-        th:class="${showError and #strings.isEmpty(dayValue)} ? 'usa-input--error mt-2.5' : 'usa-input'"
+        th:class="${showError and #strings.isEmpty(dayValue)} ? 'usa-input usa-input--error' : 'usa-input'"
         th:id="|${idPrefix}-day|"
         th:name="${dayName}"
         aria-describedby="mdHint"
@@ -77,7 +75,7 @@
         ></span
       ></label>
       <input
-        th:class="${showError and #strings.isEmpty(yearValue)} ? 'usa-input--error mt-2.5' : 'usa-input'"
+        th:class="${showError and #strings.isEmpty(yearValue)} ? 'usa-input usa-input--error' : 'usa-input'"
         th:id="|${idPrefix}-year|"
         th:name="${yearName}"
         aria-describedby="mdHint"

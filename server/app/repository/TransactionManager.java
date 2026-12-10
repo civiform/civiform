@@ -7,6 +7,8 @@ import io.ebean.SerializableConflictException;
 import io.ebean.Transaction;
 import io.ebean.TxScope;
 import io.ebean.annotation.TxIsolation;
+import jakarta.persistence.RollbackException;
+import java.sql.SQLException;
 import java.util.Optional;
 import java.util.function.Supplier;
 import org.slf4j.Logger;
@@ -26,6 +28,9 @@ import org.slf4j.LoggerFactory;
  */
 public final class TransactionManager {
   private static final Logger logger = LoggerFactory.getLogger(TransactionManager.class);
+
+  /** The SQLSTATE Postgres reports when a serializable transaction can't be committed. */
+  private static final String SERIALIZATION_FAILURE_SQL_STATE = "40001";
 
   /**
    * Run the supplied code in a {@link TxIsolation#SERIALIZABLE} transaction.
@@ -76,7 +81,11 @@ public final class TransactionManager {
     checkNotNull(onSerializationFailure);
     try {
       return execute(synchronousWork);
-    } catch (SerializableConflictException e) {
+    } catch (RuntimeException e) {
+      if (!isSerializationFailure(e)) {
+        throw e;
+      }
+
       logger.info(
           "Concurrent transaction occurred, falling back to failure handler: {}", e.getMessage());
       return onSerializationFailure.get();
@@ -89,10 +98,14 @@ public final class TransactionManager {
     Optional<T> returnValue = Optional.empty();
     try {
       returnValue = Optional.of(execute(synchronousWork));
-    } catch (SerializableConflictException sce) {
+    } catch (RuntimeException e) {
+      if (!isSerializationFailure(e)) {
+        throw e;
+      }
+
       // Log the exception and retry, allowing subsequent exceptions to be
       // surfaced.
-      logRetriedException(sce);
+      logRetriedException(e);
     }
 
     return returnValue.orElseGet(() -> execute(synchronousWork));
@@ -104,20 +117,49 @@ public final class TransactionManager {
     try {
       execute(synchronousWork);
       return;
-    } catch (SerializableConflictException sce) {
+    } catch (RuntimeException e) {
+      if (!isSerializationFailure(e)) {
+        throw e;
+      }
+
       // Log the exception and retry, allowing subsequent exceptions to be
       // surfaced.
-      logRetriedException(sce);
+      logRetriedException(e);
     }
 
     execute(synchronousWork);
   }
 
-  private void logRetriedException(SerializableConflictException sce) {
+  /**
+   * Returns whether {@code e} means the transaction conflicted with a concurrent one.
+   *
+   * <p>Ebean only translates errors from statements into {@link SerializableConflictException}.
+   * Postgres can also report a conflict when the transaction commits, and Ebean wraps that error in
+   * a {@link RollbackException} without translating it.
+   */
+  private static boolean isSerializationFailure(RuntimeException e) {
+    if (e instanceof SerializableConflictException) {
+      return true;
+    }
+
+    if (!(e instanceof RollbackException)) {
+      return false;
+    }
+
+    for (Throwable cause = e.getCause(); cause != null; cause = cause.getCause()) {
+      if (cause instanceof SQLException sqlException
+          && SERIALIZATION_FAILURE_SQL_STATE.equals(sqlException.getSQLState())) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private void logRetriedException(RuntimeException e) {
     logger.info(
         "DB concurrency collision occurred and retried. In isolation "
             + "this is working as intended. If there are more it may indicate a "
             + "coding error or a more severe issue.",
-        sce);
+        e);
   }
 }

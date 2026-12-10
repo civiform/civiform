@@ -9,6 +9,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import java.time.Instant;
 import java.util.Optional;
+import mapping.admin.programs.ProgramApplicationListPageMapper.RenderFilterParams;
 import models.ApplicantModel;
 import models.ApplicationModel;
 import models.ApplicationStep;
@@ -35,7 +36,6 @@ import services.program.predicate.PredicateExpressionNode;
 import services.statuses.StatusDefinitions;
 import views.admin.programs.ProgramApplicationListPageViewModel;
 import views.admin.programs.ProgramApplicationListPageViewModel.ApplicationRow;
-import views.admin.programs.ProgramApplicationTableView.RenderFilterParams;
 
 public final class ProgramApplicationListPageMapperTest {
 

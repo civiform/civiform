@@ -12,8 +12,11 @@
           id="admin-settings-side-nav"
           class="position-sticky top-0 padding-top-9 margin-top-neg-9"
         >
-          <h1 class="margin-top-2 margin-bottom-3">Settings</h1>
-          <nav aria-label="Settings sections">
+          <h1
+            class="margin-top-2 margin-bottom-3"
+            th:text="#{adminSettings.heading}"
+          ></h1>
+          <nav th:aria-label="#{adminSettings.sectionsNav.ariaLabel}">
             <ul class="usa-sidenav">
               <li
                 th:each="section : ${model.sections}"
@@ -27,9 +30,8 @@
             type="submit"
             class="usa-button margin-top-4"
             form="settings-update-form"
-          >
-            Save changes
-          </button>
+            th:text="#{adminSettings.saveChanges}"
+          ></button>
         </div>
       </div>
       <form
@@ -53,12 +55,11 @@
 
     <!--/* Toasts, consumed by toast.ts. They are hidden data holders, so they
            sit inside the page content rather than in the legacy header. */-->
-    <!--/* The save-failed toast. The message is held in a literal substitution
-           so its apostrophe needs no escaping, and the "Error: " prefix comes
-           from the same message key the legacy ToastMessage.error used. */-->
+    <!--/* The save-failed toast. The "Error: " prefix comes from the same
+           message key the legacy ToastMessage.error used. */-->
     <div
       th:if="${model.errorToastId != null}"
-      th:with="errorText=|That update didn't look quite right. Please fix the errors in the form and try saving again.|"
+      th:with="errorText=#{adminSettings.saveError}"
       class="display-none cf-toast-data"
       th:id="${model.errorToastId}"
       canDismiss="false"

@@ -1796,7 +1796,7 @@ public final class ApplicantServiceTest extends ResetPostgres {
             .toCompletableFuture()
             .join();
     // Guards against query count regressions when an applicant submits an application.
-    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withReadsAndWrites(40, 1));
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withReadsAndWrites(23, 1));
 
     assertThat(application.getApplicant()).isEqualTo(applicant);
     assertThat(application.getProgram().id).isEqualTo(programDefinition.id());
@@ -2987,6 +2987,27 @@ public final class ApplicantServiceTest extends ResetPostgres {
   }
 
   @Test
+  public void submitApplication_missingProgram_failsWithProgramNotFoundException() {
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    applicant.setAccount(resourceCreator.insertAccount());
+    applicant.save();
+
+    assertThatExceptionOfType(CompletionException.class)
+        .isThrownBy(
+            () ->
+                subject
+                    .submitApplication(
+                        applicant.id,
+                        999999L,
+                        trustedIntermediaryProfile,
+                        fakeRequest(),
+                        /* answerOptionScoringEnabled= */ false)
+                    .toCompletableFuture()
+                    .join())
+        .withCauseInstanceOf(ProgramNotFoundException.class);
+  }
+
+  @Test
   public void submitApplication_failsWithApplicationNotEligibleException() {
     createProgramWithEligibility(questionDefinition);
     ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
@@ -3495,6 +3516,155 @@ public final class ApplicantServiceTest extends ResetPostgres {
         .isEqualTo(serviceAreaInclusionsAfterCorrected);
   }
 
+  /**
+   * Returns a program with a corrected address question and a service area eligibility rule, after
+   * the applicant has entered an address and picked a corrected one that is in the service area.
+   */
+  private ProgramDefinition programWithCorrectedInAreaAddress(ApplicantModel applicant) {
+    QuestionDefinition addressQuestion =
+        testQuestionBank.addressApplicantAddress().getQuestionDefinition();
+    EligibilityDefinition eligibilityDef =
+        EligibilityDefinition.builder()
+            .setPredicate(
+                PredicateDefinition.create(
+                    PredicateExpressionNode.create(
+                        LeafAddressServiceAreaExpressionNode.create(
+                            addressQuestion.getId(), "Seattle", Operator.IN_SERVICE_AREA)),
+                    PredicateAction.ELIGIBLE_BLOCK))
+            .build();
+    ProgramDefinition program =
+        ProgramBuilder.newActiveProgram("test program", "desc")
+            .withBlock()
+            .withRequiredCorrectedAddressQuestion(testQuestionBank.addressApplicantAddress())
+            .withEligibilityDefinition(eligibilityDef)
+            .buildDefinition();
+    Path rootPath = Path.create("applicant.applicant_address");
+
+    subject
+        .stageAndUpdateIfValid(
+            applicant.id,
+            program.id(),
+            /* blockId= */ "1",
+            ImmutableMap.of(
+                rootPath.join(Scalar.STREET).toString(), "Address",
+                rootPath.join(Scalar.CITY).toString(), "City",
+                rootPath.join(Scalar.STATE).toString(), "State",
+                rootPath.join(Scalar.ZIP).toString(), "55555"),
+            /* addressServiceAreaValidationEnabled= */ true,
+            /* forceUpdate= */ false,
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
+        .toCompletableFuture()
+        .join();
+    subject
+        .stageAndUpdateIfValidForAddressCorrection(
+            applicant.id,
+            program.id(),
+            /* blockId= */ "1",
+            ImmutableMap.<String, String>builder()
+                .put(rootPath.join(Scalar.STREET).toString(), "Legit Address")
+                .put(rootPath.join(Scalar.CITY).toString(), "City")
+                .put(rootPath.join(Scalar.STATE).toString(), "State")
+                .put(rootPath.join(Scalar.ZIP).toString(), "55555")
+                .put(
+                    rootPath.join(Scalar.CORRECTED).toString(),
+                    CorrectedAddressState.CORRECTED.getSerializationFormat())
+                .put(rootPath.join(Scalar.LATITUDE).toString(), "100.0")
+                .put(rootPath.join(Scalar.LONGITUDE).toString(), "-100.0")
+                .put(rootPath.join(Scalar.WELL_KNOWN_ID).toString(), "4326")
+                .build(),
+            /* addressServiceAreaValidationEnabled= */ true,
+            /* forceUpdate= */ false,
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
+        .toCompletableFuture()
+        .join();
+    return program;
+  }
+
+  private void assertCorrectionAndServiceAreasCleared(long applicantId) {
+    Path rootPath = Path.create("applicant.applicant_address");
+    ApplicantData applicantData =
+        accountRepository.lookupApplicantSync(applicantId).get().getApplicantData();
+    assertThat(applicantData.readString(rootPath.join(Scalar.STREET)))
+        .hasValue("999 Out Of Area Rd");
+    assertThat(applicantData.readString(rootPath.join(Scalar.CORRECTED))).isEmpty();
+    assertThat(applicantData.readString(rootPath.join(Scalar.LATITUDE))).isEmpty();
+    assertThat(applicantData.readString(rootPath.join(Scalar.LONGITUDE))).isEmpty();
+    assertThat(applicantData.readString(rootPath.join(Scalar.WELL_KNOWN_ID))).isEmpty();
+    assertThat(
+            applicantData.readServiceAreaList(rootPath.join(Scalar.SERVICE_AREAS).asArrayElement()))
+        .isEmpty();
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_changedAddressWithoutLine2_clearsCorrectionAndServiceAreas() {
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    ProgramDefinition program = programWithCorrectedInAreaAddress(applicant);
+    Path rootPath = Path.create("applicant.applicant_address");
+
+    subject
+        .stageAndUpdateIfValid(
+            applicant.id,
+            program.id(),
+            /* blockId= */ "1",
+            ImmutableMap.of(
+                rootPath.join(Scalar.STREET).toString(), "999 Out Of Area Rd",
+                rootPath.join(Scalar.CITY).toString(), "Faraway",
+                rootPath.join(Scalar.STATE).toString(), "State",
+                rootPath.join(Scalar.ZIP).toString(), "99999"),
+            /* addressServiceAreaValidationEnabled= */ true,
+            /* forceUpdate= */ false,
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
+        .toCompletableFuture()
+        .join();
+
+    assertCorrectionAndServiceAreasCleared(applicant.id);
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_addressChangedInProgramWithoutCorrection_clearsEligibility() {
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    ProgramDefinition programWithEligibility = programWithCorrectedInAreaAddress(applicant);
+    ProgramDefinition programWithoutCorrection =
+        ProgramBuilder.newActiveProgram("program without correction", "desc")
+            .withBlock()
+            .withRequiredQuestion(testQuestionBank.addressApplicantAddress())
+            .buildDefinition();
+    Path rootPath = Path.create("applicant.applicant_address");
+
+    subject
+        .stageAndUpdateIfValid(
+            applicant.id,
+            programWithoutCorrection.id(),
+            /* blockId= */ "1",
+            ImmutableMap.of(
+                rootPath.join(Scalar.STREET).toString(), "999 Out Of Area Rd",
+                rootPath.join(Scalar.LINE2).toString(), "",
+                rootPath.join(Scalar.CITY).toString(), "Faraway",
+                rootPath.join(Scalar.STATE).toString(), "State",
+                rootPath.join(Scalar.ZIP).toString(), "99999"),
+            /* addressServiceAreaValidationEnabled= */ true,
+            /* forceUpdate= */ false,
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
+        .toCompletableFuture()
+        .join();
+
+    assertCorrectionAndServiceAreasCleared(applicant.id);
+    assertThat(
+            subject
+                .getReadOnlyApplicantProgramService(
+                    applicant.id,
+                    programWithEligibility.id(),
+                    /* enumeratorImprovementsEnabled= */ false)
+                .toCompletableFuture()
+                .join()
+                .isApplicationEligible())
+        .isFalse();
+  }
+
   @Test
   public void submitApplication_failsWithApplicationOutOfDateException() {
     ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
@@ -3567,7 +3737,7 @@ public final class ApplicantServiceTest extends ResetPostgres {
         testQuestionBank.enumeratorWithInitialQuestion(QuestionType.TEXT).getQuestionDefinition();
     QuestionDefinition initialQuestion =
         instanceOf(QuestionRepository.class)
-            .lookupQuestionSync(enumeratorQuestion.getEnumeratorInitialQuestionId().orElseThrow())
+            .lookupQuestion(enumeratorQuestion.getEnumeratorInitialQuestionId().orElseThrow())
             .orElseThrow()
             .getQuestionDefinition();
     programDefinition =

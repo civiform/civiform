@@ -14,6 +14,7 @@ import controllers.BadRequestException;
 import forms.BlockForm;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -143,6 +144,18 @@ public final class ProgramService {
     return programRepository.getSlug(programId);
   }
 
+  /** Get the slug of {@code programId} asynchronously. */
+  public CompletionStage<String> getSlugAsync(long programId) {
+    Optional<ProgramDefinition> cached =
+        programRepository.getFullProgramDefinitionFromCache(programId);
+    if (cached.isPresent()) {
+      return CompletableFuture.completedStage(cached.get().slug());
+    }
+    return programRepository
+        .getSlugAsync(programId)
+        .thenApplyAsync(slug -> slug, classLoaderExecutionContext.current());
+  }
+
   /** Get the slugs for all programs excluding external programs. */
   public ImmutableSet<String> getAllNonExternalProgramSlugs() {
     return getAllNonExternalProgramNames().stream()
@@ -250,6 +263,37 @@ public final class ProgramService {
   }
 
   /**
+   * Get the shallow definition for a given program without syncing question associations or
+   * ordering blocks.
+   *
+   * <p>Checks the full-program-definition cache first, and falls back to loading just the {@link
+   * ProgramModel} row from the database. Use this instead of {@link
+   * #getFullProgramDefinition(long)} when the caller only needs program-level metadata or
+   * block/question IDs.
+   *
+   * @param id the ID of the program to retrieve
+   * @return the {@link ProgramDefinition} for the given ID if it exists
+   * @throws ProgramNotFoundException when ID does not correspond to a real Program
+   */
+  public ProgramDefinition getShallowProgramDefinition(long id) throws ProgramNotFoundException {
+    Optional<ProgramDefinition> cached = programRepository.getFullProgramDefinitionFromCache(id);
+    if (cached.isPresent()) {
+      return cached.get();
+    }
+    ProgramModel program =
+        programRepository.lookupProgramSync(id).orElseThrow(() -> new ProgramNotFoundException(id));
+    return program.getProgramDefinition();
+  }
+
+  /**
+   * Batch-loads default localized program names for the given program IDs without loading full
+   * question associations or blocking on async futures.
+   */
+  public ImmutableMap<Long, String> getDefaultLocalizedProgramNames(Collection<Long> programIds) {
+    return programRepository.getDefaultLocalizedProgramNames(programIds);
+  }
+
+  /**
    * Get the full definition of a given program asynchronously. The ID may correspond to any
    * version.
    *
@@ -262,18 +306,19 @@ public final class ProgramService {
     return programRepository
         .getFullProgramDefinitionFromCache(id)
         .map(CompletableFuture::completedStage)
-        .orElse(
-            programRepository
-                .lookupProgram(id)
-                .thenComposeAsync(
-                    programMaybe -> {
-                      if (programMaybe.isEmpty()) {
-                        return CompletableFuture.failedFuture(new ProgramNotFoundException(id));
-                      }
+        .orElseGet(
+            () ->
+                programRepository
+                    .lookupProgram(id)
+                    .thenComposeAsync(
+                        programMaybe -> {
+                          if (programMaybe.isEmpty()) {
+                            return CompletableFuture.failedFuture(new ProgramNotFoundException(id));
+                          }
 
-                      return syncProgramAssociations(programMaybe.get());
-                    },
-                    classLoaderExecutionContext.current()));
+                          return syncProgramAssociations(programMaybe.get());
+                        },
+                        classLoaderExecutionContext.current()));
   }
 
   /**
@@ -291,7 +336,7 @@ public final class ProgramService {
     return programRepository
         .getFullProgramDefinitionFromCache(p)
         .map(programDef -> CompletableFuture.completedStage(programDef))
-        .orElse(syncProgramAssociations(p));
+        .orElseGet(() -> syncProgramAssociations(p));
   }
 
   /**
@@ -307,6 +352,24 @@ public final class ProgramService {
     return programRepository
         .getActiveProgramFromSlug(programSlug)
         .thenComposeAsync(this::getFullProgramDefinition, classLoaderExecutionContext.current());
+  }
+
+  /**
+   * Get the shallow definition of a given program asynchronously without syncing question
+   * associations or ordering blocks. Gets the active version for the slug.
+   *
+   * @param programSlug the slug of the program to retrieve
+   * @return the active shallow {@link ProgramDefinition} for the given slug if it exists, or a
+   *     {@link RuntimeException} wrapping {@link ProgramNotFoundException} when the future
+   *     completes and the slug does not correspond to an active program (note: on failure the stage
+   *     may complete on {@code database.dispatcher})
+   */
+  public CompletionStage<ProgramDefinition> getActiveShallowProgramDefinitionAsync(
+      String programSlug) {
+    return programRepository
+        .getActiveProgramFromSlug(programSlug)
+        .thenApplyAsync(
+            programRepository::getShallowProgramDefinition, classLoaderExecutionContext.current());
   }
 
   /**
@@ -1537,10 +1600,8 @@ public final class ProgramService {
           "Something happened to the program's block while trying to move it", e);
     }
     return syncProgramDefinitionQuestions(
-            programRepository.getShallowProgramDefinition(
-                programRepository.updateProgramSync(program)))
-        .toCompletableFuture()
-        .join();
+        programRepository.getShallowProgramDefinition(programRepository.updateProgramSync(program)),
+        questionService.getReadOnlyQuestionServiceSync());
   }
 
   /**
@@ -1669,8 +1730,7 @@ public final class ProgramService {
     // Add existing block questions.
     updatedBlockQuestions.addAll(blockDefinition.programQuestionDefinitions());
 
-    ReadOnlyQuestionService roQuestionService =
-        questionService.getReadOnlyQuestionService().toCompletableFuture().join();
+    ReadOnlyQuestionService roQuestionService = questionService.getReadOnlyQuestionServiceSync();
 
     Set<Long> newFlowEnumIds = new HashSet<>();
     for (long questionId : questionIds) {

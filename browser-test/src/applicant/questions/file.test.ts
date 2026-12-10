@@ -132,6 +132,7 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
 
     /** Regression test for https://github.com/civiform/civiform/issues/6516. */
     test('missing file error disappears when file uploaded', async ({
+      page,
       applicantQuestions,
       applicantFileQuestion,
     }) => {
@@ -139,12 +140,19 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       await applicantQuestions.clickContinue()
 
       await applicantFileQuestion.expectQuestionErrorShown()
+      await applicantFileQuestion.expectQuestionMarkedInvalid(
+        fileUploadQuestionText,
+      )
+      await validateAccessibility(page)
 
       await applicantQuestions.answerFileUploadQuestionFromAssets(
         'file-upload.png',
       )
 
       await applicantFileQuestion.expectQuestionErrorHidden()
+      await applicantFileQuestion.expectQuestionNotMarkedInvalid(
+        fileUploadQuestionText,
+      )
     })
 
     test('too large file error', async ({
@@ -247,6 +255,56 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       await expect
         .poll(() => fileName.evaluate((el) => el.scrollWidth <= el.clientWidth))
         .toBe(true)
+    })
+
+    test('a stalled upload gives up with an error and frees the screen', async ({
+      page,
+      applicantQuestions,
+      applicantFileQuestion,
+    }) => {
+      await applicantQuestions.applyProgram(programName)
+      await waitForHtmxReady(page)
+
+      // The storage call neither finishes nor fails: the request is never answered. A fake clock
+      // lets the test pass the stall limit without waiting for it.
+      await page.clock.install()
+      let releaseUpload = () => {}
+      const uploadHeld = new Promise<void>((resolve) => {
+        releaseUpload = resolve
+      })
+      await page.route('**/hx/selectFileForUpload', async (route) => {
+        await uploadHeld
+        await route.abort()
+      })
+
+      await test.step('Shows Uploading and disables navigation while the upload is stalled', async () => {
+        await applicantFileQuestion.chooseFileInQuestion(
+          fileUploadQuestionText,
+          {
+            name: 'stalled.pdf',
+            mimeType: 'application/pdf',
+            buffer: Buffer.from('%PDF-1.4\n% stalled\n%%EOF\n'),
+          },
+        )
+        await expect(page.locator('.cf-file-upload-in-progress')).toHaveCount(1)
+        await expect(
+          page
+            .locator('.cf-disable-when-uploading[aria-disabled="true"]')
+            .first(),
+        ).toBeAttached()
+      })
+
+      await test.step('Gives up with the upload failed error and enables navigation again', async () => {
+        await page.clock.runFor(61_000)
+
+        await applicantFileQuestion.expectUploadFailedErrorShown()
+        await expect(page.locator('.cf-file-upload-in-progress')).toHaveCount(0)
+        await expect(
+          page.locator('.cf-disable-when-uploading[aria-disabled="true"]'),
+        ).toHaveCount(0)
+      })
+
+      releaseUpload()
     })
 
     test('has no accessibility violations', async ({
@@ -941,6 +999,52 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       )
     })
 
+    test('remove file buttons are tall enough to tap on a tablet', async ({
+      page,
+      applicantQuestions,
+    }) => {
+      await page.setViewportSize({width: 768, height: 1024})
+      await applicantQuestions.applyProgram(programName)
+
+      await applicantQuestions.answerFileUploadQuestionFromAssets(
+        'file-upload.png',
+      )
+      await waitForHtmxReady(page)
+      await applicantQuestions.answerFileUploadQuestionFromAssets(
+        'file-upload-second.png',
+      )
+      await waitForHtmxReady(page)
+
+      const removeButtons = page
+        .getByRole('list', {name: 'Uploaded files'})
+        .getByRole('button')
+      await expect(removeButtons).toHaveCount(2)
+      // 44 px is the touch target size the team uses.
+      for (const removeButton of await removeButtons.all()) {
+        await expect(removeButton).toBeVisible()
+        const box = await removeButton.boundingBox()
+        expect(box?.height ?? 0).toBeGreaterThanOrEqual(44)
+      }
+
+      // Each file name sits level with its button, not above it.
+      const rows = page
+        .getByRole('list', {name: 'Uploaded files'})
+        .locator('li')
+      for (const row of await rows.all()) {
+        const name = row.locator('span').first()
+        const button = row.getByRole('button')
+        await expect(name).toBeVisible()
+        await expect(button).toBeVisible()
+        const nameBox = await name.boundingBox()
+        const buttonBox = await button.boundingBox()
+        const middle = (box: {y: number; height: number} | null) =>
+          (box?.y ?? 0) + (box?.height ?? 0) / 2
+        expect(
+          Math.abs(middle(nameBox) - middle(buttonBox)),
+        ).toBeLessThanOrEqual(2)
+      }
+    })
+
     test('remove button has correct aria-label', async ({
       applicantQuestions,
       page,
@@ -1607,11 +1711,12 @@ test.describe('file upload question with file upload improvements feature flag e
       fileInput.files = dataTransfer.files
 
       // Dispatch on the file input with bubbles: true to match real HTMX
-      // behavior, where events are dispatched on the element and bubble up
+      // behavior, where events are dispatched on the element and bubble up.
+      // Real HTMX also passes the request's xhr in the event detail.
       fileInput.dispatchEvent(
         new CustomEvent('htmx:beforeRequest', {
           bubbles: true,
-          detail: {elt: fileInput},
+          detail: {elt: fileInput, xhr: new XMLHttpRequest()},
         }),
       )
     })

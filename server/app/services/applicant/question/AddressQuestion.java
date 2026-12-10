@@ -332,23 +332,14 @@ public final class AddressQuestion extends AbstractQuestion {
   }
 
   /**
-   * Returns false if the formData matches the saved data (i.e. no changes). Returns true if the
-   * formData does not match the saved data (i.e. has changes)
+   * Returns true if the form data changes any address field. An address field missing from the form
+   * data keeps its saved value, so only the fields that are present are compared.
    */
   public boolean hasChanges(ImmutableMap<String, String> formData) {
-    boolean hasAllRequiredPaths =
-        formData.containsKey(getStreetPath().toString())
-            && formData.containsKey(getLine2Path().toString())
-            && formData.containsKey(getCityPath().toString())
-            && formData.containsKey(getStatePath().toString())
-            && formData.containsKey(getZipPath().toString());
-
-    if (!hasAllRequiredPaths) {
-      return false;
-    }
-
     BiFunction<Path, Optional<String>, Boolean> checkIfChanged =
-        (path, value) -> !Objects.equals(formData.get(path.toString()), value.orElse(""));
+        (path, value) ->
+            formData.containsKey(path.toString())
+                && !Objects.equals(formData.get(path.toString()), value.orElse(""));
 
     return checkIfChanged.apply(getStreetPath(), getStreetValue())
         || checkIfChanged.apply(getLine2Path(), getLine2Value())

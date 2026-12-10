@@ -1,193 +1,198 @@
 <!--/*
-  Admin list of the applications submitted to one program, migrated 1:1 from
-  the j2html ProgramApplicationTableView. Rendered in the transitional
-  LegacyTailwindLayout; slated for replacement in the admin redesign.
+  Admin list of the applications submitted to one program. Slated for
+  replacement in the admin redesign.
 */-->
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramApplicationListPageViewModel"*/-->
 <th:block th:fragment="content">
-  <!--/* The legacy page placed a CSRF input directly in <main>, before the list. */-->
+  <!--/* Page-level CSRF token; admin_application_view.ts copies the first
+         csrfToken input on the page into the POST forms it builds. */-->
   <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
-  <div data-testid="application-list">
-    <h1
-      class="sm:text-5xl font-semibold mt-10 px-6 bg-opacity-75 sm:mb-6"
-      th:text="${model.programName}"
-    ></h1>
-    <br />
+  <div
+    data-testid="application-list"
+    class="padding-x-4 padding-top-4 padding-bottom-6 spacing-4"
+  >
+    <h1 th:text="${model.programName}"></h1>
 
     <!--/* Search / filter form */-->
     <form
-      class="mt-6"
+      class="spacing-2"
       data-override-disable-submit-on-enter
       method="GET"
       th:action="${model.indexUrl}"
     >
-      <fieldset class="pt-1">
-        <legend class="ml-1 text-gray-600">Applications submitted</legend>
-        <div class="flex space-x-3">
+      <fieldset class="usa-fieldset">
+        <legend
+          class="usa-legend margin-top-0"
+          th:text="#{adminApplicationsList.filter.dateRange}"
+        ></legend>
+        <div class="grid-row grid-gap-2">
           <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField(${model.randomFieldId()}, 'fromDate', 'from:', ${model.fromDate}, 'flex')}"
+            th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField(${model.randomFieldId()}, 'fromDate', #{adminApplicationsList.filter.from}, ${model.fromDate}, 'tablet:grid-col-auto display-flex flex-align-center')}"
           ></div>
           <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField(${model.randomFieldId()}, 'untilDate', 'until:', ${model.untilDate}, 'flex')}"
+            th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField(${model.randomFieldId()}, 'untilDate', #{adminApplicationsList.filter.until}, ${model.untilDate}, 'tablet:grid-col-auto display-flex flex-align-center')}"
           ></div>
         </div>
       </fieldset>
       <div
-        th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${model.randomFieldId()}, 'search', 'Search by name, email, phone number, or application ID', ${model.search}, false, false, '10000', 'w-full mt-4')}"
+        th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${model.randomFieldId()}, 'search', #{adminApplicationsList.filter.search}, ${model.search}, false, false, '10000', '')}"
       ></div>
       <!--/*
-        Status filter (legacy SelectWithLabel). The hidden placeholder option
-        and the "Any application status" option share the empty value, so
-        both carry the selected attribute when no status is selected, as the
-        legacy renderer did.
+        Status filter. The hidden placeholder option and the "Any application
+        status" option share the empty value, so both carry the selected
+        attribute when no status is selected.
       */-->
       <div
         th:if="${model.hasApplicationStatuses()}"
         th:with="selectId=${model.randomFieldId()}"
-        class="mb-2"
+        class="usa-form-group"
       >
         <label
           th:for="${selectId}"
-          class="pointer-events-none text-gray-600 text-base px-1 py-2"
-          >Application status<span
-            th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
-          ></span
+          class="usa-label"
+          th:text="#{adminApplicationsList.filter.status}"
         ></label>
-        <div class="flex flex-col">
-          <select
-            maxlength="10000"
-            th:id="${selectId}"
-            name="applicationStatus"
-            class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue placeholder-gray-500 h-11.5"
-          >
-            <option
-              value=""
-              hidden
-              th:selected="${model.selectedApplicationStatus == ''}"
-            ></option>
-            <optgroup label="General">
-              <option
-                class="cf-multi-option-question-option cf-multi-option-value"
-                value=""
-                th:selected="${model.selectedApplicationStatus == ''}"
-              >
-                Any application status
-              </option>
-              <option
-                class="cf-multi-option-question-option cf-multi-option-value"
-                th:value="${model.noStatusFilterOptionValue}"
-                th:selected="${model.selectedApplicationStatus == model.noStatusFilterOptionValue}"
-              >
-                Only applications without a status
-              </option>
-            </optgroup>
-            <optgroup label="Application statuses">
-              <option
-                th:each="status : ${model.applicationStatusOptions}"
-                class="cf-multi-option-question-option cf-multi-option-value"
-                th:value="${status}"
-                th:selected="${model.selectedApplicationStatus == status}"
-                th:text="${status}"
-              ></option>
-            </optgroup>
-          </select>
-          <div
-            th:id="|${selectId}-errors|"
-            class="text-red-600 text-xs p-1 hidden"
-          ></div>
-        </div>
-      </div>
-      <div class="mt-6 mb-8 flex space-x-2">
-        <div class="flex-grow"></div>
-        <!-- Filter has to be first among submit buttons so Enter in the search
-             field submits Filter rather than Download. -->
-        <!--/*
-          No whitespace between the icon and the label: both are inline, so a
-          whitespace text node would widen the gap beyond the space-x-2 margin.
-        */-->
-        <button
-          class="block py-2 text-center rounded-full border bg-civiform-blue border-transparent text-white rounded-full font-semibold hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-base space-x-2"
-          type="submit"
+        <select
+          th:id="${selectId}"
+          name="applicationStatus"
+          class="usa-select maxw-full"
         >
+          <option
+            value=""
+            hidden
+            th:selected="${model.selectedApplicationStatus == ''}"
+          ></option>
+          <optgroup th:label="#{adminApplicationsList.filter.status.general}">
+            <option
+              class="cf-multi-option-question-option cf-multi-option-value"
+              value=""
+              th:selected="${model.selectedApplicationStatus == ''}"
+              th:text="#{adminApplicationsList.filter.status.any}"
+            ></option>
+            <option
+              class="cf-multi-option-question-option cf-multi-option-value"
+              th:value="${model.noStatusFilterOptionValue}"
+              th:selected="${model.selectedApplicationStatus == model.noStatusFilterOptionValue}"
+              th:text="#{adminApplicationsList.filter.status.none}"
+            ></option>
+          </optgroup>
+          <optgroup th:label="#{adminApplicationsList.filter.status.specific}">
+            <option
+              th:each="status : ${model.applicationStatusOptions}"
+              class="cf-multi-option-question-option cf-multi-option-value"
+              th:value="${status}"
+              th:selected="${model.selectedApplicationStatus == status}"
+              th:text="${status}"
+            ></option>
+          </optgroup>
+        </select>
+        <div
+          th:id="|${selectId}-errors|"
+          class="usa-error-message display-none"
+        ></div>
+      </div>
+      <div class="display-flex flex-justify-end flex-wrap">
+        <!--/* Filter has to be first among submit buttons so Enter in the
+               search field submits Filter rather than Download. */-->
+        <button type="submit" class="usa-button display-flex flex-align-center">
           <svg
-            th:replace="~{admin/shared/LegacySvgFragments :: iconFilterAlt('inline-block h-4.5 w-4.5')}"
-          ></svg
-          ><span class="text-left">Filter</span>
+            th:replace="~{admin/shared/LegacySvgFragments :: iconFilterAlt('usa-icon margin-right-05')}"
+          ></svg>
+          <span th:text="#{adminApplicationsList.filter.apply}"></span>
         </button>
         <a
           th:href="${model.indexUrl}"
-          class="block py-2 text-center rounded-full border bg-civiform-blue border-transparent text-white rounded-full font-semibold px-8 hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-base"
-          >Clear</a
-        >
+          class="usa-button usa-button--outline"
+          th:classappend="${model.showDownloadButton} ? null : 'margin-right-0'"
+          th:text="#{adminApplicationsList.filter.clear}"
+        ></a>
         <button
           th:if="${model.showDownloadButton}"
-          class="font-semibold block py-2 text-center rounded-full border text-civiform-blue border-civiform-blue hover:bg-blue-100 flex items-center font-medium space-x-2 bg-white hover:bg-gray-200"
           name="showDownloadModal"
           value="true"
           type="submit"
+          class="usa-button usa-button--outline display-flex flex-align-center margin-right-0"
         >
           <svg
-            th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('inline-block h-4.5 w-4.5')}"
+            th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('usa-icon margin-right-05')}"
           ></svg>
-          <span class="text-left">Download</span>
+          <span th:text="#{adminApplicationsList.download.open}"></span>
         </button>
       </div>
     </form>
-    <div></div>
 
     <!--/*
       Applications table. With statuses it sits inside the bulk status update
       form; without, in a plain wrapper. The pagination (if any) is the last
       child of the wrapper in both cases.
     */-->
-    <div th:if="${model.hasApplicationStatuses()}">
+    <div th:if="${model.hasApplicationStatuses()}" class="spacing-2">
       <form
         id="bulk-status-update"
         method="POST"
         th:action="${model.updateStatusesUrl}"
+        class="spacing-2"
       >
-        <div class="space-x-2">
+        <input
+          hidden
+          th:value="${templateGlobals.csrfToken()}"
+          name="csrfToken"
+        />
+        <div class="display-flex flex-wrap flex-align-center">
+          <label
+            for="bulk-status-selector"
+            class="usa-sr-only"
+            th:text="#{adminApplicationsList.bulkStatus.label}"
+          ></label>
           <select
             name="statusText"
             id="bulk-status-selector"
-            class="outline-none px-3 py-2 ml-3 border border-gray-500 rounded-lg bg-white text-lg focus:border-civiform-blue"
+            class="usa-select width-auto margin-top-0 margin-right-2"
           >
             <option th:text="${model.bulkStatusPlaceholder}"></option>
             <option
               th:each="status : ${model.bulkStatusOptions}"
               th:value="${status}"
               th:text="${status}"
-            ></option></select
-          ><input
-            hidden
-            th:value="${templateGlobals.csrfToken()}"
-            name="csrfToken"
-          /><label>Send notification</label
-          ><input
-            type="checkbox"
-            name="shouldSendEmail"
-            id="bulk-status-notification"
-            class="h-4 w-4 mr-4 align-middle self-center flex-none"
-          /><button type="submit" class="usa-button">Status change</button>
-          <div th:if="${model.statusUpdateMessage != null}" class="my-5">
-            <div
-              class="usa-alert usa-alert--info"
-              aria-live="polite"
-              role="alert"
-            >
-              <div class="usa-alert__body">
-                <h4 class="usa-alert__heading">Status Update</h4>
-                <p
-                  class="usa-alert__text"
-                  th:text="${model.statusUpdateMessage}"
-                ></p>
-              </div>
-            </div>
+            ></option>
+          </select>
+          <div class="display-flex flex-align-center margin-right-2">
+            <input
+              type="checkbox"
+              name="shouldSendEmail"
+              id="bulk-status-notification"
+              class="margin-right-1"
+            />
+            <label
+              for="bulk-status-notification"
+              th:text="#{adminApplicationsList.bulkStatus.sendNotification}"
+            ></label>
           </div>
-          <div th:if="${model.statusUpdateMessage == null}"></div>
-          <table th:replace="~{:: applicationTable}"></table>
+          <button
+            type="submit"
+            class="usa-button margin-right-0"
+            th:text="#{adminApplicationsList.bulkStatus.submit}"
+          ></button>
         </div>
+        <div
+          th:if="${model.statusUpdateMessage != null}"
+          class="usa-alert usa-alert--info"
+          aria-live="polite"
+          role="alert"
+        >
+          <div class="usa-alert__body">
+            <h2
+              class="usa-alert__heading"
+              th:text="#{adminApplicationsList.bulkStatus.result}"
+            ></h2>
+            <p
+              class="usa-alert__text"
+              th:text="${model.statusUpdateMessage}"
+            ></p>
+          </div>
+        </div>
+        <table th:replace="~{:: applicationTable}"></table>
       </form>
       <th:block th:if="${model.pagination != null}">
         <nav
@@ -198,6 +203,7 @@
     <div
       th:unless="${model.hasApplicationStatuses()}"
       data-testid="application-table"
+      class="spacing-2"
     >
       <table th:replace="~{:: applicationTable}"></table>
       <th:block th:if="${model.pagination != null}">
@@ -211,7 +217,7 @@
 
 <table
   th:fragment="applicationTable"
-  class="usa-table usa-table--borderless w-full"
+  class="usa-table usa-table--borderless width-full"
 >
   <thead>
     <tr>
@@ -220,20 +226,31 @@
           name="selectall"
           type="checkbox"
           id="selectAll"
-          class="h-4 w-4 mr-4 align-middle self-center flex-none"
+          th:aria-label="#{adminApplicationsList.table.selectAll}"
         />
       </th>
-      <th scope="col">Name</th>
-      <th th:if="${model.eligibilityEnabled}" scope="col">Eligibility</th>
-      <th th:if="${model.hasApplicationStatuses()}" scope="col">Status</th>
-      <th scope="col">Submission date</th>
-      <th scope="col">Submitted by</th>
+      <th scope="col" th:text="#{adminApplicationsList.table.name}"></th>
+      <th
+        th:if="${model.eligibilityEnabled}"
+        scope="col"
+        th:text="#{adminApplicationsList.table.eligibility}"
+      ></th>
+      <th
+        th:if="${model.hasApplicationStatuses()}"
+        scope="col"
+        th:text="#{adminApplicationsList.table.status}"
+      ></th>
+      <th
+        scope="col"
+        th:text="#{adminApplicationsList.table.submissionDate}"
+      ></th>
+      <th scope="col" th:text="#{adminApplicationsList.table.submittedBy}"></th>
     </tr>
   </thead>
   <tbody>
     <tr
       th:each="row : ${model.applicationRows}"
-      class="has:checked:text-red-500 cf-admin-application-row"
+      class="cf-admin-application-row"
     >
       <td th:if="${model.hasApplicationStatuses()}">
         <input
@@ -241,20 +258,20 @@
           name="applicationsIds[]"
           th:id="|current-application-selection-${row.id}|"
           th:value="${row.id}"
-          class="h-4 w-4 mr-4 align-middle self-center flex-none"
+          th:aria-label="#{adminApplicationsList.table.select(${row.applicantNameWithApplicationId})}"
         />
       </td>
       <td>
         <a
           th:id="|application-view-link-${row.id}|"
           th:href="${row.viewUrl}"
-          class="text-blue-600 hover:text-blue-500 inline-flex items-center mr-2 cf-view-application-button underline cf-application-id"
+          class="usa-link cf-view-application-button cf-application-id"
           th:text="${row.applicantNameWithApplicationId}"
         ></a>
       </td>
       <td
         th:if="${model.eligibilityEnabled}"
-        th:text="${row.meetsEligibility} ? 'Meets eligibility' : 'Doesn\'t meet eligibility'"
+        th:text="${row.meetsEligibility} ? #{adminApplicationsList.table.eligible} : #{adminApplicationsList.table.notEligible}"
       ></td>
       <td
         th:if="${model.hasApplicationStatuses()}"
@@ -266,95 +283,95 @@
   </tbody>
 </table>
 
-<!--/* Download modal, inserted by the layout into #modal-container. */-->
+<!--/* Download modal, inserted by the layout into #modal-container. It uses
+       the LegacyModal shell markup inline so it can carry
+       cf-modal-display-on-load. */-->
 <th:block th:fragment="modals">
   <div
     th:if="${model.showDownloadButton}"
     id="download-program-applications-modal"
     aria-labelledby="download-program-applications-modal-title"
     tabindex="0"
-    class="cf-modal hidden absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-3xl shadow-xl bg-white max-h-screen overflow-y-auto w-11/12 lg:w-auto top-1/2"
+    class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxw-tablet maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
     th:classappend="${model.showDownloadModal} ? 'cf-modal-display-on-load'"
   >
     <div
       id="download-program-applications-modal-title"
-      class="sticky top-0 px-2 pt-2 flex gap-4 place-items-center"
+      class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
     >
-      <div class="text-2xl text-gray-600 my-5 mx-4">
-        Download application data
-      </div>
-      <!--/* Spacer so the close button and title don't overlap. */-->
-      <div class="w-12"></div>
+      <div
+        class="font-sans-lg text-base-dark"
+        th:text="#{adminApplicationsList.download.heading}"
+      ></div>
     </div>
-    <div class="my-5 mx-6">
-      <div class="px-8">
-        <form method="GET">
-          <!--/*
-            Radio options are inlined rather than using the shared
-            RadioOption fragment: the legacy fields here were not marked
-            required, so they carry no aria-required attribute.
-          */-->
-          <label
-            th:with="radioId=${model.randomFieldId()}"
-            class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue align-middle flex flex-row mb-2 cf-radio-option"
-            th:for="${radioId}"
-            ><input
+    <div class="padding-x-3 padding-bottom-3">
+      <form method="GET" class="spacing-3">
+        <fieldset class="usa-fieldset">
+          <legend
+            class="usa-sr-only"
+            th:text="#{adminApplicationsList.download.choose}"
+          ></legend>
+          <div class="usa-radio" th:with="radioId=${model.randomFieldId()}">
+            <input
               type="radio"
               value=""
-              maxlength="10000"
               th:id="${radioId}"
               name="ignoreFilters"
-              class="h-4 w-4 mr-4 align-middle self-center flex-none"
+              class="usa-radio__input"
               checked
-            />Current results</label
-          >
-          <label
-            th:with="radioId=${model.randomFieldId()}"
-            class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue align-middle flex flex-row mb-2 cf-radio-option"
-            th:for="${radioId}"
-            ><input
+            />
+            <label
+              th:for="${radioId}"
+              class="usa-radio__label margin-top-0"
+              th:text="#{adminApplicationsList.download.currentResults}"
+            ></label>
+          </div>
+          <div class="usa-radio" th:with="radioId=${model.randomFieldId()}">
+            <input
               type="radio"
               value="1"
-              maxlength="10000"
               th:id="${radioId}"
               name="ignoreFilters"
-              class="h-4 w-4 mr-4 align-middle self-center flex-none"
-            />All data</label
-          >
-          <input name="fromDate" hidden th:value="${model.fromDate}" />
-          <input name="untilDate" hidden th:value="${model.untilDate}" />
-          <input name="search" hidden th:value="${model.search}" />
-          <input
-            name="applicationStatus"
-            hidden
-            th:value="${model.selectedApplicationStatus}"
-          />
-          <div class="flex mt-6 space-x-2">
-            <button
-              class="cf-download-all-button cf-modal-close block py-2 text-center rounded-full border bg-civiform-blue border-transparent text-white rounded-full font-semibold hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-base space-x-2"
-              th:formaction="${model.downloadAllCsvUrl}"
-              type="submit"
-            >
-              Download CSV
-            </button>
-            <button
-              class="cf-download-all-button cf-modal-close block py-2 text-center rounded-full border bg-civiform-blue border-transparent text-white rounded-full font-semibold hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-base space-x-2"
-              th:formaction="${model.downloadAllJsonUrl}"
-              type="submit"
-            >
-              Download JSON
-            </button>
+              class="usa-radio__input"
+            />
+            <label
+              th:for="${radioId}"
+              class="usa-radio__label"
+              th:text="#{adminApplicationsList.download.all}"
+            ></label>
           </div>
-        </form>
-      </div>
+        </fieldset>
+        <input name="fromDate" hidden th:value="${model.fromDate}" />
+        <input name="untilDate" hidden th:value="${model.untilDate}" />
+        <input name="search" hidden th:value="${model.search}" />
+        <input
+          name="applicationStatus"
+          hidden
+          th:value="${model.selectedApplicationStatus}"
+        />
+        <div>
+          <button
+            type="submit"
+            class="cf-download-all-button cf-modal-close usa-button"
+            th:formaction="${model.downloadAllCsvUrl}"
+            th:text="#{adminApplicationsList.download.csv}"
+          ></button>
+          <button
+            type="submit"
+            class="cf-download-all-button cf-modal-close usa-button margin-right-0"
+            th:formaction="${model.downloadAllJsonUrl}"
+            th:text="#{adminApplicationsList.download.json}"
+          ></button>
+        </div>
+      </form>
     </div>
     <button
       type="button"
-      aria-label="Close"
-      class="cf-modal-close flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200 top-0 right-0 absolute my-6 mx-4"
+      th:aria-label="#{adminApplicationsList.close}"
+      class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
     >
       <svg
-        th:replace="~{admin/shared/LegacySvgFragments :: iconClose('w-6 h-6 cursor-pointer')}"
+        th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-3')}"
       ></svg>
     </button>
   </div>

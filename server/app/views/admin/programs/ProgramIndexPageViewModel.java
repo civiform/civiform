@@ -30,7 +30,7 @@ public final class ProgramIndexPageViewModel implements BaseViewModel {
   // Program cards, in display order.
   private final ImmutableList<ProgramCard> programCards;
 
-  // Modals for the page, in the same order the legacy view added them.
+  // Modals for the page, in render order.
   private final ImmutableList<ModalModel> modals;
 
   /** A flash toast message. */
@@ -81,7 +81,7 @@ public final class ProgramIndexPageViewModel implements BaseViewModel {
     private final long id;
     // True for the active row, false for the draft row.
     private final boolean active;
-    // True for the active row when a draft row is present (adds border-t).
+    // True for the active row when a draft row is present (adds a top border).
     private final boolean secondRow;
 
     // Null when the program has no valid image, which shows the placeholder icon.
@@ -118,8 +118,6 @@ public final class ProgramIndexPageViewModel implements BaseViewModel {
     private final String label;
     // Icon fragment name in LegacySvgFragments.html ("iconEdit", ...).
     private final String iconFragment;
-    // True for buttons that use the square-cornered dropdown style.
-    private final boolean dropdownStyle;
 
     // Behavior: main.ts follows data-redirect-to on click.
     private final String redirectUrl;
@@ -130,7 +128,7 @@ public final class ProgramIndexPageViewModel implements BaseViewModel {
     private final String copyableLink;
   }
 
-  /** One legacy modal, rendered into the layout's #modal-container. */
+  /** One modal, rendered into the layout's #modal-container. */
   @Data
   @Builder
   public static final class ModalModel {
@@ -144,7 +142,8 @@ public final class ProgramIndexPageViewModel implements BaseViewModel {
     private final Type type;
     private final String id;
     private final String title;
-    // "lg:w-auto" (default) or "lg:w-1/3" (publish a single program).
+    // USWDS max-width utility: "maxw-tablet-lg" (default) or "maxw-mobile-lg" (publish a
+    // single program).
     private final String widthClass;
 
     // DEMOGRAPHICS_CSV: form action. PUBLISH_PROGRAM and PUBLISH_ALL: POST url.

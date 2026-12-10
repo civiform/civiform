@@ -264,6 +264,42 @@ public final class ApiKeyRepositoryTest extends ResetPostgres {
   }
 
   @Test
+  public void lookupApiKeySync_findsPersistedKey() {
+    ApiKeyGrants grants = new ApiKeyGrants();
+    grants.grantProgramPermission("program-a", ApiKeyGrants.Permission.READ);
+    ApiKeyModel apiKey =
+        new ApiKeyModel(grants)
+            .setName("key name")
+            .setKeyId("key-id")
+            .setCreatedBy("test@example.com")
+            .setSaltedKeySecret("secret")
+            .setSubnet("0.0.0.0/32")
+            .setExpiration(Instant.ofEpochSecond(100));
+    apiKey.save();
+
+    long id = apiKey.id;
+    ApiKeyModel foundKey = repo.lookupApiKeySync(id).get();
+    assertThat(foundKey.id).isEqualTo(id);
+
+    foundKey = repo.lookupApiKeySync("key-id").get();
+    assertThat(foundKey.id).isEqualTo(id);
+    assertThat(foundKey.getName()).isEqualTo("key name");
+    assertThat(foundKey.getKeyId()).isEqualTo("key-id");
+    assertThat(foundKey.getCreatedBy()).isEqualTo("test@example.com");
+    assertThat(foundKey.getSaltedKeySecret()).isEqualTo("secret");
+    assertThat(foundKey.getSubnet()).isEqualTo("0.0.0.0/32");
+    assertThat(foundKey.getExpiration()).isEqualTo(Instant.ofEpochSecond(100));
+    assertThat(foundKey.getGrants().hasProgramPermission("program-a", ApiKeyGrants.Permission.READ))
+        .isTrue();
+  }
+
+  @Test
+  public void lookupApiKeySync_returnsEmptyOptionalWhenKeyNotFound() {
+    assertThat(repo.lookupApiKeySync(1L)).isEmpty();
+    assertThat(repo.lookupApiKeySync("missing-key-id")).isEmpty();
+  }
+
+  @Test
   public void insert_missingRequiredAttributes_raisesAnException() {
     ApiKeyGrants grants = new ApiKeyGrants();
     ApiKeyModel apiKey = new ApiKeyModel(grants);

@@ -36,7 +36,7 @@ public final class AwsPublicStorage extends AbstractS3PublicStorage {
     return AWS_PUBLIC_S3_BUCKET_CONF_PATH;
   }
 
-  /** The filelimitmb path in the conf file */
+  /** The file limit path in the conf file */
   @Override
   protected String getFileLimitMbPath() {
     return AWS_PUBLIC_S3_FILE_LIMIT_CONF_PATH;

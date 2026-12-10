@@ -3,10 +3,10 @@
 <fieldset
   th:fragment="memorableDate(idPrefix, hidden, monthName, monthValue, dayName, dayValue, yearName, yearValue)"
   th:id="|${idPrefix}-fieldset|"
-  class="pb-2"
+  class="usa-fieldset"
   th:hidden="${hidden}"
 >
-  <div class="text-red-600 text-xs" id="memorable_date_error"></div>
+  <div class="usa-error-message" id="memorable_date_error"></div>
   <div class="usa-memorable-date">
     <div class="usa-form-group usa-form-group--month usa-form-group--select">
       <label class="usa-label" th:for="|${idPrefix}-month|"

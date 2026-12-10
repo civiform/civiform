@@ -63,13 +63,32 @@
 
     <!--/* Main */-->
     <main
-      class="bg-white shadow-2 width-full margin-x-auto"
-      th:classappend="${layoutParams.isWidescreen() ? 'admin-widescreen-main': 'admin-normal-main'}"
+      class="bg-white shadow-2 width-full"
+      th:classappend="${layoutParams.isWidescreen() ? 'admin-widescreen-main padding-y-9 margin-x-0 maxw-full' : 'padding-x-4 padding-y-9 margin-x-auto maxw-widescreen'}"
     >
       <th:block
         th:insert="~{${layoutParams.pageTemplate()} :: content}"
       ></th:block>
     </main>
+
+    <!--/* Legacy modals (modal.ts), from the page's optional modals fragment */-->
+    <div
+      id="modal-container"
+      class="display-none position-fixed top-0 left-0 width-full height-viewport z-500"
+    >
+      <div
+        id="modal-glass-pane"
+        class="position-fixed top-0 left-0 width-full height-viewport bg-base opacity-70"
+      ></div>
+      <th:block
+        th:insert="~{${layoutParams.pageTemplate()} :: modals} ?: ~{}"
+      ></th:block>
+    </div>
+
+    <!--/* Session timeout warning modals */-->
+    <th:block
+      th:replace="~{shared/SessionTimeoutModals :: sessionTimeoutModals(${showSessionTimeoutModals}, ${extendSessionUrl})}"
+    ></th:block>
 
     <!--/* Google Tag Manager */-->
     <th:block

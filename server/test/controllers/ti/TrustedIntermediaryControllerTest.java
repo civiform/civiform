@@ -16,7 +16,11 @@ import controllers.WithMockedProfiles;
 import java.util.Optional;
 import models.AccountModel;
 import models.ApplicantModel;
+import models.ApplicationModel;
+import models.LifecycleStage;
+import models.ProgramModel;
 import models.TrustedIntermediaryGroupModel;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import play.mvc.Http;
@@ -24,12 +28,27 @@ import play.mvc.Http.Request;
 import play.mvc.Result;
 import repository.AccountRepository;
 import services.applicant.exception.ApplicantNotFoundException;
+import support.ProgramBuilder;
+import support.SqlStatementCounter;
+import support.SqlStatementCounter.SqlCounts;
 
 public final class TrustedIntermediaryControllerTest extends WithMockedProfiles {
+  private final SqlStatementCounter sqlStatementCounter = new SqlStatementCounter();
+
   private AccountRepository repo;
   private TrustedIntermediaryController tiController;
   private ProfileFactory profileFactory;
   private ProfileUtils profileUtils;
+
+  private SqlCounts sqlStatementsSinceLastCount() {
+    sqlStatementCounter.start();
+    return sqlStatementCounter.collect();
+  }
+
+  @After
+  public void stopCountingStatements() {
+    sqlStatementCounter.stop();
+  }
 
   @Before
   public void setup() {
@@ -68,8 +87,7 @@ public final class TrustedIntermediaryControllerTest extends WithMockedProfiles 
         repo.getTrustedIntermediaryGroup(profileUtils.currentUserProfile(request)).get();
     Result result = tiController.addClient(trustedIntermediaryGroup.id, request);
     assertThat(result.status()).isEqualTo(OK);
-    Optional<ApplicantModel> testApplicant =
-        repo.lookupApplicantByEmail("sample3@fake.com").toCompletableFuture().join();
+    Optional<ApplicantModel> testApplicant = repo.lookupApplicantByEmail("sample3@fake.com");
     AccountModel account = testApplicant.get().getAccount();
     TrustedIntermediaryGroupModel tiGroup2 =
         repo.createNewTrustedIntermediaryGroup("testGroup", "Unit Testing Group");
@@ -166,8 +184,7 @@ public final class TrustedIntermediaryControllerTest extends WithMockedProfiles 
         repo.getTrustedIntermediaryGroup(profileUtils.currentUserProfile(request)).get();
     Result result = tiController.addClient(trustedIntermediaryGroup.id, request);
     assertThat(result.status()).isEqualTo(OK);
-    Optional<ApplicantModel> testApplicant =
-        repo.lookupApplicantByEmail("testUpdate@fake.com").toCompletableFuture().join();
+    Optional<ApplicantModel> testApplicant = repo.lookupApplicantByEmail("testUpdate@fake.com");
     AccountModel account = testApplicant.get().getAccount();
     account.setManagedByGroup(trustedIntermediaryGroup);
     account.save();
@@ -277,9 +294,92 @@ public final class TrustedIntermediaryControllerTest extends WithMockedProfiles 
         repo.getTrustedIntermediaryGroup(profileUtils.currentUserProfile(request)).get();
     Result result = tiController.addClient(trustedIntermediaryGroup.id, request);
     assertThat(result.status()).isEqualTo(OK);
-    Optional<ApplicantModel> testApplicant =
-        repo.lookupApplicantByEmail("sample2@fake.com").toCompletableFuture().join();
+    Optional<ApplicantModel> testApplicant = repo.lookupApplicantByEmail("sample2@fake.com");
     assertThat(testApplicant.get().getDateOfBirth().get().toString()).isEqualTo("2022-07-18");
+  }
+
+  @Test
+  public void dashboard_queryCountDoesNotScaleWithClientsOrApplications() {
+    Request request = fakeRequestBuilder().addCSRFToken().build();
+    TrustedIntermediaryGroupModel tiGroup =
+        repo.getTrustedIntermediaryGroup(profileUtils.currentUserProfile(request)).get();
+
+    ProgramModel programOne = ProgramBuilder.newActiveProgram("Food Assistance", "desc").build();
+    ProgramModel programTwo = ProgramBuilder.newActiveProgram("Housing Help", "desc").build();
+
+    // Seed 1 client with 1 active application to establish baseline SQL count.
+    ApplicantModel firstClient = createManagedClient(tiGroup, "client0@example.com", "Client0");
+    ApplicationModel.create(firstClient, programOne, LifecycleStage.ACTIVE);
+
+    // Warm one-time caches (e.g. settings).
+    Result warmupResult =
+        tiController.dashboard(
+            request,
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty(),
+            Optional.of(1));
+    assertThat(warmupResult.status()).isEqualTo(OK);
+
+    sqlStatementsSinceLastCount();
+    Result oneClientResult =
+        tiController.dashboard(
+            request,
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty(),
+            Optional.of(1));
+    SqlCounts oneClientCounts = sqlStatementsSinceLastCount();
+    assertThat(oneClientResult.status()).isEqualTo(OK);
+    assertThat(oneClientCounts.writes()).isZero();
+
+    // Add 9 more clients (10 total on page 1), each with 2 active, 1 draft, and 1 obsolete
+    // application.
+    for (int i = 1; i < 10; i++) {
+      ApplicantModel client =
+          createManagedClient(tiGroup, "client" + i + "@example.com", "Client" + i);
+      ApplicationModel.create(client, programOne, LifecycleStage.ACTIVE);
+      ApplicationModel.create(client, programTwo, LifecycleStage.ACTIVE);
+      ApplicationModel.create(client, programOne, LifecycleStage.DRAFT);
+      ApplicationModel.create(client, programTwo, LifecycleStage.OBSOLETE);
+    }
+
+    sqlStatementsSinceLastCount();
+    Result tenClientsResult =
+        tiController.dashboard(
+            request,
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty(),
+            Optional.of(1));
+    SqlCounts tenClientsCounts = sqlStatementsSinceLastCount();
+
+    assertThat(tenClientsResult.status()).isEqualTo(OK);
+    assertThat(contentAsString(tenClientsResult)).contains("Food Assistance, Housing Help");
+    // Query count should remain constant (O(1)) regardless of client or application count.
+    assertThat(tenClientsCounts).isEqualTo(oneClientCounts);
+  }
+
+  private ApplicantModel createManagedClient(
+      TrustedIntermediaryGroupModel tiGroup, String email, String firstName) {
+    AccountModel account = new AccountModel();
+    account.setEmailAddress(email);
+    account.setManagedByGroup(tiGroup);
+    account.save();
+
+    ApplicantModel applicant = new ApplicantModel();
+    applicant.setAccount(account);
+    applicant.setUserName(
+        firstName,
+        /* middleName= */ Optional.empty(),
+        Optional.of("Last"),
+        /* nameSuffix= */ Optional.empty());
+    applicant.setDateOfBirth("1990-01-01");
+    applicant.save();
+    return applicant;
   }
 
   private AccountModel setupForEditClient(String email) {
@@ -306,8 +406,7 @@ public final class TrustedIntermediaryControllerTest extends WithMockedProfiles 
         repo.getTrustedIntermediaryGroup(profileUtils.currentUserProfile(request)).get();
     Result result = tiController.addClient(trustedIntermediaryGroup.id, request);
     assertThat(result.status()).isEqualTo(OK);
-    Optional<ApplicantModel> testApplicant =
-        repo.lookupApplicantByEmail(email).toCompletableFuture().join();
+    Optional<ApplicantModel> testApplicant = repo.lookupApplicantByEmail(email);
     assertThat(testApplicant.get().getDateOfBirth().get().toString()).isEqualTo("2022-07-18");
     AccountModel account = repo.lookupAccountByEmail(email).get();
     return account;

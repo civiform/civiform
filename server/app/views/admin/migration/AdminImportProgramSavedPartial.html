@@ -2,37 +2,31 @@
 <!--/*
   The htmx partial shown after the imported program is saved
 */-->
-<div>
-  <div
-    class="usa-alert usa-alert--success mb-2"
-    aria-live="polite"
-    role="alert"
-  >
+<div class="spacing-3">
+  <div class="usa-alert usa-alert--success" aria-live="polite" role="alert">
     <div class="usa-alert__body">
-      <h4 class="usa-alert__heading">
-        Your program has been successfully imported
-      </h4>
-      <!--/* The double space after "it," reproduces the legacy string. */-->
+      <h4
+        class="usa-alert__heading"
+        th:text="#{adminProgramImport.saved.heading}"
+      ></h4>
       <p
         class="usa-alert__text"
-        th:text="|${model.programName} and its questions have been imported to your program dashboard. To view it,  visit the program dashboard.|"
+        th:text="#{adminProgramImport.saved.description(${model.programName})}"
       ></p>
     </div>
   </div>
-  <div class="flex my-5">
+  <div class="display-flex">
     <button
       type="button"
       th:attr="data-redirect-to=${model.viewProgramUrl}"
-      class="usa-button mr-2"
-    >
-      View program
-    </button>
+      class="usa-button"
+      th:text="#{adminProgramImport.saved.viewProgram}"
+    ></button>
     <button
       type="button"
       th:attr="data-redirect-to=${model.importAnotherProgramUrl}"
       class="usa-button usa-button--outline"
-    >
-      Import another program
-    </button>
+      th:text="#{adminProgramImport.saved.importAnother}"
+    ></button>
   </div>
 </div>

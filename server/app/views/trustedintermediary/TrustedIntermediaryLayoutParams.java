@@ -9,7 +9,7 @@ import lombok.Builder;
 /**
  * This record contains values used by the {@code
  * trustedintermediary/TrustedIntermediaryLayout.html} file and its partials. They are the pieces of
- * the legacy j2html {@link ApplicantLayout} skeleton that trusted intermediary pages rendered: the
+ * the legacy j2html {@code ApplicantLayout} skeleton that trusted intermediary pages rendered: the
  * banners, the navigation bar, the footer and the layout-owned modals.
  *
  * @param language Language code of the page, set on the {@code <html>} element

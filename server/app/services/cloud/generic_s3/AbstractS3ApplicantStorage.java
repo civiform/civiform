@@ -63,7 +63,7 @@ public abstract class AbstractS3ApplicantStorage implements ApplicantStorageClie
   /** The bucket path defined in the conf file */
   protected abstract String getBucketConfigPath();
 
-  /** The filelimitmb path in the conf file */
+  /** The file limit path in the conf file */
   protected abstract String getFileLimitMbPath();
 
   @Override

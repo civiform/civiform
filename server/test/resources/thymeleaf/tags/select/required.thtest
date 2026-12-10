@@ -1,0 +1,29 @@
+%NAME cf:select - required via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'terms'
+name = 'terms'
+label = 'Accept Terms'
+required = 'true'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:required="${required}">
+  <option value="">Select</option>
+  <option value="yes">Yes</option>
+  <option value="no">No</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="terms">Accept Terms</label
+  ><span id="error-message-terms" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select" id="terms" name="terms" required="required">
+    <option value="">Select</option>
+    <option value="yes">Yes</option>
+    <option value="no">No</option>
+  </select
+></div>

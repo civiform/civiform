@@ -6,10 +6,12 @@ error.
 
 ## Checks
 
-| Check                    | What it enforces                                                                                          |
-| ------------------------ | --------------------------------------------------------------------------------------------------------- |
-| `FinalOrAbstractClass`   | Classes are `final` or `abstract`. Opt out with `@SuppressWarnings("FinalOrAbstractClass")`.              |
-| `FilterInjectsProviders` | Play filter constructors inject a `Provider<>` of `services` and `repository` types, not the type itself. |
+| Check                       | What it enforces                                                                                                           |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `FinalOrAbstractClass`      | Classes are `final` or `abstract`. Opt out with `@SuppressWarnings("FinalOrAbstractClass")`.                               |
+| `FilterInjectsProviders`    | Play filter constructors inject a `Provider<>` of `services` and `repository` types, not the type itself.                  |
+| `SecureRequiresAuthorizers` | pac4j `@Secure` on a method or class sets `authorizers` to a non-blank value.                                              |
+| `SecureRunsFirst`           | `@Secure` is declared before other action annotations, and a class-level `@Secure` isn't preceded by method-level actions. |
 
 ## Adding a check
 

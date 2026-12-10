@@ -13,7 +13,6 @@ import static j2html.TagCreator.ul;
 import static views.BaseHtmlView.asRedirectElement;
 import static views.ViewUtils.makeSvgTextButton;
 
-import auth.CiviFormProfile;
 import controllers.admin.routes;
 import j2html.tags.specialized.ATag;
 import j2html.tags.specialized.ButtonTag;
@@ -33,17 +32,11 @@ import services.settings.SettingsManifest;
 import views.BaseHtmlLayout;
 import views.HtmlBundle;
 import views.JsBundle;
-import views.ViewUtils;
 import views.components.Icons;
 import views.style.AdminStyles;
 
 /** Contains methods rendering common compoments used across admin pages. */
 public final class AdminLayout extends BaseHtmlLayout {
-
-  private enum AdminType {
-    CIVIFORM_ADMIN,
-    PROGRAM_ADMIN
-  }
 
   public enum NavPage {
     /** Used when no page is set */
@@ -62,30 +55,17 @@ public final class AdminLayout extends BaseHtmlLayout {
   private final TranslationLocales translationLocales;
   private final MessagesApi messagesApi;
 
-  private AdminType primaryAdminType = AdminType.CIVIFORM_ADMIN;
-
   AdminLayout(
-      ViewUtils viewUtils,
       NavPage activeNavPage,
       SettingsManifest settingsManifest,
       TranslationLocales translationLocales,
       DeploymentType deploymentType,
       BundledAssetsFinder bundledAssetsFinder,
       MessagesApi messagesApi) {
-    super(viewUtils, settingsManifest, deploymentType, bundledAssetsFinder);
+    super(settingsManifest, deploymentType, bundledAssetsFinder);
     this.activeNavPage = activeNavPage;
     this.translationLocales = checkNotNull(translationLocales);
     this.messagesApi = checkNotNull(messagesApi);
-  }
-
-  /**
-   * Sets this layout's admin type based on the CiviFormProfile, used to determine which navigation
-   * to include.
-   */
-  public AdminLayout setAdminType(CiviFormProfile profile) {
-    primaryAdminType =
-        profile.isOnlyProgramAdmin() ? AdminType.PROGRAM_ADMIN : AdminType.CIVIFORM_ADMIN;
-    return this;
   }
 
   public Content renderCentered(HtmlBundle bundle) {
@@ -133,21 +113,6 @@ public final class AdminLayout extends BaseHtmlLayout {
         makeSvgTextButton("Manage translations", Icons.LANGUAGE).withClass(buttonStyles);
     buttonId.ifPresent(button::withId);
     return Optional.of(asRedirectElement(button, linkDestination));
-  }
-
-  /**
-   * Creates a button that will take a user back to the previous page.
-   *
-   * @param goBackUrl the URL to return to
-   * @param goBackText the text to display on the button
-   * @return a DivTag containing the button
-   */
-  public DivTag createGoBackButton(String goBackUrl, String goBackText) {
-    return div(a(Icons.svg(Icons.ARROW_LEFT).withClasses("w-5", "h-5", "mr-2"))
-            .with(text(goBackText))
-            .withHref(goBackUrl)
-            .withClasses("text-blue-600", "hover:text-blue-500", "inline-flex", "items-center"))
-        .withClasses("grid-row");
   }
 
   private NavTag renderNavBar(Http.RequestHeader request) {
@@ -215,7 +180,6 @@ public final class AdminLayout extends BaseHtmlLayout {
     String questionLink =
         controllers.admin.routes.AdminQuestionController.index(Optional.empty()).url();
     String programLink = controllers.admin.routes.AdminProgramController.index().url();
-    String programAdminProgramsLink = controllers.admin.routes.ProgramAdminController.index().url();
     String intermediaryLink = routes.TrustedIntermediaryManagementController.index().url();
     String apiKeysLink = controllers.admin.routes.AdminApiKeysController.index().url();
     String apiDocsLink = controllers.docs.routes.ApiDocsController.index().url();
@@ -227,13 +191,6 @@ public final class AdminLayout extends BaseHtmlLayout {
     LiTag programsNavItem =
         createTopNavItem(
             "Programs", programLink, NavPage.PROGRAMS.equals(activeNavPage), Optional.empty());
-
-    LiTag programAdminProgramsHeaderLink =
-        createTopNavItem(
-            "Programs",
-            programAdminProgramsLink,
-            NavPage.PROGRAMS.equals(activeNavPage),
-            Optional.empty());
 
     LiTag questionsNavItem =
         createTopNavItem(
@@ -283,35 +240,14 @@ public final class AdminLayout extends BaseHtmlLayout {
                             apiBridgeDiscoveryLink,
                             NavPage.API_BRIDGE_DISCOVERY.equals(activeNavPage))));
 
-    LiTag programAdminApiNavItemDropdown =
-        createTopNavItemWithDropdown(
-                "API", apiNavItemDropdownId, NavPage.API_DOCS.equals(activeNavPage))
-            .with(
-                ul().withId(apiNavItemDropdownId)
-                    .withClasses("usa-nav__submenu")
-                    .with(
-                        createDropdownSubItem(
-                            "Documentation", apiDocsLink, NavPage.API_DOCS.equals(activeNavPage))));
-
-    switch (primaryAdminType) {
-      case CIVIFORM_ADMIN ->
-          adminHeaderUl.with(
-              programsNavItem,
-              questionsNavItem,
-              intermediariesNavItem,
-              reportingNavItem,
-              apiNavItemDropdown,
-              settingsNavItem.withClasses("usa-nav__primary-item", "margin-left-auto"),
-              logoutNavItem);
-      case PROGRAM_ADMIN ->
-          adminHeaderUl.with(
-              programAdminProgramsHeaderLink,
-              reportingNavItem,
-              programAdminApiNavItemDropdown,
-              logoutNavItem.withClasses("usa-nav__primary-item", "margin-left-auto"));
-    }
-
-    return adminHeaderUl;
+    return adminHeaderUl.with(
+        programsNavItem,
+        questionsNavItem,
+        intermediariesNavItem,
+        reportingNavItem,
+        apiNavItemDropdown,
+        settingsNavItem.withClasses("usa-nav__primary-item", "margin-left-auto"),
+        logoutNavItem);
   }
 
   private LiTag createTopNavItem(String text, String href, Boolean active, Optional<String> id) {

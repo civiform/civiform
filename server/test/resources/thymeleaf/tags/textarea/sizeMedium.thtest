@@ -1,0 +1,22 @@
+%NAME cf:textarea - medium size
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'description'
+name = 'description'
+label = 'Description'
+size = 'medium'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:size="${size}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="description">Description</label
+  ><span id="error-message-description" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea usa-input--medium" id="description" name="description"></textarea
+></div>

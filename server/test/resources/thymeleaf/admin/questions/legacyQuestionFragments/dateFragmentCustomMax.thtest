@@ -1,5 +1,12 @@
 %NAME dateFragment - CUSTOM max shows its picker, unset min falls back to ANY and hides it
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminQuestionForm.date.heading=Validation parameters
+adminQuestionForm.date.description=Set the parameters for allowable values for this date question below.
+adminQuestionForm.date.start=Start date
+adminQuestionForm.date.anyPast=Any past date
+adminQuestionForm.date.end=End date
+adminQuestionForm.date.anyFuture=Any future date
 # Mirror of dateFragmentCustomMin.thtest, flipped so the max side runs
 # too — the min/max code in DateFragment is copy-paste symmetric.
 %CONTEXT
@@ -32,13 +39,11 @@ questionForm = (#form = new forms.questions.DateQuestionForm(), \
 ></fieldset>
 # ----------------------------------------------------------------------
 %OUTPUT
-<legend class="pointer-events-none text-gray-600 text-base px-1 py-2">
-  Validation parameters
-</legend>
-<p class="px-1 pb-2 text-sm text-gray-600">
-  <span>Set the parameters for allowable values for this date question below.</span>
-</p>
-<div>dateTypeSelect(min-date-type, minDateType, Start date, Any past date, ANY)</div>
-<fieldset>memorableDate(min-custom-date, hidden=true, minCustomMonth=, minCustomDay=, minCustomYear=)</fieldset>
-<div>dateTypeSelect(max-date-type, maxDateType, End date, Any future date, CUSTOM)</div>
-<fieldset>memorableDate(max-custom-date, hidden=false, maxCustomMonth=9, maxCustomDay=8, maxCustomYear=2027)</fieldset>
+<fieldset class="usa-fieldset spacing-2">
+  <legend class="usa-legend">Validation parameters</legend>
+  <p class="usa-hint">Set the parameters for allowable values for this date question below.</p>
+  <div>dateTypeSelect(min-date-type, minDateType, Start date, Any past date, ANY)</div>
+  <fieldset>memorableDate(min-custom-date, hidden=true, minCustomMonth=, minCustomDay=, minCustomYear=)</fieldset>
+  <div>dateTypeSelect(max-date-type, maxDateType, End date, Any future date, CUSTOM)</div>
+  <fieldset>memorableDate(max-custom-date, hidden=false, maxCustomMonth=9, maxCustomDay=8, maxCustomYear=2027)</fieldset>
+</fieldset>

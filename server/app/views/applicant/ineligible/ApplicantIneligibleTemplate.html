@@ -23,13 +23,13 @@
       <div class="grid-container">
         <div class="grid-row">
           <div class="tablet:grid-col-8">
-            <section class="section-external">
+            <section class="margin-top-4">
               <div
                 th:replace="~{components/AlertFragment :: alert(alertSettings=${eligibilityAlertSettings}, headingLevel='H2')}"
               ></div>
             </section>
 
-            <section class="section-internal usa-prose">
+            <section class="margin-top-3 usa-prose">
               <h2 th:text="#{heading.eligibilityCriteria}"></h2>
 
               <!-- utext is used to insert a runtime href and localized string within a hyperlink within another localized string. -->
@@ -40,7 +40,7 @@
               <p th:text="#{content.changeAnswersForEligibility.v2}"></p>
             </section>
 
-            <section class="section-internal">
+            <section class="margin-top-3">
               <ul class="usa-button-group">
                 <li class="usa-button-group__item">
                   <a
@@ -65,7 +65,7 @@
               </ul>
             </section>
 
-            <div class="page-spacing"></div>
+            <div class="height-4"></div>
           </div>
         </div>
       </div>

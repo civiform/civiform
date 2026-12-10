@@ -14,30 +14,13 @@ import play.mvc.Http;
 import services.ProgramBlockValidation;
 import services.question.types.QuestionType;
 import services.settings.SettingsManifest;
+import views.style.ReferenceClasses;
 import views.style.StyleUtils;
 
 /**
  * Contains helper methods to render the create question button with it's corresponding dropdown.
  */
 public final class CreateQuestionButton {
-
-  /**
-   * Renders the "Create new question" button with a question type dropdown, customized for the
-   * standalone admin questions list page.
-   */
-  public static DivTag renderCreateQuestionButtonForQuestionListPage(
-      SettingsManifest settingsManifest, Http.Request request) {
-    return renderCreateQuestionButton(
-        controllers.admin.routes.AdminQuestionController.index(Optional.empty()).url(),
-        /* isPrimaryButton= */ true,
-        /* enumeratorQuestion= */ Optional.empty(),
-        /* isRepeatingBlock= */ true,
-        settingsManifest,
-        request,
-        /* isEmptyBlock= */ true,
-        /* isProgramPage= */ false,
-        /* isInitialQuestion= */ false);
-  }
 
   /**
    * Renders the "Create new question" button with a question type dropdown, customized for the
@@ -83,7 +66,8 @@ public final class CreateQuestionButton {
         button("Create new question")
             .withId(parentId)
             .withType("button")
-            .withClass(
+            .withClasses(
+                ReferenceClasses.WITH_DROPDOWN,
                 isPrimaryButton ? ButtonStyles.SOLID_BLUE : ButtonStyles.OUTLINED_WHITE_WITH_ICON);
     DivTag dropdown =
         div()

@@ -164,8 +164,8 @@ public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
     assertThat(contentAsString(result)).contains("one");
     assertThat(contentAsString(result)).contains("two");
     // Check that program "three" doesn't appear as a program card.
-    // Use a more specific pattern to avoid false positives from CSS class names
-    // like "padding-section-large-three-sides" which contain "three".
+    // Use a more specific pattern to avoid false positives from other page text
+    // that happens to contain "three".
     assertThat(contentAsString(result)).doesNotContain(">three</");
     assertThat(contentAsString(result)).doesNotContain("/programs/three");
   }

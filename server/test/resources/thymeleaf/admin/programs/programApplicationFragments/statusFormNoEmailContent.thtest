@@ -1,5 +1,13 @@
 %NAME statusUpdateForm - status without email content: hidden sendEmail checkbox and explanation, "Unset" previous status
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminApplication.statusChange.label=Status Change:
+adminApplication.statusChange.visible=(visible to applicant)
+adminApplication.statusChange.applicant=Applicant:
+adminApplication.statusChange.program=Program:
+adminApplication.statusChange.noEmailContent=will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.
+adminApplication.cancel=Cancel
+adminApplication.statusChange.confirm=Confirm
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
 modal = @views.admin.programs.ProgramApplicationPageViewModel$StatusModal@builder() \
@@ -18,38 +26,27 @@ modal = @views.admin.programs.ProgramApplicationPageViewModel$StatusModal@builde
   <input name="programId" value="5" hidden />
   <input name="applicationId" value="42" hidden />
   <p>
-    <span>Status Change: </span><span class="font-semibold">Unset</span><span class="font-semibold"> -&gt; </span><span class="font-semibold">Approved</span><span> (visible to applicant)</span>
+    <span>Status Change: </span><span class="text-bold">Unset</span><span class="text-bold"> -&gt; </span><span class="text-bold">Approved</span><span> (visible to applicant)</span>
   </p>
   <p>
-    <span>Applicant: </span><span class="font-semibold cf-application-id">Doe, Jane (42)</span>
+    <span>Applicant: </span><span class="text-bold cf-application-id">Doe, Jane (42)</span>
   </p>
   <p>
-    <span>Program: </span><span class="font-semibold">Utility Discount</span>
+    <span>Program: </span><span class="text-bold">Utility Discount</span>
   </p>
-  <div class="mt-4">
+  <div class="margin-top-2">
     <input hidden type="text" name="newStatus" value="Approved" />
     <input hidden type="text" name="currentStatus" value="" />
     <div>
-      <input type="checkbox" name="sendEmail" class="h-4 w-4 mr-4 align-middle self-center flex-none" hidden />
+      <input type="checkbox" name="sendEmail" hidden />
       <p>
-        <span class="font-semibold cf-application-id">Doe, Jane (42)</span><span> will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.</span>
+        <span class="text-bold cf-application-id">Doe, Jane (42)</span><span> will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.</span>
       </p>
     </div>
   </div>
-  <div class="flex mt-5 space-x-2">
-    <div class="flex-grow"></div>
-    <button
-      type="button"
-      class="cf-modal-close flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200"
-    >
-      Cancel
-    </button>
-    <button
-      type="submit"
-      class="flex items-center font-medium space-x-2 border-none rounded-full bg-transparent text-civiform-blue hover:bg-gray-200"
-    >
-      Confirm
-    </button>
+  <div class="display-flex flex-justify-end margin-top-3">
+    <button type="button" class="cf-modal-close usa-button usa-button--outline">Cancel</button>
+    <button type="submit" class="usa-button margin-right-0">Confirm</button>
     <input hidden value="token" name="csrfToken" />
   </div>
 </form>

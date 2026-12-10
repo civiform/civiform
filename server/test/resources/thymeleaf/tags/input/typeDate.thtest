@@ -1,0 +1,22 @@
+%NAME cf:input - date input type
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'birthdate'
+name = 'birthdate'
+label = 'Date of Birth'
+type = 'date'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:type="${type}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="birthdate">Date of Birth</label
+  ><span id="error-message-birthdate" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="date" class="usa-input" id="birthdate" name="birthdate"
+/></div>

@@ -1,0 +1,23 @@
+%NAME cf:select - mixed Thymeleaf and plain attributes
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'mixed'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  name="mixedSelect"
+  label="Mixed Select">
+  <option value="">Select</option>
+  <option value="option1">Option 1</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="mixed">Mixed Select</label
+  ><span id="error-message-mixedSelect" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select" id="mixed" name="mixedSelect">
+    <option value="">Select</option>
+    <option value="option1">Option 1</option>
+  </select
+></div>

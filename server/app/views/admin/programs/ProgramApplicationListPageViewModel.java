@@ -64,10 +64,7 @@ public final class ProgramApplicationListPageViewModel implements BaseViewModel 
     return !applicationStatusOptions.isEmpty();
   }
 
-  /**
-   * Random id for a form field, so its label stays associated with it. The legacy FieldWithLabel
-   * generated one per field when no id was set.
-   */
+  /** Random id for a form field, so its label stays associated with it. */
   public String randomFieldId() {
     return RandomStringUtils.randomAlphabetic(8);
   }

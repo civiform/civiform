@@ -22,12 +22,9 @@ import views.trustedintermediary.TrustedIntermediaryLayoutParams.LanguageOption;
 /**
  * {@link TrustedIntermediaryLayoutBaseView} is used to render the supplied Thymeleaf page template.
  * This view is tied to layout template {@link LayoutTemplate#TRUSTED_INTERMEDIARY_LAYOUT}, which
- * mirrors the legacy j2html {@link ApplicantLayout} page skeleton the trusted intermediary pages
- * render in, including the Tailwind stylesheet and the applicant JS bundle, so that 1:1 page
- * migrations keep their original styling and behavior.
+ * has its own header and footer, uses the USWDS stylesheet and loads the applicant JS bundle.
  *
- * <p>This view is transitional. Use it only for trusted intermediary pages migrated 1:1 from
- * j2html.
+ * <p>This view is transitional. Use it only for the existing trusted intermediary pages.
  *
  * @param <TModel> A class or record that implements {@link BaseViewModel}
  */
@@ -136,12 +133,10 @@ public abstract class TrustedIntermediaryLayoutBaseView<TModel extends BaseViewM
     return Optional.of(LayoutTemplate.TRUSTED_INTERMEDIARY_LAYOUT);
   }
 
-  /** Stylesheets in the same order the legacy j2html layout added them. */
   @Override
   protected final ImmutableList<String> getSiteStylesheets() {
     return ImmutableList.<String>builder()
         .add(bundledAssetsFinder.getUswdsStylesheet())
-        .add(bundledAssetsFinder.getTailwindStylesheet())
         .add(bundledAssetsFinder.getMapLibreGLStylesheet())
         .build();
   }

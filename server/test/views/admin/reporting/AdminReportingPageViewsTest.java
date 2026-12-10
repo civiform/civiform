@@ -49,8 +49,9 @@ public final class AdminReportingPageViewsTest extends WithMockedProfiles {
     String result = instanceOf(AdminReportingPageView.class).render(fakeRequest(), model);
 
     assertThat(result).contains("Data may be up to an hour delayed.");
-    assertThat(result).contains("Submissions by program (all programs)");
-    assertThat(result).contains("Submissions by month (all programs)");
+    assertThat(result).contains("Submissions by program");
+    assertThat(result).contains("Submissions by month");
+    assertThat(result).doesNotContain("(all programs)");
     assertThat(result).contains("Sample Program");
     assertThat(result).contains("11/2026");
     assertThat(result).contains("00:00:33");

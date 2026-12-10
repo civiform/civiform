@@ -58,7 +58,7 @@ public final class ProgramFormPageViewModel implements BaseViewModel {
   private final boolean loginOnlyChecked;
 
   // Eligibility radios; checked states already account for the disabled
-  // program types, matching the legacy view.
+  // program types.
   private final boolean eligibilityGatingChecked;
   private final boolean eligibilityNotGatingChecked;
 
@@ -103,7 +103,7 @@ public final class ProgramFormPageViewModel implements BaseViewModel {
   private final List<TiGroupOption> tiGroups;
   private final boolean tiListVisible;
 
-  // Exactly five application step rows, matching the legacy form.
+  // Exactly five application step rows.
   private final List<ApplicationStepRow> applicationSteps;
 
   // Default confirmation message rendered into the form's

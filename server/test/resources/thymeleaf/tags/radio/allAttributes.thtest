@@ -1,0 +1,43 @@
+%NAME cf:radio - all attributes combined
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'complete'
+name = 'complete'
+label = 'Complete Example'
+helpText = 'Select one option'
+required = 'true'
+tiled = 'true'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:help-text="${helpText}"
+  th:required="${required}"
+  th:tiled="${tiled}">
+  <item id="opt1" value="opt1" label="Option 1" description="First option" selected="true"/>
+  <item id="opt2" value="opt2" label="Option 2" description="Second option"/>
+  <item id="opt3" value="opt3" label="Option 3" description="Third option" disabled="true"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Complete Example</legend
+    ><div id="help-text-complete" class="usa-hint">Select one option</div
+    ><span id="error-message-complete" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="opt1" name="complete" value="opt1" checked="checked" required="required"
+      /><label class="usa-radio__label" for="opt1">Option 1<span class="usa-radio__label-description">First option</span></label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="opt2" name="complete" value="opt2" required="required"
+      /><label class="usa-radio__label" for="opt2">Option 2<span class="usa-radio__label-description">Second option</span></label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="opt3" name="complete" value="opt3" disabled="disabled" required="required"
+      /><label class="usa-radio__label" for="opt3">Option 3<span class="usa-radio__label-description">Third option</span></label
+    ></div
+  ></fieldset
+></div>

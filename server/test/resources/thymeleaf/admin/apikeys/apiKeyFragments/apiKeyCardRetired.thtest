@@ -1,5 +1,18 @@
 %NAME apiKeyCard - retired key shows when it was retired and drops the retire form
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminApiKeys.card.id=ID: {0}
+adminApiKeys.card.allowedSubnets=Allowed subnets: {0}
+adminApiKeys.card.expiresOn=Expires on: {0}
+adminApiKeys.card.created=Created {0}
+adminApiKeys.card.createdBy=Created by {0}
+adminApiKeys.card.lastUsedBy=Last used by {0}
+adminApiKeys.card.callCount=Call count: {0}
+adminApiKeys.card.retired=Retired {0}
+adminApiKeys.card.programName=Program name
+adminApiKeys.card.programSlug=Program slug
+adminApiKeys.card.permission=Permission
+adminApiKeys.card.retireKey=Retire key
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
 apiKey = @views.admin.apikeys.ApiKeyIndexPageViewModel$ApiKey@builder() \
@@ -44,12 +57,8 @@ apiKey = @views.admin.apikeys.ApiKeyIndexPageViewModel$ApiKey@builder() \
       <table class="width-full text-left">
         <thead>
           <tr>
-            <th scope="col" class="padding-y-05 padding-right-2">
-              Program name
-            </th>
-            <th scope="col" class="padding-y-05 padding-right-2">
-              Program slug
-            </th>
+            <th scope="col" class="padding-y-05 padding-right-2">Program name</th>
+            <th scope="col" class="padding-y-05 padding-right-2">Program slug</th>
             <th scope="col" class="padding-y-05">Permission</th>
           </tr>
         </thead>
