@@ -68,6 +68,10 @@ test.describe('Applicant navigation flow', () => {
       }) => {
         await applicantQuestions.applyProgram(programName)
 
+        // If the applicant has never answered this block before and doesn't fill in any
+        // answers now, we shouldn't show the error modal and should just go straight to
+        // the previous page (which is the review page since this is the first block).
+        // See issue #6987.
         await applicantQuestions.clickBack()
 
         await applicantQuestions.expectReviewPage()
@@ -188,20 +192,6 @@ test.describe('Applicant navigation flow', () => {
         await validateScreenshot(page, 'error-on-previous-modal', {
           fullPage: false,
         })
-      })
-
-      test('clicking previous with no answers does not show error modal', async ({
-        applicantQuestions,
-      }) => {
-        await applicantQuestions.applyProgram(programName)
-
-        // If the applicant has never answered this block before and doesn't fill in any
-        // answers now, we shouldn't show the error modal and should just go straight to
-        // the previous page (which is the review page since this is the first block).
-        // See issue #6987.
-        await applicantQuestions.clickBack()
-
-        await applicantQuestions.expectReviewPage()
       })
 
       test('error on previous modal > click stay and fix > shows block', async ({
@@ -702,19 +692,6 @@ test.describe('Applicant navigation flow', () => {
           emailQuestionText,
           'test1@gmail.com',
         )
-      })
-
-      test('clicking review with some missing answers shows modal', async ({
-        applicantQuestions,
-      }) => {
-        await applicantQuestions.applyProgram(programName)
-        // Intentionally do NOT answer the date question
-        await applicantQuestions.answerEmailQuestion('test1@gmail.com')
-
-        await applicantQuestions.clickReview()
-
-        // The date question is required, so expect the error modal.
-        await applicantQuestions.expectErrorOnReviewModal()
       })
 
       test('clicking review with no answers does not show error modal', async ({

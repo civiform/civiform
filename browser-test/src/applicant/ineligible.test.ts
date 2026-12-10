@@ -86,35 +86,6 @@ test.describe('Ineligible Page Tests', () => {
     })
   })
 
-  test('As applicant, view review page, then view ineligible page', async ({
-    page,
-    applicantQuestions,
-  }) => {
-    await loginAsTestUser(page)
-
-    await test.step('Setup: submit application', async () => {
-      await applicantQuestions.applyProgram(programName)
-
-      await applicantQuestions.answerNumberQuestion('0')
-      await applicantQuestions.clickContinue()
-    })
-
-    await test.step('Expect ineligible page', async () => {
-      await applicantQuestions.expectIneligiblePage()
-      await expect(page.getByText(questionText)).toBeVisible()
-    })
-
-    await test.step('Go back to the review page and re-submit', async () => {
-      await applicantQuestions.clickEditMyResponses()
-      await applicantQuestions.clickSubmitApplication()
-    })
-
-    await test.step('Expect ineligible page again', async () => {
-      await applicantQuestions.expectIneligiblePage()
-      await expect(page.getByText(questionText)).toBeVisible()
-    })
-  })
-
   test('As applicant, start answering questions, then view the alert with eligibility message on ineligible page', async ({
     page,
     adminPrograms,

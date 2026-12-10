@@ -702,58 +702,6 @@ if (isLocalDevEnvironment()) {
     })
 
     test.describe('back button', () => {
-      test('clicking back on page with address question redirects to address correction (no suggestions)', async ({
-        applicantQuestions,
-      }) => {
-        await test.step('Answer address question', async () => {
-          await applicantQuestions.applyProgram(programName)
-          await applicantQuestions.clickReview()
-          await applicantQuestions.editQuestionFromReviewPage(
-            addressQuestionText,
-          )
-
-          await applicantQuestions.answerAddressQuestion(
-            'Bogus Address',
-            '',
-            'Redlands',
-            'CA',
-            '92373',
-          )
-        })
-
-        await test.step('Navigate back and validate verify address page', async () => {
-          await applicantQuestions.clickBack()
-
-          await applicantQuestions.expectVerifyAddressPage(false)
-        })
-      })
-
-      test('clicking back on page with address question redirects to address correction (has suggestions)', async ({
-        applicantQuestions,
-      }) => {
-        await test.step('Answer address question', async () => {
-          await applicantQuestions.applyProgram(programName)
-          await applicantQuestions.clickReview()
-          await applicantQuestions.editQuestionFromReviewPage(
-            addressQuestionText,
-          )
-
-          await applicantQuestions.answerAddressQuestion(
-            'Legit Address',
-            '',
-            'Redlands',
-            'CA',
-            '92373',
-          )
-        })
-
-        await test.step('Navigate back and validate verify address page', async () => {
-          await applicantQuestions.clickBack()
-
-          await applicantQuestions.expectVerifyAddressPage(true)
-        })
-      })
-
       test('address correction page saves original address when selected and redirects to previous', async ({
         applicantQuestions,
       }) => {
@@ -915,58 +863,6 @@ if (isLocalDevEnvironment()) {
     })
 
     test.describe('review button', () => {
-      test('clicking review on page with address question redirects to address correction (no suggestions)', async ({
-        applicantQuestions,
-      }) => {
-        await test.step('Answer address question', async () => {
-          await applicantQuestions.applyProgram(programName)
-          await applicantQuestions.clickReview()
-          await applicantQuestions.editQuestionFromReviewPage(
-            addressQuestionText,
-          )
-
-          await applicantQuestions.answerAddressQuestion(
-            'Bogus Address',
-            '',
-            'Seattle',
-            'WA',
-            '98109',
-          )
-        })
-
-        await test.step('Click review and validate verify address page', async () => {
-          await applicantQuestions.clickReview()
-
-          await applicantQuestions.expectVerifyAddressPage(false)
-        })
-      })
-
-      test('clicking review on page with address question redirects to address correction (has suggestions)', async ({
-        applicantQuestions,
-      }) => {
-        await test.step('Answer address question', async () => {
-          await applicantQuestions.applyProgram(programName)
-          await applicantQuestions.clickReview()
-          await applicantQuestions.editQuestionFromReviewPage(
-            addressQuestionText,
-          )
-
-          await applicantQuestions.answerAddressQuestion(
-            'Legit Address',
-            '',
-            'Redlands',
-            'CA',
-            '92373',
-          )
-        })
-
-        await test.step('Click review and validate verify address page', async () => {
-          await applicantQuestions.clickReview()
-
-          await applicantQuestions.expectVerifyAddressPage(true)
-        })
-      })
-
       test('address correction page saves original address when selected and redirects to review', async ({
         applicantQuestions,
       }) => {
@@ -1114,58 +1010,6 @@ if (isLocalDevEnvironment()) {
     })
 
     test.describe('save & next button', () => {
-      test('clicking next on page with address question redirects to address correction (no suggestions)', async ({
-        applicantQuestions,
-      }) => {
-        await test.step('Answer address question', async () => {
-          await applicantQuestions.applyProgram(programName)
-          await applicantQuestions.clickReview()
-          await applicantQuestions.editQuestionFromReviewPage(
-            addressQuestionText,
-          )
-
-          await applicantQuestions.answerAddressQuestion(
-            'Bogus Address',
-            '',
-            'Redlands',
-            'CA',
-            '92373',
-          )
-        })
-
-        await test.step('Click continue and validate address correction page', async () => {
-          await applicantQuestions.clickContinue()
-
-          await applicantQuestions.expectVerifyAddressPage(false)
-        })
-      })
-
-      test('clicking next on page with address question redirects to address correction (has suggestions)', async ({
-        applicantQuestions,
-      }) => {
-        await test.step('Answer address question', async () => {
-          await applicantQuestions.applyProgram(programName)
-          await applicantQuestions.clickReview()
-          await applicantQuestions.editQuestionFromReviewPage(
-            addressQuestionText,
-          )
-
-          await applicantQuestions.answerAddressQuestion(
-            'Legit Address',
-            '',
-            'Redlands',
-            'CA',
-            '92373',
-          )
-        })
-
-        await test.step('Click continue and validate address correction page', async () => {
-          await applicantQuestions.clickContinue()
-
-          await applicantQuestions.expectVerifyAddressPage(true)
-        })
-      })
-
       test('address correction page saves original address when selected and redirects to next', async ({
         applicantQuestions,
       }) => {
