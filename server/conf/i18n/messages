@@ -1187,7 +1187,9 @@ adminQuestionsList.createQuestion=Create new question
 # Label and placeholder of the field that filters the list of questions.
 adminQuestionsList.search=Search questions
 # Label of the selector that changes the order of the questions.
-adminQuestionsList.sortBy=Sort by:
+adminQuestionsList.sortBy=Sort by
+# Button next to the field that filters the list of questions.
+adminQuestionsList.searchButton=Search
 # Heading above the universal questions, which are standardized questions recommended for all programs.
 adminQuestionsList.universal.heading=Universal questions
 # Advice shown above the list of universal questions.
@@ -1361,8 +1363,8 @@ adminQuestionForm.option.delete=delete
 adminQuestionForm.option.moveDown=move down
 # Button that adds an answer option to the question.
 adminQuestionForm.option.add=Add answer option
-# Label of the setting that rejects post office box addresses.
-adminQuestionForm.address.disallowPoBox=Disallow post office boxes
+# Question for the Yes/No setting that controls whether applicants can enter post office box addresses.
+adminQuestionForm.address.allowPoBox=Allow post office boxes?
 # Label of the field for the fewest options applicants must select.
 adminQuestionForm.checkbox.minChoices=Minimum number of choices required
 # Label of the field for the most options applicants can select.

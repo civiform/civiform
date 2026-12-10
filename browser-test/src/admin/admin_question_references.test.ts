@@ -19,7 +19,6 @@ test.describe('view program references from question view', () => {
     await adminQuestions.expectQuestionProgramReferencesText({
       questionName,
       expectedProgramReferencesText: 'Used in 0 programs',
-      version: 'draft',
     })
   })
 
@@ -70,7 +69,6 @@ test.describe('view program references from question view', () => {
       await adminQuestions.expectQuestionProgramReferencesText({
         questionName,
         expectedProgramReferencesText: 'Added to 2 programs in use.',
-        version: 'draft',
       })
 
       await adminPrograms.publishAllDrafts()
@@ -107,7 +105,6 @@ test.describe('view program references from question view', () => {
         questionName,
         expectedProgramReferencesText:
           'Used in 1 program.\n\nAdded to 1 program in use.\n\nRemoved from 1 program.',
-        version: 'active',
       })
 
       await adminQuestions.expectProgramReferencesModalContains({
@@ -169,7 +166,6 @@ test.describe('view program references from question view', () => {
         questionName,
         expectedProgramReferencesText:
           'Added to 1 program in use.\n\nAdded to 1 disabled program.',
-        version: 'draft',
       })
     })
   })
