@@ -38,50 +38,62 @@ card = @views.admin.programs.ProgramIndexPageViewModel$ProgramCard@builder() \
 <svg th:fragment="iconNoiseControlOff(classes)" th:text="|iconNoiseControlOff(${classes})|"></svg>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="cf-admin-program-card grid-row padding-left-3 bg-white border-1px border-base-lighter radius-md shadow-1">
-  <div class="grid-col-12 desktop:grid-col-3 padding-y-3 padding-right-2 spacing-1">
-    <div class="cf-program-title font-sans-lg text-bold">Utility Discount</div>
-    <div class="cf-program-description text-base-dark">
-      <span>Help with utilities</span>
+<div class="cf-admin-program-card bg-white border-1px border-base-lighter radius-md">
+  <div class="padding-2">
+    <div class="grid-row grid-gap-2">
+    <div class="grid-col-12 tablet:grid-col-auto display-flex flex-justify-center margin-bottom-2 tablet:margin-bottom-0">
+      <div class="width-15">
+        <img
+        src="https://images.example.com/a.png"
+        alt="Program image"
+        class="add-aspect-16x9 width-full radius-md"
+      />
+      </div>
     </div>
-    <div class="display-flex flex-align-center text-bold">
-      <svg>iconLabel(usa-icon margin-right-05)</svg>
-      <span>External program</span>
+    <div class="grid-col-12 tablet:grid-col-fill">
+      <div class="cf-program-title font-sans-sm text-bold line-height-sans-3 margin-bottom-05">Utility Discount</div>
+      <div class="cf-program-description font-sans-3xs line-height-sans-6">
+        <span>Help with utilities</span>
+      </div>
     </div>
-    <div>
-      <span class="text-bold">Visibility state: </span><span>Public</span>
+    <div class="grid-col-12 tablet:grid-col-4 font-sans-3xs line-height-sans-6 margin-top-2 tablet:margin-top-0">
+      <div class="display-flex flex-align-center text-bold margin-bottom-1">
+        <svg>iconLabel(usa-icon margin-right-1)</svg>
+        <span>External program</span>
+      </div>
+      <div>
+        <span class="text-bold">Visibility state: </span><span>Public</span>
+      </div>
+      <div>
+        <span class="text-bold">Categories:  </span><span>None</span>
+      </div>
     </div>
-    <div>
-      <span class="text-bold">Categories:  </span><span>None</span>
     </div>
   </div>
-  <div class="grid-col-12 desktop:grid-col-fill">
-    <div data-lifecycle-stage="active" class="display-flex flex-align-center padding-y-3 padding-right-3 hover:bg-base-lightest">
-      <div class="width-8 flex-auto">
-        <img
-          src="https://images.example.com/a.png"
-          alt="Program image"
-          class="add-aspect-16x9 width-full"
-        />
-      </div>
-      <span class="cf-lifecycle-pill margin-left-2 cf-lifecycle-pill--active">
-        <svg>iconNoiseControlOff(usa-icon)</svg><span>Active</span>
+  <div data-lifecycle-stage="active" class="padding-2 bg-gray-2 border-top-1px border-base-lighter font-sans-3xs line-height-sans-6 radius-bottom-md">
+    <div class="grid-row grid-gap-2">
+    <div class="grid-col-12 tablet:grid-col-auto tablet:flex-align-self-center">
+      <div class="width-15 display-flex tablet:flex-justify-center">
+      <span class="display-inline-flex flex-align-center flex-none padding-x-1 radius-sm font-sans-2xs line-height-sans-3 text-ink bg-green-warm-10">
+        <svg>iconNoiseControlOff(usa-icon margin-right-05 text-success)</svg><span>Active</span>
       </span>
-      <div class="flex-1 margin-left-2 spacing-05">
-        <div>
-          <span>Published on </span><span class="cf-bt-date text-bold display-none desktop:display-inline">2024/01/01 at 9:00 AM PST</span><span class="cf-bt-date text-bold desktop:display-none">2024/01/01</span>
-        </div>
-        <div>
-          <span class="text-bold">0</span><span> screens, </span><span class="text-bold">0</span><span> questions</span>
-        </div>
-        <div class="display-flex flex-align-center">
-          Translation incomplete
-          <svg>iconClose(usa-icon margin-left-05)</svg>
-        </div>
       </div>
-      <div class="display-flex flex-align-center flex-auto">
-        <div class="width-7"></div>
+    </div>
+    <div class="grid-col-12 tablet:grid-col-4 margin-top-1 tablet:margin-top-0">
+      <span>Published on </span><span class="cf-bt-date text-bold tablet:display-none desktop:display-inline">2024/01/01 at 9:00 AM PST</span><span class="cf-bt-date text-bold display-none tablet:display-inline desktop:display-none">2024/01/01</span>
+    </div>
+    <div class="grid-col-12 tablet:grid-col-fill margin-top-1 tablet:margin-top-0">
+      <div>
+        <span class="text-bold">0</span><span> screens, </span><span class="text-bold">0</span><span> questions</span>
       </div>
+      <div class="display-flex flex-align-center">
+        Translation incomplete
+        <svg>iconClose(usa-icon margin-left-05)</svg>
+      </div>
+    </div>
+    <div class="grid-col-12 tablet:grid-col-auto tablet:flex-align-self-center display-flex flex-align-center margin-top-1 tablet:margin-top-0">
+      <div class="margin-left-auto padding-left-2"><div class="width-5"></div></div>
+    </div>
     </div>
   </div>
 </div>

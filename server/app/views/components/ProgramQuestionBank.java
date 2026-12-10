@@ -316,7 +316,7 @@ public final class ProgramQuestionBank {
     DivTag questionDiv =
         div()
             .withId("add-question-" + definition.getId())
-            .withClasses(ReferenceClasses.QUESTION_BANK_ELEMENT, "border-b", "border-gray-300")
+            .withClasses(ReferenceClasses.QUESTION_BANK_ELEMENT, "border-b", "border-base-lighter")
             .condWith(definition.isUniversal(), ViewUtils.makeUniversalBadge(definition, "mt-3"))
             .withData(QuestionSortOption.ADMIN_NAME.getDataAttribute(), definition.getName())
             .withData(

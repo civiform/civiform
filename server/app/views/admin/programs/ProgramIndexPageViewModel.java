@@ -13,6 +13,7 @@ public final class ProgramIndexPageViewModel implements BaseViewModel {
 
   // Page heading, always "Program dashboard".
   private final String title;
+  // Page intro shown below the heading.
   private final String explanation;
 
   // Flash toasts (success and/or error), rendered as hidden cf-toast-data divs.
@@ -71,6 +72,14 @@ public final class ProgramIndexPageViewModel implements BaseViewModel {
     // Null when the program has no draft/active version.
     private final ProgramRow draftRow;
     private final ProgramRow activeRow;
+
+    /**
+     * The row whose image the card shows: the draft row when there is one, otherwise the active
+     * row.
+     */
+    public ProgramRow getImageRow() {
+      return draftRow != null ? draftRow : activeRow;
+    }
   }
 
   /** One "draft" or "active" row within a program card. */
@@ -142,7 +151,7 @@ public final class ProgramIndexPageViewModel implements BaseViewModel {
     private final Type type;
     private final String id;
     private final String title;
-    // USWDS max-width utility: "maxw-tablet-lg" (default) or "maxw-mobile-lg" (publish a
+    // USWDS max-width utility: "maxw-tablet-lg" (default) or "maxw-tablet" (publish a
     // single program).
     private final String widthClass;
 
