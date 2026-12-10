@@ -27,3 +27,48 @@ This contains customizations for the ".usa-header"
     }
   }
 }
+
+// Admin header (TransitionalAdminCommonHeader.html). Below the desktop
+// breakpoint USWDS collapses the nav into a slide-out drawer opened by the
+// menu button. At desktop and wider the nav renders as a single full width
+// row next to the logo.
+.usa-header.cf-admin-header {
+  .usa-nav-container {
+    @include u-maxw('none');
+    @include u-padding-x(2);
+  }
+
+  // Lay out the settings link like the other drawer links on mobile
+  .usa-nav__primary
+    > .usa-nav__primary-item
+    > a.cf-admin-heading-nav-item-settings-icon {
+    @include u-display('flex');
+    @include u-flex('align-center');
+    gap: units(1);
+  }
+
+  @include at-media('desktop') {
+    .usa-nav-container {
+      @include u-flex('align-center');
+    }
+
+    // Overrides the width set on .usa-header--basic .usa-navbar
+    .usa-navbar {
+      @include u-display('flex');
+      @include u-flex('align-center');
+      flex-shrink: 0;
+      width: auto;
+    }
+
+    // Overrides the padding set on .usa-header--basic .usa-nav
+    .usa-nav {
+      @include u-padding(0);
+    }
+
+    // Grow to fill the row so the settings and logout items can push right
+    .usa-nav__primary {
+      @include u-flex('align-center', 'fill');
+      @include u-padding-y(1.5);
+    }
+  }
+}

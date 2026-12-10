@@ -16,12 +16,35 @@ test.describe('Managing system-wide settings', () => {
     await expect(page.locator('h2#branding')).toBeInViewport()
   })
 
-  test('Header wraps at narrow width', async ({page, adminSettings}) => {
+  test('Header collapses into a menu at narrow width', async ({
+    page,
+    adminSettings,
+  }) => {
     await page.setViewportSize({width: 768, height: 720})
     await adminSettings.gotoAdminSettings()
 
     const navBar = page.getByRole('navigation', {name: 'Primary navigation'})
-    await validateScreenshot(navBar, 'admin-settings-header-narrow')
+    const menuButton = page.getByRole('button', {name: 'Menu'})
+
+    await test.step('Nav is hidden behind the menu button', async () => {
+      await expect(navBar).toBeHidden()
+      await expect(menuButton).toBeVisible()
+      await validateScreenshot(
+        page.locator('header.cf-admin-header'),
+        'admin-settings-header-narrow',
+      )
+    })
+
+    await test.step('Menu button opens the nav drawer', async () => {
+      await menuButton.click()
+      await expect(navBar).toBeVisible()
+      await validateScreenshot(page, 'admin-settings-header-narrow-menu-open')
+    })
+
+    await test.step('Close button hides the nav drawer', async () => {
+      await navBar.getByRole('button', {name: 'Close navigation menu'}).click()
+      await expect(navBar).toBeHidden()
+    })
   })
 
   test('Updates settings on save', async ({adminSettings}) => {

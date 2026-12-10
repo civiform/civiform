@@ -8,6 +8,7 @@ See https://designsystem.digital.gov/documentation/settings/ and
 https://designsystem.digital.gov/utilities/.
 */
 
+// prettier-ignore
 @use 'uswds-core' with (
   /* When the Webpack sass-loader compiles Sass into CSS, it doesn't update the
   font and image urls to be relative to the Sass entrypoint. For us, that's
@@ -44,11 +45,6 @@ https://designsystem.digital.gov/utilities/.
       // desktop-lg is not default
       'desktop-lg': true
     ),
-
-  // Disables mobile menu entirely as the admin area is not mobile friendly and
-  // we don't want it to be collapsing into a vertical menu. Making the min width mobile
-  // is the key setting for this as it defaults to desktop width size.
-  $theme-header-min-width: 'mobile',
 
   // Backwards compatibility setting to maintain right aligned icon
   $theme-accordion-icon-position: 'end'

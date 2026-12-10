@@ -334,17 +334,23 @@ button.usa-button.usa-button--unstyled.htmx-request {
   }
 }
 
-// Removing padding around the admin header nav items
+// Removing padding around the admin header nav items. Only applies at the
+// desktop breakpoint so the items keep their touch target size in the mobile
+// nav drawer.
 .usa-nav__primary > .usa-nav__primary-item > a.cf-admin-heading-nav-item,
 .usa-nav__primary > .usa-nav__primary-item > button.cf-admin-heading-nav-item {
-  padding: 0 1rem;
+  @include at-media('desktop') {
+    padding: 0 1rem;
+  }
 }
 
 // Removing padding around the admin header nav items settings icon
 .usa-nav__primary
   > .usa-nav__primary-item
   > a.cf-admin-heading-nav-item-settings-icon {
-  padding: 0;
+  @include at-media('desktop') {
+    padding: 0;
+  }
 }
 
 // This keeps the main content visible at reasonable smaller widths so
