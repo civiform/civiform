@@ -76,22 +76,6 @@ html {
   font-weight: font-weight('bold');
 }
 
-// -- start
-// Backwards compatible step for migrating tailwind to keep some SVGs correctly
-// sized. This is shared in admin and applicant sides so until we rewrite SVG
-// support or migrate the admin we'll use the same settings from tailwind.
-svg {
-  &.w-auto {
-    width: auto;
-  }
-
-  &.h-5 {
-    height: 1.25rem;
-  }
-}
-
-// -- end
-
 /* Override margin values to support RTL languages. */
 .usa-identifier__logos {
   margin-right: 0;
@@ -134,8 +118,7 @@ it is around the label */
   height: 85%;
 }
 
-// Checkboxes in the checkbox and map question types in the applicant form
-.cf-checkbox-question-input,
+// Checkboxes in the map question type in the applicant form
 .cf-location-checkbox-input {
   @include u-height('full');
   @include u-width('full');
@@ -146,14 +129,6 @@ it is around the label */
 .cf-location-checkbox-input[aria-disabled='true'] + label {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-/*
- * Make the file input element for program image upload fill the area it's given.
- * (This overrides the default USWDS style of a max-width of 30rem.)
- */
-#program-image-upload-file-input .usa-file-input {
-  max-width: none;
 }
 
 .cf-question-error-message {
@@ -190,26 +165,15 @@ it is around the label */
 }
 
 /*
- * Add padding to the left of the group question when there is an error
- * to make room for the error border.
+ * Keep content off the error border:
+ * - Group questions put the error class on the cf-question-* container.
+ * - Question-level errors put both classes on the outer container.
+ * - Field-level errors on compound questions (name, address) put the error
+ *   border on the inner field, which does not also have
+ *   cf-applicant-question-field.
  */
-[class^='cf-question'].cf-question-field-with-error {
-  @include u-padding-left('105');
-}
-
-/*
- * Question-level errors put both classes on the outer container. Match the
- * group-question padding above so the border does not sit against the content.
- */
-.cf-applicant-question-field.cf-question-field-with-error {
-  @include u-padding-left('105');
-}
-
-/*
- * Field-level errors on compound questions (name, address) put the error
- * border on the inner field, which does not also have
- * cf-applicant-question-field. Keep that field's content off the border.
- */
+[class^='cf-question'].cf-question-field-with-error,
+.cf-applicant-question-field.cf-question-field-with-error,
 .cf-applicant-question-field .cf-question-field-with-error {
   @include u-padding-left('105');
 }
@@ -237,11 +201,6 @@ it is around the label */
   margin-top: 0;
 }
 
-.cf-no-margin-padding {
-  margin: 0px;
-  padding: 0px;
-}
-
 .cf-enumerator-field {
   @include u-padding-y('105');
 }
@@ -254,14 +213,6 @@ it is around the label */
 // below the Remove link rather than applying the general last-child padding reset above.
 .cf-initial-question-entities .cf-enumerator-field:last-child {
   @include u-padding-bottom(3);
-}
-
-.page-spacing {
-  @include u-height(4);
-}
-
-.content {
-  @include u-margin-y('105');
 }
 
 // When a section follows breadcrumbs it'll add a larger top margin than what
@@ -292,63 +243,6 @@ ol.usa-list {
   list-style-type: decimal;
 }
 
-.content-spacing {
-  @include u-height('105');
-}
-
-// Between sections
-.section-external {
-  @include u-margin-top(4);
-}
-
-// Between elements within a section
-.section-internal {
-  @include u-margin-top(3);
-}
-
-.section {
-  @include u-margin-y(3);
-}
-
-.section-spacing {
-  @include u-height(3);
-}
-
-.section-bottom {
-  @include u-margin-bottom(3);
-}
-
-.double-section-bottom {
-  @include u-margin-bottom(6);
-}
-
-// For the applicant home page container. The bottom spacing is provided by the cards.
-.padding-section-large-three-sides {
-  @include u-padding-top(4);
-  @include u-padding-x(4);
-}
-
-.container {
-  display: flex;
-  justify-content: space-between;
-}
-
-.text-medium-spacing {
-  @include u-height(1);
-}
-
-.text-medium-margin-top {
-  @include u-margin-top(1);
-}
-
-.zero-margin {
-  margin: 0;
-}
-
-.cf-zero-top-margin {
-  margin-top: 0;
-}
-
 .usa-form .usa-button.zero-top-margin {
   margin-top: 0;
 }
@@ -370,23 +264,7 @@ ol.usa-list {
   @include u-line-height('sans', $theme-heading-line-height);
 }
 
-.block-summary {
-  @include u-margin-top(4);
-  @include u-padding-y(2);
-}
-
-.block-summary-header {
-  align-items: flex-start; // Align items to the top
-  display: flex;
-  justify-content: space-between;
-}
-
-.summary-edit-button {
-  margin-right: 0;
-  margin-top: 0;
-}
-
-// Resolve conflict between zero-margin and usa-prose>ol by directly specifying ID
+// Resolve conflict between margin-0 and usa-prose>ol by directly specifying ID
 #summary-multiline-list {
   margin: 0;
   text-align: right;
@@ -400,15 +278,6 @@ ol.usa-list {
   text-align: right;
   text-overflow: ellipsis;
   word-break: break-word;
-}
-
-.summary-download-file-link {
-  text-decoration-line: underline;
-}
-
-.summary-button-section {
-  @include u-margin-top(3);
-  margin-bottom: 0;
 }
 
 // Styles for desktop
@@ -448,11 +317,6 @@ ol.usa-list {
 
 // Styles for mobile
 @media (max-width: 47.9em) {
-  // Use a single column on mobile
-  .grid-container {
-    grid-template-columns: 1fr;
-  }
-
   .mobile-truncate-3 {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -486,10 +350,6 @@ h1.usa-step-indicator__heading {
 
 .usa-footer__primary-content .usa-footer__primary-link {
   text-decoration: underline;
-}
-
-.expanding-div {
-  flex-grow: 1;
 }
 
 .cf-block-form {
@@ -551,58 +411,6 @@ main {
   row-gap: 0.5rem;
 }
 
-.flex-parent {
-  display: flex;
-}
-
-.flex-fill {
-  flex-grow: 1;
-}
-
-.success-state {
-  border-radius: 2px;
-  background: var(--State-tokens-success-success-lighter, #ecf3ec);
-  @include u-padding-y(0.5);
-  @include u-padding-x(1);
-  align-items: center;
-  gap: units(1);
-}
-
-.failed-state {
-  border-radius: 2px;
-  background: var(--theme-color-error-lighter, #f4e3db);
-  @include u-padding-y(0.5);
-  @include u-padding-x(1);
-  align-items: center;
-  gap: units(1);
-}
-
-.cf-eligible-tag {
-  @include u-font('sans', 'xs');
-}
-
-.auto-width {
-  width: auto;
-}
-
-.ti-banner-internal {
-  display: inline;
-}
-
-.cf-program-card-tag {
-  @include u-padding-x(1);
-  @include u-padding-y(0.5);
-  @include u-radius('sm');
-}
-
-.tag-in-progress {
-  @include u-bg('warning-lighter');
-}
-
-.tag-submitted {
-  background: var(--State-tokens-info-info-light, #99deea);
-}
-
 .cf-wrap-anywhere {
   overflow-wrap: anywhere;
 }
@@ -624,10 +432,8 @@ main {
     color: color('white');
     display: block;
     line-height: line-height($theme-navigation-font-family, 3);
-    padding: 0;
     padding: units(1);
     text-decoration: none;
-    display: block;
     width: 100%;
   }
 }
@@ -904,34 +710,24 @@ main {
   }
 }
 
-/* Legacy: When a file is being uploaded... */
-.cf-file-uploading {
-  /* Legacy: Show the file uploading tag */
-  .cf-file-uploading-tag {
-    display: inline-block;
-  }
-
-  /* Legacy: Apply disabled styling to any interactive elements */
-  .cf-disable-when-uploading {
-    @include u-bg('white');
-    @include u-text('base-light');
-    @include u-border('base-light');
-    @include u-border('1px');
-    pointer-events: none;
-    cursor: default;
-  }
+/* Legacy: Show the file uploading tag while a file is being uploaded */
+.cf-file-uploading .cf-file-uploading-tag {
+  display: inline-block;
 }
 
-/* Applicant File Upload Improvements: disable nav and file actions while any upload is in flight */
-.cf-file-upload-in-progress {
-  .cf-disable-when-uploading {
-    @include u-bg('white');
-    @include u-text('base-light');
-    @include u-border('base-light');
-    @include u-border('1px');
-    pointer-events: none;
-    cursor: default;
-  }
+/*
+ * Disable interactive elements while a file is uploading. cf-file-uploading is
+ * the legacy flow; cf-file-upload-in-progress is set by Applicant File Upload
+ * Improvements while any upload is in flight.
+ */
+.cf-file-uploading .cf-disable-when-uploading,
+.cf-file-upload-in-progress .cf-disable-when-uploading {
+  @include u-bg('white');
+  @include u-text('base-light');
+  @include u-border('base-light');
+  @include u-border('1px');
+  pointer-events: none;
+  cursor: default;
 }
 
 // Toast notification styles
