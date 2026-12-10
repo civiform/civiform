@@ -107,7 +107,7 @@ lazy val root = (project in file("."))
       "com.azure" % "azure-storage-blob" % "12.37.2",
 
       // Graph API
-      "com.microsoft.graph" % "microsoft-graph" % "6.74.0",
+      "com.microsoft.graph" % "microsoft-graph" % "6.75.0",
 
       // Database and database testing libraries
       "org.postgresql" % "postgresql" % "42.7.15",
