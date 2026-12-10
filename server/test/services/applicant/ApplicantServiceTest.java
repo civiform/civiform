@@ -2987,6 +2987,27 @@ public final class ApplicantServiceTest extends ResetPostgres {
   }
 
   @Test
+  public void submitApplication_missingProgram_failsWithProgramNotFoundException() {
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    applicant.setAccount(resourceCreator.insertAccount());
+    applicant.save();
+
+    assertThatExceptionOfType(CompletionException.class)
+        .isThrownBy(
+            () ->
+                subject
+                    .submitApplication(
+                        applicant.id,
+                        999999L,
+                        trustedIntermediaryProfile,
+                        fakeRequest(),
+                        /* answerOptionScoringEnabled= */ false)
+                    .toCompletableFuture()
+                    .join())
+        .withCauseInstanceOf(ProgramNotFoundException.class);
+  }
+
+  @Test
   public void submitApplication_failsWithApplicationNotEligibleException() {
     createProgramWithEligibility(questionDefinition);
     ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();

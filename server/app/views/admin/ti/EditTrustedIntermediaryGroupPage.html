@@ -24,7 +24,7 @@
       <svg
         th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
       ></svg>
-      <span>Back to all intermediaries</span>
+      <span th:text="#{adminTiGroupMembers.back}"></span>
     </a>
   </div>
   <h1 class="margin-bottom-2" th:text="${model.groupName}"></h1>
@@ -41,9 +41,11 @@
              value attribute. This value is user submitted text sent back
              through the flash after a failed add. */-->
       <div class="usa-form-group">
-        <label class="usa-label" for="group-name-input"
-          >Member email address</label
-        >
+        <label
+          class="usa-label"
+          for="group-name-input"
+          th:text="#{adminTiGroupMembers.emailAddress}"
+        ></label>
         <input
           type="email"
           id="group-name-input"
@@ -58,16 +60,24 @@
         th:value="${templateGlobals.csrfToken()}"
         name="csrfToken"
       />
-      <button type="submit" class="usa-button margin-top-3">Add</button>
+      <button
+        type="submit"
+        class="usa-button margin-top-3"
+        th:text="#{adminTiGroupMembers.add}"
+      ></button>
     </form>
   </div>
 
   <table class="usa-table usa-table--striped width-full">
     <thead>
       <tr>
-        <th scope="col">Members</th>
-        <th scope="col">Status</th>
-        <th scope="col" class="text-right">Actions</th>
+        <th scope="col" th:text="#{adminTiGroupMembers.members}"></th>
+        <th scope="col" th:text="#{adminTiGroupMembers.status}"></th>
+        <th
+          scope="col"
+          class="text-right"
+          th:text="#{adminTiGroupMembers.actions}"
+        ></th>
       </tr>
     </thead>
     <tbody>
@@ -82,7 +92,7 @@
         <td>
           <div
             class="text-semibold"
-            th:text="${member.signedIn} ? 'OK' : 'Not yet signed in.'"
+            th:text="${member.signedIn} ? #{adminTiGroupMembers.signedIn} : #{adminTiGroupMembers.notSignedIn}"
           ></div>
         </td>
         <td>
@@ -105,7 +115,7 @@
                 <svg
                   th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-05')}"
                 ></svg>
-                <span>Delete</span>
+                <span th:text="#{adminTiGroupMembers.delete}"></span>
               </button>
             </form>
           </div>

@@ -28,16 +28,14 @@
           class="cf-multi-option-question-option cf-multi-option-value"
           value="APPLICATION_DATE"
           th:selected="${value == 'APPLICATION_DATE'}"
-        >
-          Current date of application
-        </option>
+          th:text="#{adminQuestionForm.date.applicationDate}"
+        ></option>
         <option
           class="cf-multi-option-question-option cf-multi-option-value"
           value="CUSTOM"
           th:selected="${value == 'CUSTOM'}"
-        >
-          Custom date
-        </option>
+          th:text="#{adminQuestionForm.date.custom}"
+        ></option>
       </optgroup>
     </select>
     <div th:id="|${id}-errors|" class="usa-error-message display-none"></div>

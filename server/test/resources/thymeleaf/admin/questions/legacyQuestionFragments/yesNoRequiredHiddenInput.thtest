@@ -1,5 +1,9 @@
 %NAME yesNo - new question shows the label; required option posts via hidden input
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminQuestionForm.yesNo.selectOptions=Select answer options
+adminQuestionForm.yesNo.adminId=Admin ID:
+adminQuestionForm.yesNo.optionText=Option text:
 # New question: label shown, default options all checked. Required "yes"
 # is locked (disabled) — and a disabled checkbox doesn't post, so a hidden
 # input submits its value instead. Optional "maybe" gets neither.

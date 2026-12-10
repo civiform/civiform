@@ -29,7 +29,7 @@
   <div class="flex-fill spacing-2">
     <div class="cf-multi-option-admin-input usa-form-group">
       <label th:for="${adminNameFieldId}" class="usa-label"
-        >Admin ID<span
+        >[[#{adminQuestionForm.option.adminId}]]<span
           th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
         ></span
       ></label>
@@ -54,7 +54,7 @@
     </div>
     <div class="cf-multi-option-input usa-form-group">
       <label th:for="${optionTextFieldId}" class="usa-label"
-        >Option Text<span
+        >[[#{adminQuestionForm.option.text}]]<span
           th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
         ></span
       ></label>
@@ -75,14 +75,18 @@
         ></div>
       </div>
       <span
-        th:replace="~{admin/shared/LegacyFieldWithLabel/MarkdownIndicator :: markdownIndicator('Some markdown is supported, ')}"
+        th:replace="~{admin/shared/LegacyFieldWithLabel/MarkdownIndicator :: markdownIndicator(|#{adminQuestionForm.option.markdown} |)}"
       ></span>
     </div>
     <div
       th:if="${showScores}"
       class="cf-multi-option-score-input usa-form-group"
     >
-      <label th:for="${scoreFieldId}" class="usa-label">Score</label>
+      <label
+        th:for="${scoreFieldId}"
+        class="usa-label"
+        th:text="#{adminQuestionForm.option.score}"
+      ></label>
       <div class="display-flex flex-column">
         <input
           type="number"
@@ -105,7 +109,7 @@
     <button
       type="button"
       class="usa-button usa-button--unstyled width-auto padding-05 multi-option-question-field-move-up-button"
-      aria-label="move up"
+      th:aria-label="#{adminQuestionForm.option.moveUp}"
     >
       <svg
         th:replace="~{admin/shared/LegacySvgFragments :: iconKeyboardArrowUp('usa-icon usa-icon--size-3')}"
@@ -114,7 +118,7 @@
     <button
       type="button"
       class="usa-button usa-button--unstyled width-auto padding-05 multi-option-question-field-remove-button"
-      aria-label="delete"
+      th:aria-label="#{adminQuestionForm.option.delete}"
     >
       <svg
         th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon usa-icon--size-3')}"
@@ -123,7 +127,7 @@
     <button
       type="button"
       class="usa-button usa-button--unstyled width-auto padding-05 multi-option-question-field-move-down-button"
-      aria-label="move down"
+      th:aria-label="#{adminQuestionForm.option.moveDown}"
     >
       <svg
         th:replace="~{admin/shared/LegacySvgFragments :: iconKeyboardArrowDown('usa-icon usa-icon--size-3')}"

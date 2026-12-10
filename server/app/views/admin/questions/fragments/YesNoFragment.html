@@ -9,7 +9,7 @@
 <th:block th:fragment="build(yesNoConfig)" xmlns:th="http://www.thymeleaf.org">
   <div th:if="${yesNoConfig.showLabel()}">
     <label data-testId="yes-no-options-label" class="usa-label margin-top-0"
-      >Select answer options<span
+      >[[#{adminQuestionForm.yesNo.selectOptions}]]<span
         th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
       ></span
     ></label>
@@ -49,10 +49,12 @@
         class="usa-checkbox__label"
       >
         <span class="display-block"
-          ><strong>Admin ID: </strong>[[${row.adminName()}]]</span
+          ><strong th:text="|#{adminQuestionForm.yesNo.adminId} |"></strong
+          >[[${row.adminName()}]]</span
         >
         <span class="display-block"
-          ><strong>Option text: </strong>[[${row.optionText()}]]</span
+          ><strong th:text="|#{adminQuestionForm.yesNo.optionText} |"></strong
+          >[[${row.optionText()}]]</span
         >
       </label>
     </div>

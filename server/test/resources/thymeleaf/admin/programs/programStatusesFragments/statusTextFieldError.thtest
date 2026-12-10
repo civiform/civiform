@@ -1,5 +1,7 @@
 %NAME statusTextField - input carrying a validation error
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramStatuses.name=Status name (required)
 %CONTEXT
 errors = @com.google.common.collect.ImmutableList@of("Error: This field is required.")
 # ----------------------------------------------------------------------

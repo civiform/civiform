@@ -1,5 +1,8 @@
 %NAME dateTypeSelect - no value selects the empty placeholder option
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminQuestionForm.date.applicationDate=Current date of application
+adminQuestionForm.date.custom=Custom date
 # ----------------------------------------------------------------------
 %INPUT
 <div th:replace="~{admin/questions/fragments/DateTypeSelect :: dateTypeSelect('min-date-type', 'minDateType', 'Start date', 'Any past date', '')}"></div>
@@ -28,15 +31,11 @@
         <option
           class="cf-multi-option-question-option cf-multi-option-value"
           value="APPLICATION_DATE"
-        >
-          Current date of application
-        </option>
+        >Current date of application</option>
         <option
           class="cf-multi-option-question-option cf-multi-option-value"
           value="CUSTOM"
-        >
-          Custom date
-        </option>
+        >Custom date</option>
       </optgroup>
     </select>
     <div id="min-date-type-errors" class="usa-error-message display-none"></div>

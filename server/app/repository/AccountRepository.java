@@ -4,6 +4,7 @@ import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.util.concurrent.CompletableFuture.supplyAsync;
 
+import auth.AccountNonexistentException;
 import auth.CiviFormProfile;
 import auth.oidc.IdTokens;
 import com.google.common.annotations.VisibleForTesting;
@@ -156,14 +157,21 @@ public final class AccountRepository {
    * <p>If no applicant exists, this is probably an account waiting for a trusted intermediary, so
    * we create one.
    */
-  private ApplicantModel getOrCreateApplicant(AccountModel account) {
+  @VisibleForTesting
+  ApplicantModel getOrCreateApplicant(AccountModel account) {
     return transactionManager.executeWithRetry(
         () -> {
+          // Load the account again for each attempt. Its applicants are only loaded once, so a
+          // retry would reuse the list from the attempt that rolled back and miss an applicant a
+          // concurrent request created.
+          AccountModel currentAccount =
+              lookupAccount(account.id)
+                  .orElseThrow(() -> new AccountNonexistentException(String.valueOf(account.id)));
           Optional<ApplicantModel> applicantOpt =
-              account.getApplicants().stream()
+              currentAccount.getApplicants().stream()
                   .min(Comparator.comparing(ApplicantModel::getWhenCreated));
           return applicantOpt.orElseGet(
-              () -> new ApplicantModel().setAccount(account).saveAndReturn());
+              () -> new ApplicantModel().setAccount(currentAccount).saveAndReturn());
         });
   }
 

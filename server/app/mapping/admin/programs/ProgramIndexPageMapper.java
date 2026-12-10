@@ -306,7 +306,6 @@ public final class ProgramIndexPageMapper {
           Action.builder()
               .label("Manage application statuses")
               .iconFragment("iconFlaky")
-              .dropdownStyle(true)
               .redirectUrl(routes.AdminProgramStatusesController.index(program.id()).url())
               .build());
     }
@@ -365,7 +364,6 @@ public final class ProgramIndexPageMapper {
               .id("program-new-version-link-" + program.id())
               .label("Edit")
               .iconFragment("iconEdit")
-              .dropdownStyle(true)
               .postUrl(routes.AdminProgramController.newVersionFrom(program.id()).url())
               .formId("program-new-version-form-" + program.id())
               .build());
@@ -402,7 +400,6 @@ public final class ProgramIndexPageMapper {
             .id("program-translations-link-" + program.id())
             .label("Manage translations")
             .iconFragment("iconLanguage")
-            .dropdownStyle(true)
             .redirectUrl(
                 routes.AdminProgramTranslationsController.redirectToFirstLocale(program.adminName())
                     .url())
@@ -421,7 +418,6 @@ public final class ProgramIndexPageMapper {
             .id("manage-program-admin-link-" + program.id())
             .label("Manage program admins")
             .iconFragment("iconGroup")
-            .dropdownStyle(true)
             .redirectUrl(routes.ProgramAdminManagementController.edit(program.id()).url())
             .build());
   }
@@ -436,7 +432,6 @@ public final class ProgramIndexPageMapper {
         Action.builder()
             .label("Export program")
             .iconFragment("iconDownload")
-            .dropdownStyle(true)
             .redirectUrl(routes.AdminExportController.index(program.id()).url())
             .build());
   }
@@ -477,7 +472,7 @@ public final class ProgramIndexPageMapper {
         .type(ModalModel.Type.DEMOGRAPHICS_CSV)
         .id("download-demographics-csv-modal")
         .title(DEMOGRAPHICS_ACTION_TEXT)
-        .widthClass("lg:w-auto")
+        .widthClass("maxw-tablet-lg")
         .actionUrl(
             routes.AdminApplicationController.downloadDemographics(
                     /* fromDate= */ Optional.empty(), /* untilDate= */ Optional.empty())
@@ -503,7 +498,7 @@ public final class ProgramIndexPageMapper {
         .type(ModalModel.Type.PUBLISH_PROGRAM)
         .id(publishModalId(program))
         .title(title)
-        .widthClass("lg:w-1/3")
+        .widthClass("maxw-mobile-lg")
         .actionUrl(routes.AdminProgramController.publishProgram(program.id()).url())
         .missingUniversalQuestions(
             countMissingUniversalQuestions(program, universalQuestionIds) > 0)
@@ -534,7 +529,7 @@ public final class ProgramIndexPageMapper {
             .type(ModalModel.Type.PUBLISH_ALL)
             .id("publish-all-programs-modal")
             .title("Do you want to publish all draft programs?")
-            .widthClass("lg:w-auto")
+            .widthClass("maxw-tablet-lg")
             .actionUrl(routes.AdminProgramController.publish().url())
             .programsHeading(publishAllHeading(draftPrograms.size(), "program"))
             .draftPrograms(draftPrograms)

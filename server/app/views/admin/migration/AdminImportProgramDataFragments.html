@@ -21,13 +21,13 @@
       th:if="${card.duplicate}"
       class="display-flex flex-align-center padding-x-1 padding-y-05 radius-lg text-white bg-secondary-dark"
     >
-      <span>Duplicate Question</span>
+      <span th:text="#{adminProgramImport.question.duplicate}"></span>
     </div>
     <div
       th:if="${!card.duplicate}"
       class="display-flex flex-align-center padding-x-1 padding-y-05 radius-lg text-white bg-primary"
     >
-      <span>New Question</span>
+      <span th:text="#{adminProgramImport.question.new}"></span>
     </div>
   </div>
   <div class="display-flex flex-align-center padding-x-2 padding-y-1">
@@ -40,14 +40,17 @@
     <div class="flex-fill spacing-05">
       <div data-testid="question-div" th:utext="${card.questionTextHtml}"></div>
       <div class="font-sans-xs" th:utext="${card.helpTextHtml}"></div>
-      <p class="font-sans-xs" th:text="|Admin ID: ${card.adminName}|"></p>
+      <p
+        class="font-sans-xs"
+        th:text="#{adminProgramImport.question.adminId(${card.adminName})}"
+      ></p>
       <ul th:if="${card.options != null}" class="margin-x-2">
         <li th:each="option : ${card.options}">
           <span th:text="${option.text}"></span>
           <span
             th:if="${option.score != null}"
             class="margin-left-05 font-sans-xs text-base"
-            th:text="|(Score: ${option.score})|"
+            th:text="#{adminProgramImport.question.score(${option.score})}"
           ></span>
         </li>
       </ul>
@@ -76,40 +79,20 @@
   name="duplicateQuestionHandling-"
   class="usa-fieldset flex-none margin-left-2 margin-bottom-2"
 >
-  <legend class="usa-legend text-semibold font-sans-xs">
-    How do you want to handle this duplicate question?
-  </legend>
-  <!--/* Both hidden alerts are inlined instead of using the SlimInfoAlert
-       fragment because their text contains apostrophes, which cannot be
-       passed as Thymeleaf fragment string arguments. */-->
-  <div
-    th:if="${dh.enumerator}"
-    hidden
-    class="usa-alert usa-alert--info usa-alert--slim margin-bottom-1 repeated-disabled-warning"
-    aria-live="polite"
-    role="alert"
-  >
-    <div class="usa-alert__body">
-      <p class="usa-alert__text">
-        Duplicate repeated questions of this enumerator will also be set to
-        'Create a new duplicate question.'
-      </p>
-    </div>
-  </div>
-  <div
-    th:if="${dh.repeated}"
-    hidden
-    class="usa-alert usa-alert--info usa-alert--slim margin-bottom-1 repeated-disabled-warning"
-    aria-live="polite"
-    role="alert"
-  >
-    <div class="usa-alert__body">
-      <p class="usa-alert__text">
-        Some options are disabled because the associated enumerator is set to
-        'Create a new duplicate question.'
-      </p>
-    </div>
-  </div>
+  <legend
+    class="usa-legend text-semibold font-sans-xs"
+    th:text="#{adminProgramImport.duplicates.one.heading}"
+  ></legend>
+  <th:block th:if="${dh.enumerator}"
+    ><div
+      th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(#{adminProgramImport.duplicates.one.repeatedAlsoDuplicated}, true, 'margin-bottom-1 repeated-disabled-warning')}"
+    ></div
+  ></th:block>
+  <th:block th:if="${dh.repeated}"
+    ><div
+      th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(#{adminProgramImport.duplicates.one.optionsDisabled}, true, 'margin-bottom-1 repeated-disabled-warning')}"
+    ></div
+  ></th:block>
   <!--/* The USE_EXISTING and OVERWRITE_EXISTING labels contain the "existing
        question" link, so they inline the radio option markup instead of
        calling the importRadioOption fragment. */-->
@@ -126,19 +109,18 @@
       th:for="${fieldId}"
       class="usa-radio__label display-inline-block width-full height-full font-sans-xs"
       ><span
-        >Use the
+        >[[#{adminProgramImport.duplicates.one.useExisting.beforeLink}]]
         <a
           th:href="${dh.existingQuestionUrl}"
           target="_blank"
           rel="noopener noreferrer"
           class="usa-link usa-link--external"
-          >existing question</a
-        ></span
-      ></label
-    >
+          th:text="#{adminProgramImport.duplicates.one.linkText}"
+        ></a></span
+    ></label>
   </div>
   <div
-    th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption(|duplicateQuestionHandling-${dh.adminName}|, 'CREATE_DUPLICATE', 'Create a new duplicate question', false)}"
+    th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption(|duplicateQuestionHandling-${dh.adminName}|, 'CREATE_DUPLICATE', #{adminProgramImport.duplicates.one.createDuplicate}, false)}"
   ></div>
   <div th:with="fieldId=${model.randomFieldId()}">
     <input
@@ -152,16 +134,15 @@
       th:for="${fieldId}"
       class="usa-radio__label display-inline-block width-full height-full font-sans-xs"
       ><span
-        >Overwrite all instances of the
+        >[[#{adminProgramImport.duplicates.one.overwrite.beforeLink}]]
         <a
           th:href="${dh.existingQuestionUrl}"
           target="_blank"
           rel="noopener noreferrer"
           class="usa-link usa-link--external"
-          >existing question</a
-        ></span
-      ></label
-    >
+          th:text="#{adminProgramImport.duplicates.one.linkText}"
+        ></a></span
+    ></label>
   </div>
 </fieldset>
 

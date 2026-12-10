@@ -24,7 +24,7 @@
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconEmail('usa-icon margin-right-1', null)}"
         ></svg>
-        <span>Applicant notification email added</span>
+        <span th:text="#{adminProgramStatuses.emailAdded}"></span>
       </p>
     </div>
     <div class="tablet:grid-col-3 font-sans-xs">
@@ -35,7 +35,7 @@
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconCheck('usa-icon margin-right-1')}"
         ></svg>
-        <span>Default status</span>
+        <span th:text="#{adminProgramStatuses.defaultStatus}"></span>
       </p>
     </div>
     <div class="tablet:grid-col-3 display-flex flex-justify-end">
@@ -47,7 +47,7 @@
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-05')}"
         ></svg
-        ><span>Delete</span>
+        ><span th:text="#{adminProgramStatuses.delete}"></span>
       </button>
       <button
         th:id="|${item.editModal.id}-button|"
@@ -57,7 +57,7 @@
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconEdit('usa-icon margin-right-05')}"
         ></svg
-        ><span>Edit</span>
+        ><span th:text="#{adminProgramStatuses.edit}"></span>
       </button>
     </div>
   </div>
@@ -90,7 +90,7 @@
   >
     <div
       class="font-sans-lg text-base-dark"
-      th:text="${modal.creation} ? 'Create a new status' : 'Edit this status'"
+      th:text="${modal.creation} ? #{adminProgramStatuses.create} : #{adminProgramStatuses.edit.heading}"
     ></div>
   </div>
   <div class="padding-x-3 padding-bottom-3">
@@ -98,7 +98,7 @@
       method="POST"
       th:action="${actionUrl}"
       class="cf-status-change-form spacing-3"
-      th:attr="data-dontshow=${modal.defaultStatus} ? 'true' : 'false', data-messagepart=${currentDefaultStatusText != null} ? |from ${currentDefaultStatusText} to | : 'to '"
+      th:attr="data-dontshow=${modal.defaultStatus} ? 'true' : 'false', data-messagepart=${currentDefaultStatusText != null} ? |#{adminProgramStatuses.defaultChange.from(${currentDefaultStatusText})} | : |#{adminProgramStatuses.defaultChange.to} |"
     >
       <div
         th:unless="${modal.globalErrors.isEmpty()}"
@@ -125,7 +125,7 @@
         <div class="usa-alert__body">
           <p
             class="usa-alert__text"
-            th:text="'Please be aware that clearing the email body will also clear any associated translations'"
+            th:text="#{adminProgramStatuses.emailDeletionWarning}"
           ></p>
         </div>
       </div>
@@ -137,12 +137,18 @@
           th:checked="${modal.defaultStatus}"
           class="usa-checkbox__input cf-set-default-status-checkbox"
         />
-        <label th:for="|${modal.id}-default-status|" class="usa-checkbox__label"
-          >Set as default status</label
-        >
+        <label
+          th:for="|${modal.id}-default-status|"
+          class="usa-checkbox__label"
+          th:text="#{adminProgramStatuses.setDefault}"
+        ></label>
       </div>
       <div>
-        <button type="submit" class="usa-button">Confirm</button>
+        <button
+          type="submit"
+          class="usa-button"
+          th:text="#{adminProgramStatuses.confirm}"
+        ></button>
       </div>
       <input
         type="hidden"
@@ -158,7 +164,7 @@
   </div>
   <button
     type="button"
-    aria-label="Close"
+    th:aria-label="#{adminProgramStatuses.close}"
     class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
   >
     <svg
@@ -186,17 +192,20 @@
     th:id="|${modalId}-title|"
     class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
   >
-    <div class="font-sans-lg text-base-dark">Delete this status</div>
+    <div
+      class="font-sans-lg text-base-dark"
+      th:text="#{adminProgramStatuses.delete.heading}"
+    ></div>
   </div>
   <div class="padding-x-3 padding-bottom-3">
     <form method="POST" th:action="${actionUrl}" class="spacing-3">
-      <p
-        th:text="'Warning: This will also remove any translated content for the status and email body.'"
-      ></p>
+      <p th:text="#{adminProgramStatuses.delete.warning}"></p>
       <div>
-        <button type="submit" class="usa-button usa-button--secondary">
-          Delete
-        </button>
+        <button
+          type="submit"
+          class="usa-button usa-button--secondary"
+          th:text="#{adminProgramStatuses.delete}"
+        ></button>
       </div>
       <input
         type="hidden"
@@ -208,7 +217,7 @@
   </div>
   <button
     type="button"
-    aria-label="Close"
+    th:aria-label="#{adminProgramStatuses.close}"
     class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
   >
     <svg
@@ -237,7 +246,7 @@
     th:for="${id}"
     class="usa-label"
     th:classappend="${hasError} ? 'usa-label--error'"
-    >Status name (required)<span
+    >[[#{adminProgramStatuses.name}]]<span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
     ></span
   ></label>
@@ -276,7 +285,7 @@
     th:for="${id}"
     class="usa-label"
     th:classappend="${hasError} ? 'usa-label--error'"
-    >Email the applicant about the status change<span
+    >[[#{adminProgramStatuses.emailBody}]]<span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
     ></span
   ></label>

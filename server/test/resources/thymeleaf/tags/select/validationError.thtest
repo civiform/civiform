@@ -1,0 +1,31 @@
+%NAME cf:select - validation error via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'category'
+name = 'category'
+label = 'Category'
+isValid = 'false'
+validationMessage = 'Please select a category'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:is-valid="${isValid}"
+  th:validation-message="${validationMessage}">
+  <option value="">Select a category</option>
+  <option value="tech">Technology</option>
+  <option value="health">Health</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group usa-form-group--error"
+  ><label class="usa-label" for="category">Category</label
+  ><span id="error-message-category" class="usa-error-message" role="alert">Please select a category</span
+  ><select class="usa-select" id="category" name="category" aria-describedby="error-message-category" aria-invalid="true">
+    <option value="">Select a category</option>
+    <option value="tech">Technology</option>
+    <option value="health">Health</option>
+  </select
+></div>

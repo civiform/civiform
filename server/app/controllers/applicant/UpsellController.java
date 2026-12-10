@@ -32,9 +32,7 @@ import services.applications.ApplicationService;
 import services.applications.PdfExporterService;
 import services.export.PdfExporter;
 import services.monitoring.MonitoringMetricCounters;
-import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
-import services.program.ProgramService;
 import services.settings.SettingsManifest;
 import views.applicant.upsell.ApplicantPreScreenerUpsellView;
 import views.applicant.upsell.ApplicantUpsellView;
@@ -45,7 +43,6 @@ public final class UpsellController extends CiviFormController {
   private final ClassLoaderExecutionContext classLoaderExecutionContext;
   private final ApplicantService applicantService;
   private final ApplicationService applicationService;
-  private final ProgramService programService;
   private final ApplicantUpsellView upsellView;
   private final ApplicantPreScreenerUpsellView preScreenerUpsellView;
   private final MessagesApi messagesApi;
@@ -60,7 +57,6 @@ public final class UpsellController extends CiviFormController {
       ApplicantService applicantService,
       ApplicationService applicationService,
       ProfileUtils profileUtils,
-      ProgramService programService,
       ApplicantUpsellView applicantUpsellView,
       ApplicantPreScreenerUpsellView applicantPreScreenerUpsellView,
       MessagesApi messagesApi,
@@ -73,7 +69,6 @@ public final class UpsellController extends CiviFormController {
     this.classLoaderExecutionContext = checkNotNull(classLoaderExecutionContext);
     this.applicantService = checkNotNull(applicantService);
     this.applicationService = checkNotNull(applicationService);
-    this.programService = checkNotNull(programService);
     this.upsellView = checkNotNull(applicantUpsellView);
     this.preScreenerUpsellView = checkNotNull(applicantPreScreenerUpsellView);
     this.messagesApi = checkNotNull(messagesApi);
@@ -119,12 +114,6 @@ public final class UpsellController extends CiviFormController {
                       .toCompletableFuture()
                       .join();
 
-              CompletableFuture<Boolean> isPreScreener =
-                  programService
-                      .getFullProgramDefinitionAsync(programId)
-                      .thenApplyAsync(ProgramDefinition::isPreScreenerForm)
-                      .toCompletableFuture();
-
               CompletableFuture<ApplicantPersonalInfo> applicantPersonalInfo =
                   applicantService.getPersonalInfo(appApplicantId).toCompletableFuture();
 
@@ -142,13 +131,13 @@ public final class UpsellController extends CiviFormController {
                       .toCompletableFuture();
 
               return CompletableFuture.allOf(
-                      isPreScreener,
-                      applicantPersonalInfo,
-                      roApplicantProgramService,
-                      relevantProgramsFuture)
+                      applicantPersonalInfo, roApplicantProgramService, relevantProgramsFuture)
                   .thenComposeAsync(
                       _ -> {
-                        if (!isPreScreener.join()) {
+                        if (!roApplicantProgramService
+                            .join()
+                            .getProgramDefinition()
+                            .isPreScreenerForm()) {
                           // Only the pre-screener form needs to get the applicant's eligible
                           // programs this way.
                           return CompletableFuture.completedFuture(
@@ -181,14 +170,13 @@ public final class UpsellController extends CiviFormController {
                                 .setApplicationId(applicationId)
                                 .setMessages(messagesApi.preferred(request))
                                 .setCompletedProgramId(programId)
-                                .setCompletedProgramSlug(
-                                    programSlugHandler.getProgramSlug(programParam))
+                                .setCompletedProgramSlug(roService.getProgramSlug())
                                 .setCustomConfirmationMessage(
                                     roService.getCustomConfirmationMessage())
                                 .setApplicantId(appApplicantId)
                                 .setDateSubmitted(formattedDate);
 
-                        if (isPreScreener.join()) {
+                        if (roService.getProgramDefinition().isPreScreenerForm()) {
                           return ok(preScreenerUpsellView.render(
                                   paramsBuilder
                                       .setEligiblePrograms(

@@ -1,5 +1,7 @@
 %NAME modal - shell renders the title header, the caller's content fragment, and the close button last
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminApplication.close=Close
 %CONTEXT
 modal = @views.admin.programs.ProgramApplicationPageViewModel$NoteModal@builder() \
     .id("uuid-modal").formId("uuid-form").fieldId("abcdefgh").note(null).build()

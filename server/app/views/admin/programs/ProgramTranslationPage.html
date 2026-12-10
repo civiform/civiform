@@ -4,14 +4,14 @@
   <div class="padding-x-4 padding-y-4 spacing-2">
     <div class="spacing-1">
       <h1 th:text="${model.title}"></h1>
-      <h2>Enter text in the language(s) you want to translate to</h2>
+      <h2 th:text="#{adminProgramTranslations.instructions}"></h2>
     </div>
 
     <!--/* Language picker. The selected locale is ink with a primary
          underline and aria-current="page"; the rest are bold usa-links.
          cf-admin-language-link is the hook the browser tests click. */-->
     <nav
-      aria-label="Translation language"
+      th:aria-label="#{adminProgramTranslations.languageNav.ariaLabel}"
       class="display-flex flex-wrap flex-align-start text-bold"
     >
       <a
@@ -40,37 +40,37 @@
         class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
       >
         <legend>
-          <span>Applicant-visible program details</span
+          <span th:text="#{adminProgramTranslations.details.heading}"></span
           ><a
             th:href="${model.editProgramDetailsUrl}"
             class="usa-link margin-left-1"
-            >(edit default)</a
-          >
+            th:text="#{adminProgramTranslations.editDefault}"
+          ></a>
         </legend>
         <div class="spacing-2">
           <div
-            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.displayNameField}, 'Program name', false)}"
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.displayNameField}, #{adminProgramTranslations.details.name}, false)}"
           ></div>
           <!--/* Only DEFAULT programs have a long description. */-->
           <th:block th:if="${model.showDisplayDescription}">
             <div
-              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.displayDescriptionField}, 'Program description', false)}"
+              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.displayDescriptionField}, #{adminProgramTranslations.details.description}, false)}"
             ></div>
           </th:block>
           <!--/* External programs have no confirmation screen. */-->
           <th:block th:if="${model.showConfirmationMessage}">
             <div
-              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.confirmationMessageField}, 'Custom confirmation screen message', false)}"
+              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.confirmationMessageField}, #{adminProgramTranslations.details.confirmationMessage}, false)}"
             ></div>
           </th:block>
           <!--/* Only shown when a summary image description is configured. */-->
           <th:block th:if="${model.showImageDescription}">
             <div
-              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.imageDescriptionField}, 'Program image description', false)}"
+              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.imageDescriptionField}, #{adminProgramTranslations.details.imageDescription}, false)}"
             ></div>
           </th:block>
           <div
-            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.shortDescriptionField}, 'Short program description', false)}"
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.shortDescriptionField}, #{adminProgramTranslations.details.shortDescription}, false)}"
           ></div>
         </div>
       </fieldset>
@@ -81,19 +81,21 @@
         class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
       >
         <legend>
-          <span th:text="|Application step ${step.stepNumber}|"></span
+          <span
+            th:text="#{adminProgramTranslations.step.heading(${#strings.toString(step.stepNumber)})}"
+          ></span
           ><a
             th:href="${model.editProgramDetailsUrl}"
             class="usa-link margin-left-1"
-            >(edit default)</a
-          >
+            th:text="#{adminProgramTranslations.editDefault}"
+          ></a>
         </legend>
         <div class="spacing-2">
           <div
-            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${step.titleField}, 'Title', false)}"
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${step.titleField}, #{adminProgramTranslations.step.title}, false)}"
           ></div>
           <div
-            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${step.descriptionField}, 'Description', false)}"
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${step.descriptionField}, #{adminProgramTranslations.step.description}, false)}"
           ></div>
         </div>
       </fieldset>
@@ -105,10 +107,14 @@
         class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
       >
         <legend>
-          <span th:text="|Application status: ${status.statusText}|"></span
-          ><a th:href="${model.editStatusesUrl}" class="usa-link margin-left-1"
-            >(edit default)</a
-          >
+          <span
+            th:text="#{adminProgramTranslations.status.heading(${status.statusText})}"
+          ></span
+          ><a
+            th:href="${model.editStatusesUrl}"
+            class="usa-link margin-left-1"
+            th:text="#{adminProgramTranslations.editDefault}"
+          ></a>
         </legend>
         <!--/* Tells the form which status the translations belong to; not
              configurable. */-->
@@ -119,11 +125,11 @@
         />
         <div class="spacing-2">
           <div
-            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${status.statusNameField}, 'Status name', false)}"
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${status.statusNameField}, #{adminProgramTranslations.status.name}, false)}"
           ></div>
           <th:block th:if="${status.showEmailBody}">
             <div
-              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${status.emailBodyField}, 'Email content', true)}"
+              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${status.emailBodyField}, #{adminProgramTranslations.status.email}, true)}"
             ></div>
           </th:block>
         </div>
@@ -135,23 +141,27 @@
         class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
       >
         <legend>
-          <span th:text="|Screen ${screen.screenNumber}|"></span
-          ><a th:href="${screen.editUrl}" class="usa-link margin-left-1"
-            >(edit default)</a
-          >
+          <span
+            th:text="#{adminProgramTranslations.screen.heading(${#strings.toString(screen.screenNumber)})}"
+          ></span
+          ><a
+            th:href="${screen.editUrl}"
+            class="usa-link margin-left-1"
+            th:text="#{adminProgramTranslations.editDefault}"
+          ></a>
         </legend>
         <div class="spacing-2">
           <div
-            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${screen.nameField}, 'Screen name', false)}"
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${screen.nameField}, #{adminProgramTranslations.screen.name}, false)}"
           ></div>
           <div
-            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${screen.descriptionField}, 'Screen description', false)}"
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${screen.descriptionField}, #{adminProgramTranslations.screen.description}, false)}"
           ></div>
           <!--/* Only screens with an eligibility message configured get this
                field. */-->
           <th:block th:if="${screen.showEligibilityMessage}">
             <div
-              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${screen.eligibilityMessageField}, 'Screen eligibility message', false)}"
+              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${screen.eligibilityMessageField}, #{adminProgramTranslations.screen.eligibilityMessage}, false)}"
             ></div>
           </th:block>
         </div>
@@ -161,7 +171,7 @@
         type="submit"
         id="update-localizations-button"
         class="usa-button"
-        th:text="|Save ${model.displayLanguage} updates|"
+        th:text="#{adminProgramTranslations.save(${model.displayLanguage})}"
       ></button>
     </form>
 
@@ -230,7 +240,10 @@
     <div
       class="flex-fill spacing-05 padding-x-1 padding-y-05 bg-base-lightest font-sans-2xs"
     >
-      <div class="text-bold">English text:</div>
+      <div
+        class="text-bold"
+        th:text="#{adminProgramTranslations.englishText}"
+      ></div>
       <!--/* Markdown-rendered and sanitized by the mapper. spacing-0 drops
            the top margin on the rendered <p> so the text sits right under
            the "English text:" label. */-->

@@ -1,5 +1,9 @@
 %NAME translationField - text input, no markdown hint; escaped value, unescaped English hint
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminQuestionTranslations.markdown.beforeLink=Markdown is supported,
+adminQuestionTranslations.markdown.linkText=see how it works
+adminQuestionTranslations.englishText=English text:
 # Mirror of the textarea case: with textarea=false only the text input
 # renders. The value attribute is escaped, which is why the fragment builds
 # the input by hand instead of using cf:input.

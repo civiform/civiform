@@ -26,7 +26,7 @@ option.memorableDate.December=12 - December
 # block element, so it renders the same.
 %OUTPUT
 <fieldset id="date-of-birth-fieldset" class="usa-fieldset">
-  <div class="text-red-600 text-xs" id="memorable_date_error">
+  <div class="usa-error-message" id="memorable_date_error">
   </div>
   <div class="usa-memorable-date">
     <div class="usa-form-group usa-form-group--month usa-form-group--select">

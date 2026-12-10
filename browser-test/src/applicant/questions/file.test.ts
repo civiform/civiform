@@ -132,6 +132,7 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
 
     /** Regression test for https://github.com/civiform/civiform/issues/6516. */
     test('missing file error disappears when file uploaded', async ({
+      page,
       applicantQuestions,
       applicantFileQuestion,
     }) => {
@@ -139,12 +140,19 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       await applicantQuestions.clickContinue()
 
       await applicantFileQuestion.expectQuestionErrorShown()
+      await applicantFileQuestion.expectQuestionMarkedInvalid(
+        fileUploadQuestionText,
+      )
+      await validateAccessibility(page)
 
       await applicantQuestions.answerFileUploadQuestionFromAssets(
         'file-upload.png',
       )
 
       await applicantFileQuestion.expectQuestionErrorHidden()
+      await applicantFileQuestion.expectQuestionNotMarkedInvalid(
+        fileUploadQuestionText,
+      )
     })
 
     test('too large file error', async ({
@@ -977,6 +985,52 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
         'file-upload-second.png',
         0,
       )
+    })
+
+    test('remove file buttons are tall enough to tap on a tablet', async ({
+      page,
+      applicantQuestions,
+    }) => {
+      await page.setViewportSize({width: 768, height: 1024})
+      await applicantQuestions.applyProgram(programName)
+
+      await applicantQuestions.answerFileUploadQuestionFromAssets(
+        'file-upload.png',
+      )
+      await waitForHtmxReady(page)
+      await applicantQuestions.answerFileUploadQuestionFromAssets(
+        'file-upload-second.png',
+      )
+      await waitForHtmxReady(page)
+
+      const removeButtons = page
+        .getByRole('list', {name: 'Uploaded files'})
+        .getByRole('button')
+      await expect(removeButtons).toHaveCount(2)
+      // 44 px is the touch target size the team uses.
+      for (const removeButton of await removeButtons.all()) {
+        await expect(removeButton).toBeVisible()
+        const box = await removeButton.boundingBox()
+        expect(box?.height ?? 0).toBeGreaterThanOrEqual(44)
+      }
+
+      // Each file name sits level with its button, not above it.
+      const rows = page
+        .getByRole('list', {name: 'Uploaded files'})
+        .locator('li')
+      for (const row of await rows.all()) {
+        const name = row.locator('span').first()
+        const button = row.getByRole('button')
+        await expect(name).toBeVisible()
+        await expect(button).toBeVisible()
+        const nameBox = await name.boundingBox()
+        const buttonBox = await button.boundingBox()
+        const middle = (box: {y: number; height: number} | null) =>
+          (box?.y ?? 0) + (box?.height ?? 0) / 2
+        expect(
+          Math.abs(middle(nameBox) - middle(buttonBox)),
+        ).toBeLessThanOrEqual(2)
+      }
     })
 
     test('remove button has correct aria-label', async ({

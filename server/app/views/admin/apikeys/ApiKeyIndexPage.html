@@ -17,7 +17,7 @@
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconPlus('usa-icon margin-right-05')}"
         ></svg>
-        <span>New API key</span>
+        <span th:text="#{adminApiKeys.index.newKey}"></span>
       </button>
     </div>
 
@@ -25,7 +25,10 @@
            cf-navigation-tabs underlines the link with aria-current="page".
            It sets an h2-sized font on the nav, so font-body-lg goes
            on the children, where it wins over the inherited size. */-->
-    <nav aria-label="API key status" class="cf-navigation-tabs">
+    <nav
+      th:aria-label="#{adminApiKeys.index.statusNav.ariaLabel}"
+      class="cf-navigation-tabs"
+    >
       <th:block th:each="link, iter : ${model.filterLinks}">
         <span
           th:unless="${iter.first}"
@@ -48,7 +51,7 @@
       <p
         th:unless="${model.hasApiKeys}"
         class="padding-2"
-        th:text="|No ${model.selectedStatusLowercase} API keys found.|"
+        th:text="#{adminApiKeys.index.noKeysFound(${model.selectedStatusLowercase})}"
       ></p>
       <th:block th:each="apiKey : ${model.apiKeys}">
         <div

@@ -1,0 +1,19 @@
+%NAME cf:textarea - name containing spaces throws IllegalStateException
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'spaces'
+name = 'text area'
+label = 'Text Area'
+isValid = null
+validationMessage = 'Required'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:is-valid="${isValid}"
+  th:validation-message="${validationMessage}"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

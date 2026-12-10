@@ -1,5 +1,9 @@
 %NAME noteForm - no existing note renders an empty textarea
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminApplication.note.label=Note
+adminApplication.cancel=Cancel
+adminApplication.note.save=Save
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
 modal = @views.admin.programs.ProgramApplicationPageViewModel$NoteModal@builder() \
@@ -25,9 +29,7 @@ modal = @views.admin.programs.ProgramApplicationPageViewModel$NoteModal@builder(
   ></textarea>
   <div id="abcdefgh-errors" class="usa-error-message display-none"></div>
   <div class="display-flex flex-justify-end margin-top-2">
-    <button type="button" class="cf-modal-close usa-button usa-button--outline">
-      Cancel
-    </button>
+    <button type="button" class="cf-modal-close usa-button usa-button--outline">Cancel</button>
     <button type="submit" class="usa-button margin-right-0">Save</button>
     <input hidden value="token" name="csrfToken" />
   </div>

@@ -1,0 +1,31 @@
+%NAME cf:select - escapes HTML special characters
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'country'
+name = 'country'
+label = 'Country "name" & <region>'
+helpText = 'Pick "your" country'
+isValid = 'false'
+validationMessage = 'Country "required" & <valid>'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:help-text="${helpText}"
+  th:is-valid="${isValid}"
+  th:validation-message="${validationMessage}"
+  aria-label='Select "country"'>
+  <option value="">Select</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group usa-form-group--error"
+  ><label class="usa-label" for="country">Country &quot;name&quot; &amp; &lt;region&gt;</label
+  ><div id="help-text-country" class="usa-hint">Pick &quot;your&quot; country</div
+  ><span id="error-message-country" class="usa-error-message" role="alert">Country &quot;required&quot; &amp; &lt;valid&gt;</span
+  ><select class="usa-select" id="country" name="country" aria-describedby="error-message-country help-text-country" aria-invalid="true" aria-label="Select &quot;country&quot;">
+    <option value="">Select</option>
+  </select
+></div>
