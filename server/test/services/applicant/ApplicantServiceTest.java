@@ -726,7 +726,7 @@ public final class ApplicantServiceTest extends ResetPostgres {
         .toCompletableFuture()
         .join();
     // Guards against query count regressions when an applicant saves a block.
-    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withReadsAndWrites(27, 1));
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withReadsAndWrites(26, 1));
 
     ApplicantData applicantDataAfter =
         accountRepository.lookupApplicantSync(applicant.id).get().getApplicantData();
@@ -3978,7 +3978,7 @@ public final class ApplicantServiceTest extends ResetPostgres {
             .toCompletableFuture()
             .join();
     // Guards against query count regressions on the applicant program index.
-    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(38));
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(37));
 
     assertThat(result.inProgress().stream().map(p -> p.program().id()))
         .containsExactly(programForDraft.id);
