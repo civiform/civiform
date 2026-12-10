@@ -1,0 +1,27 @@
+%NAME cf:input - validation error combined with help text
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'age'
+name = 'age'
+label = 'Age'
+helpText = 'Must be 18 or older'
+isValid = 'false'
+validationMessage = 'Age must be at least 18'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:help-text="${helpText}"
+  th:is-valid="${isValid}"
+  th:validation-message="${validationMessage}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group usa-form-group--error"
+  ><label class="usa-label" for="age">Age</label
+  ><div id="help-text-age" class="usa-hint">Must be 18 or older</div
+  ><span id="error-message-age" class="usa-error-message" role="alert">Age must be at least 18</span
+  ><input type="text" class="usa-input" id="age" name="age" aria-describedby="error-message-age help-text-age" aria-invalid="true"
+/></div>

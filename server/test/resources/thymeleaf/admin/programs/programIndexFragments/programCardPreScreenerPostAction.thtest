@@ -1,5 +1,15 @@
 %NAME programCard - pre-screener indicator and an extra action that POSTs through a hidden form
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramCard.preScreener=Pre-Screener
+adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.categories=Categories:
+adminProgramCard.active=Active
+adminProgramCard.publishedOn=Published on
+adminProgramCard.screen=screen,
+adminProgramCard.question=question
+adminProgramCard.translationComplete=Translation complete
+adminProgramCard.moreActions=More actions
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
 card = @views.admin.programs.ProgramIndexPageViewModel$ProgramCard@builder() \

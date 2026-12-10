@@ -1,5 +1,7 @@
 %NAME blockCard - screen with one plain text answer and no eligibility text
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminApplication.answeredOn=Answered on {0}
 %CONTEXT
 block = @views.admin.programs.ProgramApplicationPageViewModel$BlockCard@builder() \
     .name("Screen 1").description("Personal information") \

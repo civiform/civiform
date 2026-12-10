@@ -84,6 +84,11 @@ public final class ReadOnlyApplicantProgramService {
     return applicantData;
   }
 
+  /** Returns the {@link ProgramDefinition} for this application. */
+  public ProgramDefinition getProgramDefinition() {
+    return this.programDefinition;
+  }
+
   /** Returns the program title, localized to the applicant's preferred locale. */
   public String getProgramTitle() {
     return programDefinition.localizedName().getOrDefault(applicantData.preferredLocale());

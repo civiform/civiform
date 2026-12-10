@@ -37,7 +37,7 @@
       th:with="inputId='checkbox-' + ${question.getContextualizedPath()} + '-' + ${option.id()},ariaLabelForNewTabs=#{link.opensNewTabSr}"
     >
       <input
-        class="usa-checkbox__input usa-checkbox__input--tile cf-checkbox-question-input"
+        class="usa-checkbox__input usa-checkbox__input--tile height-full width-full maxw-mobile-lg"
         th:id="${inputId}"
         th:value="${option.id()}"
         th:name="${multiSelectQuestion.getSelectionPathAsArray()}"

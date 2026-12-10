@@ -1,5 +1,13 @@
 %NAME statusFormModal - empty create modal, closed on load, no default status yet
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramStatuses.create=Create a new status
+adminProgramStatuses.defaultChange.to=to
+adminProgramStatuses.setDefault=Set as default status
+adminProgramStatuses.confirm=Confirm
+adminProgramStatuses.close=Close
+adminProgramStatuses.name=Status name (required)
+adminProgramStatuses.emailBody=Email the applicant about the status change
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
 modal = @views.admin.programs.ProgramStatusesPageViewModel$StatusFormModal@builder() \

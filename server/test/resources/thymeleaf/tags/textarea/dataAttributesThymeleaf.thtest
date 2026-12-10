@@ -1,0 +1,22 @@
+%NAME cf:textarea - Thymeleaf th:data-* attributes
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'tracking'
+name = 'tracking'
+label = 'Tracking'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:data-testid="${id}"
+  th:data-analytics="${name}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="tracking">Tracking</label
+  ><span id="error-message-tracking" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea" id="tracking" name="tracking" data-testid="tracking" data-analytics="tracking"></textarea
+></div>

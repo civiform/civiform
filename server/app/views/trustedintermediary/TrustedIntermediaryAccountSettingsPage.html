@@ -65,10 +65,10 @@
               <td th:text="${member.displayName}"></td>
               <td
                 class="cf-bt-email"
-                th:text="${member.emailAddress != null} ? ${member.emailAddress} : '(no email address)'"
+                th:text="${member.emailAddress != null} ? ${member.emailAddress} : #{tiAccount.noEmailAddress}"
               ></td>
               <td
-                th:text="${member.signedIn} ? 'OK' : 'Not yet signed in.'"
+                th:text="${member.signedIn} ? #{tiAccount.signedIn} : #{tiAccount.notSignedIn}"
               ></td>
             </tr>
           </tbody>

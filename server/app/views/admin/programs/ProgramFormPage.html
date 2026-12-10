@@ -11,44 +11,50 @@
       th:data-default-confirmation-message="${model.defaultConfirmationMessage}"
       th:action="${model.formActionUrl}"
     >
-      <p class="usa-hint">
-        Fields marked with a
-        <span class="usa-hint--required">*</span> are required.
-      </p>
+      <!--/* utext: the message argument is the red asterisk markup. */-->
+      <p
+        class="usa-hint"
+        th:with="redAsterisk='&lt;span class=&quot;usa-hint--required&quot;&gt;*&lt;/span&gt;'"
+        th:utext="#{adminProgramForm.requiredFieldsNote(${redAsterisk})}"
+      ></p>
 
       <section class="spacing-3">
-        <h2>Program setup</h2>
+        <h2 th:text="#{adminProgramForm.setup.heading}"></h2>
 
         <!--/* Program name */-->
         <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField('program-display-name-input', 'localizedDisplayName', 'Program name', ${model.displayName}, true, false, '10000', '')}"
+          th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField('program-display-name-input', 'localizedDisplayName', #{adminProgramForm.name}, ${model.displayName}, true, false, '10000', '')}"
         ></div>
 
         <!--/* Short description */-->
         <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField('program-display-short-description-input', 'localizedShortDescription', 'Short description of this program for the public. Maximum 100 characters.', ${model.shortDescription}, true, false, '100', '')}"
+          th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField('program-display-short-description-input', 'localizedShortDescription', #{adminProgramForm.shortDescription}, ${model.shortDescription}, true, false, '100', '')}"
         ></div>
 
         <!--/* Program slug: editable only at first creation. The editable
                label has a leading space. */-->
         <th:block th:if="${model.slugEditable}">
           <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField('program-slug', 'adminName', ' Create a program slug. This slug can only contain lowercase letters, numbers, and dashes. It will be used in the program’s applicant-facing URL (except for external programs), and it can’t be changed later.', ${model.adminName}, true, false, '10000', '')}"
+            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField('program-slug', 'adminName', | #{adminProgramForm.slug.new}|, ${model.adminName}, true, false, '10000', '')}"
           ></div>
         </th:block>
         <div th:unless="${model.slugEditable}" class="spacing-05">
-          <p th:if="${model.externalProgram}" class="text-base-dark">
-            The program ID. This ID can’t be changed.
-          </p>
-          <p th:unless="${model.externalProgram}" class="text-base-dark">
-            The URL for this program. This URL can’t be changed
-          </p>
+          <p
+            th:if="${model.externalProgram}"
+            class="text-base-dark"
+            th:text="#{adminProgramForm.slug.external}"
+          ></p>
+          <p
+            th:unless="${model.externalProgram}"
+            class="text-base-dark"
+            th:text="#{adminProgramForm.slug.url}"
+          ></p>
           <p class="font-sans-md" th:text="${model.slugFieldText}"></p>
         </div>
 
         <!--/* Admin description */-->
         <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('program-description-textarea', 'adminDescription', 'Program note for administrative use only', ${model.adminDescription}, false, false, false, false, '')}"
+          th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('program-description-textarea', 'adminDescription', #{adminProgramForm.adminNote}, ${model.adminDescription}, false, false, false, false, '')}"
         ></div>
 
         <!--/* Program type */-->
@@ -57,18 +63,18 @@
             data-testid="program-type-options"
             class="usa-legend margin-top-0"
           >
-            Program type<span
+            [[#{adminProgramForm.type.heading}]]<span
               th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
             ></span>
           </legend>
           <div
-            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('default-program-option', 'programTypeValue', 'default', ${model.programTypeValue == 'default'}, ${model.defaultProgramFieldDisabled}, 'CiviForm program', 'This program’s informational card will open program details on the CiviForm website.')}"
+            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('default-program-option', 'programTypeValue', 'default', ${model.programTypeValue == 'default'}, ${model.defaultProgramFieldDisabled}, #{adminProgramForm.type.default}, #{adminProgramForm.type.default.description})}"
           ></div>
           <div
-            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('external-program-option', 'programTypeValue', 'external', ${model.programTypeValue == 'external'}, ${model.externalProgramFieldDisabled}, 'External program', 'This program’s informational card will open program details on an external website.')}"
+            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('external-program-option', 'programTypeValue', 'external', ${model.programTypeValue == 'external'}, ${model.externalProgramFieldDisabled}, #{adminProgramForm.type.external}, #{adminProgramForm.type.external.description})}"
           ></div>
           <div
-            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('pre-screener-program-option', 'programTypeValue', 'common_intake_form', ${model.programTypeValue == 'common_intake_form'}, ${model.preScreenerFieldDisabled}, 'Pre-screener', 'This program informational card will always appear at the top of the Programs and Services page. Only one program can be a screener.')}"
+            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('pre-screener-program-option', 'programTypeValue', 'common_intake_form', ${model.programTypeValue == 'common_intake_form'}, ${model.preScreenerFieldDisabled}, #{adminProgramForm.type.preScreener}, #{adminProgramForm.type.preScreener.description})}"
           ></div>
         </fieldset>
         <!--/* Never shown. Checked by the pre-screener change modal's confirm
@@ -82,21 +88,17 @@
         />
 
         <!--/* Program eligibility. */-->
-        <fieldset
-          id="program-eligibility"
-          class="usa-fieldset"
-          th:with="notGatingLabel='Allow residents to submit applications even if they don\'t meet eligibility requirements'"
-        >
+        <fieldset id="program-eligibility" class="usa-fieldset">
           <legend class="usa-legend margin-top-0">
-            Program eligibility gating<span
+            [[#{adminProgramForm.eligibility.heading}]]<span
               th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
             ></span>
           </legend>
           <div
-            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-eligibility-gating', 'eligibilityIsGating', 'true', ${model.eligibilityGatingChecked}, ${model.disableProgramEligibility}, 'Only allow residents to submit applications if they meet all eligibility requirements', null)}"
+            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-eligibility-gating', 'eligibilityIsGating', 'true', ${model.eligibilityGatingChecked}, ${model.disableProgramEligibility}, #{adminProgramForm.eligibility.gating}, null)}"
           ></div>
           <div
-            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-eligibility-not-gating', 'eligibilityIsGating', 'false', ${model.eligibilityNotGatingChecked}, ${model.disableProgramEligibility}, ${notGatingLabel}, null)}"
+            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-eligibility-not-gating', 'eligibilityIsGating', 'false', ${model.eligibilityNotGatingChecked}, ${model.disableProgramEligibility}, #{adminProgramForm.eligibility.notGating}, null)}"
           ></div>
         </fieldset>
 
@@ -106,12 +108,12 @@
           id="program-scoring"
           class="usa-fieldset"
         >
-          <legend class="usa-legend margin-top-0">
-            Application scoring - apply answer option scores to submitted
-            applications
-          </legend>
+          <legend
+            class="usa-legend margin-top-0"
+            th:text="#{adminProgramForm.scoring.heading}"
+          ></legend>
           <div
-            th:replace="~{admin/programs/fragments/UswdsCheckboxOption :: uswdsCheckboxOption('program-uses-scoring', 'usesScoring', null, ${model.usesScoringChecked}, ${model.externalProgram}, 'Enable application scoring', 'usa-checkbox')}"
+            th:replace="~{admin/programs/fragments/UswdsCheckboxOption :: uswdsCheckboxOption('program-uses-scoring', 'usesScoring', null, ${model.usesScoringChecked}, ${model.externalProgram}, #{adminProgramForm.scoring.enable}, 'usa-checkbox')}"
           ></div>
         </fieldset>
 
@@ -121,9 +123,10 @@
           id="category-checkboxes"
           class="usa-fieldset"
         >
-          <legend class="usa-legend margin-top-0">
-            Tag this program with 1 or more categories to make it easier to find
-          </legend>
+          <legend
+            class="usa-legend margin-top-0"
+            th:text="#{adminProgramForm.categories.heading}"
+          ></legend>
           <div class="grid-row grid-gap-md">
             <th:block th:each="category : ${model.categoryOptions}">
               <!--/* These options use the grid classes in place of the
@@ -138,22 +141,22 @@
         <!--/* Program visibility */-->
         <fieldset class="usa-fieldset">
           <legend class="usa-legend margin-top-0">
-            Program visibility<span
+            [[#{adminProgramForm.visibility.heading}]]<span
               th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
             ></span>
           </legend>
           <div
-            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-display-mode-public', 'displayMode', 'PUBLIC', ${model.displayMode == 'PUBLIC'}, false, 'Publicly visible', null)}"
+            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-display-mode-public', 'displayMode', 'PUBLIC', ${model.displayMode == 'PUBLIC'}, false, #{adminProgramForm.visibility.public}, null)}"
           ></div>
           <div
-            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-display-mode-hidden', 'displayMode', 'HIDDEN_IN_INDEX', ${model.displayMode == 'HIDDEN_IN_INDEX'}, false, 'Hide from applicants. Only individuals with the unique program link can access this program', null)}"
+            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-display-mode-hidden', 'displayMode', 'HIDDEN_IN_INDEX', ${model.displayMode == 'HIDDEN_IN_INDEX'}, false, #{adminProgramForm.visibility.hidden}, null)}"
           ></div>
           <div
-            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-display-mode-ti-only', 'displayMode', 'TI_ONLY', ${model.displayMode == 'TI_ONLY'}, false, 'Trusted intermediaries only', null)}"
+            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-display-mode-ti-only', 'displayMode', 'TI_ONLY', ${model.displayMode == 'TI_ONLY'}, false, #{adminProgramForm.visibility.tiOnly}, null)}"
           ></div>
           <!--/* The label for this option starts with a space. */-->
           <div
-            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-display-mode-select-ti-only', 'displayMode', 'SELECT_TI', ${model.displayMode == 'SELECT_TI'}, false, ' Visible to selected trusted intermediaries only', null)}"
+            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-display-mode-select-ti-only', 'displayMode', 'SELECT_TI', ${model.displayMode == 'SELECT_TI'}, false, | #{adminProgramForm.visibility.selectedTi}|, null)}"
           ></div>
           <!--/* Toggled with the hidden attribute by admin_programs.ts, so it
                must not carry a display-* utility class. */-->
@@ -185,41 +188,45 @@
             </th:block>
           </div>
           <div
-            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-display-mode-disabled', 'displayMode', 'DISABLED', ${model.displayMode == 'DISABLED'}, false, 'Disabled', null)}"
+            th:replace="~{admin/programs/fragments/UswdsRadioOption :: uswdsRadioOption('program-display-mode-disabled', 'displayMode', 'DISABLED', ${model.displayMode == 'DISABLED'}, false, #{adminProgramForm.visibility.disabled}, null)}"
           ></div>
         </fieldset>
 
         <!--/* Program external link */-->
         <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField('program-external-link-input', 'externalLink', 'Link to program website', ${model.externalLink}, ${model.externalProgram}, ${model.disableExternalLink}, '10000', '')}"
+          th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField('program-external-link-input', 'externalLink', #{adminProgramForm.externalLink}, ${model.externalLink}, ${model.externalProgram}, ${model.disableExternalLink}, '10000', '')}"
         ></div>
 
         <!--/* Email notifications */-->
         <fieldset class="usa-fieldset">
-          <legend class="usa-legend margin-top-0">Email notifications</legend>
+          <legend
+            class="usa-legend margin-top-0"
+            th:text="#{adminProgramForm.notifications.heading}"
+          ></legend>
           <div
-            th:replace="~{admin/programs/fragments/UswdsCheckboxOption :: uswdsCheckboxOption('notification-preferences-email', 'notificationPreferences', 'EMAIL_PROGRAM_ADMIN_ALL_SUBMISSIONS', ${model.emailNotificationChecked}, ${model.disableEmailNotifications}, 'Send Program Admins an email notification every time an application is submitted', 'usa-checkbox')}"
+            th:replace="~{admin/programs/fragments/UswdsCheckboxOption :: uswdsCheckboxOption('notification-preferences-email', 'notificationPreferences', 'EMAIL_PROGRAM_ADMIN_ALL_SUBMISSIONS', ${model.emailNotificationChecked}, ${model.disableEmailNotifications}, #{adminProgramForm.notifications.allSubmissions}, 'usa-checkbox')}"
           ></div>
         </fieldset>
 
         <!--/* Login only applications. The checkbox has no value, so null
              omits the value attribute. */-->
         <fieldset class="usa-fieldset">
-          <legend class="usa-legend margin-top-0">
-            Login only applications
-          </legend>
+          <legend
+            class="usa-legend margin-top-0"
+            th:text="#{adminProgramForm.loginOnly.heading}"
+          ></legend>
           <div
-            th:replace="~{admin/programs/fragments/UswdsCheckboxOption :: uswdsCheckboxOption('login-only-applications', 'loginOnly', null, ${model.loginOnlyChecked}, ${model.disableLoginOnly}, 'Require applicants to log in to apply to this program', 'usa-checkbox')}"
+            th:replace="~{admin/programs/fragments/UswdsCheckboxOption :: uswdsCheckboxOption('login-only-applications', 'loginOnly', null, ${model.loginOnlyChecked}, ${model.disableLoginOnly}, #{adminProgramForm.loginOnly.require}, 'usa-checkbox')}"
           ></div>
         </fieldset>
       </section>
 
       <section class="spacing-3">
-        <h2>Program overview</h2>
+        <h2 th:text="#{adminProgramForm.overview.heading}"></h2>
 
         <!--/* Program long description */-->
         <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('program-display-description-textarea', 'localizedDisplayDescription', 'Long program description', ${model.displayDescription}, false, ${model.disableLongDescription}, true, false, '')}"
+          th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('program-display-description-textarea', 'localizedDisplayDescription', #{adminProgramForm.overview.description}, ${model.displayDescription}, false, ${model.disableLongDescription}, true, false, '')}"
         ></div>
       </section>
 
@@ -227,7 +234,7 @@
            it directly (applicationSteps[0][title]) while ids and labels use
            the one-based number (apply-step-1-title, "Step 1 title"). */-->
       <section class="spacing-3">
-        <h2>How to apply</h2>
+        <h2 th:text="#{adminProgramForm.steps.heading}"></h2>
 
         <th:block th:each="step : ${model.applicationSteps}">
           <div
@@ -236,22 +243,22 @@
             th:id="|apply-step-${stepNumber}-div|"
           >
             <div
-              th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(|apply-step-${stepNumber}-title|, |applicationSteps[${step.index}][title]|, |Step ${stepNumber} title|, ${step.title}, ${step.required}, ${model.disableApplicationSteps}, '10000', '')}"
+              th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(|apply-step-${stepNumber}-title|, |applicationSteps[${step.index}][title]|, #{adminProgramForm.steps.title(${#strings.toString(stepNumber)})}, ${step.title}, ${step.required}, ${model.disableApplicationSteps}, '10000', '')}"
             ></div>
             <div
-              th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField(|apply-step-${stepNumber}-description|, |applicationSteps[${step.index}][description]|, |Step ${stepNumber} description|, ${step.description}, ${step.required}, ${model.disableApplicationSteps}, true, false, '')}"
+              th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField(|apply-step-${stepNumber}-description|, |applicationSteps[${step.index}][description]|, #{adminProgramForm.steps.description(${#strings.toString(stepNumber)})}, ${step.description}, ${step.required}, ${model.disableApplicationSteps}, true, false, '')}"
             ></div>
           </div>
         </th:block>
       </section>
 
       <section class="spacing-3">
-        <h2>Confirmation message</h2>
+        <h2 th:text="#{adminProgramForm.confirmation.heading}"></h2>
 
         <!--/* admin_application_view.ts fills the preview from the default
              message and the textarea below. */-->
         <div class="spacing-1">
-          <h3>Current confirmation message preview:</h3>
+          <h3 th:text="#{adminProgramForm.confirmation.preview}"></h3>
           <div
             class="usa-alert usa-alert--success"
             aria-live="polite"
@@ -265,7 +272,7 @@
         </div>
 
         <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('program-confirmation-message-textarea', 'localizedConfirmationMessage', 'A custom message that will be shown on the confirmation page after an application has been submitted. You can use this message to explain next steps of the application process and/or highlight other programs to apply for.', ${model.confirmationMessage}, false, ${model.disableConfirmationMessage}, true, false, '')}"
+          th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('program-confirmation-message-textarea', 'localizedConfirmationMessage', #{adminProgramForm.confirmation.message}, ${model.confirmationMessage}, false, ${model.disableConfirmationMessage}, true, false, '')}"
         ></div>
       </section>
 
@@ -274,14 +281,14 @@
           type="submit"
           id="program-update-button"
           class="usa-button"
-          th:text="${model.saveAndContinue} ? 'Save and continue to next step' : 'Save'"
+          th:text="${model.saveAndContinue} ? #{adminProgramForm.saveAndContinue} : #{adminProgramForm.save}"
         ></button>
         <a
           th:if="${model.showManageQuestionsLink}"
           id="manage-questions-link"
           th:href="${model.manageQuestionsUrl}"
           class="usa-link"
-          >Manage questions →</a
+          >[[#{adminProgramForm.manageQuestions}]] →</a
         >
       </div>
       <input
@@ -320,31 +327,31 @@
       id="confirm-pre-screener-change-title"
       class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
     >
-      <div class="font-sans-lg text-base-dark">
-        Confirm pre-screener change?
-      </div>
+      <div
+        class="font-sans-lg text-base-dark"
+        th:text="#{adminProgramForm.preScreenerChange.heading}"
+      ></div>
     </div>
     <div class="padding-x-3 padding-bottom-3 spacing-3">
       <!--/* The prettier-ignore below keeps the sentence's text nodes and
            the program-name span contiguous so no whitespace is added
            around the name beyond the single spaces. */-->
       <!-- prettier-ignore -->
-      <p>The pre-screener will be updated from <span class="text-bold" th:text="${model.preScreenerFormDisplayName}"></span> to the current program.</p>
-      <p>Would you like to confirm the change?</p>
+      <p>[[#{adminProgramForm.preScreenerChange.beforeName}]] <span class="text-bold" th:text="${model.preScreenerFormDisplayName}"></span> [[#{adminProgramForm.preScreenerChange.afterName}]]</p>
+      <p th:text="#{adminProgramForm.preScreenerChange.question}"></p>
       <div class="display-flex flex-justify-end">
         <button
           type="submit"
           form="program-details-form"
           id="confirm-pre-screener-change-button"
           class="usa-button margin-right-0"
-        >
-          Confirm
-        </button>
+          th:text="#{adminProgramForm.preScreenerChange.confirm}"
+        ></button>
       </div>
     </div>
     <button
       type="button"
-      aria-label="Close"
+      th:aria-label="#{adminProgramForm.close}"
       class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
     >
       <svg

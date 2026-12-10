@@ -8,7 +8,7 @@
          underline and aria-current="page"; the rest are bold usa-links.
          cf-admin-language-link is the hook the browser tests click. */-->
     <nav
-      aria-label="Translation language"
+      th:aria-label="#{adminQuestionTranslations.languageNav.ariaLabel}"
       class="display-flex flex-wrap flex-align-start text-bold"
     >
       <a
@@ -36,10 +36,12 @@
         class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
       >
         <legend>
-          <span>Applicant-visible question details</span
-          ><a th:href="${model.editDefaultUrl}" class="usa-link margin-left-1"
-            >(edit default)</a
-          >
+          <span th:text="#{adminQuestionTranslations.details.heading}"></span
+          ><a
+            th:href="${model.editDefaultUrl}"
+            class="usa-link margin-left-1"
+            th:text="#{adminQuestionTranslations.details.editDefault}"
+          ></a>
         </legend>
         <div class="spacing-2">
           <div
@@ -68,14 +70,16 @@
 
       <!--/* Question-type specific fields. At most one of these renders. */-->
       <th:block th:if="${model.showYesNoNote}">
-        <p>Yes/No question options are pre-translated.</p>
+        <p th:text="#{adminQuestionTranslations.yesNoNote}"></p>
       </th:block>
 
       <th:block th:if="${model.showAnswerOptions}">
         <fieldset
           class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
         >
-          <legend>Answer options</legend>
+          <legend
+            th:text="#{adminQuestionTranslations.answerOptions.heading}"
+          ></legend>
           <div class="spacing-2">
             <th:block th:each="field : ${model.answerOptionFields}">
               <div
@@ -100,7 +104,9 @@
         <fieldset
           class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
         >
-          <legend>Settings</legend>
+          <legend
+            th:text="#{adminQuestionTranslations.settings.heading}"
+          ></legend>
           <div class="spacing-2">
             <th:block th:each="field : ${model.mapSettingFields}">
               <div

@@ -1,5 +1,11 @@
 %NAME statusItem - status with a notification email that is also the default
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramStatuses.emailAdded=Applicant notification email added
+adminProgramStatuses.defaultStatus=Default status
+adminProgramStatuses.delete=Delete
+adminProgramStatuses.edit=Edit
+adminProgramStatuses.defaultChange.to=to
 %CONTEXT
 item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
     .statusText("Approved").hasEmail(true).defaultStatus(true) \

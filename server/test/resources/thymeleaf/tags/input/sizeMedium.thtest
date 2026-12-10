@@ -1,0 +1,22 @@
+%NAME cf:input - medium input size
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'city'
+name = 'city'
+label = 'City'
+size = 'medium'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:size="${size}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="city">City</label
+  ><span id="error-message-city" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input usa-input--medium" id="city" name="city"
+/></div>

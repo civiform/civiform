@@ -1,0 +1,22 @@
+%NAME cf:input - databound validation extracts Play Constraints annotations
+%TEMPLATE_MODE HTML
+%CONTEXT
+model = new views.tags.InputElementTagModelProcessorTest$ConstraintModel('person name')
+%MESSAGES
+error.required=This field is required
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  id="firstName"
+  name="firstName"
+  label="First Name"
+  th:validation-class="${model.getClassName()}"
+  validation-field="name"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="firstName">First Name</label
+  ><span id="error-message-firstName" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input" id="firstName" name="firstName" data-required-message="This field is required" required="required"
+/></div>

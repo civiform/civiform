@@ -1,5 +1,14 @@
 %NAME programCard - external program shows the External program indicator and has no row actions
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramCard.externalProgram=External program
+adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.categories=Categories:
+adminProgramCard.active=Active
+adminProgramCard.publishedOn=Published on
+adminProgramCard.screens=screens,
+adminProgramCard.question=question
+adminProgramCard.questions=questions
 %CONTEXT
 card = @views.admin.programs.ProgramAdminIndexPageViewModel$ProgramCard@builder() \
     .id(1L).title("Utility Discount").shortDescription("Help with utilities") \

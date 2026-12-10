@@ -21,7 +21,7 @@
           <div class="tablet:grid-col-8 usa-prose">
             <div th:replace="~{components/ToastFragment :: upsellToasts}"></div>
 
-            <section class="usa-prose section-external">
+            <section class="usa-prose margin-top-4">
               <h2>
                 <th:block
                   th:text="${isTrustedIntermediary} ?
@@ -48,7 +48,7 @@
                   th:text="${isTrustedIntermediary} ?
                     #{content.preScreenerConfirmationTi.v2} :
                     #{content.preScreenerConfirmation.v2}"
-                  class="content"
+                  class="margin-y-105"
                 ></p>
 
                 <div th:each="ep : ${eligiblePrograms}">
@@ -61,7 +61,7 @@
                 </div>
               </th:block>
 
-              <div class="section-internal">
+              <div class="margin-top-3">
                 <a
                   th:if="${!isGuest}"
                   href="/"
@@ -92,7 +92,7 @@
               </div>
             </section>
 
-            <section class="section-external" th:if="${isGuest}">
+            <section class="margin-top-4" th:if="${isGuest}">
               <div
                 th:replace="~{applicant/shared/CreateAccountAlertFragment :: createAccount(${createAccountLink}, ${upsellLoginUrl}, #{button.createAnAccount}, #{content.loginToExistingAccount})}"
               ></div>

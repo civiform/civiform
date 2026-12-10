@@ -1,0 +1,24 @@
+%NAME cf:input - url input type
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'website'
+name = 'website'
+label = 'Website'
+type = 'url'
+placeholder = 'https://example.com'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:type="${type}"
+  th:placeholder="${placeholder}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="website">Website</label
+  ><span id="error-message-website" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="url" class="usa-input" id="website" name="website" placeholder="https://example.com"
+/></div>

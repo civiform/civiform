@@ -1,0 +1,39 @@
+%NAME cf:input - all attributes via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'fullName'
+name = 'fullName'
+label = 'Full Name'
+value = 'John Doe'
+placeholder = 'Enter your full name'
+helpText = 'First and last name'
+type = 'text'
+required = 'true'
+size = 'md'
+minLength = '2'
+maxLength = '100'
+pattern = '[A-Z]'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:value="${value}"
+  th:placeholder="${placeholder}"
+  th:help-text="${helpText}"
+  th:type="${type}"
+  th:required="${required}"
+  th:size="${size}"
+  th:minlength="${minLength}"
+  th:maxlength="${maxLength}"
+  th:pattern="${pattern}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="fullName">Full Name</label
+  ><div id="help-text-fullName" class="usa-hint">First and last name</div
+  ><span id="error-message-fullName" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input usa-input--md" id="fullName" name="fullName" value="John Doe" placeholder="Enter your full name" required="required" aria-describedby="help-text-fullName" minlength="2" maxlength="100" pattern="[A-Z]"
+/></div>

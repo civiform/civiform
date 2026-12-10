@@ -113,20 +113,6 @@ See the radio-option below as an example.
   @include u-border('blue-40v');
 }
 
-// Put the focus outline around the chip instead of the underlying checkbox
-.filter-chip:focus-within {
-  @include u-outline('05');
-  @include u-outline-color('blue-40v');
-  outline-offset: 4px;
-}
-
-// Display a check mark icon on the program filter when it is selected
-[id^='check-category-']:checked ~ label::before {
-  content: '\2713 \fe0e';
-  color: inherit;
-  @include u-margin-right('05');
-}
-
 /*
  * Make the file input element for program image upload fill the area it's given.
  * (This overrides the default USWDS style of a max-width of 30rem.)
@@ -145,8 +131,7 @@ See the radio-option below as an example.
   @include u-border-left('05', 'secondary-dark');
 }
 
-.cf-applicant-question-field,
-.cf-question-header {
+.cf-applicant-question-field {
   @include u-padding-left(2);
 }
 
@@ -225,50 +210,6 @@ ol.usa-list {
 
 .usa-header--basic form {
   @include u-margin-bottom(0);
-}
-
-/**
- * We use h1 instead of h4 as a progress bar heading for a11y reasons, but we want to keep the
- * USWDS styles, so we ignore the default line height of h1 elements.
- */
-h1.usa-step-indicator__heading {
-  line-height: inherit;
-}
-
-/**
- * USWDS color utils are turned off, so we use the USWDS color manually.
- * See #7951 for detils
- */
-.cf-footer-help-links a {
-  @include u-text('base-darkest');
-}
-
-.text-ink {
-  @include u-text('ink');
-}
-
-/**
- * On tablet and mobile, give each link it's own row. Most of this logic is to make the border
- * extend the full width of the screen.
- */
-@media (max-width: 640px) {
-  .cf-footer-help-bar {
-    padding: 0;
-  }
-
-  .cf-footer-help-links {
-    width: 100%;
-  }
-
-  .cf-footer-help-links a {
-    @include u-border-bottom('base', 1px);
-    @include u-padding-x(6);
-    width: 100%;
-  }
-
-  .cf-footer-technical-suppport {
-    @include u-padding-x(6);
-  }
 }
 
 // The following styles support an HTMX request "loading" spinner on buttons.
@@ -357,18 +298,6 @@ button.usa-button.usa-button--unstyled.htmx-request {
   }
 }
 
-.admin-normal-main {
-  @include u-padding-x(4);
-  @include u-padding-y(9);
-  @include u-maxw('widescreen');
-}
-
-.admin-widescreen-main {
-  @include u-padding-y(9);
-  @include u-margin-x(0);
-  @include u-maxw('full');
-}
-
 // At widescreen (≥1400px) the admin content column (maxw 1200px)
 // sits inside a gray page chrome per the Figma desktop-lg/widescreen
 // spec (node 3522:2651). Below widescreen the body stays white so
@@ -385,6 +314,8 @@ body {
   }
 }
 
+// The rest of the widescreen main styles are utility classes in TransitionalLayout.html.
+// USWDS has no 1500px breakpoint, so this one stays custom.
 @media (screen and min-width: 1500px) {
   .admin-widescreen-main {
     @include u-margin-x(8);
@@ -447,59 +378,10 @@ body {
   }
 }
 
-.cf-legacy-program-header {
-  // Set background and text colors to match
-  // tailwind colors for admin program status
-  // pills in non-tailwind pages
-  .cf-background-green-light {
-    background-color: rgb(232, 245, 233);
-  }
-
-  .cf-background-purple-light {
-    background-color: rgb(243, 229, 245);
-  }
-
-  .cf-background-yellow-light {
-    background-color: rgb(255, 239, 201);
-  }
-
-  .cf-text-green {
-    color: rgb(27, 94, 32);
-  }
-
-  .cf-text-purple {
-    color: rgb(74, 20, 140);
-  }
-
-  .cf-text-yellow {
-    color: rgb(107, 75, 0);
-  }
-
-  p.cf-no-margin-padding,
-  .cf-no-margin-padding p {
-    margin: 0px;
-    padding: 0px;
-  }
-
-  // -- start
-  // Backwards compatible step for migrating tailwind to keep some SVGs correctly
-  // sized. This is shared in admin and applicant sides so until we rewrite SVG
-  // support or migrate the admin we'll use the same settings from tailwind.
-  svg.legacy-program-svg {
-    &.w-auto {
-      width: auto;
-    }
-
-    &.h-5 {
-      height: 1.25rem;
-    }
-
-    &.h-4\.5 {
-      height: 18px;
-    }
-  }
-
-  // -- end
+// The program description is rendered HTML, so its <p> tags can't take utility classes.
+.cf-legacy-program-header .cf-no-margin-padding p {
+  margin: 0;
+  padding: 0;
 }
 
 .usa-button.usa-button--unstyled.cf-map-question-filter-button {
@@ -625,11 +507,6 @@ Example with two column checkbox list
       }
     }
   }
-}
-
-pre.api-docs-tag:has(code) {
-  @include u-bg('base-lightest');
-  display: inline;
 }
 
 // Inline page-section nav used to switch between sibling views

@@ -144,6 +144,18 @@ public final class ProgramService {
     return programRepository.getSlug(programId);
   }
 
+  /** Get the slug of {@code programId} asynchronously. */
+  public CompletionStage<String> getSlugAsync(long programId) {
+    Optional<ProgramDefinition> cached =
+        programRepository.getFullProgramDefinitionFromCache(programId);
+    if (cached.isPresent()) {
+      return CompletableFuture.completedStage(cached.get().slug());
+    }
+    return programRepository
+        .getSlugAsync(programId)
+        .thenApplyAsync(slug -> slug, classLoaderExecutionContext.current());
+  }
+
   /** Get the slugs for all programs excluding external programs. */
   public ImmutableSet<String> getAllNonExternalProgramSlugs() {
     return getAllNonExternalProgramNames().stream()
@@ -251,6 +263,29 @@ public final class ProgramService {
   }
 
   /**
+   * Get the shallow definition for a given program without syncing question associations or
+   * ordering blocks.
+   *
+   * <p>Checks the full-program-definition cache first, and falls back to loading just the {@link
+   * ProgramModel} row from the database. Use this instead of {@link
+   * #getFullProgramDefinition(long)} when the caller only needs program-level metadata or
+   * block/question IDs.
+   *
+   * @param id the ID of the program to retrieve
+   * @return the {@link ProgramDefinition} for the given ID if it exists
+   * @throws ProgramNotFoundException when ID does not correspond to a real Program
+   */
+  public ProgramDefinition getShallowProgramDefinition(long id) throws ProgramNotFoundException {
+    Optional<ProgramDefinition> cached = programRepository.getFullProgramDefinitionFromCache(id);
+    if (cached.isPresent()) {
+      return cached.get();
+    }
+    ProgramModel program =
+        programRepository.lookupProgramSync(id).orElseThrow(() -> new ProgramNotFoundException(id));
+    return program.getProgramDefinition();
+  }
+
+  /**
    * Batch-loads default localized program names for the given program IDs without loading full
    * question associations or blocking on async futures.
    */
@@ -317,6 +352,24 @@ public final class ProgramService {
     return programRepository
         .getActiveProgramFromSlug(programSlug)
         .thenComposeAsync(this::getFullProgramDefinition, classLoaderExecutionContext.current());
+  }
+
+  /**
+   * Get the shallow definition of a given program asynchronously without syncing question
+   * associations or ordering blocks. Gets the active version for the slug.
+   *
+   * @param programSlug the slug of the program to retrieve
+   * @return the active shallow {@link ProgramDefinition} for the given slug if it exists, or a
+   *     {@link RuntimeException} wrapping {@link ProgramNotFoundException} when the future
+   *     completes and the slug does not correspond to an active program (note: on failure the stage
+   *     may complete on {@code database.dispatcher})
+   */
+  public CompletionStage<ProgramDefinition> getActiveShallowProgramDefinitionAsync(
+      String programSlug) {
+    return programRepository
+        .getActiveProgramFromSlug(programSlug)
+        .thenApplyAsync(
+            programRepository::getShallowProgramDefinition, classLoaderExecutionContext.current());
   }
 
   /**

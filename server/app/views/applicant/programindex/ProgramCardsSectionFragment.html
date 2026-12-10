@@ -7,7 +7,7 @@
   th:aria-label="${!showHeading && title != null} ? ${title}"
   th:id="${sectionType == 'UNFILTERED_PROGRAMS'} ? 'unfiltered-programs'"
 >
-  <div th:if="${showHeading}" class="grid-row usa-prose section-bottom">
+  <div th:if="${showHeading}" class="grid-row usa-prose margin-bottom-3">
     <h3
       th:if="${sectionType == 'RECOMMENDED'}"
       th:id="${headingId}"

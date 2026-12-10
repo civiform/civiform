@@ -1,0 +1,13 @@
+%NAME cf:button - Thymeleaf th:aria-* attributes
+%TEMPLATE_MODE HTML
+%CONTEXT
+text = 'Close'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button
+  th:text="${text}"
+  th:aria-label="${text}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="button" class="usa-button" aria-label="Close">Close</button>

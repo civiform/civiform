@@ -12,7 +12,7 @@
   th:fragment="tabButtons(clientListUrl, accountSettingsUrl, currentTab)"
   th:with="currentTabClasses='border-primary text-ink text-bold', otherTabClasses='border-transparent text-ink hover:border-primary hover:text-primary'"
   class="display-flex padding-x-10"
-  aria-label="Trusted Intermediary"
+  th:aria-label="#{tiAccount.nav.ariaLabel}"
   data-testid="ti-nav"
 >
   <a

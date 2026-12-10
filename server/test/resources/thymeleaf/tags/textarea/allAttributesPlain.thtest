@@ -1,0 +1,24 @@
+%NAME cf:textarea - all attributes via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  id="feedback"
+  name="feedback"
+  label="Feedback"
+  value="Initial feedback"
+  placeholder="Enter your feedback"
+  help-text="Please be specific"
+  required="true"
+  size="md"
+  minlength="1"
+  maxlength="10"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="feedback">Feedback</label
+  ><div id="help-text-feedback" class="usa-hint">Please be specific</div
+  ><span id="error-message-feedback" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea usa-input--md" id="feedback" name="feedback" placeholder="Enter your feedback" required="required" aria-describedby="help-text-feedback" minlength="1" maxlength="10">Initial feedback</textarea
+></div>

@@ -1,5 +1,7 @@
 %NAME adminRow - existing program admin row with its delete form
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramAdmins.existing.delete=Delete
 %CONTEXT
 templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
 # ----------------------------------------------------------------------

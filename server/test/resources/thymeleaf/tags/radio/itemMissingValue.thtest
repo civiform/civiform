@@ -1,0 +1,12 @@
+%NAME cf:radio - item without value throws IllegalStateException
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  id="test"
+  name="test"
+  label="Test">
+  <item id="item1" label="Item 1"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

@@ -1,5 +1,16 @@
 %NAME programCard - pre-screener form shows the Pre-Screener indicator and a Forms button
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramCard.preScreener=Pre-Screener
+adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.categories=Categories:
+adminProgramCard.active=Active
+adminProgramCard.publishedOn=Published on
+adminProgramCard.screens=screens,
+adminProgramCard.question=question
+adminProgramCard.questions=questions
+adminProgramCard.shareLink=Share link
+adminProgramCard.forms=Forms
 %CONTEXT
 card = @views.admin.programs.ProgramAdminIndexPageViewModel$ProgramCard@builder() \
     .id(1L).title("Utility Discount").shortDescription("Help with utilities") \

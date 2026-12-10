@@ -1304,8 +1304,6 @@ tooltip.removeEnumeratorQuestionDisabled=
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
-# Caption for the table showing submissions by program
-caption.submissionsByProgram=プログラム別の提出数（全プログラム）
 # Column header for program name
 content.program=プログラム
 # Column header for number of submissions
@@ -1320,8 +1318,6 @@ content.timeToCompleteP75=完了までの時間（p75）
 content.timeToCompleteP99=完了までの時間（p99）
 # Text on button to download CSV file
 button.downloadCsv=CSV をダウンロード
-# Caption for the table showing submissions by month
-caption.submissionsByMonth=月別提出数（全プログラム）
 # Column header for month
 content.month=月
 
