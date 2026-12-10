@@ -355,16 +355,16 @@ public final class QuestionsListPageMapper {
     }
 
     String badgeText;
-    String badgeClass;
+    String badgeStage;
     if (isActive) {
       badgeText = "Active";
-      badgeClass = "cf-lifecycle-pill--active";
+      badgeStage = "active";
     } else if (isPendingDeletion(question, activeAndDraftQuestions)) {
       badgeText = "Archived";
-      badgeClass = "cf-lifecycle-pill--archived";
+      badgeStage = "archived";
     } else {
       badgeText = "Draft";
-      badgeClass = "cf-lifecycle-pill--draft";
+      badgeStage = "draft";
     }
 
     Optional<Instant> lastModified = question.getLastModifiedTime();
@@ -372,7 +372,7 @@ public final class QuestionsListPageMapper {
     return VersionRow.builder()
         .secondRow(isSecondRow)
         .badgeText(badgeText)
-        .badgeClass(badgeClass)
+        .badgeStage(badgeStage)
         .editedOnTimeText(
             lastModified.map(dateConverter::renderDateTimeHumanReadable).orElse("unknown"))
         .editedOnDateText(lastModified.map(dateConverter::renderDate).orElse("unknown"))
@@ -477,7 +477,7 @@ public final class QuestionsListPageMapper {
             .type(ModalModel.Type.REFERENCING_PROGRAMS)
             .id("uuid-" + UUID.randomUUID())
             .title(String.format("Programs referencing %s", questionName))
-            .widthClass("maxw-tablet")
+            .widthClass("maxw-tablet-lg")
             .showCantArchiveHeader(showCantArchiveHeader)
             .usedProgramNames(defaultNames(grouped.usedPrograms()))
             .addedProgramNames(defaultNames(grouped.addedPrograms()))
