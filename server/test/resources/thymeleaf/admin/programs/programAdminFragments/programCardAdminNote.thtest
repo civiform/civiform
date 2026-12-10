@@ -54,10 +54,8 @@ card = @views.admin.programs.ProgramAdminIndexPageViewModel$ProgramCard@builder(
       data-lifecycle-stage="active"
       class="display-flex flex-align-center padding-y-3 padding-right-3 hover:bg-base-lightest"
     >
-      <span
-        class="cf-lifecycle-pill cf-lifecycle-pill--active"
-      >
-        <svg>iconNoiseControlOff(usa-icon)</svg><span>Active</span>
+      <span class="display-inline-flex flex-align-center flex-none padding-x-1 radius-sm font-sans-2xs line-height-sans-3 text-ink bg-green-warm-10">
+        <svg>iconNoiseControlOff(usa-icon margin-right-05 text-success)</svg><span>Active</span>
       </span>
       <div class="flex-1 margin-left-2 spacing-05">
         <div>

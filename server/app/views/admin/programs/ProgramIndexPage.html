@@ -1,6 +1,53 @@
 <!--/* CiviForm admin's list of all programs. */-->
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramIndexPageViewModel"*/-->
+<!--/* Header buttons, below the page heading and intro. usa-button-group
+       stacks the buttons full width on mobile. */-->
+<th:block th:fragment="callToAction">
+  <ul class="usa-button-group flex-align-center">
+    <li class="usa-button-group__item">
+      <!--/* modal.ts connects each trigger through its "<modal id>-button" id. */-->
+      <button
+        id="download-demographics-csv-modal-button"
+        type="button"
+        class="usa-button usa-button--outline"
+        th:text="#{adminProgramsList.demographics.downloadButton}"
+      ></button>
+    </li>
+    <li class="usa-button-group__item">
+      <!--/* main.ts follows data-redirect-to. */-->
+      <button
+        id="new-program-button"
+        type="button"
+        class="usa-button usa-button--outline"
+        th:data-redirect-to="${model.newProgramUrl}"
+        th:text="#{adminProgramsList.createProgram}"
+      ></button>
+    </li>
+    <li
+      th:if="${model.publishAllTriggerId != null}"
+      class="usa-button-group__item"
+    >
+      <button
+        th:id="${model.publishAllTriggerId}"
+        type="button"
+        class="usa-button"
+        th:text="#{adminProgramsList.publishAllDrafts}"
+      ></button>
+    </li>
+    <!--/* Centered under the stacked buttons on mobile. */-->
+    <li
+      class="usa-button-group__item display-flex flex-justify-center tablet:flex-justify-start"
+    >
+      <a
+        class="usa-link"
+        th:href="${model.importProgramUrl}"
+        th:text="#{adminProgramsList.importProgram}"
+      ></a>
+    </li>
+  </ul>
+</th:block>
+
 <th:block th:fragment="content">
   <!--/* Flash toasts, consumed by toast.ts. They are hidden data divs, so
        position does not matter. */-->
@@ -15,75 +62,11 @@
     th:text="${toast.message}"
   ></div>
 
-  <div class="padding-x-4 padding-y-4 spacing-4">
-    <div class="display-flex flex-wrap flex-justify flex-align-start">
-      <h1 class="margin-right-2" th:text="${model.title}"></h1>
-      <div class="display-flex flex-column flex-align-end spacing-1">
-        <ul class="usa-button-group">
-          <li class="usa-button-group__item">
-            <!--/* modal.ts connects each trigger through its "<modal id>-button" id. */-->
-            <button
-              id="download-demographics-csv-modal-button"
-              type="button"
-              class="usa-button usa-button--outline display-flex flex-align-center"
-            >
-              <svg
-                th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('usa-icon margin-right-05')}"
-              ></svg>
-              <span th:text="#{adminProgramsList.demographics.download}"></span>
-            </button>
-          </li>
-          <li class="usa-button-group__item">
-            <!--/* main.ts follows data-redirect-to. */-->
-            <button
-              id="new-program-button"
-              type="button"
-              class="usa-button usa-button--outline display-flex flex-align-center"
-              th:data-redirect-to="${model.newProgramUrl}"
-            >
-              <svg
-                th:replace="~{admin/shared/LegacySvgFragments :: iconAdd('usa-icon margin-right-05')}"
-              ></svg>
-              <span th:text="#{adminProgramsList.createProgram}"></span>
-            </button>
-          </li>
-          <li
-            th:if="${model.publishAllTriggerId != null}"
-            class="usa-button-group__item"
-          >
-            <button
-              th:id="${model.publishAllTriggerId}"
-              type="button"
-              class="usa-button display-flex flex-align-center"
-            >
-              <svg
-                th:replace="~{admin/shared/LegacySvgFragments :: iconPublish('usa-icon margin-right-05')}"
-              ></svg>
-              <span th:text="#{adminProgramsList.publishAllDrafts}"></span>
-            </button>
-          </li>
-        </ul>
-        <a
-          class="usa-link"
-          th:href="${model.importProgramUrl}"
-          th:text="#{adminProgramsList.importProgram}"
-        ></a>
-      </div>
-    </div>
-
-    <div class="display-flex flex-wrap flex-justify flex-align-end">
-      <h2 class="margin-right-2" th:text="${model.explanation}"></h2>
-      <p
-        class="margin-0 font-sans-xs text-base-dark"
-        th:text="#{adminProgramsList.sortOrder}"
-      ></p>
-    </div>
-
+  <div class="padding-y-4 spacing-4">
     <div>
       <!--/* "In use" / "Disabled" tabs, styled like the API key status
              filters. cf-navigation-tabs underlines the link with
-             aria-current="page" and sets an h2-sized font on the nav, so
-             font-body-lg goes on the children. */-->
+             aria-current="page" and sets an h2-sized font on the nav. */-->
       <nav
         th:unless="${model.tabs.isEmpty()}"
         th:aria-label="#{adminProgramsList.statusNav.ariaLabel}"
@@ -92,69 +75,72 @@
         <th:block th:each="tab, iter : ${model.tabs}">
           <span
             th:unless="${iter.first}"
-            class="cf-navigation-tabs__separator font-body-lg"
+            class="cf-navigation-tabs__separator"
             aria-hidden="true"
           >
             /
           </span>
           <a
             th:href="${tab.url}"
-            class="font-body-lg"
             th:classappend="${tab.selected} ? null : 'usa-link'"
             th:attr="aria-current=${tab.selected} ? 'page' : null"
             th:text="${tab.label}"
           ></a>
         </th:block>
       </nav>
-
-      <div class="spacing-3">
-        <th:block th:each="card : ${model.programCards}">
-          <div
-            th:replace="~{admin/programs/fragments/ProgramIndexProgramCard :: programCard(${card})}"
-          ></div>
-        </th:block>
-      </div>
+      <p
+        class="margin-top-2 margin-bottom-0"
+        th:text="#{adminProgramsList.sortOrder}"
+      ></p>
     </div>
+
+    <th:block th:each="card : ${model.programCards}">
+      <div
+        th:replace="~{admin/programs/fragments/ProgramIndexProgramCard :: programCard(${card})}"
+      ></div>
+    </th:block>
   </div>
 </th:block>
 
-<!--/* Modals, inserted by the layout into #modal-container. The shell matches
-       admin/programs/fragments/LegacyModal, with a per-modal max width. */-->
+<!--/* Modals, inserted by the layout into #modal-container and toggled by
+       modal.ts through the cf-modal and cf-modal-close classes. */-->
 <th:block th:fragment="modals">
   <div
     th:each="modal : ${model.modals}"
     th:id="${modal.id}"
     tabindex="0"
+    role="dialog"
+    aria-modal="true"
     th:attr="aria-labelledby=|${modal.id}-title|"
-    class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
-    th:classappend="${modal.widthClass}"
+    class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxh-viewport overflow-y-auto bg-white radius-md shadow-3 padding-top-6 padding-bottom-8 padding-x-4 tablet:padding-x-10 line-height-sans-5"
+    th:classappend="${modal.widthClass + (modal.type.name() == 'PUBLISH_PROGRAM' ? '' : ' desktop:padding-x-15')}"
   >
-    <div
+    <!--/* The wide modals get the mock's wider side padding on desktop; the
+           narrow publish program modal keeps the tablet padding. */-->
+    <h2
       th:id="|${modal.id}-title|"
-      class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
-    >
-      <div class="font-sans-lg text-base-dark" th:text="${modal.title}"></div>
-    </div>
-    <div class="padding-x-3 padding-bottom-3">
-      <th:block th:switch="${modal.type.name()}">
-        <th:block th:case="'DEMOGRAPHICS_CSV'">
-          <form th:replace="~{:: demographicsModalContent(${modal})}"></form>
-        </th:block>
-        <th:block th:case="'PUBLISH_PROGRAM'">
-          <form th:replace="~{:: publishProgramModalContent(${modal})}"></form>
-        </th:block>
-        <th:block th:case="'PUBLISH_ALL'">
-          <div th:replace="~{:: publishAllModalContent(${modal})}"></div>
-        </th:block>
+      class="font-sans-xl text-bold line-height-sans-3 margin-top-0 margin-bottom-3 padding-right-4"
+      th:text="${modal.title}"
+    ></h2>
+    <th:block th:switch="${modal.type.name()}">
+      <th:block th:case="'DEMOGRAPHICS_CSV'">
+        <form th:replace="~{:: demographicsModalContent(${modal})}"></form>
       </th:block>
-    </div>
+      <th:block th:case="'PUBLISH_PROGRAM'">
+        <form th:replace="~{:: publishProgramModalContent(${modal})}"></form>
+      </th:block>
+      <th:block th:case="'PUBLISH_ALL'">
+        <div th:replace="~{:: publishAllModalContent(${modal})}"></div>
+      </th:block>
+    </th:block>
+    <!--/* Last, so screen readers do not land on it first. */-->
     <button
       type="button"
       th:aria-label="#{adminProgramsList.close}"
-      class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
+      class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto text-base-dark"
     >
       <svg
-        th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-3')}"
+        th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-4')}"
       ></svg>
     </button>
   </div>
@@ -165,28 +151,53 @@
   th:fragment="demographicsModalContent(modal)"
   method="GET"
   th:action="${modal.actionUrl}"
-  class="spacing-3"
 >
-  <p th:text="#{adminProgramsList.demographics.description}"></p>
-  <fieldset class="usa-fieldset">
+  <p
+    class="margin-top-0"
+    th:text="#{adminProgramsList.demographics.description}"
+  ></p>
+  <fieldset class="usa-fieldset margin-top-4">
     <legend
-      class="usa-legend"
+      class="usa-legend usa-legend--large margin-top-0 font-sans-lg text-normal"
       th:text="#{adminProgramsList.demographics.dateRange}"
     ></legend>
     <!--/* The field names should be kept in sync with
            AdminApplicationController.downloadDemographics. */-->
-    <div class="display-flex flex-wrap">
-      <div
-        th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField('demographics-from-date', 'fromDate', #{adminProgramsList.demographics.from}, '', 'margin-right-4 display-flex flex-align-center')}"
-      ></div>
-      <div
-        th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField('demographics-until-date', 'untilDate', #{adminProgramsList.demographics.until}, '', 'display-flex flex-align-center')}"
-      ></div>
+    <div class="grid-row grid-gap-4">
+      <div class="grid-col-12 tablet:grid-col-6 usa-form-group margin-top-1">
+        <label
+          class="usa-label"
+          for="demographics-from-date"
+          th:text="#{adminProgramsList.demographics.from}"
+        ></label>
+        <input
+          type="date"
+          id="demographics-from-date"
+          name="fromDate"
+          class="usa-input"
+        />
+      </div>
+      <div class="grid-col-12 tablet:grid-col-6 usa-form-group margin-top-1">
+        <label
+          class="usa-label"
+          for="demographics-until-date"
+          th:text="#{adminProgramsList.demographics.until}"
+        ></label>
+        <input
+          type="date"
+          id="demographics-until-date"
+          name="untilDate"
+          class="usa-input"
+        />
+      </div>
     </div>
   </fieldset>
-  <button type="submit" class="usa-button display-flex flex-align-center">
+  <button
+    type="submit"
+    class="usa-button display-flex flex-align-center flex-justify-center margin-top-3"
+  >
     <svg
-      th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('usa-icon margin-right-05')}"
+      th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('usa-icon margin-right-1')}"
     ></svg>
     <span th:text="#{adminProgramsList.demographics.download}"></span>
   </button>
@@ -205,7 +216,7 @@
     ></div>
     <p th:text="#{adminProgramsList.publish.universalQuestionsAdvice}"></p>
   </th:block>
-  <ul class="usa-button-group">
+  <ul class="usa-button-group flex-align-center">
     <li class="usa-button-group__item">
       <button
         type="submit"
@@ -221,28 +232,35 @@
 </form>
 
 <!--/* Content of the modal that publishes all draft programs and questions. */-->
-<div th:fragment="publishAllModalContent(modal)" class="spacing-3">
-  <div
-    th:replace="~{:: warningAlert(#{adminProgramsList.publishAll.warning.heading}, #{adminProgramsList.publishAll.warning.description})}"
-  ></div>
+<div th:fragment="publishAllModalContent(modal)">
+  <p class="margin-top-0">
+    [[#{adminProgramsList.publishAll.warning.heading}]]
+    [[#{adminProgramsList.publishAll.warning.description}]]
+  </p>
 
-  <div class="cf-admin-publish-references-program spacing-1">
-    <p class="text-bold font-sans-md" th:text="${modal.programsHeading}"></p>
+  <div class="cf-admin-publish-references-program margin-top-4">
+    <p
+      class="text-bold margin-bottom-05"
+      th:text="${modal.programsHeading}"
+    ></p>
     <p
       th:if="${modal.draftPrograms.isEmpty()}"
-      class="padding-left-2"
+      class="text-italic margin-top-0"
       th:text="#{adminProgramsList.publishAll.none}"
     ></p>
-    <ul th:unless="${modal.draftPrograms.isEmpty()}" class="usa-list">
+    <ul
+      th:unless="${modal.draftPrograms.isEmpty()}"
+      class="usa-list margin-top-0"
+    >
       <!--/* The spans and link hug each other so no whitespace text node lands
              between them; browser tests compare the items' exact text. */-->
       <li th:each="program : ${modal.draftPrograms}">
-        <span class="text-bold" th:text="${program.name}"></span
+        <span th:text="${program.name}"></span
         ><span
           >[[${program.visibilityText}]]<span
             th:if="${program.universalQuestionsText != null}"
-            th:text="|- ${program.universalQuestionsText}|"
-          ></span></span
+            >-
+            <em th:text="${program.universalQuestionsText}"></em></span></span
         ><a
           class="usa-link"
           th:href="${program.editUrl}"
@@ -252,17 +270,22 @@
     </ul>
   </div>
 
-  <div class="cf-admin-publish-references-question spacing-1">
-    <p class="text-bold font-sans-md" th:text="${modal.questionsHeading}"></p>
+  <div class="cf-admin-publish-references-question margin-top-4">
+    <p
+      class="text-bold margin-bottom-05"
+      th:text="${modal.questionsHeading}"
+    ></p>
     <p
       th:if="${modal.draftQuestions.isEmpty()}"
-      class="padding-left-2"
+      class="text-italic margin-top-0"
       th:text="#{adminProgramsList.publishAll.none}"
     ></p>
-    <ul th:unless="${modal.draftQuestions.isEmpty()}" class="usa-list">
+    <ul
+      th:unless="${modal.draftQuestions.isEmpty()}"
+      class="usa-list margin-top-0"
+    >
       <li th:each="question : ${modal.draftQuestions}">
-        <span class="text-bold" th:text="${question.text}"></span
-        ><span th:text="' - '"></span
+        <span th:text="${question.text}"></span><span th:text="' - '"></span
         ><a
           class="usa-link"
           th:href="${question.editUrl}"
@@ -273,7 +296,7 @@
     </ul>
   </div>
 
-  <ul class="usa-button-group">
+  <ul class="usa-button-group flex-align-center margin-top-3">
     <li class="usa-button-group__item">
       <form method="POST" th:action="${modal.actionUrl}">
         <input
