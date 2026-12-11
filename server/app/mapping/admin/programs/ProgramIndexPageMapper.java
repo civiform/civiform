@@ -498,7 +498,7 @@ public final class ProgramIndexPageMapper {
         .type(ModalModel.Type.PUBLISH_PROGRAM)
         .id(publishModalId(program))
         .title(title)
-        .widthClass("maxw-mobile-lg")
+        .widthClass("maxw-tablet")
         .actionUrl(routes.AdminProgramController.publishProgram(program.id()).url())
         .missingUniversalQuestions(
             countMissingUniversalQuestions(program, universalQuestionIds) > 0)
