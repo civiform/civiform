@@ -627,6 +627,8 @@ content.loginToExistingAccount=ወደ ነባር መለያ ይግቡ
 alert.loginOnly=ለዚህ ፕሮግራም ለማመልከት መግባት አለብዎ
 # Description text in an alert that explains why the user must log in to apply for the program
 alert.loginOnlyDescription=እባክዎ በዚህ ማመልከቻ ለመቀጠል እባክዎ ይግቡ ወይም መለያ ይፍጠሩ።
+# Informational "alert" title on the application review page for a program that is no longer open to this applicant. They can still see their answers but can't edit or submit them
+alert.noLongerAcceptingApplications=This program is no longer accepting applications
 
 #-------------------------------------------------------------------------------------------------------------------------#
 # APPLICANT DUPLICATE SUBMISSION PAGE/MODAL - text for a page informing the applicant of a duplicate submission and redirecting #
