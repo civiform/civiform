@@ -147,7 +147,7 @@ public final class SamlProfileCreator extends AuthenticatorProfileCreator {
         getAuthorityId(saml2Profile)
             .orElseThrow(
                 () -> new InvalidSamlProfileException("Unable to get authority ID from profile"));
-    civiFormProfile.setAuthorityId(authorityId).join();
+    civiFormProfile.setAuthorityIdSync(authorityId);
 
     final String locale = saml2Profile.getAttribute("locale", String.class);
     final boolean hasLocale = !Strings.isNullOrEmpty(locale);
@@ -161,28 +161,24 @@ public final class SamlProfileCreator extends AuthenticatorProfileCreator {
     final boolean hasLastName = !Strings.isNullOrEmpty(lastName);
 
     if (hasLocale || hasFirstName || hasLastName) {
-      civiFormProfile
-          .getApplicant()
-          .thenApplyAsync(
-              applicant -> {
-                if (hasLocale) {
-                  applicant.getApplicantData().setPreferredLocale(Locale.forLanguageTag(locale));
-                }
-                if (hasFirstName && hasLastName) {
-                  applicant.setUserName(String.format("%s %s", firstName, lastName));
-                } else if (hasFirstName) {
-                  applicant.setUserName(firstName);
-                } else if (hasLastName) {
-                  applicant.setUserName(lastName);
-                }
-                applicant.save();
-                return null;
-              })
-          .toCompletableFuture()
-          .join();
+      ApplicantModel applicant = civiFormProfile.getApplicantSync();
+
+      if (hasLocale) {
+        applicant.getApplicantData().setPreferredLocale(Locale.forLanguageTag(locale));
+      }
+
+      if (hasFirstName && hasLastName) {
+        applicant.setUserName(String.format("%s %s", firstName, lastName));
+      } else if (hasFirstName) {
+        applicant.setUserName(firstName);
+      } else if (hasLastName) {
+        applicant.setUserName(lastName);
+      }
+
+      applicant.save();
     }
     String emailAddress = saml2Profile.getEmail();
-    civiFormProfile.setEmailAddress(emailAddress).join();
+    civiFormProfile.setEmailAddressSync(emailAddress);
 
     civiFormProfile.getProfileData().addAttribute(CommonProfileDefinition.EMAIL, emailAddress);
     // Meaning: whatever you signed in with most recently is the role you have.
@@ -207,7 +203,7 @@ public final class SamlProfileCreator extends AuthenticatorProfileCreator {
   }
 
   ImmutableSet<Role> roles(CiviFormProfile profile) {
-    if (profile.getAccount().join().getMemberOfGroup().isPresent()) {
+    if (profile.getAccountSync().getMemberOfGroup().isPresent()) {
       return ImmutableSet.of(Role.ROLE_TI);
     }
     return ImmutableSet.of(Role.ROLE_APPLICANT);
