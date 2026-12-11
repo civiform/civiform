@@ -4,6 +4,9 @@ import {
   showError,
   canUploadMoreFiles,
   maybeHideFileLimitError,
+  hasUploadInProgress,
+  markUploadFinished,
+  markUploadStarted,
   maybeShowFileLimitError,
   resetUswdsFileInput,
   syncServerErrorState,
@@ -76,7 +79,7 @@ export const init = () => {
         fileUploadContainer?.querySelector<HTMLElement>(
           FILE_LIMIT_REACHED_ERROR_SELECTOR,
         ) as HTMLElement,
-        replacementInputProcessor(),
+        replacementInputProcessor(fileUploadContainer as HTMLElement),
       )
       event.preventDefault()
       return
@@ -93,6 +96,9 @@ export const init = () => {
     }
 
     watchForStalledUpload(event.detail.xhr)
+    if (fileUploadContainer) {
+      markUploadStarted(fileUploadContainer as HTMLElement)
+    }
     fileUploadsInProgress++
     document.body.classList.add(CF_FILE_UPLOAD_IN_PROGRESS_CLASS)
     toggleDisabledState()
@@ -107,6 +113,9 @@ export const init = () => {
       CF_FILE_UPLOAD_CONTAINER_SELECTOR,
     )
 
+    if (fileUploadContainer) {
+      markUploadFinished(fileUploadContainer as HTMLElement)
+    }
     fileUploadsInProgress--
     if (fileUploadsInProgress <= 0) {
       fileUploadsInProgress = 0
@@ -258,14 +267,18 @@ const resetFileInput = (event: HtmxAfterRequestEvent) => {
   ) as HTMLElement
   if (!fileUploadContainer) return
 
-  resetUswdsFileInput(fileUploadContainer, replacementInputProcessor())
+  resetUswdsFileInput(
+    fileUploadContainer,
+    replacementInputProcessor(fileUploadContainer),
+  )
 }
 
 /**
- * What to do with an input that replaces the file input, or nothing while an upload may still be
- * running. See resetUswdsFileInput.
+ * What to do with an input that replaces the file input, or nothing while an upload from this
+ * question may still be running. Uploads in other questions don't matter, because they don't use
+ * this input. See resetUswdsFileInput.
  */
-const replacementInputProcessor = () =>
-  fileUploadsInProgress === 0
-    ? (input: HTMLInputElement) => htmx.process(input)
-    : undefined
+const replacementInputProcessor = (fileUploadContainer: HTMLElement) =>
+  hasUploadInProgress(fileUploadContainer)
+    ? undefined
+    : (input: HTMLInputElement) => htmx.process(input)

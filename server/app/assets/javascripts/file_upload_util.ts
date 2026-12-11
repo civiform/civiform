@@ -165,6 +165,30 @@ export const hideError = (
   }
 }
 
+// The number of uploads running for each file upload question, so that one question's upload is
+// not mistaken for another's.
+const uploadsInProgressByQuestion = new WeakMap<HTMLElement, number>()
+
+export const markUploadStarted = (fileUploadContainer: HTMLElement) => {
+  uploadsInProgressByQuestion.set(
+    fileUploadContainer,
+    (uploadsInProgressByQuestion.get(fileUploadContainer) ?? 0) + 1,
+  )
+}
+
+export const markUploadFinished = (fileUploadContainer: HTMLElement) => {
+  uploadsInProgressByQuestion.set(
+    fileUploadContainer,
+    Math.max(
+      (uploadsInProgressByQuestion.get(fileUploadContainer) ?? 0) - 1,
+      0,
+    ),
+  )
+}
+
+export const hasUploadInProgress = (fileUploadContainer: HTMLElement) =>
+  (uploadsInProgressByQuestion.get(fileUploadContainer) ?? 0) > 0
+
 // Classes htmx puts on an element while it is working with it. A copy of the element must not keep
 // them, because nothing would remove them.
 const HTMX_WORKING_CLASSES = [
