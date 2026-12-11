@@ -9,7 +9,7 @@
           <em class="usa-logo__text">
             <a href="/" title="CiviForm">
               <img
-                alt="PLACEHOLDER IMAGE"
+                alt="CiviForm"
                 src="/assets/Images/civiform-logo.png"
                 class="cf-admin-header-logo"
               />
@@ -39,7 +39,7 @@
 
           <li
             class="usa-nav__primary-item"
-            th:href="${adminCommonHeader.showApi()}"
+            th:if="${adminCommonHeader.showApi()}"
           >
             <button
               type="button"

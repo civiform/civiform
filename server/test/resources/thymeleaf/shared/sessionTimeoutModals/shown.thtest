@@ -46,7 +46,7 @@ templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").bui
             id="session-inactivity-warning-heading"
           >Session ending soon</h2>
           <div
-            class="usa-prose margin-y-3"
+            class="margin-y-3"
             id="session-inactivity-warning-description"
           >
             <div>
@@ -115,7 +115,7 @@ templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").bui
             class="usa-modal__heading"
             id="session-length-warning-heading"
           >Session ending soon</h2>
-          <div class="usa-prose margin-y-3" id="session-length-warning-description">
+          <div class="margin-y-3" id="session-length-warning-description">
             <div>
               <p>Length message</p>
             </div>

@@ -510,10 +510,10 @@ Example with two column checkbox list
 }
 
 // Inline page-section nav used to switch between sibling views
-// (e.g. API Docs / Schema Viewer). Styled to read as an h2, with
-// the current view marked via aria-current="page".
+// (e.g. API Docs / Schema Viewer). Styled to read as a bold sans h2, matching
+// the admin headings, with the current view marked via aria-current="page".
 .cf-navigation-tabs {
-  @include u-font('heading', 'xl');
+  @include u-font('sans', 'xl');
   @include u-text('bold');
   @include u-margin-bottom(4);
 

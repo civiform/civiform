@@ -26,15 +26,19 @@ export class ToastController {
     ' 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z'
 
   constructor() {
-    const toastContainer = document.createElement('div')
-    toastContainer.setAttribute('id', ToastController.CONTAINER_ID)
-    toastContainer.classList.add(
-      'cf-toast-container',
-      'position-absolute',
-      'display-none',
-      'z-100',
-    )
-    document.body.appendChild(toastContainer)
+    // A layout can place the container itself to control where toasts show.
+    // Otherwise it goes at the end of the body.
+    if (!document.getElementById(ToastController.CONTAINER_ID)) {
+      const toastContainer = document.createElement('div')
+      toastContainer.setAttribute('id', ToastController.CONTAINER_ID)
+      toastContainer.classList.add(
+        'cf-toast-container',
+        'position-absolute',
+        'display-none',
+        'z-100',
+      )
+      document.body.appendChild(toastContainer)
+    }
 
     ToastController.maybeShowToasts()
   }
