@@ -165,10 +165,93 @@ export const hideError = (
   }
 }
 
+// The number of uploads running for each file upload question, so that one question's upload is
+// not mistaken for another's.
+const uploadsInProgressByQuestion = new WeakMap<HTMLElement, number>()
+
+export const markUploadStarted = (fileUploadContainer: HTMLElement) => {
+  uploadsInProgressByQuestion.set(
+    fileUploadContainer,
+    (uploadsInProgressByQuestion.get(fileUploadContainer) ?? 0) + 1,
+  )
+}
+
+export const markUploadFinished = (fileUploadContainer: HTMLElement) => {
+  uploadsInProgressByQuestion.set(
+    fileUploadContainer,
+    Math.max(
+      (uploadsInProgressByQuestion.get(fileUploadContainer) ?? 0) - 1,
+      0,
+    ),
+  )
+}
+
+export const hasUploadInProgress = (fileUploadContainer: HTMLElement) =>
+  (uploadsInProgressByQuestion.get(fileUploadContainer) ?? 0) > 0
+
+// Classes htmx puts on an element while it is working with it. A copy of the element must not keep
+// them, because nothing would remove them.
+const HTMX_WORKING_CLASSES = [
+  'htmx-request',
+  'htmx-added',
+  'htmx-settling',
+  'htmx-swapping',
+]
+
+/**
+ * Clears the file the USWDS file input shows and puts it back in its starting state, and returns
+ * the input, which may be a new element.
+ *
+ * USWDS adds a change listener to the input each time it sets the input up, and its teardown does
+ * not remove it. Setting the input up again only with off() and on() leaves every earlier listener
+ * on the input, and each one adds its own "Selected file" heading when a file is chosen, so the
+ * number of headings grows with every reset. Replacing the input with a copy drops all of its
+ * listeners.
+ *
+ * @param processReplacementInput tells htmx about the copy so that choosing a file still starts an
+ *   upload. The input is only replaced when this is given. Leave it out while an upload from this
+ *   input may still be running: that upload's events refer to the old input, and a replaced input
+ *   is no longer on the page for them to find the question from, so the earlier listeners are kept
+ *   instead.
+ */
+export const resetUswdsFileInput = (
+  fileUploadContainer: HTMLElement,
+  processReplacementInput?: (input: HTMLInputElement) => void,
+): HTMLInputElement | null => {
+  const fileInput =
+    fileUploadContainer.querySelector<HTMLInputElement>('input[type=file]')
+  if (fileInput == null) {
+    return null
+  }
+
+  // Taking the USWDS setup apart moves the input in the page, which takes focus away from it.
+  const hadFocus = document.activeElement === fileInput
+  fileInput.value = ''
+  uswdsFileInput.off(fileUploadContainer)
+
+  let resetInput = fileInput
+  try {
+    if (processReplacementInput != null) {
+      resetInput = fileInput.cloneNode(true) as HTMLInputElement
+      resetInput.classList.remove(...HTMX_WORKING_CLASSES)
+      fileInput.replaceWith(resetInput)
+      processReplacementInput(resetInput)
+    }
+  } finally {
+    // The input must always be set up again, or the question is left without its drop zone.
+    uswdsFileInput.on(fileUploadContainer)
+  }
+  if (hadFocus) {
+    resetInput.focus()
+  }
+  return resetInput
+}
+
 export const maybeShowFileLimitError = (
   fileUploadContainer: HTMLElement,
   fileInput: HTMLInputElement,
   errorMessageContainer: HTMLElement,
+  processReplacementInput?: (input: HTMLInputElement) => void,
 ) => {
   const canUploadMore = canUploadMoreFiles(fileUploadContainer)
   if (canUploadMore) {
@@ -179,12 +262,13 @@ export const maybeShowFileLimitError = (
     showError(errorMessageContainer, fileInput)
   }
 
-  fileInput.value = ''
-  uswdsFileInput.off(fileUploadContainer)
-  uswdsFileInput.on(fileUploadContainer)
+  const resetFileInput = resetUswdsFileInput(
+    fileUploadContainer,
+    processReplacementInput,
+  )
 
-  if (document.activeElement !== fileInput) {
-    fileInput.focus()
+  if (document.activeElement !== resetFileInput) {
+    resetFileInput?.focus()
   }
 }
 

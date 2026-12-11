@@ -1033,6 +1033,29 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       }
     })
 
+    /** Regression test for https://github.com/civiform/civiform/issues/14778. */
+    test('a failed upload shows one selected file entry after earlier uploads', async ({
+      page,
+      applicantQuestions,
+    }) => {
+      await applicantQuestions.applyProgram(programName)
+
+      await applicantQuestions.answerFileUploadQuestionFromAssets(
+        'file-upload.png',
+      )
+      await waitForHtmxReady(page)
+      await applicantQuestions.answerFileUploadQuestionFromAssets(
+        'file-upload-second.png',
+      )
+      await waitForHtmxReady(page)
+
+      await applicantQuestions.answerFileUploadQuestionWithMismatchedContent()
+
+      await expect(
+        page.locator('.usa-file-input__preview-heading'),
+      ).toHaveCount(1)
+    })
+
     test('remove button has correct aria-label', async ({
       applicantQuestions,
       page,
