@@ -7,6 +7,7 @@ import static play.mvc.Http.Status.SEE_OTHER;
 import static play.mvc.Http.Status.UNAUTHORIZED;
 import static play.test.Helpers.contentAsString;
 import static support.FakeRequestBuilder.fakeRequest;
+import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import auth.ProfileUtils;
 import auth.ProgramAccessChecks;
@@ -292,5 +293,46 @@ public final class ApplicantProgramDisplayModeAuthorizationTest extends WithMock
         .build();
 
     assertThat(edit(olderVersion).status()).isEqualTo(UNAUTHORIZED);
+  }
+
+  private ProgramModel loginOnlyProgram() {
+    return ProgramBuilder.newActiveProgram("login-only-program", DisplayMode.PUBLIC)
+        .withLoginOnly(true)
+        .withBlock()
+        .withRequiredQuestion(testQuestionBank().nameApplicantName())
+        .build();
+  }
+
+  @Test
+  public void edit_loginOnlyProgram_guest_isServedTheSignInPrompt() {
+    ProgramModel program = loginOnlyProgram();
+
+    Result result = edit(program);
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).contains("You must log in to apply for this program");
+  }
+
+  @Test
+  public void submit_loginOnlyProgram_guestWithDraftApplication_redirectsHome() {
+    ProgramModel program = loginOnlyProgram();
+    resourceCreator().insertApplication(applicant, program, LifecycleStage.DRAFT);
+
+    Result result =
+        reviewController()
+            .submit(fakeRequestBuilder().method("POST").build(), program.id)
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(SEE_OTHER);
+    assertThat(result.redirectLocation()).hasValue("/");
+  }
+
+  @Test
+  public void edit_loginOnlyProgram_applicantWithAnAccount_isServed() {
+    ProgramModel program = loginOnlyProgram();
+    applicant.getAccount().setAuthorityId("authority-id").save();
+
+    assertThat(edit(program).status()).isEqualTo(OK);
   }
 }

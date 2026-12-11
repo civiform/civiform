@@ -2,13 +2,17 @@ package auth;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 
+import com.google.common.base.Strings;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import javax.inject.Inject;
+import models.AccountModel;
+import models.ApplicantModel;
 import models.DisplayMode;
 import play.libs.typedmap.TypedKey;
 import play.mvc.Http;
+import repository.AccountRepository;
 import repository.ApplicationRepository;
 import repository.ProgramRepository;
 import repository.VersionRepository;
@@ -47,17 +51,20 @@ public final class ProgramAccessChecks {
   private final ProgramRepository programRepository;
   private final VersionRepository versionRepository;
   private final ApplicationRepository applicationRepository;
+  private final AccountRepository accountRepository;
 
   @Inject
   public ProgramAccessChecks(
       ProfileUtils profileUtils,
       ProgramRepository programRepository,
       VersionRepository versionRepository,
-      ApplicationRepository applicationRepository) {
+      ApplicationRepository applicationRepository,
+      AccountRepository accountRepository) {
     this.profileUtils = checkNotNull(profileUtils);
     this.programRepository = checkNotNull(programRepository);
     this.versionRepository = checkNotNull(versionRepository);
     this.applicationRepository = checkNotNull(applicationRepository);
+    this.accountRepository = checkNotNull(accountRepository);
   }
 
   /**
@@ -71,6 +78,7 @@ public final class ProgramAccessChecks {
    *   <li>Select-TI programs are limited to intermediaries in the program's TI groups, CiviForm
    *       admins and the program's admins.
    *   <li>Disabled programs are limited to CiviForm admins and the program's admins.
+   *   <li>Guests can't change applications to programs that require an account.
    * </ul>
    *
    * @param applicantId the applicant the request acts for. For a trusted intermediary this is the
@@ -139,7 +147,7 @@ public final class ProgramAccessChecks {
                                   : activeOrRequestedDefinition(requestedProgram))
                               .thenCompose(
                                   programDefinition ->
-                                      checkDisplayMode(
+                                      checkDisplayModeAndSignIn(
                                           request,
                                           profile,
                                           optionalApplicantId.or(
@@ -169,6 +177,65 @@ public final class ProgramAccessChecks {
                 optionalProgram
                     .map(programRepository::getShallowProgramDefinition)
                     .orElse(requestedDefinition));
+  }
+
+  private CompletionStage<Access> checkDisplayModeAndSignIn(
+      Http.Request request,
+      CiviFormProfile profile,
+      Optional<Long> optionalApplicantId,
+      ProgramDefinition programDefinition,
+      boolean allowViewOfOwnApplication) {
+    CompletionStage<Access> displayModeAccess =
+        checkDisplayMode(
+            request, profile, optionalApplicantId, programDefinition, allowViewOfOwnApplication);
+    if (!requiresSignIn(request, profile, programDefinition)) {
+      return displayModeAccess;
+    }
+    if (optionalApplicantId.isEmpty()) {
+      return CompletableFuture.failedFuture(new SecurityException());
+    }
+    return displayModeAccess.thenCompose(
+        access ->
+            isSignedIn(optionalApplicantId.get())
+                .thenCompose(
+                    signedIn ->
+                        signedIn
+                            ? CompletableFuture.completedFuture(access)
+                            : CompletableFuture.failedFuture(new SecurityException())));
+  }
+
+  // A guest can't change an application to a program that requires an account, even one they
+  // started earlier. Pages are still served, since they show guests a sign-in prompt in place of
+  // the form. Trusted intermediaries act for clients who may not have signed in themselves, and
+  // CiviForm admins pass every program check.
+  private static boolean requiresSignIn(
+      Http.Request request, CiviFormProfile profile, ProgramDefinition programDefinition) {
+    return programDefinition.loginOnly()
+        && !isPageRequest(request)
+        && !profile.isTrustedIntermediary()
+        && !profile.isCiviFormAdmin();
+  }
+
+  private static boolean isPageRequest(Http.Request request) {
+    return request.method().equals("GET") || request.method().equals("HEAD");
+  }
+
+  // Signed in means the account has an authority ID, or a TI created it for a client, as the page
+  // decides what to show.
+  private CompletionStage<Boolean> isSignedIn(long applicantId) {
+    return accountRepository
+        .lookupApplicant(applicantId)
+        .thenApply(
+            optionalApplicant ->
+                optionalApplicant
+                    .map(ApplicantModel::getAccount)
+                    .filter(ProgramAccessChecks::isNotGuest)
+                    .isPresent());
+  }
+
+  private static boolean isNotGuest(AccountModel account) {
+    return !Strings.isNullOrEmpty(account.getAuthorityId())
+        || account.getManagedByGroup().isPresent();
   }
 
   private CompletionStage<Access> checkDisplayMode(
