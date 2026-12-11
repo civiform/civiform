@@ -11,12 +11,14 @@ import static support.FakeRequestBuilder.fakeRequest;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import com.google.common.collect.ImmutableMap;
 import com.typesafe.config.Config;
 import controllers.WithMockedProfiles;
 import controllers.geo.AddressSuggestionJsonSerializer;
 import junitparams.JUnitParamsRunner;
 import models.ApplicantModel;
+import models.DisplayMode;
 import models.ProgramModel;
 import models.QuestionModel;
 import org.junit.Before;
@@ -79,7 +81,8 @@ public final class ApplicantAddressCorrectionControllerTest extends WithMockedPr
             instanceOf(ProgramSlugHandler.class),
             instanceOf(ApplicantRoutes.class),
             instanceOf(EligibilityAlertSettingsCalculator.class),
-            instanceOf(MonitoringMetricCounters.class));
+            instanceOf(MonitoringMetricCounters.class),
+            instanceOf(ProgramAccessChecks.class));
 
     subject =
         new ApplicantAddressCorrectionController(
@@ -91,7 +94,8 @@ public final class ApplicantAddressCorrectionControllerTest extends WithMockedPr
             instanceOf(VersionRepository.class),
             instanceOf(ProgramSlugHandler.class),
             instanceOf(AddressSuggestionJsonSerializer.class),
-            instanceOf(MonitoringMetricCounters.class));
+            instanceOf(MonitoringMetricCounters.class),
+            instanceOf(ProgramAccessChecks.class));
   }
 
   @Test
@@ -309,5 +313,27 @@ public final class ApplicantAddressCorrectionControllerTest extends WithMockedPr
             new ApplicantRequestedActionWrapper())
         .toCompletableFuture()
         .join();
+  }
+
+  @Test
+  public void addressCorrection_tiOnlyProgram_applicantWhoIsNotTi_isRejected() {
+    ProgramModel tiOnlyProgram =
+        ProgramBuilder.newActiveProgram("ti-only-program", DisplayMode.TI_ONLY)
+            .withBlock()
+            .withRequiredCorrectedAddressQuestion(testQuestionBank().addressApplicantAddress())
+            .build();
+
+    Result result =
+        subject
+            .addressCorrection(
+                fakeRequest(),
+                String.valueOf(tiOnlyProgram.id),
+                /* blockId= */ "1",
+                /* inReview= */ false,
+                new ApplicantRequestedActionWrapper())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(FORBIDDEN);
   }
 }
