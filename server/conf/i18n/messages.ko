@@ -627,6 +627,8 @@ content.loginToExistingAccount=기존 계정에 로그인
 alert.loginOnly=이 프로그램에 지원하려면 로그인해야 합니다
 # Description text in an alert that explains why the user must log in to apply for the program
 alert.loginOnlyDescription=이 지원서로 계속 진행하려면 로그인하거나 계정을 생성해 주세요.
+# Informational "alert" title on the application review page for a program that is no longer open to this applicant. They can still see their answers but can't edit or submit them
+alert.noLongerAcceptingApplications=This program is no longer accepting applications
 
 #-------------------------------------------------------------------------------------------------------------------------#
 # APPLICANT DUPLICATE SUBMISSION PAGE/MODAL - text for a page informing the applicant of a duplicate submission and redirecting #
