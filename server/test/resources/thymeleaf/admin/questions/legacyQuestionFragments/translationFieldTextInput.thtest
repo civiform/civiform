@@ -19,15 +19,15 @@ field = @views.admin.questions.QuestionTranslationPageViewModel$TranslationField
 # ----------------------------------------------------------------------
 %OUTPUT
 <div class="grid-row grid-gap-3">
-  <div class="grid-col-6">
+  <div class="grid-col-12 tablet:grid-col-6">
     <div class="usa-form-group spacing-05">
       <label class="usa-label" for="opt-1-es">Answer option</label>
       <input type="text" class="usa-input maxw-full" maxlength="10000" id="opt-1-es" name="options[]" value="Si &lt;b&gt;" />
     </div>
   </div>
-  <div class="grid-col-6 display-flex flex-column">
-    <div class="flex-fill spacing-05 padding-x-1 padding-y-05 bg-base-lightest font-sans-2xs">
-      <div class="text-semibold">English text:</div>
+  <div class="grid-col-12 tablet:grid-col-6 margin-top-1 tablet:margin-top-0 display-flex flex-column">
+    <div class="flex-fill spacing-05 padding-x-105 padding-y-1 radius-md bg-base-lightest text-ink font-sans-2xs">
+      <div class="text-bold">English text:</div>
       <div class="spacing-0"><p>Yes</p></div>
     </div>
   </div>

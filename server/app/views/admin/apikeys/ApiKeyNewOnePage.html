@@ -1,19 +1,19 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.apikeys.ApiKeyNewOnePageViewModel"*/-->
 <th:block th:fragment="content">
-  <div class="padding-x-4">
-    <h1 class="margin-y-2" th:text="${model.title}"></h1>
-
+  <div class="padding-y-4">
     <!--/* Empty state: the legacy view rendered this from renderNoPrograms. */-->
-    <div
+    <p
       th:unless="${model.showForm}"
+      class="margin-0"
       th:text="#{adminApiKeys.new.noPrograms}"
-    ></div>
+    ></p>
 
     <form
       th:if="${model.showForm}"
       method="POST"
       th:action="${model.formActionUrl}"
+      class="maxw-mobile-lg spacing-4"
     >
       <input
         hidden
@@ -21,54 +21,106 @@
         name="csrfToken"
       />
 
-      <h2 th:text="#{adminApiKeys.new.name.heading}"></h2>
-      <p th:text="#{adminApiKeys.new.name.description}"></p>
-      <div
-        th:replace="~{admin/apikeys/fragments/ApiKeyFormFields :: inputField('keyName', #{adminApiKeys.new.name.label}, 'text', ${model.keyNameValue}, ${model.keyNameError})}"
-      ></div>
-
-      <h2 th:text="#{adminApiKeys.new.expiration.heading}"></h2>
-      <p th:text="#{adminApiKeys.new.expiration.description}"></p>
-      <div
-        th:replace="~{admin/apikeys/fragments/ApiKeyFormFields :: inputField('expiration', #{adminApiKeys.new.expiration.label}, 'date', ${model.expirationValue}, ${model.expirationError})}"
-      ></div>
-
-      <h2 th:text="#{adminApiKeys.new.subnet.heading}"></h2>
-      <p>
-        [[#{adminApiKeys.new.subnet.description.beforeLink}]]
-        <a
-          href="https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="usa-link usa-link--external"
-          >[[#{adminApiKeys.new.subnet.description.linkText}]]</a
-        >
-        [[#{adminApiKeys.new.subnet.description.afterLink}]]
-      </p>
-      <div
-        th:replace="~{admin/apikeys/fragments/ApiKeyFormFields :: inputField('subnet', #{adminApiKeys.new.subnet.label}, 'text', ${model.subnetValue}, ${model.subnetError})}"
-      ></div>
-
-      <h2 th:text="#{adminApiKeys.new.programs.heading}"></h2>
-      <p th:text="#{adminApiKeys.new.programs.description}"></p>
-      <span
-        th:if="${model.showProgramsError}"
-        class="usa-error-message"
-        th:text="#{adminApiKeys.new.programs.error}"
-      ></span>
-
-      <th:block th:each="program : ${model.programCheckboxes}">
+      <section class="spacing-3">
+        <h2
+          class="font-sans-xl text-bold"
+          th:text="#{adminApiKeys.new.name.heading}"
+        ></h2>
+        <p
+          class="margin-bottom-0"
+          th:text="#{adminApiKeys.new.name.description}"
+        ></p>
         <div
-          th:replace="~{admin/apikeys/fragments/ApiKeyFormFields :: programCheckbox(${program})}"
+          th:replace="~{admin/apikeys/fragments/ApiKeyFormFields :: inputField('keyName', #{adminApiKeys.new.name.label}, 'text', ${model.keyNameValue}, ${model.keyNameError})}"
         ></div>
-      </th:block>
+      </section>
 
-      <button
-        type="submit"
-        class="usa-button margin-top-3"
-        id="apikey-submit-button"
-        th:text="#{adminApiKeys.new.save}"
-      ></button>
+      <section class="spacing-3">
+        <h2
+          class="font-sans-xl text-bold"
+          th:text="#{adminApiKeys.new.expiration.heading}"
+        ></h2>
+        <p
+          class="margin-bottom-0"
+          th:text="#{adminApiKeys.new.expiration.description}"
+        ></p>
+        <div
+          th:replace="~{admin/apikeys/fragments/ApiKeyFormFields :: inputField('expiration', #{adminApiKeys.new.expiration.label}, 'date', ${model.expirationValue}, ${model.expirationError})}"
+        ></div>
+      </section>
+
+      <section class="spacing-3">
+        <h2
+          class="font-sans-xl text-bold"
+          th:text="#{adminApiKeys.new.subnet.heading}"
+        ></h2>
+        <p class="margin-bottom-0">
+          [[#{adminApiKeys.new.subnet.description.beforeLink}]]
+          <a
+            href="https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="usa-link usa-link--external"
+            >[[#{adminApiKeys.new.subnet.description.linkText}]]</a
+          >
+          [[#{adminApiKeys.new.subnet.description.afterLink}]]
+        </p>
+        <div
+          th:replace="~{admin/apikeys/fragments/ApiKeyFormFields :: inputField('subnet', #{adminApiKeys.new.subnet.label}, 'text', ${model.subnetValue}, ${model.subnetError})}"
+        ></div>
+      </section>
+
+      <section class="spacing-3">
+        <h2
+          id="api-key-programs-heading"
+          class="font-sans-xl text-bold"
+          th:text="#{adminApiKeys.new.programs.heading}"
+        ></h2>
+        <p
+          id="api-key-programs-description"
+          class="margin-bottom-0"
+          th:text="#{adminApiKeys.new.programs.description}"
+        ></p>
+        <!--/* The heading and description name the checkbox group, so the
+               fieldset needs no visible legend. */-->
+        <fieldset
+          class="usa-fieldset"
+          aria-labelledby="api-key-programs-heading"
+          th:attr="aria-describedby=${model.showProgramsError} ? 'api-key-programs-description api-key-programs-error' : 'api-key-programs-description'"
+        >
+          <span
+            th:if="${model.showProgramsError}"
+            id="api-key-programs-error"
+            class="usa-error-message"
+            th:text="#{adminApiKeys.new.programs.error}"
+          ></span>
+          <th:block th:each="program : ${model.programCheckboxes}">
+            <div
+              th:replace="~{admin/apikeys/fragments/ApiKeyFormFields :: programCheckbox(${program})}"
+            ></div>
+          </th:block>
+        </fieldset>
+      </section>
+
+      <ul class="usa-button-group">
+        <li class="usa-button-group__item">
+          <!--/* data-redirect-to is picked up by main.ts. */-->
+          <button
+            type="button"
+            th:data-redirect-to="${model.cancelUrl}"
+            class="usa-button usa-button--outline usa-button--big"
+            th:text="#{adminApiKeys.new.cancel}"
+          ></button>
+        </li>
+        <li class="usa-button-group__item">
+          <button
+            type="submit"
+            class="usa-button usa-button--big"
+            id="apikey-submit-button"
+            th:text="#{adminApiKeys.new.save}"
+          ></button>
+        </li>
+      </ul>
     </form>
   </div>
 </th:block>

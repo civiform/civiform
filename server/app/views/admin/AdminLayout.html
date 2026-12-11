@@ -81,6 +81,8 @@
 
   <!--/* Body sets HTMX header so the CSRF token is always there */-->
   <body th:hx-headers='|{"CSRF-TOKEN":"${templateGlobals.csrfToken()}"}|'>
+    <!--/* ADMIN_UI_MIGRATION_UX_REDESIGN_SC_ENABLED swaps between the new
+         banner and header and the legacy transitional header. */-->
     <th:block
       th:if="${featureFlags.isAdminUiMigrationUxRedesignScEnabled()}"
       th:insert="~{admin/shared/Banner}"
@@ -103,16 +105,39 @@
       <!--/* Heading */-->
       <section
         aria-labelledby="sitePageHeading"
-        class="padding-bottom-4 padding-top-6 border-bottom border-base-lighter bg-white"
+        class="position-relative padding-bottom-4 padding-top-6 border-bottom border-base-lighter bg-white"
       >
+        <!--/* toast.ts fills this. It sits below the header so toasts don't
+             cover the navigation links. */-->
+        <div
+          id="toast-container"
+          class="cf-toast-container position-absolute display-none z-100"
+        ></div>
         <div class="grid-container">
-          <h1
-            id="sitePageHeading"
-            class="font-heading-2xl text-bold"
-            th:text="${templateGlobals.pageHeading()}"
-          ></h1>
+          <div
+            class="display-flex flex-column flex-align-start tablet:flex-row tablet:flex-justify"
+          >
+            <h1
+              id="sitePageHeading"
+              class="font-heading-xl tablet:font-heading-2xl text-bold margin-y-0"
+              th:text="${templateGlobals.pageHeading()}"
+            ></h1>
+            <!--/* Optional actions shown to the right of the H1 on tablet and
+                 up, stacked below it on mobile. */-->
+            <th:block
+              th:with="headingActions=~{${layoutParams.pageTemplate()} :: headingActions}"
+            >
+              <div
+                th:if="${headingActions != null}"
+                class="margin-top-2 tablet:margin-top-0 tablet:margin-left-2 flex-none"
+              >
+                <th:block th:replace="${headingActions}"></th:block>
+              </div>
+            </th:block>
+          </div>
           <p
             th:if="${templateGlobals.pageIntro().isPresent()}"
+            class="margin-top-1 margin-bottom-0"
             th:text="${templateGlobals.pageIntro().get()}"
           ></p>
           <div>
@@ -128,37 +153,13 @@
       </section>
 
       <!--/* Main */-->
-      <div
-        class="grid-container bg-white"
-        data-testid="page-content"
-        th:classappend="${featureFlags.isAdminUiMigrationUxRedesignScEnabled()} ? '' : 'padding-top-4'"
-      >
-        <!--/* Content */-->
-        <div
-          class="grid-row"
-          th:classappend="${layoutParams.layoutType().name() == 'CONTENT_WITH_LEFT_SIDEBAR'} ? 'desktop:flex-row-reverse' : ''"
-        >
-          <main
-            id="main-content"
-            class="grid-col"
-            th:classappend="${layoutParams.layoutType().name() != 'CONTENT_ONLY'} ? 'desktop:grid-col-8' : ''"
-          >
-            <th:block
-              th:insert="~{${layoutParams.pageTemplate()} :: content}"
-            ></th:block>
-          </main>
-
-          <!--/* Optional sidebar. */-->
-          <aside
-            id="sidebar"
-            class="grid-col desktop:grid-col-4"
-            th:if="${layoutParams.layoutType().name() != 'CONTENT_ONLY'}"
-          >
-            <th:block
-              th:insert="~{${layoutParams.pageTemplate()} :: sidebar} ?: ~{}"
-            ></th:block>
-          </aside>
-        </div>
+      <div class="grid-container bg-white" data-testid="page-content">
+        <!--/* Content. Pages that need columns lay them out themselves. */-->
+        <main id="main-content">
+          <th:block
+            th:insert="~{${layoutParams.pageTemplate()} :: content}"
+          ></th:block>
+        </main>
       </div>
 
       <!--/* Footer */-->
@@ -166,29 +167,48 @@
         th:if="${featureFlags.isAdminUiMigrationUxRedesignScEnabled()}"
         th:insert="~{admin/shared/Footer}"
       ></th:block>
+    </div>
 
-      <!--/* Google Tag Manager */-->
+    <!--/* Modals (modal.ts), from the page's optional modals fragment */-->
+    <div
+      id="modal-container"
+      class="display-none position-fixed top-0 left-0 width-full height-viewport z-500"
+    >
+      <div
+        id="modal-glass-pane"
+        class="position-fixed top-0 left-0 width-full height-viewport bg-ink opacity-70"
+      ></div>
       <th:block
-        th:insert="~{components/GoogleTagManagerFragment :: tagManager(${layoutParams.measurementId()}, ${templateGlobals.cspNonce()})}"
-      ></th:block>
-
-      <!--/* Scripts to be added at the end */-->
-      <script
-        th:each="script: ${layoutParams.bodyScripts()}"
-        th:nonce="${templateGlobals.cspNonce()}"
-        th:src="${script.src()}"
-        th:type="${script.type()}"
-        th:async="${script.async()}"
-        th:defer="${script.defer()}"
-        th:integrity="${script.integrity()}"
-        th:id="${script.id()}"
-        th:crossorigin="${#strings.equals(script.type(), 'text/javascript') ? 'anonymous' : null}"
-      ></script>
-
-      <!--/* Optional page specific scripts. These should be load last. */-->
-      <th:block
-        th:insert="~{${layoutParams.pageTemplate()} :: scripts} ?: ~{}"
+        th:insert="~{${layoutParams.pageTemplate()} :: modals} ?: ~{}"
       ></th:block>
     </div>
+
+    <!--/* Session timeout warning modals */-->
+    <th:block
+      th:replace="~{shared/SessionTimeoutModals :: sessionTimeoutModals(${showSessionTimeoutModals}, ${extendSessionUrl})}"
+    ></th:block>
+
+    <!--/* Google Tag Manager */-->
+    <th:block
+      th:insert="~{components/GoogleTagManagerFragment :: tagManager(${layoutParams.measurementId()}, ${templateGlobals.cspNonce()})}"
+    ></th:block>
+
+    <!--/* Scripts to be added at the end */-->
+    <script
+      th:each="script: ${layoutParams.bodyScripts()}"
+      th:nonce="${templateGlobals.cspNonce()}"
+      th:src="${script.src()}"
+      th:type="${script.type()}"
+      th:async="${script.async()}"
+      th:defer="${script.defer()}"
+      th:integrity="${script.integrity()}"
+      th:id="${script.id()}"
+      th:crossorigin="${#strings.equals(script.type(), 'text/javascript') ? 'anonymous' : null}"
+    ></script>
+
+    <!--/* Optional page specific scripts. These should be load last. */-->
+    <th:block
+      th:insert="~{${layoutParams.pageTemplate()} :: scripts} ?: ~{}"
+    ></th:block>
   </body>
 </html>

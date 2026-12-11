@@ -1,41 +1,43 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.migration.AdminExportPageViewModel"*/-->
+<!--/* Back link below the H1 and page intro. */-->
+<th:block th:fragment="callToAction">
+  <a
+    th:href="${model.backUrl}"
+    class="usa-link display-inline-flex flex-align-center"
+  >
+    <svg
+      th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
+    ></svg>
+    <span th:text="#{adminProgramExport.back}"></span>
+  </a>
+</th:block>
+
 <th:block th:fragment="content">
-  <div class="padding-top-5 padding-x-4 spacing-3">
-    <div>
-      <a
-        th:href="${model.backUrl}"
-        class="usa-link display-inline-flex flex-align-center"
-      >
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
-        ></svg>
-        <span th:text="#{adminProgramExport.back}"></span>
-      </a>
-    </div>
-
-    <div class="spacing-1">
-      <h1 th:text="#{adminProgramExport.heading}"></h1>
-      <p th:text="#{adminProgramExport.description}"></p>
-    </div>
-    <hr class="usa-hr" />
-
-    <div id="json-preview" class="spacing-3">
-      <h2 th:text="#{adminProgramExport.json.heading(${model.adminName})}"></h2>
+  <div class="padding-y-4">
+    <section id="json-preview" class="spacing-3">
+      <h2
+        class="font-sans-xl text-bold"
+        th:text="#{adminProgramExport.json.heading(${model.adminName})}"
+      ></h2>
       <form method="POST" th:action="${model.downloadUrl}" class="spacing-3">
-        <div class="display-flex">
-          <button
-            type="button"
-            id="copy-json-button"
-            class="usa-button usa-button--outline"
-            th:text="#{adminProgramExport.json.copy}"
-          ></button>
-          <button
-            type="submit"
-            class="usa-button usa-button--outline"
-            th:text="#{adminProgramExport.json.download}"
-          ></button>
-        </div>
+        <ul class="usa-button-group">
+          <li class="usa-button-group__item">
+            <button
+              type="button"
+              id="copy-json-button"
+              class="usa-button usa-button--outline"
+              th:text="#{adminProgramExport.json.copy}"
+            ></button>
+          </li>
+          <li class="usa-button-group__item">
+            <button
+              type="submit"
+              class="usa-button usa-button--outline"
+              th:text="#{adminProgramExport.json.download}"
+            ></button>
+          </li>
+        </ul>
 
         <label
           for="program-json"
@@ -63,6 +65,6 @@
           name="csrfToken"
         />
       </form>
-    </div>
+    </section>
   </div>
 </th:block>

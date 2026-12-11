@@ -1,9 +1,22 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ManageProgramAdminsPageViewModel"*/-->
 <!--/*
-  Manage program admins page on the transitional layout. Slated for
-  replacement by an AdminLayoutBaseView page in the admin redesign.
+  Manage program admins page. The layout renders the H1 from the view's page
+  heading.
 */-->
+<!--/* Back to the program dashboard, below the H1. */-->
+<th:block th:fragment="callToAction">
+  <a
+    th:href="${model.backUrl}"
+    class="usa-link display-inline-flex flex-align-center"
+  >
+    <svg
+      th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-05')}"
+    ></svg>
+    <span th:text="#{adminProgramAdmins.back}"></span>
+  </a>
+</th:block>
+
 <th:block th:fragment="content">
   <!--/* Error toast of a failed add, consumed by toast.ts. It is a hidden
          data div, so position does not matter. Error toasts are not dismissible (ToastMessage sets
@@ -20,41 +33,29 @@
     th:text="${model.errorMessage}"
   ></div>
 
-  <div class="padding-x-4 padding-y-4 spacing-4">
-    <div class="spacing-2">
-      <div>
-        <a
-          th:href="${model.backUrl}"
-          class="usa-link display-inline-flex flex-align-center"
-        >
-          <svg
-            th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-05')}"
-          ></svg>
-          <span th:text="#{adminProgramAdmins.back}"></span>
-        </a>
-      </div>
-      <!--/* Keep the message in sync with ManageProgramAdminsPageView.PAGE_TITLE_PREFIX. */-->
-      <h1
-        th:text="#{adminProgramAdmins.heading(${model.programAdminName})}"
-      ></h1>
-    </div>
-
-    <section class="spacing-2">
-      <h2 th:text="#{adminProgramAdmins.add.heading}"></h2>
+  <div class="padding-y-4 spacing-4">
+    <section class="spacing-3" aria-labelledby="add-admin-heading">
+      <h2
+        id="add-admin-heading"
+        class="font-sans-xl text-bold"
+        th:text="#{adminProgramAdmins.add.heading}"
+      ></h2>
       <form
         method="POST"
         th:action="${model.addAdminUrl}"
-        class="maxw-tablet spacing-2"
+        class="maxw-mobile-lg spacing-3"
       >
         <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/EmailField :: emailField('admin-email-input', 'adminEmail', #{adminProgramAdmins.add.email}, '', false, 'margin-top-0')}"
+          th:replace="~{admin/shared/LegacyFieldWithLabel/EmailField :: emailField('admin-email-input', 'adminEmail', #{adminProgramAdmins.add.email}, '', false, '')}"
         ></div>
-        <button
-          type="submit"
-          id="add-admin-button"
-          class="usa-button"
-          th:text="#{adminProgramAdmins.add.submit}"
-        ></button>
+        <div>
+          <button
+            type="submit"
+            id="add-admin-button"
+            class="usa-button"
+            th:text="#{adminProgramAdmins.add.submit}"
+          ></button>
+        </div>
         <input
           hidden
           th:value="${templateGlobals.csrfToken()}"
@@ -63,9 +64,16 @@
       </form>
     </section>
 
-    <section class="spacing-2">
-      <h2 th:text="#{adminProgramAdmins.existing.heading}"></h2>
-      <table class="usa-table width-full">
+    <section class="spacing-3" aria-labelledby="existing-admins-heading">
+      <h2
+        id="existing-admins-heading"
+        class="font-sans-xl text-bold"
+        th:text="#{adminProgramAdmins.existing.heading}"
+      ></h2>
+      <table
+        class="usa-table width-full margin-bottom-0"
+        aria-labelledby="existing-admins-heading"
+      >
         <thead>
           <tr>
             <th scope="col" th:text="#{adminProgramAdmins.existing.email}"></th>

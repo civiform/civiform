@@ -77,14 +77,6 @@ public abstract class BaseView<TModel extends BaseViewModel> {
   }
 
   /**
-   * Determines the {@link LayoutType} for the page main content and if/where it has sidebar
-   * content.
-   */
-  protected LayoutType layoutType() {
-    return LayoutType.CONTENT_ONLY;
-  }
-
-  /**
    * Override if needing to add additional configuration to the Thymeleaf context.
    *
    * <p>Most page level values should be added to your {@code TModel} instead of being added as
@@ -114,7 +106,6 @@ public abstract class BaseView<TModel extends BaseViewModel> {
         LayoutParams.builder()
             .pageTemplate(pageTemplate())
             .isWidescreen(isWidescreen())
-            .layoutType(layoutType())
             .civiformImageTag(settingsManifest.getCiviformImageTag().orElse("UNKNOWN"))
             .addNoIndexMetaTag(settingsManifest.getStagingAddNoindexMetaTag())
             .favicon(FAVICON_DATAURI)

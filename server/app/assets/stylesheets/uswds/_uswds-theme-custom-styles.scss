@@ -79,36 +79,6 @@ See the radio-option below as an example.
   flex-shrink: 0;
 }
 
-// Draft, active and archived pills on the program and question lists. The fixed
-// width keeps the columns after the pill aligned between rows. The colors are the
-// CiviForm brand colors, which have no matching USWDS tokens.
-.cf-lifecycle-pill {
-  @include u-radius('pill');
-  @include u-height(5);
-  align-items: center;
-  display: flex;
-  flex: none;
-  font-weight: 500;
-  gap: 0.5rem;
-  justify-content: center;
-  width: 8rem;
-}
-
-.cf-lifecycle-pill--active {
-  background-color: #e8f5e9;
-  color: #1b5e20;
-}
-
-.cf-lifecycle-pill--draft {
-  background-color: #f3e5f5;
-  color: #4a148c;
-}
-
-.cf-lifecycle-pill--archived {
-  background-color: #ffefc9;
-  color: #6b4b00;
-}
-
 .cf-radio-option:focus-within {
   @include u-border('blue-40v');
 }
@@ -394,12 +364,6 @@ body {
   border-color: #e5e7eb;
 }
 
-// Backwards compatibility after enabling USWDS to generate it's border options.
-// Remove after admin redesign
-.border-gray-300 {
-  border-color: #d1d5db;
-}
-
 .usa-form .usa-button.zero-top-margin {
   margin-top: 0;
 }
@@ -510,10 +474,10 @@ Example with two column checkbox list
 }
 
 // Inline page-section nav used to switch between sibling views
-// (e.g. API Docs / Schema Viewer). Styled to read as an h2, with
-// the current view marked via aria-current="page".
+// (e.g. API Docs / Schema Viewer). Styled to read as a bold sans h2, matching
+// the admin headings, with the current view marked via aria-current="page".
 .cf-navigation-tabs {
-  @include u-font('heading', 'xl');
+  @include u-font('sans', 'xl');
   @include u-text('bold');
   @include u-margin-bottom(4);
 

@@ -10,7 +10,7 @@ async function expectAdminDashboard(page: Page) {
     page.getByRole('heading', {name: 'Program dashboard'}),
   ).toBeAttached()
   await expect(
-    page.getByRole('heading', {name: 'Create, edit and publish programs'}),
+    page.getByText('Create, edit and publish programs'),
   ).toBeAttached()
 }
 

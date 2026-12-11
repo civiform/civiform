@@ -20,29 +20,27 @@ templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").bui
   id="uuid-delete"
   aria-labelledby="uuid-delete-title"
   tabindex="0"
-  class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxw-mobile-lg maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
+  role="dialog"
+  aria-modal="true"
+  class="cf-modal cf-modal--centered display-none maxw-mobile-lg maxh-viewport overflow-y-auto bg-white radius-md shadow-3 padding-y-6 padding-x-4 tablet:padding-x-10"
 >
-  <div
+  <h2
     id="uuid-delete-title"
-    class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
-  >
-    <div class="font-sans-lg text-base-dark">Delete this status</div>
-  </div>
-  <div class="padding-x-3 padding-bottom-3">
-    <form method="POST" action="/admin/programs/7/statuses/delete" class="spacing-3">
-      <p>Warning: This will also remove any translated content for the status and email body.</p>
-      <div>
-        <button type="submit" class="usa-button usa-button--secondary">Delete</button>
-      </div>
-      <input type="hidden" value="token" name="csrfToken" />
-      <input type="hidden" name="deleteStatusText" value="Approved" />
-    </form>
-  </div>
+    class="font-sans-xl text-bold margin-top-0 margin-bottom-3 padding-right-4"
+  >Delete this status</h2>
+  <form method="POST" action="/admin/programs/7/statuses/delete" class="spacing-3">
+    <p class="margin-0">Warning: This will also remove any translated content for the status and email body.</p>
+    <div>
+      <button type="submit" class="usa-button usa-button--secondary">Delete</button>
+    </div>
+    <input type="hidden" value="token" name="csrfToken" />
+    <input type="hidden" name="deleteStatusText" value="Approved" />
+  </form>
   <button
     type="button"
     aria-label="Close"
-    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
+    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto text-base-dark"
   >
-    <svg>iconClose(usa-icon usa-icon--size-3)</svg>
+    <svg>iconClose(usa-icon usa-icon--size-4)</svg>
   </button>
 </div>

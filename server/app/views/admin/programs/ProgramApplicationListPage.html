@@ -1,6 +1,6 @@
 <!--/*
-  Admin list of the applications submitted to one program. Slated for
-  replacement in the admin redesign.
+  Admin list of the applications submitted to one program. The layout
+  renders the program name as the H1 from the view's page heading.
 */-->
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramApplicationListPageViewModel"*/-->
@@ -8,15 +8,10 @@
   <!--/* Page-level CSRF token; admin_application_view.ts copies the first
          csrfToken input on the page into the POST forms it builds. */-->
   <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
-  <div
-    data-testid="application-list"
-    class="padding-x-4 padding-top-4 padding-bottom-6 spacing-4"
-  >
-    <h1 th:text="${model.programName}"></h1>
-
+  <div data-testid="application-list" class="padding-y-4 spacing-4">
     <!--/* Search / filter form */-->
     <form
-      class="spacing-2"
+      class="spacing-3"
       data-override-disable-submit-on-enter
       method="GET"
       th:action="${model.indexUrl}"
@@ -36,7 +31,7 @@
         </div>
       </fieldset>
       <div
-        th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${model.randomFieldId()}, 'search', #{adminApplicationsList.filter.search}, ${model.search}, false, false, '10000', '')}"
+        th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${model.randomFieldId()}, 'search', #{adminApplicationsList.filter.search}, ${model.search}, false, false, '10000', 'maxw-tablet')}"
       ></div>
       <!--/*
         Status filter. The hidden placeholder option and the "Any application
@@ -53,11 +48,7 @@
           class="usa-label"
           th:text="#{adminApplicationsList.filter.status}"
         ></label>
-        <select
-          th:id="${selectId}"
-          name="applicationStatus"
-          class="usa-select maxw-full"
-        >
+        <select th:id="${selectId}" name="applicationStatus" class="usa-select">
           <option
             value=""
             hidden
@@ -92,34 +83,44 @@
           class="usa-error-message display-none"
         ></div>
       </div>
-      <div class="display-flex flex-justify-end flex-wrap">
+      <!--/* usa-button-group stacks the buttons full width on mobile. */-->
+      <ul class="usa-button-group">
         <!--/* Filter has to be first among submit buttons so Enter in the
                search field submits Filter rather than Download. */-->
-        <button type="submit" class="usa-button display-flex flex-align-center">
-          <svg
-            th:replace="~{admin/shared/LegacySvgFragments :: iconFilterAlt('usa-icon margin-right-05')}"
-          ></svg>
-          <span th:text="#{adminApplicationsList.filter.apply}"></span>
-        </button>
-        <a
-          th:href="${model.indexUrl}"
-          class="usa-button usa-button--outline"
-          th:classappend="${model.showDownloadButton} ? null : 'margin-right-0'"
-          th:text="#{adminApplicationsList.filter.clear}"
-        ></a>
-        <button
-          th:if="${model.showDownloadButton}"
-          name="showDownloadModal"
-          value="true"
-          type="submit"
-          class="usa-button usa-button--outline display-flex flex-align-center margin-right-0"
-        >
-          <svg
-            th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('usa-icon margin-right-05')}"
-          ></svg>
-          <span th:text="#{adminApplicationsList.download.open}"></span>
-        </button>
-      </div>
+        <li class="usa-button-group__item">
+          <button
+            type="submit"
+            class="usa-button display-flex flex-align-center flex-justify-center"
+          >
+            <svg
+              th:replace="~{admin/shared/LegacySvgFragments :: iconFilterAlt('usa-icon margin-right-05')}"
+            ></svg>
+            <span th:text="#{adminApplicationsList.filter.apply}"></span>
+          </button>
+        </li>
+        <li class="usa-button-group__item">
+          <a
+            th:href="${model.indexUrl}"
+            class="usa-button usa-button--outline"
+            th:text="#{adminApplicationsList.filter.clear}"
+          ></a>
+        </li>
+        <li th:if="${model.showDownloadButton}" class="usa-button-group__item">
+          <!--/* Submits the filters with showDownloadModal, so the page
+                 reloads with the download modal open. */-->
+          <button
+            name="showDownloadModal"
+            value="true"
+            type="submit"
+            class="usa-button usa-button--outline display-flex flex-align-center flex-justify-center"
+          >
+            <svg
+              th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('usa-icon margin-right-05')}"
+            ></svg>
+            <span th:text="#{adminApplicationsList.download.open}"></span>
+          </button>
+        </li>
+      </ul>
     </form>
 
     <!--/*
@@ -139,6 +140,8 @@
           th:value="${templateGlobals.csrfToken()}"
           name="csrfToken"
         />
+        <!--/* Bulk status bar: the new status, whether to notify the
+               applicants, and the submit button. */-->
         <div class="display-flex flex-wrap flex-align-center">
           <label
             for="bulk-status-selector"
@@ -192,7 +195,7 @@
             ></p>
           </div>
         </div>
-        <table th:replace="~{:: applicationTable}"></table>
+        <div th:replace="~{:: applicationTable}"></div>
       </form>
       <th:block th:if="${model.pagination != null}">
         <nav
@@ -205,7 +208,7 @@
       data-testid="application-table"
       class="spacing-2"
     >
-      <table th:replace="~{:: applicationTable}"></table>
+      <div th:replace="~{:: applicationTable}"></div>
       <th:block th:if="${model.pagination != null}">
         <nav
           th:replace="~{admin/shared/LegacyPagination :: pagination(${model.pagination})}"
@@ -215,163 +218,172 @@
   </div>
 </th:block>
 
-<table
+<!--/* The table scrolls sideways when its columns do not fit the layout
+       width. tabindex lets keyboard users scroll it. */-->
+<div
   th:fragment="applicationTable"
-  class="usa-table usa-table--borderless width-full"
+  class="usa-table-container--scrollable margin-bottom-0"
+  tabindex="0"
 >
-  <thead>
-    <tr>
-      <th th:if="${model.hasApplicationStatuses()}" scope="col">
-        <input
-          name="selectall"
-          type="checkbox"
-          id="selectAll"
-          th:aria-label="#{adminApplicationsList.table.selectAll}"
-        />
-      </th>
-      <th scope="col" th:text="#{adminApplicationsList.table.name}"></th>
-      <th
-        th:if="${model.eligibilityEnabled}"
-        scope="col"
-        th:text="#{adminApplicationsList.table.eligibility}"
-      ></th>
-      <th
-        th:if="${model.hasApplicationStatuses()}"
-        scope="col"
-        th:text="#{adminApplicationsList.table.status}"
-      ></th>
-      <th
-        scope="col"
-        th:text="#{adminApplicationsList.table.submissionDate}"
-      ></th>
-      <th scope="col" th:text="#{adminApplicationsList.table.submittedBy}"></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr
-      th:each="row : ${model.applicationRows}"
-      class="cf-admin-application-row"
-    >
-      <td th:if="${model.hasApplicationStatuses()}">
-        <input
-          type="checkbox"
-          name="applicationsIds[]"
-          th:id="|current-application-selection-${row.id}|"
-          th:value="${row.id}"
-          th:aria-label="#{adminApplicationsList.table.select(${row.applicantNameWithApplicationId})}"
-        />
-      </td>
-      <td>
-        <a
-          th:id="|application-view-link-${row.id}|"
-          th:href="${row.viewUrl}"
-          class="usa-link cf-view-application-button cf-application-id"
-          th:text="${row.applicantNameWithApplicationId}"
-        ></a>
-      </td>
-      <td
-        th:if="${model.eligibilityEnabled}"
-        th:text="${row.meetsEligibility} ? #{adminApplicationsList.table.eligible} : #{adminApplicationsList.table.notEligible}"
-      ></td>
-      <td
-        th:if="${model.hasApplicationStatuses()}"
-        th:text="${row.statusText}"
-      ></td>
-      <td class="cf-bt-date"><span th:text="${row.submitTime}"></span></td>
-      <td class="cf-submitted-by" th:text="${row.submitterEmail}"></td>
-    </tr>
-  </tbody>
-</table>
+  <table class="usa-table usa-table--borderless width-full">
+    <thead>
+      <tr>
+        <th th:if="${model.hasApplicationStatuses()}" scope="col">
+          <input
+            name="selectall"
+            type="checkbox"
+            id="selectAll"
+            th:aria-label="#{adminApplicationsList.table.selectAll}"
+          />
+        </th>
+        <th scope="col" th:text="#{adminApplicationsList.table.name}"></th>
+        <th
+          th:if="${model.eligibilityEnabled}"
+          scope="col"
+          th:text="#{adminApplicationsList.table.eligibility}"
+        ></th>
+        <th
+          th:if="${model.hasApplicationStatuses()}"
+          scope="col"
+          th:text="#{adminApplicationsList.table.status}"
+        ></th>
+        <th
+          scope="col"
+          th:text="#{adminApplicationsList.table.submissionDate}"
+        ></th>
+        <th
+          scope="col"
+          th:text="#{adminApplicationsList.table.submittedBy}"
+        ></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        th:each="row : ${model.applicationRows}"
+        class="cf-admin-application-row"
+      >
+        <td th:if="${model.hasApplicationStatuses()}">
+          <input
+            type="checkbox"
+            name="applicationsIds[]"
+            th:id="|current-application-selection-${row.id}|"
+            th:value="${row.id}"
+            th:aria-label="#{adminApplicationsList.table.select(${row.applicantNameWithApplicationId})}"
+          />
+        </td>
+        <td>
+          <a
+            th:id="|application-view-link-${row.id}|"
+            th:href="${row.viewUrl}"
+            class="usa-link cf-view-application-button cf-application-id"
+            th:text="${row.applicantNameWithApplicationId}"
+          ></a>
+        </td>
+        <td
+          th:if="${model.eligibilityEnabled}"
+          th:text="${row.meetsEligibility} ? #{adminApplicationsList.table.eligible} : #{adminApplicationsList.table.notEligible}"
+        ></td>
+        <td
+          th:if="${model.hasApplicationStatuses()}"
+          th:text="${row.statusText}"
+        ></td>
+        <td class="cf-bt-date"><span th:text="${row.submitTime}"></span></td>
+        <td class="cf-submitted-by" th:text="${row.submitterEmail}"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
-<!--/* Download modal, inserted by the layout into #modal-container. It uses
-       the LegacyModal shell markup inline so it can carry
-       cf-modal-display-on-load. */-->
+<!--/* Download modal, inserted by the layout into #modal-container and
+       toggled by modal.ts. cf-modal-display-on-load opens it on load after
+       the Download button reloads the page with the filters. */-->
 <th:block th:fragment="modals">
   <div
     th:if="${model.showDownloadButton}"
     id="download-program-applications-modal"
-    aria-labelledby="download-program-applications-modal-title"
     tabindex="0"
-    class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxw-tablet maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="download-program-applications-modal-title"
+    class="cf-modal cf-modal--centered display-none maxw-tablet maxh-viewport overflow-y-auto bg-white radius-md shadow-3 padding-y-6 padding-x-4 tablet:padding-x-10"
     th:classappend="${model.showDownloadModal} ? 'cf-modal-display-on-load'"
   >
-    <div
+    <h2
       id="download-program-applications-modal-title"
-      class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
-    >
-      <div
-        class="font-sans-lg text-base-dark"
-        th:text="#{adminApplicationsList.download.heading}"
-      ></div>
-    </div>
-    <div class="padding-x-3 padding-bottom-3">
-      <form method="GET" class="spacing-3">
-        <fieldset class="usa-fieldset">
-          <legend
-            class="usa-sr-only"
-            th:text="#{adminApplicationsList.download.choose}"
-          ></legend>
-          <div class="usa-radio" th:with="radioId=${model.randomFieldId()}">
-            <input
-              type="radio"
-              value=""
-              th:id="${radioId}"
-              name="ignoreFilters"
-              class="usa-radio__input"
-              checked
-            />
-            <label
-              th:for="${radioId}"
-              class="usa-radio__label margin-top-0"
-              th:text="#{adminApplicationsList.download.currentResults}"
-            ></label>
-          </div>
-          <div class="usa-radio" th:with="radioId=${model.randomFieldId()}">
-            <input
-              type="radio"
-              value="1"
-              th:id="${radioId}"
-              name="ignoreFilters"
-              class="usa-radio__input"
-            />
-            <label
-              th:for="${radioId}"
-              class="usa-radio__label"
-              th:text="#{adminApplicationsList.download.all}"
-            ></label>
-          </div>
-        </fieldset>
-        <input name="fromDate" hidden th:value="${model.fromDate}" />
-        <input name="untilDate" hidden th:value="${model.untilDate}" />
-        <input name="search" hidden th:value="${model.search}" />
-        <input
-          name="applicationStatus"
-          hidden
-          th:value="${model.selectedApplicationStatus}"
-        />
-        <div>
+      class="font-sans-xl text-bold margin-top-0 margin-bottom-3 padding-right-4"
+      th:text="#{adminApplicationsList.download.heading}"
+    ></h2>
+    <form method="GET" class="spacing-3">
+      <fieldset class="usa-fieldset">
+        <legend
+          class="usa-sr-only"
+          th:text="#{adminApplicationsList.download.choose}"
+        ></legend>
+        <div class="usa-radio" th:with="radioId=${model.randomFieldId()}">
+          <input
+            type="radio"
+            value=""
+            th:id="${radioId}"
+            name="ignoreFilters"
+            class="usa-radio__input"
+            checked
+          />
+          <label
+            th:for="${radioId}"
+            class="usa-radio__label margin-top-0"
+            th:text="#{adminApplicationsList.download.currentResults}"
+          ></label>
+        </div>
+        <div class="usa-radio" th:with="radioId=${model.randomFieldId()}">
+          <input
+            type="radio"
+            value="1"
+            th:id="${radioId}"
+            name="ignoreFilters"
+            class="usa-radio__input"
+          />
+          <label
+            th:for="${radioId}"
+            class="usa-radio__label"
+            th:text="#{adminApplicationsList.download.all}"
+          ></label>
+        </div>
+      </fieldset>
+      <input name="fromDate" hidden th:value="${model.fromDate}" />
+      <input name="untilDate" hidden th:value="${model.untilDate}" />
+      <input name="search" hidden th:value="${model.search}" />
+      <input
+        name="applicationStatus"
+        hidden
+        th:value="${model.selectedApplicationStatus}"
+      />
+      <ul class="usa-button-group">
+        <li class="usa-button-group__item">
           <button
             type="submit"
             class="cf-download-all-button cf-modal-close usa-button"
             th:formaction="${model.downloadAllCsvUrl}"
             th:text="#{adminApplicationsList.download.csv}"
           ></button>
+        </li>
+        <li class="usa-button-group__item">
           <button
             type="submit"
-            class="cf-download-all-button cf-modal-close usa-button margin-right-0"
+            class="cf-download-all-button cf-modal-close usa-button usa-button--outline"
             th:formaction="${model.downloadAllJsonUrl}"
             th:text="#{adminApplicationsList.download.json}"
           ></button>
-        </div>
-      </form>
-    </div>
+        </li>
+      </ul>
+    </form>
+    <!--/* Last, so screen readers do not land on it first. */-->
     <button
       type="button"
       th:aria-label="#{adminApplicationsList.close}"
-      class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
+      class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto text-base-dark"
     >
       <svg
-        th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-3')}"
+        th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-4')}"
       ></svg>
     </button>
   </div>

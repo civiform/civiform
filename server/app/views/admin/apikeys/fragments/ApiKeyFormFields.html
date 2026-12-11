@@ -4,6 +4,9 @@
   These are not the shared admin/shared/LegacyFieldWithLabel fragments because
   those render neither an input type nor the field errors a rejected form
   carries, both of which this page needs.
+
+  The label carries the gap above the input: the admin layout's spacing-0
+  wrapper zeroes the input's top margin.
 */-->
 
 <!--/*
@@ -18,7 +21,7 @@
 >
   <label
     th:for="${id}"
-    class="usa-label"
+    class="usa-label margin-bottom-1"
     th:classappend="${hasError} ? 'usa-label--error'"
     th:text="${label}"
   ></label>
@@ -36,7 +39,7 @@
     maxlength="10000"
     th:id="${id}"
     th:name="${id}"
-    class="usa-input"
+    class="usa-input maxw-full"
     th:classappend="${hasError} ? 'usa-input--error'"
   />
 </div>

@@ -3,11 +3,11 @@ package views.admin.apibridge.discovery;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.TransitionalLayoutBaseView;
+import views.admin.AdminLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /** View setup for rendering the DiscoveryPage.html */
-public final class DiscoveryPageView extends TransitionalLayoutBaseView<DiscoveryPageViewModel> {
+public final class DiscoveryPageView extends AdminLayoutBaseView<DiscoveryPageViewModel> {
 
   @Inject
   public DiscoveryPageView(LayoutDeps layoutDeps) {

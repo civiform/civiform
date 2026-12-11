@@ -1,9 +1,23 @@
 <!--/*
-  Program admin view of a single submitted application. Slated for
-  replacement during the admin redesign.
+  Program admin view of a single submitted application. The layout renders
+  the program name as the H1 from the view's page heading.
 */-->
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramApplicationPageViewModel"*/-->
+<!--/* Back to the application list, below the H1. */-->
+<th:block th:fragment="callToAction">
+  <a
+    id="application-table-view-"
+    th:href="${model.backUrl}"
+    class="usa-link display-inline-flex flex-align-center"
+  >
+    <svg
+      th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
+    ></svg>
+    <span th:text="#{adminApplication.back}"></span>
+  </a>
+</th:block>
+
 <th:block th:fragment="content">
   <!--/* Flash success toast, consumed by toast.ts. It is a hidden data div, so
          position does not matter. */-->
@@ -19,36 +33,25 @@
     th:text="${model.successToast.message}"
   ></div>
 
-  <div
-    id="application-view"
-    class="padding-x-4 padding-top-4 padding-bottom-6 spacing-3"
-  >
-    <div>
-      <a
-        id="application-table-view-"
-        th:href="${model.backUrl}"
-        class="usa-link display-inline-flex flex-align-center"
-      >
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
-        ></svg>
-        <span th:text="#{adminApplication.back}"></span>
-      </a>
-    </div>
-
-    <h2 th:text="#{adminApplication.program(${model.programName})}"></h2>
-
+  <div id="application-view" class="padding-y-4 spacing-4">
+    <!--/* Applicant and application id, the actions, and the submit time. */-->
     <div class="spacing-1">
-      <div class="display-flex flex-wrap flex-align-center flex-justify">
-        <p
-          class="font-sans-lg margin-y-1 margin-right-2 cf-application-id"
+      <div
+        class="display-flex flex-column tablet:flex-row flex-align-start tablet:flex-justify"
+      >
+        <!--/* cf-application-id lets browser test screenshots normalize the
+               id. */-->
+        <h2
+          class="cf-application-id font-sans-xl text-bold margin-right-2"
           th:text="${model.applicantNameWithApplicationId}"
-        ></p>
-        <div class="display-flex flex-wrap flex-align-center">
+        ></h2>
+        <div
+          class="display-flex flex-wrap flex-align-center margin-top-2 tablet:margin-top-0"
+        >
           <!--/* Status options, only if configured on the program. */-->
           <div
             th:if="${model.hasStatuses}"
-            class="display-flex flex-align-center margin-right-2"
+            class="display-flex flex-wrap flex-align-center margin-right-2"
           >
             <div
               class="display-flex flex-align-center margin-right-2 cf-program-admin-status-selector"
@@ -106,14 +109,14 @@
         </div>
       </div>
 
-      <p class="font-sans-2xs text-base margin-bottom-0 cf-bt-date">
+      <p class="font-sans-2xs text-base-dark margin-0 cf-bt-date">
         <span
           th:text="${model.submitTime} ?: #{adminApplication.noSubmitTime}"
         ></span>
       </p>
     </div>
 
-    <div class="spacing-2">
+    <div class="spacing-3">
       <th:block th:each="block : ${model.blocks}">
         <div
           th:replace="~{admin/programs/fragments/ApplicationBlockCard :: blockCard(${block})}"

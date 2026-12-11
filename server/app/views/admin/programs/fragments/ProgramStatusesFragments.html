@@ -1,64 +1,74 @@
 <!--/*
   Fragments for the admin "Manage application statuses" page.
 
-  Both modals share the modal.ts shell of admin/programs/fragments/LegacyModal:
-  a cf-modal div with a sticky title bar, the content, and a trailing close
-  button (last, so screen readers do not land on it first).
+  Both modals use the admin layout's modal markup, shown by modal.ts: a
+  cf-modal div with the title, the content, and a trailing close button
+  (last, so screen readers do not land on it first). The close button is the
+  only cf-modal-close in each, which the browser tests' dismissModal needs.
 */-->
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 
 <!--/*@thymesVar id="item" type="views.admin.programs.ProgramStatusesPageViewModel.StatusItem"*/-->
-<!--/* One status row. modal.ts wires each trigger button to the modal whose
-     id is the button id without the "-button" suffix. */-->
+<!--/* One status card. modal.ts wires each trigger button to the modal whose
+     id is the button id without the "-button" suffix. The padding sits on a
+     wrapper because grid-gap pulls the grid-row out by half a gutter on each
+     side. */-->
 <div
   th:fragment="statusItem(item)"
-  class="cf-admin-program-status-item padding-2 border-bottom-1px border-base-lighter"
+  class="cf-admin-program-status-item border-1px border-base-lighter radius-md bg-white"
 >
-  <div class="grid-row grid-gap-2 flex-align-center">
-    <div class="tablet:grid-col-3 text-bold" th:text="${item.statusText}"></div>
-    <div class="tablet:grid-col-3 font-sans-xs">
-      <p
-        th:if="${item.hasEmail}"
-        class="display-flex flex-align-center margin-0"
+  <div class="padding-2">
+    <div class="grid-row grid-gap-2 flex-align-center">
+      <div
+        class="tablet:grid-col-3 text-bold"
+        th:text="${item.statusText}"
+      ></div>
+      <div class="tablet:grid-col-3 font-sans-2xs">
+        <p
+          th:if="${item.hasEmail}"
+          class="display-flex flex-align-center margin-0"
+        >
+          <svg
+            th:replace="~{admin/shared/LegacySvgFragments :: iconEmail('usa-icon margin-right-1', null)}"
+          ></svg>
+          <span th:text="#{adminProgramStatuses.emailAdded}"></span>
+        </p>
+      </div>
+      <div class="tablet:grid-col-3 font-sans-2xs">
+        <p
+          th:if="${item.defaultStatus}"
+          class="display-flex flex-align-center margin-0"
+        >
+          <svg
+            th:replace="~{admin/shared/LegacySvgFragments :: iconCheck('usa-icon margin-right-1')}"
+          ></svg>
+          <span th:text="#{adminProgramStatuses.defaultStatus}"></span>
+        </p>
+      </div>
+      <div
+        class="tablet:grid-col-3 display-flex flex-justify-start tablet:flex-justify-end"
       >
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconEmail('usa-icon margin-right-1', null)}"
-        ></svg>
-        <span th:text="#{adminProgramStatuses.emailAdded}"></span>
-      </p>
-    </div>
-    <div class="tablet:grid-col-3 font-sans-xs">
-      <p
-        th:if="${item.defaultStatus}"
-        class="display-flex flex-align-center margin-0"
-      >
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconCheck('usa-icon margin-right-1')}"
-        ></svg>
-        <span th:text="#{adminProgramStatuses.defaultStatus}"></span>
-      </p>
-    </div>
-    <div class="tablet:grid-col-3 display-flex flex-justify-end">
-      <button
-        th:id="|${item.deleteModalId}-button|"
-        type="button"
-        class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-2"
-      >
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-05')}"
-        ></svg
-        ><span th:text="#{adminProgramStatuses.delete}"></span>
-      </button>
-      <button
-        th:id="|${item.editModal.id}-button|"
-        type="button"
-        class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-0"
-      >
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconEdit('usa-icon margin-right-05')}"
-        ></svg
-        ><span th:text="#{adminProgramStatuses.edit}"></span>
-      </button>
+        <button
+          th:id="|${item.deleteModalId}-button|"
+          type="button"
+          class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-2"
+        >
+          <svg
+            th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-05')}"
+          ></svg
+          ><span th:text="#{adminProgramStatuses.delete}"></span>
+        </button>
+        <button
+          th:id="|${item.editModal.id}-button|"
+          type="button"
+          class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-0"
+        >
+          <svg
+            th:replace="~{admin/shared/LegacySvgFragments :: iconEdit('usa-icon margin-right-05')}"
+          ></svg
+          ><span th:text="#{adminProgramStatuses.edit}"></span>
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -81,94 +91,90 @@
   th:id="${modal.id}"
   th:attr="aria-labelledby=|${modal.id}-title|"
   tabindex="0"
-  class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxw-tablet maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
+  role="dialog"
+  aria-modal="true"
+  class="cf-modal cf-modal--centered display-none maxw-tablet maxh-viewport overflow-y-auto bg-white radius-md shadow-3 padding-y-6 padding-x-4 tablet:padding-x-10"
   th:classappend="${modal.displayOnLoad} ? 'cf-modal-display-on-load'"
 >
-  <div
+  <h2
     th:id="|${modal.id}-title|"
-    class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
+    class="font-sans-xl text-bold margin-top-0 margin-bottom-3 padding-right-4"
+    th:text="${modal.creation} ? #{adminProgramStatuses.create} : #{adminProgramStatuses.edit.heading}"
+  ></h2>
+  <form
+    method="POST"
+    th:action="${actionUrl}"
+    class="cf-status-change-form spacing-3"
+    th:attr="data-dontshow=${modal.defaultStatus} ? 'true' : 'false', data-messagepart=${currentDefaultStatusText != null} ? |#{adminProgramStatuses.defaultChange.from(${currentDefaultStatusText})} | : |#{adminProgramStatuses.defaultChange.to} |"
   >
     <div
-      class="font-sans-lg text-base-dark"
-      th:text="${modal.creation} ? #{adminProgramStatuses.create} : #{adminProgramStatuses.edit.heading}"
-    ></div>
-  </div>
-  <div class="padding-x-3 padding-bottom-3">
-    <form
-      method="POST"
-      th:action="${actionUrl}"
-      class="cf-status-change-form spacing-3"
-      th:attr="data-dontshow=${modal.defaultStatus} ? 'true' : 'false', data-messagepart=${currentDefaultStatusText != null} ? |#{adminProgramStatuses.defaultChange.from(${currentDefaultStatusText})} | : |#{adminProgramStatuses.defaultChange.to} |"
+      th:unless="${modal.globalErrors.isEmpty()}"
+      class="usa-alert usa-alert--error usa-alert--slim"
     >
-      <div
-        th:unless="${modal.globalErrors.isEmpty()}"
-        class="usa-alert usa-alert--error usa-alert--slim"
-      >
-        <div class="usa-alert__body">
-          <p
-            th:each="error : ${modal.globalErrors}"
-            class="usa-alert__text"
-            th:text="${error}"
-          ></p>
-        </div>
+      <div class="usa-alert__body">
+        <p
+          th:each="error : ${modal.globalErrors}"
+          class="usa-alert__text"
+          th:text="${error}"
+        ></p>
       </div>
-      <div
-        th:replace="~{:: statusTextField(${statusTextFieldId}, ${modal.statusText}, ${modal.statusTextErrors})}"
-      ></div>
-      <div
-        th:replace="~{:: emailBodyField(${emailBodyFieldId}, ${modal.emailBody}, ${modal.emailBodyErrors})}"
-      ></div>
-      <div
-        th:if="${modal.showEmailDeletionWarning}"
-        class="usa-alert usa-alert--warning usa-alert--slim"
-      >
-        <div class="usa-alert__body">
-          <p
-            class="usa-alert__text"
-            th:text="#{adminProgramStatuses.emailDeletionWarning}"
-          ></p>
-        </div>
+    </div>
+    <div
+      th:replace="~{:: statusTextField(${statusTextFieldId}, ${modal.statusText}, ${modal.statusTextErrors})}"
+    ></div>
+    <div
+      th:replace="~{:: emailBodyField(${emailBodyFieldId}, ${modal.emailBody}, ${modal.emailBodyErrors})}"
+    ></div>
+    <div
+      th:if="${modal.showEmailDeletionWarning}"
+      class="usa-alert usa-alert--warning usa-alert--slim"
+    >
+      <div class="usa-alert__body">
+        <p
+          class="usa-alert__text"
+          th:text="#{adminProgramStatuses.emailDeletionWarning}"
+        ></p>
       </div>
-      <div class="usa-checkbox">
-        <input
-          type="checkbox"
-          th:id="|${modal.id}-default-status|"
-          name="defaultStatusCheckbox"
-          th:checked="${modal.defaultStatus}"
-          class="usa-checkbox__input cf-set-default-status-checkbox"
-        />
-        <label
-          th:for="|${modal.id}-default-status|"
-          class="usa-checkbox__label"
-          th:text="#{adminProgramStatuses.setDefault}"
-        ></label>
-      </div>
-      <div>
-        <button
-          type="submit"
-          class="usa-button"
-          th:text="#{adminProgramStatuses.confirm}"
-        ></button>
-      </div>
+    </div>
+    <div class="usa-checkbox">
       <input
-        type="hidden"
-        th:value="${templateGlobals.csrfToken()}"
-        name="csrfToken"
+        type="checkbox"
+        th:id="|${modal.id}-default-status|"
+        name="defaultStatusCheckbox"
+        th:checked="${modal.defaultStatus}"
+        class="usa-checkbox__input cf-set-default-status-checkbox"
       />
-      <input
-        type="hidden"
-        name="configuredStatusText"
-        th:value="${modal.configuredStatusText}"
-      />
-    </form>
-  </div>
+      <label
+        th:for="|${modal.id}-default-status|"
+        class="usa-checkbox__label"
+        th:text="#{adminProgramStatuses.setDefault}"
+      ></label>
+    </div>
+    <div>
+      <button
+        type="submit"
+        class="usa-button"
+        th:text="#{adminProgramStatuses.confirm}"
+      ></button>
+    </div>
+    <input
+      type="hidden"
+      th:value="${templateGlobals.csrfToken()}"
+      name="csrfToken"
+    />
+    <input
+      type="hidden"
+      name="configuredStatusText"
+      th:value="${modal.configuredStatusText}"
+    />
+  </form>
   <button
     type="button"
     th:aria-label="#{adminProgramStatuses.close}"
-    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
+    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto text-base-dark"
   >
     <svg
-      th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-3')}"
+      th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-4')}"
     ></svg>
   </button>
 </div>
@@ -186,42 +192,38 @@
   th:id="${modalId}"
   th:attr="aria-labelledby=|${modalId}-title|"
   tabindex="0"
-  class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxw-mobile-lg maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
+  role="dialog"
+  aria-modal="true"
+  class="cf-modal cf-modal--centered display-none maxw-mobile-lg maxh-viewport overflow-y-auto bg-white radius-md shadow-3 padding-y-6 padding-x-4 tablet:padding-x-10"
 >
-  <div
+  <h2
     th:id="|${modalId}-title|"
-    class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
-  >
-    <div
-      class="font-sans-lg text-base-dark"
-      th:text="#{adminProgramStatuses.delete.heading}"
-    ></div>
-  </div>
-  <div class="padding-x-3 padding-bottom-3">
-    <form method="POST" th:action="${actionUrl}" class="spacing-3">
-      <p th:text="#{adminProgramStatuses.delete.warning}"></p>
-      <div>
-        <button
-          type="submit"
-          class="usa-button usa-button--secondary"
-          th:text="#{adminProgramStatuses.delete}"
-        ></button>
-      </div>
-      <input
-        type="hidden"
-        th:value="${templateGlobals.csrfToken()}"
-        name="csrfToken"
-      />
-      <input type="hidden" name="deleteStatusText" th:value="${statusText}" />
-    </form>
-  </div>
+    class="font-sans-xl text-bold margin-top-0 margin-bottom-3 padding-right-4"
+    th:text="#{adminProgramStatuses.delete.heading}"
+  ></h2>
+  <form method="POST" th:action="${actionUrl}" class="spacing-3">
+    <p class="margin-0" th:text="#{adminProgramStatuses.delete.warning}"></p>
+    <div>
+      <button
+        type="submit"
+        class="usa-button usa-button--secondary"
+        th:text="#{adminProgramStatuses.delete}"
+      ></button>
+    </div>
+    <input
+      type="hidden"
+      th:value="${templateGlobals.csrfToken()}"
+      name="csrfToken"
+    />
+    <input type="hidden" name="deleteStatusText" th:value="${statusText}" />
+  </form>
   <button
     type="button"
     th:aria-label="#{adminProgramStatuses.close}"
-    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
+    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto text-base-dark"
   >
     <svg
-      th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-3')}"
+      th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-4')}"
     ></svg>
   </button>
 </div>

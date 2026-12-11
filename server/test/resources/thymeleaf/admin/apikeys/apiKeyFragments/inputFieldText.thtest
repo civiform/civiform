@@ -6,13 +6,13 @@
 # No error means no a11y attributes and no error message.
 %OUTPUT
 <div class="usa-form-group">
-  <label for="keyName" class="usa-label">API key name</label>
+  <label for="keyName" class="usa-label margin-bottom-1">API key name</label>
   <input
     type="text"
     value="my key"
     maxlength="10000"
     id="keyName"
     name="keyName"
-    class="usa-input"
+    class="usa-input maxw-full"
   />
 </div>

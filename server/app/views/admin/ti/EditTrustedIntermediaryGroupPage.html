@@ -1,5 +1,61 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.ti.EditTrustedIntermediaryGroupPageViewModel"*/-->
+
+<!--/* Back link, right of the group name H1 on tablet and up. */-->
+<th:block th:fragment="headingActions">
+  <a
+    th:href="${model.backUrl}"
+    class="usa-link display-inline-flex flex-align-center"
+  >
+    <svg
+      th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
+    ></svg>
+    <span th:text="#{adminTiGroupMembers.back}"></span>
+  </a>
+</th:block>
+
+<!--/* Add member form, rendered in the heading group below the H1, like the
+       create group form on the groups index page. Inline on desktop, stacked
+       on mobile. */-->
+<th:block th:fragment="callToAction">
+  <form method="POST" th:action="${model.addIntermediaryUrl}">
+    <input
+      type="hidden"
+      th:value="${templateGlobals.csrfToken()}"
+      name="csrfToken"
+    />
+    <div class="grid-row grid-gap-1 flex-align-end">
+      <!--/* Built by hand instead of with cf:input, which does not escape the
+             value attribute. This value is user submitted text sent back
+             through the flash after a failed add. */-->
+      <div class="grid-col-12 tablet:grid-col-6">
+        <label
+          class="usa-label margin-top-0 margin-bottom-1"
+          for="group-name-input"
+          th:text="#{adminTiGroupMembers.emailAddress}"
+        ></label>
+        <input
+          type="email"
+          id="group-name-input"
+          name="emailAddress"
+          class="usa-input maxw-full"
+          maxlength="10000"
+          th:value="${model.providedEmailAddress}"
+        />
+      </div>
+      <div
+        class="grid-col-12 tablet:grid-col-auto margin-top-3 tablet:margin-top-0"
+      >
+        <button
+          type="submit"
+          class="usa-button usa-button--outline width-full tablet:width-auto margin-right-0"
+          th:text="#{adminTiGroupMembers.add}"
+        ></button>
+      </div>
+    </div>
+  </form>
+</th:block>
+
 <th:block th:fragment="content">
   <!--/* Flash error toast, consumed by toast.ts. It is a hidden data div, so
          position does not matter. The id is the fixed one the legacy view
@@ -16,87 +72,69 @@
     th:text="${model.errorMessage}"
   ></div>
 
-  <div class="margin-y-3">
-    <a
-      th:href="${model.backUrl}"
-      class="usa-link display-inline-flex flex-align-center"
+  <!--/* The section carries the spacing: the admin layout's spacing-0 wrapper
+         zeroes margins on headings. */-->
+  <section class="padding-y-4" aria-labelledby="ti-members-heading">
+    <h2
+      id="ti-members-heading"
+      class="font-sans-xl text-bold"
+      th:text="#{adminTiGroupMembers.members}"
+    ></h2>
+
+    <!--/* Sorting is handled by the USWDS sortable table script through the
+           data-sortable headers and each cell's data-sort-value.
+           The name header starts as aria-sort="descending" on purpose. USWDS
+           3.14's init flips the initial direction, so "descending" makes it
+           sort the rows ascending and set aria-sort="ascending". */-->
+    <table
+      class="usa-table usa-table--sortable usa-table--striped usa-table--stacked width-full margin-top-3 margin-bottom-0"
     >
-      <svg
-        th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
-      ></svg>
-      <span th:text="#{adminTiGroupMembers.back}"></span>
-    </a>
-  </div>
-  <h1 class="margin-bottom-2" th:text="${model.groupName}"></h1>
-  <h2
-    class="margin-top-0 margin-bottom-2"
-    th:text="${model.groupDescription}"
-  ></h2>
-
-  <div
-    class="margin-y-3 padding-x-2 padding-bottom-3 border-1px border-base-lighter shadow-2"
-  >
-    <form method="POST" th:action="${model.addIntermediaryUrl}">
-      <!--/* Built by hand instead of with cf:input, which does not escape the
-             value attribute. This value is user submitted text sent back
-             through the flash after a failed add. */-->
-      <div class="usa-form-group">
-        <label
-          class="usa-label"
-          for="group-name-input"
-          th:text="#{adminTiGroupMembers.emailAddress}"
-        ></label>
-        <input
-          type="email"
-          id="group-name-input"
-          name="emailAddress"
-          class="usa-input"
-          maxlength="10000"
-          th:value="${model.providedEmailAddress}"
-        />
-      </div>
-      <input
-        type="hidden"
-        th:value="${templateGlobals.csrfToken()}"
-        name="csrfToken"
-      />
-      <button
-        type="submit"
-        class="usa-button margin-top-3"
-        th:text="#{adminTiGroupMembers.add}"
-      ></button>
-    </form>
-  </div>
-
-  <table class="usa-table usa-table--striped width-full">
-    <thead>
-      <tr>
-        <th scope="col" th:text="#{adminTiGroupMembers.members}"></th>
-        <th scope="col" th:text="#{adminTiGroupMembers.status}"></th>
-        <th
-          scope="col"
-          class="text-right"
-          th:text="#{adminTiGroupMembers.actions}"
-        ></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr
-        th:each="member : ${model.members}"
-        class="cf-admin-question-table-row"
-      >
-        <td>
-          <div class="text-semibold" th:text="${member.displayName}"></div>
-          <div class="font-sans-3xs" th:text="${member.emailAddress}"></div>
-        </td>
-        <td>
-          <div
-            class="text-semibold"
+      <!--/* USWDS reads the caption to announce sort changes. Without one its
+           table script throws on sort. */-->
+      <caption
+        class="usa-sr-only"
+        th:text="#{adminTiGroupMembers.members}"
+      ></caption>
+      <thead>
+        <tr>
+          <th
+            scope="col"
+            role="columnheader"
+            data-sortable
+            aria-sort="descending"
+            th:text="#{adminTiGroupMembers.nameAndEmail}"
+          ></th>
+          <th
+            scope="col"
+            role="columnheader"
+            data-sortable
+            th:text="#{adminTiGroupMembers.status}"
+          ></th>
+          <th
+            scope="col"
+            class="text-right"
+            th:text="#{adminTiGroupMembers.actions}"
+          ></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="member : ${model.members}">
+          <th
+            scope="row"
+            th:data-label="#{adminTiGroupMembers.nameAndEmail}"
+            th:data-sort-value="${#strings.toLowerCase(member.displayName)}"
+          >
+            <div class="text-bold" th:text="${member.displayName}"></div>
+            <div
+              class="text-base-dark text-normal"
+              th:text="${member.emailAddress}"
+            ></div>
+          </th>
+          <td
+            th:data-label="#{adminTiGroupMembers.status}"
             th:text="${member.signedIn} ? #{adminTiGroupMembers.signedIn} : #{adminTiGroupMembers.notSignedIn}"
-          ></div>
-        </td>
-        <td>
-          <div class="display-flex flex-align-center flex-justify-end">
+          ></td>
+          <td class="text-right" th:data-label="#{adminTiGroupMembers.actions}">
             <form method="POST" th:action="${model.removeIntermediaryUrl}">
               <input
                 type="hidden"
@@ -110,17 +148,17 @@
               />
               <button
                 type="submit"
-                class="usa-button usa-button--secondary display-flex flex-align-center margin-right-0"
-              >
-                <svg
-                  th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-05')}"
-                ></svg>
-                <span th:text="#{adminTiGroupMembers.delete}"></span>
-              </button>
+                class="usa-button usa-button--unstyled width-auto"
+                th:text="#{adminTiGroupMembers.delete}"
+              ></button>
             </form>
-          </div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div
+      class="usa-sr-only usa-table__announcement-region"
+      aria-live="polite"
+    ></div>
+  </section>
 </th:block>
