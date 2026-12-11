@@ -627,6 +627,8 @@ content.loginToExistingAccount=既存のアカウントにログイン
 alert.loginOnly=このプログラムに応募するには、ログインする必要があります
 # Description text in an alert that explains why the user must log in to apply for the program
 alert.loginOnlyDescription=このアプリケーションを続行するには、ログインまたはアカウントを作成してください。
+# Informational "alert" title on the application review page for a program that is no longer open to this applicant. They can still see their answers but can't edit or submit them
+alert.noLongerAcceptingApplications=This program is no longer accepting applications
 
 #-------------------------------------------------------------------------------------------------------------------------#
 # APPLICANT DUPLICATE SUBMISSION PAGE/MODAL - text for a page informing the applicant of a duplicate submission and redirecting #
