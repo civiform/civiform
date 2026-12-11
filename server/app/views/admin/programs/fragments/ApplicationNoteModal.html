@@ -10,39 +10,47 @@
 <form
   th:fragment="noteForm(programId, applicationId, modal)"
   th:id="${modal.formId}"
-  class="cf-program-admin-edit-note-form"
+  class="cf-program-admin-edit-note-form spacing-3"
 >
+  <div>
+    <label
+      th:for="${modal.fieldId}"
+      class="usa-sr-only"
+      th:text="#{adminApplication.note.label}"
+    ></label>
+    <textarea
+      rows="8"
+      maxlength="10000"
+      th:id="${modal.fieldId}"
+      name="note"
+      th:form="${modal.formId}"
+      class="usa-textarea maxw-full height-auto margin-top-0"
+      th:text="${modal.note}"
+    ></textarea>
+    <div
+      th:id="|${modal.fieldId}-errors|"
+      class="usa-error-message display-none"
+    ></div>
+  </div>
+  <ul class="usa-button-group flex-align-center">
+    <li class="usa-button-group__item">
+      <button
+        type="submit"
+        class="usa-button"
+        th:text="#{adminApplication.note.save}"
+      ></button>
+    </li>
+    <li class="usa-button-group__item">
+      <button
+        type="button"
+        class="cf-modal-close usa-button usa-button--unstyled"
+        th:text="#{adminApplication.cancel}"
+      ></button>
+    </li>
+  </ul>
+  <!--/* Hidden inputs last, so the spacing-3 gaps fall between the visible
+         children. */-->
   <input name="programId" th:value="${programId}" hidden />
   <input name="applicationId" th:value="${applicationId}" hidden />
-  <label
-    th:for="${modal.fieldId}"
-    class="usa-sr-only"
-    th:text="#{adminApplication.note.label}"
-  ></label>
-  <textarea
-    rows="8"
-    maxlength="10000"
-    th:id="${modal.fieldId}"
-    name="note"
-    th:form="${modal.formId}"
-    class="usa-textarea maxw-full height-auto margin-top-0"
-    th:text="${modal.note}"
-  ></textarea>
-  <div
-    th:id="|${modal.fieldId}-errors|"
-    class="usa-error-message display-none"
-  ></div>
-  <div class="display-flex flex-justify-end margin-top-2">
-    <button
-      type="button"
-      class="cf-modal-close usa-button usa-button--outline"
-      th:text="#{adminApplication.cancel}"
-    ></button>
-    <button
-      type="submit"
-      class="usa-button margin-right-0"
-      th:text="#{adminApplication.note.save}"
-    ></button>
-    <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
-  </div>
+  <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
 </form>

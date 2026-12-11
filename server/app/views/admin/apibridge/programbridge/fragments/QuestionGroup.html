@@ -2,66 +2,69 @@
 <!--/*@thymesVar id="heading" type="String"*/-->
 <!--/*@thymesVar id="schema" type="com.google.common.collect.ImmutableList<views.admin.apibridge.programbridge.ProgramSchemaField>"*/-->
 <th:block th:fragment="group(heading, schema)">
-  <h2 class="text-normal" th:text="${heading} + ' Fields'"></h2>
+  <h2 class="font-sans-xl text-bold" th:text="${heading} + ' Fields'"></h2>
 
   <article
-    class="margin-bottom-2 bg-base-lightest padding-2 radius-lg"
+    class="bg-white border-1px border-base-lighter radius-md"
     th:each="schemafield, iterstat : ${schema}"
     th:with="questionDropDownId=${'question-id-' + #strings.randomAlphanumeric(8)},
              scalarDropDownId=${'scalar-id-' + #strings.randomAlphanumeric(8)},
              nameArray=${#strings.toLowerCase(heading) + 'Fields[' + iterstat.index + ']'}"
   >
-    <h3 class="text-normal font-body-sm margin-top-0">
-      <span class="text-bold font-body-sm">Field Name: </span>
-      <span th:text="${schemafield.title()}"></span>
-    </h3>
+    <!--/* The padding sits on a wrapper so the grid-gap row's negative
+           margins stay inside the card. */-->
+    <div class="padding-3 spacing-2">
+      <h3 class="font-sans-md text-normal">
+        <span class="text-bold">Field Name: </span>
+        <span th:text="${schemafield.title()}"></span>
+      </h3>
 
-    <p class="font-body-sm" th:text="${schemafield.description()}"></p>
+      <p class="text-base-dark" th:text="${schemafield.description()}"></p>
 
-    <input
-      type="hidden"
-      th:value="${schemafield.externalName()}"
-      th:name="${nameArray} + '.externalName'"
-    />
+      <input
+        type="hidden"
+        th:value="${schemafield.externalName()}"
+        th:name="${nameArray} + '.externalName'"
+      />
 
-    <div class="display-flex flex-gap">
-      <div>
-        <label
-          class="usa-label margin-top-0 text-bold"
-          th:for="${questionDropDownId}"
-          th:aria-label="${heading + ' field question for ' + schemafield.title()}"
-          >Question</label
-        >
-
-        <select
-          class="usa-select"
-          th:id="${questionDropDownId}"
-          th:name="${nameArray} + '.questionName'"
-          th:data-scalar-target-id="${scalarDropDownId}"
-          required="required"
-        >
-          <option value="">-- Select One --</option>
-          <option
-            th:each="question: ${model.questions()}"
-            th:text="${question.getName()}"
-            th:value="${question.getQuestionNameKey()}"
-            th:selected="${question.getQuestionNameKey().equals(schemafield.questionName())}"
-          ></option>
-        </select>
-      </div>
-
-      <th:block
-        th:with="allScalars=${model.getScalarInfo(schemafield.questionName())}"
-      >
-        <div>
+      <div class="grid-row grid-gap-2">
+        <div class="grid-col-12 tablet:grid-col-6">
           <label
-            class="usa-label margin-top-0 text-bold"
+            class="usa-label margin-top-0"
+            th:for="${questionDropDownId}"
+            th:aria-label="${heading + ' field question for ' + schemafield.title()}"
+            >Question</label
+          >
+
+          <select
+            class="usa-select"
+            th:id="${questionDropDownId}"
+            th:name="${nameArray} + '.questionName'"
+            th:data-scalar-target-id="${scalarDropDownId}"
+            required="required"
+          >
+            <option value="">-- Select One --</option>
+            <option
+              th:each="question: ${model.questions()}"
+              th:text="${question.getName()}"
+              th:value="${question.getQuestionNameKey()}"
+              th:selected="${question.getQuestionNameKey().equals(schemafield.questionName())}"
+            ></option>
+          </select>
+        </div>
+
+        <div
+          class="grid-col-12 tablet:grid-col-6 margin-top-2 tablet:margin-top-0"
+          th:with="allScalars=${model.getScalarInfo(schemafield.questionName())}"
+        >
+          <label
+            class="usa-label margin-top-0"
             th:for="${scalarDropDownId}"
             th:aria-label="${heading + ' field scalar for ' + schemafield.title()}"
             >Scalar</label
           >
           <select
-            class="usa-select width-mobile"
+            class="usa-select"
             th:id="${scalarDropDownId}"
             th:name="${nameArray} + '.questionScalar'"
             required="required"
@@ -77,7 +80,7 @@
             ></option>
           </select>
         </div>
-      </th:block>
+      </div>
     </div>
   </article>
 </th:block>

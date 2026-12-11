@@ -1,35 +1,46 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.tools.UrlCheckerViewModel"*/-->
 <th:block th:fragment="content">
-  <div class="margin-y-4">
+  <div class="padding-y-4 spacing-3">
     <form
       id="pageForm"
       th:hx-post="${model.testUrlEndpoint()}"
       hx-indicator="#submit"
       hx-target="#results"
     >
-      <h1 th:text="${templateGlobals.pageTitle()}"></h1>
-      <p class="usa-prose">
-        This form can be used to test if CiviForm is able to reach a URL.
-      </p>
-      <label for="url" class="usa-label">URL</label>
-      <div class="display-flex">
-        <input
-          id="url"
-          name="url"
-          type="text"
-          class="usa-input maxw-mobile"
-          required="required"
-        />
-        <button
-          id="submit"
-          type="submit"
-          class="usa-button margin-left-1 margin-top-1"
+      <!--/* The label carries the gap above the input: the admin layout's
+             spacing-0 wrapper zeroes the input's top margin. */-->
+      <label for="url" class="usa-label margin-top-0 margin-bottom-1"
+        >URL</label
+      >
+      <div class="grid-row grid-gap-1 flex-align-end maxw-tablet">
+        <div class="grid-col-12 tablet:grid-col-fill">
+          <input
+            id="url"
+            name="url"
+            type="text"
+            class="usa-input maxw-full"
+            required="required"
+          />
+        </div>
+        <div
+          class="grid-col-12 tablet:grid-col-auto margin-top-2 tablet:margin-top-0"
         >
-          Check
-        </button>
+          <button
+            id="submit"
+            type="submit"
+            class="usa-button width-full tablet:width-auto margin-right-0"
+          >
+            Check
+          </button>
+        </div>
       </div>
     </form>
+    <output
+      for="url"
+      form="pageForm"
+      id="results"
+      class="display-block"
+    ></output>
   </div>
-  <output for="url" form="pageForm" id="results"></output>
 </th:block>

@@ -3,11 +3,12 @@
   can see what they are translating.
 
   The field is built by hand instead of with cf:input, which does not escape
-  the value attribute. The value is admin-entered translation text.
+  the value attribute. The value is admin-entered translation text. The two
+  columns stack below tablet, English text second.
 */-->
 <!--/*@thymesVar id="field" type="views.admin.questions.QuestionTranslationPageViewModel.TranslationField"*/-->
 <div th:fragment="translationField(field)" class="grid-row grid-gap-3">
-  <div class="grid-col-6">
+  <div class="grid-col-12 tablet:grid-col-6">
     <div class="usa-form-group spacing-05">
       <label
         class="usa-label"
@@ -54,12 +55,14 @@
   </div>
   <!--/* Stretches the English text box to the full height of the field
          column, from the label down to the markdown hint. */-->
-  <div class="grid-col-6 display-flex flex-column">
+  <div
+    class="grid-col-12 tablet:grid-col-6 margin-top-1 tablet:margin-top-0 display-flex flex-column"
+  >
     <div
-      class="flex-fill spacing-05 padding-x-1 padding-y-05 bg-base-lightest font-sans-2xs"
+      class="flex-fill spacing-05 padding-x-105 padding-y-1 radius-md bg-base-lightest text-ink font-sans-2xs"
     >
       <div
-        class="text-semibold"
+        class="text-bold"
         th:text="#{adminQuestionTranslations.englishText}"
       ></div>
       <!--/* Markdown-rendered and sanitized by the mapper. spacing-0 drops

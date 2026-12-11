@@ -5,7 +5,7 @@
 <div
   th:fragment="questionCard(card)"
   th:attr="data-testid=|question-admin-name-${card.adminName}|, data-enumerator=${card.enumeratorName}"
-  class="cf-program-question border-1px border-base-lighter radius-md"
+  class="cf-program-question border-1px border-base-lighter radius-md bg-white"
 >
   <div class="display-flex margin-x-2 margin-top-2 margin-bottom-1">
     <div
@@ -35,7 +35,7 @@
          question type. The values come from the mapper's fixed QuestionType
          switch, never from user input. */-->
     <svg
-      th:replace="~{admin/shared/LegacySvgFragments :: __${card.iconFragment}__('width-3 height-3 flex-none margin-right-2', null)}"
+      th:replace="~{admin/shared/LegacySvgFragments :: __${card.iconFragment}__('width-3 height-3 flex-auto margin-right-2', null)}"
     ></svg>
     <div class="flex-fill spacing-05">
       <div data-testid="question-div" th:utext="${card.questionTextHtml}"></div>
@@ -49,7 +49,7 @@
           <span th:text="${option.text}"></span>
           <span
             th:if="${option.score != null}"
-            class="margin-left-05 font-sans-xs text-base"
+            class="margin-left-05 font-sans-xs text-base-dark"
             th:text="#{adminProgramImport.question.score(${option.score})}"
           ></span>
         </li>
@@ -77,7 +77,7 @@
 <fieldset
   th:fragment="duplicateHandlingOptions(dh)"
   name="duplicateQuestionHandling-"
-  class="usa-fieldset flex-none margin-left-2 margin-bottom-2"
+  class="usa-fieldset flex-auto margin-left-2 margin-bottom-2"
 >
   <legend
     class="usa-legend text-semibold font-sans-xs"

@@ -1,122 +1,127 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.migration.AdminImportPageViewModel"*/-->
+<!--/* Back link below the H1 and page intro. */-->
+<th:block th:fragment="callToAction">
+  <a
+    th:href="${model.backUrl}"
+    class="usa-link display-inline-flex flex-align-center"
+  >
+    <svg
+      th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
+    ></svg>
+    <span th:text="#{adminProgramImport.back}"></span>
+  </a>
+</th:block>
+
 <th:block th:fragment="content">
   <!--/* The id identifies the import page in admin JS. */-->
-  <div
-    id="admin-import-header"
-    class="padding-top-5 padding-x-4 font-family-sans grid-col-8 spacing-3"
-  >
-    <div>
-      <a
-        th:href="${model.backUrl}"
-        class="usa-link display-inline-flex flex-align-center"
-      >
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
-        ></svg>
-        <span th:text="#{adminProgramImport.back}"></span>
-      </a>
-    </div>
-    <div class="spacing-1">
-      <h1 th:text="#{adminProgramImport.heading}"></h1>
-      <p th:text="#{adminProgramImport.description}"></p>
-    </div>
-    <hr class="usa-hr" />
+  <div id="admin-import-header" class="grid-row">
+    <div class="grid-col-12 desktop:grid-col-8 padding-y-4 spacing-4">
+      <section class="spacing-3">
+        <h2
+          class="font-sans-xl text-bold"
+          th:text="#{adminProgramImport.steps.heading}"
+        ></h2>
+        <ol class="usa-process-list">
+          <li class="usa-process-list__item">
+            <h3
+              class="usa-process-list__heading"
+              th:text="#{adminProgramImport.steps.export.heading}"
+            ></h3>
+            <p
+              class="margin-top-05"
+              th:text="#{adminProgramImport.steps.export.description}"
+            ></p>
+          </li>
+          <li class="usa-process-list__item">
+            <h3
+              class="usa-process-list__heading"
+              th:text="#{adminProgramImport.steps.paste.heading}"
+            ></h3>
+            <p
+              class="margin-top-05"
+              th:text="#{adminProgramImport.steps.paste.description}"
+            ></p>
+          </li>
+          <li class="usa-process-list__item">
+            <h3
+              class="usa-process-list__heading"
+              th:text="#{adminProgramImport.steps.preview.heading}"
+            ></h3>
+            <p
+              class="margin-top-05"
+              th:text="#{adminProgramImport.steps.preview.description}"
+            ></p>
+          </li>
+          <li class="usa-process-list__item">
+            <h3
+              class="usa-process-list__heading"
+              th:text="#{adminProgramImport.steps.save.heading}"
+            ></h3>
+            <p
+              class="margin-top-05"
+              th:text="#{adminProgramImport.steps.save.description}"
+            ></p>
+          </li>
+        </ol>
+      </section>
 
-    <div class="spacing-2">
-      <h2 th:text="#{adminProgramImport.steps.heading}"></h2>
-      <ol class="usa-process-list">
-        <li class="usa-process-list__item">
-          <h4
-            class="usa-process-list__heading"
-            th:text="#{adminProgramImport.steps.export.heading}"
-          ></h4>
-          <p
-            class="margin-top-05"
-            th:text="#{adminProgramImport.steps.export.description}"
-          ></p>
-        </li>
-        <li class="usa-process-list__item">
-          <h4
-            class="usa-process-list__heading"
-            th:text="#{adminProgramImport.steps.paste.heading}"
-          ></h4>
-          <p
-            class="margin-top-05"
-            th:text="#{adminProgramImport.steps.paste.description}"
-          ></p>
-        </li>
-        <li class="usa-process-list__item">
-          <h4
-            class="usa-process-list__heading"
-            th:text="#{adminProgramImport.steps.preview.heading}"
-          ></h4>
-          <p
-            class="margin-top-05"
-            th:text="#{adminProgramImport.steps.preview.description}"
-          ></p>
-        </li>
-        <li class="usa-process-list__item">
-          <h4
-            class="usa-process-list__heading"
-            th:text="#{adminProgramImport.steps.save.heading}"
-          ></h4>
-          <p
-            class="margin-top-05"
-            th:text="#{adminProgramImport.steps.save.description}"
-          ></p>
-        </li>
-      </ol>
-    </div>
-
-    <div class="spacing-2">
-      <h2 th:text="#{adminProgramImport.json.heading}"></h2>
-      <div id="program-data">
-        <div class="spacing-2">
-          <p th:text="#{adminProgramImport.json.instructions}"></p>
-          <p
-            class="text-base font-sans-xs"
-            th:text="#{adminProgramImport.json.sizeNote}"
-          ></p>
-          <form
-            hx-encoding="application/x-www-form-urlencoded"
-            th:hx-post="${model.hxImportProgramUrl}"
-            hx-target="#program-data"
-            hx-swap="outerHTML"
-            hx-indicator="#hx-submit-button"
-            hx-disabled-elt="#hx-submit-button"
-            class="spacing-1"
-          >
-            <th:block th:with="fieldId=${model.randomFieldId()}">
-              <label
-                th:for="${fieldId}"
-                class="usa-sr-only"
-                th:text="#{adminProgramImport.json.label}"
-              ></label>
-              <textarea
-                rows="10"
-                spellcheck="false"
-                maxlength="512000"
-                th:id="${fieldId}"
-                name="programJson"
-                th:placeholder="#{adminProgramImport.json.placeholder}"
-                class="usa-textarea maxw-full height-auto"
-              ></textarea>
-            </th:block>
-            <button
-              type="submit"
-              class="usa-button usa-button--outline"
-              id="hx-submit-button"
-              th:text="#{adminProgramImport.json.preview}"
-            ></button>
-            <input
-              hidden
-              th:value="${templateGlobals.csrfToken()}"
-              name="csrfToken"
-            />
-          </form>
+      <section class="spacing-3">
+        <h2
+          class="font-sans-xl text-bold"
+          th:text="#{adminProgramImport.json.heading}"
+        ></h2>
+        <!--/* htmx swaps the preview, error and saved partials into
+               #program-data. */-->
+        <div id="program-data">
+          <div class="spacing-3">
+            <div class="spacing-1">
+              <p th:text="#{adminProgramImport.json.instructions}"></p>
+              <p
+                class="font-sans-2xs text-base-dark"
+                th:text="#{adminProgramImport.json.sizeNote}"
+              ></p>
+            </div>
+            <form
+              hx-encoding="application/x-www-form-urlencoded"
+              th:hx-post="${model.hxImportProgramUrl}"
+              hx-target="#program-data"
+              hx-swap="outerHTML"
+              hx-indicator="#hx-submit-button"
+              hx-disabled-elt="#hx-submit-button"
+              class="spacing-3"
+            >
+              <th:block th:with="fieldId=${model.randomFieldId()}">
+                <label
+                  th:for="${fieldId}"
+                  class="usa-sr-only"
+                  th:text="#{adminProgramImport.json.label}"
+                ></label>
+                <textarea
+                  rows="10"
+                  spellcheck="false"
+                  maxlength="512000"
+                  th:id="${fieldId}"
+                  name="programJson"
+                  th:placeholder="#{adminProgramImport.json.placeholder}"
+                  class="usa-textarea maxw-full height-auto"
+                ></textarea>
+              </th:block>
+              <button
+                type="submit"
+                class="usa-button usa-button--outline"
+                id="hx-submit-button"
+                th:text="#{adminProgramImport.json.preview}"
+              ></button>
+              <input
+                hidden
+                th:value="${templateGlobals.csrfToken()}"
+                name="csrfToken"
+              />
+            </form>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 </th:block>

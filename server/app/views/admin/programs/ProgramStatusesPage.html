@@ -1,10 +1,46 @@
 <!--/*
-  Admin "Manage application statuses" page. Rendered through
-  TransitionalLayout and slated for replacement by an AdminLayoutBaseView
-  page in the admin redesign.
+  Admin "Manage application statuses" page. The layout renders the H1 from
+  the view's page heading.
 */-->
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramStatusesPageViewModel"*/-->
+<!--/* Page actions, right of the H1. usa-button-group stacks the buttons
+       full width on mobile. */-->
+<th:block th:fragment="headingActions">
+  <ul class="usa-button-group">
+    <!--/* Only rendered when there are translatable locales. main.ts follows
+           data-redirect-to. */-->
+    <li
+      th:if="${model.manageTranslationsUrl != null}"
+      class="usa-button-group__item"
+    >
+      <button
+        type="button"
+        class="usa-button usa-button--outline display-flex flex-align-center flex-justify-center"
+        th:attr="data-redirect-to=${model.manageTranslationsUrl}"
+      >
+        <svg
+          th:replace="~{admin/shared/LegacySvgFragments :: iconLanguage('usa-icon margin-right-05')}"
+        ></svg
+        ><span th:text="#{adminProgramStatuses.manageTranslations}"></span>
+      </button>
+    </li>
+    <li class="usa-button-group__item">
+      <!--/* modal.ts connects the trigger through its "<modal id>-button" id. */-->
+      <button
+        th:id="|${model.createStatusModal.id}-button|"
+        type="button"
+        class="usa-button display-flex flex-align-center flex-justify-center"
+      >
+        <svg
+          th:replace="~{admin/shared/LegacySvgFragments :: iconPlus('usa-icon margin-right-05')}"
+        ></svg
+        ><span th:text="#{adminProgramStatuses.create}"></span>
+      </button>
+    </li>
+  </ul>
+</th:block>
+
 <th:block th:fragment="content">
   <!--/* Flash toasts, consumed by toast.ts. */-->
   <div
@@ -18,60 +54,34 @@
     th:text="${toast.message}"
   ></div>
 
-  <div class="padding-x-4 padding-y-2 spacing-3">
-    <div class="display-flex flex-align-center flex-justify flex-wrap">
-      <div>
-        <h1 class="margin-0" th:text="#{adminProgramStatuses.heading}"></h1>
-        <h2
-          class="margin-top-05 margin-bottom-0"
-          th:text="${model.programDisplayName}"
-        ></h2>
-      </div>
-      <div class="display-flex flex-align-center">
-        <!--/* Only rendered when there are translatable locales. */-->
-        <button
-          th:if="${model.manageTranslationsUrl != null}"
-          type="button"
-          class="usa-button usa-button--outline display-inline-flex flex-align-center"
-          th:attr="data-redirect-to=${model.manageTranslationsUrl}"
-        >
-          <svg
-            th:replace="~{admin/shared/LegacySvgFragments :: iconLanguage('usa-icon margin-right-05')}"
-          ></svg
-          ><span th:text="#{adminProgramStatuses.manageTranslations}"></span>
-        </button>
-        <button
-          th:id="|${model.createStatusModal.id}-button|"
-          type="button"
-          class="usa-button display-inline-flex flex-align-center margin-right-0"
-        >
-          <svg
-            th:replace="~{admin/shared/LegacySvgFragments :: iconPlus('usa-icon margin-right-05')}"
-          ></svg
-          ><span th:text="#{adminProgramStatuses.create}"></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="cf-admin-program-status-list spacing-2">
+  <!--/* The statuses belong to the program named in the section heading. */-->
+  <section
+    class="cf-admin-program-status-list padding-y-4 spacing-3"
+    aria-labelledby="program-statuses-heading"
+  >
+    <div class="spacing-1">
+      <h2
+        id="program-statuses-heading"
+        class="font-sans-xl text-bold"
+        th:text="${model.programDisplayName}"
+      ></h2>
       <p
+        class="margin-0 text-base-dark"
         th:with="count=${#lists.size(model.statusItems)}"
         th:text="${count == 1} ? #{adminProgramStatuses.oneResult} : #{adminProgramStatuses.results(${#strings.toString(count)})}"
       ></p>
-      <div class="border-x-1px border-top-1px border-base-lighter">
-        <th:block th:each="item : ${model.statusItems}">
-          <div
-            th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: statusItem(${item})}"
-          ></div>
-        </th:block>
-        <p
-          th:if="${model.statusItems.isEmpty()}"
-          class="padding-2 border-bottom-1px border-base-lighter"
-          th:text="#{adminProgramStatuses.none}"
-        ></p>
-      </div>
     </div>
-  </div>
+    <th:block th:each="item : ${model.statusItems}">
+      <div
+        th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: statusItem(${item})}"
+      ></div>
+    </th:block>
+    <p
+      th:if="${model.statusItems.isEmpty()}"
+      class="margin-0"
+      th:text="#{adminProgramStatuses.none}"
+    ></p>
+  </section>
 </th:block>
 
 <!--/* Modals, inserted by the layout into #modal-container: the create modal,

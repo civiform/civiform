@@ -410,6 +410,8 @@ adminTiGroupMembers.signedIn=OK
 adminTiGroupMembers.notSignedIn=Not yet signed in.
 # Button that removes a member from the group.
 adminTiGroupMembers.delete=Delete
+# Column header and stacked-table label for the member name and email column on the trusted intermediary group members page.
+adminTiGroupMembers.nameAndEmail=Name / Email
 
 #------------------------------------------------------------------------#
 # APPLICANT APPLICATION REVIEW PAGE - text when reviewing an application #
@@ -2543,6 +2545,8 @@ adminApiKeys.new.programs.description=Select the programs this key grants read a
 adminApiKeys.new.programs.error=Error: You must select at least one program.
 # Button that submits the new API key form.
 adminApiKeys.new.save=Save
+# Cancel button on the new API key form, returns to the API keys list.
+adminApiKeys.new.cancel=Cancel
 # Heading on the page that shows the credentials of a newly created API key.
 adminApiKeys.credentials.heading=Credentials
 # Warning that the credentials of a newly created API key are only shown once.

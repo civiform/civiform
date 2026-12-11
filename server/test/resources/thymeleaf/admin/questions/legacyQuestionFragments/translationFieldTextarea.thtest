@@ -19,7 +19,7 @@ field = @views.admin.questions.QuestionTranslationPageViewModel$TranslationField
 # ----------------------------------------------------------------------
 %OUTPUT
 <div class="grid-row grid-gap-3">
-  <div class="grid-col-6">
+  <div class="grid-col-12 tablet:grid-col-6">
     <div class="usa-form-group spacing-05">
       <label class="usa-label" for="q-text-es">Question text</label>
       <textarea class="usa-textarea maxw-full" maxlength="10000" id="q-text-es" name="localizedQuestionText">Como se &lt;b&gt;llama&lt;/b&gt;?</textarea>
@@ -32,9 +32,9 @@ field = @views.admin.questions.QuestionTranslationPageViewModel$TranslationField
       </div>
     </div>
   </div>
-  <div class="grid-col-6 display-flex flex-column">
-    <div class="flex-fill spacing-05 padding-x-1 padding-y-05 bg-base-lightest font-sans-2xs">
-      <div class="text-semibold">English text:</div>
+  <div class="grid-col-12 tablet:grid-col-6 margin-top-1 tablet:margin-top-0 display-flex flex-column">
+    <div class="flex-fill spacing-05 padding-x-105 padding-y-1 radius-md bg-base-lightest text-ink font-sans-2xs">
+      <div class="text-bold">English text:</div>
       <div class="spacing-0"><p>What is your <strong>name</strong>?</p></div>
     </div>
   </div>

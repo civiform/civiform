@@ -33,78 +33,76 @@ modal = @views.admin.programs.ProgramStatusesPageViewModel$StatusFormModal@build
   id="uuid-create"
   aria-labelledby="uuid-create-title"
   tabindex="0"
-  class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxw-tablet maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
+  role="dialog"
+  aria-modal="true"
+  class="cf-modal cf-modal--centered display-none maxw-tablet maxh-viewport overflow-y-auto bg-white radius-md shadow-3 padding-y-6 padding-x-4 tablet:padding-x-10"
 >
-  <div
+  <h2
     id="uuid-create-title"
-    class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
+    class="font-sans-xl text-bold margin-top-0 margin-bottom-3 padding-right-4"
+  >Create a new status</h2>
+  <form
+    method="POST"
+    action="/admin/programs/7/statuses"
+    class="cf-status-change-form spacing-3"
+    data-dontshow="false"
+    data-messagepart="to "
   >
-    <div class="font-sans-lg text-base-dark">Create a new status</div>
-  </div>
-  <div class="padding-x-3 padding-bottom-3">
-    <form
-      method="POST"
-      action="/admin/programs/7/statuses"
-      class="cf-status-change-form spacing-3"
-      data-dontshow="false"
-      data-messagepart="to "
-    >
-      <div class="usa-form-group">
-        <label for="abcdefgh" class="usa-label"
-          >Status name (required)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
-        >
-        <div class="display-flex flex-column">
-          <input
-            type="text"
-            value=""
-            maxlength="10000"
-            id="abcdefgh"
-            name="statusText"
-            class="usa-input maxw-full"
-          />
-          <div id="abcdefgh-errors" class="usa-error-message display-none">
-          </div>
-        </div>
-      </div>
-      <div class="usa-form-group">
-        <label for="ijklmnop" class="usa-label"
-          >Email the applicant about the status change<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
-        >
-        <div class="display-flex flex-column">
-          <textarea
-            rows="5"
-            maxlength="10000"
-            id="ijklmnop"
-            name="emailBody"
-            class="usa-textarea maxw-full"
-          ></textarea>
-          <div id="ijklmnop-errors" class="usa-error-message display-none">
-          </div>
-        </div>
-      </div>
-      <div class="usa-checkbox">
+    <div class="usa-form-group">
+      <label for="abcdefgh" class="usa-label"
+        >Status name (required)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+      >
+      <div class="display-flex flex-column">
         <input
-          type="checkbox"
-          id="uuid-create-default-status"
-          name="defaultStatusCheckbox"
-          class="usa-checkbox__input cf-set-default-status-checkbox"
+          type="text"
+          value=""
+          maxlength="10000"
+          id="abcdefgh"
+          name="statusText"
+          class="usa-input maxw-full"
         />
-        <label for="uuid-create-default-status" class="usa-checkbox__label"
-          >Set as default status</label
-        >
+        <div id="abcdefgh-errors" class="usa-error-message display-none">
+        </div>
       </div>
-      <div>
-        <button type="submit" class="usa-button">Confirm</button>
+    </div>
+    <div class="usa-form-group">
+      <label for="ijklmnop" class="usa-label"
+        >Email the applicant about the status change<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+      >
+      <div class="display-flex flex-column">
+        <textarea
+          rows="5"
+          maxlength="10000"
+          id="ijklmnop"
+          name="emailBody"
+          class="usa-textarea maxw-full"
+        ></textarea>
+        <div id="ijklmnop-errors" class="usa-error-message display-none">
+        </div>
       </div>
-      <input type="hidden" value="token" name="csrfToken" />
-      <input type="hidden" name="configuredStatusText" value="" />
-    </form>
-  </div>
+    </div>
+    <div class="usa-checkbox">
+      <input
+        type="checkbox"
+        id="uuid-create-default-status"
+        name="defaultStatusCheckbox"
+        class="usa-checkbox__input cf-set-default-status-checkbox"
+      />
+      <label for="uuid-create-default-status" class="usa-checkbox__label"
+        >Set as default status</label
+      >
+    </div>
+    <div>
+      <button type="submit" class="usa-button">Confirm</button>
+    </div>
+    <input type="hidden" value="token" name="csrfToken" />
+    <input type="hidden" name="configuredStatusText" value="" />
+  </form>
   <button
     type="button"
     aria-label="Close"
-    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
+    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto text-base-dark"
   >
-    <svg>iconClose(usa-icon usa-icon--size-3)</svg>
+    <svg>iconClose(usa-icon usa-icon--size-4)</svg>
   </button>
 </div>
