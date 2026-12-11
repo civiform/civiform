@@ -171,6 +171,11 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
           page.getByRole('alert').filter({hasText: 'Your file is too large'}),
         ).toBeVisible()
         await validateAccessibility(page)
+
+        // Screen readers get the too-large error as a paragraph in the question.
+        await expect(page.locator('.cf-question-fileupload')).toMatchAriaSnapshot(`
+          - paragraph: /Error. Your file is too large\\. Please choose a file less than \\d+ MB\\./
+        `)
       })
 
       await test.step('Cannot save file if too large', async () => {
