@@ -330,7 +330,9 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       await expect(fileInput).toHaveAccessibleName(
         /^Upload anything from your computer.*Drag file here or choose from folder$/,
       )
-      await expect(fileInput).toHaveAccessibleDescription(/^help text/)
+      await expect(fileInput).toHaveAccessibleDescription(
+        /^help text.*Each file must be less than 100 MB\. This question accepts .*PDF file types\./,
+      )
     })
 
     test('re-answering question shows continue button but no delete button', async ({
