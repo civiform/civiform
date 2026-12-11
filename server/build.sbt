@@ -99,8 +99,8 @@ lazy val root = (project in file("."))
       "com.googlecode.owasp-java-html-sanitizer" % "owasp-java-html-sanitizer" % "20261110.1",
 
       // Amazon AWS SDK
-      "software.amazon.awssdk" % "s3" % "2.60.0",
-      "software.amazon.awssdk" % "ses" % "2.60.0",
+      "software.amazon.awssdk" % "s3" % "2.60.1",
+      "software.amazon.awssdk" % "ses" % "2.60.1",
 
       // Microsoft Azure SDK
       "com.azure" % "azure-identity" % "1.19.0",
