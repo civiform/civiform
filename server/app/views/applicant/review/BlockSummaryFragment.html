@@ -8,6 +8,7 @@
         th:text="${blockSummary.block().getLocalizedName(preferredLanguage.toLocale())}"
       ></span>
       <a
+        th:unless="${viewOnly}"
         class="usa-button usa-button--outline right-align width-auto summary-edit-button margin-right-0 margin-top-0 margin-left-0"
         th:href="${blockSummary.editUrl()}"
         th:text="#{button.edit}"

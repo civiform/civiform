@@ -767,4 +767,77 @@ public final class ApplicationRepositoryTest extends ResetPostgres {
   private ProgramModel createActiveProgram(String name) {
     return ProgramBuilder.newActiveProgram(name).build();
   }
+
+  @Test
+  public void hasApplicationForProgramAsync_draftApplication_returnsTrue() {
+    ProgramModel program = resourceCreator.insertActiveProgram("has-application-program");
+    ApplicantModel applicant = insertApplicantWithAccount();
+    resourceCreator.insertApplication(applicant, program, LifecycleStage.DRAFT);
+
+    assertThat(
+            repo.hasApplicationForProgramAsync(applicant.id, "has-application-program")
+                .toCompletableFuture()
+                .join())
+        .isTrue();
+  }
+
+  @Test
+  public void hasApplicationForProgramAsync_submittedApplication_returnsTrue() {
+    ProgramModel program = resourceCreator.insertActiveProgram("has-application-program");
+    ApplicantModel applicant = insertApplicantWithAccount();
+    resourceCreator.insertApplication(applicant, program, LifecycleStage.ACTIVE);
+
+    assertThat(
+            repo.hasApplicationForProgramAsync(applicant.id, "has-application-program")
+                .toCompletableFuture()
+                .join())
+        .isTrue();
+  }
+
+  @Test
+  public void hasApplicationForProgramAsync_obsoleteApplication_returnsFalse() {
+    ProgramModel program = resourceCreator.insertActiveProgram("has-application-program");
+    ApplicantModel applicant = insertApplicantWithAccount();
+    resourceCreator.insertApplication(applicant, program, LifecycleStage.OBSOLETE);
+
+    assertThat(
+            repo.hasApplicationForProgramAsync(applicant.id, "has-application-program")
+                .toCompletableFuture()
+                .join())
+        .isFalse();
+  }
+
+  @Test
+  public void hasApplicationForProgramAsync_anotherApplicantsApplication_returnsFalse() {
+    ProgramModel program = resourceCreator.insertActiveProgram("has-application-program");
+    ApplicantModel otherApplicant = insertApplicantWithAccount();
+    ApplicantModel applicant = insertApplicantWithAccount();
+    resourceCreator.insertApplication(otherApplicant, program, LifecycleStage.ACTIVE);
+
+    assertThat(
+            repo.hasApplicationForProgramAsync(applicant.id, "has-application-program")
+                .toCompletableFuture()
+                .join())
+        .isFalse();
+  }
+
+  @Test
+  public void hasApplicationForProgramAsync_applicationToADifferentProgram_returnsFalse() {
+    ProgramModel otherProgram = resourceCreator.insertActiveProgram("other-program");
+    ApplicantModel applicant = insertApplicantWithAccount();
+    resourceCreator.insertApplication(applicant, otherProgram, LifecycleStage.ACTIVE);
+
+    assertThat(
+            repo.hasApplicationForProgramAsync(applicant.id, "has-application-program")
+                .toCompletableFuture()
+                .join())
+        .isFalse();
+  }
+
+  private ApplicantModel insertApplicantWithAccount() {
+    ApplicantModel applicant = resourceCreator.insertApplicant();
+    applicant.setAccount(resourceCreator.insertAccount());
+    applicant.save();
+    return applicant;
+  }
 }

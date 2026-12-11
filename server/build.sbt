@@ -99,8 +99,8 @@ lazy val root = (project in file("."))
       "com.googlecode.owasp-java-html-sanitizer" % "owasp-java-html-sanitizer" % "20261110.1",
 
       // Amazon AWS SDK
-      "software.amazon.awssdk" % "s3" % "2.60.0",
-      "software.amazon.awssdk" % "ses" % "2.60.0",
+      "software.amazon.awssdk" % "s3" % "2.60.1",
+      "software.amazon.awssdk" % "ses" % "2.60.1",
 
       // Microsoft Azure SDK
       "com.azure" % "azure-identity" % "1.19.0",
@@ -146,13 +146,13 @@ lazy val root = (project in file("."))
       // Security libraries
       // pac4j core (https://github.com/pac4j/play-pac4j)
       "org.pac4j" %% "play-pac4j" % "13.0.3-PLAY3.0",
-      "org.pac4j" % "pac4j-core" % "6.7.0",
+      "org.pac4j" % "pac4j-core" % "6.7.1",
       // basic http authentication (for the anonymous client)
-      "org.pac4j" % "pac4j-http" % "6.7.0",
+      "org.pac4j" % "pac4j-http" % "6.7.1",
       // OIDC authentication
-      "org.pac4j" % "pac4j-oidc" % "6.7.0",
+      "org.pac4j" % "pac4j-oidc" % "6.7.1",
       // SAML authentication
-      "org.pac4j" % "pac4j-saml" % "6.7.0",
+      "org.pac4j" % "pac4j-saml" % "6.7.1",
 
       // Autovalue
       "com.google.auto.value" % "auto-value-annotations" % "1.11.1",
@@ -193,7 +193,7 @@ lazy val root = (project in file("."))
       "org.apache.pekko" %% "pekko-stream-testkit" % "1.7.1",
 
       // Apache library for byte detection
-      "org.apache.tika" % "tika-core" % "4.2.0",
+      "org.apache.tika" % "tika-core" % "4.3.0",
 
       // Url detector for program descriptions.
       "com.linkedin.urls" % "url-detector" % "0.1.17",

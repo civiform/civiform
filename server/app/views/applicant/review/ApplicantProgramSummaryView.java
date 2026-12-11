@@ -76,6 +76,7 @@ public final class ApplicantProgramSummaryView extends ApplicantBaseView {
     context.setVariable(
         "hasCompletedAllBlocks", params.completedBlockCount() == params.totalBlockCount());
     context.setVariable("submitUrl", getSubmitUrl(params));
+    context.setVariable("viewOnly", params.viewOnly());
 
     // Progress Bar
     ProgressBar progressBar =
@@ -242,6 +243,9 @@ public final class ApplicantProgramSummaryView extends ApplicantBaseView {
 
     abstract boolean loginOnly();
 
+    /** Whether the applicant may only view their application, not edit or submit it. */
+    abstract boolean viewOnly();
+
     @AutoValue.Builder
     public abstract static class Builder {
 
@@ -276,6 +280,8 @@ public final class ApplicantProgramSummaryView extends ApplicantBaseView {
       public abstract Builder setProgramType(ProgramType programType);
 
       public abstract Builder setLoginOnly(boolean loginOnly);
+
+      public abstract Builder setViewOnly(boolean viewOnly);
 
       public abstract Params build();
     }

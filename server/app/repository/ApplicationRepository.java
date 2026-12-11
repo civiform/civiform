@@ -405,6 +405,29 @@ public final class ApplicationRepository {
   }
 
   /**
+   * Returns true if the applicant has a draft or submitted application to any version of the
+   * program with the given admin name.
+   */
+  public CompletionStage<Boolean> hasApplicationForProgramAsync(
+      long applicantId, String programAdminName) {
+    return supplyAsync(
+        () ->
+            database
+                .find(ApplicationModel.class)
+                .where()
+                .eq("applicant.id", applicantId)
+                .eq("program.name", programAdminName)
+                .isIn(
+                    "lifecycle_stage", ImmutableSet.of(LifecycleStage.DRAFT, LifecycleStage.ACTIVE))
+                .query()
+                .setLabel("ApplicationModel.existsForProgram")
+                .setProfileLocation(
+                    queryProfileLocationBuilder.create("hasApplicationForProgramAsync"))
+                .exists(),
+        dbExecutionContext.current());
+  }
+
+  /**
    * Get the program ID for the most recent application matching the specified applicant, program
    * slug, and lifecycle stages.
    */
