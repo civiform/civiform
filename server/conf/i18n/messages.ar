@@ -2354,6 +2354,25 @@ content.reportingNoteP75=Most applicants (75 percent) finished in this time or l
 # Note explaining the 99th percentile time to complete column in a reporting table
 content.reportingNoteP99=Almost all applicants (99 percent) finished in this time or less.
 
+# Heading for the reporting table of completion times for each program.
+adminReporting.byProgram.heading=Completion time by program (all time)
+# Heading for the reporting table of completion times for each month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
+adminReporting.byMonth.heading=Completion time by month
+# Subheading below the program name on a single program's reporting page.
+adminReporting.program.subheading=Completion time by month
+# Reporting table column header for the number of submitted applications.
+adminReporting.column.totalSubmissions=Total submissions
+# Reporting table column header for the 25th percentile time to complete an application.
+adminReporting.column.p25=25th percentile
+# Reporting table column header for the 50th percentile (median) time to complete an application.
+adminReporting.column.p50=50th percentile (Median)
+# Reporting table column header for the 75th percentile time to complete an application.
+adminReporting.column.p75=75th percentile
+# Reporting table column header for the 99th percentile time to complete an application.
+adminReporting.column.p99=99th percentile
+# Screen reader label for the link from a reporting note back to its column header. {0} is the note number.
+adminReporting.noteBackLink.ariaLabel=Back to reference {0}
+
 #------------------------------------------------------------------------------#
 #  ADMIN REPORTING PROGRAM                                                     #
 #------------------------------------------------------------------------------#
@@ -2466,12 +2485,12 @@ adminApiKeys.index.newKey=New API key
 adminApiKeys.index.statusNav.ariaLabel=API key status
 # Message shown when the API keys list is empty. {0} is the lowercase status being viewed, such as "active".
 adminApiKeys.index.noKeysFound=No {0} API keys found.
-# The ID of an API key. {0} is the ID.
-adminApiKeys.card.id=ID: {0}
-# The IP subnets allowed to use an API key. {0} is a comma-separated list of subnets.
-adminApiKeys.card.allowedSubnets=Allowed subnets: {0}
-# When an API key expires. {0} is a date.
-adminApiKeys.card.expiresOn=Expires on: {0}
+# Label shown before the ID of an API key.
+adminApiKeys.card.id=ID:
+# Label shown before the IP subnets allowed to use an API key.
+adminApiKeys.card.allowedSubnets=Allowed subnets:
+# Label shown before the date an API key expires.
+adminApiKeys.card.expiresOn=Expires on:
 # When an API key was created. {0} is a date.
 adminApiKeys.card.created=Created {0}
 # Who created an API key. {0} identifies the admin who created it.
