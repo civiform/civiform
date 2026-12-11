@@ -600,11 +600,6 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
     context.setVariable(
         "fileUploadAllowedFileTypeSpecifiers",
         settingsManifest.getFileUploadAllowedFileTypeSpecifiers().get());
-    context.setVariable(
-        "fileUploadAcceptedTypeNames",
-        FileTypeSpecifier.displayNames(
-            settingsManifest.getFileUploadAllowedFileTypeSpecifiers().get(),
-            params.messages().lang().toLocale()));
 
     final String previousBlockRoute;
     final String reviewRoute;
