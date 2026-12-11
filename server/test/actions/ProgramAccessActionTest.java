@@ -31,6 +31,7 @@ import play.mvc.Http.Request;
 import play.mvc.Result;
 import play.mvc.Results;
 import play.routing.Router;
+import repository.AccountRepository;
 import repository.ApplicationRepository;
 import repository.ProgramRepository;
 import repository.ResetPostgres;
@@ -62,7 +63,8 @@ public final class ProgramAccessActionTest extends ResetPostgres {
                 profileUtils,
                 instanceOf(ProgramRepository.class),
                 instanceOf(VersionRepository.class),
-                instanceOf(ApplicationRepository.class)));
+                instanceOf(ApplicationRepository.class),
+                instanceOf(AccountRepository.class)));
     action.delegate = delegate;
 
     signedInApplicant = insertApplicant();
@@ -298,5 +300,68 @@ public final class ProgramAccessActionTest extends ResetPostgres {
     activeProgram(DisplayMode.TI_ONLY);
 
     assertRejected(applicantRequest(olderVersion.id));
+  }
+
+  private ProgramModel loginOnlyProgram() {
+    return ProgramBuilder.newActiveProgram(PROGRAM_NAME, DisplayMode.PUBLIC)
+        .withLoginOnly(true)
+        .build();
+  }
+
+  @Test
+  public void call_loginOnlyProgram_guest_unauthorized() {
+    assertRejected(applicantRequest(loginOnlyProgram().id));
+  }
+
+  @Test
+  public void call_loginOnlyProgram_guestWithAnApplicationStartedEarlier_unauthorized() {
+    ProgramModel program = loginOnlyProgram();
+    resourceCreator.insertApplication(signedInApplicant, program, LifecycleStage.DRAFT);
+
+    assertRejected(applicantRequest(program.id));
+  }
+
+  @Test
+  public void call_loginOnlyProgram_applicantWithAnAccount_authorized() {
+    ProgramModel program = loginOnlyProgram();
+    signedInApplicant.getAccount().setAuthorityId("authority-id").save();
+
+    assertServed(applicantRequest(program.id));
+  }
+
+  @Test
+  public void call_loginOnlyProgram_clientCreatedByATi_authorized() {
+    ProgramModel program = loginOnlyProgram();
+    signedInApplicant
+        .getAccount()
+        .setManagedByGroup(resourceCreator.insertTiGroup("ti-group"))
+        .save();
+
+    assertServed(applicantRequest(program.id));
+  }
+
+  @Test
+  public void call_loginOnlyProgram_tiActingForAGuestClient_authorized() {
+    ProgramModel program = loginOnlyProgram();
+    ApplicantModel client = insertApplicant();
+    when(profile.isTrustedIntermediary()).thenReturn(true);
+
+    assertServed(tiRequest(client.id, program.id));
+  }
+
+  @Test
+  public void call_loginOnlyProgram_civiFormAdmin_authorized() {
+    ProgramModel program = loginOnlyProgram();
+    when(profile.isCiviFormAdmin()).thenReturn(true);
+
+    assertServed(applicantRequest(program.id));
+  }
+
+  @Test
+  public void call_loginOnlyProgram_noApplicant_unauthorized() {
+    ProgramModel program = loginOnlyProgram();
+    when(profileUtils.getApplicantId(any(Request.class))).thenReturn(Optional.empty());
+
+    assertRejected(applicantRequest(program.id));
   }
 }
