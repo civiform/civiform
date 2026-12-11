@@ -627,6 +627,8 @@ content.loginToExistingAccount=Войти с существующим аккау
 alert.loginOnly=Чтобы подать заявку на участие в этой программе, необходимо войти в систему
 # Description text in an alert that explains why the user must log in to apply for the program
 alert.loginOnlyDescription=Войдите в систему или создайте учетную запись, чтобы продолжить работу с этим приложением.
+# Informational "alert" title on the application review page for a program that is no longer open to this applicant. They can still see their answers but can't edit or submit them
+alert.noLongerAcceptingApplications=This program is no longer accepting applications
 
 #-------------------------------------------------------------------------------------------------------------------------#
 # APPLICANT DUPLICATE SUBMISSION PAGE/MODAL - text for a page informing the applicant of a duplicate submission and redirecting #
