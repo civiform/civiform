@@ -1,12 +1,13 @@
 package forms.questions;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertThrows;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.Locale;
 import java.util.OptionalInt;
 import java.util.UUID;
 import org.junit.Test;
+import services.CiviFormError;
 import services.LocalizedStrings;
 import services.question.types.FileUploadQuestionDefinition;
 import services.question.types.QuestionDefinition;
@@ -74,17 +75,91 @@ public final class FileUploadQuestionFormTest {
     FileUploadQuestionForm form = new FileUploadQuestionForm();
     form.setMaxFiles("4");
 
-    assertThat(form.getMaxFiles().getAsInt()).isEqualTo(4);
+    assertThat(form.getMaxFiles())
+        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(OptionalInt.of(4)));
 
     form.setMaxFiles("");
 
-    assertThat(form.getMaxFiles()).isEmpty();
+    assertThat(form.getMaxFiles())
+        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(OptionalInt.empty()));
   }
 
   @Test
-  public void setMaxFiles_invalidStringThrowsException() throws Exception {
+  public void setMaxFiles_emptyValue_isUnset() {
     FileUploadQuestionForm form = new FileUploadQuestionForm();
 
-    assertThrows(NumberFormatException.class, () -> form.setMaxFiles("four"));
+    form.setMaxFiles("");
+
+    assertThat(form.getMaxFiles())
+        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(OptionalInt.empty()));
+    assertThat(form.getMaxFilesText()).isEmpty();
+    assertThat(form.getMaxFilesErrors()).isEmpty();
+  }
+
+  @Test
+  public void setMaxFiles_valueWithSpaces_isTrimmed() {
+    FileUploadQuestionForm form = new FileUploadQuestionForm();
+
+    form.setMaxFiles(" 12 ");
+
+    assertThat(form.getMaxFiles())
+        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(OptionalInt.of(12)));
+    assertThat(form.getMaxFilesText()).isEqualTo("12");
+  }
+
+  @Test
+  public void setMaxFiles_outOfRangeWholeNumber_isLeftForTheDefinitionToReject() {
+    FileUploadQuestionForm form = new FileUploadQuestionForm();
+
+    form.setMaxFiles("5000");
+
+    assertThat(form.getMaxFiles())
+        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(OptionalInt.of(5000)));
+    assertThat(form.getMaxFilesErrors()).isEmpty();
+  }
+
+  @Test
+  public void setMaxFiles_numberTooLargeForAnInt_keepsTheTextAndReportsAnError() {
+    FileUploadQuestionForm form = new FileUploadQuestionForm();
+
+    form.setMaxFiles("1000000000000000000000000000");
+
+    assertThat(form.getMaxFiles())
+        .isEqualTo(
+            new FileUploadQuestionForm.MaxFilesInput.Invalid("1000000000000000000000000000"));
+    assertThat(form.getMaxFilesText()).isEqualTo("1000000000000000000000000000");
+    assertThat(form.getMaxFilesErrors()).hasSize(1);
+  }
+
+  @Test
+  public void setMaxFiles_decimal_keepsTheTextAndReportsAnError() {
+    FileUploadQuestionForm form = new FileUploadQuestionForm();
+
+    form.setMaxFiles("1.2");
+
+    assertThat(form.getMaxFiles())
+        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Invalid("1.2"));
+    assertThat(form.getMaxFilesText()).isEqualTo("1.2");
+    assertThat(form.getMaxFilesErrors())
+        .extracting(CiviFormError::message)
+        .containsExactly("Maximum number of file uploads must be a whole number from 1 to 1000");
+  }
+
+  @Test
+  public void setMaxFiles_notANumber_keepsTheTextAndReportsAnError() {
+    FileUploadQuestionForm form = new FileUploadQuestionForm();
+
+    form.setMaxFiles("many");
+
+    assertThat(form.getMaxFilesText()).isEqualTo("many");
+    assertThat(form.getMaxFilesErrors()).hasSize(1);
+  }
+
+  @Test
+  public void getBuilder_maxFilesNotAWholeNumber_throws() {
+    FileUploadQuestionForm form = new FileUploadQuestionForm();
+    form.setMaxFiles("1.2");
+
+    assertThatThrownBy(form::getBuilder).isInstanceOf(IllegalStateException.class);
   }
 }
