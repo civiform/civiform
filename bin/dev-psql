@@ -48,7 +48,10 @@ docker_compose \
   --wait \
   -d
 
+interactive_flag="$(docker::interactive_flags)"
+
 docker_compose exec \
+  ${interactive_flag} \
   -e "PGPASSWORD=example" \
   db \
   /usr/bin/psql \
