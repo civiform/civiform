@@ -627,6 +627,8 @@ content.loginToExistingAccount=Đăng nhập vào tài khoản hiện có
 alert.loginOnly=Bạn phải đăng nhập để nộp đơn cho chương trình này
 # Description text in an alert that explains why the user must log in to apply for the program
 alert.loginOnlyDescription=Vui lòng đăng nhập hoặc tạo tài khoản để tiếp tục đơn đăng ký này.
+# Informational "alert" title on the application review page for a program that is no longer open to this applicant. They can still see their answers but can't edit or submit them
+alert.noLongerAcceptingApplications=This program is no longer accepting applications
 
 #-------------------------------------------------------------------------------------------------------------------------#
 # APPLICANT DUPLICATE SUBMISSION PAGE/MODAL - text for a page informing the applicant of a duplicate submission and redirecting #
