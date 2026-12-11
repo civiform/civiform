@@ -146,6 +146,25 @@ public final class QuestionPreviewControllerTest extends WithMockedProfiles {
   }
 
   @Test
+  public void sampleQuestion_fileUploadWithImprovementsEnabled_showsTheAcceptedFileTypes()
+      throws Exception {
+    QuestionModel fileUpload = testQuestionBank().fileUploadApplicantFile();
+    Request request =
+        fakeRequestBuilder()
+            .addCiviFormSetting("FILE_UPLOAD_QUESTION_IMPROVEMENTS_ENABLED", "true")
+            .call(
+                routes.QuestionPreviewController.sampleQuestion(
+                    "File Upload", Optional.of(fileUpload.id)))
+            .build();
+
+    Result result = controller.sampleQuestion(request, "File Upload", Optional.of(fileUpload.id));
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result))
+        .contains("This question accepts JPEG, PNG, GIF, WebP, TIFF, BMP, and PDF file types.");
+  }
+
+  @Test
   public void hxAddEnumeratorEntity_withFlagOff_isNotFound() throws Exception {
     QuestionModel enumerator =
         testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdMembers();
