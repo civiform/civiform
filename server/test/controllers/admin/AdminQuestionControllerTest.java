@@ -69,6 +69,17 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
   }
 
   @Test
+  public void exportCsv_returnsCsvDownload() {
+    Result result = controller.exportCsv(fakeRequest()).toCompletableFuture().join();
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(result.contentType()).hasValue("text/csv");
+    assertThat(result.header("Content-Disposition"))
+        .hasValue("attachment; filename=\"question-bank-export.csv\"");
+    assertThat(contentAsString(result)).contains("Admin name,Question text");
+  }
+
+  @Test
   public void edit_withExistingImage_preservesExistingImageDetails() {
     // Create a draft question with an existing image file key and alt text
     String fileKey = "questions/1/image1.png";

@@ -1186,6 +1186,8 @@ map.mapPreviewText=Map will display here
 adminQuestionsList.heading=All questions
 # Button that opens a menu of question types to create.
 adminQuestionsList.createQuestion=Create new question
+# Button that downloads every question in the question bank as a CSV file.
+adminQuestionsList.exportCsv=Export all questions to CSV
 # Label and placeholder of the field that filters the list of questions.
 adminQuestionsList.search=Search questions
 # Label of the selector that changes the order of the questions.
