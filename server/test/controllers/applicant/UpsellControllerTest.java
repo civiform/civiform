@@ -36,7 +36,6 @@ import services.applications.PdfExporterService;
 import services.monitoring.MonitoringMetricCounters;
 import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
-import services.program.ProgramService;
 import services.settings.SettingsManifest;
 import support.ProgramBuilder;
 import views.applicant.upsell.ApplicantPreScreenerUpsellView;
@@ -61,7 +60,6 @@ public final class UpsellControllerTest extends WithMockedProfiles {
             instanceOf(ApplicantService.class),
             instanceOf(ApplicationService.class),
             instanceOf(ProfileUtils.class),
-            instanceOf(ProgramService.class),
             instanceOf(ApplicantUpsellView.class),
             instanceOf(ApplicantPreScreenerUpsellView.class),
             instanceOf(MessagesApi.class),

@@ -1,5 +1,8 @@
 %NAME answer - eligibility text shown for an eligible answer
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminApplication.answeredOn=Answered on {0}
+adminApplication.eligible=Meets eligibility
 %CONTEXT
 answer = @views.admin.programs.ProgramApplicationPageViewModel$Answer@builder() \
     .questionName("income-q") \
@@ -14,14 +17,12 @@ answer = @views.admin.programs.ProgramApplicationPageViewModel$Answer@builder() 
 <div th:replace="~{admin/programs/fragments/ApplicationBlockCard :: answer(${answer})}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="flex">
-  <div class="mb-8">
-    <div class="text-gray-400 text-base line-clamp-3">income-q</div>
-  </div>
-  <p class="w-8"></p>
-  <div class="text-gray-700 text-base">1000</div>
-  <p class="flex-grow"></p>
-  <div class="flex-auto text-right font-light text-xs">
+<div class="grid-row grid-gap-2">
+  <div class="grid-col-12 tablet:grid-col-4 text-base-dark">income-q</div>
+  <div class="grid-col-12 tablet:grid-col-fill">1000</div>
+  <div
+    class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base"
+  >
     <div class="cf-bt-date">Answered on 2024/01/01</div>
     <div>Meets eligibility</div>
   </div>

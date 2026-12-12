@@ -1,4 +1,5 @@
 /** The validation controller provides basic client-side validation of admin form fields. */
+import {setElementHidden} from '@/util'
 
 class AdminValidationController {
   static readonly MULTI_OPTION_QUESTION_OPTION_FIELD_NAME_CREATE =
@@ -44,13 +45,13 @@ class AdminValidationController {
   ) {
     const errorDiv = element.parentElement!.querySelector(fieldErrorName)
     if (errorDiv) {
-      errorDiv.classList.toggle('hidden', isValid)
+      setElementHidden(errorDiv, isValid)
     }
 
-    // Also toggle the border on error inputs (if applicable).
+    // Also toggle the error style on error inputs (if applicable).
     const field = element.parentElement!.querySelector('input')
     if (field) {
-      field.classList.toggle('border-red-600', !isValid)
+      field.classList.toggle('usa-input--error', !isValid)
     }
   }
 

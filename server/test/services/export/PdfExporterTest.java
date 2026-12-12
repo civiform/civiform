@@ -475,7 +475,7 @@ public final class PdfExporterTest extends AbstractExporterTest {
             .getQuestionDefinition();
     QuestionModel initialQuestion =
         instanceOf(QuestionRepository.class)
-            .lookupQuestionSync(enumerator.getEnumeratorInitialQuestionId().orElseThrow())
+            .lookupQuestion(enumerator.getEnumeratorInitialQuestionId().orElseThrow())
             .orElseThrow();
     ApplicantModel applicant = resourceCreator.insertApplicantWithAccount();
     Path enumeratorPath = ApplicantData.APPLICANT_PATH.join(enumerator.getQuestionPathSegment());

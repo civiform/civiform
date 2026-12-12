@@ -1,0 +1,33 @@
+%NAME cf:radio - required via Thymeleaf expression
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'terms'
+name = 'terms'
+label = 'Accept Terms'
+required = 'true'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:required="${required}">
+  <item id="yes" value="yes" label="Yes"/>
+  <item id="no" value="no" label="No"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Accept Terms</legend
+    ><span id="error-message-terms" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="yes" name="terms" value="yes" required="required"
+      /><label class="usa-radio__label" for="yes">Yes</label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="no" name="terms" value="no" required="required"
+      /><label class="usa-radio__label" for="no">No</label
+    ></div
+  ></fieldset
+></div>

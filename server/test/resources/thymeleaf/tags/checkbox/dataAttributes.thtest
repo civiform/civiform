@@ -1,0 +1,28 @@
+%NAME cf:checkbox - item data-* attributes pass through to input
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'tracking'
+name = 'tracking'
+label = 'Tracking'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:checkbox
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <item id="track1" value="track1" label="Option 1" data-testid="tracking-checkbox" data-analytics="track-me"/>
+</cf:checkbox>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Tracking</legend
+    ><span id="error-message-tracking" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="checkbox-group"
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="track1" name="tracking" value="track1" data-testid="tracking-checkbox" data-analytics="track-me"
+        /><label class="usa-checkbox__label" for="track1">Option 1</label
+      ></div
+    ></div
+  ></fieldset
+></div>

@@ -10,9 +10,11 @@ import static views.questiontypes.ApplicantQuestionRendererParams.ErrorDisplayMo
 import static views.questiontypes.ApplicantQuestionRendererParams.ErrorDisplayMode.DISPLAY_ERRORS_WITH_MODAL_PREVIOUS;
 import static views.questiontypes.ApplicantQuestionRendererParams.ErrorDisplayMode.DISPLAY_ERRORS_WITH_MODAL_REVIEW;
 
+import actions.ProgramDisabledAction;
 import auth.Authorizers;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -42,6 +44,7 @@ import play.libs.concurrent.ClassLoaderExecutionContext;
 import play.mvc.Http;
 import play.mvc.Http.Request;
 import play.mvc.Result;
+import play.mvc.With;
 import repository.StoredFileRepository;
 import repository.VersionRepository;
 import services.AlertSettings;
@@ -60,9 +63,7 @@ import services.geo.AddressSuggestion;
 import services.geo.AddressSuggestionGroup;
 import services.monitoring.MonitoringMetricCounters;
 import services.program.PathNotInBlockException;
-import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
-import services.program.ProgramService;
 import services.question.exceptions.UnsupportedScalarTypeException;
 import services.question.types.QuestionType;
 import services.settings.SettingsManifest;
@@ -75,6 +76,7 @@ import views.trustedintermediary.ApplicationBaseViewParams;
  * Controller for handling an applicant filling out a single program. CAUTION: you must explicitly
  * check the current profile so that an unauthorized user cannot access another applicant's data!
  */
+@With(ProgramDisabledAction.class)
 public final class ApplicantProgramBlocksController extends CiviFormController {
   // "file" is stripped because file uploads are handled separately
   // not by the form submission.
@@ -97,13 +99,14 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
   private final SettingsManifest settingsManifest;
   private final String baseUrl;
   private final AddressSuggestionJsonSerializer addressSuggestionJsonSerializer;
-  private final ProgramService programService;
   private final ProgramSlugHandler programSlugHandler;
   private final ApplicantRoutes applicantRoutes;
   private final EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator;
   private final MonitoringMetricCounters metricCounters;
 
   private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+  private final ProgramAccessChecks programAccessChecks;
 
   @Inject
   public ApplicantProgramBlocksController(
@@ -118,12 +121,13 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
       Config configuration,
       SettingsManifest settingsManifest,
       AddressSuggestionJsonSerializer addressSuggestionJsonSerializer,
-      ProgramService programService,
       VersionRepository versionRepository,
       ProgramSlugHandler programSlugHandler,
       ApplicantRoutes applicantRoutes,
       EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator,
-      MonitoringMetricCounters metricCounters) {
+      MonitoringMetricCounters metricCounters,
+      ProgramAccessChecks programAccessChecks) {
+    this.programAccessChecks = checkNotNull(programAccessChecks);
     super(profileUtils, versionRepository);
     this.applicantService = checkNotNull(applicantService);
     this.messagesApi = checkNotNull(messagesApi);
@@ -137,7 +141,6 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
     this.applicantRoutes = checkNotNull(applicantRoutes);
     this.eligibilityAlertSettingsCalculator = checkNotNull(eligibilityAlertSettingsCalculator);
     this.applicantProgramBlockEditView = checkNotNull(applicantProgramBlockEditView);
-    this.programService = checkNotNull(programService);
     this.programSlugHandler = checkNotNull(programSlugHandler);
     this.metricCounters = checkNotNull(metricCounters);
   }
@@ -374,7 +377,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
 
     return CompletableFuture.allOf(
             checkApplicantAuthorization(request, applicantId), applicantStage)
-        .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+        .thenComposeAsync(
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId))
         .thenComposeAsync(
             v ->
                 applicantService.getCorrectedAddress(
@@ -464,7 +468,10 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
               CompletableFuture<ReadOnlyApplicantProgramService>
                   applicantProgramServiceCompletableFuture =
                       applicantStage
-                          .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+                          .thenComposeAsync(
+                              v ->
+                                  programAccessChecks.checkProgramAuthorization(
+                                      request, applicantId, programId))
                           .thenComposeAsync(
                               v ->
                                   applicantService.getReadOnlyApplicantProgramService(
@@ -592,7 +599,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
         .thenComposeAsync(
             v -> checkApplicantAuthorization(request, applicantId),
             classLoaderExecutionContext.current())
-        .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+        .thenComposeAsync(
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId))
         .thenComposeAsync(
             v ->
                 applicantService.getReadOnlyApplicantProgramService(
@@ -704,7 +712,7 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
             v -> checkApplicantAuthorization(request, applicantId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
-            v -> checkProgramAuthorization(request, programId),
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
             v ->
@@ -856,7 +864,7 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
 
     return checkApplicantAuthorization(request, applicantId)
         .thenComposeAsync(
-            v -> checkProgramAuthorization(request, programId),
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
             v ->
@@ -989,7 +997,7 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
             v -> checkApplicantAuthorization(request, applicantId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
-            v -> checkProgramAuthorization(request, programId),
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
             v ->
@@ -1234,7 +1242,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
     CompletableFuture<ImmutableMap<String, String>> formDataCompletableFuture =
         CompletableFuture.allOf(
                 applicantStage.toCompletableFuture(), applicantProgramServiceCompletableFuture)
-            .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+            .thenComposeAsync(
+                v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId))
             .thenComposeAsync(
                 v -> {
                   ReadOnlyApplicantProgramService readOnlyApplicantProgramService =
@@ -1497,27 +1506,20 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
       }
     }
 
-    try {
-      ProgramDefinition programDefinition = programService.getFullProgramDefinition(programId);
-      if (shouldRenderIneligibleBlockView(roApplicantProgramService, programDefinition, blockId)) {
-        if (settingsManifest.getProgramSlugUrlsEnabled(request)) {
-          return supplyAsync(
-              () ->
-                  redirect(
-                      applicantRoutes.showIneligible(
-                          submittingProfile,
-                          applicantId,
-                          programSlugHandler.getProgramSlug(String.valueOf(programId)),
-                          Optional.of(blockId))));
-        }
-        return supplyAsync(
-            () ->
-                redirect(
-                    applicantRoutes.showIneligible(
-                        submittingProfile, applicantId, programId, Optional.of(blockId))));
+    if (shouldRenderIneligibleBlockView(roApplicantProgramService, blockId)) {
+      if (settingsManifest.getProgramSlugUrlsEnabled(request)) {
+        return completedFuture(
+            redirect(
+                applicantRoutes.showIneligible(
+                    submittingProfile,
+                    applicantId,
+                    roApplicantProgramService.getProgramSlug(),
+                    Optional.of(blockId))));
       }
-    } catch (ProgramNotFoundException e) {
-      return supplyAsync(() -> notFound());
+      return completedFuture(
+          redirect(
+              applicantRoutes.showIneligible(
+                  submittingProfile, applicantId, programId, Optional.of(blockId))));
     }
 
     Map<String, String> flashingMap = new HashMap<>();
@@ -1675,10 +1677,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
 
   /** Returns true if eligibility is gating and the block is ineligible, false otherwise. */
   private boolean shouldRenderIneligibleBlockView(
-      ReadOnlyApplicantProgramService roApplicantProgramService,
-      ProgramDefinition programDefinition,
-      String blockId) {
-    if (programDefinition.eligibilityIsGating()) {
+      ReadOnlyApplicantProgramService roApplicantProgramService, String blockId) {
+    if (roApplicantProgramService.getProgramDefinition().eligibilityIsGating()) {
       return !roApplicantProgramService.isActiveBlockEligible(blockId);
     }
     return false;

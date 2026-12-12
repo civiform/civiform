@@ -1,0 +1,38 @@
+%NAME cf:checkbox - item with disabled attribute
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'features'
+name = 'features'
+label = 'Features'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:checkbox
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <item id="feature1" value="feature1" label="Feature 1"/>
+  <item id="feature2" value="feature2" label="Feature 2" disabled="true"/>
+  <item id="feature3" value="feature3" label="Feature 3"/>
+</cf:checkbox>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Features</legend
+    ><span id="error-message-features" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="checkbox-group"
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="feature1" name="features" value="feature1"
+        /><label class="usa-checkbox__label" for="feature1">Feature 1</label
+      ></div
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="feature2" name="features" value="feature2" disabled="disabled"
+        /><label class="usa-checkbox__label" for="feature2">Feature 2</label
+      ></div
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="feature3" name="features" value="feature3"
+        /><label class="usa-checkbox__label" for="feature3">Feature 3</label
+      ></div
+    ></div
+  ></fieldset
+></div>

@@ -1,7 +1,6 @@
 package views.components;
 
 import static j2html.TagCreator.div;
-import static j2html.TagCreator.each;
 import static j2html.TagCreator.label;
 import static j2html.TagCreator.span;
 
@@ -19,16 +18,11 @@ import j2html.tags.specialized.InputTag;
 import j2html.tags.specialized.LabelTag;
 import j2html.tags.specialized.SelectTag;
 import j2html.tags.specialized.TextareaTag;
-import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.OptionalLong;
 import org.apache.commons.lang3.StringUtils;
-import play.data.validation.ValidationError;
-import play.i18n.Messages;
-import services.MessageKey;
 import services.RandomStringUtils;
-import services.applicant.ValidationErrorMessage;
 import views.ViewUtils;
 import views.style.BaseStyles;
 import views.style.StyleUtils;
@@ -65,32 +59,17 @@ public class FieldWithLabel {
   private Optional<String> description = Optional.empty();
   protected String placeholderText = "";
   private String screenReaderText = "";
-  private Messages messages;
-  private ImmutableSet<ValidationError> fieldErrors = ImmutableSet.of();
-  private boolean showFieldErrors = true;
-  private boolean focusOnError = false;
   private boolean shouldForceAriaInvalid = false;
   private boolean disabled = false;
   private boolean readOnly = false;
   private boolean required = false;
   private boolean ariaRequired = false;
-  private boolean focusOnInput = false;
   protected ImmutableList.Builder<String> referenceClassesBuilder = ImmutableList.builder();
   private ImmutableList.Builder<String> ariaDescribedByBuilder = ImmutableList.builder();
   private final ImmutableMap.Builder<String, Optional<String>> attributesMapBuilder =
       ImmutableMap.builder();
 
   private static final int MAX_INPUT_TEXT_LENGTH_DEFAULT = 10000;
-
-  private static final class FieldErrorsInfo {
-    String fieldErrorsId;
-    boolean hasFieldErrors;
-
-    FieldErrorsInfo(String fieldErrorsId, boolean hasFieldErrors) {
-      this.fieldErrorsId = fieldErrorsId;
-      this.hasFieldErrors = hasFieldErrors;
-    }
-  }
 
   /** Make all constructors protected * */
   protected FieldWithLabel() {}
@@ -282,46 +261,6 @@ public class FieldWithLabel {
     return this;
   }
 
-  public FieldWithLabel setFieldErrors(
-      Messages messages, ImmutableSet<ValidationErrorMessage> errors) {
-    this.messages = messages;
-    this.fieldErrors =
-        errors.stream()
-            .map(
-                (ValidationErrorMessage vem) ->
-                    new ValidationError(vem.key().getKeyName(), vem.key().getKeyName(), vem.args()))
-            .collect(ImmutableSet.toImmutableSet());
-
-    return this;
-  }
-
-  public FieldWithLabel setFieldErrors(Messages messages, ValidationError error) {
-    this.messages = messages;
-    this.fieldErrors = ImmutableSet.of(error);
-
-    return this;
-  }
-
-  public FieldWithLabel setFieldErrors(Messages messages, List<ValidationError> errors) {
-    this.messages = messages;
-    this.fieldErrors = ImmutableSet.copyOf(errors);
-
-    return this;
-  }
-
-  public FieldWithLabel showFieldErrors(boolean showFieldErrors) {
-    this.showFieldErrors = showFieldErrors;
-    return this;
-  }
-
-  public void focusOnError() {
-    this.focusOnError = true;
-  }
-
-  public void focusOnInput() {
-    this.focusOnInput = true;
-  }
-
   /** Attribute getters * */
   public String getFieldType() {
     return this.fieldType;
@@ -408,17 +347,12 @@ public class FieldWithLabel {
   private DivTag buildFieldErrorsTag(String id) {
     String[] referenceClasses =
         referenceClassesBuilder.build().stream().map(ref -> ref + "-error").toArray(String[]::new);
-    return div(each(
-            fieldErrors,
-            error ->
-                div(
-                    messages.apply(
-                        MessageKey.TOAST_ERROR_MSG_OUTLINE.getKeyName(), error.format(messages)))))
+    return div()
         .withId(id)
         .withClasses(
             StyleUtils.joinStyles(referenceClasses),
             StyleUtils.joinStyles(BaseStyles.FORM_ERROR_TEXT_XS, "p-1"),
-            fieldErrors.isEmpty() || !showFieldErrors ? "hidden" : "");
+            "hidden");
   }
 
   private void genRandIdIfEmpty() {
@@ -462,10 +396,6 @@ public class FieldWithLabel {
             BaseStyles.FORM_FIELD_MARGIN_BOTTOM);
   }
 
-  private boolean hasFieldErrors() {
-    return !fieldErrors.isEmpty() && showFieldErrors;
-  }
-
   protected void numberTagApplyAttrs(InputTag fieldTag) {
     // Setting inputmode to decimal gives iOS users a more accessible keyboard
     fieldTag.attr("inputmode", "decimal");
@@ -502,72 +432,47 @@ public class FieldWithLabel {
         .condAttr(this.readOnly, Attr.READONLY, Attr.READONLY)
         .condAttr(
             !Strings.isNullOrEmpty(this.placeholderText), Attr.PLACEHOLDER, this.placeholderText)
-        .condAttr(!Strings.isNullOrEmpty(this.formId), Attr.FORM, formId)
-        .condAttr(focusOnInput, Attr.AUTOFOCUS, "");
+        .condAttr(!Strings.isNullOrEmpty(this.formId), Attr.FORM, formId);
   }
 
   private String getFieldClasses(Tag fieldTag) {
-    boolean isSelectTag = fieldTag instanceof SelectTag;
-    boolean hasFieldErrors = hasFieldErrors();
-    if (isSelectTag) {
-      return hasFieldErrors ? BaseStyles.SELECT_WITH_ERROR : BaseStyles.SELECT;
-    } else {
-      return hasFieldErrors ? BaseStyles.INPUT_WITH_ERROR : BaseStyles.INPUT;
-    }
+    return fieldTag instanceof SelectTag ? BaseStyles.SELECT : BaseStyles.INPUT;
   }
 
   private String getUSWDSFieldClasses(Tag fieldTag) {
-    boolean isSelectTag = fieldTag instanceof SelectTag;
-    boolean hasFieldErrors = hasFieldErrors();
     if (isTagTypeTextarea()) {
-      return hasFieldErrors ? "usa-textarea usa-input--error" : "usa-textarea";
+      return "usa-textarea";
     }
-    if (isSelectTag) {
-      return hasFieldErrors ? BaseStyles.SELECT_WITH_ERROR : "usa-select";
-    } else {
-      return hasFieldErrors ? "usa-input usa-input--error" : "usa-input";
-    }
+
+    return fieldTag instanceof SelectTag ? "usa-select" : "usa-input";
   }
 
-  private <T extends Tag<T> & IName<T> & IDisabled<T>> FieldErrorsInfo applyAttrsGenFieldErrorsInfo(
-      T fieldTag) {
-    String fieldErrorsId = String.format("%s-errors", this.id);
-    boolean hasFieldErrors = hasFieldErrors();
-
-    FieldErrorsInfo fieldErrorsInfo = new FieldErrorsInfo(fieldErrorsId, hasFieldErrors);
-    if (fieldErrorsInfo.hasFieldErrors) {
-      ImmutableList.Builder<String> tempBuilder = ImmutableList.builder();
-      // Add error to front.
-      tempBuilder.add(fieldErrorsId);
-      tempBuilder.addAll(ariaDescribedByBuilder.build());
-      ariaDescribedByBuilder = tempBuilder;
-    }
+  /** Applies the shared field attributes and returns the id of the field's errors container. */
+  private <T extends Tag<T> & IName<T> & IDisabled<T>> String applyFieldAttrs(T fieldTag) {
     ImmutableList<String> ariaIds = ariaDescribedByBuilder.build();
 
     fieldTag.condAttr(!ariaIds.isEmpty(), "aria-describedby", StringUtils.join(ariaIds, " "));
-    fieldTag.condAttr(
-        shouldForceAriaInvalid || fieldErrorsInfo.hasFieldErrors, "aria-invalid", "true");
-    fieldTag.condAttr(focusOnError, Attr.AUTOFOCUS, "");
+    fieldTag.condAttr(shouldForceAriaInvalid, "aria-invalid", "true");
 
     fieldTag.attr("maxlength", this.maxLength);
     if (ariaRequired) {
       fieldTag.attr("aria-required", "true");
     }
 
-    return fieldErrorsInfo;
+    return String.format("%s-errors", this.id);
   }
 
   protected <T extends Tag<T> & IName<T> & IDisabled<T>> DivTag applyAttrsClassesAndLabel(
       T fieldTag) {
     genRandIdIfEmpty();
     // Apply attributes
-    FieldErrorsInfo fieldErrorsInfo = applyAttrsGenFieldErrorsInfo(fieldTag);
+    String fieldErrorsId = applyFieldAttrs(fieldTag);
     generalApplyAttrsToTag(fieldTag);
     generalApplyClassesToTag(fieldTag);
 
     LabelTag labelTag = genLabelTag(false);
     // Generate label / container
-    return buildBaseContainer(fieldTag, labelTag, fieldErrorsInfo.fieldErrorsId);
+    return buildBaseContainer(fieldTag, labelTag, fieldErrorsId);
   }
 
   private void generalApplyClassesToTag(Tag fieldTag) {
@@ -582,13 +487,13 @@ public class FieldWithLabel {
       T fieldTag) {
     genRandIdIfEmpty();
     // Apply attributes
-    FieldErrorsInfo fieldErrorsInfo = applyAttrsGenFieldErrorsInfo(fieldTag);
+    String fieldErrorsId = applyFieldAttrs(fieldTag);
     generalApplyAttrsToTag(fieldTag);
     fieldTag.withClasses(getUSWDSFieldClasses(fieldTag));
 
     LabelTag labelTag = genLabelTag(true);
     // Generate label / container
-    return buildBaseContainer(fieldTag, labelTag, fieldErrorsInfo.fieldErrorsId);
+    return buildBaseContainer(fieldTag, labelTag, fieldErrorsId);
   }
 
   protected FieldWithLabel setTagTypeInput() {

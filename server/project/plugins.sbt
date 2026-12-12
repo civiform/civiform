@@ -6,7 +6,7 @@ addSbtPlugin("org.playframework" % "sbt-play-ebean" % "8.6.0")
 addDependencyTreePlugin
 
 // IDE compatibility plugin
-addSbtPlugin("com.typesafe.sbteclipse" % "sbteclipse-plugin" % "5.2.4")
+addSbtPlugin("com.github.sbt" % "sbt-eclipse" % "6.2.0")
 
 // Web Assets plugins
 addSbtPlugin("com.github.sbt" % "sbt-digest" % "2.1.0")

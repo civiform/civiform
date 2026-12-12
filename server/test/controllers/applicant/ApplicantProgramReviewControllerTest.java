@@ -13,6 +13,7 @@ import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import controllers.FlashKey;
@@ -74,7 +75,8 @@ public final class ApplicantProgramReviewControllerTest extends WithMockedProfil
             instanceOf(ProgramSlugHandler.class),
             instanceOf(ApplicantRoutes.class),
             instanceOf(EligibilityAlertSettingsCalculator.class),
-            instanceOf(MonitoringMetricCounters.class));
+            instanceOf(MonitoringMetricCounters.class),
+            instanceOf(ProgramAccessChecks.class));
   }
 
   @Test

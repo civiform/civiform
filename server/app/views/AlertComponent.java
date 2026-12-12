@@ -118,23 +118,6 @@ public final class AlertComponent {
   }
 
   /**
-   * Makes a USWDS Info Alert component with the given text.
-   *
-   * @param text The text to include in the alert.
-   * @param classes One or more additional classes to apply to the USWDS Alert component.
-   * @return DivTag containing the alert.
-   */
-  public static DivTag renderFullAlert(String text, String... classes) {
-    return renderFullAlert(
-        AlertType.INFO,
-        text,
-        /* title= */ Optional.empty(),
-        /* hidden= */ false,
-        HeadingLevel.H4,
-        classes);
-  }
-
-  /**
    * Makes a slim version of a USWDS Alert component with the given text. Note that the slim version
    * has no title. Alert variant is determined by the classes passed in.
    * https://designsystem.digital.gov/components/alert/
@@ -159,18 +142,6 @@ public final class AlertComponent {
         hidden,
         HeadingLevel.H4,
         Lists.asList(BaseStyles.ALERT_SLIM, classes).toArray(new String[0]));
-  }
-
-  /**
-   * Makes a slim version of a USWDS Info Alert component with the given text.
-   *
-   * @param text The text to include in the alert.
-   * @param hidden Whether or not to set the hidden property on the component.
-   * @param classes One or more additional classes to apply to the USWDS Alert component.
-   * @return DivTag containing the alert.
-   */
-  public static DivTag renderSlimInfoAlert(String text, boolean hidden, String... classes) {
-    return renderSlimAlert(AlertType.INFO, text, hidden, classes);
   }
 
   /**

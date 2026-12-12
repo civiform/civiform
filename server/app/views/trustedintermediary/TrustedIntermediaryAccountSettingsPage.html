@@ -8,7 +8,7 @@
   <div
     th:if="${model.errorMessage != null}"
     th:id="${model.errorToastId}"
-    class="hidden cf-toast-data"
+    class="display-none cf-toast-data"
     canDismiss="false"
     canIgnore="false"
     toastDuration="0"
@@ -19,44 +19,40 @@
 </th:block>
 
 <th:block th:fragment="content">
-  <!--/* The layout's <main> supplies the legacy wrapper, so these are the
-         direct children of <main> in the legacy j2html DOM. */-->
-  <h1 class="py-16 px-20 ti-header-band" th:text="${model.tiGroupName}"></h1>
+  <h1
+    class="margin-0 padding-x-10 padding-y-8 bg-base-lightest"
+    th:text="${model.tiGroupName}"
+  ></h1>
   <nav
     th:replace="~{trustedintermediary/fragments/TabButtons :: tabButtons(${model.clientListUrl}, ${model.accountSettingsUrl}, 'ACCOUNT_SETTINGS')}"
   ></nav>
   <div>
-    <!--/* renderSubHeader's "mb-4" was replaced by the later withClasses call,
-           so only the header band classes remain. */-->
     <h2
-      class="flex items-center h-24 px-20 ti-header-band mb-10"
+      class="margin-0 padding-x-10 padding-y-4 bg-base-lightest"
       th:text="#{header.acctSettings}"
     ></h2>
-    <div class="px-20">
-      <h3 class="mt-8" th:text="#{title.orgMembers}"></h3>
+    <div class="padding-x-10 padding-y-5">
+      <h3 class="margin-top-0" th:text="#{title.orgMembers}"></h3>
       <div>
         <table
           data-testid="org-members-table"
-          class="usa-table usa-table--striped w-5/6"
+          class="usa-table usa-table--striped width-full"
         >
           <thead>
             <tr>
               <th
                 scope="col"
                 data-testid="org-members-name"
-                class="w-1/3"
                 th:text="#{label.name}"
               ></th>
               <th
                 scope="col"
                 data-testid="org-members-email"
-                class="w-2/5"
                 th:text="#{label.email}"
               ></th>
               <th
                 scope="col"
                 data-testid="org-members-status"
-                class="w-1/5"
                 th:text="#{label.acctStatus}"
               ></th>
             </tr>
@@ -69,10 +65,10 @@
               <td th:text="${member.displayName}"></td>
               <td
                 class="cf-bt-email"
-                th:text="${member.emailAddress != null} ? ${member.emailAddress} : '(no email address)'"
+                th:text="${member.emailAddress != null} ? ${member.emailAddress} : #{tiAccount.noEmailAddress}"
               ></td>
               <td
-                th:text="${member.signedIn} ? 'OK' : 'Not yet signed in.'"
+                th:text="${member.signedIn} ? #{tiAccount.signedIn} : #{tiAccount.notSignedIn}"
               ></td>
             </tr>
           </tbody>

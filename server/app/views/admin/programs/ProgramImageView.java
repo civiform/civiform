@@ -324,7 +324,6 @@ public final class ProgramImageView extends BaseHtmlView {
 
     return Modal.builder()
         .setModalId(Modal.randomModalId())
-        .setLocation(Modal.Location.ADMIN_FACING)
         .setContent(deleteBlockForm)
         .setModalTitle("Delete this program image?")
         .setTriggerButtonContent(deleteImageButton)

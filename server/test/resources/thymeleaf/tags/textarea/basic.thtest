@@ -1,0 +1,20 @@
+%NAME cf:textarea - basic textarea via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'description'
+name = 'description'
+label = 'Description'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="description">Description</label
+  ><span id="error-message-description" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea" id="description" name="description"></textarea
+></div>

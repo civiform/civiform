@@ -1,25 +1,25 @@
-%NAME dateField - renders the value, default mb-2 wrapper
+%NAME dateField - renders the value
 %TEMPLATE_MODE HTML
 # ----------------------------------------------------------------------
 %INPUT
-<div th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField('until-date', 'untilDate', 'until:', '2024-12-31', 'mb-2')}"></div>
+<div th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField('until-date', 'untilDate', 'until:', '2024-12-31', '')}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="mb-2">
+<div class="usa-form-group">
   <label
     for="until-date"
-    class="pointer-events-none text-gray-600 text-base px-1 py-2"
-    >until:<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+    class="usa-label maxw-none margin-top-0 margin-right-1"
+    >until:<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
   >
-  <div class="flex flex-col">
+  <div class="display-flex flex-column">
     <input
       type="date"
       value="2024-12-31"
       maxlength="10000"
       id="until-date"
       name="untilDate"
-      class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue placeholder-gray-500"
+      class="usa-input maxw-full margin-top-0"
     />
-    <div id="until-date-errors" class="text-red-600 text-xs p-1 hidden"></div>
+    <div id="until-date-errors" class="usa-error-message display-none"></div>
   </div>
 </div>

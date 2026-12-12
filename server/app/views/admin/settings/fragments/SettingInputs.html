@@ -30,7 +30,7 @@
         maxlength="10000"
         th:id="${id}"
         th:name="${name}"
-        placeholder="empty"
+        th:placeholder="#{adminSettings.emptyPlaceholder}"
         th:disabled="${readOnly}"
         th:readonly="${readOnly}"
         class="usa-input maxw-full"
@@ -68,7 +68,7 @@
         maxlength="10000"
         th:id="${id}"
         th:name="${name}"
-        placeholder="empty"
+        th:placeholder="#{adminSettings.emptyPlaceholder}"
         th:disabled="${readOnly}"
         th:readonly="${readOnly}"
         class="usa-input maxw-full"
@@ -145,7 +145,11 @@
         class="usa-radio__input usa-radio__input--tile"
         th:checked="${checked}"
       />
-      <label th:for="${trueId}" class="usa-radio__label">True</label>
+      <label
+        th:for="${trueId}"
+        class="usa-radio__label"
+        th:text="#{adminSettings.true}"
+      ></label>
     </div>
     <div th:data-testid="|disable-${name}|" class="usa-radio flex-fill">
       <input
@@ -158,7 +162,11 @@
         class="usa-radio__input usa-radio__input--tile"
         th:checked="${!checked}"
       />
-      <label th:for="${falseId}" class="usa-radio__label">False</label>
+      <label
+        th:for="${falseId}"
+        class="usa-radio__label"
+        th:text="#{adminSettings.false}"
+      ></label>
     </div>
   </div>
   <div th:replace="~{:: readOnlyText(${readOnly})}"></div>
@@ -174,6 +182,5 @@
   th:fragment="readOnlyText(readOnly)"
   th:if="${readOnly}"
   class="usa-hint font-sans-3xs margin-top-1"
->
-  Read-only
-</div>
+  th:text="#{adminSettings.readOnly}"
+></div>

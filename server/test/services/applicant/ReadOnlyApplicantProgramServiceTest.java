@@ -87,6 +87,20 @@ public final class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
   }
 
   @Test
+  public void getProgramDefinition_returnsProgramDefinition() {
+    ReadOnlyApplicantProgramService subject =
+        new ReadOnlyApplicantProgramService(
+            jsonPathPredicateGeneratorFactory,
+            applicant,
+            applicantData,
+            programDefinition,
+            /* failedUpdates= */ ImmutableMap.of(),
+            /* enumeratorImprovementsEnabled= */ false);
+
+    assertThat(subject.getProgramDefinition()).isEqualTo(programDefinition);
+  }
+
+  @Test
   public void getProgramTitle_returnsProgramTitleForPreferredLocale() {
     applicantData.setPreferredLocale(Locale.GERMAN);
     ReadOnlyApplicantProgramService subject =
@@ -1643,7 +1657,7 @@ public final class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
         testQuestionBank.enumeratorWithInitialQuestion(QuestionType.TEXT).getQuestionDefinition();
     QuestionDefinition initialQuestionDefinition =
         instanceOf(QuestionRepository.class)
-            .lookupQuestionSync(
+            .lookupQuestion(
                 newFlowEnumeratorQuestionDefinition.getEnumeratorInitialQuestionId().orElseThrow())
             .orElseThrow()
             .getQuestionDefinition();
@@ -2260,7 +2274,7 @@ public final class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
         testQuestionBank.enumeratorWithInitialQuestion(QuestionType.TEXT).getQuestionDefinition();
     initialQuestion =
         instanceOf(QuestionRepository.class)
-            .lookupQuestionSync(
+            .lookupQuestion(
                 initialQuestionEnumerator.getEnumeratorInitialQuestionId().orElseThrow())
             .orElseThrow()
             .getQuestionDefinition();

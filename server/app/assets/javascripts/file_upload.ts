@@ -5,10 +5,15 @@ import {
   showError,
   canUploadMoreFiles,
   maybeHideFileLimitError,
+  hasUploadInProgress,
+  markUploadFinished,
+  markUploadStarted,
   maybeShowFileLimitError,
+  resetUswdsFileInput,
+  syncServerErrorState,
 } from '@/file_upload_util'
-import {default as uswdsFileInput} from '@uswds/uswds/js/usa-file-input'
 import {HtmxAfterRequestEvent} from '@/types/htmx'
+import htmx from 'htmx.org'
 
 // Shows the question's "Uploading…" badge on the question container during upload
 const CF_FILE_UPLOADING_CLASS = 'cf-file-uploading'
@@ -75,6 +80,7 @@ export const init = () => {
         fileUploadContainer?.querySelector<HTMLElement>(
           FILE_LIMIT_REACHED_ERROR_SELECTOR,
         ) as HTMLElement,
+        replacementInputProcessor(fileUploadContainer as HTMLElement),
       )
       event.preventDefault()
       return
@@ -91,6 +97,9 @@ export const init = () => {
     }
 
     watchForStalledUpload(event.detail.xhr)
+    if (fileUploadContainer) {
+      markUploadStarted(fileUploadContainer as HTMLElement)
+    }
     fileUploadsInProgress++
     document.body.classList.add(CF_FILE_UPLOAD_IN_PROGRESS_CLASS)
     toggleDisabledState()
@@ -105,6 +114,9 @@ export const init = () => {
       CF_FILE_UPLOAD_CONTAINER_SELECTOR,
     )
 
+    if (fileUploadContainer) {
+      markUploadFinished(fileUploadContainer as HTMLElement)
+    }
     fileUploadsInProgress--
     if (fileUploadsInProgress <= 0) {
       fileUploadsInProgress = 0
@@ -154,6 +166,7 @@ export const init = () => {
         fileInput,
         fileLimitReachedErrorContainer,
       )
+      syncServerErrorState(fileUploadContainer, fileInput)
       focusFileStatusAfterSwap(fileUploadContainer, fileInput)
     }
   })
@@ -256,12 +269,18 @@ const resetFileInput = (event: HtmxAfterRequestEvent) => {
   ) as HTMLElement
   if (!fileUploadContainer) return
 
-  const fileInput = fileUploadContainer.querySelector<HTMLInputElement>(
-    FILE_INPUT_SELECTOR,
-  ) as HTMLInputElement
-  if (fileInput) {
-    fileInput.value = ''
-  }
-  uswdsFileInput.off(fileUploadContainer)
-  uswdsFileInput.on(fileUploadContainer)
+  resetUswdsFileInput(
+    fileUploadContainer,
+    replacementInputProcessor(fileUploadContainer),
+  )
 }
+
+/**
+ * What to do with an input that replaces the file input, or nothing while an upload from this
+ * question may still be running. Uploads in other questions don't matter, because they don't use
+ * this input. See resetUswdsFileInput.
+ */
+const replacementInputProcessor = (fileUploadContainer: HTMLElement) =>
+  hasUploadInProgress(fileUploadContainer)
+    ? undefined
+    : (input: HTMLInputElement) => htmx.process(input)

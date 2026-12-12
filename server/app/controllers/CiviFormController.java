@@ -54,18 +54,6 @@ public class CiviFormController extends Controller {
     return profileUtils.currentUserProfile(request).checkProgramAuthorization(programName, request);
   }
 
-  /** Checks that the profile is authorized to access the specified program. */
-  protected CompletionStage<Void> checkProgramAuthorization(Http.Request request, Long programId) {
-    return versionRepository
-        .isDraftProgramAsync(programId)
-        .thenAccept(
-            (isDraftProgram) -> {
-              if (isDraftProgram && !profileUtils.currentUserProfile(request).isCiviFormAdmin()) {
-                throw new SecurityException();
-              }
-            });
-  }
-
   /** Retrieves the applicant id from the user profile, if present. */
   protected Optional<Long> getApplicantId(Http.Request request) {
     return profileUtils.getApplicantId(request);

@@ -1304,8 +1304,6 @@ tooltip.removeEnumeratorQuestionDisabled=
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
-# Caption for the table showing submissions by program
-caption.submissionsByProgram=الطلبات المقدمة حسب البرنامج (جميع البرامج)\n
 # Column header for program name
 content.program=البرنامج
 # Column header for number of submissions
@@ -1320,8 +1318,6 @@ content.timeToCompleteP75=مدة الإنجاز (p75)
 content.timeToCompleteP99=مدة الإنجاز (p99)
 # Text on button to download CSV file
 button.downloadCsv=تنزيل ملف CSV
-# Caption for the table showing submissions by month
-caption.submissionsByMonth=الطلبات المقدمة حسب الشهر (جميع البرامج)
 # Column header for month
 content.month=الشهر
 

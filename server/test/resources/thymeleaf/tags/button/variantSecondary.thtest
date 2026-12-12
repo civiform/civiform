@@ -1,0 +1,11 @@
+%NAME cf:button - secondary variant via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+variant = 'secondary'
+text = 'Secondary'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button th:variant="${variant}" th:text="${text}" />
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="button" class="usa-button usa-button--secondary">Secondary</button>

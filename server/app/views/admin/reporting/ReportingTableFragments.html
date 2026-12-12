@@ -1,12 +1,127 @@
 <!--/* Shared pieces for the admin reporting tables. */-->
 
 <!--/*
-  Numbered link in a column header that jumps to the matching note below the table.
-  idPrefix keeps note ids unique when a page has more than one table.
+  Section heading with the right aligned "Download CSV" button. Stacks on
+  mobile. The heading centers against the button on tablet and up.
+  headingId: id of the h2, used by the section's aria-labelledby
+  heading:   h2 text
+  csvUrl:    download target
+*/-->
+<div
+  th:fragment="sectionHeading(headingId, heading, csvUrl)"
+  class="display-flex flex-column tablet:flex-row tablet:flex-justify margin-bottom-3"
+>
+  <h2
+    th:id="${headingId}"
+    class="font-sans-xl text-bold margin-y-0 tablet:flex-align-self-center"
+    th:text="${heading}"
+  ></h2>
+  <a
+    th:replace="~{admin/reporting/ReportingTableFragments :: downloadCsvButton(${csvUrl})}"
+  ></a>
+</div>
+
+<!--/* Primary "Download CSV" button with the USWDS download icon. It aligns
+       itself to the start so it keeps its own width when the heading row
+       stacks on mobile, and its own height on tablet and up. */-->
+<a
+  th:fragment="downloadCsvButton(csvUrl)"
+  class="usa-button display-inline-flex flex-align-center flex-justify-center flex-align-self-start flex-none margin-top-2 tablet:margin-top-0 tablet:margin-left-2 margin-right-0 width-auto"
+  th:href="${csvUrl}"
+>
+  <svg
+    class="usa-icon margin-right-1"
+    aria-hidden="true"
+    focusable="false"
+    role="img"
+  >
+    <use href="/assets/Images/uswds/sprite.svg#file_download"></use>
+  </svg>
+  <span th:text="#{button.downloadCsv}"></span>
+</a>
+
+<!--/*
+  Header row shared by every reporting table. The first column is sortable
+  through the USWDS sortable table script.
+  idPrefix:         keeps note ids unique when a page has more than one table
+  firstColumnLabel: "Program" or "Month"
+*/-->
+<tr th:fragment="headerRow(idPrefix, firstColumnLabel)">
+  <th
+    scope="col"
+    role="columnheader"
+    data-sortable
+    th:text="${firstColumnLabel}"
+  ></th>
+  <th scope="col" th:text="#{adminReporting.column.totalSubmissions}"></th>
+  <th scope="col">
+    <span th:text="#{adminReporting.column.p25}"></span>
+    <a
+      th:replace="~{admin/reporting/ReportingTableFragments :: noteRef(${idPrefix}, 1)}"
+    ></a>
+  </th>
+  <th scope="col">
+    <span th:text="#{adminReporting.column.p50}"></span>
+    <a
+      th:replace="~{admin/reporting/ReportingTableFragments :: noteRef(${idPrefix}, 2)}"
+    ></a>
+  </th>
+  <th scope="col">
+    <span th:text="#{adminReporting.column.p75}"></span>
+    <a
+      th:replace="~{admin/reporting/ReportingTableFragments :: noteRef(${idPrefix}, 3)}"
+    ></a>
+  </th>
+  <th scope="col">
+    <span th:text="#{adminReporting.column.p99}"></span>
+    <a
+      th:replace="~{admin/reporting/ReportingTableFragments :: noteRef(${idPrefix}, 4)}"
+    ></a>
+  </th>
+</tr>
+
+<!--/*
+  The submission count and percentile cells of one row. data-label is shown
+  by usa-table--stacked on mobile.
+  stat:  the ApplicationSubmissionsStat for the row
+  model: the page view model, which formats the durations
+*/-->
+<th:block th:fragment="statCells(stat, model)">
+  <td
+    class="text-right"
+    th:data-label="#{adminReporting.column.totalSubmissions}"
+    th:text="${stat.applicationCount}"
+  ></td>
+  <td
+    class="text-right"
+    th:data-label="#{adminReporting.column.p25}"
+    th:text="${model.formatDuration(stat.submissionDurationSeconds25p)}"
+  ></td>
+  <td
+    class="text-right"
+    th:data-label="#{adminReporting.column.p50}"
+    th:text="${model.formatDuration(stat.submissionDurationSeconds50p)}"
+  ></td>
+  <td
+    class="text-right"
+    th:data-label="#{adminReporting.column.p75}"
+    th:text="${model.formatDuration(stat.submissionDurationSeconds75p)}"
+  ></td>
+  <td
+    class="text-right"
+    th:data-label="#{adminReporting.column.p99}"
+    th:text="${model.formatDuration(stat.submissionDurationSeconds99p)}"
+  ></td>
+</th:block>
+
+<!--/*
+  Numbered link in a column header that jumps to the matching note below the
+  table. The note links back to it through the id.
 */-->
 <a
   th:fragment="noteRef(idPrefix, number)"
   class="usa-link"
+  th:id="|${idPrefix}-note-ref-${number}|"
   th:href="|#${idPrefix}-note-${number}|"
   th:aria-label="${#messages.msg('link.ariaLabel.reportingNote', number)}"
   th:text="|[${number}]|"
@@ -14,17 +129,24 @@
 
 <!--/* Notes explaining the time to complete columns. */-->
 <th:block th:fragment="notes(idPrefix)">
-  <h3
-    class="font-body-xs text-bold margin-top-5 margin-bottom-1"
-    th:text="#{heading.reportingNotes}"
-  ></h3>
-  <ol class="usa-list margin-top-0">
-    <li th:id="|${idPrefix}-note-1|" th:text="#{content.reportingNoteP25}"></li>
-    <li
-      th:id="|${idPrefix}-note-2|"
-      th:text="#{content.reportingNoteMedian}"
-    ></li>
-    <li th:id="|${idPrefix}-note-3|" th:text="#{content.reportingNoteP75}"></li>
-    <li th:id="|${idPrefix}-note-4|" th:text="#{content.reportingNoteP99}"></li>
-  </ol>
+  <div class="border-top-1px border-base-lighter margin-top-4 padding-top-3">
+    <h3
+      class="font-body-xs text-bold margin-top-0 margin-bottom-1"
+      th:text="#{heading.reportingNotes}"
+    ></h3>
+    <ol class="usa-list margin-top-0">
+      <li
+        th:each="note, iter : ${ {'content.reportingNoteP25', 'content.reportingNoteMedian', 'content.reportingNoteP75', 'content.reportingNoteP99'} }"
+        th:id="|${idPrefix}-note-${iter.count}|"
+      >
+        [[${#messages.msg(note)}]]
+        <a
+          class="usa-link"
+          th:href="|#${idPrefix}-note-ref-${iter.count}|"
+          th:aria-label="${#messages.msg('adminReporting.noteBackLink.ariaLabel', iter.count)}"
+          >&#8617;</a
+        >
+      </li>
+    </ol>
+  </div>
 </th:block>

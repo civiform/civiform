@@ -1,0 +1,26 @@
+%NAME cf:button - all attributes via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'actionBtn'
+name = 'action'
+value = 'submit'
+text = 'Submit Form'
+type = 'submit'
+variant = 'secondary'
+size = 'big'
+inverse = 'true'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button
+  th:id="${id}"
+  th:name="${name}"
+  th:value="${value}"
+  th:text="${text}"
+  th:type="${type}"
+  th:variant="${variant}"
+  th:size="${size}"
+  th:inverse="${inverse}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="submit" class="usa-button usa-button--secondary usa-button--big usa-button--inverse" id="actionBtn" name="action" value="submit">Submit Form</button>

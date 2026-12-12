@@ -1,0 +1,35 @@
+%NAME cf:checkbox - non-tiled style omits tile modifier class
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'options'
+name = 'options'
+label = 'Options'
+tiled = 'false'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:checkbox
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:tiled="${tiled}">
+  <item id="option1" value="option1" label="Option 1"/>
+  <item id="option2" value="option2" label="Option 2"/>
+</cf:checkbox>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Options</legend
+    ><span id="error-message-options" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="checkbox-group"
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input" id="option1" name="options" value="option1"
+        /><label class="usa-checkbox__label" for="option1">Option 1</label
+      ></div
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input" id="option2" name="options" value="option2"
+        /><label class="usa-checkbox__label" for="option2">Option 2</label
+      ></div
+    ></div
+  ></fieldset
+></div>

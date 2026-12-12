@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
+import auth.ApiKeyGrants;
 import auth.ApiKeyGrants.Permission;
 import auth.CiviFormProfile;
 import auth.CiviFormProfileData;
@@ -255,6 +256,26 @@ public final class ApiKeyServiceTest extends ResetPostgres {
     // Keys should be shown in reverse creation order.
     assertThat(result.stream().map(ApiKeyModel::getName))
         .containsExactly("expired test key 2", "expired test key 1", "expired test key 0");
+  }
+
+  @Test
+  public void findByKeyId_returnsMatchingKey() {
+    ApiKeyModel apiKey =
+        new ApiKeyModel(new ApiKeyGrants())
+            .setName("key name")
+            .setKeyId("key-id")
+            .setCreatedBy("test@example.com")
+            .setSaltedKeySecret("secret")
+            .setSubnet("0.0.0.1/32")
+            .setExpiration(Instant.now().plusSeconds(60));
+    apiKey.save();
+
+    assertThat(apiKeyService.findByKeyId("key-id").get().id).isEqualTo(apiKey.id);
+  }
+
+  @Test
+  public void findByKeyId_keyDoesNotExist_returnsEmpty() {
+    assertThat(apiKeyService.findByKeyId("missing-key-id")).isEmpty();
   }
 
   @Test

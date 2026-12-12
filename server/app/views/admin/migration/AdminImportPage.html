@@ -14,72 +14,70 @@
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
         ></svg>
-        <span>Back to all programs</span>
+        <span th:text="#{adminProgramImport.back}"></span>
       </a>
     </div>
     <div class="spacing-1">
-      <h1>Import an existing program</h1>
-      <p>
-        Import a program that exists in another environment into this
-        environment.
-      </p>
+      <h1 th:text="#{adminProgramImport.heading}"></h1>
+      <p th:text="#{adminProgramImport.description}"></p>
     </div>
     <hr class="usa-hr" />
 
     <div class="spacing-2">
-      <h2>How to import a program</h2>
+      <h2 th:text="#{adminProgramImport.steps.heading}"></h2>
       <ol class="usa-process-list">
         <li class="usa-process-list__item">
-          <h4 class="usa-process-list__heading">
-            Export your program from your other environment
-          </h4>
-          <p class="margin-top-05">
-            Find your program and choose the “Export program” option from the
-            overflow menu. Then either copy or download the JSON code.
-          </p>
+          <h4
+            class="usa-process-list__heading"
+            th:text="#{adminProgramImport.steps.export.heading}"
+          ></h4>
+          <p
+            class="margin-top-05"
+            th:text="#{adminProgramImport.steps.export.description}"
+          ></p>
         </li>
         <li class="usa-process-list__item">
-          <h4 class="usa-process-list__heading">
-            Paste the JSON code in the field below
-          </h4>
-          <p class="margin-top-05">
-            Locate the JSON code in your browser or on your local device. Copy
-            and paste the code into the field below.
-          </p>
+          <h4
+            class="usa-process-list__heading"
+            th:text="#{adminProgramImport.steps.paste.heading}"
+          ></h4>
+          <p
+            class="margin-top-05"
+            th:text="#{adminProgramImport.steps.paste.description}"
+          ></p>
         </li>
         <li class="usa-process-list__item">
-          <h4 class="usa-process-list__heading">
-            Preview program before saving
-          </h4>
-          <p class="margin-top-05">
-            Review your program information, name and questions, for any errors.
-            If something looks out of place, you can delete and start the
-            process over.
-          </p>
+          <h4
+            class="usa-process-list__heading"
+            th:text="#{adminProgramImport.steps.preview.heading}"
+          ></h4>
+          <p
+            class="margin-top-05"
+            th:text="#{adminProgramImport.steps.preview.description}"
+          ></p>
         </li>
         <li class="usa-process-list__item">
-          <h4 class="usa-process-list__heading">Save your program</h4>
-          <p class="margin-top-05">
-            Click Save to save the program to this environment. You should now
-            be able to view the program in your program list.
-          </p>
+          <h4
+            class="usa-process-list__heading"
+            th:text="#{adminProgramImport.steps.save.heading}"
+          ></h4>
+          <p
+            class="margin-top-05"
+            th:text="#{adminProgramImport.steps.save.description}"
+          ></p>
         </li>
       </ol>
     </div>
 
     <div class="spacing-2">
-      <h2>Program import</h2>
+      <h2 th:text="#{adminProgramImport.json.heading}"></h2>
       <div id="program-data">
         <div class="spacing-2">
-          <p>
-            To import a program, copy the JSON file content and paste into the
-            box below.
-          </p>
-          <p class="text-base font-sans-xs">
-            Note: Programs larger than 256,000 characters will cause an error.
-            If you need to import a larger program, please contact the
-            engineering team.
-          </p>
+          <p th:text="#{adminProgramImport.json.instructions}"></p>
+          <p
+            class="text-base font-sans-xs"
+            th:text="#{adminProgramImport.json.sizeNote}"
+          ></p>
           <form
             hx-encoding="application/x-www-form-urlencoded"
             th:hx-post="${model.hxImportProgramUrl}"
@@ -90,16 +88,18 @@
             class="spacing-1"
           >
             <th:block th:with="fieldId=${model.randomFieldId()}">
-              <label th:for="${fieldId}" class="usa-sr-only"
-                >Program JSON</label
-              >
+              <label
+                th:for="${fieldId}"
+                class="usa-sr-only"
+                th:text="#{adminProgramImport.json.label}"
+              ></label>
               <textarea
                 rows="10"
                 spellcheck="false"
                 maxlength="512000"
                 th:id="${fieldId}"
                 name="programJson"
-                placeholder="Paste the JSON file contents into this box."
+                th:placeholder="#{adminProgramImport.json.placeholder}"
                 class="usa-textarea maxw-full height-auto"
               ></textarea>
             </th:block>
@@ -107,9 +107,8 @@
               type="submit"
               class="usa-button usa-button--outline"
               id="hx-submit-button"
-            >
-              Preview program
-            </button>
+              th:text="#{adminProgramImport.json.preview}"
+            ></button>
             <input
               hidden
               th:value="${templateGlobals.csrfToken()}"

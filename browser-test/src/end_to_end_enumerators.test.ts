@@ -2384,103 +2384,461 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       })
     })
 
-    test('derives the listed entity name from the name initial question and uses it in $this text, the repeated and nested-repeated screen names, and the review summary', async ({
-      page,
-      adminPrograms,
-      adminQuestions,
-      applicantQuestions,
-    }) => {
-      const programName = 'Enumerator derived entity name program'
+    test.describe('with a nested Pets and Jobs list set', () => {
+      const programName = 'Enumerator nested list set program'
       const repeatedQuestionName = 'enumerator-ete-pets-age'
       const nestedRepeatedQuestionName = 'enumerator-ete-jobs-income'
 
-      await test.step('Publish a program whose enumerator has a name initial question and a repeated question that uses $this, and a nested enumerator', async () => {
-        await loginAsAdmin(page)
-        await adminPrograms.addProgram(programName)
-        await adminPrograms.gotoEditDraftProgramPage(programName)
-        await addRepeatedSetBlocks(page)
-        await fillAndSubmitEnumeratorQuestionForm(page, {
-          questionText: 'List the names of your pets.',
-          initialQuestion: SAMPLE_QUESTIONS.name,
-        })
-        await adminQuestions.addNumberQuestion({
-          questionName: repeatedQuestionName,
-          description: 'desc',
-          questionText: 'Age for $this',
-          helpText: 'Age of $this',
-          enumeratorName: 'pet enumerator',
-        })
-        await adminPrograms.gotoEditDraftProgramPage(programName)
-        await navigateToRepeatedScreen(page, /* screenNumber= */ 3)
-        await adminPrograms.addQuestionFromQuestionBank(repeatedQuestionName)
+      test.beforeEach(async ({page, adminPrograms, adminQuestions}) => {
+        await test.step('Publish a program whose Pets enumerator has a name initial question and a repeated question that uses $this, and a nested Jobs enumerator with a text initial question', async () => {
+          await loginAsAdmin(page)
+          await adminPrograms.addProgram(programName)
+          await adminPrograms.gotoEditDraftProgramPage(programName)
+          await addRepeatedSetBlocks(page)
+          await fillAndSubmitEnumeratorQuestionForm(page, {
+            questionText: 'List the names of your pets.',
+            maxEntities: 4,
+            initialQuestion: SAMPLE_QUESTIONS.name,
+          })
+          await adminQuestions.addNumberQuestion({
+            questionName: repeatedQuestionName,
+            description: 'desc',
+            questionText: 'Age for $this',
+            helpText: 'Age of $this',
+            enumeratorName: 'pet enumerator',
+          })
+          await adminPrograms.gotoEditDraftProgramPage(programName)
+          await navigateToRepeatedScreen(page, /* screenNumber= */ 3)
+          await adminPrograms.addQuestionFromQuestionBank(repeatedQuestionName)
 
-        // Add a nested enumerator.
-        await page
-          .getByTestId('block-panel-edit')
-          .getByRole('button', {name: 'Add nested list set'})
-          .click()
-        await fillAndSubmitEnumeratorQuestionForm(page, {
-          listedEntity: 'Jobs',
-          questionText: 'List jobs for $this',
-          adminId: 'jobs enumerator',
-          initialQuestion: SAMPLE_QUESTIONS.text,
+          // Add a nested enumerator.
+          await page
+            .getByTestId('block-panel-edit')
+            .getByRole('button', {name: 'Add nested list set'})
+            .click()
+          await fillAndSubmitEnumeratorQuestionForm(page, {
+            listedEntity: 'Jobs',
+            questionText: 'List jobs for $this',
+            adminId: 'jobs enumerator',
+            initialQuestion: SAMPLE_QUESTIONS.text,
+          })
+          await adminQuestions.addNumberQuestion({
+            questionName: nestedRepeatedQuestionName,
+            description: 'desc',
+            questionText: "Income for $this.parent's job at $this",
+            helpText: 'Monthly income at $this',
+            enumeratorName: 'jobs enumerator',
+          })
+          await adminPrograms.gotoEditDraftProgramPage(programName)
+          await navigateToRepeatedScreen(page, /* screenNumber= */ 5)
+          await adminPrograms.addQuestionFromQuestionBank(
+            nestedRepeatedQuestionName,
+          )
+          await adminPrograms.publishProgram(programName)
+          await logout(page)
         })
-        await adminQuestions.addNumberQuestion({
-          questionName: nestedRepeatedQuestionName,
-          description: 'desc',
-          questionText: "Income for $this.parent's job at $this",
-          helpText: 'Monthly income at $this',
-          enumeratorName: 'jobs enumerator',
-        })
-        await adminPrograms.gotoEditDraftProgramPage(programName)
-        await navigateToRepeatedScreen(page, /* screenNumber= */ 5)
-        await adminPrograms.addQuestionFromQuestionBank(
-          nestedRepeatedQuestionName,
-        )
-        await adminPrograms.publishProgram(programName)
-        await logout(page)
       })
 
-      const blockForm = page.locator('#cf-block-form')
+      test('derives the listed entity name from the name initial question and uses it in $this text, the repeated and nested-repeated screen names, and the review summary', async ({
+        page,
+        applicantQuestions,
+      }) => {
+        await test.step('Answer the name initial question for one entity and continue', async () => {
+          await applicantQuestions.applyProgram(programName)
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Sarah',
+            'Brown',
+          )
+          await applicantQuestions.clickContinue()
+        })
 
-      await test.step('Answer the name initial question for one entity and continue', async () => {
+        await test.step('The repeated question substitutes $this with the derived entity name', async () => {
+          await applicantQuestions.validateQuestionIsOnPage(
+            'Age for Sarah Brown',
+          )
+          await applicantQuestions.answerNumberQuestion('5')
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step('Answer the text initial question for one nested entity and continue', async () => {
+          await applicantQuestions.addTextInitialQuestionEntity(
+            'Jobs',
+            'Mechanic',
+          )
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step('The nested repeated question substitutes $this and $this.parent with the derived entity names', async () => {
+          await applicantQuestions.validateQuestionIsOnPage(
+            "Income for Sarah Brown's job at Mechanic",
+          )
+          await applicantQuestions.answerNumberQuestion('100')
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step('The review page names the repeated screens and lists the entity by the derived name', async () => {
+          await applicantQuestions.expectReviewPage()
+          await expect(page.getByText('Sarah Brown - Screen 3')).toBeVisible()
+          await expect(
+            page.getByText('Sarah Brown - Mechanic - Screen 5'),
+          ).toBeVisible()
+          await applicantQuestions.expectQuestionAnsweredOnReviewPage(
+            'List the names of your pets.',
+            'Sarah Brown',
+          )
+        })
+      })
+
+      test('fills, validates, and edits nested enumerator entries via the review page', async ({
+        page,
+        applicantQuestions,
+      }) => {
+        const applicationSummary = page.getByRole('list', {
+          name: 'Program application summary',
+        })
+
+        await test.step('Add two pets', async () => {
+          await applicantQuestions.applyProgram(programName)
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Bugs',
+            'Bunny',
+          )
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Daffy',
+            'Duck',
+          )
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step("Answer Bugs Bunny's age", async () => {
+          await applicantQuestions.validateQuestionIsOnPage(
+            'Age for Bugs Bunny',
+          )
+          await applicantQuestions.answerNumberQuestion('17')
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step('Add one job for Bugs Bunny', async () => {
+          await applicantQuestions.addTextInitialQuestionEntity(
+            'Jobs',
+            'Cartoon Character',
+          )
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step("Answer income for Bugs Bunny's Cartoon Character job", async () => {
+          await applicantQuestions.validateQuestionIsOnPage(
+            "Income for Bugs Bunny's job at Cartoon Character",
+          )
+          await applicantQuestions.answerNumberQuestion('100')
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step("Answer Daffy Duck's age", async () => {
+          await applicantQuestions.validateQuestionIsOnPage(
+            'Age for Daffy Duck',
+          )
+          await applicantQuestions.answerNumberQuestion('29')
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step('Continuing with a blank job row shows the required error', async () => {
+          await applicantQuestions.clickAddInitialQuestionEntity('Jobs')
+          await applicantQuestions.clickContinue()
+          await expect(
+            page.getByText('Error: This question is required.'),
+          ).toBeVisible()
+        })
+
+        await test.step('Replacing the blank row with two Banker rows shows the duplicate error', async () => {
+          await applicantQuestions.removeInitialQuestionEntityByIndex(1)
+          await applicantQuestions.addTextInitialQuestionEntity(
+            'Jobs',
+            'Banker',
+          )
+          await applicantQuestions.addTextInitialQuestionEntity(
+            'Jobs',
+            'Banker',
+          )
+          await applicantQuestions.clickContinue()
+          await expect(
+            page.getByText(
+              'Error: An identical entry already exists. Please enter a unique entry.',
+            ),
+          ).toBeVisible()
+        })
+
+        await test.step('Remove the duplicate Banker and add Painter', async () => {
+          await applicantQuestions.removeInitialQuestionEntityByIndex(2)
+          await applicantQuestions.addTextInitialQuestionEntity(
+            'Jobs',
+            'Painter',
+          )
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step("Answer incomes for Daffy Duck's two jobs", async () => {
+          await applicantQuestions.validateQuestionIsOnPage(
+            "Income for Daffy Duck's job at Banker",
+          )
+          await applicantQuestions.answerNumberQuestion('31')
+          await applicantQuestions.clickContinue()
+          await applicantQuestions.validateQuestionIsOnPage(
+            "Income for Daffy Duck's job at Painter",
+          )
+          await applicantQuestions.answerNumberQuestion('12')
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step('Review page contains all entered values', async () => {
+          await applicantQuestions.expectReviewPage()
+          await expect(applicationSummary).toContainText('Bugs Bunny')
+          await expect(applicationSummary).toContainText('17')
+          await expect(applicationSummary).toContainText('Cartoon Character')
+          await expect(applicationSummary).toContainText('100')
+          await expect(applicationSummary).toContainText('Daffy Duck')
+          await expect(applicationSummary).toContainText('29')
+          await expect(applicationSummary).toContainText('Banker')
+          await expect(applicationSummary).toContainText('Painter')
+          await expect(applicationSummary).toContainText('31')
+          await expect(applicationSummary).toContainText('12')
+        })
+
+        await test.step('Edit the Pets enumerator from review and remove Bugs Bunny', async () => {
+          await applicantQuestions.editQuestionFromReviewPage(
+            'List the names of your pets',
+          )
+          await applicantQuestions.removeNameInitialQuestionEntity(
+            'Bugs',
+            'Bunny',
+          )
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step('Bugs Bunny and its descendants are gone from the review page', async () => {
+          await applicantQuestions.expectReviewPage()
+          await expect(applicationSummary).not.toContainText('Bugs Bunny')
+          await expect(applicationSummary).not.toContainText('17')
+          await expect(applicationSummary).not.toContainText(
+            'Cartoon Character',
+          )
+          await expect(applicationSummary).not.toContainText('100')
+          await expect(applicationSummary).toContainText('Daffy Duck')
+        })
+
+        await test.step('Edit the Pets enumerator from review and add Tweety Bird', async () => {
+          await applicantQuestions.editQuestionFromReviewPage(
+            'List the names of your pets',
+          )
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Tweety',
+            'Bird',
+          )
+          await applicantQuestions.clickContinue()
+          await applicantQuestions.validateQuestionIsOnPage(
+            'Age for Tweety Bird',
+          )
+          await applicantQuestions.answerNumberQuestion('46')
+          await applicantQuestions.clickContinue()
+          await applicantQuestions.clickReview()
+        })
+
+        await test.step("Review contains Tweety Bird and Daffy Duck's data, not Bugs Bunny's", async () => {
+          await expect(applicationSummary).toContainText('Tweety Bird')
+          await expect(applicationSummary).toContainText('46')
+          await expect(applicationSummary).toContainText('Daffy Duck')
+          await expect(applicationSummary).toContainText('29')
+          await expect(applicationSummary).toContainText('Banker')
+          await expect(applicationSummary).toContainText('Painter')
+          await expect(applicationSummary).toContainText('31')
+          await expect(applicationSummary).toContainText('12')
+          await expect(applicationSummary).not.toContainText('Bugs Bunny')
+          await expect(applicationSummary).not.toContainText('17')
+          await expect(applicationSummary).not.toContainText(
+            'Cartoon Character',
+          )
+          await expect(applicationSummary).not.toContainText('100')
+        })
+      })
+
+      test('enables and disables the add button for the maximum count and incomplete rows, across navigation', async ({
+        page,
+        applicantQuestions,
+      }) => {
+        const blockForm = page.locator('#cf-block-form')
+        const addPetsButton = blockForm.getByRole('button', {name: 'Add Pets'})
+
         await applicantQuestions.applyProgram(programName)
-        await clickAddInitialQuestionEntity(page, 'Pets')
-        await blockForm.getByRole('textbox', {name: 'First name'}).fill('Sarah')
-        await blockForm.getByRole('textbox', {name: 'Last name'}).fill('Brown')
-        await applicantQuestions.clickContinue()
+
+        await test.step('Add button is disabled when the maximum number of entities is entered', async () => {
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Bugs',
+            'Bunny',
+          )
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Daffy',
+            'Duck',
+          )
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Donald',
+            'Duck',
+          )
+          await expect(addPetsButton).toBeEnabled()
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Tweety',
+            'Bird',
+          )
+          await expect(addPetsButton).toBeDisabled()
+        })
+
+        await test.step('Add button is still disabled after navigating away and back', async () => {
+          await applicantQuestions.clickContinue()
+          await applicantQuestions.clickBack()
+          await expect(addPetsButton).toBeDisabled()
+        })
+
+        await test.step('Add button is enabled when below the maximum', async () => {
+          await applicantQuestions.removeNameInitialQuestionEntity(
+            'Tweety',
+            'Bird',
+          )
+          await expect(addPetsButton).toBeEnabled()
+        })
+
+        await test.step('Add button is disabled while the new last row is blank', async () => {
+          await applicantQuestions.clickAddInitialQuestionEntity('Pets')
+          await expect(addPetsButton).toBeDisabled()
+        })
+
+        await test.step('Add button is re-enabled when the blank row is removed', async () => {
+          await applicantQuestions.removeInitialQuestionEntityByIndex(4)
+          await expect(addPetsButton).toBeEnabled()
+        })
+
+        await test.step('Add button is still enabled after navigating away and back', async () => {
+          await applicantQuestions.clickContinue()
+          await applicantQuestions.clickBack()
+          await expect(addPetsButton).toBeEnabled()
+        })
+
+        const bugsFirstName = blockForm
+          .getByRole('group', {name: 'Pets #1'})
+          .getByRole('textbox', {name: 'First name'})
+
+        await test.step('Add button is disabled when an existing entity is blanked out', async () => {
+          await expect(bugsFirstName).toHaveValue('Bugs')
+          await bugsFirstName.fill('')
+          await expect(addPetsButton).toBeDisabled()
+        })
+
+        await test.step('Add button is still disabled after trying to save with an empty entity', async () => {
+          await applicantQuestions.clickContinue()
+          await expect(
+            blockForm.getByText('Error: Enter the first name for Pets #1.'),
+          ).toBeVisible()
+          await expect(addPetsButton).toBeDisabled()
+        })
       })
 
-      await test.step('The repeated question substitutes $this with the derived entity name', async () => {
-        await applicantQuestions.validateQuestionIsOnPage('Age for Sarah Brown')
-        await applicantQuestions.answerNumberQuestion('5')
-        await applicantQuestions.clickContinue()
-      })
+      test('keeps entered values when navigating back through nested enumerator screens', async ({
+        page,
+        applicantQuestions,
+      }) => {
+        const blockForm = page.locator('#cf-block-form')
+        const petRow = (rowNumber: number) =>
+          blockForm.getByRole('group', {name: `Pets #${rowNumber}`})
 
-      await test.step('Answer the text initial question for one nested entity and continue', async () => {
-        await clickAddInitialQuestionEntity(page, 'Jobs')
-        await blockForm.getByRole('textbox', {name: 'Jobs #1'}).fill('Mechanic')
-        await applicantQuestions.clickContinue()
-      })
+        await test.step('Add two pets and continue', async () => {
+          await applicantQuestions.applyProgram(programName)
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Bugs',
+            'Bunny',
+          )
+          await applicantQuestions.addNameInitialQuestionEntity(
+            'Pets',
+            'Daffy',
+            'Duck',
+          )
+          await applicantQuestions.clickContinue()
+        })
 
-      await test.step('The nested repeated question substitutes $this and $this.parent with the derived entity names', async () => {
-        await applicantQuestions.validateQuestionIsOnPage(
-          "Income for Sarah Brown's job at Mechanic",
-        )
-        await applicantQuestions.answerNumberQuestion('100')
-        await applicantQuestions.clickContinue()
-      })
+        await test.step("Answer Bugs Bunny's age and continue", async () => {
+          await applicantQuestions.validateQuestionIsOnPage(
+            'Age for Bugs Bunny',
+          )
+          await applicantQuestions.answerNumberQuestion('17')
+          await applicantQuestions.clickContinue()
+        })
 
-      await test.step('The review page names the repeated screens and lists the entity by the derived name', async () => {
-        await applicantQuestions.expectReviewPage()
-        await expect(page.getByText('Sarah Brown - Screen 3')).toBeVisible()
-        await expect(
-          page.getByText('Sarah Brown - Mechanic - Screen 5'),
-        ).toBeVisible()
-        await applicantQuestions.expectQuestionAnsweredOnReviewPage(
-          'List the names of your pets.',
-          'Sarah Brown',
-        )
+        await test.step('Add a job for Bugs Bunny and continue', async () => {
+          await applicantQuestions.addTextInitialQuestionEntity(
+            'Jobs',
+            'Cartoon Character',
+          )
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step("Answer income for Bugs Bunny's job and continue", async () => {
+          await applicantQuestions.validateQuestionIsOnPage(
+            "Income for Bugs Bunny's job at Cartoon Character",
+          )
+          await applicantQuestions.answerNumberQuestion('100')
+          await applicantQuestions.clickContinue()
+        })
+
+        await test.step('Click back: income question retains its value', async () => {
+          await applicantQuestions.clickBack()
+          await applicantQuestions.validateQuestionIsOnPage(
+            "Income for Bugs Bunny's job at Cartoon Character",
+          )
+          await applicantQuestions.checkNumberQuestionValue('100')
+        })
+
+        await test.step('Click back: Jobs enumerator retains its entry', async () => {
+          await applicantQuestions.clickBack()
+          await expect(
+            blockForm.getByRole('textbox', {name: /Jobs #/}),
+          ).toHaveCount(1)
+          await expect(
+            blockForm.getByRole('textbox', {name: 'Jobs #1'}),
+          ).toHaveValue('Cartoon Character')
+        })
+
+        await test.step("Click back: Bugs Bunny's age question retains its value", async () => {
+          await applicantQuestions.clickBack()
+          await applicantQuestions.validateQuestionIsOnPage(
+            'Age for Bugs Bunny',
+          )
+          await applicantQuestions.checkNumberQuestionValue('17')
+        })
+
+        await test.step('Click back: Pets enumerator retains its entries', async () => {
+          await applicantQuestions.clickBack()
+          await expect(
+            blockForm.getByRole('group', {name: /Pets #/}),
+          ).toHaveCount(2)
+          await expect(
+            petRow(1).getByRole('textbox', {name: 'First name'}),
+          ).toHaveValue('Bugs')
+          await expect(
+            petRow(1).getByRole('textbox', {name: 'Last name'}),
+          ).toHaveValue('Bunny')
+          await expect(
+            petRow(2).getByRole('textbox', {name: 'First name'}),
+          ).toHaveValue('Daffy')
+          await expect(
+            petRow(2).getByRole('textbox', {name: 'Last name'}),
+          ).toHaveValue('Duck')
+        })
       })
     })
 
@@ -2612,9 +2970,12 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
       const blockForm = page.locator('#cf-block-form')
       const addSeasons = blockForm.getByRole('button', {name: 'Add Seasons'})
       const addSeason = (option: string) =>
-        addRadioButtonEntity(page, 'Seasons', option)
+        applicantQuestions.addRadioButtonInitialQuestionEntity(
+          'Seasons',
+          option,
+        )
       const removeSeason = (number: number) =>
-        removeInitialQuestionEntity(page, 'Seasons', number)
+        applicantQuestions.removeInitialQuestionEntityByIndex(number)
       const expectSeasons = (options: string[]) =>
         expectSelectedRadioOptions(page, options)
       const saveAndReopen = () =>
@@ -3095,313 +3456,6 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         await applicantQuestions.expectConfirmationPage()
       })
     })
-
-    // TODO(#14327): The legacy applicant flow below drives the enumerator via the
-    // entity-name input and submits the block, which fails path validation now that
-    // the enumerator has an initial question. Re-enable this block once the
-    // applicant-side flow supports submitting enumerators with an initial question.
-    test.describe.skip('legacy flow', () => {
-      const programName = 'Enumerator test program'
-      const repeatedQuestionName = 'enumerator-ete-repeated-name'
-      const nestedRepeatedQuestionName = 'enumerator-ete-repeated-jobs-income'
-
-      test.beforeEach(async ({page, adminPrograms, adminQuestions}) => {
-        await loginAsAdmin(page)
-        await adminPrograms.addProgram(programName)
-        await adminPrograms.gotoEditDraftProgramPage(programName)
-
-        await test.step('Add a new repeated set', async () => {
-          await addRepeatedSetBlocks(page)
-        })
-
-        await fillAndSubmitEnumeratorQuestionForm(page, {
-          maxEntities: 4,
-          initialQuestion: SAMPLE_QUESTIONS.number,
-        })
-
-        await adminQuestions.addNameQuestion({
-          questionName: repeatedQuestionName,
-          description: 'desc',
-          questionText: 'Name for $this',
-          helpText: 'full name for $this',
-          enumeratorName: 'pet enumerator',
-        })
-
-        await adminPrograms.gotoEditDraftProgramPage(programName)
-
-        await navigateToRepeatedScreen(page, /* screenNumber= */ 3)
-
-        await test.step('Add repeated name question to the repeated screen', async () => {
-          await adminPrograms.addQuestionFromQuestionBank(repeatedQuestionName)
-        })
-
-        await test.step('Create nested repeated set from repeated screen', async () => {
-          const blockPanel = page.getByTestId('block-panel-edit')
-          await blockPanel
-            .getByRole('button', {name: 'Add nested list set'})
-            .click()
-
-          await fillAndSubmitEnumeratorQuestionForm(page, {
-            listedEntity: 'Jobs',
-            questionText: 'List jobs for $this',
-            adminId: 'jobs enumerator',
-            initialQuestion: SAMPLE_QUESTIONS.number,
-          })
-        })
-
-        await test.step('Add nested repeated number question (income) under jobs', async () => {
-          await adminQuestions.addNumberQuestion({
-            questionName: nestedRepeatedQuestionName,
-            description: 'desc',
-            questionText: "Income for $this.parent's job at $this",
-            helpText: 'Monthly income at $this',
-            enumeratorName: 'jobs enumerator',
-          })
-
-          await adminPrograms.gotoEditDraftProgramPage(programName)
-          await navigateToRepeatedScreen(page, /* screenNumber= */ 5)
-          await adminPrograms.addQuestionFromQuestionBank(
-            nestedRepeatedQuestionName,
-          )
-        })
-
-        await test.step('Publish the program', async () => {
-          await adminPrograms.publishProgram(programName)
-        })
-
-        await logout(page)
-      })
-
-      test('applicant can fill, validate, and edit nested enumerator entries via the review page', async ({
-        page,
-        applicantQuestions,
-      }) => {
-        const applicationSummary = page.getByRole('list', {
-          name: 'Program application summary',
-        })
-        const errors = page.locator('.cf-applicant-question-errors:visible')
-
-        await applicantQuestions.applyProgram(programName)
-
-        await test.step('Add two pets', async () => {
-          await addRepeatedEntity(page, 'Pets', 'Bugs')
-          await addRepeatedEntity(page, 'Pets', 'Daffy')
-          await applicantQuestions.clickContinue()
-        })
-
-        await test.step("Answer Bugs's name", async () => {
-          await applicantQuestions.answerNameQuestion('Bugs', 'Bunny')
-          await applicantQuestions.clickContinue()
-        })
-
-        await test.step('Add one job for Bugs', async () => {
-          await addRepeatedEntity(page, 'Jobs', 'Cartoon Character')
-          await applicantQuestions.clickContinue()
-        })
-
-        await test.step("Answer income for Bugs's Cartoon Character job", async () => {
-          await applicantQuestions.answerNumberQuestion('100')
-          await applicantQuestions.clickContinue()
-        })
-
-        await test.step("Answer Daffy's name", async () => {
-          await applicantQuestions.answerNameQuestion('Daffy', 'Duck')
-          await applicantQuestions.clickContinue()
-        })
-
-        await test.step('Adding a blank job entry triggers the blank-line error', async () => {
-          await addRepeatedEntity(page, 'Jobs', '')
-          await applicantQuestions.clickContinue()
-          await expect(errors).toContainText(
-            'Error: Please enter a value for each line.',
-          )
-        })
-
-        await test.step('Replacing the blank with two duplicate Banker entries triggers the duplicate error', async () => {
-          await applicantQuestions.deleteEnumeratorEntity('')
-          await addRepeatedEntity(page, 'Jobs', 'Banker')
-          await addRepeatedEntity(page, 'Jobs', 'Banker')
-          await applicantQuestions.clickContinue()
-          await expect(errors).toContainText(
-            'Error: An identical entry already exists. Please enter a unique entry.',
-          )
-        })
-
-        await test.step('Remove one duplicate Banker and add Painter', async () => {
-          await applicantQuestions.deleteEnumeratorEntityByIndex(1)
-          await addRepeatedEntity(page, 'Jobs', 'Painter')
-          await applicantQuestions.clickContinue()
-        })
-
-        await test.step("Answer incomes for Daffy's two jobs", async () => {
-          await applicantQuestions.answerNumberQuestion('31')
-          await applicantQuestions.clickContinue()
-          await applicantQuestions.answerNumberQuestion('12')
-          await applicantQuestions.clickContinue()
-        })
-
-        await test.step('Review page contains all entered values', async () => {
-          await expect(applicationSummary).toContainText('Bugs Bunny')
-          await expect(applicationSummary).toContainText('Cartoon Character')
-          await expect(applicationSummary).toContainText('100')
-          await expect(applicationSummary).toContainText('Daffy Duck')
-          await expect(applicationSummary).toContainText('Banker')
-          await expect(applicationSummary).toContainText('Painter')
-          await expect(applicationSummary).toContainText('31')
-          await expect(applicationSummary).toContainText('12')
-        })
-
-        await test.step('Edit the Pets enumerator from review and delete Bugs', async () => {
-          await applicantQuestions.editQuestionFromReviewPage(
-            'List the names of your pets',
-          )
-          await waitForPageJsLoad(page)
-          await applicantQuestions.deleteEnumeratorEntity('Bugs')
-          await applicantQuestions.clickContinue()
-        })
-
-        await test.step('Bugs and its descendants are gone from the review page', async () => {
-          await expect(applicationSummary).not.toContainText('Bugs Bunny')
-          await expect(applicationSummary).not.toContainText(
-            'Cartoon Character',
-          )
-          await expect(applicationSummary).not.toContainText('100')
-        })
-
-        await test.step('Edit the Pets enumerator from review and add Tweety', async () => {
-          await applicantQuestions.editQuestionFromReviewPage(
-            'List the names of your pets',
-          )
-          await waitForPageJsLoad(page)
-          await addRepeatedEntity(page, 'Pets', 'Tweety')
-          await applicantQuestions.clickContinue()
-          await applicantQuestions.answerNameQuestion('Tweety', 'Bird')
-          await applicantQuestions.clickContinue()
-          await applicantQuestions.clickReview()
-        })
-
-        await test.step("Review contains Tweety Bird and Daffy's data, not Bugs's", async () => {
-          await expect(applicationSummary).toContainText('Tweety Bird')
-          await expect(applicationSummary).toContainText('Daffy Duck')
-          await expect(applicationSummary).toContainText('Banker')
-          await expect(applicationSummary).toContainText('Painter')
-          await expect(applicationSummary).toContainText('31')
-          await expect(applicationSummary).toContainText('12')
-          await expect(applicationSummary).not.toContainText('Bugs Bunny')
-          await expect(applicationSummary).not.toContainText(
-            'Cartoon Character',
-          )
-          await expect(applicationSummary).not.toContainText('100')
-        })
-      })
-
-      test('applicant repeated entity add button is enabled/disabled correctly', async ({
-        page,
-        applicantQuestions,
-      }) => {
-        const addPetsButton = page.getByRole('button', {name: 'Add Pets'})
-        const errors = page.locator('.cf-applicant-question-errors')
-
-        await applicantQuestions.applyProgram(programName)
-
-        await test.step('Add button is disabled when the maximum number of entities is entered', async () => {
-          await addRepeatedEntity(page, 'Pets', 'Bugs')
-          await addRepeatedEntity(page, 'Pets', 'Daffy')
-          await addRepeatedEntity(page, 'Pets', 'Donald')
-          await addRepeatedEntity(page, 'Pets', 'Tweety')
-          await expect(addPetsButton).toBeDisabled()
-        })
-
-        await test.step('Add button is still disabled after navigating away and back', async () => {
-          await applicantQuestions.clickContinue()
-          await applicantQuestions.clickBack()
-          await expect(addPetsButton).toBeDisabled()
-        })
-
-        await test.step('Add button is enabled when below the maximum', async () => {
-          await applicantQuestions.deleteEnumeratorEntity('Tweety')
-          await expect(addPetsButton).toBeEnabled()
-        })
-
-        await test.step('Add button is disabled if an entity is blank', async () => {
-          await addRepeatedEntity(page, 'Pets', '')
-          await expect(addPetsButton).toBeDisabled()
-        })
-
-        await test.step('Add button is re-enabled when the blank entity is removed', async () => {
-          await applicantQuestions.deleteEnumeratorEntity('')
-          await expect(addPetsButton).toBeEnabled()
-        })
-
-        await test.step('Add button is still enabled after navigating away and back', async () => {
-          await applicantQuestions.clickContinue()
-          await applicantQuestions.clickBack()
-          await expect(addPetsButton).toBeEnabled()
-        })
-
-        await test.step('Add button is disabled when an existing entity is blanked out', async () => {
-          await applicantQuestions.editEnumeratorAnswer('Bugs', '')
-          await expect(addPetsButton).toBeDisabled()
-        })
-
-        await test.step('Add button is still disabled after trying to save with an empty entity', async () => {
-          await applicantQuestions.clickContinue()
-          await expect(errors).toBeVisible()
-          await expect(addPetsButton).toBeDisabled()
-        })
-      })
-
-      test('applicant can navigate to previous blocks', async ({
-        page,
-        applicantQuestions,
-      }) => {
-        await applicantQuestions.applyProgram(programName)
-
-        await test.step('Add two pets and continue', async () => {
-          await addRepeatedEntity(page, 'Pets', 'Bugs')
-          await addRepeatedEntity(page, 'Pets', 'Daffy')
-          await applicantQuestions.clickContinue()
-        })
-
-        await test.step("Answer Bugs's name and continue", async () => {
-          await applicantQuestions.answerNameQuestion('Bugs', 'Bunny')
-          await applicantQuestions.clickContinue()
-        })
-
-        await test.step('Add a job for Bugs and continue', async () => {
-          await addRepeatedEntity(page, 'Jobs', 'Cartoon Character')
-          await applicantQuestions.clickContinue()
-        })
-
-        await test.step("Answer income for Bugs's job and continue", async () => {
-          await applicantQuestions.answerNumberQuestion('100')
-          await applicantQuestions.clickContinue()
-        })
-
-        await test.step('Click back: income question retains its value', async () => {
-          await applicantQuestions.clickBack()
-          await applicantQuestions.checkNumberQuestionValue('100')
-        })
-
-        await test.step('Click back: Jobs enumerator retains its entry', async () => {
-          await applicantQuestions.clickBack()
-          await expect(entityNameInput(page, 'Jobs', 1)).toHaveValue(
-            'Cartoon Character',
-          )
-        })
-
-        await test.step("Click back: Bugs's name question retains its value", async () => {
-          await applicantQuestions.clickBack()
-          await applicantQuestions.checkNameQuestionValue('Bugs', 'Bunny')
-        })
-
-        await test.step('Click back: Pets enumerator retains its entries', async () => {
-          await applicantQuestions.clickBack()
-          await expect(entityNameInput(page, 'Pets', 1)).toHaveValue('Bugs')
-          await expect(entityNameInput(page, 'Pets', 2)).toHaveValue('Daffy')
-        })
-      })
-    })
   })
 
   // Returns the textbox locator for the applicant-facing enumerator entity
@@ -3430,35 +3484,6 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
     await entityNameInput(page, entityType, newIndex).fill(entityName)
   }
 
-  // Clicks the "Add {entityType}" button on an enumerator screen whose
-  // enumerator has an initial question, and waits for the new entity row to be
-  // rendered.
-  // Adds an initial-question row for a radio button list set and selects an option in it.
-  async function addRadioButtonEntity(
-    page: Page,
-    entityType: string,
-    option: string,
-  ) {
-    await clickAddInitialQuestionEntity(page, entityType)
-    await page
-      .locator('#cf-block-form')
-      .getByText(option, {exact: true})
-      .last()
-      .click()
-  }
-
-  async function removeInitialQuestionEntity(
-    page: Page,
-    entityType: string,
-    rowNumber: number,
-  ) {
-    page.once('dialog', (dialog) => void dialog.accept())
-    await page
-      .locator('#cf-block-form')
-      .getByRole('button', {name: `Remove ${entityType} #${rowNumber}`})
-      .click()
-  }
-
   // Checks that exactly these radio options are selected across the visible rows.
   async function expectSelectedRadioOptions(page: Page, options: string[]) {
     const blockForm = page.locator('#cf-block-form')
@@ -3480,14 +3505,6 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
     await applicantQuestions.clickContinue()
     await expect(page).toHaveURL(/\/review/)
     await applicantQuestions.clickEdit()
-  }
-
-  async function clickAddInitialQuestionEntity(page: Page, entityType: string) {
-    await page
-      .locator('#cf-block-form')
-      .getByRole('button', {name: `Add ${entityType}`})
-      .click()
-    await waitForHtmxReady(page)
   }
 
   // Adds a new repeated set via the program block edit page. This creates

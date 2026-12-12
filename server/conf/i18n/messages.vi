@@ -1304,8 +1304,6 @@ tooltip.removeEnumeratorQuestionDisabled=
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
-# Caption for the table showing submissions by program
-caption.submissionsByProgram=Số đơn nộp theo chương trình (tất cả các chương trình)
 # Column header for program name
 content.program=Chương trình
 # Column header for number of submissions
@@ -1320,8 +1318,6 @@ content.timeToCompleteP75=Thời gian để điền (trang 75)
 content.timeToCompleteP99=Thời gian để điền (trang 99)
 # Text on button to download CSV file
 button.downloadCsv=Tải xuống tập tin CSV
-# Caption for the table showing submissions by month
-caption.submissionsByMonth=Số đơn nộp theo tháng (tất cả các chương trình)
 # Column header for month
 content.month=Tháng
 

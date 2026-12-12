@@ -1,5 +1,7 @@
 %NAME blockCard - screen with one plain text answer and no eligibility text
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminApplication.answeredOn=Answered on {0}
 %CONTEXT
 block = @views.admin.programs.ProgramApplicationPageViewModel$BlockCard@builder() \
     .name("Screen 1").description("Personal information") \
@@ -18,24 +20,21 @@ block = @views.admin.programs.ProgramApplicationPageViewModel$BlockCard@builder(
 <div th:replace="~{admin/programs/fragments/ApplicationBlockCard :: blockCard(${block})}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="cf-admin-application-block-card w-full shadow-lg mb-4">
-  <div class="border border-gray-300 bg-white rounded p-4">
-    <div class="flex">
-      <div>
-        <div class="text-black font-bold text-xl mb-2">Screen 1</div>
-      </div>
-      <p class="flex-grow"></p>
-      <p class="text-gray-700 italic">Personal information</p>
+<div class="usa-card cf-admin-application-block-card">
+  <div class="usa-card__container margin-x-0">
+    <div
+      class="usa-card__header display-flex flex-wrap flex-align-baseline flex-justify"
+    >
+      <h3 class="usa-card__heading margin-right-2">Screen 1</h3>
+      <p class="margin-0 text-base text-italic">Personal information</p>
     </div>
-    <div class="w-full">
-      <div class="flex">
-        <div class="mb-8">
-          <div class="text-gray-400 text-base line-clamp-3">address-q</div>
-        </div>
-        <p class="w-8"></p>
-        <div class="text-gray-700 text-base">123 Main St; Seattle, WA</div>
-        <p class="flex-grow"></p>
-        <div class="flex-auto text-right font-light text-xs">
+    <div class="usa-card__body spacing-2">
+      <div class="grid-row grid-gap-2">
+        <div class="grid-col-12 tablet:grid-col-4 text-base-dark">address-q</div>
+        <div class="grid-col-12 tablet:grid-col-fill">123 Main St; Seattle, WA</div>
+        <div
+          class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base"
+        >
           <div class="cf-bt-date">Answered on 2024/01/01</div>
         </div>
       </div>

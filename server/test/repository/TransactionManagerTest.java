@@ -14,6 +14,8 @@ import io.ebean.SerializableConflictException;
 import io.ebean.Transaction;
 import io.ebean.TxScope;
 import io.ebean.annotation.TxIsolation;
+import jakarta.persistence.RollbackException;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -414,5 +416,148 @@ public final class TransactionManagerTest extends ResetPostgres {
 
     // Outside of both transactions, we should see the new account
     assertThat(DB.find(AccountModel.class).findCount()).isEqualTo(1);
+  }
+
+  @Test
+  public void execute_supplier_conflictAtCommit_throwsRollbackException() {
+    long firstAccountId = insertAccount("first@test.com");
+    long secondAccountId = insertAccount("second@test.com");
+    AtomicBoolean workFinished = new AtomicBoolean(false);
+
+    // Ebean doesn't translate a conflict Postgres reports at commit, so it isn't a
+    // SerializableConflictException.
+    assertThrows(
+        RollbackException.class,
+        () ->
+            transactionManager.execute(
+                () -> {
+                  conflictWhenCurrentTransactionCommits(firstAccountId, secondAccountId);
+                  workFinished.set(true);
+                  return "done";
+                }));
+
+    assertThat(workFinished.get()).isTrue();
+  }
+
+  @Test
+  public void execute_supplier_conflictAtCommit_runsFailureSupplier() {
+    long firstAccountId = insertAccount("first@test.com");
+    long secondAccountId = insertAccount("second@test.com");
+
+    String result =
+        transactionManager.execute(
+            () -> {
+              conflictWhenCurrentTransactionCommits(firstAccountId, secondAccountId);
+              return "work";
+            },
+            () -> "onFailure");
+
+    assertThat(result).isEqualTo("onFailure");
+  }
+
+  @Test
+  public void executeWithRetry_supplier_conflictAtCommit_retries() {
+    long firstAccountId = insertAccount("first@test.com");
+    long secondAccountId = insertAccount("second@test.com");
+    AtomicInteger attempts = new AtomicInteger();
+
+    String result =
+        transactionManager.executeWithRetry(
+            () -> {
+              if (attempts.incrementAndGet() == 1) {
+                conflictWhenCurrentTransactionCommits(firstAccountId, secondAccountId);
+              } else {
+                setEmail(secondAccountId, "retried@test.com");
+              }
+              return "done";
+            });
+
+    assertThat(result).isEqualTo("done");
+    assertThat(attempts.get()).isEqualTo(2);
+    assertThat(accountRepo.lookupAccount(secondAccountId).orElseThrow().getEmailAddress())
+        .isEqualTo("retried@test.com");
+  }
+
+  @Test
+  public void executeWithRetry_runnable_conflictAtCommit_retries() {
+    long firstAccountId = insertAccount("first@test.com");
+    long secondAccountId = insertAccount("second@test.com");
+    AtomicInteger attempts = new AtomicInteger();
+
+    transactionManager.executeWithRetry(
+        () -> {
+          if (attempts.incrementAndGet() == 1) {
+            conflictWhenCurrentTransactionCommits(firstAccountId, secondAccountId);
+          } else {
+            setEmail(secondAccountId, "retried@test.com");
+          }
+        });
+
+    assertThat(attempts.get()).isEqualTo(2);
+    assertThat(accountRepo.lookupAccount(secondAccountId).orElseThrow().getEmailAddress())
+        .isEqualTo("retried@test.com");
+  }
+
+  @Test
+  public void executeWithRetry_supplier_otherRollbackException_doesNotRetry() {
+    AtomicInteger attempts = new AtomicInteger();
+    RollbackException notAConflict =
+        new RollbackException(new SQLException("duplicate key", "23505"));
+
+    RollbackException thrown =
+        assertThrows(
+            RollbackException.class,
+            () ->
+                transactionManager.executeWithRetry(
+                    () -> {
+                      attempts.incrementAndGet();
+                      throw notAConflict;
+                    }));
+
+    assertThat(thrown).isSameAs(notAConflict);
+    assertThat(attempts.get()).isEqualTo(1);
+  }
+
+  private static long insertAccount(String email) {
+    AccountModel account = new AccountModel().setEmailAddress(email);
+    account.insert();
+    return account.id;
+  }
+
+  private static void setEmail(long accountId, String email) {
+    DB.sqlUpdate("UPDATE accounts SET email_address = ? WHERE id = ?")
+        .setParameter(email)
+        .setParameter(accountId)
+        .execute();
+  }
+
+  /**
+   * Sets up a write skew with another transaction that commits first. Each transaction reads the
+   * account the other one writes, so Postgres can't serialize them. All the statements succeed, and
+   * the current transaction fails when it commits.
+   */
+  private static void conflictWhenCurrentTransactionCommits(
+      long firstAccountId, long secondAccountId) {
+    String select = "SELECT email_address FROM accounts WHERE id = ?";
+    String update = "UPDATE accounts SET email_address = ? WHERE id = ?";
+
+    DB.sqlQuery(select).setParameter(firstAccountId).mapToScalar(String.class).findOne();
+
+    try (Transaction other = DB.getDefault().createTransaction(TxIsolation.SERIALIZABLE)) {
+      DB.sqlQuery(select)
+          .setParameter(secondAccountId)
+          .mapToScalar(String.class)
+          .usingTransaction(other)
+          .findOne();
+
+      DB.sqlUpdate(update).setParameter("current@test.com").setParameter(secondAccountId).execute();
+      DB.sqlUpdate(update)
+          .setParameter("other@test.com")
+          .setParameter(firstAccountId)
+          .usingTransaction(other)
+          .execute();
+
+      other.commit();
+    }
   }
 }

@@ -18,13 +18,17 @@ export const waitForPageJsLoad = async (page: Page | Frame | null) => {
   await page.waitForSelector('body[data-load-modal="true"]')
 }
 
+// modal.ts hides modals with the USWDS display-none class; legacy markup may
+// still start out with the Tailwind hidden class.
+const VISIBLE_MODAL = ':not(.hidden):not(.display-none)'
+
 /**
  * Click on the button to trigger a modal.ts dialog and wait for it to appear.
  * @param modalId ID of the modal dialog without the leading #
  */
 export const clickAndWaitForModal = async (page: Page, modalId: string) => {
   await page.click(`#${modalId}-button`)
-  await page.waitForSelector(`#${modalId}:not(.hidden)`)
+  await page.waitForSelector(`#${modalId}${VISIBLE_MODAL}`)
 }
 
 /**
@@ -35,7 +39,7 @@ export const waitForAnyModal = async (
   page: Page | Frame,
 ): Promise<ElementHandle<HTMLElement>> => {
   return (await page.waitForSelector(
-    '.cf-modal:not(.hidden)',
+    `.cf-modal${VISIBLE_MODAL}`,
   )) as unknown as ElementHandle<HTMLElement>
 }
 
@@ -45,7 +49,7 @@ export const waitForAnyModal = async (
 export const waitForAnyModalLocator = async (
   page: Page | Frame,
 ): Promise<Locator> => {
-  const modal = page.locator('.cf-modal:not(.hidden)').first()
+  const modal = page.locator(`.cf-modal${VISIBLE_MODAL}`).first()
   await modal.waitFor()
   return modal
 }
@@ -54,7 +58,7 @@ export const waitForAnyModalLocator = async (
  * Dismisses an open modal.
  */
 export const dismissModal = async (page: Page | Frame) => {
-  await page.click('.cf-modal:not(.hidden) .cf-modal-close')
+  await page.click(`.cf-modal${VISIBLE_MODAL} .cf-modal-close`)
 }
 
 /**

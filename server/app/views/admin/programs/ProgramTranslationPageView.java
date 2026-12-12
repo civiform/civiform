@@ -3,7 +3,7 @@ package views.admin.programs;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.LegacyTailwindLayoutBaseView;
+import views.admin.TransitionalLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /**
@@ -12,7 +12,7 @@ import views.shared.LayoutDeps;
  * <p>Slated for replacement by an {@code AdminLayoutBaseView} page during the admin redesign.
  */
 public final class ProgramTranslationPageView
-    extends LegacyTailwindLayoutBaseView<ProgramTranslationPageViewModel> {
+    extends TransitionalLayoutBaseView<ProgramTranslationPageViewModel> {
 
   @Inject
   public ProgramTranslationPageView(LayoutDeps layoutDeps) {

@@ -1,0 +1,8 @@
+%NAME cf:button - empty with no text or content
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button />
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="button" class="usa-button"></button>

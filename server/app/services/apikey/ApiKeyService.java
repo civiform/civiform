@@ -127,7 +127,7 @@ public final class ApiKeyService {
 
   /** Finds an API key by its key ID (not the database ID) directly from the database. */
   public Optional<ApiKeyModel> findByKeyId(String keyId) {
-    return repository.lookupApiKey(keyId).toCompletableFuture().join();
+    return repository.lookupApiKeySync(keyId);
   }
 
   /**

@@ -1,23 +1,26 @@
 %NAME dateTypeSelect - no value selects the empty placeholder option
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminQuestionForm.date.applicationDate=Current date of application
+adminQuestionForm.date.custom=Custom date
 # ----------------------------------------------------------------------
 %INPUT
 <div th:replace="~{admin/questions/fragments/DateTypeSelect :: dateTypeSelect('min-date-type', 'minDateType', 'Start date', 'Any past date', '')}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="mb-2">
+<div class="usa-form-group">
   <label
     for="min-date-type"
-    class="pointer-events-none text-gray-600 text-base px-1 py-2"
+    class="usa-label"
     >Start date<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
   >
-  <div class="flex flex-col">
+  <div class="display-flex flex-column">
     <select
       maxlength="10000"
       aria-required="true"
       id="min-date-type"
       name="minDateType"
-      class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue placeholder-gray-500 h-11.5"
+      class="usa-select maxw-full"
     >
       <option value="" hidden selected="selected"></option>
       <optgroup label="">
@@ -28,17 +31,13 @@
         <option
           class="cf-multi-option-question-option cf-multi-option-value"
           value="APPLICATION_DATE"
-        >
-          Current date of application
-        </option>
+        >Current date of application</option>
         <option
           class="cf-multi-option-question-option cf-multi-option-value"
           value="CUSTOM"
-        >
-          Custom date
-        </option>
+        >Custom date</option>
       </optgroup>
     </select>
-    <div id="min-date-type-errors" class="text-red-600 text-xs p-1 hidden"></div>
+    <div id="min-date-type-errors" class="usa-error-message display-none"></div>
   </div>
 </div>

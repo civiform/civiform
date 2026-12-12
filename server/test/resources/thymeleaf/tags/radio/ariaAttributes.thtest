@@ -1,0 +1,26 @@
+%NAME cf:radio - item aria-* attributes pass through to input
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'accessible'
+name = 'accessible'
+label = 'Accessible'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <item id="option1" value="option1" label="Option 1" aria-label="First option"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Accessible</legend
+    ><span id="error-message-accessible" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="option1" name="accessible" value="option1" aria-label="First option"
+      /><label class="usa-radio__label" for="option1">Option 1</label
+    ></div
+  ></fieldset
+></div>

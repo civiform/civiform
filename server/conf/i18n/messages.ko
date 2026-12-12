@@ -1304,8 +1304,6 @@ tooltip.removeEnumeratorQuestionDisabled=
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
-# Caption for the table showing submissions by program
-caption.submissionsByProgram=프로그램별 제출 현황 (전체 프로그램)
 # Column header for program name
 content.program=프로그램
 # Column header for number of submissions
@@ -1320,8 +1318,6 @@ content.timeToCompleteP75=완료 시간 (p75)
 content.timeToCompleteP99=완료 시간 (p99)
 # Text on button to download CSV file
 button.downloadCsv=CSV 다운로드
-# Caption for the table showing submissions by month
-caption.submissionsByMonth=월별 제출 현황 (모든 프로그램)
 # Column header for month
 content.month=월
 

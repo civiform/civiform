@@ -1,4 +1,4 @@
-%NAME inputField - tooltip follows the label text after a space
+%NAME inputField - tooltip button follows the label
 %TEMPLATE_MODE HTML
 %CONTEXT
 field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("ada@example.com", @com.google.common.collect.ImmutableList@of())
@@ -9,11 +9,23 @@ field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("a
 <svg th:fragment="iconInfo(classes)" th:text="|iconInfo(${classes})|"></svg>
 <svg th:fragment="iconArrowLeft(classes)" th:text="|iconArrowLeft(${classes})|"></svg>
 # ----------------------------------------------------------------------
-# No whitespace inside the label after its text: the tooltip div is inline.
 %OUTPUT
-<div class="mb-2">
-  <label for="email-input" class="usa-label mt-0">Email (optional) <span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span><span><div class="group inline"><svg>iconInfo(inline-block w-5 relative)</svg><span class="hidden z-50 group-hover:block bg-white rounded-3xl p-2 px-4 text-black absolute border-gray-200 border text-left w-96 text-sm font-normal whitespace-normal max-w-fit mt-2.5">Add an email address.</span></div></span></label>
-  <div class="flex flex-col">
+<div class="usa-form-group">
+  <div class="display-flex flex-align-center">
+    <label id="email-input-label" for="email-input" class="usa-label margin-top-0"
+      >Email (optional)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+    >
+    <button
+      type="button"
+      class="usa-button usa-button--unstyled usa-tooltip margin-left-05 width-auto text-ink"
+      data-position="right"
+      aria-labelledby="email-input-label"
+      title="Add an email address."
+    >
+      <svg>iconInfo(usa-icon)</svg>
+    </button>
+  </div>
+  <div class="display-flex flex-column">
     <input
       type="email"
       value="ada@example.com"
@@ -22,7 +34,7 @@ field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("a
       name="emailAddress"
       class="usa-input"
     />
-    <div id="email-input-errors" class="text-red-600 text-xs p-1 hidden">
+    <div id="email-input-errors" class="usa-error-message display-none">
     </div>
   </div>
 </div>

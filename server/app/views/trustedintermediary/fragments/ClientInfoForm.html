@@ -1,14 +1,11 @@
 <!--/*
-  Fragments of the trusted intermediary add client and edit client pages
-  (legacy EditTiClientView). The form fields reproduce the USWDS variants of
-  the legacy FieldWithLabel / SelectWithLabel markup
-  (getUSWDSInputTag, getUSWDSTextareaTag, getUSWDSSelectTag), which the
-  admin LegacyFieldWithLabel fragments do not cover.
+  Fragments of the trusted intermediary add client and edit client pages.
+  The form fields show validation errors, which the admin
+  LegacyFieldWithLabel fragments do not cover.
 */-->
 
 <!--/*
-  Validation errors under a field, legacy FieldWithLabel.buildFieldErrorsTag.
-  Hidden when the field has no errors.
+  Validation errors under a field. Hidden when the field has no errors.
 
   Parameters:
     id    - id of the field; the errors div is <id>-errors
@@ -17,8 +14,8 @@
 <div
   th:fragment="fieldErrors(id, field)"
   th:id="|${id}-errors|"
-  class="text-red-600 text-xs p-1"
-  th:classappend="${field.hasErrors()} ? '' : 'hidden'"
+  class="usa-error-message"
+  th:classappend="${field.hasErrors()} ? '' : 'display-none'"
 >
   <div
     th:each="error : ${field.errors()}"
@@ -27,7 +24,7 @@
 </div>
 
 <!--/*
-  Labeled USWDS input, legacy FieldWithLabel.getUSWDSInputTag.
+  Labeled USWDS input.
 
   Parameters:
     type        - 'text', 'email' or 'date'
@@ -38,23 +35,23 @@
     field       - TrustedIntermediaryClientInfoForm.Field
     inputmode   - inputmode attribute, or null for none
     placeholder - placeholder attribute, or null for none
-    tooltip     - text of the info tooltip after the label, or null for none.
-                  The legacy label added a space after its text when it had
-                  a tooltip.
+    tooltip     - text of the info tooltip after the label, or null for none
 */-->
 <div
   th:fragment="inputField(type, id, name, label, required, field, inputmode, placeholder, tooltip)"
-  class="mb-2"
+  class="usa-form-group"
 >
-  <label th:for="${id}" class="usa-label mt-0"
-    >[[${tooltip == null ? label : label + ' '}]]<span
-      th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(${required})}"
-    ></span
-    ><th:block th:if="${tooltip != null}"
-      ><span><div th:replace="~{:: tooltip(${tooltip})}"></div></span></th:block
-  ></label>
-  <div class="flex flex-col">
-    <!--/* Attributes in the order j2html emitted them. */-->
+  <div class="display-flex flex-align-center">
+    <label th:id="|${id}-label|" th:for="${id}" class="usa-label margin-top-0"
+      >[[${label}]]<span
+        th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(${required})}"
+      ></span
+    ></label>
+    <th:block th:if="${tooltip != null}">
+      <button th:replace="~{:: tooltip(|${id}-label|, ${tooltip})}"></button>
+    </th:block>
+  </div>
+  <div class="display-flex flex-column">
     <input
       th:type="${type}"
       th:inputmode="${inputmode}"
@@ -73,8 +70,7 @@
 </div>
 
 <!--/*
-  Labeled USWDS textarea, legacy FieldWithLabel.getUSWDSTextareaTag. Never
-  required on these pages.
+  Labeled USWDS textarea. Never required on these pages.
 
   Parameters:
     id    - id of the textarea
@@ -82,13 +78,13 @@
     label - label text
     field - TrustedIntermediaryClientInfoForm.Field
 */-->
-<div th:fragment="textareaField(id, name, label, field)" class="mb-2">
-  <label th:for="${id}" class="usa-label mt-0"
+<div th:fragment="textareaField(id, name, label, field)" class="usa-form-group">
+  <label th:for="${id}" class="usa-label"
     >[[${label}]]<span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
     ></span
   ></label>
-  <div class="flex flex-col">
+  <div class="display-flex flex-column">
     <textarea
       th:aria-describedby="${field.hasErrors()} ? |${id}-errors|"
       th:aria-invalid="${field.hasErrors()} ? 'true'"
@@ -103,11 +99,8 @@
 </div>
 
 <!--/*
-  Name suffix select, legacy SelectWithLabel.getUSWDSSelectTag: a hidden
-  empty placeholder option, selected when no suffix is, then the options in
-  one unlabeled option group. j2html put the maxlength attribute on the
-  select too. With errors the select took the non-USWDS
-  BaseStyles.SELECT_WITH_ERROR classes.
+  Name suffix select: a hidden empty placeholder option, selected when no
+  suffix is, then the options in one unlabeled option group.
 
   Parameters:
     form - TrustedIntermediaryClientInfoForm
@@ -115,21 +108,21 @@
 <div
   th:fragment="nameSuffixSelect(form)"
   th:with="field=${form.nameSuffix}"
-  class="mb-2"
+  class="usa-form-group"
 >
-  <label for="name-suffix-select" class="usa-label mt-0"
+  <label for="name-suffix-select" class="usa-label"
     >[[#{label.nameSuffix}]]<span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
     ></span
   ></label>
-  <div class="flex flex-col">
+  <div class="display-flex flex-column">
     <select
       th:aria-describedby="${field.hasErrors()} ? 'name-suffix-select-errors'"
       th:aria-invalid="${field.hasErrors()} ? 'true'"
       maxlength="10000"
       id="name-suffix-select"
       name="nameSuffix"
-      th:class="${field.hasErrors()} ? 'px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border rounded-lg w-full focus:border-civiform-blue placeholder-gray-500 border-red-600 h-11.5' : 'usa-select'"
+      th:class="${field.hasErrors()} ? 'usa-select usa-input--error' : 'usa-select'"
     >
       <option
         value=""
@@ -151,21 +144,29 @@
 </div>
 
 <!--/*
-  Info icon with a tooltip shown on hover, legacy ViewUtils.makeSvgToolTip.
-  No whitespace between the elements: the div is display inline, so a text
-  node would render as a visible space. The prettier-ignore comment sits
-  outside the fragment, so it is not part of the output.
+  Info icon with a USWDS tooltip shown on hover and focus. It is a sibling of the
+  field's label, not a child, so that it isn't part of the field's name. The
+  USWDS script moves the title into the tooltip and describes the button with it.
 
   Parameters:
-    text - tooltip text
+    labelId - id of the field's label, which also names the button
+    text    - tooltip text
 */-->
-<!-- prettier-ignore -->
-<div th:fragment="tooltip(text)" class="group inline"><svg th:replace="~{admin/shared/LegacySvgFragments :: iconInfo('inline-block w-5 relative')}"></svg><span class="hidden z-50 group-hover:block bg-white rounded-3xl p-2 px-4 text-black absolute border-gray-200 border text-left w-96 text-sm font-normal whitespace-normal max-w-fit mt-2.5" th:text="${text}"></span></div>
+<button
+  th:fragment="tooltip(labelId, text)"
+  type="button"
+  class="usa-button usa-button--unstyled usa-tooltip margin-left-05 width-auto text-ink"
+  data-position="right"
+  th:aria-labelledby="${labelId}"
+  th:title="${text}"
+>
+  <svg
+    th:replace="~{admin/shared/LegacySvgFragments :: iconInfo('usa-icon')}"
+  ></svg>
+</button>
 
 <!--/*
-  The client information form with the required fields note above it, legacy
-  EditTiClientView.renderAddOrEditClientForm and
-  requiredFieldsExplanationContent.
+  The client information form with the required fields note above it.
 
   Parameters:
     form      - TrustedIntermediaryClientInfoForm
@@ -173,13 +174,12 @@
     csrfToken - value of the hidden csrfToken input
 */-->
 <div th:fragment="clientInfoForm(form, cancelUrl, csrfToken)">
-  <!--/* utext: the message argument is the red asterisk markup, which the
-         legacy view also rendered raw into the localized note. A string,
-         not a fragment expression: a fragment argument renders its own
+  <!--/* utext: the message argument is the red asterisk markup. A string, not a
+         fragment expression: a fragment argument renders its own
          unprocessed th: markup. */-->
   <p
-    class="text-sm text-gray-600 mb-2"
-    th:with="redAsterisk='&lt;span class=&quot;text-red-600&quot;&gt;*&lt;/span&gt;'"
+    class="margin-y-2 text-base-dark"
+    th:with="redAsterisk='&lt;span class=&quot;usa-hint--required&quot;&gt;*&lt;/span&gt;'"
     th:utext="#{content.requiredFieldsNote(${redAsterisk})}"
   ></p>
   <div>
@@ -187,7 +187,7 @@
       th:id="${form.formId}"
       method="POST"
       th:action="${form.actionUrl}"
-      class="w-1/2 mt-6"
+      class="maxw-mobile-lg"
     >
       <div
         th:replace="~{:: inputField('text', 'first-name-input', 'firstName', #{label.firstName}, true, ${form.firstName}, null, null, null)}"
@@ -213,28 +213,27 @@
       <div
         th:replace="~{:: textareaField('ti-note-input', 'tiNote', |#{label.notes} #{content.optional}|, ${form.tiNote})}"
       ></div>
-      <!--/* The CSRF input is hidden through the hidden attribute, as j2html's
-             isHidden() did. No whitespace between it and the buttons: the
-             buttons are inline-block, so a text node would render as a gap
-             j2html never had. data-redirect-to is handled by main.ts. */-->
-      <input hidden th:value="${csrfToken}" name="csrfToken" /><button
-        type="submit"
-        class="usa-button"
-        th:text="#{button.save}"
-      ></button
-      ><button
-        type="button"
-        class="usa-button usa-button--outline m-2"
-        th:data-redirect-to="${cancelUrl}"
-        th:text="#{button.cancel}"
-      ></button>
+      <input hidden th:value="${csrfToken}" name="csrfToken" />
+      <!--/* data-redirect-to is handled by main.ts. */-->
+      <div class="margin-top-3">
+        <button
+          type="submit"
+          class="usa-button"
+          th:text="#{button.save}"
+        ></button>
+        <button
+          type="button"
+          class="usa-button usa-button--outline"
+          th:data-redirect-to="${cancelUrl}"
+          th:text="#{button.cancel}"
+        ></button>
+      </div>
     </form>
   </div>
 </div>
 
 <!--/*
-  Success alert above the form, legacy AlertComponent.renderFullAlert with the
-  SUCCESS type and the "mb-4", "w-3/5" classes.
+  Success alert above the form.
 
   Parameters:
     heading - alert heading, or null for none
@@ -242,7 +241,7 @@
 */-->
 <div
   th:fragment="successAlert(heading, text)"
-  class="usa-alert usa-alert--success mb-4 w-3/5"
+  class="usa-alert usa-alert--success margin-y-2 maxw-tablet"
   aria-live="polite"
   role="alert"
 >
@@ -257,9 +256,7 @@
 </div>
 
 <!--/*
-  "Back to client list" link above the form, legacy LinkElement.asAnchorText
-  with the left arrow icon at the start. No whitespace between the icon and
-  the text: the link is inline-flex, which would drop it, but j2html had none.
+  "Back to client list" link above the form.
 
   Parameters:
     url - the client list
@@ -268,9 +265,10 @@
   th:fragment="backLink(url)"
   id="ti-dashboard-link"
   th:href="${url}"
-  class="text-blue-600 hover:text-blue-500 inline-flex items-center underline"
-  ><svg
-    th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('mr-2 w-5 h-5')}"
-  ></svg
-  >[[#{button.backToClientList}]]</a
+  class="usa-link display-inline-flex flex-align-center"
 >
+  <svg
+    th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-05')}"
+  ></svg>
+  <span th:text="#{button.backToClientList}"></span>
+</a>
