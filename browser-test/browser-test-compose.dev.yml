@@ -2,19 +2,42 @@
 # Mount code for hot reloading and cache for faster compile in dev mode.
 services:
   civiform:
+    # Unset (0) means no container cap; the JVM heap cap in SBT_OPTS is what
+    # keeps memory down. Set CIVIFORM_MEM_LIMIT to enforce a hard cap.
+    mem_limit: ${CIVIFORM_MEM_LIMIT:-0}
     volumes:
       - ./server:/usr/src/server
       - target:/usr/src/server/target
       - node_modules-data:/usr/src/server/node_modules
       - project-data:/usr/src/server/project/project
       - project-target-data:/usr/src/server/project/target
-    stdin_open: true # docker run -i
-    tty: true # docker run -t
+    stdin_open: true # keep stdin open for Play's sbt run
     ports:
-      - 9457:9457
+      - ${CIVIFORM_BROWSER_TEST_DEBUG_PORT:-9457}:9457
     environment:
       - CI=false
+      - DISABLE_ERRORPRONE=${DISABLE_ERRORPRONE:-true}
+      - DISABLE_SOURCEMAPS=${DISABLE_SOURCEMAPS:-true}
+      - SBT_OPTS=${CIVIFORM_SBT_OPTS:--Xms256m -Xmx1536m -XX:MaxMetaspaceSize=512m -XX:+UseG1GC -XX:G1PeriodicGCInterval=30000}
+      - NODE_OPTIONS=${CIVIFORM_NODE_OPTIONS:---max-old-space-size=512}
     command: ~runBrowserTestsServer
+
+  localstack:
+    mem_limit: ${LOCALSTACK_MEM_LIMIT:-768m}
+
+  azurite:
+    mem_limit: ${AZURITE_MEM_LIMIT:-384m}
+
+  dev-oidc:
+    mem_limit: ${OIDC_MEM_LIMIT:-384m}
+    environment:
+      - NODE_OPTIONS=--max-old-space-size=256
+
+  mock-web-services:
+    mem_limit: ${MOCK_SERVICES_MEM_LIMIT:-256m}
+
+  db:
+    mem_limit: ${DB_MEM_LIMIT:-1g}
 
 volumes:
   node_modules-data:

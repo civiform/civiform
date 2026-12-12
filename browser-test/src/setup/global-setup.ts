@@ -1,8 +1,6 @@
 import * as fs from 'fs'
 
 function globalSetup() {
-  console.log('CUSTOM GLOBAL SETUP')
-
   // Clean up directories
   if (fs.existsSync('tmp/videos')) {
     fs.rmSync('tmp/videos', {recursive: true})

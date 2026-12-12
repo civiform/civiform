@@ -1,0 +1,45 @@
+#! /usr/bin/env bash
+
+# DOC: Run Java unit tests on the host through bin/sbt-native with shared Postgres and parallel test forks.
+#
+# Compiles what changed, then runs the tests you name using a shared Postgres
+# container (one container for all worktrees, with isolated per-worktree and
+# per-fork databases) and native Node daemons for dev-oidc and
+# mock-web-services when --services is passed.
+#
+# Usage:
+#   bin/test-fast FooTest                    One class, by simple name.
+#   bin/test-fast services.program.FooTest   One class, by full name.
+#   bin/test-fast server/test/a/b/FooTest.java
+#   bin/test-fast server/app/a/b/Foo.java    Runs a.b.FooTest if it exists.
+#   bin/test-fast FooTest#someMethod         One method. Globs work: FooTest#get*
+#   bin/test-fast FooTest BarTest            Several classes.
+#   bin/test-fast 'services.program.*'       An sbt testOnly glob.
+#   bin/test-fast --changed                  Tests for files changed on this
+#                                            branch: everything since it left
+#                                            origin/main, committed or not,
+#                                            including untracked files. Exits 1
+#                                            with git's error if git can't list
+#                                            them.
+#   bin/test-fast --all                      The whole suite (parallel forks).
+#   bin/test-fast --compile                  Only compile app and tests.
+#   bin/test-fast --stop                     Stop this worktree's sbt server
+#                                            (shared Postgres stays up for other
+#                                            worktrees; use bin/shared-services --stop
+#                                            to stop shared services). Running
+#                                            native Play servers keep their own
+#                                            hosts file.
+#
+# Options:
+#   --services     Also start shared native dev-oidc and mock-web-services.
+#                  Required for --all, auth OIDC tests, and esri/geojson tests.
+#                  Needs the shared mock on port 8000 (the Java tests call
+#                  mock-web-services:8000), so it refuses another
+#                  CIVIFORM_SHARED_MOCK_PORT.
+#   --forks N      Number of parallel test JVM forks (each with its own DB in
+#                  shared Postgres). Overrides CIVIFORM_TEST_FORKS. Default: 1
+#                  for 1-2 explicit classes, auto-sized to cores/RAM for --all
+#                  or multi-class runs.
+#   --verbose      Log every test as it starts and finishes. Not with --all.
+
+exec "$(dirname "$0")/lib/run.sh" test-fast "$@"

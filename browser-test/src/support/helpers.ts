@@ -5,7 +5,10 @@ import {BASE_URL} from './config'
 
 export const isLocalDevEnvironment = () => {
   return (
-    BASE_URL === 'http://civiform:9000' || BASE_URL === 'http://localhost:9999'
+    BASE_URL === 'http://civiform:9000' ||
+    /^http:\/\/(localhost|127\.0\.0\.1|host\.docker\.internal):\d+$/.test(
+      BASE_URL,
+    )
   )
 }
 

@@ -1,7 +1,30 @@
-import {defineConfig} from '@playwright/test'
+import {defineConfig, type ReporterDescription} from '@playwright/test'
 import {BASE_URL} from './src/support/config'
 
 // For details see: https://playwright.dev/docs/api/class-testconfig
+
+const isCI = process.env.CI === 'true'
+const fullReporters = isCI || process.env.PLAYWRIGHT_FULL_REPORTERS === 'true'
+
+type TraceMode = 'off' | 'on' | 'retain-on-failure' | 'on-first-retry'
+const traceMode: TraceMode =
+  (process.env.PLAYWRIGHT_TRACE as TraceMode | undefined) ??
+  (isCI ? 'on-first-retry' : 'off')
+
+const localReporter: ReporterDescription = process.env.PLAYWRIGHT_REPORTER
+  ? [process.env.PLAYWRIGHT_REPORTER]
+  : process.stdout.isTTY
+    ? ['line']
+    : ['dot']
+
+const reporters: ReporterDescription[] = fullReporters
+  ? [
+      ['list', {printSteps: true}],
+      ['html', {open: 'never', outputFolder: 'tmp/html-output'}],
+      ['json', {outputFile: 'tmp/json-output/results.json'}],
+      ['./src/reporters/file_placement_reporter.ts'],
+    ]
+  : [localReporter]
 
 export default defineConfig({
   // 45s was too small when run against the staging site. Trying to lower
@@ -24,7 +47,7 @@ export default defineConfig({
   // used only when shard-durations.json doesn't exist.
   fullyParallel: true,
   workers: 1,
-  retries: process.env.CI === 'true' ? 1 : 0,
+  retries: isCI ? 1 : 0,
   outputDir: './tmp/test-output',
   expect: {
     toHaveScreenshot: {
@@ -37,16 +60,15 @@ export default defineConfig({
   },
   use: {
     // retain-on-failure may not be removing files in a timely manner
-    // causing disk usage on github actions to fill the disk
-    trace: process.env.CI === 'true' ? 'on-first-retry' : 'on',
+    // causing disk usage on github actions to fill the disk.
+    // Locally default to off to save CPU/RAM/disk; override via PLAYWRIGHT_TRACE or --trace.
+    trace: traceMode,
     video: process.env.RECORD_VIDEO === 'true' ? 'on-first-retry' : 'off',
+    launchOptions: {
+      args: ['--disable-dev-shm-usage'],
+    },
     // Fall back support config file until it is removed
     baseURL: process.env.BASE_URL || BASE_URL, // 'http://civiform:9000'
   },
-  reporter: [
-    ['list', {printSteps: true}],
-    ['html', {open: 'never', outputFolder: 'tmp/html-output'}],
-    ['json', {outputFile: 'tmp/json-output/results.json'}],
-    ['./src/reporters/file_placement_reporter.ts'],
-  ],
+  reporter: reporters,
 })

@@ -1,62 +1,24 @@
 #! /usr/bin/env bash
 
-# DOC: Run the browser tests using Docker. Requires browser test env already running.
+# DOC: Run browser tests in the persistent Playwright Docker container (keeping golden screenshot parity).
+# DOC: Automatically targets this worktree's host-native browser-test server when running, or the
+# DOC: worktree's Docker Compose network otherwise. Extra arguments pass straight to Playwright.
+# DOC: A native server is tested at the URL, database, Localstack and mail sender its
+# DOC: browser-test-server.meta records, never ones rebuilt from this shell. That record must match
+# DOC: the running process (pid, port, database, checkout), or the command refuses (exit 1).
+# DOC: Wrapper options:
+# DOC:   --no-screenshots    Skip screenshot assertions (DISABLE_SCREENSHOTS=true)
+# DOC:   --with-screenshots  Run screenshot assertions (DISABLE_SCREENSHOTS=false)
+# DOC:   --trace-on-failure  Record Playwright traces of failing tests (a bare --trace does the same;
+# DOC:                       --trace <mode> and --trace=<mode> go to Playwright unchanged, for every mode
+# DOC:                       the pinned Playwright takes, retain-on-failure-and-retries included)
+# DOC:   --base-url URL      Test the server at URL instead of this worktree's own, skipping the record
+# DOC:                       check. Its database gets reset, so an exported BASE_URL is ignored on purpose.
+# DOC:   --full-report       Enable HTML, JSON, and image-diff reporters
+# DOC:   --ensure-env        Start the browser-test server if not already running
 # DOC: Optional environment variables:
-# DOC:   RECORD_VIDEO - If set (typically to 1) records video of the test run.
-# DOC:   TEST_CIVIC_ENTITY_SHORT_NAME - Overrides the default value of the short name.
-# DOC: Globals:
-# DOC:   DOCKER_NETWORK_NAME - from lib/docker.sh
+# DOC:   DISABLE_SCREENSHOTS, PLAYWRIGHT_TRACE, PLAYWRIGHT_REPORTER,
+# DOC:   PLAYWRIGHT_FULL_REPORTERS, RECORD_VIDEO, TEST_CIVIC_ENTITY_SHORT_NAME,
+# DOC:   BROWSER_TEST_MEM_LIMIT
 
-source bin/lib.sh
-docker::set_project_name_browser_tests
-bin/pull-image
-
-readonly CONTAINER_NAME="civiform-browser-test-runner"
-readonly CONTAINER_IMAGE_ID="$(docker inspect "${CONTAINER_NAME}" 2>/dev/null | jq '.[0].Image')"
-readonly LAST_IMAGE_ID="$(docker image inspect civiform-browser-test:latest | jq '.[0].Id')"
-readonly TEST_CIVIC_ENTITY_SHORT_NAME="${TEST_CIVIC_ENTITY_SHORT_NAME:-TestCity}"
-
-# Check if the current browser test image is different. If it is remove the container
-# so that it can be recreated with the newer image.
-if [[ "${CONTAINER_IMAGE_ID}" != "${LAST_IMAGE_ID}" ]]; then
-  docker rm --volumes --force "${CONTAINER_NAME}" 2>/dev/null
-fi
-
-# Check if the container is running. If it is not run the container and detach so it
-# stays running in docker.
-#
-# We map full browser-test local directory to the container so that it uses local changes.
-# Additionally we map node_modules to a separate anonymous volume so that it doesn't
-# conflict with node_modules created locally.
-if [[ -z "$(docker ps --filter "name=${CONTAINER_NAME}" --format "{{.Names}}")" ]]; then
-  docker run \
-    --detach \
-    --interactive \
-    --tty \
-    --volume "$(pwd)/browser-test:/usr/src/civiform-browser-tests" \
-    --name "${CONTAINER_NAME}" \
-    --env RECORD_VIDEO="${RECORD_VIDEO}" \
-    --env TEST_CIVIC_ENTITY_SHORT_NAME="${TEST_CIVIC_ENTITY_SHORT_NAME}" \
-    --network "${DOCKER_NETWORK_NAME}" \
-    --entrypoint bash \
-    civiform-browser-test:latest
-fi
-
-interactive_flag="$(docker::interactive_flags)"
-
-# Playwright prints color codes even without a terminal, which clutters logs. Turn
-# color off when stdout isn't a terminal (piped, redirected, CI, agents).
-color_env=()
-if [[ ! -t 1 ]]; then
-  color_env=(--env NO_COLOR=1)
-fi
-
-# Run browser tests from within the civiform-browser-test container.
-docker exec \
-  ${interactive_flag} \
-  "${color_env[@]}" \
-  --env RECORD_VIDEO="${RECORD_VIDEO}" \
-  --env TEST_CIVIC_ENTITY_SHORT_NAME="${TEST_CIVIC_ENTITY_SHORT_NAME}" \
-  "${CONTAINER_NAME}" \
-  /usr/src/civiform-browser-tests/bin/wait_for_server_start_and_run_tests.sh \
-  "$@"
+exec "$(dirname "$0")/lib/run.sh" run-browser-tests "$@"

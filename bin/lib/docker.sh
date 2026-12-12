@@ -243,6 +243,20 @@ function docker::remove_shell_container() {
 }
 
 #######################################
+# Prints this checkout's compose project base name: the directory name plus
+# a hash of the checkout's path, the name the Node commands in dev/ use
+# (projectBaseName in dev/src/lib/docker.ts), so both find the same projects
+# and two checkouts never share one.
+#######################################
+function docker::project_base_name() {
+  local root
+  root="$(cd "$(git rev-parse --show-toplevel)" && pwd -P)"
+  printf '%s-%s\n' \
+    "$(basename "${root}" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9_-')" \
+    "$(printf '%s' "${root}" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-6)"
+}
+
+#######################################
 # Set COMPOSE_PROJECT_NAME and DOCKER_NETWORK_NAME to the network name used by
 # the dev environment.
 # Globals:
@@ -250,7 +264,7 @@ function docker::remove_shell_container() {
 #   COMPOSE_PROJECT_NAME
 #######################################
 function docker::set_project_name_dev() {
-  export COMPOSE_PROJECT_NAME="$(basename $(pwd))"
+  export COMPOSE_PROJECT_NAME="$(docker::project_base_name)"
   export DOCKER_NETWORK_NAME="${COMPOSE_PROJECT_NAME}_default"
 }
 
@@ -276,7 +290,7 @@ function docker::set_project_name_env_var_docs() {
 #   COMPOSE_PROJECT_NAME
 #######################################
 function docker::set_project_name_browser_tests() {
-  export COMPOSE_PROJECT_NAME="$(basename $(pwd))-browser-test"
+  export COMPOSE_PROJECT_NAME="$(docker::project_base_name)-browser-test"
   export DOCKER_NETWORK_NAME="${COMPOSE_PROJECT_NAME}_default"
 }
 
@@ -288,7 +302,7 @@ function docker::set_project_name_browser_tests() {
 #   COMPOSE_PROJECT_NAME
 #######################################
 function docker::set_project_name_unit_tests() {
-  export COMPOSE_PROJECT_NAME="$(basename $(pwd))-test-support"
+  export COMPOSE_PROJECT_NAME="$(docker::project_base_name)-test-support"
   export DOCKER_NETWORK_NAME="${COMPOSE_PROJECT_NAME}_default"
 }
 

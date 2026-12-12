@@ -21,6 +21,10 @@ public final class DevToolsPageViewModel implements BaseViewModel {
   private final String sessionDisplayUrl;
   private final String logBlankLinesUrl;
   private final boolean isDev;
+  // Links into the Localstack this server uses, as a browser on the host reaches it.
+  private final String localstackSesUrl;
+  private final String localstackPrivateBucketUrl;
+  private final String localstackPublicBucketUrl;
   private final ImmutableList<String> durableJobOptions;
   @Builder.Default private final Optional<String> flashSuccess = Optional.empty();
   @Builder.Default private final Optional<String> flashError = Optional.empty();

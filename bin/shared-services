@@ -1,0 +1,45 @@
+#! /usr/bin/env bash
+
+# DOC: Manage shared local infrastructure across all CiviForm worktrees (Postgres, dev-oidc, mock-web-services, Localstack).
+# DOC: --prune drops only databases whose recorded owner checkout is gone (missing, not merely unreadable) and that nobody is connected to,
+# DOC: after listing them and asking [y/N] on the terminal; without a terminal it refuses (exit 2) unless --yes.
+# DOC: --stop and --destroy shut Postgres down cleanly (docker stop) and exit 1 if it won't stop.
+# DOC: --destroy and --prune exit 1 when Docker or Postgres refuses a removal or can't be asked (a failed listing
+# DOC: is a failure, never "nothing there"); --stop and --destroy also exit 1 if a shared container can't be removed.
+# DOC: Usage: bin/shared-services [--status | --start | --start-localstack | --stop | --destroy | --prune [--yes] | --help]
+#
+# All worktrees share one Postgres container (separate DB per worktree/fork),
+# one native Node dev-oidc daemon, one native Node mock-web-services daemon,
+# and (on demand) one Localstack container.
+#
+# Options:
+#   --status            Show running shared services, memory usage, and worktree DBs (default)
+#   --start             Start shared Postgres, dev-oidc, and mock-web-services
+#   --start-localstack  Also start shared Localstack (S3/SES)
+#   --stop              Stop and remove all shared services (preserves PG volume). Postgres
+#                       gets a clean shutdown (docker stop, up to 60 s) before its container
+#                       is removed; exits 1, leaving it running, if it won't stop
+#   --destroy           Stop all shared services and delete the shared Postgres volume;
+#                       exits 1 with Docker's reason if the volume can't be removed
+#   --prune             Drop databases of deleted worktree checkouts. Only databases
+#                       whose owner (recorded when a command created or used them)
+#                       no longer exists, and that have no open connections; others
+#                       are listed and kept, including one whose owner can't be
+#                       checked (no permission, say), with the reason. Lists what it would drop and asks [y/N] on
+#                       the terminal; without a terminal it refuses (exit 2) unless
+#                       --prune --yes. Exits 1 if a drop fails.
+#
+# The shared Postgres runs with Postgres's durable defaults (fsync,
+# full_page_writes, synchronous_commit on); a container still running with
+# them off is shut down cleanly and recreated (data kept). Every SQL step
+# first checks the container publishes 127.0.0.1:<CIVIFORM_SHARED_PG_PORT>.
+#
+# The native dev-oidc and mock-web-services daemons listen on 127.0.0.1 (set
+# CIVIFORM_NATIVE_BIND_ADDRESS to change that). A healthy daemon built from
+# another checkout's files, or listening on another address than this run asks
+# for, is reported as a conflict; CIVIFORM_SHARED_RESTART=1 replaces it with this
+# checkout's build on this run's address. Anything else answering on their
+# ports (no tracked daemon, no fallback container) is a conflict too.
+#   --help              Show this help
+
+exec "$(dirname "$0")/lib/run.sh" shared-services "$@"

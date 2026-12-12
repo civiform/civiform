@@ -46,9 +46,41 @@ final class GeneratedSources {
       return false;
     }
 
+    Path rootPath = root.get();
+    if (!rootPath.isAbsolute()) {
+      return resolveRelativeSourcePath(sourceFile.toUri(), base)
+          .map(path -> path.startsWith(rootPath))
+          .orElse(false);
+    }
+
     return resolveSourcePath(sourceFile.toUri(), base)
-        .map(path -> path.startsWith(root.get()))
+        .map(path -> path.startsWith(rootPath))
         .orElse(false);
+  }
+
+  /**
+   * Returns a project-relative path for matching against a relative {@code GeneratedSourceRoot}
+   * (e.g. {@code target}), keeping javac options independent of the checkout path so zinc's compile
+   * cache can be shared across git worktrees.
+   */
+  static Optional<Path> resolveRelativeSourcePath(URI uri, Optional<Path> base) {
+    String path = uri.getPath();
+    if (ZINC_SCHEME.equals(uri.getScheme())) {
+      if (!path.startsWith(ZINC_BASE_PREFIX)) {
+        return Optional.empty();
+      }
+      return Optional.of(Path.of(path.substring(ZINC_BASE_PREFIX.length())).normalize());
+    }
+
+    Path resolved = Path.of(path).normalize();
+    Path anchor = base.orElseGet(() -> Path.of("").toAbsolutePath().normalize());
+    if (resolved.isAbsolute() && resolved.startsWith(anchor)) {
+      return Optional.of(anchor.relativize(resolved));
+    }
+    if (resolved.isAbsolute() && path.startsWith("/")) {
+      return Optional.of(Path.of(path.substring(1)).normalize());
+    }
+    return Optional.of(resolved);
   }
 
   /**
@@ -68,7 +100,10 @@ final class GeneratedSources {
     return Optional.of(base.get().resolve(path.substring(ZINC_BASE_PREFIX.length())).normalize());
   }
 
-  private static Path fromFlag(String uri) {
-    return Path.of(URI.create(uri).getPath()).normalize();
+  private static Path fromFlag(String value) {
+    if (value.startsWith("file:")) {
+      return Path.of(URI.create(value).getPath()).normalize();
+    }
+    return Path.of(value).normalize();
   }
 }

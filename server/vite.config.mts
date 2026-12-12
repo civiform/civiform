@@ -39,15 +39,19 @@ const assetPaths = {
     'node_modules/swagger-ui-dist/swagger-ui-standalone-preset.js',
 }
 
+const vitePort = Number(process.env.CIVIFORM_DEV_VITE_PORT || 5173)
+
 export default defineConfig({
   // Server options are for the dev server and are for local development
   server: {
-    port: 5173,
+    port: vitePort,
     // Pages are served by Play on a different port, so asset URLs emitted
     // into JS (such as the MapLibre worker) must be absolute to reach this
     // server. Must match bundler.devServerUrl in application.dev.conf.
-    origin: 'http://localhost:5173',
-    host: '0.0.0.0', // Listen on all network interfaces for Docker
+    origin: `http://localhost:${vitePort}`,
+    // All interfaces inside Docker; bin/run-dev's native Vite sets
+    // CIVIFORM_DEV_VITE_HOST to loopback.
+    host: process.env.CIVIFORM_DEV_VITE_HOST || '0.0.0.0',
     cors: true,
     strictPort: true, // Make Vite error if the default port is in use, otherwise it will try the next port up.
     fs: {
@@ -110,8 +114,10 @@ export default defineConfig({
     copyPublicDir: false,
     // Up the warning size limit past our largest chunk
     chunkSizeWarningLimit: 1100,
-    // Generate source maps
-    sourcemap: true,
+    // Skip gzip size calculation during build to save CPU/wall time
+    reportCompressedSize: false,
+    // Generate source maps unless disabled for fast dev/test iteration
+    sourcemap: process.env.DISABLE_SOURCEMAPS !== 'true',
     rolldownOptions: {
       // Set up the main entrypoint chunks
       input: {
@@ -234,6 +240,17 @@ export default defineConfig({
 
   test: {
     environment: 'jsdom',
+    // Worker threads avoid spawning full Node child processes per file
+    // (vmThreads breaks window.location mocks). Per-file isolation stays on:
+    // some tests replace window.location/sessionStorage without restoring them.
+    // VITEST_ISOLATE=false trades that safety for speed.
+    pool: 'threads',
+    isolate: process.env.VITEST_ISOLATE !== 'false',
+    maxWorkers: process.env.VITEST_MAX_WORKERS
+      ? Number(process.env.VITEST_MAX_WORKERS)
+      : process.env.CI
+        ? undefined
+        : 2,
     include: ['app/assets/javascripts/**/*.{test,spec}.{js,ts,jsx,tsx}'],
     exclude: [...configDefaults.exclude, 'e2e/*', 'target/**'],
     coverage: {

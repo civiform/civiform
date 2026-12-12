@@ -1,0 +1,21 @@
+#! /usr/bin/env bash
+
+# DOC: Print this worktree's deterministic ports, URLs, and shared-Postgres database names.
+# DOC: Usage: bin/worktree-env [--export | --all | --prune | --help]
+#
+# Each worktree gets a unique slot in ~/.cache/civiform-worktrees/slots.tsv so
+# multiple worktrees can run dev servers, browser tests, and unit tests at the
+# same time without port or database collisions.
+#
+# Options:
+#   --export   Print shell export lines suitable for: eval "$(bin/worktree-env --export)"
+#              (values are single-quoted, so eval never runs anything in them).
+#              Variables exported for another worktree are ignored, with a warning,
+#              when a bin/ command runs in this one. CIVIFORM_WORKTREE_COMPUTED lists
+#              the ports filled in from the slot (not chosen by you), which
+#              bin/sbt-test may move off a port another container holds.
+#   --all      List all registered worktrees and their slots
+#   --prune    Remove deleted worktrees from the registry
+#   --help     Show this help
+
+exec "$(dirname "$0")/lib/run.sh" worktree-env "$@"

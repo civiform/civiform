@@ -8,6 +8,8 @@
     "moduleResolution": "bundler",
     // Allow importing JSON and other non-TS assets if needed.
     "resolveJsonModule": true,
+    "incremental": true,
+    "tsBuildInfoFile": "./node_modules/.cache/tsconfig.tsbuildinfo",
     "sourceMap": true,
     "mapRoot": "/assets/javascripts",
     "sourceRoot": "/assets/javascripts",

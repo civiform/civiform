@@ -1,0 +1,37 @@
+#! /usr/bin/env bash
+
+# DOC: Format and lint only the files changed vs origin/main, natively (no Docker).
+# DOC: Silent on success. Prints "formatted: <file>" for each file it rewrote and
+# DOC: "<file>:<line>:<col>: <message>" for each problem. Exit 0 clean, 1 problems, 2 setup error.
+# DOC: Usage: bin/check [-n] [-t] [-v] [-d <diffbase>] [file...]
+#
+# Covers the same files and tools as bin/fmt (google-java-format, prettier,
+# eslint, shfmt, yapf, sql-formatter) plus scalafmt for *.sbt/*.scala. It
+# also lints the changed lines of shell scripts. Tools are cached in
+# ~/.cache/civiform-tools (override with CIVIFORM_TOOLS_DIR); the first run
+# downloads them.
+#
+# When server/conf/env-var-docs.json changed, fix mode also regenerates
+# SettingsManifest.java natively via bin/generate-settings-manifest.
+#
+# A git failure while listing the changed files (a missing diffbase object,
+# an unreadable index) prints git's error and exits 2, never "nothing to do".
+#
+# Options:
+#   -n  check only: don't write files, report files that need formatting.
+#       mock-web-services TypeScript is judged as CI formats it: prettier,
+#       then that package's eslint --fix, on the file's contents through
+#       stdin, and it fails if the result differs from the file
+#   -t  also run the Java tests for changed files (bin/test-fast --changed).
+#       Starts an sbt server that holds ~1.7 GB; stop it with bin/sbt-native --stop
+#   -v  print each step and how long it took (stderr)
+#   -d  diffbase branch or commit (default origin/main; the merge base is used)
+#   Named files must be regular files inside the checkout: a path outside it
+#   (through "..", an absolute path or a symlinked directory) or a symlink
+#   exits 2 before any formatter runs.
+#   file...  check these files instead of the diff
+#
+# When files under dev/ changed, it also runs the dev/ unit tests and
+# type-checks dev/ with tsc, reporting problems in the same format.
+
+exec "$(dirname "$0")/lib/run.sh" check "$@"

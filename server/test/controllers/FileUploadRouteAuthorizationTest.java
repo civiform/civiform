@@ -68,7 +68,9 @@ public final class FileUploadRouteAuthorizationTest {
         new GuiceApplicationBuilder()
             .overrides(bind(MultipartUploadSinks.class).toInstance(uploadSinks))
             .build();
-    server = Helpers.testServer(app);
+    // Bind an ephemeral port (0) so parallel test forks and concurrent dev
+    // servers never collide on port 9000.
+    server = Helpers.testServer(0, app);
     server.start();
   }
 

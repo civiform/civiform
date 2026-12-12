@@ -171,7 +171,7 @@
             <li class="usa-button-group__item margin-x-0">
               <a
                 class="usa-button width-full"
-                href="http://localhost.localstack.cloud:4566/_aws/ses/"
+                th:href="${model.localstackSesUrl}"
                 target="_blank"
                 >✉️ [[#{devtools.localstack.ses}]]</a
               >
@@ -179,7 +179,7 @@
             <li class="usa-button-group__item margin-x-0">
               <a
                 class="usa-button width-full"
-                href="http://civiform-local-s3.localhost.localstack.cloud:4566/civiform-local-s3"
+                th:href="${model.localstackPrivateBucketUrl}"
                 target="_blank"
                 >📁 [[#{devtools.localstack.private}]]</a
               >
@@ -187,7 +187,7 @@
             <li class="usa-button-group__item margin-x-0">
               <a
                 class="usa-button width-full"
-                href="http://civiform-local-s3.localhost.localstack.cloud:4566/civiform-local-s3-public"
+                th:href="${model.localstackPublicBucketUrl}"
                 target="_blank"
                 >📁 [[#{devtools.localstack.public}]]</a
               >

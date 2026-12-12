@@ -7,11 +7,100 @@ import com.typesafe.sbt.gzip.Import.gzip
 import com.typesafe.sbt.digest.Import.digest
 import com.github.sbt.jacoco.JacocoPlugin.autoImport._
 
-// .jvmopts is the single source of truth for heap settings.
-// SBT reads it automatically for the build JVM and we read it here for forked and production JVMs.
+// .jvmopts holds the heap settings for development and CI. SBT reads it
+// automatically for the build JVM and we read it here for forked JVMs.
 val heapOpts = IO
   .readLines(file(".jvmopts"))
   .filter(l => l.startsWith("-Xmx") || l.startsWith("-Xms"))
+
+// Heap settings baked into the production start script by sbt dist. Kept apart
+// from .jvmopts so development can start small without changing production.
+val prodHeapOpts = Seq("-Xmx3g", "-Xms3g")
+
+// Reads a boolean from a system property, falling back to an environment
+// variable. The property wins so a flag can be passed as `sbt -Dname=true`
+// through wrappers that don't forward the environment, such as docker exec.
+def buildFlag(
+  property: String,
+  env: String,
+  default: Boolean = false
+): Boolean =
+  sys.props
+    .get(property)
+    .orElse(sys.env.get(env))
+    .map(v => v == "true" || v == "1")
+    .getOrElse(default)
+
+// Fast mode is what bin/sbt-native and bin/test-fast turn on. It trades the
+// CI defaults for a quick edit-compile-test loop on a developer machine: a
+// small forked test JVM, terse test output, and a hosts file that points the
+// docker service names at local containers. It never applies in the docker
+// images or in CI, which don't set the flag.
+val fastMode = buildFlag("civiform.fast", "CIVIFORM_FAST")
+
+// Coverage is off in fast mode because sbt-jacoco instruments every class each
+// time the test classpath is built, whether or not a report is wanted. It
+// stays on everywhere else, so bin/run-test-ci and bin/run-test-coverage get
+// their jacoco task. -Dciviform.coverage=true turns it on in fast mode too.
+val coverageEnabled =
+  buildFlag("civiform.coverage", "CIVIFORM_COVERAGE", default = !fastMode)
+
+// JVM flags for the forked test JVM in fast mode. They keep its footprint
+// small and its output quiet. CIVIFORM_TEST_HEAP overrides the heap cap.
+val fastTestJvmOpts = Seq(
+  "-Xmx" + sys.env.getOrElse("CIVIFORM_TEST_HEAP", "1g"),
+  "-Xss1m",
+  "-XX:+UseSerialGC",
+  "-XX:-UsePerfData",
+  // Mockito attaches an agent at runtime and Guice uses sun.misc.Unsafe. The
+  // JVM warns about both on every run.
+  "-XX:+EnableDynamicAgentLoading",
+  "-XX:-PrintWarnings",
+  // The docker images run in UTC. Match them whatever the host is set to.
+  "-Duser.timezone=UTC"
+) ++ (if (sys.props("java.specification.version").toInt >= 23)
+        Seq("--sun-misc-unsafe-memory-access=allow")
+      else Seq.empty)
+
+// Written by bin/test-fast. Maps db, dev-oidc and mock-web-services to
+// 127.0.0.1 so tests resolve the same names they do in docker.
+val fastTestHostsFile =
+  settingKey[File]("Hosts file for the forked test JVM in fast mode")
+
+// Written by bin/test-fast before each run. Holds key=value settings for
+// parallel test forks and shared-Postgres database names so bin/test-fast can
+// change fork count without restarting the sbt server.
+val fastTestConfigFile =
+  settingKey[File]("Runtime test fork/DB config file for fast mode")
+
+def readFastTestConfig(file: File): Map[String, String] =
+  if (!file.exists) Map.empty
+  else
+    IO.readLines(file)
+      .map(_.trim)
+      .filter(l => l.nonEmpty && !l.startsWith("#") && l.contains("="))
+      .map { line =>
+        val Array(k, v) = line.split("=", 2)
+        k.trim -> v.trim
+      }
+      .toMap
+
+def resolveRemoteCacheDir(baseDir: File): File =
+  sys.env
+    .get("CIVIFORM_COMPILE_CACHE")
+    .filter(_.nonEmpty)
+    .map(file)
+    .getOrElse {
+      if (fastMode) {
+        val xdg = sys.env
+          .get("XDG_CACHE_HOME")
+          .filter(_.nonEmpty)
+          .getOrElse(sys.props("user.home") + "/.cache")
+        file(xdg) / "civiform-sbt-cache"
+      } else {
+        baseDir / ".." / "build-cache"
+      }
+    }
 
 val errorProneVersion = "2.53.0"
 
@@ -33,8 +122,14 @@ val errorProneJvmFlags = Seq(
 // Custom errorprone checks for the server. Each check is a BugChecker listed
 // in META-INF/services. See errorprone-checks/README.md.
 lazy val errorproneChecks = (project in file("errorprone-checks"))
+  .configure(p => if (coverageEnabled) p else p.disablePlugins(JacocoPlugin))
   .settings(
     name := "civiform-errorprone-checks",
+    // Build into the root project's target directory. The docker images keep
+    // server/target in a volume, so this stops a container from writing
+    // root-owned class files into the checkout, where they would also clash
+    // with an sbt running on the host.
+    target := (LocalRootProject / baseDirectory).value / "target" / "errorprone-checks",
     autoScalaLibrary := false,
     crossPaths := false,
     libraryDependencies ++= Seq(
@@ -61,6 +156,7 @@ lazy val errorproneChecks = (project in file("errorprone-checks"))
 
 lazy val root = (project in file("."))
   .enablePlugins(PlayJava, PlayEbean, SbtWeb)
+  .configure(p => if (coverageEnabled) p else p.disablePlugins(JacocoPlugin))
   // Builds the custom checks first and puts them on the compile classpath,
   // which errorProneCompilerOptions passes as the annotation processor path.
   // "provided" keeps them out of the runtime classpath and out of sbt dist.
@@ -244,12 +340,29 @@ lazy val root = (project in file("."))
     // classpath as the processor path. Scoping them to the compile task keeps
     // Test from inheriting Compile's options.
     Compile / compile / javacOptions ++= errorProneCompilerOptions(
-      customCheckOptions = customCheckOptions(target.value, baseDirectory.value),
-      processorPath = (Compile / dependencyClasspath).value.files
+      customCheckOptions = customCheckOptions(),
+      processorPath = (Compile / dependencyClasspath).value.files,
+      baseDirectory = baseDirectory.value
     ),
     Test / compile / javacOptions := (Test / javacOptions).value ++ errorProneCompilerOptions(
-      customCheckOptions = customCheckOptions(target.value, baseDirectory.value),
+      customCheckOptions = customCheckOptions(),
+      // sbt-jacoco adds its agent to this classpath when coverage is on.
+      // Leave it out so that turning coverage on doesn't change the compiler
+      // options, which would recompile every test.
       processorPath = (Test / dependencyClasspath).value.files
+        .filterNot(_.getName.startsWith("org.jacoco")),
+      baseDirectory = baseDirectory.value
+    ),
+
+    // Keeps every second compile from recompiling everything, see
+    // restampProducts.
+    Compile / manipulateBytecode := restampProducts(
+      (Compile / manipulateBytecode).value,
+      fileConverter.value
+    ),
+    Test / manipulateBytecode := restampProducts(
+      (Test / manipulateBytecode).value,
+      fileConverter.value
     ),
 
     // Documented at https://github.com/sbt/zinc/blob/c18637c1b30f8ab7d1f702bb98301689ec75854b/internal/compiler-interface/src/main/contraband/incremental.contra
@@ -280,11 +393,110 @@ lazy val root = (project in file("."))
     // Test / fork := false,
 
     Test / testOptions := Seq(
-      Tests.Argument(TestFrameworks.JUnit, "-a", "-v", "-q")
+      Tests.Argument(TestFrameworks.JUnit, junitArguments: _*)
     ),
 
     javaOptions ++= heapOpts,
-    Universal / javaOptions ++= heapOpts.map("-J" + _),
+    // testOnly on the root project would also report "No tests to run" for
+    // errorproneChecks. Fast mode names the classes to run, so skip that.
+    testOnly / aggregate := !fastMode,
+    // Fast mode replaces the heap settings above for the forked test JVM.
+    Test / javaOptions := {
+      val options = (Test / javaOptions).value
+
+      if (fastMode)
+        options.filterNot(o =>
+          o.startsWith("-Xmx") || o.startsWith("-Xms")
+        ) ++ fastTestJvmOpts
+      else options
+    },
+    // Under project/target, where sbt clean leaves it alone.
+    fastTestHostsFile := baseDirectory.value / "project" / "target" / "fast" / "hosts",
+    fastTestConfigFile := baseDirectory.value / "project" / "target" / "fast" / "test-config",
+    Test / javaOptions ++= {
+      val hosts = fastTestHostsFile.value
+
+      if (fastMode && hosts.exists)
+        Seq(s"-Djdk.net.hosts.file=${hosts.getAbsolutePath}")
+      else Seq.empty
+    },
+    // In fast mode, support running N forked test JVMs in parallel, each
+    // targeting its own database in the shared Postgres instance.
+    Test / parallelExecution := fastMode,
+    Global / concurrentRestrictions := {
+      if (fastMode) {
+        val maxForks = sys.env
+          .get("CIVIFORM_MAX_TEST_FORKS")
+          .flatMap(v => scala.util.Try(v.toInt).toOption)
+          .getOrElse(8)
+        val procs =
+          math.max(java.lang.Runtime.getRuntime.availableProcessors, maxForks)
+        Seq(Tags.limit(Tags.Test, maxForks), Tags.limitAll(procs))
+      } else {
+        (Global / concurrentRestrictions).value
+      }
+    },
+    Test / testGrouping := {
+      val existing = (Test / testGrouping).value
+      val baseJavaOptsAll = (Test / javaOptions).value
+      val baseForkOpts = (Test / forkOptions).value
+      val allTests = (Test / definedTests).value.sortBy(_.name)
+      val hosts = fastTestHostsFile.value
+      val cfgFile = fastTestConfigFile.value
+      if (!fastMode) {
+        existing
+      } else {
+        val cfg = readFastTestConfig(cfgFile)
+        val requestedForks = cfg
+          .get("forks")
+          .flatMap(v => scala.util.Try(v.toInt).toOption)
+          .getOrElse(1)
+          .max(1)
+        val pgHost = cfg.getOrElse("pg_host", "db")
+        val pgPort = cfg.getOrElse("pg_port", "5432")
+        val dbPrefix = cfg.getOrElse("db_prefix", "unittests")
+        val testHeap = cfg.get("test_heap").filter(_.nonEmpty).getOrElse {
+          sys.env.getOrElse(
+            "CIVIFORM_TEST_HEAP",
+            if (requestedForks > 1) "768m" else "1g"
+          )
+        }
+        val baseJavaOpts = baseJavaOptsAll
+          .filterNot(o =>
+            o.startsWith("-Xmx") || o.startsWith("-Xms") ||
+              o.startsWith("-Ddb.default.url=") || o
+                .startsWith("-Djdk.net.hosts.file=")
+          ) ++ Seq(s"-Xmx$testHeap") ++
+          (if (hosts.exists)
+             Seq(s"-Djdk.net.hosts.file=${hosts.getAbsolutePath}")
+           else Seq.empty)
+
+        val numGroups = math.min(requestedForks, math.max(1, allTests.size))
+        val buckets = Array.fill(numGroups)(
+          scala.collection.mutable.ArrayBuffer.empty[TestDefinition]
+        )
+        allTests.zipWithIndex.foreach { case (t, idx) =>
+          buckets(idx % numGroups) += t
+        }
+
+        buckets.zipWithIndex.collect {
+          case (tests, idx) if tests.nonEmpty =>
+            val dbName =
+              if (dbPrefix == "unittests" && numGroups == 1) "unittests"
+              else s"${dbPrefix}_$idx"
+            val jdbcUrl = s"jdbc:postgresql://$pgHost:$pgPort/$dbName"
+            val opts = baseForkOpts
+              .withRunJVMOptions(
+                baseJavaOpts.toVector :+ s"-Ddb.default.url=$jdbcUrl"
+              )
+              .withEnvVars(
+                baseForkOpts.envVars + ("TEST_DB_JDBC_STRING" -> jdbcUrl)
+              )
+            Tests.Group(s"fork-$idx", tests.toSeq, Tests.SubProcess(opts))
+        }.toSeq
+      }
+    },
+    Universal / javaOptions ++= prodHeapOpts.map("-J" + _),
 
     // Enable Java Assertions in Unit Tests
     Test / javaOptions += "-enableassertions",
@@ -323,27 +535,74 @@ lazy val root = (project in file("."))
     // any changes, plus the dynamically generated code (autovalue and routes).
     publish / skip := true,
     Global / pushRemoteCacheTo := Some(
-      MavenCache("local-cache", file(baseDirectory.value + "/../build-cache"))
+      MavenCache("local-cache", resolveRemoteCacheDir(baseDirectory.value))
     ),
+    Compile / remoteCacheId := {
+      val baseId = (Compile / remoteCacheId).value
+      val ep =
+        if (sys.env.getOrElse("DISABLE_ERRORPRONE", "false") == "true") "noep"
+        else "ep"
+      s"$baseId-$ep"
+    },
+    Test / remoteCacheId := {
+      val baseId = (Test / remoteCacheId).value
+      val ep =
+        if (sys.env.getOrElse("DISABLE_ERRORPRONE", "false") == "true") "noep"
+        else "ep"
+      s"$baseId-$ep"
+    },
     Compile / pushRemoteCacheConfiguration := (Compile / pushRemoteCacheConfiguration).value
       .withOverwrite(true),
     Test / pushRemoteCacheConfiguration := (Test / pushRemoteCacheConfiguration).value
       .withOverwrite(true),
 
-    // Load the "remote" cache on startup.
+    // Load the "remote" cache on startup, but only into an empty target
+    // directory. In Docker this hydrates from ../build-cache; on the host in
+    // fast mode it hydrates from the shared worktree compile cache
+    // (~/.cache/civiform-sbt-cache) so fresh worktrees skip cold compilation.
     Global / onLoad := {
       val previous = (Global / onLoad).value
+      val cacheDir = resolveRemoteCacheDir(baseDirectory.value)
+      val hasBuildCache =
+        cacheDir.exists && Option(cacheDir.list).exists(_.nonEmpty)
+      val hasCompiled =
+        Option((crossTarget.value / "zinc").list).exists(_.nonEmpty)
+
       // compose the new transition on top of the existing one
       // in case your plugins are using this hook.
-      startupTransition compose previous
+      if (hasBuildCache && !hasCompiled) startupTransition compose previous
+      else previous
+    },
+
+    // Without coverage the jacoco task doesn't exist. Say how to get it
+    // rather than failing with "Not a valid command".
+    commands ++= {
+      if (coverageEnabled) {
+        Seq.empty
+      } else {
+        Seq(Command.command("jacoco") { state =>
+          state.log.error("Coverage is off. Run sbt -Dciviform.coverage=true jacoco, or bin/run-test-coverage.")
+          state.fail
+        })
+      }
     }
   )
-//jacoco report setting
-jacocoReportSettings := JacocoReportSettings()
-  .withFormats(JacocoReportFormats.HTML, JacocoReportFormats.XML)
-
-jacocoExcludes := Seq("views*", "*Routes*", "services/settings/SettingsManifest")
-jacocoDirectory := baseDirectory.value / "code-coverage"
+// jacoco report settings. Only set when the plugin is enabled, otherwise sbt
+// warns about unused keys on every load.
+if (coverageEnabled) {
+  Seq(
+    jacocoReportSettings := JacocoReportSettings()
+      .withFormats(JacocoReportFormats.HTML, JacocoReportFormats.XML),
+    jacocoExcludes := Seq(
+      "views*",
+      "*Routes*",
+      "services/settings/SettingsManifest"
+    ),
+    jacocoDirectory := baseDirectory.value / "code-coverage"
+  )
+} else {
+  Seq.empty
+}
 
 // Include Thymeleaf HTML files when running 'sbt dist' when building the prod image.
 // We need these in order for Thymeleaf to be able to use them for templating.
@@ -422,6 +681,17 @@ PlayKeys.playMonitoredFiles := {
 
 // Reload when the build.sbt file changes.
 Global / onChangedBuildSource := ReloadOnSourceChanges
+
+// bin/sbt-native leaves an sbt server running between commands. Stop it once
+// it has been idle for a while so it doesn't hold memory nobody is using.
+Global / serverIdleTimeout := {
+  if (fastMode) {
+    val minutes = sys.env.getOrElse("CIVIFORM_SBT_IDLE_MINUTES", "30").toLong
+    Some(scala.concurrent.duration.FiniteDuration(minutes, "minutes"))
+  } else {
+    (Global / serverIdleTimeout).value
+  }
+}
 // uncomment to show debug logging.
 //logLevel := Level.Debug
 //Compile / compile / logLevel := Level.Debug
@@ -436,6 +706,49 @@ addCommandAlias(
   ";eval System.setProperty(\"config.file\", \"conf/application.dev-browser-tests.conf\");run"
 )
 
+// Arguments for junit-interface. -a shows stack traces for assertion failures
+// and -q hides the output of passing tests. CI and docker add -v to log every
+// test as it starts and finishes. Fast mode drops that and the color codes so
+// the output is a list of failures followed by a one line summary.
+def junitArguments: Seq[String] =
+  if (fastMode) Seq("-a", "-q", "-n", "--summary=2")
+  else Seq("-a", "-v", "-q")
+
+// Restores the class file stamps that go missing from the compile analysis.
+//
+// zinc stamps each class file with a hash and recompiles the sources of any
+// class whose stamp no longer matches. After an incremental compile in an sbt
+// that loaded the analysis from disk, only the classes that were just compiled
+// still have a stamp. The rest are recorded as absent, which is what
+// sbt-play-ebean's restamping produces when it can't resolve a path. The next
+// compile then finds that nearly every class file "changed" and recompiles the
+// whole project. With one sbt per command that is every second compile.
+//
+// Class files that already have a different kind of stamp are left alone.
+def restampProducts(
+  result: xsbti.compile.CompileResult,
+  converter: xsbti.FileConverter
+): xsbti.compile.CompileResult = {
+  import sbt.internal.inc.{Analysis, Stamper}
+
+  val analysis = result.analysis.asInstanceOf[Analysis]
+
+  val stamps = analysis.relations.allProducts.foldLeft(analysis.stamps) {
+    (stamps, product) =>
+      val path = converter.toPath(product)
+
+      val isAbsent = stamps.product(product).writeStamp == "absent"
+
+      if (isAbsent && java.nio.file.Files.exists(path)) {
+        stamps.markProduct(product, Stamper.forFarmHashP(path))
+      } else {
+        stamps
+      }
+  }
+
+  result.withAnalysis(analysis.copy(stamps = stamps))
+}
+
 // scalaVersion is formatted as x.y.z, but we only want x.y in our path. This function
 // removes the .z component and returns the path to the generated source file directory.
 def generateSourcePath(scalaVersion: String): String = {
@@ -444,31 +757,38 @@ def generateSourcePath(scalaVersion: String): String = {
 }
 
 // Flags for the custom checks in errorproneChecks. The checks run at their
-// @BugPattern severity, so they aren't listed here. GeneratedSourceRoot makes
-// the checks skip sources sbt generates under target/, such as Play routes.
-// ProjectBase resolves the ${BASE} placeholder in the virtual file URIs zinc
-// passes to javac. Both are URIs, so a path with spaces can't split the
-// -Xplugin argument.
-def customCheckOptions(target: File, baseDirectory: File): String =
-  Seq(
-    s"-XepOpt:CiviForm:GeneratedSourceRoot=${target.toURI}",
-    s"-XepOpt:CiviForm:ProjectBase=${baseDirectory.toURI}"
-  ).mkString(" ")
+// @BugPattern severity, so they aren't listed here. Passing a relative
+// GeneratedSourceRoot ("target") keeps javacOptions identical across git
+// worktrees so zinc's compile cache can be shared without invalidation.
+def customCheckOptions(): String =
+  "-XepOpt:CiviForm:GeneratedSourceRoot=target"
 
 // javac options that run errorprone. Errorprone loads plugin checks such as
 // errorproneChecks only from the annotation processor path. Setting
 // -processorpath stops javac from looking for processors on the classpath, so
 // pass the classpath here to keep AutoValue and Lombok working.
 //
+// Relativize entries inside baseDirectory so javacOptions contains no
+// worktree-specific absolute paths (allowing shared compile cache hits across
+// worktrees).
+//
 // Disable errorprone checking if the DISABLE_ERRORPRONE environment variable
 // is set to true.
 def errorProneCompilerOptions(
   customCheckOptions: String,
-  processorPath: Seq[File]
+  processorPath: Seq[File],
+  baseDirectory: File
 ): Seq[String] = {
   if (sys.env.getOrElse("DISABLE_ERRORPRONE", "false") == "true") {
     Seq.empty
   } else {
+    val portableProcessorPath = processorPath
+      .map(f =>
+        f.relativeTo(baseDirectory)
+          .map(_.getPath)
+          .getOrElse(f.getAbsolutePath)
+      )
+      .mkString(java.io.File.pathSeparator)
     Seq(
       // Turn off the AutoValueSubclassLeaked error since the generated
       // code contains it - we can't control that.
@@ -476,7 +796,7 @@ def errorProneCompilerOptions(
       "--should-stop=ifError=FLOW",
       "-Werror",
       "-processorpath",
-      processorPath.mkString(java.io.File.pathSeparator)
+      portableProcessorPath
     )
   }
 }

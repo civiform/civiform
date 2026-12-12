@@ -5,7 +5,8 @@ import scala.sys.process.Process
 
 /** Bundles js/css assets (not used in prod builds). When running locally in dev
   * mode will watch for file changes and automatically rebuild. When running in
-  * CI will only run and build once.
+  * CI will only run and build once. Set SKIP_ASSET_WATCH=true to skip the
+  * watcher in dev mode.
   */
 object BundledAssetBuilder {
   def apply(base: File): PlayRunHook = {
@@ -21,12 +22,26 @@ object BundledAssetBuilder {
           case _             => false
         }
 
+        // The watcher is a node process that stays resident for the whole
+        // run. SKIP_ASSET_WATCH=true drops it for work that doesn't touch
+        // ts/scss: the bundles are built once if they're missing and
+        // otherwise left as they are.
+        val skipWatch =
+          sys.env.get("SKIP_ASSET_WATCH").exists(_.toLowerCase == "true")
+        val hasBundles =
+          Option(new File(base, "app/assets/dist").list()).exists(_.nonEmpty)
+
+        if (isWatch && skipWatch && hasBundles) {
+          println("SKIP_ASSET_WATCH=true and app/assets/dist exists - not building assets")
+          return
+        }
+
         val buildCommand =
-          if (isWatch) "npm run build:watch" else "npm run build"
+          if (isWatch && !skipWatch) "npm run build:watch" else "npm run build"
 
         println(s"CI=${ci.getOrElse("not set")} - Running: $buildCommand")
 
-        if (isWatch) {
+        if (isWatch && !skipWatch) {
           // Start watch process in background
           watchProcess = Some(Process(buildCommand, base).run())
           println("BundledAssetBuilder watch process started")

@@ -1,100 +1,13 @@
 #! /usr/bin/env bash
 
-# DOC: Run the app locally using Docker. Useful for manual testing.
-# DOC: When providing the --prod flag, it uses the production image instead
-# DOC: of the dev image. This is useful for testing bugs that only show
-# DOC: up in staging/prod. Note that in this mode, it will *not* recompile
-# DOC: the app when you make code changes. It will use the version of the code
-# DOC: compiled when the prod image was built. Also, because we only build
-# DOC: prod for linux/amd64, this will run in emulation on M1 Macs.
+# DOC: Run the CiviForm dev server locally. Defaults to host-native Play + Vite on this worktree's port block against shared Postgres/OIDC/mock services on Linux; falls back to Docker with --docker, --prod, --keycloak, --azure, on macOS, or when java on the PATH or sbt's JDK (JAVA_HOME if set, with javac) is older than the dev image's JDK.
+# DOC: The native server and Vite listen on 127.0.0.1 only (CIVIFORM_NATIVE_BIND_ADDRESS overrides). A running native
+# DOC: server is rebuilt and restarted, with its Vite, when its sources, config, build, bundler setting or listen
+# DOC: address changed, and the command fails if something else (say this worktree's Docker stack) already serves
+# DOC: the port. It uses its own S3 buckets in the shared Localstack (civiform-local-s3-<worktree id>-dev[-public]).
+# DOC: A reused server is ready only once what this run asks for is too: Localstack (after a --no-emulator start),
+# DOC: the shared daemons' builds, and a live Vite (started again if it died). Readiness means the launched JVM
+# DOC: itself listens on the port. npm ci, the asset build and packaging run under a per-checkout lock shared with
+# DOC: bin/run-browser-test-env, and built assets are swapped into server/app/assets/dist whole.
 
-source bin/lib.sh
-docker::set_project_name_dev
-truth::declare_var_false runprod
-truth::declare_var_false is_keycloak
-
-# Default to using Localstack emulator.
-emulators::set_localstack_emulator_vars
-
-#######################################
-# Process the script's commandline args.
-# Globals:
-#   already_set_cloud_provider
-#   cloud_provider
-#   emulator
-#   server_url
-#   STORAGE_SERVICE_NAME
-# Arguments:
-#   1: "$@" - full args array for the script
-#######################################
-function set_args() {
-  while [ "${1:-}" != "" ]; do
-    case "$1" in
-      "--azure")
-        emulators::ensure_only_one_cloud_provider_flag azure
-        emulators::set_azurite_emulator_vars
-        ;;
-
-      "--aws")
-        emulators::ensure_only_one_cloud_provider_flag aws
-        # Already defaulted to AWS.
-        ;;
-      "--prod")
-        truth::enable runprod
-        ;;
-      "--keycloak")
-        truth::enable is_keycloak
-        ;;
-    esac
-
-    shift
-  done
-}
-
-set_args "$@"
-
-bin/pull-image
-
-# Start containers w/ specified emulator.
-if truth::is_enabled runprod; then
-  docker::compose_dev_with_prod --profile "${cloud_provider}" up -d "${emulator}"
-else
-  docker::compose_dev --profile "${cloud_provider}" up -d "${emulator}"
-fi
-
-# Wait until the emulator is running.
-"bin/${emulator}/wait"
-
-# Start the civiform container and dependencies.
-if truth::is_enabled runprod; then
-  docker::compose_dev_with_prod up --wait -d
-elif truth::is_enabled is_keycloak; then
-  docker::compose_dev_keycloak up --wait -d
-else
-  docker::compose_dev up --wait -d
-fi
-
-# Start a warmup request loop so that when the subsequent server startup is ready, we trigger lazy
-# loading its edit-refresh resources so save developer time.
-for i in {1..60}; do
-  sleep 5
-  if curl --output /dev/null --silent --fail http://localhost:9000; then
-    break
-  fi
-done &
-
-echo "Civiform starting locally at http://localhost:9000"
-
-if truth::is_enabled runprod; then
-  docker::tail_prod_civiform_log
-  # This doesn't really do anything, since we have to Ctrl+C out of
-  # tailing the log. But one of these days we should fix this up
-  # to trap the Ctrl+C and stop the containers.
-  docker::compose_dev_with_prod stop civiform
-elif truth::is_enabled is_keycloak; then
-  docker::dev_and_test_server_sbt_command "8457" runDevServer
-  docker::compose_dev_keycloak stop civiform
-else
-  docker::dev_and_test_server_sbt_command "8457" runDevServer
-  docker::compose_dev stop civiform
-fi
+exec "$(dirname "$0")/lib/run.sh" run-dev "$@"
