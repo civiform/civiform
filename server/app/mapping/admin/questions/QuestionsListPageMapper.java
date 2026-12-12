@@ -105,6 +105,7 @@ public final class QuestionsListPageMapper {
         .toasts(toasts)
         .filterValue(filter.orElse(""))
         .createQuestionOptions(buildCreateQuestionOptions(enumeratorImprovementsEnabled))
+        .exportCsvUrl(routes.AdminQuestionController.exportCsv().url())
         .sortOptions(buildSortOptions())
         .universalRows(universalRows)
         .otherRows(otherRows)

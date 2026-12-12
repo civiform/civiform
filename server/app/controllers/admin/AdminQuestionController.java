@@ -37,6 +37,7 @@ import services.ErrorAnd;
 import services.LocalizedStrings;
 import services.TranslationLocales;
 import services.cloud.PublicStorageClient;
+import services.export.QuestionBankCsvExporter;
 import services.question.QuestionOption;
 import services.question.QuestionService;
 import services.question.QuestionSetting;
@@ -69,6 +70,7 @@ public final class AdminQuestionController extends CiviFormController {
   private final FormFactory formFactory;
   private final ClassLoaderExecutionContext classLoaderExecutionContext;
   private final SettingsManifest settingsManifest;
+  private final QuestionBankCsvExporter questionBankCsvExporter;
 
   private final PartialView<MapQuestionSettingsFiltersPartialViewModel>
       mapQuestionSettingsFiltersPartialView;
@@ -95,6 +97,7 @@ public final class AdminQuestionController extends CiviFormController {
       ClassLoaderExecutionContext classLoaderExecutionContext,
       QuestionFormPageView questionFormPageView,
       QuestionsListPageView questionsListPageView,
+      QuestionBankCsvExporter questionBankCsvExporter,
       TranslationLocales translationLocales,
       DateConverter dateConverter,
       PublicStorageClient publicStorageClient) {
@@ -108,6 +111,7 @@ public final class AdminQuestionController extends CiviFormController {
     this.geoJsonDataRepository = checkNotNull(geoJsonDataRepository);
     this.questionFormPageView = checkNotNull(questionFormPageView);
     this.questionsListPageView = checkNotNull(questionsListPageView);
+    this.questionBankCsvExporter = checkNotNull(questionBankCsvExporter);
     this.translationLocales = checkNotNull(translationLocales);
     this.dateConverter = checkNotNull(dateConverter);
     this.publicStorageClient = checkNotNull(publicStorageClient);
@@ -138,6 +142,20 @@ public final class AdminQuestionController extends CiviFormController {
                           settingsManifest.getImagesInQuestionFeatureEnabled(request));
               return ok(questionsListPageView.render(request, model)).as(Http.MimeTypes.HTML);
             },
+            classLoaderExecutionContext.current());
+  }
+
+  /** Downloads every question in the question bank as a CSV file. */
+  @Secure(authorizers = Authorizers.Labels.CIVIFORM_ADMIN)
+  public CompletionStage<Result> exportCsv(Request request) {
+    return service
+        .getReadOnlyQuestionService()
+        .thenApplyAsync(
+            readOnlyService ->
+                ok(questionBankCsvExporter.export(readOnlyService.getActiveAndDraftQuestions()))
+                    .as("text/csv; charset=utf-8")
+                    .withHeader(
+                        "Content-Disposition", "attachment; filename=\"question-bank-export.csv\""),
             classLoaderExecutionContext.current());
   }
 

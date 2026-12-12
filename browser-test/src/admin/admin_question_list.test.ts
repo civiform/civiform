@@ -1,3 +1,4 @@
+import {readFileSync} from 'fs'
 import {test, expect} from '../support/civiform_fixtures'
 import {
   AdminPrograms,
@@ -90,6 +91,22 @@ test.describe('Admin question list', () => {
       'question list test question one new version\n',
       'question list test question two\n',
     ])
+
+    await test.step('Export all questions to CSV', async () => {
+      await adminQuestions.gotoAdminQuestionsPage()
+      const downloadPromise = page.waitForEvent('download')
+      await page
+        .getByRole('link', {name: 'Export all questions to CSV'})
+        .click()
+      const download = await downloadPromise
+
+      expect(download.suggestedFilename()).toBe('question-bank-export.csv')
+      const csv = readFileSync(await download.path(), 'utf8')
+      expect(csv).toContain('Admin name,Question text')
+      expect(csv).toContain('question list test question three')
+      expect(csv).toContain('question list test question one new version')
+      expect(csv).toContain('question list test question two')
+    })
   })
 
   test('rendering markdown works', async ({page, adminQuestions}) => {
