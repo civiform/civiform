@@ -1,0 +1,49 @@
+#! /usr/bin/env bash
+
+# DOC: Run sbt commands on the host, without Docker, through a persistent sbt server.
+#
+# The first call starts an sbt server for this checkout in the background
+# (about 10 seconds). Later calls connect to it with sbt's thin client, so each
+# one costs about a second plus the work it asks for. The server stops itself
+# after 30 idle minutes. Concurrent callers in one checkout wait for each
+# other's start or stop instead of killing a server that is still starting.
+# A server bin/run-dev or bin/run-browser-test-env started only for its build
+# stops once the last of them finishes; using it directly (here or through
+# bin/test-fast) keeps it running.
+#
+# Needs sbt and a JDK on the PATH. Tests that use the database also need the
+# shared Postgres that bin/test-fast starts, so use that to run tests. To run
+# sbt in Docker instead, use bin/sbt-test.
+#
+# Usage:
+#   bin/sbt-native compile                 Compile app sources.
+#   bin/sbt-native Test/compile            Compile app and test sources.
+#   bin/sbt-native "testOnly a.b.FooTest"  One sbt command per argument.
+#   bin/sbt-native --push-cache            Compile and push to shared worktree cache.
+#   bin/sbt-native --status                Print whether the server is running.
+#   bin/sbt-native --stop                  Stop the server and free its memory. While
+#                                          bin/run-dev or bin/run-browser-test-env
+#                                          builds with it, the last of them stops it
+#                                          when done instead.
+#   bin/sbt-native --restart               Restart it, e.g. after changing the
+#                                          environment variables below. Exits 1
+#                                          while a launcher builds with it.
+#   bin/sbt-native --help                  Print this text.
+#
+# The exit code is sbt's: 0 when every command succeeded. Output has no colors
+# and no progress display.
+#
+# The server runs the build in fast mode (see fastMode in server/build.sbt).
+# Environment variables, read when the server starts:
+#   CIVIFORM_SBT_HEAP          Max heap of the sbt server. Default 1g.
+#   CIVIFORM_TEST_HEAP         Max heap of the forked test JVM. Default 1g (768m when forks > 1).
+#   CIVIFORM_SBT_IDLE_MINUTES  Idle minutes before the server stops. Default 30.
+#   CIVIFORM_COMPILE_CACHE     Shared compile cache dir. Default ~/.cache/civiform-sbt-cache.
+#   DISABLE_ERRORPRONE         Set to true to compile without errorprone.
+#                              Switching it recompiles everything.
+#
+# Don't run this while a Docker sbt (bin/sbt, bin/sbt-test, bin/run-dev) is
+# compiling the same checkout if you can avoid it. They build into separate
+# target directories, but each one is a JVM with its own compiler.
+
+exec "$(dirname "$0")/lib/run.sh" sbt-native "$@"

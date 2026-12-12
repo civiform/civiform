@@ -1,19 +1,12 @@
 #! /usr/bin/env bash
 
-# DOC: Stop and delete the running dev environment.
-# Alias of 'docker compose down' using default, shell, and emulator profiles.
+# DOC: Stop and delete this worktree's running dev environment (native or Docker).
+# DOC: Pass --keep-volumes to preserve sbt/npm/db volumes across container recreation.
+# DOC: Without it, also drops this worktree's native dev database (cf_<worktree id>_dev in the shared
+# DOC: Postgres), unless it's in use or CIVIFORM_DEV_DB_NAME names another one. With the shared Postgres
+# DOC: stopped (its volume kept) it says the database was kept and exits 1; start it and rerun.
+# DOC: Also removes the volumes of a dev project with no containers left. Exits 1 if compose down fails.
+# DOC: Downs only Docker projects that are this checkout's: never one with a container created from another
+# DOC: directory, and one under an older name (<dir>, <dir>-s<slot>) only when its containers show it is ours.
 
-source bin/lib.sh
-docker::set_project_name_dev
-set +e # errors are OK
-
-echo "Stopping & deleting local civiform emulators"
-docker::compose_dev --profile emulator down -v
-echo "Stopping & deleting local civiform shell"
-docker::compose_dev --profile shell down -v
-echo "Stopping & deleting local civiform container"
-docker::compose_dev down --remove-orphans -v
-
-docker network rm "${DOCKER_NETWORK_NAME}" 2>/dev/null
-
-echo "Run 'docker volume prune' to delete all local state (db, sbt, npm)"
+exec "$(dirname "$0")/lib/run.sh" remove-dev "$@"

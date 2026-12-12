@@ -6,6 +6,7 @@ import {
   waitForAnyModalLocator,
   waitForPageJsLoad,
 } from './wait'
+import {MOCK_WEB_SERVICES_URL} from './config'
 
 type QuestionOption = {
   adminName: string
@@ -846,7 +847,7 @@ export class AdminQuestions {
     enumeratorName = AdminQuestions.DOES_NOT_REPEAT_OPTION,
     exportOption = AdminQuestions.NO_EXPORT_OPTION,
     universal = false,
-    geoJsonEndpoint = 'http://mock-web-services:8000/geojson/data',
+    geoJsonEndpoint = `${MOCK_WEB_SERVICES_URL}/geojson/data`,
     maxLocationSelections = '1',
     locationNameKey = 'name',
     locationAddressKey = 'address',

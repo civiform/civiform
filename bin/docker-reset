@@ -5,7 +5,7 @@
 source bin/lib.sh
 
 # Get the root folder name of the git repository
-PROJECT="$(basename $(git rev-parse --show-toplevel))"
+PROJECT="$(docker::project_base_name)"
 
 read -p "Are you sure you want to destroy ALL "${PROJECT}" containers, volumes, and networks? [y/n] " -r
 if ! [[ "${REPLY}" =~ ^[Yy]$ ]]; then

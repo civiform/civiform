@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CIVIFORM_QUIET": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(bin/check)",
+      "Bash(bin/check:*)",
+      "Bash(bin/test-fast:*)",
+      "Bash(bin/sbt-native --status)",
+      "Bash(bin/sbt-native --stop)",
+      "Bash(bin/sbt-native --push-cache)",
+      "Bash(bin/sbt-native compile)",
+      "Bash(bin/sbt-native Test/compile)",
+      "Bash(bin/worktree-env)",
+      "Bash(bin/worktree-env:*)",
+      "Bash(bin/shared-services)",
+      "Bash(bin/shared-services --status)",
+      "Bash(bin/shared-services --start)",
+      "Bash(bin/shared-services --start-localstack)",
+      "Bash(bin/shared-services --stop)",
+      "Bash(bin/run-ts-tests:*)",
+      "Bash(bin/run-browser-test-env:*)",
+      "Bash(bin/remove-browser-test-env)",
+      "Bash(bin/run-dev:*)",
+      "Bash(bin/stop-dev)",
+      "Bash(git status:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git merge-base:*)",
+      "Bash(docker ps:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker stats --no-stream:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(bin/run-browser-tests:*)",
+      "Bash(bin/docker-reset:*)",
+      "Bash(bin/shared-services --destroy)",
+      "Bash(bin/shared-services --prune)",
+      "Bash(bin/shared-services --prune:*)",
+      "Bash(bin/remove-dev:*)",
+      "Bash(bin/create-release:*)",
+      "Bash(bin/build-and-push-image-for-testing:*)",
+      "Bash(bin/dev-restore-db:*)"
+    ]
+  }
+}

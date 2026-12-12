@@ -9,17 +9,20 @@ services:
 
   localstack:
     ports:
-      - 6645:4566
+      - ${CIVIFORM_BROWSER_TEST_LOCALSTACK_PORT:-6645}:4566
 
   azurite:
     ports:
-      - 10000:10000
+      - ${CIVIFORM_BROWSER_TEST_AZURITE_PORT:-10000}:10000
 
   civiform:
     image: civiform-dev
     restart: always
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
-      - 9999:9000
+      - ${CIVIFORM_BROWSER_TEST_HTTP_PORT:-9999}:9000
     environment:
       - CIVIFORM_APPLICANT_IDP=idcs
       - IDCS_CLIENT_ID=idcs-fake-oidc-client

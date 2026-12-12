@@ -24,6 +24,9 @@ RUN apt-get update -y && \
     apt-get autoclean
 
 ENV PROJECT_DIR=/usr/src/civiform-browser-tests
+ENV npm_config_audit=false
+ENV npm_config_fund=false
+ENV PLAYWRIGHT_SKIP_BROWSER_GC=1
 
 WORKDIR $PROJECT_DIR
 
@@ -34,7 +37,8 @@ WORKDIR $PROJECT_DIR
 COPY package.json package-lock.json ${PROJECT_DIR}/
 
 # Install npm dependencies and Playwright browsers (without --with-deps)
-RUN npm ci && \
+RUN npm ci --no-audit --no-fund --quiet && \
+    cat package.json package-lock.json | sha256sum | cut -d ' ' -f 1 > node_modules/.package-files.sha256 && \
     npx playwright install chromium
 
 COPY . ${PROJECT_DIR}

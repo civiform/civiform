@@ -1,5 +1,5 @@
 import {Page} from '@playwright/test'
-import {LOCALSTACK_URL, TEST_USER_AUTH_STRATEGY} from './config'
+import {LOCALSTACK_URL, SES_SENDER, TEST_USER_AUTH_STRATEGY} from './config'
 
 type LocalstackSesResponse = {
   messages: LocalstackSesEmail[]
@@ -42,7 +42,10 @@ export const extractEmailsForRecipient = async function (
 
   const allEmails = responseJson.messages
   const filteredEmails = allEmails.filter((email) => {
-    return email.Destination.ToAddresses.includes(recipientEmail)
+    return (
+      email.Destination.ToAddresses.includes(recipientEmail) &&
+      (SES_SENDER === '' || email.Source === SES_SENDER)
+    )
   })
 
   await page.goto(originalPageUrl)

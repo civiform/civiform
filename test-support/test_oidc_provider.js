@@ -201,6 +201,43 @@ oidc.Client.Schema.prototype.invalidate = function invalidate(message, code) {
   orig.call(this, message)
 }
 
+// Allow any localhost/127.0.0.1 port for multi-worktree local development and
+// browser testing without hardcoding every worktree port block in redirect_uris.
+const allowedCallbackPaths = new Set([
+  '',
+  '/',
+  '/callback/OidcClient',
+  '/callback/generic-oidc',
+  '/callback/AdClient',
+])
+const isLocalhostOrigin = (uri) => {
+  try {
+    const parsed = new URL(uri)
+    return (
+      parsed.protocol === 'http:' &&
+      (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') &&
+      allowedCallbackPaths.has(parsed.pathname)
+    )
+  } catch {
+    return false
+  }
+}
+
+const origRedirectUriAllowed = oidc.Client.prototype.redirectUriAllowed
+oidc.Client.prototype.redirectUriAllowed = function redirectUriAllowed(uri) {
+  return origRedirectUriAllowed.call(this, uri) || isLocalhostOrigin(uri)
+}
+
+const origPostLogoutRedirectUriAllowed =
+  oidc.Client.prototype.postLogoutRedirectUriAllowed
+oidc.Client.prototype.postLogoutRedirectUriAllowed =
+  function postLogoutRedirectUriAllowed(uri) {
+    return (
+      origPostLogoutRedirectUriAllowed.call(this, uri) ||
+      isLocalhostOrigin(uri)
+    )
+  }
+
 // Docker sends a SIGTERM, but handle them all just in case
 const signals = ['SIGTERM', 'SIGINT', 'SIGQUIT', 'SIGHUP']
 signals.forEach(signal => {
@@ -215,8 +252,17 @@ oidc.on('server_error', (ctx, error) => {
   console.error('Server error occurred:', error);
 });
 
-oidc.listen(oidcPort, () => {
+// The Docker image listens on all interfaces. The host-native daemon bin/
+// starts sets OIDC_HOST to listen on loopback only.
+const oidcHost = process.env.OIDC_HOST
+const onListening = () => {
   console.log(
     `oidc-provider listening on port ${oidcPort}, check http://localhost:${oidcPort}/.well-known/openid-configuration`,
   )
-})
+}
+
+if (oidcHost) {
+  oidc.listen(oidcPort, oidcHost, onListening)
+} else {
+  oidc.listen(oidcPort, onListening)
+}

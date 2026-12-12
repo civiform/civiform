@@ -1,0 +1,20 @@
+{
+  "name": "civiform-dev-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The CiviForm developer tooling behind bin/. Runs on Node 24+ type stripping with no runtime dependencies.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=12.0.0"
+  },
+  "allowScripts": {},
+  "scripts": {
+    "test": "node --test --test-reporter=dot \"src/**/*.test.ts\"",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,6 +1,18 @@
 # Builds on browser-test-compose.dev.yml
 # Expose port 3390 for OIDC container. May conflict with other stacks.
 services:
+  # The provider listens on the same port inside the container as on the
+  # host, so the login pages it links to (dev-oidc:<port>) work from both the
+  # server and a browser on the host.
   dev-oidc:
+    environment:
+      - OIDC_PORT=${CIVIFORM_BROWSER_TEST_OIDC_PORT:-3390}
+    expose:
+      - ${CIVIFORM_BROWSER_TEST_OIDC_PORT:-3390}
     ports:
-      - 3390:3390
+      - ${CIVIFORM_BROWSER_TEST_OIDC_PORT:-3390}:${CIVIFORM_BROWSER_TEST_OIDC_PORT:-3390}
+
+  civiform:
+    environment:
+      - IDCS_DISCOVERY_URI=http://dev-oidc:${CIVIFORM_BROWSER_TEST_OIDC_PORT:-3390}/.well-known/openid-configuration
+      - APPLICANT_REGISTER_URI=http://dev-oidc:${CIVIFORM_BROWSER_TEST_OIDC_PORT:-3390}/

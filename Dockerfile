@@ -58,7 +58,8 @@ RUN sbt update scalaCompilerBridgeBinaryJar
 # Do this before the rest of the server code, so they don't
 # get re-downloaded every time code changes.
 COPY "${PROJECT_NAME}"/package* .
-RUN npm ci
+RUN npm ci --no-audit --no-fund --quiet && \
+  cat package.json package-lock.json | sha256sum | cut -d ' ' -f 1 > node_modules/.package-files.sha256
 
 # Copy over the remainder of the server code
 # Everything below here is re-run whenever any file changes.

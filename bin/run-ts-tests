@@ -1,23 +1,8 @@
 #! /usr/bin/env bash
 
-# DOC: Runs typescript tests in server/ folder.
+# DOC: Runs typescript tests in server/ folder (natively on host when Node 24+/npm 12+ are available, Docker fallback in CI or when TS_TEST_DOCKER=1).
+# DOC: Takes only test file paths under server/ (e.g. app/assets/javascripts/util.test.ts), -t/--testNamePattern
+# DOC: "test name" and a builtin --reporter, and passes them to vitest. Refuses (exit 2) anything else: coverage
+# DOC: options, --outputFile, --config, --root, setup files, ...; run server/node_modules/.bin/vitest directly for those.
 
-source bin/lib.sh
-docker::set_project_name_dev
-
-bin/pull-image
-
-interactive_flag="$(docker::interactive_flags)"
-
-# Vitest prints color codes even without a terminal, which clutters logs. Turn
-# color off when stdout isn't a terminal (piped, redirected, CI, agents).
-color_env=()
-if [[ ! -t 1 ]]; then
-  color_env=(-e NO_COLOR=1)
-fi
-
-docker run --rm $interactive_flag "${color_env[@]}" \
-  -v "$(pwd)/server:/usr/src/server" \
-  --entrypoint /bin/bash \
-  civiform/civiform-dev \
-  -c "npm ci && npm run test -- $*"
+exec "$(dirname "$0")/lib/run.sh" run-ts-tests "$@"

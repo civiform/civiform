@@ -5,6 +5,7 @@ import {
   loginAsAdmin,
   waitForPageJsLoad,
 } from '../support'
+import {MOCK_WEB_SERVICES_URL} from '../support/config'
 
 test.describe('Create and edit map question', () => {
   test.beforeEach(async ({page}) => {
@@ -31,7 +32,7 @@ test.describe('Create and edit map question', () => {
         const htmxResponsePromise = page.waitForResponse(
           '**/admin/geoJson/hx/getData',
         )
-        await geoJsonInput.fill('http://mock-web-services:8000/geojson/data')
+        await geoJsonInput.fill(`${MOCK_WEB_SERVICES_URL}/geojson/data`)
         await geoJsonInput.dispatchEvent('change')
         await htmxResponsePromise
       })

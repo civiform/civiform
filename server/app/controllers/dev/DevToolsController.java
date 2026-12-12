@@ -5,6 +5,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import actions.DemoModeDisabledAction;
 import com.google.common.collect.ImmutableList;
 import com.google.inject.Inject;
+import com.typesafe.config.Config;
 import controllers.FlashKey;
 import controllers.dev.seeding.DevDatabaseSeedTask;
 import durablejobs.DurableJobName;
@@ -63,6 +64,7 @@ public final class DevToolsController extends Controller {
   private final TransactionManager transactionManager = new TransactionManager();
   private final FormFactory formFactory;
   private final DevToolsPageView devToolsPageView;
+  private final LocalstackLinks localstackLinks;
 
   @Inject
   public DevToolsController(
@@ -73,6 +75,7 @@ public final class DevToolsController extends Controller {
       Clock clock,
       DeploymentType deploymentType,
       FormFactory formFactory,
+      Config config,
       @NamedCache("version-questions") AsyncCacheApi questionsByVersionCache,
       @NamedCache("version-programs") AsyncCacheApi programsByVersionCache,
       @NamedCache("program") AsyncCacheApi programCache,
@@ -97,6 +100,7 @@ public final class DevToolsController extends Controller {
     this.deploymentType = checkNotNull(deploymentType);
     this.formFactory = checkNotNull(formFactory);
     this.devToolsPageView = checkNotNull(devToolsPageView);
+    this.localstackLinks = LocalstackLinks.fromConfig(checkNotNull(config));
   }
 
   /**
@@ -123,6 +127,9 @@ public final class DevToolsController extends Controller {
             .sessionDisplayUrl(controllers.dev.routes.SessionDisplayController.index().url())
             .logBlankLinesUrl(routes.DevToolsController.logBlankLines().url())
             .durableJobOptions(durableJobOptions)
+            .localstackSesUrl(localstackLinks.sesUrl())
+            .localstackPrivateBucketUrl(localstackLinks.privateBucketUrl())
+            .localstackPublicBucketUrl(localstackLinks.publicBucketUrl())
             .isDev(deploymentType.isDev())
             .flashSuccess(request.flash().get(FlashKey.SUCCESS))
             .flashError(request.flash().get(FlashKey.ERROR))

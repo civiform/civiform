@@ -28,7 +28,7 @@ import play.test.WithApplication;
  */
 public final class EvolutionsTest extends WithApplication {
 
-  private static final String tempDatabaseName = "evolutionsdb";
+  private String tempDatabaseName = "evolutionsdb";
   private Config config;
   private Database database;
 
@@ -45,6 +45,11 @@ public final class EvolutionsTest extends WithApplication {
   public void setUp() {
     config = app.injector().instanceOf(Config.class);
     database = app.injector().instanceOf(Database.class);
+    // Derive the temp DB name from the active DB so parallel test forks and
+    // multiple worktrees sharing one Postgres instance never collide.
+    String url = database.getUrl();
+    String activeDb = url.substring(url.lastIndexOf('/') + 1).replaceAll("\\?.*$", "");
+    tempDatabaseName = activeDb.equals("unittests") ? "evolutionsdb" : activeDb + "_evolutions";
   }
 
   @Test

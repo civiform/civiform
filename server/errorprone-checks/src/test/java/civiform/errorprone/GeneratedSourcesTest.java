@@ -53,4 +53,23 @@ public final class GeneratedSourcesTest {
     assertThat(resolved).isPresent();
     assertThat(resolved.get().startsWith(root)).isFalse();
   }
+
+  @Test
+  public void relativeResolution_matchesZincGeneratedSourcesWithoutProjectBase() {
+    URI generated =
+        URI.create("vf://tmp/$%7BBASE%7D/target/scala-2.13/routes/main/router/Routes.java");
+    URI handWritten = URI.create("vf://tmp/$%7BBASE%7D/app/controllers/HomeController.java");
+    Path relativeRoot = Path.of("target");
+
+    assertThat(GeneratedSources.resolveRelativeSourcePath(generated, Optional.empty()))
+        .hasValue(Path.of("target/scala-2.13/routes/main/router/Routes.java"));
+    assertThat(
+            GeneratedSources.resolveRelativeSourcePath(generated, Optional.empty())
+                .map(p -> p.startsWith(relativeRoot)))
+        .hasValue(true);
+    assertThat(
+            GeneratedSources.resolveRelativeSourcePath(handWritten, Optional.empty())
+                .map(p -> p.startsWith(relativeRoot)))
+        .hasValue(false);
+  }
 }

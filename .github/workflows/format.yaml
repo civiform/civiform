@@ -62,6 +62,23 @@ jobs:
         # works on some Node versions and not others.
         run: node --test .github/scripts/*.test.js
 
+      - name: Set up Node.js for the dev/ tests
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Test the bin/ tooling in dev/
+        # The unit tests need no install. tsc does, and setup-node's Node 24
+        # ships npm 11, below the npm 12 that dev/package.json's engines ask
+        # for local installs. npm 11 also ignores allowScripts, so block
+        # install scripts outright.
+        working-directory: dev
+        run: |
+          npm test
+          npm ci --no-audit --no-fund --engine-strict=false --ignore-scripts
+          node_modules/.bin/tsc -p .
+
       - name: Post formatter fixes as suggested changes
         # The formatters above rewrite files in place, and the working
         # tree now holds the fixes that the diff check below will fail

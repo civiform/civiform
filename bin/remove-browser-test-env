@@ -1,8 +1,5 @@
 #! /usr/bin/env bash
 
-# DOC: Stop and delete the running browser test environment.
+# DOC: Stop and delete this worktree's browser test server (native or Docker) and Playwright runner container.
 
-source bin/lib.sh
-docker::set_project_name_browser_tests
-
-docker::compose_browser_test down --remove-orphans
+exec "$(dirname "$0")/lib/run.sh" remove-browser-test-env "$@"

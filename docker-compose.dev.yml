@@ -10,44 +10,82 @@ x-sbt-volumes:
 
 services:
   dev-oidc:
+    mem_limit: ${OIDC_MEM_LIMIT:-384m}
+    environment:
+      - NODE_OPTIONS=--max-old-space-size=256
+      # Listen on this worktree's port inside the container too. The login
+      # pages the provider links to (dev-oidc:<port>) then reach this
+      # worktree's provider from the browser as well as from the server.
+      - OIDC_PORT=${CIVIFORM_DEV_OIDC_PORT:-3390}
+    expose:
+      - ${CIVIFORM_DEV_OIDC_PORT:-3390}
     ports:
-      - 3390:3390
+      - ${CIVIFORM_DEV_OIDC_PORT:-3390}:${CIVIFORM_DEV_OIDC_PORT:-3390}
 
   civiform:
     build: .
     volumes: *sbt-volumes
-    stdin_open: true # docker run -i
-    tty: true # docker run -t
+    stdin_open: true # keep stdin open for sbt/Play dev server
     restart: always
+    # Unset (0) means no container cap; the JVM heap cap in SBT_OPTS is what
+    # keeps memory down. Set CIVIFORM_MEM_LIMIT to enforce a hard cap.
+    mem_limit: ${CIVIFORM_MEM_LIMIT:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - BASE_URL=${BASE_URL:-http://localhost:${CIVIFORM_DEV_HTTP_PORT:-9000}}
+      - BUNDLER_DEV_SERVER_URL=${BUNDLER_DEV_SERVER_URL:-http://localhost:${CIVIFORM_DEV_VITE_PORT:-5173}}
+      - IDCS_DISCOVERY_URI=http://dev-oidc:${CIVIFORM_DEV_OIDC_PORT:-3390}/.well-known/openid-configuration
+      - APPLICANT_OIDC_DISCOVERY_URI=http://dev-oidc:${CIVIFORM_DEV_OIDC_PORT:-3390}/.well-known/openid-configuration
+      - CIVIFORM_DEV_VITE_PORT=${CIVIFORM_DEV_VITE_PORT:-5173}
+      # Where a browser on the host reaches this stack's Localstack, for the
+      # dev tools page links (the server itself uses the in-network one).
+      - LOCALSTACK_BROWSER_URL=http://localhost.localstack.cloud:${CIVIFORM_DEV_LOCALSTACK_PORT:-4566}
+      - DISABLE_ERRORPRONE=${DISABLE_ERRORPRONE:-true}
+      - DISABLE_SOURCEMAPS=${DISABLE_SOURCEMAPS:-true}
+      - SBT_OPTS=${CIVIFORM_SBT_OPTS:--Xms256m -Xmx1536m -XX:MaxMetaspaceSize=512m -XX:+UseG1GC -XX:G1PeriodicGCInterval=30000}
+      - NODE_OPTIONS=${CIVIFORM_NODE_OPTIONS:---max-old-space-size=512}
     ports:
-      - 9000:9000
-      - 8457:8457
-      - 5173:5173     # vite dev server
-      - 50000:50000
+      - ${CIVIFORM_DEV_HTTP_PORT:-9000}:9000
+      - ${CIVIFORM_DEV_DEBUG_PORT:-8457}:8457
+      - ${CIVIFORM_DEV_VITE_PORT:-5173}:${CIVIFORM_DEV_VITE_PORT:-5173} # vite dev server
+      - ${CIVIFORM_DEV_JMX_PORT:-50000}:50000
 
   civiform-shell:
     image: civiform-dev
     entrypoint: /bin/bash
     profiles: ['shell']
+    mem_limit: ${CIVIFORM_MEM_LIMIT:-0}
     volumes: *sbt-volumes
     stdin_open: true # docker run -i
     tty: true # docker run -t
 
   localstack:
+    mem_limit: ${LOCALSTACK_MEM_LIMIT:-768m}
     ports:
-      - 4566:4566
+      - ${CIVIFORM_DEV_LOCALSTACK_PORT:-4566}:4566
 
   azurite:
+    mem_limit: ${AZURITE_MEM_LIMIT:-384m}
     ports:
-      - 10000:10000
+      - ${CIVIFORM_DEV_AZURITE_PORT:-10000}:10000
 
   mock-web-services:
     image: civiform-mock-web-services
+    mem_limit: ${MOCK_SERVICES_MEM_LIMIT:-256m}
 
   db:
     image: postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
-    stdin_open: true
-    tty: true
+    mem_limit: ${DB_MEM_LIMIT:-1g}
+    command:
+      - postgres
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - max_connections=50
+      - -c
+      - synchronous_commit=off
     volumes:
       # isolate and persist dev database.
       - project-data:/project

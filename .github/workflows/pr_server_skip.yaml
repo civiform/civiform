@@ -12,6 +12,7 @@ on:
     paths-ignore:
       - 'server/**'
       - 'bin/**'
+      - 'dev/**'
       - 'browser-test/**'
       - 'test-support/**'
       - 'mock-web-services/**'

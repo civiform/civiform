@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build --base=/assets/dist/",
-    "build:watch": "vite build --base=/assets/dist/ --watch",
+    "build:fast": "DISABLE_SOURCEMAPS=true vite build --base=/assets/dist/",
+    "build:watch": "DISABLE_SOURCEMAPS=true vite build --base=/assets/dist/ --watch",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
