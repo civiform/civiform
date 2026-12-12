@@ -2,6 +2,7 @@ package services.cloud.gcp;
 
 import java.net.URI;
 import java.time.Duration;
+import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,6 +29,12 @@ public final class GcpStorageUtils extends AbstractS3StorageUtils {
   @Override
   public URI prodEndpoint(Region region) {
     return URI.create("https://storage.googleapis.com/");
+  }
+
+  /** Download links are signed for the GCP endpoint, not the AWS S3 endpoint for the region. */
+  @Override
+  public Optional<URI> presignerEndpoint(Region region) {
+    return Optional.of(prodEndpoint(region));
   }
 
   /** Returns the action link to use when uploading or downloading to a production GCP instance. */

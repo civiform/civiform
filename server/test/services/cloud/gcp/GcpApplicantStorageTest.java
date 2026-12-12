@@ -46,6 +46,23 @@ public final class GcpApplicantStorageTest extends ResetPostgres {
   }
 
   @Test
+  public void getPresignedUrlString_prodEnv_urlIsGcpEndpoint() {
+    GcpApplicantStorage gcpApplicantStorage =
+        new GcpApplicantStorage(
+            instanceOf(GcpStorageUtils.class),
+            instanceOf(GcpRegion.class),
+            instanceOf(Credentials.class),
+            instanceOf(Config.class),
+            new Environment(new File("."), Environment.class.getClassLoader(), Mode.PROD),
+            instanceOf(ApplicationLifecycle.class));
+
+    String url = gcpApplicantStorage.getPresignedUrlString("fileKey");
+
+    assertThat(url).contains("googleapis.com");
+    assertThat(url).doesNotContain("amazonaws.com");
+  }
+
+  @Test
   public void getSignedUploadRequest_devEnv_actionLinkIsLocalStack() {
     GcpApplicantStorage gcpApplicantStorage =
         new GcpApplicantStorage(
