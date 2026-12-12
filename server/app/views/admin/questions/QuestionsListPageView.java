@@ -3,12 +3,11 @@ package views.admin.questions;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.TransitionalLayoutBaseView;
+import views.admin.AdminLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /** Thymeleaf view for the questions list page, rendering QuestionsListPage.html. */
-public final class QuestionsListPageView
-    extends TransitionalLayoutBaseView<QuestionsListPageViewModel> {
+public final class QuestionsListPageView extends AdminLayoutBaseView<QuestionsListPageViewModel> {
 
   @Inject
   public QuestionsListPageView(LayoutDeps layoutDeps) {
@@ -17,7 +16,7 @@ public final class QuestionsListPageView
 
   @Override
   protected String pageTitle(QuestionsListPageViewModel model, Messages messages) {
-    return "All questions";
+    return messages.at("adminQuestionsList.heading");
   }
 
   @Override

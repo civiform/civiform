@@ -1,5 +1,92 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.questions.QuestionsListPageViewModel"*/-->
+<!--/* "Create new question" button and dropdown, toggled by main.ts
+     attachDropdown. Rendered by the layout to the right of the H1. */-->
+<th:block th:fragment="headingActions">
+  <div class="position-relative">
+    <button
+      id="create-question-button"
+      type="button"
+      class="cf-with-dropdown usa-button margin-right-0 width-full tablet:width-auto"
+      th:text="#{adminQuestionsList.createQuestion}"
+    ></button>
+    <div
+      id="create-question-button-dropdown"
+      data-testid="create-question-button-dropdown"
+      class="display-none position-absolute right-0 z-500 width-card-lg margin-top-05 padding-y-1 bg-white border-1px border-base-lighter radius-md shadow-3"
+    >
+      <a
+        th:each="option : ${model.createQuestionOptions}"
+        th:href="${option.url}"
+        th:id="${option.id}"
+        class="display-flex flex-align-center padding-x-2 padding-y-1 text-ink text-no-underline hover:bg-base-lightest"
+      >
+        <!--/* The fragment name is preprocessed (__...__) because it
+             varies per question type. The values come from the mapper's
+             fixed QuestionType switch, never from user input. */-->
+        <svg
+          th:replace="~{admin/shared/LegacySvgFragments :: __${option.iconFragment}__('width-3 height-3 flex-none margin-right-1', ${option.svgLinkId})}"
+        ></svg>
+        <span th:text="${option.label}"></span>
+      </a>
+    </div>
+  </div>
+</th:block>
+
+<!--/* Filter (questionBank.ts filters as the admin types) and sort
+     (questionBank.ts sortQuestions). Rendered by the layout below the H1. */-->
+<th:block th:fragment="callToAction">
+  <div class="grid-row grid-gap-2 flex-align-end">
+    <div class="grid-col-12 tablet:grid-col-fill">
+      <label
+        for="question-bank-filter"
+        class="usa-label margin-top-0"
+        th:text="#{adminQuestionsList.search}"
+      ></label>
+      <div class="display-flex flex-column tablet:flex-row margin-top-1">
+        <input
+          id="question-bank-filter"
+          type="text"
+          name="questionFilter"
+          th:value="${model.filterValue}"
+          class="usa-input maxw-full margin-top-0"
+        />
+        <!--/* Filtering is live on input; the button re-runs it through an
+             input event so it behaves like a search for those who expect one. */-->
+        <button
+          id="question-bank-filter-button"
+          type="button"
+          class="usa-button usa-button--outline margin-top-1 tablet:margin-top-0 tablet:margin-left-1 margin-right-0 width-full tablet:width-auto"
+          th:text="#{adminQuestionsList.searchButton}"
+        ></button>
+      </div>
+    </div>
+    <div class="grid-col-12 tablet:grid-col-3 desktop:grid-col-2">
+      <label
+        for="question-bank-sort"
+        class="usa-label tablet:margin-top-0"
+        th:text="#{adminQuestionsList.sortBy}"
+      ></label>
+      <select
+        id="question-bank-sort"
+        name=""
+        class="usa-select maxw-full margin-top-1"
+      >
+        <option value="" hidden>-Select-</option>
+        <optgroup th:label="#{adminQuestionsList.sortBy}">
+          <option
+            th:each="sortOption : ${model.sortOptions}"
+            class="cf-multi-option-question-option cf-multi-option-value"
+            th:value="${sortOption.value}"
+            th:selected="${sortOption.selected}"
+            th:text="${sortOption.label}"
+          ></option>
+        </optgroup>
+      </select>
+    </div>
+  </div>
+</th:block>
+
 <th:block th:fragment="content">
   <!--/* Flash toasts, consumed by toast.ts. */-->
   <div
@@ -13,87 +100,18 @@
     th:text="${toast.message}"
   ></div>
 
-  <div class="padding-x-4 padding-y-2 spacing-3">
-    <div class="display-flex flex-align-center flex-justify">
-      <h1 th:text="#{adminQuestionsList.heading}"></h1>
-      <!--/* "Create new question" button and dropdown, toggled by main.ts
-           attachDropdown. */-->
-      <div class="position-relative">
-        <button
-          id="create-question-button"
-          type="button"
-          class="cf-with-dropdown usa-button margin-right-0"
-          th:text="#{adminQuestionsList.createQuestion}"
-        ></button>
-        <div
-          id="create-question-button-dropdown"
-          data-testid="create-question-button-dropdown"
-          class="display-none position-absolute right-0 z-500 width-card-lg margin-top-05 padding-y-1 bg-white border-1px border-base-lighter radius-md shadow-3"
-        >
-          <a
-            th:each="option : ${model.createQuestionOptions}"
-            th:href="${option.url}"
-            th:id="${option.id}"
-            class="display-flex flex-align-center padding-x-2 padding-y-1 text-ink text-no-underline hover:bg-base-lightest"
-          >
-            <!--/* The fragment name is preprocessed (__...__) because it
-                 varies per question type. The values come from the mapper's
-                 fixed QuestionType switch, never from user input. */-->
-            <svg
-              th:replace="~{admin/shared/LegacySvgFragments :: __${option.iconFragment}__('width-3 height-3 flex-none margin-right-1', ${option.svgLinkId})}"
-            ></svg>
-            <span th:text="${option.label}"></span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!--/* Filter (questionBank.ts) and sort (sort_selector.ts). */-->
-    <div class="grid-row grid-gap-2 flex-align-end">
-      <div class="grid-col-fill">
-        <label
-          for="question-bank-filter"
-          class="usa-sr-only"
-          th:text="#{adminQuestionsList.search}"
-        ></label>
-        <input
-          id="question-bank-filter"
-          type="text"
-          name="questionFilter"
-          th:placeholder="#{adminQuestionsList.search}"
-          th:value="${model.filterValue}"
-          class="usa-input maxw-full"
-        />
-      </div>
-      <div class="grid-col-auto">
-        <label
-          for="question-bank-sort"
-          class="usa-label margin-top-0"
-          th:text="#{adminQuestionsList.sortBy}"
-        ></label>
-        <select id="question-bank-sort" name="" class="usa-select">
-          <option value="" hidden></option>
-          <optgroup th:label="#{adminQuestionsList.sortBy}">
-            <option
-              th:each="sortOption : ${model.sortOptions}"
-              class="cf-multi-option-question-option cf-multi-option-value"
-              th:value="${sortOption.value}"
-              th:selected="${sortOption.selected}"
-              th:text="${sortOption.label}"
-            ></option>
-          </optgroup>
-        </select>
-      </div>
-    </div>
-
-    <!--/* sort_selector.ts re-appends the cards inside each
+  <div class="padding-y-4 spacing-4">
+    <!--/* questionBank.ts re-appends the cards inside each
          cf-sortable-questions list, after the list's heading. */-->
-    <div
+    <section
       th:if="${!model.universalRows.isEmpty()}"
       id="questions-list-universal"
-      class="cf-sortable-questions spacing-2"
+      class="cf-sortable-questions spacing-4"
     >
-      <h2 th:text="#{adminQuestionsList.universal.heading}"></h2>
+      <h2
+        class="font-sans-xl text-bold margin-y-0"
+        th:text="#{adminQuestionsList.universal.heading}"
+      ></h2>
       <div
         class="usa-alert usa-alert--info usa-alert--slim"
         aria-live="polite"
@@ -109,29 +127,33 @@
       <th:block th:each="row : ${model.universalRows}">
         <div th:replace="~{:: questionCard(${row})}"></div>
       </th:block>
-    </div>
-    <div
+    </section>
+    <section
       id="questions-list-non-universal"
-      class="cf-sortable-questions spacing-2"
+      class="cf-sortable-questions spacing-4"
     >
       <h2
         th:if="${!model.universalRows.isEmpty()}"
+        class="font-sans-xl text-bold margin-y-0"
         th:text="#{adminQuestionsList.other.heading}"
       ></h2>
       <th:block th:each="row : ${model.otherRows}">
         <div th:replace="~{:: questionCard(${row})}"></div>
       </th:block>
-    </div>
-    <div
+    </section>
+    <section
       th:if="${!model.archivedRows.isEmpty()}"
       id="questions-list-archived"
-      class="spacing-2"
+      class="spacing-4"
     >
-      <h2 th:text="#{adminQuestionsList.archived.heading}"></h2>
+      <h2
+        class="font-sans-xl text-bold margin-y-0"
+        th:text="#{adminQuestionsList.archived.heading}"
+      ></h2>
       <th:block th:each="row : ${model.archivedRows}">
         <div th:replace="~{:: questionCard(${row})}"></div>
       </th:block>
-    </div>
+    </section>
     <p
       class="text-right"
       th:text="#{adminQuestionsList.total(${#strings.toString(model.totalQuestionCount)})}"
@@ -139,23 +161,38 @@
   </div>
 </th:block>
 
-<!--/* Modals, inserted by the layout into #modal-container. */-->
+<!--/* Wires the Search button to re-run the live filter. */-->
+<th:block th:fragment="scripts">
+  <script type="text/javascript" th:nonce="${templateGlobals.cspNonce()}">
+    document
+      .getElementById('question-bank-filter-button')
+      ?.addEventListener('click', () => {
+        document
+          .getElementById('question-bank-filter')
+          ?.dispatchEvent(new Event('input', {bubbles: true}))
+      })
+  </script>
+</th:block>
+
+<!--/* Modals, inserted by the layout into #modal-container and shown by
+     modal.ts, which toggles display-none on .cf-modal. */-->
 <th:block th:fragment="modals">
   <div
     th:each="modal : ${model.modals}"
     th:id="${modal.id}"
     tabindex="0"
+    role="dialog"
+    aria-modal="true"
     th:attr="aria-labelledby=|${modal.id}-title|"
-    class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
+    class="cf-modal cf-modal--centered display-none maxh-viewport overflow-y-auto bg-white radius-md shadow-3 padding-y-6 padding-x-4 tablet:padding-x-10"
     th:classappend="${modal.widthClass}"
   >
-    <div
-      th:id="|${modal.id}-title|"
-      class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
-    >
-      <div class="font-sans-lg text-base-dark" th:text="${modal.title}"></div>
-    </div>
-    <div class="padding-x-3 padding-bottom-3">
+    <div class="maxw-tablet margin-x-auto">
+      <h2
+        th:id="|${modal.id}-title|"
+        class="font-sans-xl text-bold margin-top-0 margin-bottom-3 padding-right-4"
+        th:text="${modal.title}"
+      ></h2>
       <th:block th:switch="${modal.type.name()}">
         <th:block th:case="'REFERENCING_PROGRAMS'">
           <div
@@ -171,10 +208,10 @@
     <button
       type="button"
       th:aria-label="#{adminQuestionsList.modal.close}"
-      class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
+      class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto text-base-dark"
     >
       <svg
-        th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-3')}"
+        th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-4')}"
       ></svg>
     </button>
   </div>
@@ -182,46 +219,48 @@
 
 <!--/* Content of the "Programs referencing <question>" modal. */-->
 <div th:fragment="referencingProgramsModalContent(modal)" class="spacing-3">
-  <div
+  <p
     th:if="${modal.showCantArchiveHeader}"
-    class="usa-alert usa-alert--warning usa-alert--slim"
-  >
-    <div class="usa-alert__body">
-      <p
-        class="usa-alert__text"
-        th:text="#{adminQuestionsList.programs.cannotArchive}"
-      ></p>
-    </div>
-  </div>
+    th:text="#{adminQuestionsList.programs.cannotArchive}"
+  ></p>
   <div
     th:if="${!modal.usedProgramNames.isEmpty()}"
-    class="cf-admin-question-program-reference-counts-used spacing-1"
+    class="cf-admin-question-program-reference-counts-used"
   >
-    <p class="text-bold" th:text="#{adminQuestionsList.programs.used}"></p>
-    <ul class="usa-list">
+    <p
+      class="text-bold margin-bottom-05"
+      th:text="#{adminQuestionsList.programs.used}"
+    ></p>
+    <ul class="usa-list margin-top-0">
       <li th:each="name : ${modal.usedProgramNames}" th:text="${name}"></li>
     </ul>
   </div>
   <div
     th:if="${!modal.addedProgramNames.isEmpty()}"
-    class="cf-admin-question-program-reference-counts-added spacing-1"
+    class="cf-admin-question-program-reference-counts-added"
   >
-    <p class="text-bold" th:text="#{adminQuestionsList.programs.added}"></p>
-    <ul class="usa-list">
+    <p
+      class="text-bold margin-bottom-05"
+      th:text="#{adminQuestionsList.programs.added}"
+    ></p>
+    <ul class="usa-list margin-top-0">
       <li th:each="name : ${modal.addedProgramNames}" th:text="${name}"></li>
     </ul>
   </div>
   <div
     th:if="${!modal.removedProgramNames.isEmpty()}"
-    class="cf-admin-question-program-reference-counts-removed spacing-1"
+    class="cf-admin-question-program-reference-counts-removed"
   >
-    <p class="text-bold" th:text="#{adminQuestionsList.programs.removed}"></p>
-    <ul class="usa-list">
+    <p
+      class="text-bold margin-bottom-05"
+      th:text="#{adminQuestionsList.programs.removed}"
+    ></p>
+    <ul class="usa-list margin-top-0">
       <li th:each="name : ${modal.removedProgramNames}" th:text="${name}"></li>
     </ul>
   </div>
   <p
-    class="font-sans-xs"
+    class="font-sans-xs text-base"
     th:text="#{adminQuestionsList.programs.refreshNote}"
   ></p>
 </div>
@@ -232,7 +271,7 @@
   <p th:text="#{adminQuestionsList.discard.confirm}"></p>
   <button
     id="discard-button"
-    class="usa-button display-inline-flex flex-align-center"
+    class="usa-button usa-button--secondary display-inline-flex flex-align-center"
     th:attr="form=${modal.discardFormId}"
   >
     <svg
@@ -254,113 +293,139 @@
   </button>
 </div>
 
-<!--/* One question card: universal badge, info cell, referencing programs
-     cell, draft/active rows, and the admin note. */-->
+<!--/* One question card: a top section with the universal badge, question
+     info, admin info and referencing programs, followed by a gray footer
+     strip for each of the draft and active versions. */-->
 <div
   th:fragment="questionCard(row)"
-  class="cf-question-bank-element cf-admin-question-table-row padding-3 border-1px border-base-lighter radius-md spacing-2"
+  class="cf-question-bank-element cf-admin-question-table-row border-1px border-base-lighter radius-md bg-white"
   th:attr="data-testid=|question-admin-name-${row.adminName}|, data-adminname=${row.adminName}, data-lastmodified=${row.lastModified}, data-numprograms=${row.numReferencingPrograms}"
 >
-  <div th:if="${row.universalBadgeText != null}">
-    <span
-      class="cf-universal-badge usa-tag bg-primary text-no-uppercase display-inline-flex flex-align-center"
-    >
-      <svg
-        th:replace="~{admin/shared/LegacySvgFragments :: iconStar('usa-icon margin-right-05')}"
-      ></svg
-      ><span th:text="${row.universalBadgeText}"></span>
-    </span>
-  </div>
-  <div class="grid-row grid-gap-2">
-    <!--/* Info cell */-->
-    <div class="tablet:grid-col-4 spacing-05">
-      <div class="display-flex flex-align-center text-bold">
+  <div class="padding-2">
+    <div th:if="${row.universalBadgeText != null}" class="margin-bottom-2">
+      <span
+        class="cf-universal-badge usa-tag bg-info-darker text-no-uppercase display-inline-flex flex-align-center"
+      >
+        <svg
+          th:replace="~{admin/shared/LegacySvgFragments :: iconStar('usa-icon margin-right-05')}"
+        ></svg
+        ><span th:text="${row.universalBadgeText}"></span>
+      </span>
+    </div>
+    <div class="grid-row grid-gap-2">
+      <!--/* Info cell */-->
+      <div class="grid-col-12 tablet:grid-col-6 display-flex">
         <!--/* Preprocessed fragment name; values come from the mapper's
              fixed QuestionType switch, never from user input. */-->
         <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: __${row.iconFragment}__('width-3 height-3 flex-none margin-right-1', null)}"
+          th:replace="~{admin/shared/LegacySvgFragments :: __${row.iconFragment}__('width-3 height-3 flex-none margin-right-2 margin-top-05', null)}"
         ></svg>
-        <div
-          class="cf-question-title font-sans-md"
-          th:utext="${row.questionTextHtml}"
-        ></div>
+        <div class="spacing-05 line-height-sans-5">
+          <div
+            class="cf-question-title font-sans-md text-bold"
+            th:utext="${row.questionTextHtml}"
+          ></div>
+          <div class="font-sans-2xs" th:utext="${row.helpTextHtml}"></div>
+          <div
+            th:if="${!#strings.isEmpty(row.imageUrl)}"
+            data-testid="question-image-container"
+          >
+            <img
+              th:src="${row.imageUrl}"
+              th:alt="${row.imageAltText}"
+              class="width-card add-aspect-16x9 radius-md"
+            />
+          </div>
+        </div>
       </div>
-      <div class="padding-left-4" th:utext="${row.helpTextHtml}"></div>
+      <!--/* Admin info cell */-->
       <div
-        th:if="${!#strings.isEmpty(row.imageUrl)}"
-        class="margin-left-4"
-        data-testid="question-image-container"
+        class="grid-col-12 tablet:grid-col-3 margin-top-3 tablet:margin-top-0"
       >
-        <!--/* Margin, not padding: USWDS gives add-aspect-16x9 padding: inherit. */-->
-        <img
-          th:src="${row.imageUrl}"
-          th:alt="${row.imageAltText}"
-          class="width-card add-aspect-16x9 radius-md"
-        />
+        <div
+          class="padding-left-5 tablet:padding-left-0 font-sans-3xs line-height-sans-6"
+        >
+          <span
+            class="text-bold"
+            th:text="|#{adminQuestionsList.card.adminId} |"
+          ></span
+          ><span th:text="${row.adminName}"></span><br /><span
+            class="text-bold"
+            th:text="|#{adminQuestionsList.card.adminNote} |"
+          ></span
+          ><span th:text="${row.adminDescription}"></span>
+        </div>
+      </div>
+      <!--/* Referencing programs cell */-->
+      <div
+        class="cf-admin-question-program-reference-counts grid-col-12 tablet:grid-col-3 margin-top-3 tablet:margin-top-0"
+      >
+        <div
+          class="padding-left-5 tablet:padding-left-0 font-sans-2xs line-height-sans-5"
+        >
+          <p
+            th:each="line : ${row.referencingLines}"
+            class="text-bold margin-y-0"
+            th:text="${line}"
+          ></p>
+          <button
+            th:if="${row.seeListTriggerId != null}"
+            th:id="${row.seeListTriggerId}"
+            type="button"
+            class="usa-button usa-button--unstyled font-sans-2xs text-bold"
+            th:text="#{adminQuestionsList.card.seeList}"
+          ></button>
+        </div>
       </div>
     </div>
-    <!--/* Referencing programs cell */-->
+  </div>
+  <th:block th:if="${row.draftRow != null}">
     <div
-      class="cf-admin-question-program-reference-counts tablet:grid-col-2 spacing-05"
-    >
-      <p th:each="line : ${row.referencingLines}" th:text="${line}"></p>
-      <button
-        th:if="${row.seeListTriggerId != null}"
-        th:id="${row.seeListTriggerId}"
-        type="button"
-        class="usa-button usa-button--unstyled"
-        th:text="#{adminQuestionsList.card.seeList}"
-      ></button>
-    </div>
-    <div class="tablet:grid-col-6">
-      <th:block th:if="${row.draftRow != null}">
-        <div th:replace="~{:: versionRow(${row.draftRow})}"></div>
-      </th:block>
-      <th:block th:if="${row.activeRow != null}">
-        <div th:replace="~{:: versionRow(${row.activeRow})}"></div>
-      </th:block>
-    </div>
-  </div>
-  <div>
-    <span
-      class="text-bold"
-      th:text="|#{adminQuestionsList.card.adminId} |"
-    ></span
-    ><span th:text="${row.adminName}"></span><br /><span
-      class="text-bold"
-      th:text="|#{adminQuestionsList.card.adminNote} |"
-    ></span
-    ><span th:text="${row.adminDescription}"></span>
-  </div>
+      th:replace="~{:: versionRow(${row.draftRow}, ${row.activeRow == null})}"
+    ></div>
+  </th:block>
+  <th:block th:if="${row.activeRow != null}">
+    <div th:replace="~{:: versionRow(${row.activeRow}, true)}"></div>
+  </th:block>
 </div>
 
-<!--/* One "draft" or "active" row within a question card. */-->
+<!--/* One "draft" or "active" footer strip within a question card. The last
+     strip rounds its bottom corners to match the card. From tablet up the pill
+     lines up with the question title (card padding + icon + gap). */-->
 <div
-  th:fragment="versionRow(v)"
-  class="display-flex flex-align-center"
-  th:classappend="${v.secondRow} ? 'margin-top-2 padding-top-2 border-top-1px border-base-lighter'"
+  th:fragment="versionRow(v, isLast)"
+  class="display-flex flex-wrap flex-align-center bg-gray-2 border-top-1px border-base-lighter padding-x-2 tablet:padding-left-7 padding-y-2"
+  th:classappend="${isLast} ? 'radius-bottom-md'"
 >
-  <span class="cf-lifecycle-pill" th:classappend="${v.badgeClass}">
-    <svg
-      th:replace="~{admin/shared/LegacySvgFragments :: iconNoiseControlOff('usa-icon')}"
-    ></svg
-    ><span th:text="${v.badgeText}"></span>
-  </span>
-  <div class="flex-1 margin-left-2 spacing-05">
-    <p>
-      <span th:text="|#{adminQuestionsList.card.editedOn} |"></span
-      ><span
-        class="cf-bt-date text-bold display-none desktop:display-inline"
-        th:text="${v.editedOnTimeText}"
-      ></span
-      ><span
-        class="cf-bt-date text-bold desktop:display-none"
-        th:text="${v.editedOnDateText}"
+  <span
+    th:replace="~{admin/shared/LifecycleTag :: lifecycleTag(${v.badgeStage}, ${v.badgeText})}"
+  ></span>
+  <!--/* On mobile the date and translation status wrap below the pill and
+       actions; from tablet up they sit between them. */-->
+  <div
+    class="order-last tablet:order-initial width-full tablet:width-auto tablet:flex-1 margin-top-3 tablet:margin-top-0 tablet:margin-left-2 font-sans-3xs"
+  >
+    <!--/* Centered on mobile and left aligned from tablet up. Alignment uses
+         flex justify-content because text-align utilities aren't responsive
+         in this theme. The inner span keeps the spaces between the parts. */-->
+    <p
+      class="display-flex flex-justify-center tablet:flex-justify-start margin-y-0"
+    >
+      <span
+        ><span th:text="|#{adminQuestionsList.card.editedOn} |"></span
+        ><span
+          class="cf-bt-date text-bold display-none desktop:display-inline"
+          th:text="${v.editedOnTimeText}"
+        ></span
+        ><span
+          class="cf-bt-date text-bold desktop:display-none"
+          th:text="${v.editedOnDateText}"
+        ></span
       ></span>
     </p>
     <div
       th:if="${v.translationComplete}"
-      class="display-flex flex-align-center"
+      class="display-flex flex-align-center flex-justify-center tablet:flex-justify-start"
     >
       [[#{adminQuestionsList.card.translationComplete}]]<svg
         th:replace="~{admin/shared/LegacySvgFragments :: iconCheck('usa-icon margin-left-05')}"
@@ -368,7 +433,7 @@
     </div>
     <div
       th:if="${!v.translationComplete}"
-      class="display-flex flex-align-center"
+      class="display-flex flex-align-center flex-justify-center tablet:flex-justify-start"
     >
       [[#{adminQuestionsList.card.translationIncomplete}]]<svg
         th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon margin-left-05')}"
@@ -377,11 +442,13 @@
   </div>
   <!--/* Actions cell. Edit and the extra-actions menu are omitted when the
        version has none (e.g. the active version while a draft exists). */-->
-  <div class="display-flex flex-align-center flex-auto margin-left-2">
+  <div
+    class="display-flex flex-align-center flex-justify-end flex-1 tablet:flex-auto margin-left-2"
+  >
     <button
       th:if="${v.editVisible}"
       type="button"
-      class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-2"
+      class="usa-button usa-button--outline display-inline-flex flex-align-center width-auto margin-right-105"
       th:attr="data-redirect-to=${v.editUrl}"
     >
       <svg

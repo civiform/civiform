@@ -7,10 +7,12 @@
   <th:block
     th:replace="~{admin/questions/fragments/MultiOptionContainerFragment :: build(${questionForm})}"
   ></th:block>
-  <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'minChoicesRequired', #{adminQuestionForm.checkbox.minChoices}, ${questionForm.getMinChoicesRequired().isPresent() ? questionForm.getMinChoicesRequired().getAsInt() : null}, '0', '')}"
-  ></div>
-  <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'maxChoicesAllowed', #{adminQuestionForm.checkbox.maxChoices}, ${questionForm.getMaxChoicesAllowed().isPresent() ? questionForm.getMaxChoicesAllowed().getAsInt() : null}, '1', '')}"
-  ></div>
+  <div class="padding-top-3 border-top-1px border-base-light spacing-3">
+    <div
+      th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'minChoicesRequired', #{adminQuestionForm.checkbox.minChoices}, ${questionForm.getMinChoicesRequired().isPresent() ? questionForm.getMinChoicesRequired().getAsInt() : null}, '0', '')}"
+    ></div>
+    <div
+      th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'maxChoicesAllowed', #{adminQuestionForm.checkbox.maxChoices}, ${questionForm.getMaxChoicesAllowed().isPresent() ? questionForm.getMaxChoicesAllowed().getAsInt() : null}, '1', '')}"
+    ></div>
+  </div>
 </th:block>

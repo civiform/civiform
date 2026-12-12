@@ -108,8 +108,8 @@ public final class QuestionsListPageViewModel implements BaseViewModel {
     // True for the "active" row when a draft row is present (adds a top border).
     private final boolean secondRow;
     private final String badgeText;
-    // cf-lifecycle-pill modifier class that sets the pill's colors.
-    private final String badgeClass;
+    // Lifecycle stage of the tag: "active", "draft" or "archived".
+    private final String badgeStage;
     private final String editedOnTimeText;
     private final String editedOnDateText;
     private final boolean translationComplete;

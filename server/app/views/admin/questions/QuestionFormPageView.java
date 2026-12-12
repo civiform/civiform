@@ -8,12 +8,11 @@ import play.i18n.Messages;
 import play.mvc.Http;
 import services.cloud.PublicStorageClient;
 import views.admin.AdminLayout;
-import views.admin.TransitionalLayoutBaseView;
+import views.admin.AdminLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /** Thymeleaf view for the new/edit question page, rendering QuestionFormPage.html. */
-public final class QuestionFormPageView
-    extends TransitionalLayoutBaseView<QuestionFormPageViewModel> {
+public final class QuestionFormPageView extends AdminLayoutBaseView<QuestionFormPageViewModel> {
 
   private final int questionImageMaxFileSizeMb;
 
@@ -43,11 +42,5 @@ public final class QuestionFormPageView
   @Override
   protected String pageTemplate() {
     return "admin/questions/QuestionFormPage.html";
-  }
-
-  @Override
-  @SuppressWarnings("deprecation")
-  protected boolean isWidescreen() {
-    return true;
   }
 }
