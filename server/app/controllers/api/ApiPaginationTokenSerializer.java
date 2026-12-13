@@ -86,7 +86,7 @@ public final class ApiPaginationTokenSerializer {
     try {
       return mapper.readValue(json, clazz);
     } catch (JsonProcessingException e) {
-      throw new BadApiRequestException("Error deserializing " + clazz.toString());
+      throw new BadApiRequestException("Page token is not valid");
     }
   }
 

@@ -6,6 +6,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.ImmutableMap;
 import com.typesafe.config.ConfigFactory;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import org.junit.Test;
 
 public final class ApiPaginationTokenSerializerTest {
@@ -29,6 +31,16 @@ public final class ApiPaginationTokenSerializerTest {
   @Test
   public void deserialize_tooShortToBeBase64_throwsBadApiRequest() {
     assertThatThrownBy(() -> serializer.deserialize("x"))
+        .isInstanceOf(BadApiRequestException.class)
+        .hasMessage("Page token is not valid");
+  }
+
+  @Test
+  public void deserialize_validBase64ButNotAToken_throwsBadApiRequestWithoutClassName() {
+    String notAToken =
+        Base64.getEncoder().encodeToString("not json".getBytes(StandardCharsets.UTF_8));
+
+    assertThatThrownBy(() -> serializer.deserialize(notAToken))
         .isInstanceOf(BadApiRequestException.class)
         .hasMessage("Page token is not valid");
   }
