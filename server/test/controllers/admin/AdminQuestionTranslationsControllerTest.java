@@ -119,12 +119,7 @@ public final class AdminQuestionTranslationsControllerTest extends WithMockedPro
     assertThat(result.status()).isEqualTo(OK);
 
     QuestionDefinition updatedQuestion =
-        questionRepository
-            .lookupQuestion(question.id)
-            .toCompletableFuture()
-            .join()
-            .get()
-            .getQuestionDefinition();
+        questionRepository.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(updatedQuestion.getQuestionText().get(ES_LOCALE))
         .isEqualTo("updated spanish question text");
     assertThat(updatedQuestion.getQuestionHelpText().get(ES_LOCALE))
@@ -153,12 +148,7 @@ public final class AdminQuestionTranslationsControllerTest extends WithMockedPro
     assertThat(result.status()).isEqualTo(OK);
 
     QuestionDefinition updatedQuestion =
-        questionRepository
-            .lookupQuestion(question.id)
-            .toCompletableFuture()
-            .join()
-            .get()
-            .getQuestionDefinition();
+        questionRepository.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(updatedQuestion.getQuestionText().get(ES_LOCALE))
         .isEqualTo("updated spanish question text");
     assertThat(updatedQuestion.getQuestionHelpText().get(ES_LOCALE))
@@ -202,12 +192,7 @@ public final class AdminQuestionTranslationsControllerTest extends WithMockedPro
     assertThat(result.status()).isEqualTo(OK);
 
     QuestionDefinition updatedQuestion =
-        questionRepository
-            .lookupQuestion(question.id)
-            .toCompletableFuture()
-            .join()
-            .get()
-            .getQuestionDefinition();
+        questionRepository.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(updatedQuestion.getLocalizedImageDescription().get().get(ES_LOCALE))
         .isEqualTo("updated spanish alt text");
   }
@@ -252,12 +237,7 @@ public final class AdminQuestionTranslationsControllerTest extends WithMockedPro
     assertThat(result.status()).isEqualTo(OK);
 
     QuestionDefinition updatedQuestion =
-        questionRepository
-            .lookupQuestion(question.id)
-            .toCompletableFuture()
-            .join()
-            .get()
-            .getQuestionDefinition();
+        questionRepository.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(updatedQuestion.getLocalizedImageDescription().get().get(ES_LOCALE))
         .isEqualTo("existing spanish alt text");
   }
@@ -366,12 +346,7 @@ public final class AdminQuestionTranslationsControllerTest extends WithMockedPro
     assertThat(result.status()).isEqualTo(OK);
     assertThat(contentAsString(result)).doesNotContain("Repeated questions must reference");
     QuestionDefinition updatedQuestion =
-        questionRepository
-            .lookupQuestion(question.id)
-            .toCompletableFuture()
-            .join()
-            .get()
-            .getQuestionDefinition();
+        questionRepository.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(updatedQuestion.getQuestionText().get(ES_LOCALE)).isEqualTo(SPANISH_QUESTION_TEXT);
   }
 

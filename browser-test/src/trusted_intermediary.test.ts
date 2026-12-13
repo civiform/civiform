@@ -891,32 +891,25 @@ test.describe('Trusted intermediaries', () => {
     })
 
     await adminTiGroups.gotoAdminTIPage()
-    await page.locator('#cf-ti-list').selectOption('tiname-asc')
+    // Sorting uses the USWDS sortable table headers. The name column starts
+    // sorted ascending.
+    const sortButton = (column: number) =>
+      page.locator('th[data-sortable]').nth(column).locator('button')
+
     await expect(page.getByTestId('ti-info')).toHaveText(
       ['aaa\naaa', 'bbb\nbbb', 'ccc\nccc'],
       {useInnerText: true},
     )
-    await validateScreenshot(page, 'ti-list-sort-dropdown-tiname-asc')
+    await validateScreenshot(page, 'ti-list-sort-tiname-asc')
 
-    await page.locator('#cf-ti-list').selectOption('tiname-desc')
+    await sortButton(0).click()
     await expect(page.getByTestId('ti-info')).toHaveText(
       ['ccc\nccc', 'bbb\nbbb', 'aaa\naaa'],
       {useInnerText: true},
     )
-    await validateScreenshot(page, 'ti-list-sort-dropdown-tiname-desc')
+    await validateScreenshot(page, 'ti-list-sort-tiname-desc')
 
-    await page.locator('#cf-ti-list').selectOption('nummember-desc')
-    await expect(page.getByTestId('ti-member')).toHaveText(
-      [
-        'Members: 3\nClients: 0',
-        'Members: 1\nClients: 0',
-        'Members: 0\nClients: 0',
-      ],
-      {useInnerText: true},
-    )
-    await validateScreenshot(page, 'ti-list-sort-dropdown-nummember-desc')
-
-    await page.locator('#cf-ti-list').selectOption('nummember-asc')
+    await sortButton(1).click()
     await expect(page.getByTestId('ti-member')).toHaveText(
       [
         'Members: 0\nClients: 0',
@@ -925,7 +918,18 @@ test.describe('Trusted intermediaries', () => {
       ],
       {useInnerText: true},
     )
-    await validateScreenshot(page, 'ti-list-sort-dropdown-nummember-asc')
+    await validateScreenshot(page, 'ti-list-sort-nummember-asc')
+
+    await sortButton(1).click()
+    await expect(page.getByTestId('ti-member')).toHaveText(
+      [
+        'Members: 3\nClients: 0',
+        'Members: 1\nClients: 0',
+        'Members: 0\nClients: 0',
+      ],
+      {useInnerText: true},
+    )
+    await validateScreenshot(page, 'ti-list-sort-nummember-desc')
   })
 
   test('logging in as a trusted intermediary', async ({page}) => {

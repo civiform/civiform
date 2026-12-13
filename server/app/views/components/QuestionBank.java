@@ -17,7 +17,7 @@ public final class QuestionBank {
     return renderFilterAndSort(sortOptions, /* filter= */ Optional.empty());
   }
 
-  public static final DivTag renderFilterAndSort(
+  private static DivTag renderFilterAndSort(
       List<QuestionSortOption> sortOptions, Optional<String> filter) {
     return div()
         .withClasses("flex", "items-end", "mb-2")

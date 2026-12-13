@@ -5,4 +5,4 @@
 <span th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"></span>
 # ----------------------------------------------------------------------
 %OUTPUT
-<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span>
+<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span>

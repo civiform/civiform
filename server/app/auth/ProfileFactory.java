@@ -259,7 +259,7 @@ public final class ProfileFactory {
     // The name for a fake TI must not be unique so that screenshot tests stay consistent. Use an
     // underscore so that the name parser doesn't display "TI, Fake".
     tiApplicant.setFirstName("Fake_TI");
-    accountRepository.updateApplicant(tiApplicant);
+    accountRepository.updateApplicantSync(tiApplicant);
 
     return tiProfileData;
   }

@@ -1,3 +1,5 @@
+import {setElementHidden} from '@/util'
+
 export class ModalController {
   static abortController = new AbortController()
 
@@ -31,15 +33,15 @@ export class ModalController {
 
   static showModal(modalContainer: Element, modal: HTMLElement) {
     if (!this.avoidShowingModalAgain(modal)) {
-      modalContainer.classList.remove('hidden')
-      modal.classList.remove('hidden')
+      setElementHidden(modalContainer, false)
+      setElementHidden(modal, false)
       modal.focus()
     }
   }
 
   static hideModal(modalContainer: Element, modal: Element) {
-    modalContainer.classList.add('hidden')
-    modal.classList.add('hidden')
+    setElementHidden(modalContainer, true)
+    setElementHidden(modal, true)
   }
 
   /**

@@ -1,0 +1,36 @@
+%NAME cf:radio - item with disabled attribute
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'payment'
+name = 'payment'
+label = 'Payment Method'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <item id="credit" value="credit" label="Credit Card"/>
+  <item id="debit" value="debit" label="Debit Card" disabled="true"/>
+  <item id="paypal" value="paypal" label="PayPal"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Payment Method</legend
+    ><span id="error-message-payment" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="credit" name="payment" value="credit"
+      /><label class="usa-radio__label" for="credit">Credit Card</label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="debit" name="payment" value="debit" disabled="disabled"
+      /><label class="usa-radio__label" for="debit">Debit Card</label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="paypal" name="payment" value="paypal"
+      /><label class="usa-radio__label" for="paypal">PayPal</label
+    ></div
+  ></fieldset
+></div>

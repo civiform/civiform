@@ -54,7 +54,7 @@
             >
               <input hidden th:value="${csrfToken}" name="csrfToken" />
 
-              <div class="section-external">
+              <div class="margin-top-4">
                 <div
                   th:replace="~{applicant/blocks/ProgressBarFragment :: progressBar(${progressBar})}"
                 ></div>
@@ -66,7 +66,7 @@
               <!--/* If an alert is visible, add some extra spacing. */-->
               <div
                 th:if="${eligibilityAlertSettings.title.isPresent()}"
-                class="section-spacing"
+                class="height-3"
               ></div>
 
               <div
@@ -75,6 +75,7 @@
 
               <div
                 th:each="question: ${applicationParams.block().getVisibleQuestions()}"
+                class="margin-top-3"
               >
                 <div
                   th:replace="~{questiontypes/QuestionFragment :: applicant-question(
@@ -84,7 +85,7 @@
                 ></div>
               </div>
 
-              <div class="section-external">
+              <div class="margin-top-4">
                 <div>
                   <!-- The "show-error-modal" div acts like a boolean. Its presence indicates an error modal should be shown on page load. -->
                   <div th:if="${showErrorModal}" id="show-error-modal"></div>

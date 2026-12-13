@@ -1,0 +1,22 @@
+%NAME cf:input - email input type
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'email'
+name = 'email'
+label = 'Email'
+type = 'email'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:type="${type}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="email">Email</label
+  ><span id="error-message-email" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="email" class="usa-input" id="email" name="email"
+/></div>

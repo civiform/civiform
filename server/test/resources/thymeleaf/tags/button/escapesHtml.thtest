@@ -1,0 +1,18 @@
+%NAME cf:button - escapes HTML special characters in attributes and text
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'saveBtn'
+name = 'action'
+value = 'save "draft" & close'
+text = 'Save "Draft" & <Continue>'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button
+  th:id="${id}"
+  th:name="${name}"
+  th:value="${value}"
+  th:text="${text}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="button" class="usa-button" id="saveBtn" name="action" value="save &quot;draft&quot; &amp; close">Save &quot;Draft&quot; &amp; &lt;Continue&gt;</button>

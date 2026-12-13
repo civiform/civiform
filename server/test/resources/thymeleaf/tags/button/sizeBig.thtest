@@ -1,0 +1,11 @@
+%NAME cf:button - big size via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+size = 'big'
+text = 'Big Button'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button th:size="${size}" th:text="${text}" />
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="button" class="usa-button usa-button--big">Big Button</button>

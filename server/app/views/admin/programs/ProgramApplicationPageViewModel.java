@@ -8,8 +8,7 @@ import views.BaseViewModel;
 /**
  * ViewModel for the program admin's view of a single submitted application (Thymeleaf).
  *
- * <p>Rendered with {@code ProgramApplicationPage.html} inside the transitional {@code
- * LegacyTailwindLayout}.
+ * <p>Rendered with {@code ProgramApplicationPage.html} inside the {@code TransitionalLayout}.
  */
 @Data
 @Builder

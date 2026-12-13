@@ -5,9 +5,9 @@
   duplicate-question handling options.
 */-->
 <div id="program-data" class="spacing-1">
-  <h3>Program preview</h3>
+  <h3 th:text="#{adminProgramImport.preview.heading}"></h3>
   <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert('Please review the program name and details before saving.', false, '')}"
+    th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(#{adminProgramImport.preview.review}, false, '')}"
   ></div>
   <!--/* Slim alert with a per-request type (info, or warning when there are
        duplicate questions), so the type class is a model value. */-->
@@ -33,7 +33,9 @@
     </div>
   </div>
   <h2 class="text-semibold" th:text="${model.programTitle}"></h2>
-  <h4 th:text="|Admin name: ${model.adminName}|"></h4>
+  <h4
+    th:text="#{adminProgramImport.preview.adminName(${model.adminName})}"
+  ></h4>
 
   <!--/* All program content is displayed inside the form, so that the
        duplicate-handling radio options are submitted along with the program
@@ -54,24 +56,25 @@
       class="usa-fieldset"
       data-testid="toplevel-duplicate-handling"
     >
-      <legend class="usa-legend text-semibold font-sans-xs">
-        How do you want to handle all duplicate questions?
-      </legend>
-      <div class="text-base">
-        Selecting an option for any individual question will override this
-        selection
-      </div>
+      <legend
+        class="usa-legend text-semibold font-sans-xs"
+        th:text="#{adminProgramImport.duplicates.all.heading}"
+      ></legend>
       <div
-        th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption('toplevelDuplicateQuestionHandling', 'DECIDE_FOR_EACH', 'Decide for each duplicate question individually', true)}"
+        class="text-base"
+        th:text="#{adminProgramImport.duplicates.all.description}"
       ></div>
       <div
-        th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption('toplevelDuplicateQuestionHandling', 'USE_EXISTING', 'Use the existing questions', false)}"
+        th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption('toplevelDuplicateQuestionHandling', 'DECIDE_FOR_EACH', #{adminProgramImport.duplicates.all.decideForEach}, true)}"
       ></div>
       <div
-        th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption('toplevelDuplicateQuestionHandling', 'CREATE_DUPLICATE', 'Create new duplicate questions', false)}"
+        th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption('toplevelDuplicateQuestionHandling', 'USE_EXISTING', #{adminProgramImport.duplicates.all.useExisting}, false)}"
       ></div>
       <div
-        th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption('toplevelDuplicateQuestionHandling', 'OVERWRITE_EXISTING', 'Overwrite all instances of the existing questions', false)}"
+        th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption('toplevelDuplicateQuestionHandling', 'CREATE_DUPLICATE', #{adminProgramImport.duplicates.all.createDuplicates}, false)}"
+      ></div>
+      <div
+        th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption('toplevelDuplicateQuestionHandling', 'OVERWRITE_EXISTING', #{adminProgramImport.duplicates.all.overwrite}, false)}"
       ></div>
     </fieldset>
 
@@ -88,16 +91,18 @@
     </th:block>
 
     <div class="display-flex spacing-override-3">
-      <button type="submit" class="usa-button" id="hx-submit-button">
-        Save
-      </button>
+      <button
+        type="submit"
+        class="usa-button"
+        id="hx-submit-button"
+        th:text="#{adminProgramImport.preview.save}"
+      ></button>
       <button
         type="button"
         th:attr="data-redirect-to=${model.startOverUrl}"
         class="usa-button usa-button--outline"
-      >
-        Delete and start over
-      </button>
+        th:text="#{adminProgramImport.preview.startOver}"
+      ></button>
     </div>
 
     <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />

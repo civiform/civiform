@@ -1,4 +1,4 @@
-%NAME clientCard - account without an applicant keeps empty placeholders
+%NAME clientCard - account without an applicant keeps the notes column in place
 %TEMPLATE_MODE HTML
 %CONTEXT
 client = @views.trustedintermediary.TrustedIntermediaryClientListPageViewModel$Client@builder() \
@@ -21,29 +21,20 @@ label.notes=Notes
 %OUTPUT
 <li class="usa-card grid-col-12">
   <div class="usa-card__container">
-    <div class="usa-card__header flex justify-between">
-      <div class="flex-col">
-        <div class="flex">
+    <div class="usa-card__header display-flex flex-justify">
+      <div>
+        <div class="display-flex flex-align-center">
           <h2 class="usa-card__heading">&lt;Unnamed User&gt;</h2>
-          <u class="ml-2"
-            ><a
-              id="edit-client"
-              href="/admin/tiDash/editClientForm/7"
-              class="text-blue-600 hover:text-blue-500 inline-flex items-center"
-              >Edit</a
-            ></u
-          >
+          <a id="edit-client" href="/admin/tiDash/editClientForm/7" class="usa-link margin-left-1">Edit</a>
         </div>
-        <div></div>
       </div>
-      <div></div>
     </div>
-    <div class="usa-card__body flex">
-      <div class="w-2/5"></div>
-      <div class="ml-10 w-2/5"></div>
-      <div class="ml-10 w-3/5">
+    <div class="usa-card__body display-flex">
+      <div class="flex-2"></div>
+      <div class="flex-2 margin-left-5"></div>
+      <div class="flex-3 margin-left-5">
         <label for="card_notes">Notes</label>
-        <p class="text-xs" id="card_notes"></p>
+        <p class="margin-0 font-sans-3xs" id="card_notes"></p>
       </div>
     </div>
   </div>

@@ -1,0 +1,23 @@
+%NAME cf:input - dynamic th:value with literal entity text is escaped and th:data-* entity expressions evaluate
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'entityInput'
+name = 'entityInput'
+label = 'Entity Test'
+value = 'Literal &quot;text&quot;'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:value="${value}"
+  th:data-check="${1 &lt; 2}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="entityInput">Entity Test</label
+  ><span id="error-message-entityInput" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input" id="entityInput" name="entityInput" value="Literal &amp;quot;text&amp;quot;" data-check="true"
+/></div>

@@ -172,8 +172,8 @@ POST    /admin/settings                                                        c
 # Admin reporting
 GET     /admin/reporting                                                       controllers.admin.AdminReportingController.index(request: Request)
 GET     /admin/reporting/:programSlug                                          controllers.admin.AdminReportingController.show(request: Request, programSlug: String)
-GET     /admin/reporting/:programSlug/download                                 controllers.admin.AdminReportingController.downloadProgramCsv(programSlug: String)
-GET     /admin/reporting/download/:dataSetName                                 controllers.admin.AdminReportingController.downloadCsv(dataSetName: String)
+GET     /admin/reporting/:programSlug/download                                 controllers.admin.AdminReportingController.downloadProgramCsv(request: Request, programSlug: String)
+GET     /admin/reporting/download/:dataSetName                                 controllers.admin.AdminReportingController.downloadCsv(request: Request, dataSetName: String)
 
 # Admin api bridge
 GET     /admin/api-bridge/discovery                                            controllers.admin.apibridge.DiscoveryController.discovery(request: Request)

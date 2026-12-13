@@ -55,10 +55,6 @@ public final class ViewUtils {
     return makeSvgToolTip(toolTipText, icon, Optional.of("right-1/2 mt-2.5"));
   }
 
-  public static DivTag makeSvgToolTip(String toolTipText, Icons icon) {
-    return makeSvgToolTip(toolTipText, icon, Optional.of("mt-2.5"));
-  }
-
   public static DivTag makeSvgToolTipRightAnchoredWithLink(
       String toolTipText, Icons icon, String linkText, String linkRef) {
     ATag link =
@@ -167,7 +163,7 @@ public final class ViewUtils {
    * @param classes Additional classes to apply to the badge.
    * @return DivTag containing the badge.
    */
-  public static DivTag makeBadgeWithIcon(Icons icon, String text, String... classes) {
+  private static DivTag makeBadgeWithIcon(Icons icon, String text, String... classes) {
     return div()
         .withClasses(
             "rounded-lg",

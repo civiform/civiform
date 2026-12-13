@@ -1304,8 +1304,6 @@ tooltip.removeEnumeratorQuestionDisabled=
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
-# Caption for the table showing submissions by program
-caption.submissionsByProgram=按計劃提交的資料（所有計劃）
 # Column header for program name
 content.program=計劃
 # Column header for number of submissions
@@ -1320,8 +1318,6 @@ content.timeToCompleteP75=完成時間（第 75 頁）
 content.timeToCompleteP99=完成時間（第 99 頁）
 # Text on button to download CSV file
 button.downloadCsv=下載 CSV
-# Caption for the table showing submissions by month
-caption.submissionsByMonth=按月份提交的資料（所有計劃）
 # Column header for month
 content.month=月份
 

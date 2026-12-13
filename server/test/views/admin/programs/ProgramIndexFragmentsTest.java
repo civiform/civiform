@@ -21,7 +21,7 @@ public final class ProgramIndexFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "programCardDraftAndActive.thtest");
   }
 
-  /** External program: image, incomplete translation, and an invisible extra-actions button. */
+  /** External program: image, incomplete translation, and no extra-actions dropdown. */
   @Test
   public void programCard_externalActiveRowWithImageAndNoExtraActions() {
     ThymeleafFragmentTester.run(DIR + "programCardExternalActive.thtest");

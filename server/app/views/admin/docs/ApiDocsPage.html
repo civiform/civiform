@@ -5,7 +5,9 @@
   xmlns:th="http://www.thymeleaf.org"
   xmlns:cf="https://civiform.us/thymeleaf/cf"
 >
-  <div class="spacing-4">
+  <!--/* padding-top-4 keeps the tabs off the heading divider. The layout
+         adds no top spacing to page content. */-->
+  <div class="spacing-4 padding-top-4">
     <!--/* Tabs */-->
     <nav
       th:aria-label="#{adminApiDocs.tabs.ariaLabel}"
@@ -138,7 +140,7 @@
                         ></dt>
                         <dd class="margin-left-0">
                           <pre
-                            class="api-docs-tag"
+                            class="bg-base-lightest display-inline"
                           ><code th:text="${question.questionNameKey}"></code></pre>
                         </dd>
                       </div>
@@ -149,7 +151,7 @@
                         ></dt>
                         <dd class="margin-left-0">
                           <pre
-                            class="api-docs-tag"
+                            class="bg-base-lightest display-inline"
                           ><code th:text="${question.type}"></code></pre>
                         </dd>
                       </div>
@@ -181,7 +183,7 @@
                                     th:each="opt, iterStat : ${question.currentOptions}"
                                   >
                                     <pre
-                                      class="api-docs-tag"
+                                      class="bg-base-lightest display-inline"
                                     ><code th:text="${opt}"></code></pre>
                                     <span th:if="${!iterStat.last}">, </span>
                                   </th:block>
@@ -194,7 +196,7 @@
                                     th:each="opt, iterStat : ${question.allHistoricOptions}"
                                   >
                                     <pre
-                                      class="api-docs-tag"
+                                      class="bg-base-lightest display-inline"
                                     ><code th:text="${opt}"></code></pre>
                                     <span th:if="${!iterStat.last}">, </span>
                                   </th:block>

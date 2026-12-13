@@ -1,4 +1,8 @@
-import {addEventListenerToElements, assertNotNull} from '@/util'
+import {
+  addEventListenerToElements,
+  assertNotNull,
+  setElementHidden,
+} from '@/util'
 import {ModalController} from '@/modal'
 
 class AdminQuestionEdit {
@@ -188,16 +192,19 @@ class AdminQuestionEdit {
 
   addMapTagButtonHandlers() {
     addEventListenerToElements('#add-map-tag-button', 'click', (event) => {
-      const target = event.target as HTMLButtonElement
-      target.classList.add('hidden')
+      // currentTarget, not target: the click can land on the button's icon.
+      const addButton = event.currentTarget as HTMLButtonElement
+      setElementHidden(addButton, true)
+
       const tagContainer = document.querySelector(
         '.map-tag-setting-container',
       ) as HTMLDivElement
-      tagContainer.classList.remove('hidden')
+      setElementHidden(tagContainer, false)
+
       const deleteButton = document.getElementById(
         'delete-map-tag-button',
       ) as HTMLButtonElement
-      deleteButton.classList.remove('hidden')
+      setElementHidden(deleteButton, false)
     })
 
     addEventListenerToElements('#delete-map-tag-button', 'click', () => {
@@ -220,11 +227,12 @@ class AdminQuestionEdit {
       valueInput.value = ''
       textarea.value = ''
       select.selectedIndex = 0
-      tagContainer.classList.add('hidden')
+      setElementHidden(tagContainer, true)
+
       const addButton = document.getElementById(
         'add-map-tag-button',
       ) as HTMLButtonElement
-      addButton.classList.remove('hidden')
+      setElementHidden(addButton, false)
     })
   }
 

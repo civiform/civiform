@@ -1,0 +1,20 @@
+%NAME cf:select - name containing spaces throws IllegalStateException
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'spaces'
+name = 'select name'
+label = 'Select'
+isValid = null
+validationMessage = 'Required'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:is-valid="${isValid}"
+  th:validation-message="${validationMessage}">
+  <option value="">Select</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

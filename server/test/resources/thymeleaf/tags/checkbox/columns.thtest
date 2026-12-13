@@ -1,0 +1,45 @@
+%NAME cf:checkbox - columns attribute adds multi-column group class
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'interests'
+name = 'interests'
+label = 'Interests'
+columns = '2'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:checkbox
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:columns="${columns}">
+  <item id="sports" value="sports" label="Sports"/>
+  <item id="music" value="music" label="Music"/>
+  <item id="art" value="art" label="Art"/>
+  <item id="tech" value="tech" label="Technology"/>
+</cf:checkbox>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Interests</legend
+    ><span id="error-message-interests" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="checkbox-group checkbox-group-col-2"
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="sports" name="interests" value="sports"
+        /><label class="usa-checkbox__label" for="sports">Sports</label
+      ></div
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="music" name="interests" value="music"
+        /><label class="usa-checkbox__label" for="music">Music</label
+      ></div
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="art" name="interests" value="art"
+        /><label class="usa-checkbox__label" for="art">Art</label
+      ></div
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="tech" name="interests" value="tech"
+        /><label class="usa-checkbox__label" for="tech">Technology</label
+      ></div
+    ></div
+  ></fieldset
+></div>

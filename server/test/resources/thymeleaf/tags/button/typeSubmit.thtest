@@ -1,0 +1,11 @@
+%NAME cf:button - type submit via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+type = 'submit'
+text = 'Submit Form'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button th:type="${type}" th:text="${text}" />
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="submit" class="usa-button">Submit Form</button>

@@ -87,8 +87,7 @@ public final class TrustedIntermediaryControllerTest extends WithMockedProfiles 
         repo.getTrustedIntermediaryGroup(profileUtils.currentUserProfile(request)).get();
     Result result = tiController.addClient(trustedIntermediaryGroup.id, request);
     assertThat(result.status()).isEqualTo(OK);
-    Optional<ApplicantModel> testApplicant =
-        repo.lookupApplicantByEmail("sample3@fake.com").toCompletableFuture().join();
+    Optional<ApplicantModel> testApplicant = repo.lookupApplicantByEmail("sample3@fake.com");
     AccountModel account = testApplicant.get().getAccount();
     TrustedIntermediaryGroupModel tiGroup2 =
         repo.createNewTrustedIntermediaryGroup("testGroup", "Unit Testing Group");
@@ -185,8 +184,7 @@ public final class TrustedIntermediaryControllerTest extends WithMockedProfiles 
         repo.getTrustedIntermediaryGroup(profileUtils.currentUserProfile(request)).get();
     Result result = tiController.addClient(trustedIntermediaryGroup.id, request);
     assertThat(result.status()).isEqualTo(OK);
-    Optional<ApplicantModel> testApplicant =
-        repo.lookupApplicantByEmail("testUpdate@fake.com").toCompletableFuture().join();
+    Optional<ApplicantModel> testApplicant = repo.lookupApplicantByEmail("testUpdate@fake.com");
     AccountModel account = testApplicant.get().getAccount();
     account.setManagedByGroup(trustedIntermediaryGroup);
     account.save();
@@ -296,8 +294,7 @@ public final class TrustedIntermediaryControllerTest extends WithMockedProfiles 
         repo.getTrustedIntermediaryGroup(profileUtils.currentUserProfile(request)).get();
     Result result = tiController.addClient(trustedIntermediaryGroup.id, request);
     assertThat(result.status()).isEqualTo(OK);
-    Optional<ApplicantModel> testApplicant =
-        repo.lookupApplicantByEmail("sample2@fake.com").toCompletableFuture().join();
+    Optional<ApplicantModel> testApplicant = repo.lookupApplicantByEmail("sample2@fake.com");
     assertThat(testApplicant.get().getDateOfBirth().get().toString()).isEqualTo("2022-07-18");
   }
 
@@ -409,8 +406,7 @@ public final class TrustedIntermediaryControllerTest extends WithMockedProfiles 
         repo.getTrustedIntermediaryGroup(profileUtils.currentUserProfile(request)).get();
     Result result = tiController.addClient(trustedIntermediaryGroup.id, request);
     assertThat(result.status()).isEqualTo(OK);
-    Optional<ApplicantModel> testApplicant =
-        repo.lookupApplicantByEmail(email).toCompletableFuture().join();
+    Optional<ApplicantModel> testApplicant = repo.lookupApplicantByEmail(email);
     assertThat(testApplicant.get().getDateOfBirth().get().toString()).isEqualTo("2022-07-18");
     AccountModel account = repo.lookupAccountByEmail(email).get();
     return account;

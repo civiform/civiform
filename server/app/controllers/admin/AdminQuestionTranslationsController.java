@@ -181,9 +181,7 @@ public final class AdminQuestionTranslationsController extends CiviFormControlle
   private QuestionDefinition getDraftQuestionDefinition(String questionName) {
     Optional<QuestionDefinition> draftQuestionMaybe =
         questionService
-            .getReadOnlyQuestionService()
-            .toCompletableFuture()
-            .join()
+            .getReadOnlyQuestionServiceSync()
             .getActiveAndDraftQuestions()
             .getDraftQuestionDefinition(questionName);
 
@@ -194,9 +192,7 @@ public final class AdminQuestionTranslationsController extends CiviFormControlle
     // If no draft is found, return the active question
     Optional<QuestionDefinition> activeQuestionMaybe =
         questionService
-            .getReadOnlyQuestionService()
-            .toCompletableFuture()
-            .join()
+            .getReadOnlyQuestionServiceSync()
             .getActiveAndDraftQuestions()
             .getActiveQuestionDefinition(questionName);
 

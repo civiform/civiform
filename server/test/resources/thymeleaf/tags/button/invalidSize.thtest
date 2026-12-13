@@ -1,0 +1,13 @@
+%NAME cf:button - invalid size throws IllegalArgumentException
+%TEMPLATE_MODE HTML
+%CONTEXT
+size = 'small'
+text = 'Button'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button
+  th:size="${size}"
+  th:text="${text}"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalArgumentException

@@ -10,11 +10,13 @@ toast.errorMessageOutline=Error: {0}
 <div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: inputField('date', 'date-of-birth-input', 'dob', 'Date of birth', true, ${field}, null, null, null)}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="mb-2">
-  <label for="date-of-birth-input" class="usa-label mt-0"
-    >Date of birth<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
-  >
-  <div class="flex flex-col">
+<div class="usa-form-group">
+  <div class="display-flex flex-align-center">
+    <label id="date-of-birth-input-label" for="date-of-birth-input" class="usa-label margin-top-0"
+      >Date of birth<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
+    >
+  </div>
+  <div class="display-flex flex-column">
     <input
       type="date"
       value=""
@@ -26,7 +28,7 @@ toast.errorMessageOutline=Error: {0}
       name="dob"
       class="usa-input usa-input--error"
     />
-    <div id="date-of-birth-input-errors" class="text-red-600 text-xs p-1">
+    <div id="date-of-birth-input-errors" class="usa-error-message">
       <div>Error: Date of birth required</div>
       <div>Error: Second error</div>
     </div>

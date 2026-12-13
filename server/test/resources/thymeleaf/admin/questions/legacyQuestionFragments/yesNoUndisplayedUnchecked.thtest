@@ -1,5 +1,9 @@
 %NAME yesNo - existing question hides the label; undisplayed option is unchecked
 %TEMPLATE_MODE HTML
+%MESSAGES
+adminQuestionForm.yesNo.selectOptions=Select answer options
+adminQuestionForm.yesNo.adminId=Admin ID:
+adminQuestionForm.yesNo.optionText=Option text:
 # Existing question: no label, saved options keep their saved state. The
 # admin hid "maybe", so it renders unchecked. Required "yes" is still
 # locked and checked, with its hidden posting input.
@@ -16,58 +20,50 @@ yesNoConfig = new views.admin.questions.YesNoConfig(false, \
 <th:block th:replace="~{admin/questions/fragments/YesNoFragment :: build(${yesNoConfig})}"></th:block>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="cf-multi-option-question-option grid items-center">
+<div class="cf-multi-option-question-option">
   <input name="optionIds[]" value="1" class="display-none" />
   <input name="optionAdminNames[]" value="yes" class="display-none" />
   <input name="options[]" value="Yes" class="display-none" />
-  <div
-    class="usa-checkbox flex-align-center border-width-1px border-base radius-md grid-row items-center padding-1 margin-1"
-  >
+  <div class="usa-checkbox">
     <input
       id="yes"
       type="checkbox"
       name="displayedOptionIds[]"
       value="1"
-      class="usa-checkbox__input"
+      class="usa-checkbox__input usa-checkbox__input--tile"
       checked="checked"
       disabled="disabled"
     />
     <label
       for="yes"
       aria-label="Admin ID: yes. Option text: Yes."
-      class="usa-checkbox__label margin-top-0 flex flex-align-center"
+      class="usa-checkbox__label"
     >
-      <div class="flex-column">
-        <div><strong>Admin ID: </strong>yes</div>
-        <div><strong>Option text: </strong>Yes</div>
-      </div>
+      <span class="display-block"><strong>Admin ID: </strong>yes</span>
+      <span class="display-block"><strong>Option text: </strong>Yes</span>
     </label>
   </div>
   <input type="hidden" name="displayedOptionIds[]" value="1" />
 </div>
-<div class="cf-multi-option-question-option grid items-center">
+<div class="cf-multi-option-question-option">
   <input name="optionIds[]" value="3" class="display-none" />
   <input name="optionAdminNames[]" value="maybe" class="display-none" />
   <input name="options[]" value="Maybe" class="display-none" />
-  <div
-    class="usa-checkbox flex-align-center border-width-1px border-base radius-md grid-row items-center padding-1 margin-1"
-  >
+  <div class="usa-checkbox">
     <input
       id="maybe"
       type="checkbox"
       name="displayedOptionIds[]"
       value="3"
-      class="usa-checkbox__input"
+      class="usa-checkbox__input usa-checkbox__input--tile"
     />
     <label
       for="maybe"
       aria-label="Admin ID: maybe. Option text: Maybe."
-      class="usa-checkbox__label margin-top-0 flex flex-align-center"
+      class="usa-checkbox__label"
     >
-      <div class="flex-column">
-        <div><strong>Admin ID: </strong>maybe</div>
-        <div><strong>Option text: </strong>Maybe</div>
-      </div>
+      <span class="display-block"><strong>Admin ID: </strong>maybe</span>
+      <span class="display-block"><strong>Option text: </strong>Maybe</span>
     </label>
   </div>
 </div>

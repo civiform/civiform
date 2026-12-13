@@ -10,36 +10,38 @@
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
         ></svg>
-        <span>Back to all programs</span>
+        <span th:text="#{adminProgramExport.back}"></span>
       </a>
     </div>
 
     <div class="spacing-1">
-      <h1>Export a program</h1>
-      <p>
-        To export a program, either copy the JSON file content or download the
-        JSON file to your local device.
-      </p>
+      <h1 th:text="#{adminProgramExport.heading}"></h1>
+      <p th:text="#{adminProgramExport.description}"></p>
     </div>
     <hr class="usa-hr" />
 
     <div id="json-preview" class="spacing-3">
-      <h2 th:text="|JSON export for ${model.adminName}|"></h2>
+      <h2 th:text="#{adminProgramExport.json.heading(${model.adminName})}"></h2>
       <form method="POST" th:action="${model.downloadUrl}" class="spacing-3">
         <div class="display-flex">
           <button
             type="button"
             id="copy-json-button"
             class="usa-button usa-button--outline"
-          >
-            Copy JSON
-          </button>
-          <button type="submit" class="usa-button usa-button--outline">
-            Download JSON
-          </button>
+            th:text="#{adminProgramExport.json.copy}"
+          ></button>
+          <button
+            type="submit"
+            class="usa-button usa-button--outline"
+            th:text="#{adminProgramExport.json.download}"
+          ></button>
         </div>
 
-        <label for="program-json" class="usa-sr-only">Program JSON</label>
+        <label
+          for="program-json"
+          class="usa-sr-only"
+          th:text="#{adminProgramExport.json.label}"
+        ></label>
         <textarea
           rows="12"
           maxlength="10000"

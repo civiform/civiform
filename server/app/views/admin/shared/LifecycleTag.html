@@ -1,0 +1,16 @@
+<!--/*
+  Draft, active or archived tag on the program and question list cards.
+
+  stage: 'active', 'draft' or 'archived'
+  text: the localized tag text
+*/-->
+<span
+  th:fragment="lifecycleTag(stage, text)"
+  class="display-inline-flex flex-align-center flex-none padding-x-1 radius-sm font-sans-2xs line-height-sans-3 text-ink"
+  th:classappend="${stage == 'active'} ? 'bg-green-warm-10' : (${stage == 'archived'} ? 'bg-warning-lighter' : 'bg-violet-10')"
+>
+  <svg
+    th:replace="~{admin/shared/LegacySvgFragments :: iconNoiseControlOff(${stage == 'active'} ? 'usa-icon margin-right-05 text-success' : (${stage == 'archived'} ? 'usa-icon margin-right-05 text-warning-dark' : 'usa-icon margin-right-05 text-violet-50v'))}"
+  ></svg
+  ><span th:text="${text}"></span>
+</span>

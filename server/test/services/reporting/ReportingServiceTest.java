@@ -3,6 +3,7 @@ package services.reporting;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableSet;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -48,7 +49,8 @@ public final class ReportingServiceTest extends ResetPostgres {
 
     var parser =
         CSVParser.parse(
-            service.applicationCountsByMonthCsv(), CSVFormat.DEFAULT.builder().setHeader().get());
+            service.applicationCountsByMonthCsv(service.getMonthlyStats()),
+            CSVFormat.DEFAULT.builder().setHeader().get());
 
     assertThat(parser.getHeaderNames())
         .containsExactly(
@@ -68,7 +70,8 @@ public final class ReportingServiceTest extends ResetPostgres {
 
     parser =
         CSVParser.parse(
-            service.applicationCountsByProgramCsv(), CSVFormat.DEFAULT.builder().setHeader().get());
+            service.applicationCountsByProgramCsv(service.getMonthlyStats()),
+            CSVFormat.DEFAULT.builder().setHeader().get());
     assertThat(parser.getHeaderNames())
         .containsExactly(
             "Program",
@@ -104,6 +107,53 @@ public final class ReportingServiceTest extends ResetPostgres {
     assertThat(records.get(1).toList())
         .containsExactly("12/2020", "2", "00:10:25", "00:12:30", "00:14:35", "00:16:35");
     assertThat(records.size()).isEqualTo(2);
+  }
+
+  @Test
+  public void getMonthlyStatsForPrograms_onlyCountsGivenPrograms() throws IOException {
+    insertFakeApplicationsAndRefreshDatabaseView();
+
+    ReportingService.MonthlyStats stats =
+        service.getMonthlyStatsForPrograms(ImmutableSet.of("Fake Program A"));
+
+    List<CSVRecord> byProgram =
+        CSVParser.parse(
+                service.applicationCountsByProgramCsv(stats),
+                CSVFormat.DEFAULT.builder().setHeader().get())
+            .getRecords();
+    assertThat(byProgram).hasSize(1);
+    assertThat(byProgram.get(0).get("Program")).isEqualTo("Fake Program A");
+
+    // With one program, the all-program monthly totals are that program's monthly stats.
+    List<List<String>> byMonth =
+        CSVParser.parse(
+                service.applicationCountsByMonthCsv(stats),
+                CSVFormat.DEFAULT.builder().setHeader().get())
+            .getRecords()
+            .stream()
+            .map(CSVRecord::toList)
+            .toList();
+    List<List<String>> programAByMonth =
+        CSVParser.parse(
+                service.applicationsToProgramByMonthCsv("Fake Program A"),
+                CSVFormat.DEFAULT.builder().setHeader().get())
+            .getRecords()
+            .stream()
+            .map(CSVRecord::toList)
+            .toList();
+    assertThat(byMonth).hasSize(2);
+    assertThat(byMonth).isEqualTo(programAByMonth);
+  }
+
+  @Test
+  public void getMonthlyStatsForPrograms_noPrograms_isEmpty() {
+    insertFakeApplicationsAndRefreshDatabaseView();
+
+    ReportingService.MonthlyStats stats = service.getMonthlyStatsForPrograms(ImmutableSet.of());
+
+    assertThat(stats.monthlySubmissionsByProgram()).isEmpty();
+    assertThat(stats.monthlySubmissionsAggregated()).isEmpty();
+    assertThat(stats.totalSubmissionsByProgram()).isEmpty();
   }
 
   private void insertFakeApplicationsAndRefreshDatabaseView() {

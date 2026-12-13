@@ -32,7 +32,7 @@ public final class ProgramAcls {
   public boolean hasProgramViewPermission(CiviFormProfile civiFormProfile) {
     // only a TI profile holder can access the program
     if (civiFormProfile.isTrustedIntermediary()) {
-      AccountModel currentAccount = civiFormProfile.getAccount().join();
+      AccountModel currentAccount = civiFormProfile.getAccountSync();
       // If the TI is applying on behalf of a client, then the currentAccount will be the
       // client account. Hence, we should check if the TIOrg Id present in getManagedByGroup() is
       // part of tiProgramViewAcls list.

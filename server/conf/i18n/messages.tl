@@ -1304,8 +1304,6 @@ tooltip.removeEnumeratorQuestionDisabled=
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
-# Caption for the table showing submissions by program
-caption.submissionsByProgram=Mga isinumite ayon sa programa (lahat ng programa)
 # Column header for program name
 content.program=Programa
 # Column header for number of submissions
@@ -1320,8 +1318,6 @@ content.timeToCompleteP75=Oras upang kumpletuhin (p75)
 content.timeToCompleteP99=Oras upang kumpletuhin (p99)
 # Text on button to download CSV file
 button.downloadCsv=I-download ang CSV
-# Caption for the table showing submissions by month
-caption.submissionsByMonth=Mga isinumite ayon sa buwan (lahat ng programa)
 # Column header for month
 content.month=Buwan
 

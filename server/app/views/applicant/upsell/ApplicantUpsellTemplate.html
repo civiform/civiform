@@ -25,18 +25,18 @@
               class="margin-1"
             ></div>
 
-            <section class="section-external">
+            <section class="margin-top-4">
               <div
                 th:replace="~{components/AlertFragment :: alert(alertSettings=${successAlertSettings}, headingLevel='H2', role='status')}"
               ></div>
             </section>
 
-            <section class="usa-prose section-internal">
+            <section class="usa-prose margin-top-3">
               <h2 th:text="#{heading.yourSubmissionInformation}"></h2>
 
               <!-- We need h4 style for the headings, but accessibility checker
                doesn't allow skipping from h2 to h4 -->
-              <div class="content">
+              <div class="margin-y-105">
                 <h3
                   th:text="#{heading.applicantName}"
                   class="cf-prose-h4 margin-0"
@@ -44,7 +44,7 @@
                 <p class="margin-0" th:text="${applicantName}"></p>
               </div>
 
-              <div class="content">
+              <div class="margin-y-105">
                 <h3
                   th:text="#{heading.confirmationNumber}"
                   class="cf-prose-h4 margin-0"
@@ -55,7 +55,7 @@
                 ></p>
               </div>
 
-              <div class="content">
+              <div class="margin-y-105">
                 <h3
                   th:text="#{heading.dateSubmitted}"
                   class="cf-prose-h4 margin-0"
@@ -63,7 +63,7 @@
                 <p th:text="${dateSubmitted}" class="cf-bt-date margin-0"></p>
               </div>
 
-              <div class="content">
+              <div class="margin-y-105">
                 <h4
                   th:text="#{heading.forYourRecords}"
                   class="cf-prose-h4 margin-0"
@@ -71,7 +71,7 @@
                 <p class="margin-0" th:text="#{content.youCanPrint}"></p>
               </div>
 
-              <div class="section-internal">
+              <div class="margin-top-3">
                 <a
                   th:href="${downloadHref}"
                   class="usa-button"
@@ -81,7 +81,7 @@
 
               <section
                 th:if="${not #strings.isEmpty(customConfirmationMessageHtml)}"
-                class="usa-prose section-internal"
+                class="usa-prose margin-top-3"
               >
                 <h2 th:text="#{heading.nextSteps}"></h2>
                 <p th:utext="${customConfirmationMessageHtml}"></p>
@@ -93,7 +93,7 @@
                 ></div>
               </div>
 
-              <div class="section-internal">
+              <div class="margin-top-3">
                 <a
                   th:if="${isGuest}"
                   href="#login-dialog-upsell"
@@ -117,14 +117,14 @@
       </div>
 
       <!--/* Program cards */-->
-      <section th:if="${showProgramsCardsSection}" class="section-external">
+      <section th:if="${showProgramsCardsSection}" class="margin-top-4">
         <div class="grid-container">
           <div class="grid-row">
             <div class="tablet:grid-col-8 usa-prose">
               <h2 th:text="#{content.otherProgramsToApplyFor}"></h2>
             </div>
           </div>
-          <div class="section-internal">
+          <div class="margin-top-3">
             <div
               th:replace="~{applicant/programindex/ProgramCardsSectionFragment :: cardsSection(${cardsSection.get()}, null)}"
             ></div>
@@ -132,7 +132,7 @@
         </div>
       </section>
 
-      <div th:unless="${showProgramsCardsSection}" class="page-spacing">
+      <div th:unless="${showProgramsCardsSection}" class="height-4">
         <!--/* Add spacing only when the 'Program Cards' section is hidden, since that section adds its own bottom margins. */-->
       </div>
     </main>

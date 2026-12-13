@@ -2360,7 +2360,6 @@ public final class ProgramBlocksView extends ProgramBaseView {
 
     return Modal.builder()
         .setModalId("block-delete-modal")
-        .setLocation(Modal.Location.ADMIN_FACING)
         .setContent(deleteBlockForm)
         .setModalTitle(String.format("Delete %s?", blockDefinition.name()))
         .setTriggerButtonContent(deleteScreenButton)
@@ -2417,7 +2416,6 @@ public final class ProgramBlocksView extends ProgramBaseView {
             .withClasses(ButtonStyles.OUTLINED_WHITE_WITH_ICON);
     return Modal.builder()
         .setModalId("block-description-modal")
-        .setLocation(Modal.Location.ADMIN_FACING)
         .setContent(blockDescriptionForm)
         .setModalTitle(modalTitle)
         .setTriggerButtonContent(editScreenButton)

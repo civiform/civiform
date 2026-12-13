@@ -547,15 +547,15 @@ test.describe('program migration', () => {
       ).toContainText('Sample Address Question')
       await expect(
         page.getByTestId('question-admin-name-Sample Address Question'),
-      ).not.toContainText('Sample Address Question -_-')
+      ).not.toContainText('Sample Address Question - copy')
       // We created duplicates, so we should see the de-duped/suffixed name
       await expect(
-        page.getByTestId('question-admin-name-Sample Currency Question -_- a'),
-      ).toContainText('Sample Currency Question -_- a')
+        page.getByTestId('question-admin-name-Sample Currency Question - copy'),
+      ).toContainText('Sample Currency Question - copy')
       await page.getByText('Screen 2').click()
       await expect(
-        page.getByTestId('question-admin-name-Sample Email Question -_- a'),
-      ).toContainText('Sample Email Question -_- a')
+        page.getByTestId('question-admin-name-Sample Email Question - copy'),
+      ).toContainText('Sample Email Question - copy')
       // We overwrote this definition, so we should see the updated question text
       await expect(
         page.getByTestId('question-admin-name-Sample Number Question'),
