@@ -465,7 +465,7 @@ button.continueApplication=Poursuivre la candidature
 # Button text in the start application section and create account alert that takes users to log in before starting an application.
 button.loginToStartApplication=Se connecter pour lancer la candidature
 # Description text in the create account alert on the program overview page explaining how an account helps the user.
-alert.createAccountDescriptionOverview=Utilisez un compte pour vous reconnecter afin de vérifier l''état d''avancement de votre candidature et de gagner du temps lors de vos candidatures à d''autres programmes.
+alert.createAccountDescriptionOverview=Utilisez un compte pour vous reconnecter afin de vérifier l’état d’avancement de votre candidature et de gagner du temps lors de vos candidatures à d’autres programmes.
 # Top-level heading for the program overview page.  The {0} is the program name.
 heading.programOverview=S''inscrire au programme {0}
 # The text on the button that takes users to the account creation form.
@@ -1669,17 +1669,17 @@ input.repeatedSet.minEntities=
 # A form field where admins set the maximum number of entities that applicants can list
 input.repeatedSet.maxEntities=
 # A form field where admins set the minimum number of items or people that applicants must add to a list set
-input.repeatedSet.minListCount=Nombre minimal d''éléments dans la liste
+input.repeatedSet.minListCount=Nombre minimal d’éléments dans la liste
 # A form field where admins set the maximum number of items or people that applicants can add to a list set
-input.repeatedSet.maxListCount=Nombre maximal d''éléments dans la liste
+input.repeatedSet.maxListCount=Nombre maximal d’éléments dans la liste
 # Label for the field on the new list set form where an admin will select the question that the user will complete first in the enumerator flow
 label.repeatedSet.initialQuestion=Question initiale
 # First paragraph of the description explaining what the initial question is, shown on the new list set form and on the card for adding an initial question to an existing list set
-description.repeatedSet.initialQuestion=Ajoutez une question permettant d''identifier chaque élément ou personne. Par exemple, si les candidats dressent la liste des membres de leur foyer, ajoutez une question pour recueillir le nom de chaque membre.
+description.repeatedSet.initialQuestion=Ajoutez une question permettant d’identifier chaque élément ou personne. Par exemple, si les candidats dressent la liste des membres de leur foyer, ajoutez une question pour recueillir le nom de chaque membre.
 # Second paragraph explaining what the initial question is. Questions are data items that can be reused. A list set is a collection of answers to the same initial question.
-description.repeatedSet.initialQuestionCopy=Si vous choisissez une question existante, le système enregistre une copie de celle-ci pour cet ensemble de listes dans la banque de questions. L''original reste inchangé.
+description.repeatedSet.initialQuestionCopy=Si vous choisissez une question existante, le système enregistre une copie de celle-ci pour cet ensemble de listes dans la banque de questions. L’original reste inchangé.
 # Third paragraph explaining what the initial question is, shown in italics, explaining which prompt and hint text applicants see
-description.repeatedSet.initialQuestionNote=Remarque : les candidats voient le texte d''invite et l''indice de votre ensemble de listes à la place du texte d''invite et de l''indice propres à cette question.
+description.repeatedSet.initialQuestionNote=Remarque : les candidats voient le texte d’invite et l’indice de votre ensemble de listes à la place du texte d’invite et de l’indice propres à cette question.
 # Label shown before the initial question's admin ID in the "Initial question" section of the enumerator question edit form
 label.repeatedSet.initialQuestionAdminId=Identifiant administrateur :
 # Description in the "Initial question" section of the enumerator question edit form, explaining what the initial question is
@@ -1697,7 +1697,7 @@ text.repeatedSet.backfillProgramCountMany={0} programmes
 # Button that saves the picked initial question onto an existing list set
 button.repeatedSet.initialQuestion.save=Enregistrer la question initiale
 # Alert shown to notify admins that repeated-screen questions are blocked until an enumerator question is saved.
-alert.repeatedSet.addQuestionDisabled=Ajoutez une liste avant d''ajouter des questions répétées. Rendez-vous à la section {0} pour en ajouter une.
+alert.repeatedSet.addQuestionDisabled=Ajoutez une liste avant d’ajouter des questions répétées. Rendez-vous à la section {0} pour en ajouter une.
 # Clickable link text. It replaces {0} in the sentence "Add a list set before you add repeated questions. Go to the {0} to add one." Clicking it takes the user back to the screen where they set up the list.
 link.repeatedSet.previousScreen=écran précédent
 # Alert shown when the admin submits the new list set form but selected an initial question that is now archived.
@@ -1729,7 +1729,7 @@ text.repeatedSet.screenNameDescription=Les demandeurs verront apparaître, dans 
 #An additional description explaining what the add question button does
 text.repeatedSet.addQuestionDescription=Une liste demande aux demandeurs d'ajouter des éléments ou des personnes à une liste.
 # First paragraph of the information shown to admins when they are adding a question to a repeated screen.
-text.repeatedQuestions.description=Ajoutez les questions auxquelles vous souhaitez que les candidats répondent concernant chaque élément ou personne qu''ils mentionnent.
+text.repeatedQuestions.description=Ajoutez les questions auxquelles vous souhaitez que les candidats répondent concernant chaque élément ou personne qu’ils mentionnent.
 # Second paragraph of the information shown to admins when they are adding a question to a repeated screen, explaining that choosing an existing question saves a copy of it
 text.repeatedQuestions.copyDescription=Si vous choisissez une question existante dans la banque de questions, le système en enregistre une copie pour cet ensemble de listes. L'original reste inchangé.
 # Information shown on the question create and edit form after an admin selects an initial question, explaining that the question will be repeated
@@ -1747,15 +1747,15 @@ heading.repeatedQuestions=Questions répétées
 # Heading above the questions section on a repeated screen, naming what the applicant lists on the parent list set screen. {0} is that item, and will be a singular noun,for example "household member".
 heading.repeatedQuestionsAboutEntity=Questions répétées concernant chaque {0}
 # Informative text above the listed entity input field to help admins understand what to enter in that field.
-description.repeatedSet.listedEntity=Saisissez les éléments ou les personnes qu''un candidat doit énumérer, tels que « membre du foyer » ou « source de revenus ».
+description.repeatedSet.listedEntity=Saisissez les éléments ou les personnes qu’un candidat doit énumérer, tels que « membre du foyer » ou « source de revenus ».
 # Informative text above the admin ID input field telling admins that an ID will be auto-generated based on the wording they entered in the preview field.
 description.repeatedSet.adminId=Nous remplirons cet identifiant en fonction de votre saisie ci-dessus. Veuillez le personnaliser si nécessaire.
 # An informative description above the question text input field to help admins understand what to enter in that field.
 description.repeatedSet.questionText=Saisissez le texte invitant les candidats à ajouter chaque élément ou personne.
 # An informative description above the hint text input field to help admins understand what to enter in that field.
-description.repeatedSet.hintText=Saisissez une indication aidant les candidats à déterminer ce qu''ils doivent ajouter. Par exemple : « Ne vous incluez pas vous-même. »
+description.repeatedSet.hintText=Saisissez une indication aidant les candidats à déterminer ce qu’ils doivent ajouter. Par exemple : « Ne vous incluez pas vous-même. »
 #An informative description below the option to create a new list set question
-description.repeatedSet.createNewQuestion=Créez une nouvelle question de type « liste » à partir de cet écran. Nous l''enregistrerons pour vous dans la banque de questions en vue d''une utilisation ultérieure.
+description.repeatedSet.createNewQuestion=Créez une nouvelle question de type « liste » à partir de cet écran. Nous l’enregistrerons pour vous dans la banque de questions en vue d’une utilisation ultérieure.
 #An informative description below the option to choose an existing question
 description.repeatedSet.chooseExistingQuestion=Ajoutez une liste existante issue de la banque de questions.
 # A button for admins to add a child screen (sub screen) to a program
