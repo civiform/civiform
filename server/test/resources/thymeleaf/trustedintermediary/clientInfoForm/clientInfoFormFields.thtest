@@ -131,9 +131,13 @@ button.cancel=Cancel
         </div>
       </div>
       <div class="usa-form-group">
-        <p id="date-of-birth-label" class="usa-label margin-top-0"
-          >Date of birth<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></p
-        >
+        <p id="date-of-birth-label" class="usa-label margin-top-0">
+          Date of birth<span
+  class="usa-hint--required"
+  aria-hidden="true"
+  >&nbsp;*</span
+>
+        </p>
         <div class="display-flex flex-column">
           <fieldset id="date-of-birth-fieldset" aria-labelledby="date-of-birth-label" class="usa-fieldset">
             <div class="usa-memorable-date">
