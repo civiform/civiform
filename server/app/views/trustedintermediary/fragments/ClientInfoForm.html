@@ -5,7 +5,9 @@
 */-->
 
 <!--/*
-  Validation errors under a field. Hidden when the field has no errors.
+  Validation errors under a field (below the control, like legacy FieldWithLabel
+  / inputField — not the USWDS pattern of error above +
+  usa-form-group--error). Hidden when the field has no errors.
 
   Parameters:
     id    - id of the field; the errors div is <id>-errors
@@ -213,7 +215,6 @@
         <p id="date-of-birth-label" class="usa-label margin-top-0">
           <th:block th:text="#{label.dob}"></th:block
           ><span
-
             th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
           ></span>
         </p>

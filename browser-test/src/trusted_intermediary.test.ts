@@ -650,6 +650,29 @@ test.describe('Trusted intermediaries', () => {
     expect(await page.textContent('html')).toContain(
       'Fields marked with a * are required.',
     )
+
+    // Required fields use HTML required (not aria-required); form
+    // novalidate keeps validation on the server.
+    await expect(page.locator('#add-ti')).toHaveAttribute('novalidate', '')
+    for (const selector of [
+      '#first-name-input',
+      '#last-name-input',
+      '#date-of-birth-month',
+      '#date-of-birth-day',
+      '#date-of-birth-year',
+    ]) {
+      await expect(page.locator(selector)).toHaveAttribute('required')
+      await expect(page.locator(selector)).not.toHaveAttribute('aria-required')
+    }
+    for (const selector of [
+      '#middle-name-input',
+      '#email-input',
+      '#phone-number-input',
+      '#ti-note-input',
+    ]) {
+      await expect(page.locator(selector)).not.toHaveAttribute('required')
+      await expect(page.locator(selector)).not.toHaveAttribute('aria-required')
+    }
   })
 
   test('Trusted intermediary sees the dashboard fully translated', async ({

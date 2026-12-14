@@ -67,7 +67,7 @@
         <div class="margin-left-3">
           <div>
             <p
-              class="usa-legend"
+              class="usa-label margin-y-0"
               id="date-of-birth-label"
               th:text="#{label.searchByDob}"
             ></p>
@@ -77,7 +77,11 @@
               th:text="#{label.dobExample}"
             ></span>
           </div>
-          <div class="text-red-600 text-xs" id="date-of-birth-search-error">
+          <div
+            class="usa-error-message"
+            id="date-of-birth-search-error"
+            th:classappend="${!model.validSearch} ? '' : 'display-none'"
+          >
             <span
               th:if="${!model.validSearch}"
               th:text="#{error.incompleteDate}"

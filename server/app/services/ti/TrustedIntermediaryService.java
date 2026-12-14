@@ -109,7 +109,7 @@ public final class TrustedIntermediaryService {
     } catch (DateTimeParseException e) {
       return form.withError(
           FORM_FIELD_NAME_DOB,
-          messages.at(invalidDobPartsMessageKey(month, day, year).getKeyName()));
+          messages.at(getInvalidDobPartsMessage(month, day, year).getKeyName()));
     }
     if (!currentDob.isBefore(dateConverter.getCurrentDateForZoneId())) {
       return form.withError(
@@ -127,7 +127,7 @@ public final class TrustedIntermediaryService {
    * Applicant DateQuestion-parity message for a complete but unparsable memorable date. Field order
    * is month → day → year so the leftmost problem is reported first.
    */
-  private static MessageKey invalidDobPartsMessageKey(String month, String day, String year) {
+  private static MessageKey getInvalidDobPartsMessage(String month, String day, String year) {
     boolean yearValid = year.matches("\\d{4}");
     boolean dayInRange = day.matches("0?[1-9]|[12]\\d|3[01]");
     if (!month.matches("0?[1-9]|1[0-2]")) {

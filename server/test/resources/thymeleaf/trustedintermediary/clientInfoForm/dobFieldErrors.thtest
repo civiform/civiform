@@ -28,7 +28,6 @@ option.memorableDate.December=12 - December
   <p id="date-of-birth-label" class="usa-label margin-top-0"
     ><th:block th:text="#{label.dob}"></th:block
     ><span
-
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
     ></span
   ></p>
