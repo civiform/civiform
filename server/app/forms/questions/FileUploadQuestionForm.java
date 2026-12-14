@@ -72,14 +72,14 @@ public final class FileUploadQuestionForm extends QuestionForm {
 
   /** Returns the errors for a maximum that could not be read as a whole number. */
   public ImmutableSet<CiviFormError> getMaxFilesErrors() {
-    if (maxFiles instanceof MaxFilesInput.Invalid) {
-      return ImmutableSet.of(
-          CiviFormError.of(
-              String.format(
-                  "Maximum number of file uploads must be a whole number from 1 to %d",
-                  FileUploadQuestionDefinition.MAX_FILES_LIMIT)));
+    if (!(maxFiles instanceof MaxFilesInput.Invalid)) {
+      return ImmutableSet.of();
     }
-    return ImmutableSet.of();
+    return ImmutableSet.of(
+        CiviFormError.of(
+            String.format(
+                "Maximum number of file uploads must be a whole number from 1 to %d",
+                FileUploadQuestionDefinition.MAX_FILES_LIMIT)));
   }
 
   @Override
