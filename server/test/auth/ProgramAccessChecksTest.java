@@ -19,6 +19,7 @@ import models.TrustedIntermediaryGroupModel;
 import org.junit.Before;
 import org.junit.Test;
 import play.mvc.Http.Request;
+import repository.AccountRepository;
 import repository.ApplicationRepository;
 import repository.ProgramRepository;
 import repository.ResetPostgres;
@@ -46,7 +47,8 @@ public final class ProgramAccessChecksTest extends ResetPostgres {
             profileUtils,
             instanceOf(ProgramRepository.class),
             instanceOf(VersionRepository.class),
-            instanceOf(ApplicationRepository.class));
+            instanceOf(ApplicationRepository.class),
+            instanceOf(AccountRepository.class));
   }
 
   private ApplicantModel insertApplicant() {
