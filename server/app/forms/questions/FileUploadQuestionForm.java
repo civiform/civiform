@@ -54,8 +54,8 @@ public final class FileUploadQuestionForm extends QuestionForm {
 
   /**
    * We use a string parameter here so that if the field is empty (i.e. unset), we can correctly set
-   * to no maximum. If we instead used an int here, we see an "Invalid value" error when
-   * binding the empty value in the form.
+   * to no maximum. If we instead used an int here, we see an "Invalid value" error when binding the
+   * empty value in the form.
    *
    * <p>The HTML input is type "number", but a value can still be too large for an int, or not a
    * number if the request was not made with the form. That text is kept as {@link
