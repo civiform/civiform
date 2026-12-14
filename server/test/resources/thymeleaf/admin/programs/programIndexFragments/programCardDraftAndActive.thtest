@@ -97,7 +97,7 @@ card = @views.admin.programs.ProgramIndexPageViewModel$ProgramCard@builder() \
     <div class="grid-row grid-gap-2">
     <div class="grid-col-12 tablet:grid-col-auto tablet:flex-align-self-center">
       <div class="width-15 display-flex tablet:flex-justify-center">
-      <span class="display-inline-flex flex-align-center flex-none padding-x-1 radius-sm font-sans-2xs line-height-sans-3 text-ink bg-violet-10">
+      <span class="display-inline-flex flex-align-center grid-col-auto padding-x-1 radius-sm font-sans-2xs line-height-sans-3 text-ink bg-violet-10">
         <svg>iconNoiseControlOff(usa-icon margin-right-05 text-violet-50v)</svg><span>Draft</span>
       </span>
       </div>
@@ -154,7 +154,7 @@ card = @views.admin.programs.ProgramIndexPageViewModel$ProgramCard@builder() \
     <div class="grid-row grid-gap-2">
     <div class="grid-col-12 tablet:grid-col-auto tablet:flex-align-self-center">
       <div class="width-15 display-flex tablet:flex-justify-center">
-      <span class="display-inline-flex flex-align-center flex-none padding-x-1 radius-sm font-sans-2xs line-height-sans-3 text-ink bg-green-warm-10">
+      <span class="display-inline-flex flex-align-center grid-col-auto padding-x-1 radius-sm font-sans-2xs line-height-sans-3 text-ink bg-green-warm-10">
         <svg>iconNoiseControlOff(usa-icon margin-right-05 text-success)</svg><span>Active</span>
       </span>
       </div>
