@@ -97,7 +97,7 @@ export class AdminProgramStatuses {
     const modal = await waitForAnyModalLocator(this.page)
     await expect(modal).toContainText('Create a new status')
 
-    const statusFieldHandle = modal.locator('text="Status name (required)"')
+    const statusFieldHandle = modal.getByRole('textbox', {name: 'Status name'})
     await statusFieldHandle.fill(statusName)
 
     const defaultCheckboxHandle = modal.locator('label', {
@@ -286,7 +286,7 @@ export class AdminProgramStatuses {
   ) {
     // We perform selectors within the modal since using the typical
     // page.fill with a selector will match multiple modals on the page.
-    const statusFieldHandle = modal.locator('text="Status name (required)"')
+    const statusFieldHandle = modal.getByRole('textbox', {name: 'Status name'})
     await statusFieldHandle.fill(statusName)
 
     const emailFieldHandle = modal.locator(
