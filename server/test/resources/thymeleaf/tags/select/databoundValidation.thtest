@@ -1,0 +1,29 @@
+%NAME cf:select - databound validation extracts Play Constraints annotations
+%TEMPLATE_MODE HTML
+%CONTEXT
+model = new views.tags.SelectElementTagModelProcessorTest$ConstraintModel('active')
+%MESSAGES
+error.required=This field is required
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  id="status"
+  name="status"
+  label="Status"
+  th:validation-class="${model.getClassName()}"
+  validation-field="status">
+  <option value="">Select status</option>
+  <option value="active">Active</option>
+  <option value="inactive">Inactive</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="status">Status</label
+  ><span id="error-message-status" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select" id="status" name="status" data-required-message="This field is required" required="required">
+    <option value="">Select status</option>
+    <option value="active">Active</option>
+    <option value="inactive">Inactive</option>
+  </select
+></div>

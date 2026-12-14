@@ -9,23 +9,27 @@ import controllers.CiviFormController;
 import controllers.FlashKey;
 import forms.admin.ProgramStatusesForm;
 import java.util.Optional;
+import mapping.admin.programs.ProgramStatusesPageMapper;
 import org.pac4j.play.java.Secure;
 import play.data.DynamicForm;
 import play.data.Form;
 import play.data.FormFactory;
+import play.i18n.MessagesApi;
 import play.mvc.Http;
 import play.mvc.Result;
 import repository.VersionRepository;
 import services.CiviFormError;
 import services.ErrorAnd;
 import services.LocalizedStrings;
+import services.TranslationLocales;
 import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
 import services.program.ProgramService;
 import services.statuses.DuplicateStatusException;
 import services.statuses.StatusDefinitions;
 import services.statuses.StatusService;
-import views.admin.programs.ProgramStatusesView;
+import views.admin.programs.ProgramStatusesPageView;
+import views.admin.programs.ProgramStatusesPageViewModel;
 
 /**
  * Controller for displaying and modifying the {@link StatusDefinitions} associated with a program.
@@ -33,27 +37,35 @@ import views.admin.programs.ProgramStatusesView;
  */
 public final class AdminProgramStatusesController extends CiviFormController {
 
+  private static final String DELETE_STATUS_TEXT_NAME = "deleteStatusText";
+
   private final StatusService service;
-  private final ProgramStatusesView statusesView;
   private final RequestChecker requestChecker;
   private final FormFactory formFactory;
   private final ProgramService programService;
+  private final ProgramStatusesPageView statusesPageView;
+  private final TranslationLocales translationLocales;
+  private final MessagesApi messagesApi;
 
   @Inject
   public AdminProgramStatusesController(
       StatusService service,
-      ProgramStatusesView statusesView,
       RequestChecker requestChecker,
       FormFactory formFactory,
       ProfileUtils profileUtils,
       VersionRepository versionRepository,
-      ProgramService programService) {
+      ProgramService programService,
+      ProgramStatusesPageView statusesPageView,
+      TranslationLocales translationLocales,
+      MessagesApi messagesApi) {
     super(profileUtils, versionRepository);
     this.service = checkNotNull(service);
-    this.statusesView = checkNotNull(statusesView);
     this.requestChecker = checkNotNull(requestChecker);
     this.formFactory = checkNotNull(formFactory);
     this.programService = checkNotNull(programService);
+    this.statusesPageView = checkNotNull(statusesPageView);
+    this.translationLocales = checkNotNull(translationLocales);
+    this.messagesApi = checkNotNull(messagesApi);
   }
 
   /** Displays the list of {@link StatusDefinitions} associated with the program. */
@@ -61,12 +73,31 @@ public final class AdminProgramStatusesController extends CiviFormController {
   public Result index(Http.Request request, long programId) throws ProgramNotFoundException {
     requestChecker.throwIfProgramNotDraft(programId);
     ProgramDefinition program = programService.getFullProgramDefinition(programId);
-    return ok(
-        statusesView.render(
-            request,
-            program,
-            service.lookupActiveStatusDefinitions(program.adminName()),
-            /* maybeStatusForm= */ Optional.empty()));
+    StatusDefinitions activeStatusDefinitions =
+        service.lookupActiveStatusDefinitions(program.adminName());
+
+    return renderStatusesPage(
+        request, program, activeStatusDefinitions, /* maybeStatusForm= */ Optional.empty());
+  }
+
+  /** Renders the statuses page, optionally re-displaying a submitted form with its errors. */
+  private Result renderStatusesPage(
+      Http.Request request,
+      ProgramDefinition program,
+      StatusDefinitions activeStatusDefinitions,
+      Optional<Form<ProgramStatusesForm>> maybeStatusForm) {
+    ProgramStatusesPageViewModel model =
+        new ProgramStatusesPageMapper()
+            .map(
+                program,
+                activeStatusDefinitions,
+                maybeStatusForm,
+                messagesApi.preferred(request),
+                /* hasTranslatableLocales= */ !translationLocales.translatableLocales().isEmpty(),
+                /* successMessage= */ request.flash().get(FlashKey.SUCCESS),
+                /* errorMessage= */ request.flash().get(FlashKey.ERROR));
+
+    return ok(statusesPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
   /**
@@ -99,7 +130,7 @@ public final class AdminProgramStatusesController extends CiviFormController {
       // any form values / errors. Instead, re-render the view at this URL
       // whenever there is are form validation errors, which preserves the
       // form values.
-      return ok(statusesView.render(request, program, activeStatusDefinitions, Optional.of(form)));
+      return renderStatusesPage(request, program, activeStatusDefinitions, Optional.of(form));
     }
     // Because we need to look directly at the value sent (or absent) in the form data
     // itself to determine if a checkbox is checked, we need to calculate this here
@@ -129,7 +160,7 @@ public final class AdminProgramStatusesController extends CiviFormController {
       // whenever there is are form validation errors, which preserves the
       // form values.
       form = form.withError(ProgramStatusesForm.STATUS_TEXT_FORM_NAME, e.userFacingMessage());
-      return ok(statusesView.render(request, program, activeStatusDefinitions, Optional.of(form)));
+      return renderStatusesPage(request, program, activeStatusDefinitions, Optional.of(form));
     }
     final String indexUrl = routes.AdminProgramStatusesController.index(programId).url();
     if (mutateResult.isError()) {
@@ -210,7 +241,7 @@ public final class AdminProgramStatusesController extends CiviFormController {
   public Result delete(Http.Request request, long programId) throws ProgramNotFoundException {
     requestChecker.throwIfProgramNotDraft(programId);
     DynamicForm requestData = formFactory.form().bindFromRequest(request);
-    String rawDeleteStatusText = requestData.get(ProgramStatusesView.DELETE_STATUS_TEXT_NAME);
+    String rawDeleteStatusText = requestData.get(DELETE_STATUS_TEXT_NAME);
     final String deleteStatusText = rawDeleteStatusText != null ? rawDeleteStatusText : "";
     if (deleteStatusText.isBlank()) {
       return badRequest("missing or empty status text");

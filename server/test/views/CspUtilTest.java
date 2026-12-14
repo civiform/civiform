@@ -15,7 +15,7 @@ import play.mvc.Http.RequestImpl;
 import play.test.Helpers;
 
 @RunWith(JUnitParamsRunner.class)
-public class CspUtilTest {
+public final class CspUtilTest {
 
   @Test
   public void testGetNonce() {

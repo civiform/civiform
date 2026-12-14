@@ -24,7 +24,7 @@ import services.geo.ServiceAreaState;
 import services.geo.esri.EsriTestHelper.TestType;
 import services.geo.esri.models.Attributes;
 
-public class EsriClientTest extends WithApplication {
+public final class EsriClientTest extends WithApplication {
   public static final Address ADDRESS =
       Address.builder()
           .setStreet("380 New York St")

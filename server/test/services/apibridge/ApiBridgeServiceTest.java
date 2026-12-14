@@ -28,7 +28,7 @@ import services.ErrorAnd;
 import support.WSClientWithHttpHeader;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApiBridgeServiceTest extends ResetPostgres {
+public final class ApiBridgeServiceTest extends ResetPostgres {
   private static final String BASE_URL = "http://mock-web-services:8000/api-bridge";
   private static final String BRIDGE_URL = String.format("%s/bridge/success", BASE_URL);
 

@@ -4,7 +4,7 @@ import org.junit.Test;
 import support.thymeleaf.ThymeleafFragmentTester;
 
 /**
- * Renders the legacy-parity program form fragments under {@code admin/programs/fragments/} with
+ * Renders the USWDS program form fragments under {@code admin/programs/fragments/} with
  * thymeleaf-testing and compares the result against the expected markup. The text and textarea
  * fields the form uses are the shared fragments covered by {@link
  * views.admin.shared.LegacyFieldFragmentsTest}.
@@ -13,7 +13,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * test/resources/thymeleaf/admin/programs/programFormFragments/}: it declares the fragment call,
  * the context it needs, and the markup the fragment is expected to produce.
  */
-public class ProgramFormFragmentsTest {
+public final class ProgramFormFragmentsTest {
 
   private static final String DIR = "admin/programs/programFormFragments/";
 

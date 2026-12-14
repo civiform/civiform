@@ -1,99 +1,132 @@
 <!--/*
   A single API key entry on the API keys index page.
-
-  Legacy counterpart: ApiKeyIndexView#renderApiKey.
 */-->
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="apiKey" type="views.admin.apikeys.ApiKeyIndexPageViewModel.ApiKey"*/-->
-<div th:fragment="apiKeyCard(apiKey)" class="w-full shadow-lg mb-6">
-  <div class="border border-gray-300 bg-white rounded p-4">
-    <!--/* Name and status have to stay in one text run: browser tests assert on
-           "<name> active" / "<name> retired". The leading space inside the
-           substitution reproduces the legacy " active" span text. */-->
-    <h2 class="mb-2 cf-api-key-name">
-      [[${apiKey.name}]]<span
-        class="text-gray-700 text-sm"
-        th:text="| ${apiKey.status}|"
-      ></span>
-    </h2>
-
-    <div class="flex place-content-between">
-      <div>
-        <div>
-          <!--/* The legacy view called withClasses twice on this <p>. The second
-                 call replaced the class attribute, so the gray text styles the
-                 sibling paragraphs have never made it into the DOM. */-->
-          <p class="cf-bt-api-key-id" th:text="|ID: ${apiKey.keyId}|"></p>
-          <p
-            class="text-gray-700 text-sm"
-            th:text="|Allowed subnets: ${apiKey.subnets}|"
-          ></p>
-          <p
-            class="text-gray-700 text-sm cf-bt-date"
-            th:text="|Expires on: ${apiKey.expirationDate}|"
-          ></p>
-        </div>
+<div
+  th:fragment="apiKeyCard(apiKey)"
+  class="width-full margin-bottom-4 bg-white border-1px border-base-lighter radius-md"
+>
+  <!--/* The padding sits on a wrapper so the grid-gap row's negative margins
+         stay inside the card. */-->
+  <div class="padding-2 font-sans-xs line-height-sans-5">
+    <div class="grid-row grid-gap-2">
+      <div class="grid-col-12 tablet:grid-col-8">
+        <!--/* Name and status have to stay in one text run: browser tests assert
+               on "<name> active" / "<name> retired". The leading space inside
+               the substitution reproduces the legacy " active" span text. */-->
+        <h2 class="margin-0 font-sans-md cf-api-key-name">
+          [[${apiKey.name}]]<span
+            class="text-base-dark font-sans-xs text-normal"
+            th:text="| ${apiKey.status}|"
+          ></span>
+        </h2>
+        <!--/* The cf-bt-* classes sit on spans around only the value: the
+               browser test helpers replace the whole text of those elements. */-->
+        <p class="margin-0">
+          <strong th:text="#{adminApiKeys.card.id}"></strong>
+          <span class="cf-bt-api-key-id" th:text="${apiKey.keyId}"></span>
+        </p>
+        <p class="margin-0">
+          <strong th:text="#{adminApiKeys.card.allowedSubnets}"></strong>
+          [[${apiKey.subnets}]]
+        </p>
+        <p class="margin-0">
+          <strong th:text="#{adminApiKeys.card.expiresOn}"></strong>
+          <span class="cf-bt-date" th:text="${apiKey.expirationDate}"></span>
+        </p>
       </div>
-      <div class="text-xs">
-        <p class="cf-bt-date" th:text="|Created ${apiKey.createdDate}|"></p>
+      <div
+        class="grid-col-12 tablet:grid-col-4 margin-top-2 tablet:margin-top-0"
+      >
         <p
-          class="cf-bt-api-key-created-by"
-          th:text="|Created by ${apiKey.createdBy}|"
+          class="margin-0 cf-bt-date"
+          th:text="#{adminApiKeys.card.created(${apiKey.createdDate})}"
         ></p>
         <p
+          class="margin-0 cf-bt-api-key-created-by"
+          th:text="#{adminApiKeys.card.createdBy(${apiKey.createdBy})}"
+        ></p>
+        <p
+          class="margin-0"
           th:id="|${apiKey.nameSlug}-last-call-ip|"
-          th:text="|Last used by ${apiKey.lastCallIp}|"
+          th:text="#{adminApiKeys.card.lastUsedBy(${apiKey.lastCallIp})}"
         ></p>
+        <!--/* Passed as a string so MessageFormat does not add digit grouping. */-->
         <p
+          class="margin-0"
           th:id="|${apiKey.nameSlug}-call-count|"
-          th:text="|Call count: ${apiKey.callCount}|"
+          th:text="#{adminApiKeys.card.callCount(${#strings.toString(apiKey.callCount)})}"
         ></p>
         <p
+          class="margin-0"
           th:if="${apiKey.retired}"
-          th:text="|Retired ${apiKey.retiredDate}|"
+          th:text="#{adminApiKeys.card.retired(${apiKey.retiredDate})}"
         ></p>
+      </div>
+    </div>
+  </div>
+
+  <!--/* Program grants. Each value has its label above it on tablet and up,
+         and inline as "Label: value" on mobile. */-->
+  <div
+    class="padding-2 bg-gray-2 border-top-1px border-base-lighter radius-bottom-md font-sans-2xs line-height-sans-6"
+  >
+    <div
+      th:each="grant, iter : ${apiKey.grants}"
+      class="grid-row grid-gap-2"
+      th:classappend="${iter.first} ? null : 'margin-top-2'"
+    >
+      <div class="grid-col-12 tablet:grid-col-4">
+        <span class="text-bold tablet:display-block"
+          >[[#{adminApiKeys.card.programName}]]<span class="tablet:display-none"
+            >:</span
+          ></span
+        >
+        <span th:text="${grant.programName}"></span>
+      </div>
+      <div class="grid-col-12 tablet:grid-col-4">
+        <span class="text-bold tablet:display-block"
+          >[[#{adminApiKeys.card.programSlug}]]<span class="tablet:display-none"
+            >:</span
+          ></span
+        >
+        <span th:text="${grant.programSlug}"></span>
+      </div>
+      <div class="grid-col-12 tablet:grid-col-4">
+        <span class="text-bold tablet:display-block"
+          >[[#{adminApiKeys.card.permission}]]<span class="tablet:display-none"
+            >:</span
+          ></span
+        >
+        <span th:text="${grant.permission}"></span>
       </div>
     </div>
 
-    <div class="flex place-content-between mt-4">
-      <table class="table-auto w-2/3">
-        <tr>
-          <th class="text-left text-sm">Program name</th>
-          <th class="text-left text-sm">Program slug</th>
-          <th class="text-left text-sm">Permission</th>
-        </tr>
-        <tr th:each="grant : ${apiKey.grants}">
-          <td th:text="${grant.programName}"></td>
-          <td th:text="${grant.programSlug}"></td>
-          <td th:text="${grant.permission}"></td>
-        </tr>
-      </table>
-      <div class="flex">
-        <!--/* Retired keys cannot be retired again. admin_api_keys.ts hooks the
-               submit event on .retire-key-form to confirm first. */-->
-        <form
-          th:unless="${apiKey.retired}"
-          th:action="${apiKey.retireUrl}"
-          method="POST"
-          th:id="|retire-${apiKey.nameSlug}|"
-          th:data-api-key-name="${apiKey.name}"
-          class="retire-key-form"
-        >
-          <input
-            hidden
-            th:value="${templateGlobals.csrfToken()}"
-            name="csrfToken"
-          />
-          <button
-            class="font-semibold block py-2 text-center rounded-full border text-civiform-blue border-civiform-blue hover:bg-blue-100 flex items-center font-medium space-x-2 bg-white hover:bg-gray-200"
-          >
-            <svg
-              th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('inline-block h-4.5 w-4.5')}"
-            ></svg>
-            <span class="text-left">Retire key</span>
-          </button>
-        </form>
-      </div>
-    </div>
+    <!--/* Retired keys cannot be retired again. admin_api_keys.ts hooks the
+           submit event on .retire-key-form to confirm first. */-->
+    <form
+      th:unless="${apiKey.retired}"
+      th:action="${apiKey.retireUrl}"
+      method="POST"
+      th:id="|retire-${apiKey.nameSlug}|"
+      th:data-api-key-name="${apiKey.name}"
+      class="retire-key-form display-flex flex-justify-end margin-top-2"
+    >
+      <input
+        hidden
+        th:value="${templateGlobals.csrfToken()}"
+        name="csrfToken"
+      />
+      <button
+        type="submit"
+        class="usa-button usa-button--outline display-flex flex-align-center margin-right-0"
+      >
+        <svg
+          th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-05')}"
+        ></svg>
+        <span th:text="#{adminApiKeys.card.retireKey}"></span>
+      </button>
+    </form>
   </div>
 </div>

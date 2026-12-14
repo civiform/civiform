@@ -31,7 +31,7 @@ import services.export.AbstractExporterTest;
 import services.program.ProgramType;
 import support.ProgramBuilder;
 
-public class ProgramApplicationsApiControllerTest extends AbstractExporterTest {
+public final class ProgramApplicationsApiControllerTest extends AbstractExporterTest {
 
   private static final String keyId = "key-id";
   private static final String keySecret = "key-secret";

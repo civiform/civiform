@@ -1,5 +1,5 @@
 import {ToastController} from '@/toast'
-import {addEventListenerToElements} from '@/util'
+import {addEventListenerToElements, setElementHidden} from '@/util'
 
 enum ProgramType {
   DEFAULT = 'CiviForm program',
@@ -10,8 +10,6 @@ enum ProgramType {
 class AdminPrograms {
   private static PROGRAM_CARDS_SELECTOR = '.cf-admin-program-card'
   private static PROGRAM_LINK_ATTRIBUTE = 'data-copyable-program-link'
-  private static DISABLED_TEXT_CLASS = 'read-only:text-gray-500'
-  private static DISABLED_BACKGROUND_CLASS = 'read-only:bg-gray-100'
   private static REPEATED_SET_LISTED_ENTITY_INPUT_ID = 'listed-entity-input'
   private static REPEATED_SET_ADMIN_ID_INPUT_ID = 'enumerator-admin-id-input'
   private static REPEATED_SET_QUESTION_TEXT_INPUT_ID = 'question-text-input'
@@ -204,17 +202,8 @@ class AdminPrograms {
     fieldElement: HTMLInputElement,
     shouldDisable: boolean,
   ) {
-    if (shouldDisable) {
-      fieldElement.disabled = true
-      fieldElement.readOnly = true
-      fieldElement.classList.add(
-        this.DISABLED_TEXT_CLASS,
-        this.DISABLED_BACKGROUND_CLASS,
-      )
-    } else {
-      fieldElement.disabled = false
-      fieldElement.readOnly = false
-    }
+    fieldElement.disabled = shouldDisable
+    fieldElement.readOnly = shouldDisable
   }
 
   /**
@@ -260,11 +249,7 @@ class AdminPrograms {
       return
     }
 
-    if (shouldHide) {
-      requiredSpan.classList.add('hidden')
-    } else {
-      requiredSpan.classList.remove('hidden')
-    }
+    setElementHidden(requiredSpan, shouldHide)
   }
 
   static attachEventListenersToEditTIButton() {
@@ -370,7 +355,7 @@ class AdminPrograms {
           this.focusOnEnumeratorQuestionSection()
         }
       } else if (targetElement.id === 'initial-question-slot') {
-        this.focusOnInitialQuestionHeading()
+        this.focusOnInitialQuestionSlotActiveButton()
       }
     })
   }
@@ -412,12 +397,29 @@ class AdminPrograms {
     }
   }
 
-  static focusOnInitialQuestionHeading() {
-    const initialQuestionHeading = document.getElementById(
-      'initial-question-label',
-    )
-    if (initialQuestionHeading) {
-      initialQuestionHeading.focus()
+  /**
+   * Moves focus to the actionable button in the initial question slot after an HTMX swap. When an
+   * existing question has just been selected from the question bank, focus goes to the card's
+   * "Remove" button so screen reader users hear that the question was added. When it has just been
+   * removed, focus goes to the "Add initial question" button.
+   */
+  static focusOnInitialQuestionSlotActiveButton() {
+    const button =
+      document.getElementById('initial-question-remove-button') ??
+      document.getElementById('add-initial-question-button')
+    if (button) {
+      button.focus()
+    }
+  }
+
+  /**
+   * After redirecting back to the block edit page from creating a new initial question, the
+   * controller appends ?initialQuestionId=<id> so the view renders the new question's card. Move
+   * focus to that card's "Remove" button to indicate the question was created.
+   */
+  static focusOnInitialQuestionRemoveButtonFromUrlParam() {
+    if (new URLSearchParams(window.location.search).has('initialQuestionId')) {
+      document.getElementById('initial-question-remove-button')?.focus()
     }
   }
 
@@ -606,5 +608,6 @@ export function init() {
   AdminPrograms.attachEventListenerToEnumeratorCreationMethod()
   AdminPrograms.attachEventListenerToRepeatedSetFieldAutofill()
   AdminPrograms.focusOnEnumeratorQuestionSectionFromUrlParam()
+  AdminPrograms.focusOnInitialQuestionRemoveButtonFromUrlParam()
   AdminPrograms.attachEnumeratorFormInputStorage()
 }

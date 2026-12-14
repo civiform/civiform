@@ -15,10 +15,12 @@ import static play.mvc.Http.Status.SEE_OTHER;
 import static play.mvc.Http.Status.UNAUTHORIZED;
 import static play.test.Helpers.contentAsString;
 import static play.test.Helpers.stubMessagesApi;
+import static support.FakeRequestBuilder.createHandlerDef;
 import static support.FakeRequestBuilder.fakeRequest;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.typesafe.config.Config;
@@ -35,6 +37,8 @@ import models.AccountModel;
 import models.ApplicantModel;
 import models.LifecycleStage;
 import models.ProgramModel;
+import models.QuestionModel;
+import models.StoredFileModel;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -44,6 +48,8 @@ import play.libs.concurrent.ClassLoaderExecutionContext;
 import play.mvc.Http.Request;
 import play.mvc.Http.RequestBuilder;
 import play.mvc.Result;
+import play.routing.Router;
+import repository.QuestionRepository;
 import repository.StoredFileRepository;
 import repository.VersionRepository;
 import services.Address;
@@ -52,11 +58,11 @@ import services.Path;
 import services.applicant.ApplicantData;
 import services.applicant.ApplicantService;
 import services.applicant.question.Scalar;
+import services.cloud.ApplicantFileNameFormatter;
 import services.cloud.ApplicantStorageClient;
 import services.geo.AddressLocation;
 import services.geo.AddressSuggestion;
 import services.monitoring.MonitoringMetricCounters;
-import services.program.ProgramService;
 import services.question.QuestionAnswerer;
 import services.question.types.FileUploadQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
@@ -66,7 +72,7 @@ import views.applicant.addresscorrection.AddressCorrectionBlockView;
 import views.applicant.blocks.ApplicantProgramBlockEditView;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
+public final class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
   private static final String SUGGESTED_ADDRESS = "456 Suggested Ave, Seattle, Washington, 99999";
   private static final String SUGGESTED_ADDRESS_STREET = "456 Suggested Ave";
 
@@ -106,12 +112,12 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
             instanceOf(Config.class),
             settingsManifest,
             addressSuggestionJsonSerializer,
-            instanceOf(ProgramService.class),
             instanceOf(VersionRepository.class),
             instanceOf(ProgramSlugHandler.class),
             instanceOf(ApplicantRoutes.class),
             instanceOf(EligibilityAlertSettingsCalculator.class),
-            instanceOf(MonitoringMetricCounters.class));
+            instanceOf(MonitoringMetricCounters.class),
+            instanceOf(ProgramAccessChecks.class));
   }
 
   @Test
@@ -265,6 +271,122 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
             .join();
 
     assertThat(result.status()).isEqualTo(UNAUTHORIZED);
+  }
+
+  @Test
+  public void hxAddEnumeratorEntityWithApplicantId_whenFlagDisabled_returnsNotFound() {
+    // getEnumeratorImprovementsEnabled defaults to false on the mock.
+    Result result =
+        subject
+            .hxAddEnumeratorEntityWithApplicantId(
+                fakeRequest(), applicant.id, program.id, /* blockId= */ "1")
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(NOT_FOUND);
+  }
+
+  @Test
+  public void hxAddEnumeratorEntityWithApplicantId_whenBlockIsNotEnumerator_returnsNotFound() {
+    when(settingsManifest.getEnumeratorImprovementsEnabled(any())).thenReturn(true);
+
+    // Block "1" holds a name question, not an enumerator.
+    Result result =
+        subject
+            .hxAddEnumeratorEntityWithApplicantId(
+                fakeRequest(), applicant.id, program.id, /* blockId= */ "1")
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(NOT_FOUND);
+  }
+
+  @Test
+  public void hxAddEnumeratorEntityWithApplicantId_usesClientEntityCountForRowIndex() {
+    when(settingsManifest.getEnumeratorImprovementsEnabled(any())).thenReturn(true);
+    ProgramModel enumeratorProgram = programWithEnumeratorInitialQuestion();
+
+    // No entities are saved, but the client reports two visible rows, so the new row takes index 2
+    // (displayed as "#3").
+    Result result =
+        subject
+            .hxAddEnumeratorEntityWithApplicantId(
+                fakeRequestBuilder().bodyForm(ImmutableMap.of("entityCount", "2")).build(),
+                applicant.id,
+                enumeratorProgram.id,
+                /* blockId= */ "1")
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).contains("#3");
+  }
+
+  @Test
+  public void hxAddEnumeratorEntityWithApplicantId_forFirstEntity_referencesEnumeratorTitle() {
+    when(settingsManifest.getEnumeratorImprovementsEnabled(any())).thenReturn(true);
+    ProgramModel enumeratorProgram = programWithEnumeratorInitialQuestion();
+
+    // The client adds the first entity (no saved entities, entityCount 0) and sends the enumerator
+    // question's root id, so the row's aria references the enumerator title (<id>-title).
+    Result result =
+        subject
+            .hxAddEnumeratorEntityWithApplicantId(
+                fakeRequestBuilder()
+                    .bodyForm(
+                        ImmutableMap.of("entityCount", "0", "enumeratorQuestionId", "id-abcd1234"))
+                    .build(),
+                applicant.id,
+                enumeratorProgram.id,
+                /* blockId= */ "1")
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).contains("id-abcd1234-title");
+  }
+
+  @Test
+  public void hxAddEnumeratorEntityWithApplicantId_withMalformedQuestionId_omitsTitleReference() {
+    when(settingsManifest.getEnumeratorImprovementsEnabled(any())).thenReturn(true);
+    ProgramModel enumeratorProgram = programWithEnumeratorInitialQuestion();
+
+    // A malformed enumerator question id is dropped, so even the first entity row falls back to no
+    // enumerator-title aria reference rather than echoing an invalid id into the HTML.
+    Result result =
+        subject
+            .hxAddEnumeratorEntityWithApplicantId(
+                fakeRequestBuilder()
+                    .bodyForm(
+                        ImmutableMap.of(
+                            "entityCount", "0", "enumeratorQuestionId", "not-a-valid-id"))
+                    .build(),
+                applicant.id,
+                enumeratorProgram.id,
+                /* blockId= */ "1")
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).doesNotContain("-title");
+  }
+
+  /**
+   * Builds an active program whose first block is an enumerator with an initial question. Both the
+   * enumerator question and its linked initial question live on the same block, so {@link
+   * services.applicant.Block#getInitialQuestion()} can resolve the initial question.
+   */
+  private ProgramModel programWithEnumeratorInitialQuestion() {
+    QuestionModel enumeratorQuestion =
+        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdMembers();
+    long initialQuestionId =
+        enumeratorQuestion.getQuestionDefinition().getEnumeratorInitialQuestionId().orElseThrow();
+    QuestionModel initialQuestion =
+        instanceOf(QuestionRepository.class).lookupQuestion(initialQuestionId).orElseThrow();
+    return ProgramBuilder.newActiveProgram()
+        .withBlock()
+        .withRequiredQuestions(enumeratorQuestion, initialQuestion)
+        .build();
   }
 
   @Test
@@ -959,6 +1081,58 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
     assertThat(result.status()).isEqualTo(OK);
     assertThat(contentAsString(result)).contains("FirstName");
     assertThat(contentAsString(result)).contains("Please enter your last name.");
+  }
+
+  @Test
+  public void
+      updateWithApplicantId_withProgramSlugUrlsEnabledAndValidationErrors_rendersLanguageRedirectToBlockEdit() {
+    program =
+        ProgramBuilder.newActiveProgram("test-program")
+            .withBlock("block 1")
+            .withRequiredQuestion(testQuestionBank().nameApplicantName())
+            .build();
+    String programSlug = program.getSlug();
+    String routePattern =
+        "/applicants/$applicantId<[^/]+>/programs/$programParam<[^/]+>/blocks/$blockId<[^/]+>"
+            + "/$inReview<[^/]+>/$applicantRequestedActionWrapper<[^/]+>";
+    String path =
+        String.format(
+            "/applicants/%d/programs/%s/blocks/1/false/NEXT_BLOCK", applicant.id, programSlug);
+    Request request =
+        fakeRequestBuilder()
+            .location("POST", path)
+            .bodyForm(
+                ImmutableMap.of(
+                    Path.create("applicant.applicant_name").join(Scalar.FIRST_NAME).toString(),
+                    "FirstName",
+                    Path.create("applicant.applicant_name").join(Scalar.LAST_NAME).toString(),
+                    ""))
+            .build()
+            .addAttr(
+                Router.Attrs.HANDLER_DEF,
+                createHandlerDef(getClass().getClassLoader(), routePattern));
+    when(settingsManifest.getProgramSlugUrlsEnabled(request)).thenReturn(true);
+
+    Result result =
+        subject
+            .updateWithApplicantId(
+                request,
+                applicant.id,
+                programSlug,
+                /* blockId= */ "1",
+                /* inReview= */ false,
+                new ApplicantRequestedActionWrapper(NEXT_BLOCK))
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).contains("Please enter your last name.");
+    String expectedRedirect =
+        routes.ApplicantProgramBlocksController.edit(
+                programSlug, /* blockId= */ "1", /* questionName= */ Optional.empty())
+            .url();
+    assertThat(contentAsString(result))
+        .contains(String.format("value=\"%s\" name=\"redirectLink\"", expectedRedirect));
   }
 
   // The question has 4 options 1-4, Options are 1 based so 0 is not valid.
@@ -1999,7 +2173,12 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
     addQueryString(
         request,
         ImmutableMap.of(
-            "key", "fake-key", "bucket", "fake-bucket", "originalFileName", "fake-file-name"));
+            "key",
+            String.format("applicant-%d/fake-key", applicant.id),
+            "bucket",
+            "fake-bucket",
+            "originalFileName",
+            "fake-file-name"));
 
     Result result =
         subject
@@ -2019,6 +2198,80 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
     applicant.refresh();
     String applicantData = applicant.getApplicantData().asJsonString();
     assertThat(applicantData).contains("fake-key", "fake-file-name");
+  }
+
+  // An applicant must not be able to create a file record for a key in another applicant's
+  // namespace. Creating such a record would add the caller to that key's read ACL without the
+  // caller owning the key. This complements the existing-record authorization check:
+  // getOrMakeFileRecord must reject a non-owned key both when referencing an existing record and
+  // when creating a new one.
+  @Test
+  public void addFileWithApplicantId_cannotCreateRecordForAnotherApplicantsKey() {
+    // `applicant` is the caller (mocked profile authorized for its own id). `other` is a separate
+    // applicant the caller neither owns nor manages. Block "2" is the file-upload block in the
+    // program built in setUp.
+    ApplicantModel other = createApplicant();
+    String otherKey =
+        String.format("applicant-%d/program-%d/block-2/resume.pdf", other.id, program.id);
+
+    // Precondition: the caller does not own this key.
+    assertThat(ApplicantFileNameFormatter.isApplicantOwnedFileKey(otherKey, applicant.id))
+        .isFalse();
+
+    RequestBuilder request = fakeRequestBuilder();
+    addQueryString(
+        request,
+        ImmutableMap.of(
+            "key", otherKey, "bucket", "fake-bucket", "originalFileName", "resume.pdf"));
+
+    subject
+        .addFileWithApplicantId(
+            request.build(), applicant.id, program.id, /* blockId= */ "2", /* inReview= */ false)
+        .toCompletableFuture()
+        .join();
+
+    // The caller must not have gained read access to the other applicant's key: either no record
+    // was created, or any record present does not list the caller in its read ACL.
+    StoredFileRepository storedFileRepository = instanceOf(StoredFileRepository.class);
+    Optional<StoredFileModel> stored =
+        storedFileRepository.lookupFile(otherKey).toCompletableFuture().join();
+    boolean callerCanRead =
+        stored.map(f -> f.getAcls().hasApplicantReadPermission(applicant.id)).orElse(false);
+    assertThat(callerCanRead).isFalse();
+  }
+
+  // The ownership check must still allow the legitimate case: a trusted intermediary uploading a
+  // file on behalf of a managed client. The upload key is in the client's namespace (the applicant
+  // the TI is acting as), so it passes the check.
+  @Test
+  public void addFileWithApplicantId_trustedIntermediaryUploadsForManagedClient_succeeds() {
+    ApplicantModel client = createApplicant();
+    // TI manages `client`; this mocks the TI's profile as the caller on the request.
+    createTIWithMockedProfile(client);
+
+    String clientKey =
+        String.format("applicant-%d/program-%d/block-2/resume.pdf", client.id, program.id);
+
+    RequestBuilder request = fakeRequestBuilder();
+    addQueryString(
+        request,
+        ImmutableMap.of(
+            "key", clientKey, "bucket", "fake-bucket", "originalFileName", "resume.pdf"));
+
+    Result result =
+        subject
+            .addFileWithApplicantId(
+                request.build(), client.id, program.id, /* blockId= */ "2", /* inReview= */ false)
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(SEE_OTHER);
+
+    StoredFileRepository storedFileRepository = instanceOf(StoredFileRepository.class);
+    Optional<StoredFileModel> stored =
+        storedFileRepository.lookupFile(clientKey).toCompletableFuture().join();
+    assertThat(stored).isPresent();
+    assertThat(stored.get().getAcls().hasApplicantReadPermission(client.id)).isTrue();
   }
 
   @Test
@@ -2049,7 +2302,10 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
 
     // Add the first file
     RequestBuilder firstRequest = fakeRequestBuilder();
-    addQueryString(firstRequest, ImmutableMap.of("key", "fake-key", "bucket", "fake-bucket"));
+    addQueryString(
+        firstRequest,
+        ImmutableMap.of(
+            "key", String.format("applicant-%d/fake-key", applicant.id), "bucket", "fake-bucket"));
     Result result =
         subject
             .addFileWithApplicantId(
@@ -2065,7 +2321,13 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
 
     // Now add the second file.
     RequestBuilder secondRequest = fakeRequestBuilder();
-    addQueryString(secondRequest, ImmutableMap.of("key", "fake-key-2", "bucket", "fake-bucket"));
+    addQueryString(
+        secondRequest,
+        ImmutableMap.of(
+            "key",
+            String.format("applicant-%d/fake-key-2", applicant.id),
+            "bucket",
+            "fake-bucket"));
     result =
         subject
             .addFileWithApplicantId(
@@ -2097,7 +2359,12 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
     addQueryString(
         requestOne,
         ImmutableMap.of(
-            "key", "keyOne", "bucket", "fake-bucket", "originalFileName", "fileNameOne"));
+            "key",
+            String.format("applicant-%d/keyOne", applicant.id),
+            "bucket",
+            "fake-bucket",
+            "originalFileName",
+            "fileNameOne"));
 
     subject
         .addFileWithApplicantId(
@@ -2109,7 +2376,12 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
     addQueryString(
         requestTwo,
         ImmutableMap.of(
-            "key", "keyTwo", "bucket", "fake-bucket", "originalFileName", "fileNameTwo"));
+            "key",
+            String.format("applicant-%d/keyTwo", applicant.id),
+            "bucket",
+            "fake-bucket",
+            "originalFileName",
+            "fileNameTwo"));
 
     subject
         .addFileWithApplicantId(
@@ -2124,7 +2396,7 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
             requestThree.build(),
             program.id,
             /* blockId= */ "1",
-            /* fileKeyToRemove= */ "keyTwo",
+            /* fileKeyToRemove= */ String.format("applicant-%d/keyTwo", applicant.id),
             /* inReview= */ false)
         .toCompletableFuture()
         .join();
@@ -2133,7 +2405,12 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
     addQueryString(
         requestFour,
         ImmutableMap.of(
-            "key", "keyThree", "bucket", "fake-bucket", "originalFileName", "fileNameThree"));
+            "key",
+            String.format("applicant-%d/keyThree", applicant.id),
+            "bucket",
+            "fake-bucket",
+            "originalFileName",
+            "fileNameThree"));
 
     subject
         .addFileWithApplicantId(
@@ -2157,7 +2434,11 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
     // Verify the files exist.
     var storedFiles =
         storedFileRepo
-            .lookupFiles(ImmutableList.of("keyOne", "keyTwo", "keyThree"))
+            .lookupFiles(
+                ImmutableList.of(
+                    String.format("applicant-%d/keyOne", applicant.id),
+                    String.format("applicant-%d/keyTwo", applicant.id),
+                    String.format("applicant-%d/keyThree", applicant.id)))
             .toCompletableFuture()
             .join();
     assertThat(storedFiles.size()).isEqualTo(3);
@@ -2216,7 +2497,7 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
     var storedFileRepo = instanceOf(StoredFileRepository.class);
     int storedFileCount =
         storedFileRepo
-            .lookupFiles(ImmutableList.of("fake-key"))
+            .lookupFiles(ImmutableList.of(String.format("applicant-%d/fake-key", applicant.id)))
             .toCompletableFuture()
             .join()
             .size();
@@ -3232,7 +3513,12 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
 
   private Request fakeRequestWithKeyAndBucket() {
     RequestBuilder requestBuilder = fakeRequestBuilder();
-    addQueryString(requestBuilder, ImmutableMap.of("key", "fake-key", "bucket", "fake-bucket"));
+    // Real upload keys are always in the uploading applicant's namespace (see
+    // ApplicantFileNameFormatter); use an owned key so getOrMakeFileRecord accepts it.
+    addQueryString(
+        requestBuilder,
+        ImmutableMap.of(
+            "key", String.format("applicant-%d/fake-key", applicant.id), "bucket", "fake-bucket"));
     return requestBuilder.build();
   }
 }

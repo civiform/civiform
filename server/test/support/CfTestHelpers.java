@@ -18,7 +18,7 @@ import play.mvc.Http;
 import play.mvc.Result;
 import services.program.predicate.PredicateValue;
 
-public class CfTestHelpers {
+public final class CfTestHelpers {
 
   // ErrorProne raises a warning about the return value from
   // mockedStatic.when(Instant::now).thenReturn(instant)
@@ -81,7 +81,7 @@ public class CfTestHelpers {
   }
 
   /** Class to hold a Result as well as the final request URI after internal redirects. */
-  public static class ResultWithFinalRequestUri {
+  public static final class ResultWithFinalRequestUri {
     private Result result;
     private String finalRequestUri;
 

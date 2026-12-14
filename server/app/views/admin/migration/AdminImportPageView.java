@@ -3,12 +3,12 @@ package views.admin.migration;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.LegacyTailwindLayoutBaseView;
+import views.admin.TransitionalLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /** Thymeleaf view for the program import page, rendering AdminImportPage.html. */
 public final class AdminImportPageView
-    extends LegacyTailwindLayoutBaseView<AdminImportPageViewModel> {
+    extends TransitionalLayoutBaseView<AdminImportPageViewModel> {
 
   @Inject
   public AdminImportPageView(LayoutDeps layoutDeps) {

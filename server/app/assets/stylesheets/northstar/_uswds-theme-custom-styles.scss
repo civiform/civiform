@@ -21,6 +21,9 @@ See the radio-option below as an example.
 
 @use 'uswds-core' as *;
 
+// The max width of an input row
+$cf-applicant-input-max-width: 380px;
+
 // Hide usa-modal elements until USWDS wraps them in usa-modal-wrapper.
 // This prevents a flash of the modal content on page load.
 .usa-modal:not(.usa-modal-wrapper .usa-modal) {
@@ -73,20 +76,6 @@ html {
   font-weight: font-weight('bold');
 }
 
-// -- start
-// Backwards compatible step for migrating tailwind to keep some SVGs correctly
-// sized. This is shared in admin and applicant sides so until we rewrite SVG
-// support or migrate the admin we'll use the same settings from tailwind.
-svg {
-  &.w-auto {
-    width: auto;
-  }
-  &.h-5 {
-    height: 1.25rem;
-  }
-}
-// -- end
-
 /* Override margin values to support RTL languages. */
 .usa-identifier__logos {
   margin-right: 0;
@@ -129,8 +118,7 @@ it is around the label */
   height: 85%;
 }
 
-// Checkboxes in the checkbox and map question types in the applicant form
-.cf-checkbox-question-input,
+// Checkboxes in the map question type in the applicant form
 .cf-location-checkbox-input {
   @include u-height('full');
   @include u-width('full');
@@ -143,14 +131,6 @@ it is around the label */
   cursor: not-allowed;
 }
 
-/*
- * Make the file input element for program image upload fill the area it's given.
- * (This overrides the default USWDS style of a max-width of 30rem.)
- */
-#program-image-upload-file-input .usa-file-input {
-  max-width: none;
-}
-
 .cf-question-error-message {
   @include u-text('secondary-dark', 'bold');
   @include u-font('sans', 'xs');
@@ -161,19 +141,40 @@ it is around the label */
   @include u-border-left('05', 'secondary-dark');
 }
 
-/*
- * Add padding to the left of the group question when there is an error
- * to make room for the error border.
- */
-[class^='cf-question'].cf-question-field-with-error {
-  @include u-padding-left('105');
+.cf-initial-question-entities .cf-enumerator-field {
+  @include u-border-bottom(1px, 'gray-cool-20');
+  // Narrow the row to the input width so the divider and the Remove link
+  // line up with the inputs' right edge.
+  max-width: $cf-applicant-input-max-width;
+  // 24px between the Remove link and the divider.
+  @include u-padding-bottom(3);
+}
+
+// Memorable-date fields have fixed widths that exceed the cap for other
+// initial questions, so the width cap would force the year field onto a
+// second line. Size these rows to their own fields so the Remove link
+// aligns to the year input's right edge.
+.cf-initial-question-entities .cf-enumerator-field:has(.usa-memorable-date) {
+  max-width: fit-content;
+}
+
+// Drop the trailing margin after the last memorable-date field so the fit-content row above ends
+// exactly at the year input's right edge.
+.cf-initial-question-entities .usa-form-group--year {
+  @include u-margin-right(0);
 }
 
 /*
- * Less padding when there is a field-level error, since we add a border and
- * still want the inputs to line up.
+ * Keep content off the error border:
+ * - Group questions put the error class on the cf-question-* container.
+ * - Question-level errors put both classes on the outer container.
+ * - Field-level errors on compound questions (name, address) put the error
+ *   border on the inner field, which does not also have
+ *   cf-applicant-question-field.
  */
-.cf-applicant-question-field.cf-question-field-with-error {
+[class^='cf-question'].cf-question-field-with-error,
+.cf-applicant-question-field.cf-question-field-with-error,
+.cf-applicant-question-field .cf-question-field-with-error {
   @include u-padding-left('105');
 }
 
@@ -200,11 +201,6 @@ it is around the label */
   margin-top: 0;
 }
 
-.cf-no-margin-padding {
-  margin: 0px;
-  padding: 0px;
-}
-
 .cf-enumerator-field {
   @include u-padding-y('105');
 }
@@ -213,12 +209,10 @@ it is around the label */
   @include u-padding-bottom(0);
 }
 
-.page-spacing {
-  @include u-height(4);
-}
-
-.content {
-  @include u-margin-y('105');
+// Initial-question rows show a divider after every row (including the last), so keep the 24px gap
+// below the Remove link rather than applying the general last-child padding reset above.
+.cf-initial-question-entities .cf-enumerator-field:last-child {
+  @include u-padding-bottom(3);
 }
 
 // When a section follows breadcrumbs it'll add a larger top margin than what
@@ -249,63 +243,6 @@ ol.usa-list {
   list-style-type: decimal;
 }
 
-.content-spacing {
-  @include u-height('105');
-}
-
-// Between sections
-.section-external {
-  @include u-margin-top(4);
-}
-
-// Between elements within a section
-.section-internal {
-  @include u-margin-top(3);
-}
-
-.section {
-  @include u-margin-y(3);
-}
-
-.section-spacing {
-  @include u-height(3);
-}
-
-.section-bottom {
-  @include u-margin-bottom(3);
-}
-
-.double-section-bottom {
-  @include u-margin-bottom(6);
-}
-
-// For the applicant home page container. The bottom spacing is provided by the cards.
-.padding-section-large-three-sides {
-  @include u-padding-top(4);
-  @include u-padding-x(4);
-}
-
-.container {
-  display: flex;
-  justify-content: space-between;
-}
-
-.text-medium-spacing {
-  @include u-height(1);
-}
-
-.text-medium-margin-top {
-  @include u-margin-top(1);
-}
-
-.zero-margin {
-  margin: 0;
-}
-
-.cf-zero-top-margin {
-  margin-top: 0;
-}
-
 .usa-form .usa-button.zero-top-margin {
   margin-top: 0;
 }
@@ -327,23 +264,7 @@ ol.usa-list {
   @include u-line-height('sans', $theme-heading-line-height);
 }
 
-.block-summary {
-  @include u-margin-top(4);
-  @include u-padding-y(2);
-}
-
-.block-summary-header {
-  align-items: flex-start; // Align items to the top
-  display: flex;
-  justify-content: space-between;
-}
-
-.summary-edit-button {
-  margin-right: 0;
-  margin-top: 0;
-}
-
-// Resolve conflict between zero-margin and usa-prose>ol by directly specifying ID
+// Resolve conflict between margin-0 and usa-prose>ol by directly specifying ID
 #summary-multiline-list {
   margin: 0;
   text-align: right;
@@ -357,15 +278,6 @@ ol.usa-list {
   text-align: right;
   text-overflow: ellipsis;
   word-break: break-word;
-}
-
-.summary-download-file-link {
-  text-decoration-line: underline;
-}
-
-.summary-button-section {
-  @include u-margin-top(3);
-  margin-bottom: 0;
 }
 
 // Styles for desktop
@@ -405,11 +317,6 @@ ol.usa-list {
 
 // Styles for mobile
 @media (max-width: 47.9em) {
-  // Use a single column on mobile
-  .grid-container {
-    grid-template-columns: 1fr;
-  }
-
   .mobile-truncate-3 {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -445,17 +352,13 @@ h1.usa-step-indicator__heading {
   text-decoration: underline;
 }
 
-.expanding-div {
-  flex-grow: 1;
-}
-
 .cf-block-form {
   width: 100%;
   max-width: 100%;
 }
 
 .cf-block-form .cf-input-large {
-  max-width: 380px;
+  max-width: $cf-applicant-input-max-width;
 }
 
 .cf-applicant-question-help-text {
@@ -508,58 +411,6 @@ main {
   row-gap: 0.5rem;
 }
 
-.flex-parent {
-  display: flex;
-}
-
-.flex-fill {
-  flex-grow: 1;
-}
-
-.success-state {
-  border-radius: 2px;
-  background: var(--State-tokens-success-success-lighter, #ecf3ec);
-  @include u-padding-y(0.5);
-  @include u-padding-x(1);
-  align-items: center;
-  gap: units(1);
-}
-
-.failed-state {
-  border-radius: 2px;
-  background: var(--theme-color-error-lighter, #f4e3db);
-  @include u-padding-y(0.5);
-  @include u-padding-x(1);
-  align-items: center;
-  gap: units(1);
-}
-
-.cf-eligible-tag {
-  @include u-font('sans', 'xs');
-}
-
-.auto-width {
-  width: auto;
-}
-
-.ti-banner-internal {
-  display: inline;
-}
-
-.cf-program-card-tag {
-  @include u-padding-x(1);
-  @include u-padding-y(0.5);
-  @include u-radius('sm');
-}
-
-.tag-in-progress {
-  @include u-bg('warning-lighter');
-}
-
-.tag-submitted {
-  background: var(--State-tokens-info-info-light, #99deea);
-}
-
 .cf-wrap-anywhere {
   overflow-wrap: anywhere;
 }
@@ -581,10 +432,8 @@ main {
     color: color('white');
     display: block;
     line-height: line-height($theme-navigation-font-family, 3);
-    padding: 0;
     padding: units(1);
     text-decoration: none;
-    display: block;
     width: 100%;
   }
 }
@@ -698,6 +547,7 @@ main {
   .usa-process-list {
     padding-right: 20px;
   }
+
   // -- end
 
   .usa-radio__label::before {
@@ -860,34 +710,24 @@ main {
   }
 }
 
-/* Legacy: When a file is being uploaded... */
-.cf-file-uploading {
-  /* Legacy: Show the file uploading tag */
-  .cf-file-uploading-tag {
-    display: inline-block;
-  }
-
-  /* Legacy: Apply disabled styling to any interactive elements */
-  .cf-disable-when-uploading {
-    @include u-bg('white');
-    @include u-text('base-light');
-    @include u-border('base-light');
-    @include u-border('1px');
-    pointer-events: none;
-    cursor: default;
-  }
+/* Legacy: Show the file uploading tag while a file is being uploaded */
+.cf-file-uploading .cf-file-uploading-tag {
+  display: inline-block;
 }
 
-/* Applicant File Upload Improvements: disable nav and file actions while any upload is in flight */
-.cf-file-upload-in-progress {
-  .cf-disable-when-uploading {
-    @include u-bg('white');
-    @include u-text('base-light');
-    @include u-border('base-light');
-    @include u-border('1px');
-    pointer-events: none;
-    cursor: default;
-  }
+/*
+ * Disable interactive elements while a file is uploading. cf-file-uploading is
+ * the legacy flow; cf-file-upload-in-progress is set by Applicant File Upload
+ * Improvements while any upload is in flight.
+ */
+.cf-file-uploading .cf-disable-when-uploading,
+.cf-file-upload-in-progress .cf-disable-when-uploading {
+  @include u-bg('white');
+  @include u-text('base-light');
+  @include u-border('base-light');
+  @include u-border('1px');
+  pointer-events: none;
+  cursor: default;
 }
 
 // Toast notification styles
@@ -928,4 +768,205 @@ main {
 // The tabindex is set for skip nav accessibility, but the outline is visually distracting
 main#main-content {
   outline: none;
+}
+
+// Inline question image block
+.cf-question-image-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.cf-question-image-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: units(1);
+  width: 100%;
+  text-decoration: none;
+  border-radius: 8px;
+
+  &:hover {
+    .cf-question-image-caption {
+      color: color('primary-dark');
+    }
+  }
+
+  &:active {
+    .cf-question-image-caption {
+      color: color('primary-darker');
+    }
+  }
+}
+
+.cf-question-image-frame {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  align-self: stretch;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cf-question-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cf-question-image-caption {
+  display: inline-flex;
+  align-items: center;
+  color: color('primary');
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+  text-underline-offset: auto;
+  text-underline-position: from-font;
+
+  .usa-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+// Demo banner custom background color and responsive layout
+.usa-site-alert.cf-demo-banner {
+  .usa-alert {
+    border: none;
+  }
+
+  .usa-alert,
+  .usa-alert .usa-alert__body {
+    background-color: #e7f0f9;
+  }
+
+  .usa-alert .usa-alert__body {
+    display: flex;
+    flex-direction: column;
+    gap: units(1);
+    max-width: units('desktop');
+    margin-left: auto;
+    margin-right: auto;
+
+    @include at-media('tablet') {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .cf-demo-banner__info {
+    .usa-alert__text {
+      white-space: nowrap;
+    }
+
+    .usa-tag {
+      white-space: nowrap;
+    }
+  }
+
+  .cf-demo-banner__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: units(1);
+
+    @include at-media('tablet') {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    div.usa-button {
+      cursor: default;
+
+      &:hover,
+      &:active {
+        background-color: var(--primary);
+      }
+    }
+
+    .usa-button-group--segmented {
+      .usa-button-group__item {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+
+      @include at-media-max('desktop') {
+        flex-direction: column;
+        flex-wrap: wrap;
+        gap: units(1);
+
+        @include at-media('tablet') {
+          flex-direction: row;
+          justify-content: flex-end;
+        }
+
+        .usa-button-group__item {
+          margin: 0;
+          width: 100%;
+
+          @include at-media('tablet') {
+            width: auto;
+          }
+
+          > .usa-button,
+          &:first-child > .usa-button,
+          &:last-child > .usa-button,
+          &:where(:not(:first-child):not(:last-child)) > .usa-button {
+            border-radius: radius($theme-button-border-radius);
+            margin-left: 0;
+            margin-right: 0;
+            width: 100%;
+
+            @include at-media('tablet') {
+              width: auto;
+            }
+          }
+
+          &:where(:not(:last-child)) .usa-button::before {
+            display: none;
+          }
+        }
+      }
+    }
+
+    > .usa-button {
+      margin: 0;
+      width: 100%;
+
+      @include at-media('tablet') {
+        width: auto;
+      }
+    }
+
+    .cf-demo-banner__icon-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: units(1);
+
+      @include at-media-max('desktop') {
+        margin-top: units(1);
+
+        @include at-media('tablet') {
+          margin-top: 0;
+          margin-left: units(1);
+        }
+      }
+
+      .usa-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+    }
+  }
 }

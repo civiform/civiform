@@ -782,6 +782,11 @@ public final class SettingsManifest extends AbstractSettingsManifest {
     return getString("IMMIGRATION_STATUS_INFO_BANNER_LEARN_MORE_URL", request);
   }
 
+  /** The expiration date for the demo instance formatted as yyyy-mm-dd. */
+  public Optional<String> getDemoBannerExpirationDate() {
+    return getString("DEMO_BANNER_EXPIRATION_DATE");
+  }
+
   /**
    * The [secret key](http://www.playframework.com/documentation/latest/ApplicationSecret) is used
    * to sign Play's session cookie. This must be changed for production.
@@ -871,7 +876,8 @@ public final class SettingsManifest extends AbstractSettingsManifest {
   /**
    * Specifies the allowed file types that can be uploaded. Uses any valid [file type
    * specifiers](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept#unique_file_type_specifiers).
-   * Multiple are separated by commas. Default: "image/*,.pdf"
+   * Multiple are separated by commas. Default:
+   * "image/jpeg,image/png,image/gif,image/webp,image/tiff,image/bmp,.pdf"
    */
   public Optional<String> getFileUploadAllowedFileTypeSpecifiers() {
     return getString("FILE_UPLOAD_ALLOWED_FILE_TYPE_SPECIFIERS");
@@ -1041,6 +1047,17 @@ public final class SettingsManifest extends AbstractSettingsManifest {
   }
 
   /**
+   * Allows an applicant login to match an existing account by email address when the applicant
+   * identity provider does not send the email_verified claim. Leave this off unless your identity
+   * provider omits the claim and trusted intermediaries or returning applicants can't log in. When
+   * it is off, a login without the claim can't take over an existing account that has no identity
+   * provider ID. A provider that sends email_verified as false is always refused.
+   */
+  public boolean getApplicantOidcAllowMissingEmailVerified() {
+    return getBool("APPLICANT_OIDC_ALLOW_MISSING_EMAIL_VERIFIED");
+  }
+
+  /**
    * Upsell: Add programs cards to the confirmation screen that an applicant sees after finishing an
    * application.
    */
@@ -1049,17 +1066,20 @@ public final class SettingsManifest extends AbstractSettingsManifest {
   }
 
   /**
-   * Enabling this will add a banner to the site to tell applicants this is not Production and that
-   * they shouldn't submit real applications. Configure the CIVIC_ENTITY_PRODUCTION_URL setting to
-   * also include a link to your production site.
+   * [Deprecated: Switch to `BANNER_TYPE`] Enabling this will add a banner to the site to tell
+   * applicants this is not Production and that they shouldn't submit real applications. Configure
+   * the CIVIC_ENTITY_PRODUCTION_URL setting to also include a link to your production site.
    */
   public boolean getShowNotProductionBannerEnabled(RequestHeader request) {
     return getBool("SHOW_NOT_PRODUCTION_BANNER_ENABLED", request);
   }
 
-  /** Enables civiform admins to set up a customized eligibility message per screen. */
-  public boolean getCustomizedEligibilityMessageEnabled(RequestHeader request) {
-    return getBool("CUSTOMIZED_ELIGIBILITY_MESSAGE_ENABLED", request);
+  /**
+   * Specifies the type of banner to display at the top of the site ('none', 'not_production', or
+   * 'demo').
+   */
+  public Optional<String> getBannerType(RequestHeader request) {
+    return getString("BANNER_TYPE", request);
   }
 
   /** Enables suffix dropdown field in name question. */
@@ -1085,6 +1105,20 @@ public final class SettingsManifest extends AbstractSettingsManifest {
   /** Enable session timeout based on inactivity and maximum duration. */
   public boolean getSessionTimeoutEnabled() {
     return getBool("SESSION_TIMEOUT_ENABLED");
+  }
+
+  /**
+   * Enables optional scores on multi-option question answer options and sums all scores on pdf
+   * downloads, csv exports, and JSON exports of submitted applications for admins and TIs on
+   * programs that opt in.
+   */
+  public boolean getAnswerOptionScoringEnabled(RequestHeader request) {
+    return getBool("ANSWER_OPTION_SCORING_ENABLED", request);
+  }
+
+  /** Enables an image to be shown in a static question. */
+  public boolean getImagesInQuestionFeatureEnabled(RequestHeader request) {
+    return getBool("IMAGES_IN_QUESTION_FEATURE_ENABLED", request);
   }
 
   /** (NOT FOR PRODUCTION USE) Use program slugs instead of program IDs in URLs. */
@@ -1134,20 +1168,6 @@ public final class SettingsManifest extends AbstractSettingsManifest {
    */
   public boolean getNewApplicantGuestMergingStrategyDryRunEnabled() {
     return getBool("NEW_APPLICANT_GUEST_MERGING_STRATEGY_DRY_RUN_ENABLED");
-  }
-
-  /**
-   * (NOT FOR PRODUCTION USE) Enables optional scores on multi-option question answer options and
-   * sums all scores on pdf downloads, csv exports, and JSON exports of submitted applications for
-   * admins and TIs on programs that opt in.
-   */
-  public boolean getAnswerOptionScoringEnabled(RequestHeader request) {
-    return getBool("ANSWER_OPTION_SCORING_ENABLED", request);
-  }
-
-  /** (NOT FOR PRODUCTION USE) Enables an image to be shown in a static question. */
-  public boolean getImagesInQuestionFeatureEnabled(RequestHeader request) {
-    return getBool("IMAGES_IN_QUESTION_FEATURE_ENABLED", request);
   }
 
   private static final ImmutableMap<String, SettingsSection> GENERATED_SECTIONS =
@@ -2104,7 +2124,13 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                               + " informational banner.",
                           /* isRequired= */ false,
                           SettingType.STRING,
-                          SettingMode.ADMIN_WRITEABLE))))
+                          SettingMode.ADMIN_WRITEABLE),
+                      SettingDescription.create(
+                          "DEMO_BANNER_EXPIRATION_DATE",
+                          "The expiration date for the demo instance formatted as yyyy-mm-dd.",
+                          /* isRequired= */ false,
+                          SettingType.STRING,
+                          SettingMode.ADMIN_READABLE))))
           .put(
               "Observability",
               SettingsSection.create(
@@ -2312,6 +2338,19 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                           SettingType.BOOLEAN,
                           SettingMode.ADMIN_READABLE),
                       SettingDescription.create(
+                          "APPLICANT_OIDC_ALLOW_MISSING_EMAIL_VERIFIED",
+                          "Allows an applicant login to match an existing account by email address"
+                              + " when the applicant identity provider does not send the"
+                              + " email_verified claim. Leave this off unless your identity"
+                              + " provider omits the claim and trusted intermediaries or returning"
+                              + " applicants can't log in. When it is off, a login without the"
+                              + " claim can't take over an existing account that has no identity"
+                              + " provider ID. A provider that sends email_verified as false is"
+                              + " always refused.",
+                          /* isRequired= */ false,
+                          SettingType.BOOLEAN,
+                          SettingMode.ADMIN_READABLE),
+                      SettingDescription.create(
                           "SUGGEST_PROGRAMS_ON_APPLICATION_CONFIRMATION_PAGE",
                           "Upsell: Add programs cards to the confirmation screen that an applicant"
                               + " sees after finishing an application.",
@@ -2320,20 +2359,22 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                           SettingMode.ADMIN_WRITEABLE),
                       SettingDescription.create(
                           "SHOW_NOT_PRODUCTION_BANNER_ENABLED",
-                          "Enabling this will add a banner to the site to tell applicants this is"
-                              + " not Production and that they shouldn't submit real applications."
-                              + " Configure the CIVIC_ENTITY_PRODUCTION_URL setting to also include"
-                              + " a link to your production site.",
+                          "[Deprecated: Switch to `BANNER_TYPE`] Enabling this will add a banner to"
+                              + " the site to tell applicants this is not Production and that they"
+                              + " shouldn't submit real applications. Configure the"
+                              + " CIVIC_ENTITY_PRODUCTION_URL setting to also include a link to"
+                              + " your production site.",
                           /* isRequired= */ false,
                           SettingType.BOOLEAN,
                           SettingMode.ADMIN_WRITEABLE),
                       SettingDescription.create(
-                          "CUSTOMIZED_ELIGIBILITY_MESSAGE_ENABLED",
-                          "Enables civiform admins to set up a customized eligibility message per"
-                              + " screen.",
+                          "BANNER_TYPE",
+                          "Specifies the type of banner to display at the top of the site ('none',"
+                              + " 'not_production', or 'demo').",
                           /* isRequired= */ false,
-                          SettingType.BOOLEAN,
-                          SettingMode.ADMIN_WRITEABLE),
+                          SettingType.ENUM,
+                          SettingMode.ADMIN_WRITEABLE,
+                          ImmutableList.of("none", "not_production", "demo")),
                       SettingDescription.create(
                           "NAME_SUFFIX_DROPDOWN_ENABLED",
                           "Enables suffix dropdown field in name question.",
@@ -2364,7 +2405,22 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                           "Enable session timeout based on inactivity and maximum duration.",
                           /* isRequired= */ false,
                           SettingType.BOOLEAN,
-                          SettingMode.ADMIN_READABLE))))
+                          SettingMode.ADMIN_READABLE),
+                      SettingDescription.create(
+                          "ANSWER_OPTION_SCORING_ENABLED",
+                          "Enables optional scores on multi-option question answer options and sums"
+                              + " all scores on pdf downloads, csv exports, and JSON exports of"
+                              + " submitted applications for admins and TIs on programs that opt"
+                              + " in.",
+                          /* isRequired= */ false,
+                          SettingType.BOOLEAN,
+                          SettingMode.ADMIN_WRITEABLE),
+                      SettingDescription.create(
+                          "IMAGES_IN_QUESTION_FEATURE_ENABLED",
+                          "Enables an image to be shown in a static question.",
+                          /* isRequired= */ false,
+                          SettingType.BOOLEAN,
+                          SettingMode.ADMIN_WRITEABLE))))
           .put(
               "Experimental",
               SettingsSection.create(
@@ -2429,23 +2485,7 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                               + " applicant-guest merging strategy.",
                           /* isRequired= */ false,
                           SettingType.BOOLEAN,
-                          SettingMode.ADMIN_READABLE),
-                      SettingDescription.create(
-                          "ANSWER_OPTION_SCORING_ENABLED",
-                          "(NOT FOR PRODUCTION USE) Enables optional scores on multi-option"
-                              + " question answer options and sums all scores on pdf downloads, csv"
-                              + " exports, and JSON exports of submitted applications for admins"
-                              + " and TIs on programs that opt in.",
-                          /* isRequired= */ false,
-                          SettingType.BOOLEAN,
-                          SettingMode.ADMIN_WRITEABLE),
-                      SettingDescription.create(
-                          "IMAGES_IN_QUESTION_FEATURE_ENABLED",
-                          "(NOT FOR PRODUCTION USE) Enables an image to be shown in a static"
-                              + " question.",
-                          /* isRequired= */ false,
-                          SettingType.BOOLEAN,
-                          SettingMode.ADMIN_WRITEABLE))))
+                          SettingMode.ADMIN_READABLE))))
           .put(
               "Miscellaneous",
               SettingsSection.create(
@@ -2553,7 +2593,8 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                           "Specifies the allowed file types that can be uploaded. Uses any valid"
                               + " [file type"
                               + " specifiers](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept#unique_file_type_specifiers)."
-                              + " Multiple are separated by commas. Default: \"image/*,.pdf\"",
+                              + " Multiple are separated by commas. Default:"
+                              + " \"image/jpeg,image/png,image/gif,image/webp,image/tiff,image/bmp,.pdf\"",
                           /* isRequired= */ false,
                           SettingType.STRING,
                           SettingMode.ADMIN_READABLE))))

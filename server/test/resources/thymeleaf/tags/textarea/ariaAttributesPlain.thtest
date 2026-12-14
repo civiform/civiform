@@ -1,0 +1,21 @@
+%NAME cf:textarea - plain aria-* attributes
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'comments'
+name = 'comments'
+label = 'Comments'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  aria-label="Comment box"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="comments">Comments</label
+  ><span id="error-message-comments" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea" id="comments" name="comments" aria-label="Comment box"></textarea
+></div>

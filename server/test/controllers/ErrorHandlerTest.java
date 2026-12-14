@@ -4,26 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static play.mvc.Http.Status.BAD_REQUEST;
 import static play.mvc.Http.Status.FORBIDDEN;
 import static play.mvc.Http.Status.INTERNAL_SERVER_ERROR;
+import static play.test.Helpers.contentAsString;
 import static support.FakeRequestBuilder.fakeRequest;
+import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import com.google.common.collect.ImmutableSet;
 import com.typesafe.config.Config;
 import controllers.admin.NotChangeableException;
 import java.util.concurrent.CompletionException;
+import org.apache.commons.text.StringEscapeUtils;
 import org.junit.Before;
 import org.junit.Test;
+import parsers.FileUploadTypeException;
 import play.Environment;
 import play.Mode;
 import play.api.OptionalSourceMapper;
 import play.api.routing.Router;
 import play.i18n.MessagesApi;
+import play.mvc.Http;
 import play.mvc.Result;
 import repository.ResetPostgres;
 import services.apikey.ApiKeyNotFoundException;
+import services.cloud.PublicStorageClient;
 import services.program.ProgramNotFoundException;
 import views.errors.NotFound;
 
-public class ErrorHandlerTest extends ResetPostgres {
+public final class ErrorHandlerTest extends ResetPostgres {
 
   private ErrorHandler handler;
 
@@ -122,6 +128,7 @@ public class ErrorHandlerTest extends ResetPostgres {
             instanceOf(OptionalSourceMapper.class),
             () -> instanceOf(Router.class),
             () -> instanceOf(NotFound.class),
+            () -> instanceOf(PublicStorageClient.class),
             instanceOf(MessagesApi.class));
 
     Result result =
@@ -150,5 +157,83 @@ public class ErrorHandlerTest extends ResetPostgres {
             .join();
 
     assertThat(result.status()).isEqualTo(play.mvc.Http.Status.SEE_OTHER);
+  }
+
+  @Test
+  public void onClientError_questionImageUpload_entityTooLarge_returnsUserFriendlyMessage() {
+    Http.RequestHeader request =
+        fakeRequestBuilder()
+            .path("/admin/questions/1/hx/image/upload")
+            .header("HX-Target", "question-image-file-input-errors")
+            .build();
+
+    Result result =
+        handler
+            .onClientError(
+                request, Http.Status.REQUEST_ENTITY_TOO_LARGE, "Request entity too large")
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(Http.Status.REQUEST_ENTITY_TOO_LARGE);
+    String html = contentAsString(result);
+    assertThat(html).contains("Your file is too large. Please choose a file less than 1 MB.");
+    assertThat(html).doesNotContain("Request entity too large");
+    assertThat(html).doesNotContain("aria-label=\"Image upload error\"");
+  }
+
+  @Test
+  public void onClientError_questionImageUpload_otherError_returnsErrorAlertSnippet() {
+    Http.RequestHeader request =
+        fakeRequestBuilder()
+            .path("/admin/questions/1/hx/image/upload")
+            .header("HX-Target", "question-image-file-input-errors")
+            .build();
+
+    Result result =
+        handler
+            .onClientError(request, BAD_REQUEST, "Bad request message")
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(BAD_REQUEST);
+    String html = contentAsString(result);
+    assertThat(html).contains("Bad request message");
+    assertThat(html).doesNotContain("aria-label=\"Image upload error\"");
+  }
+
+  @Test
+  public void onServerError_questionImageUpload_fileUploadTypeException_returnsErrorAlertSnippet() {
+    Http.RequestHeader request =
+        fakeRequestBuilder()
+            .path("/admin/questions/1/hx/image/upload")
+            .header("HX-Target", "question-image-file-input-errors")
+            .build();
+    Throwable exception =
+        new FileUploadTypeException(
+            "Content bytes do not match extension .png (detected application/pdf).");
+
+    Result result = handler.onServerError(request, exception).toCompletableFuture().join();
+
+    assertThat(result.status()).isEqualTo(BAD_REQUEST);
+    String html = contentAsString(result);
+    assertThat(html)
+        .contains("Content bytes do not match extension .png (detected application/pdf).");
+  }
+
+  @Test
+  public void onServerError_questionImageUpload_storageFailure_returnsErrorAlertSnippet() {
+    Http.RequestHeader request =
+        fakeRequestBuilder()
+            .path("/admin/questions/1/hx/image/upload")
+            .header("HX-Target", "question-image-file-input-errors")
+            .build();
+    Throwable exception = new RuntimeException("S3 upload failed");
+
+    Result result = handler.onServerError(request, exception).toCompletableFuture().join();
+
+    assertThat(result.status()).isEqualTo(INTERNAL_SERVER_ERROR);
+    String html = contentAsString(result);
+    assertThat(StringEscapeUtils.unescapeHtml4(html))
+        .contains("We couldn't upload your file. Please try again.");
   }
 }

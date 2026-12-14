@@ -20,7 +20,7 @@ import repository.ResetPostgres;
 import services.DateConverter;
 import services.application.ApplicationEventDetails;
 
-public class UpdateLastActivityTimeForAccountsTest extends ResetPostgres {
+public final class UpdateLastActivityTimeForAccountsTest extends ResetPostgres {
 
   PersistedDurableJobModel jobModel =
       new PersistedDurableJobModel(

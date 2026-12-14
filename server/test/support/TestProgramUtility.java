@@ -26,7 +26,7 @@ import services.question.types.NameQuestionDefinition;
  * <p>This class provides helper methods to construct ProgramDefinition objects with specific
  * configurations for testing purposes, such as programs with non-gating eligibility rules.
  */
-public class TestProgramUtility {
+public final class TestProgramUtility {
   /**
    * Creates a new program definition with a non-gating eligibility rule.
    *

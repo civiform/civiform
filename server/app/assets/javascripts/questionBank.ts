@@ -1,6 +1,6 @@
 /** The question bank controller is responsible for manipulating the question bank. */
 import {attachDropdown} from '@/main'
-import {assertNotNull} from '@/util'
+import {assertNotNull, setElementHidden} from '@/util'
 import {sortElementsByDataAttributes} from '@/sort_selector'
 
 class QuestionBankController {
@@ -20,6 +20,7 @@ class QuestionBankController {
   constructor() {
     QuestionBankController.attachFilterAndSortListeners()
     QuestionBankController.initToggleQuestionBankButtons()
+    QuestionBankController.attachCloseButtonListener()
     QuestionBankController.initOpenOnHtmxTrigger()
     QuestionBankController.initCloseOnHtmxTrigger()
     QuestionBankController.rebindCreateQuestionDropdownOnHtmxSwap()
@@ -92,19 +93,33 @@ class QuestionBankController {
         QuestionBankController.showQuestionBank(questionBankContainer)
       })
     }
-    const closeQuestionBankElements = Array.from(
-      document.getElementsByClassName(
-        QuestionBankController.CLOSE_QUESTION_BANK_BUTTON,
-      ),
-    )
-    for (const element of closeQuestionBankElements) {
-      element.addEventListener('click', () => {
-        QuestionBankController.hideQuestionBank(questionBankContainer)
-      })
-    }
     if (!questionBankContainer.classList.contains('hidden')) {
       QuestionBankController.makeBodyNonScrollable()
     }
+  }
+
+  /**
+   * Close the question bank on a click on any close control — the glasspane or the X button.
+   * Delegated on the container (which is NOT part of the swapped panel form) rather than binding
+   * the close buttons directly, so the listener survives the HTMX outerHTML swap that replaces the
+   * X button in initial-question mode. closest() also handles clicks landing on the X button's
+   * inner SVG.
+   */
+  private static attachCloseButtonListener() {
+    const container = document.getElementById(
+      QuestionBankController.QUESTION_BANK_CONTAINER,
+    )
+    if (container == null) {
+      return
+    }
+    container.addEventListener('click', (event) => {
+      const closeControl = (event.target as HTMLElement | null)?.closest(
+        '.' + QuestionBankController.CLOSE_QUESTION_BANK_BUTTON,
+      )
+      if (closeControl != null) {
+        QuestionBankController.hideQuestionBank(container)
+      }
+    })
   }
 
   static showQuestionBank(container: HTMLElement) {
@@ -209,8 +224,8 @@ class QuestionBankController {
         questionElement.getAttribute(
           QuestionBankController.RELEVANT_FILTER_TEXT_DATA_ATTR,
         ) ?? questionElement.innerText
-      questionElement.classList.toggle(
-        'hidden',
+      setElementHidden(
+        questionElement,
         filterString.length > 0 &&
           !questionFilterText.toUpperCase().includes(filterString),
       )

@@ -18,13 +18,17 @@ export const waitForPageJsLoad = async (page: Page | Frame | null) => {
   await page.waitForSelector('body[data-load-modal="true"]')
 }
 
+// modal.ts hides modals with the USWDS display-none class; legacy markup may
+// still start out with the Tailwind hidden class.
+const VISIBLE_MODAL = ':not(.hidden):not(.display-none)'
+
 /**
  * Click on the button to trigger a modal.ts dialog and wait for it to appear.
  * @param modalId ID of the modal dialog without the leading #
  */
 export const clickAndWaitForModal = async (page: Page, modalId: string) => {
   await page.click(`#${modalId}-button`)
-  await page.waitForSelector(`#${modalId}:not(.hidden)`)
+  await page.waitForSelector(`#${modalId}${VISIBLE_MODAL}`)
 }
 
 /**
@@ -35,7 +39,7 @@ export const waitForAnyModal = async (
   page: Page | Frame,
 ): Promise<ElementHandle<HTMLElement>> => {
   return (await page.waitForSelector(
-    '.cf-modal:not(.hidden)',
+    `.cf-modal${VISIBLE_MODAL}`,
   )) as unknown as ElementHandle<HTMLElement>
 }
 
@@ -45,7 +49,7 @@ export const waitForAnyModal = async (
 export const waitForAnyModalLocator = async (
   page: Page | Frame,
 ): Promise<Locator> => {
-  const modal = page.locator('.cf-modal:not(.hidden)').first()
+  const modal = page.locator(`.cf-modal${VISIBLE_MODAL}`).first()
   await modal.waitFor()
   return modal
 }
@@ -54,7 +58,7 @@ export const waitForAnyModalLocator = async (
  * Dismisses an open modal.
  */
 export const dismissModal = async (page: Page | Frame) => {
-  await page.click('.cf-modal:not(.hidden) .cf-modal-close')
+  await page.click(`.cf-modal${VISIBLE_MODAL} .cf-modal-close`)
 }
 
 /**
@@ -62,9 +66,12 @@ export const dismissModal = async (page: Page | Frame) => {
  *
  * The CSS classes in the locator are added automatically by HTMX when it beings running an action. This
  * list may not be exhaustive.
+ *
+ * @param timeout How long to wait, in milliseconds. Defaults to the expect timeout. Pass a longer
+ *     value for requests that are slow by design, such as uploading a very large file.
  */
-export const waitForHtmxReady = async (page: Page) => {
+export const waitForHtmxReady = async (page: Page, timeout?: number) => {
   await expect(
     page.locator('.htmx-request, .htmx-settling, .htmx-swapping, .htmx-added'),
-  ).toHaveCount(0)
+  ).toHaveCount(0, {timeout})
 }

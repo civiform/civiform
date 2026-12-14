@@ -9,7 +9,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 @RunWith(JUnitParamsRunner.class)
-public class PhoneValidationUtilsTest {
+public final class PhoneValidationUtilsTest {
   private static final Optional<String> PHONE_NUMBER_GOOD_US = Optional.of("206-684-2489");
   private static final Optional<String> PHONE_NUMBER_GOOD_CA = Optional.of("250-555-0199");
   private static final Optional<String> PHONE_NUMBER_BAD_AREA_CODE = Optional.of("000-555-0199");

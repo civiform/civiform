@@ -1,0 +1,35 @@
+%NAME cf:textarea - all attributes via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'feedback'
+name = 'feedback'
+label = 'Feedback'
+value = 'Initial feedback'
+placeholder = 'Enter your feedback'
+helpText = 'Please be specific'
+required = 'true'
+size = 'md'
+minLength = '1'
+maxLength = '10'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:value="${value}"
+  th:placeholder="${placeholder}"
+  th:help-text="${helpText}"
+  th:required="${required}"
+  th:size="${size}"
+  th:minlength="${minLength}"
+  th:maxlength="${maxLength}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="feedback">Feedback</label
+  ><div id="help-text-feedback" class="usa-hint">Please be specific</div
+  ><span id="error-message-feedback" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea usa-input--md" id="feedback" name="feedback" placeholder="Enter your feedback" required="required" aria-describedby="help-text-feedback" minlength="1" maxlength="10">Initial feedback</textarea
+></div>

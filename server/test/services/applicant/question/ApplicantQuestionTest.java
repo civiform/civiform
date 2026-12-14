@@ -25,7 +25,7 @@ import services.question.types.ScalarType;
 import support.TestQuestionBank;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApplicantQuestionTest {
+public final class ApplicantQuestionTest {
 
   private static final TestQuestionBank testQuestionBank = new TestQuestionBank(false);
 

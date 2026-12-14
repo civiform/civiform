@@ -14,7 +14,7 @@ import play.mvc.Result;
 import play.routing.Router;
 import play.test.WithApplication;
 
-public class CiviFormProfileFilterTest extends WithApplication {
+public final class CiviFormProfileFilterTest extends WithApplication {
 
   private ProfileUtils profileUtils;
   private Provider<Router> routerProvider;

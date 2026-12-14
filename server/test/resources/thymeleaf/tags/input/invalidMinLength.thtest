@@ -1,0 +1,14 @@
+%NAME cf:input - non-numeric minLength throws IllegalStateException
+%TEMPLATE_MODE HTML
+%CONTEXT
+minLength = 'myField'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  id="test"
+  name="test"
+  label="Test"
+  th:minLength="${minLength}"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

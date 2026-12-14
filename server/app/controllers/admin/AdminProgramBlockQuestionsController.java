@@ -11,6 +11,8 @@ import controllers.FlashKey;
 import forms.ProgramQuestionDefinitionOptionalityForm;
 import forms.questions.EnumeratorQuestionForm;
 import forms.questions.QuestionFormBuilder;
+import j2html.tags.specialized.DivTag;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Optional;
@@ -32,6 +34,8 @@ import repository.VersionRepository;
 import services.CiviFormError;
 import services.ErrorAnd;
 import services.MessageKey;
+import services.ProgramBlockValidation.AddQuestionResult;
+import services.ProgramBlockValidationFactory;
 import services.program.BlockDefinition;
 import services.program.CantAddQuestionToBlockException;
 import services.program.IllegalApiBridgeStateException;
@@ -52,13 +56,14 @@ import services.question.exceptions.QuestionNotFoundException;
 import services.question.exceptions.UnsupportedQuestionTypeException;
 import services.question.types.NullQuestionDefinition;
 import services.question.types.QuestionDefinition;
+import services.question.types.QuestionDefinitionBuilder;
 import services.question.types.QuestionType;
 import services.settings.SettingsManifest;
 import views.admin.programs.ProgramBlocksView;
 import views.components.ProgramQuestionBank;
 
 /** Controller for admins editing questions on a screen (block) of a program. */
-public class AdminProgramBlockQuestionsController extends Controller {
+public final class AdminProgramBlockQuestionsController extends Controller {
   private static final Logger logger =
       LoggerFactory.getLogger(AdminProgramBlockQuestionsController.class);
 
@@ -70,6 +75,7 @@ public class AdminProgramBlockQuestionsController extends Controller {
   private final SettingsManifest settingsManifest;
   private final MessagesApi messagesApi;
   private final ProgramBlocksView blockEditView;
+  private final ProgramBlockValidationFactory programBlockValidationFactory;
 
   @Inject
   public AdminProgramBlockQuestionsController(
@@ -80,7 +86,8 @@ public class AdminProgramBlockQuestionsController extends Controller {
       RequestChecker requestChecker,
       SettingsManifest settingsManifest,
       MessagesApi messagesApi,
-      ProgramBlocksView.Factory programBlockViewFactory) {
+      ProgramBlocksView.Factory programBlockViewFactory,
+      ProgramBlockValidationFactory programBlockValidationFactory) {
     this.programService = checkNotNull(programService);
     this.questionService = checkNotNull(questionService);
     this.versionRepository = checkNotNull(versionRepository);
@@ -89,6 +96,7 @@ public class AdminProgramBlockQuestionsController extends Controller {
     this.settingsManifest = checkNotNull(settingsManifest);
     this.messagesApi = checkNotNull(messagesApi);
     this.blockEditView = checkNotNull(programBlockViewFactory.create(DRAFT));
+    this.programBlockValidationFactory = checkNotNull(programBlockValidationFactory);
   }
 
   /** POST endpoint for adding one or more questions to a screen. */
@@ -177,9 +185,30 @@ public class AdminProgramBlockQuestionsController extends Controller {
       return badRequest(e.getMessage());
     }
 
+    // A repeated set nested under another repeated set repeats under the parent block's
+    // enumerator question. Set it before creation since a question's enumeratorId is immutable.
+    final Optional<Long> parentEnumeratorQuestionId;
+    try {
+      ProgramDefinition program = programService.getFullProgramDefinition(programId);
+      BlockDefinition block = program.getBlockDefinition(blockId);
+      parentEnumeratorQuestionId =
+          block.isRepeated()
+              ? Optional.of(
+                  program
+                      .getBlockDefinition(block.enumeratorId().get())
+                      .getEnumeratorQuestionDefinition()
+                      .getId())
+              : Optional.empty();
+    } catch (ProgramNotFoundException e) {
+      return notFound(String.format("Program ID %d not found.", programId));
+    } catch (ProgramBlockDefinitionNotFoundException e) {
+      return notFound(String.format("Block ID %d not found for Program %d", blockId, programId));
+    }
+
     final QuestionDefinition pendingEnumeratorQuestion;
     try {
-      pendingEnumeratorQuestion = questionForm.getBuilder().build();
+      pendingEnumeratorQuestion =
+          questionForm.getBuilder().setEnumeratorId(parentEnumeratorQuestionId).build();
     } catch (UnsupportedQuestionTypeException e) {
       // Valid question type that is not yet fully supported.
       return badRequest(e.getMessage());
@@ -196,7 +225,10 @@ public class AdminProgramBlockQuestionsController extends Controller {
       result =
           ErrorAnd.error(
               ImmutableSet.<CiviFormError>builder()
-                  .addAll(pendingEnumeratorQuestion.validate())
+                  .addAll(
+                      pendingEnumeratorQuestion.validate(
+                          /* previousDefinition= */ Optional.empty(),
+                          /* enumeratorImprovementsEnabled= */ true))
                   .add(
                       CiviFormError.of(
                           messages.at(
@@ -314,6 +346,7 @@ public class AdminProgramBlockQuestionsController extends Controller {
     return ok(
         blockEditView
             .renderEnumeratorSectionWithSelectedQuestion(
+                request,
                 messages,
                 /* optionalEnumeratorQuestionCard= */ Optional.of(
                     blockEditView.renderQuestion(
@@ -323,12 +356,16 @@ public class AdminProgramBlockQuestionsController extends Controller {
                         persistedEnumeratorQuestion,
                         programQuestionDefinition,
                         /* questionIndex= */ 0,
-                        blockDefinition.getQuestionCount(),
+                        // The enumerator is the only card shown; its initial question is not.
+                        /* questionsCount= */ 1,
                         request,
                         messages)),
                 /* blockHasEnumeratorQuestion= */ true,
                 blockDefinition,
-                programDefinition)
+                programDefinition,
+                // The enumerator was just set up together with its initial question.
+                /* showBackfillInitialQuestionButton= */ false,
+                /* optionalStagedInitialQuestion= */ Optional.empty())
             .render());
   }
 
@@ -364,15 +401,265 @@ public class AdminProgramBlockQuestionsController extends Controller {
       return notFound(String.format("Question ID %d not found", questionId.get()));
     }
 
-    return ok(blockEditView
-            .renderSelectedInitialQuestion(
-                messagesApi.preferred(request),
+    Messages messages = messagesApi.preferred(request);
+    // On an enumerator that already exists, the pick is for a backfill: show the warning and the
+    // Save button along with the card.
+    boolean isBackfilling;
+    try {
+      isBackfilling =
+          programService
+              .getFullProgramDefinition(programId)
+              .getBlockDefinition(blockId)
+              .hasEnumeratorQuestion();
+    } catch (ProgramNotFoundException | ProgramBlockDefinitionNotFoundException e) {
+      return notFound(e.getMessage());
+    }
+    DivTag slot =
+        isBackfilling
+            ? blockEditView.renderSelectedBackfillInitialQuestion(
+                request,
+                messages,
                 selected,
                 programId,
                 blockId,
                 /* initialQuestionWasNewlyCreated= */ false)
-            .render())
-        .withHeader("HX-Trigger-After-Swap", "closeQuestionBank");
+            : blockEditView.renderSelectedInitialQuestion(
+                messages,
+                selected,
+                programId,
+                blockId,
+                /* initialQuestionWasNewlyCreated= */ false);
+    return ok(slot.render()).withHeader("HX-Trigger-After-Swap", "closeQuestionBank");
+  }
+
+  /**
+   * HTMX POST endpoint that saves the initial question the admin picked for an enumerator that has
+   * none yet (a backfill). It links the initial question to the enumerator, which updates the
+   * enumerator's draft or creates one if the enumerator has only a published version, and adds the
+   * initial question to this block and to the blocks in other programs' drafts that use the same
+   * enumerator. If anything fails after the link is made, it reverts what it did.
+   *
+   * <p>The picked question's id comes from the {@code initialQuestionId} field of the staged card.
+   * Returns the re-rendered enumerator section to swap into {@code #repeated-set-question-section}.
+   */
+  @Secure(authorizers = Labels.CIVIFORM_ADMIN)
+  public Result hxBackfillInitialQuestion(Request request, long programId, long blockId) {
+    requestChecker.throwIfProgramNotDraft(programId);
+    boolean enumeratorImprovementsEnabled =
+        settingsManifest.getEnumeratorImprovementsEnabled(request);
+    boolean fileUploadQuestionImprovementsEnabled =
+        settingsManifest.getFileUploadQuestionImprovementsEnabled(request);
+    Messages messages = messagesApi.preferred(request);
+
+    DynamicForm requestData = formFactory.form().bindFromRequest(request);
+    Optional<Long> initialQuestionId =
+        Optional.ofNullable(requestData.get(ProgramBlocksView.INITIAL_QUESTION_ID_PARAM))
+            .flatMap(
+                idStr -> {
+                  try {
+                    return Optional.of(Long.parseLong(idStr));
+                  } catch (NumberFormatException e) {
+                    return Optional.empty();
+                  }
+                });
+    if (initialQuestionId.isEmpty()) {
+      return badRequest("No initial question selected");
+    }
+    boolean initialQuestionWasNewlyCreated =
+        "true".equals(requestData.get("initialQuestionWasNewlyCreated"));
+
+    try {
+      ProgramDefinition program = programService.getFullProgramDefinition(programId);
+      BlockDefinition block = program.getBlockDefinition(blockId);
+      if (!enumeratorImprovementsEnabled
+          || !block.getIsEnumerator()
+          || !block.hasEnumeratorQuestion()
+          || block.getEnumeratorQuestionDefinition().getEnumeratorInitialQuestionId().isPresent()) {
+        return badRequest("This screen does not need an initial question.");
+      }
+
+      QuestionDefinition selected =
+          questionService
+              .getReadOnlyQuestionServiceSync()
+              .getQuestionDefinition(initialQuestionId.get());
+      if (selected instanceof NullQuestionDefinition) {
+        return notFound(String.format("Question ID %d not found", initialQuestionId.get()));
+      }
+      AddQuestionResult eligibility =
+          programBlockValidationFactory
+              .create()
+              .canAddQuestion(
+                  program,
+                  block,
+                  selected,
+                  enumeratorImprovementsEnabled,
+                  fileUploadQuestionImprovementsEnabled,
+                  /* isInitialQuestion= */ true);
+      if (eligibility != AddQuestionResult.ELIGIBLE) {
+        return badRequest(
+            String.format(
+                "Question %s cannot be an initial question: %s", selected.getName(), eligibility));
+      }
+
+      EnumAndInitialQuestion saved =
+          questionService.copyOrUpdateInitialQuestionAndAttachToEnumerator(
+              block.getEnumeratorQuestionDefinition(), selected, initialQuestionWasNewlyCreated);
+      // The blocks the initial question has been added to so far, so a failure can undo them.
+      List<BlockRef> addedTo = new ArrayList<>();
+      final ProgramDefinition refreshedProgram;
+      try {
+        refreshedProgram =
+            programService.addQuestionsToBlock(
+                programId,
+                blockId,
+                ImmutableList.of(saved.initialQuestion().getId()),
+                enumeratorImprovementsEnabled,
+                fileUploadQuestionImprovementsEnabled);
+        addedTo.add(new BlockRef(programId, blockId));
+
+        propagateInitialQuestionToOtherBlocks(
+            programId,
+            blockId,
+            saved.enumeratorQuestion(),
+            saved.initialQuestion().getId(),
+            fileUploadQuestionImprovementsEnabled,
+            addedTo);
+      } catch (Exception e) {
+        logger.error(
+            "Could not add initial question {} to every block that uses enumerator {}; reverting",
+            saved.initialQuestion().getId(),
+            saved.enumeratorQuestion().getId(),
+            e);
+        // Nothing should be left half saved: an enumerator linked to an initial question that some
+        // programs don't have can't be retried, because the backfill card is no longer shown.
+        revertInitialQuestion(request, saved, addedTo);
+        throw e;
+      }
+
+      BlockDefinition refreshedBlock = refreshedProgram.getBlockDefinition(blockId);
+      ProgramQuestionDefinition enumeratorProgramQuestion =
+          refreshedBlock.programQuestionDefinitions().stream()
+              .filter(pqd -> pqd.getQuestionDefinition().isEnumerator())
+              .findFirst()
+              .orElseThrow(() -> new IllegalStateException("Enumerator question missing"));
+      return ok(
+          blockEditView
+              .renderEnumeratorSectionWithSelectedQuestion(
+                  request,
+                  messages,
+                  /* optionalEnumeratorQuestionCard= */ Optional.of(
+                      blockEditView.renderQuestion(
+                          /* optionalCsrfTag= */ Optional.empty(),
+                          refreshedProgram,
+                          refreshedBlock,
+                          enumeratorProgramQuestion.getQuestionDefinition(),
+                          enumeratorProgramQuestion,
+                          /* questionIndex= */ 0,
+                          // The enumerator is the only card shown; its initial question is not.
+                          /* questionsCount= */ 1,
+                          request,
+                          messages)),
+                  /* blockHasEnumeratorQuestion= */ true,
+                  refreshedBlock,
+                  refreshedProgram,
+                  // The enumerator now has its initial question.
+                  /* showBackfillInitialQuestionButton= */ false,
+                  /* optionalStagedInitialQuestion= */ Optional.empty())
+              .render());
+    } catch (ProgramNotFoundException | ProgramBlockDefinitionNotFoundException e) {
+      return notFound(e.getMessage());
+    } catch (CantAddQuestionToBlockException e) {
+      return notFound(e.externalMessage());
+    } catch (InvalidUpdateException | UnsupportedQuestionTypeException e) {
+      return internalServerError(e.getMessage());
+    }
+  }
+
+  /**
+   * Adds the initial question to every other draft program block that uses the enumerator. Saving
+   * the initial question on the enumerator already made drafts of every program that uses it, so
+   * this looks only at draft programs. The initial question is shared between the blocks, not
+   * copied again.
+   */
+  private void propagateInitialQuestionToOtherBlocks(
+      long currentProgramId,
+      long currentBlockId,
+      QuestionDefinition enumeratorQuestion,
+      long initialQuestionId,
+      boolean fileUploadQuestionImprovementsEnabled,
+      List<BlockRef> addedTo)
+      throws ProgramNotFoundException,
+          ProgramBlockDefinitionNotFoundException,
+          CantAddQuestionToBlockException {
+    for (ProgramDefinition draftProgram :
+        programService.getActiveAndDraftPrograms().getDraftPrograms()) {
+      for (BlockDefinition block : draftProgram.blockDefinitions()) {
+        boolean isCurrentBlock =
+            draftProgram.id() == currentProgramId && block.id() == currentBlockId;
+        if (isCurrentBlock
+            || !block.getIsEnumerator()
+            || !block.hasEnumeratorQuestion()
+            || block.getEnumeratorQuestionDefinition().getId() != enumeratorQuestion.getId()
+            || block.getQuestionDefinitions().stream()
+                .anyMatch(question -> question.getId() == initialQuestionId)) {
+          continue;
+        }
+        programService.addQuestionsToBlock(
+            draftProgram.id(),
+            block.id(),
+            ImmutableList.of(initialQuestionId),
+            /* enumeratorImprovementsEnabled= */ true,
+            fileUploadQuestionImprovementsEnabled);
+        addedTo.add(new BlockRef(draftProgram.id(), block.id()));
+      }
+    }
+  }
+
+  /** A block in a program. */
+  private record BlockRef(long programId, long blockId) {}
+
+  /**
+   * Undoes a backfill save that failed part way: removes the initial question from the blocks it
+   * was added to, then unlinks it from the enumerator question. The initial question itself stays
+   * in the question bank, since a created question can't be undone. Each step is attempted even if
+   * an earlier one fails, and failures are logged.
+   */
+  private void revertInitialQuestion(
+      Request request, EnumAndInitialQuestion saved, List<BlockRef> addedTo) {
+    long initialQuestionId = saved.initialQuestion().getId();
+    for (BlockRef ref : addedTo) {
+      try {
+        programService.removeQuestionsFromBlock(
+            ref.programId(),
+            ref.blockId(),
+            ImmutableList.of(initialQuestionId),
+            settingsManifest,
+            request);
+      } catch (Exception e) {
+        logger.error(
+            "Could not remove initial question {} from program {} block {} while reverting",
+            initialQuestionId,
+            ref.programId(),
+            ref.blockId(),
+            e);
+      }
+    }
+    try {
+      QuestionDefinition unlinked =
+          new QuestionDefinitionBuilder(saved.enumeratorQuestion())
+              .setEnumeratorInitialQuestionId(Optional.empty())
+              .build();
+      questionService.update(
+          Optional.of(saved.enumeratorQuestion()),
+          unlinked,
+          /* enumeratorImprovementsEnabled= */ true);
+    } catch (Exception e) {
+      logger.error(
+          "Could not unlink initial question {} from enumerator {} while reverting",
+          initialQuestionId,
+          saved.enumeratorQuestion().getId(),
+          e);
+    }
   }
 
   /**

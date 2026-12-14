@@ -1,16 +1,23 @@
 <!--/* Number field for optional settings fields (never
      marked required). Pass value as a String or null; null omits the value
      attribute entirely (th:attr, unlike th:value, drops null attributes),
-     matching the legacy FieldWithLabel output. */-->
-<div th:fragment="numberField(id, name, label, value, min)" class="mb-2">
-  <label
-    th:for="${id}"
-    class="pointer-events-none text-gray-600 text-base px-1 py-2"
+     matching the legacy FieldWithLabel output.
+
+     wrapperClasses - extra classes appended to the usa-form-group wrapper;
+                      pass '' for none. The first field in a question settings
+                      box passes 'margin-top-0' so it sits at the top of the
+                      box. */-->
+<div
+  th:fragment="numberField(id, name, label, value, min, wrapperClasses)"
+  class="usa-form-group"
+  th:classappend="${wrapperClasses}"
+>
+  <label th:for="${id}" class="usa-label maxw-none"
     >[[${label}]]<span
       th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
     ></span
   ></label>
-  <div class="flex flex-col">
+  <div class="display-flex flex-column">
     <input
       type="number"
       inputmode="decimal"
@@ -20,8 +27,8 @@
       maxlength="10000"
       th:id="${id}"
       th:name="${name}"
-      class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue placeholder-gray-500"
+      class="usa-input maxw-full"
     />
-    <div th:id="|${id}-errors|" class="text-red-600 text-xs p-1 hidden"></div>
+    <div th:id="|${id}-errors|" class="usa-error-message display-none"></div>
   </div>
 </div>

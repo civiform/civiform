@@ -24,7 +24,7 @@ import services.question.types.MultiOptionQuestionDefinition.MultiOptionQuestion
 import services.question.types.MultiOptionQuestionDefinition.MultiOptionValidationPredicates;
 import services.question.types.QuestionDefinitionConfig;
 
-public class MultiSelectQuestionTest extends ResetPostgres {
+public final class MultiSelectQuestionTest extends ResetPostgres {
 
   private static final QuestionDefinitionConfig CONFIG =
       QuestionDefinitionConfig.builder()

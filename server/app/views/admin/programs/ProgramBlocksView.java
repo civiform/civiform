@@ -8,6 +8,7 @@ import static j2html.TagCreator.fieldset;
 import static j2html.TagCreator.form;
 import static j2html.TagCreator.h1;
 import static j2html.TagCreator.h2;
+import static j2html.TagCreator.hr;
 import static j2html.TagCreator.iff;
 import static j2html.TagCreator.input;
 import static j2html.TagCreator.join;
@@ -15,6 +16,7 @@ import static j2html.TagCreator.label;
 import static j2html.TagCreator.legend;
 import static j2html.TagCreator.li;
 import static j2html.TagCreator.p;
+import static j2html.TagCreator.rawHtml;
 import static j2html.TagCreator.span;
 import static j2html.TagCreator.text;
 import static j2html.TagCreator.ul;
@@ -59,7 +61,9 @@ import services.program.EligibilityDefinition;
 import services.program.ProgramBlockDefinitionNotFoundException;
 import services.program.ProgramDefinition;
 import services.program.ProgramDefinition.Direction;
+import services.program.ProgramNotFoundException;
 import services.program.ProgramQuestionDefinition;
+import services.program.ProgramService;
 import services.program.ProgramType;
 import services.program.predicate.PredicateDefinition;
 import services.program.predicate.PredicateUseCase;
@@ -108,6 +112,7 @@ public final class ProgramBlocksView extends ProgramBaseView {
   private final AdminLayout layout;
   private final ProgramDisplayType programDisplayType;
   private final ProgramBlockValidationFactory programBlockValidationFactory;
+  private final ProgramService programService;
 
   public static final String ENUMERATOR_ID_FORM_FIELD = "enumeratorId";
   public static final String BLOCK_TYPE_FORM_FIELD = "blockType";
@@ -120,16 +125,22 @@ public final class ProgramBlocksView extends ProgramBaseView {
       "nested-repeated-set-create-form";
   private static final String DELETE_BLOCK_FORM_ID = "block-delete-form";
   private static final int BASE_INDENTATION_SIZE = 4;
+
+  /** Stands in for the program count in the message, so the count can be rendered in bold. */
+  private static final String PROGRAM_COUNT_PLACEHOLDER = "@@programCount@@";
+
   private static final int INDENTATION_FACTOR_INCREASE_ON_LEVEL = 2;
   private static final String QUESTIONS_SECTION_ID = "questions-section";
 
   @Inject
   public ProgramBlocksView(
       ProgramBlockValidationFactory programBlockValidationFactory,
+      ProgramService programService,
       @Assisted ProgramDisplayType programViewType,
       AdminLayoutFactory layoutFactory,
       SettingsManifest settingsManifest) {
     super(settingsManifest);
+    this.programService = checkNotNull(programService);
     this.layout = checkNotNull(layoutFactory).getLayout(NavPage.PROGRAMS);
     this.programDisplayType = programViewType;
     this.programBlockValidationFactory = checkNotNull(programBlockValidationFactory);
@@ -675,24 +686,39 @@ public final class ProgramBlocksView extends ProgramBaseView {
             .withClasses("my-4")
             .with(
                 div(showRepeatedQuestionsSectionStyling
-                        ? messages.at(MessageKey.HEADING_REPEATED_QUESTIONS.getKeyName())
+                        ? getRepeatedQuestionsHeading(messages, optionalParentEnumeratorBlock)
                         : "Questions")
                     .withClasses("text-lg", "font-bold", "py-2"),
                 iff(
                     showRepeatedQuestionsSectionStyling,
-                    p(messages.at(MessageKey.TEXT_REPEATED_QUESTIONS_DESCRIPTION.getKeyName()))
-                        .withClasses(
-                            "text-gray-cool-50",
-                            "font-ui-sm",
-                            "margin-bottom-1",
-                            "maxw-mobile-lg")));
+                    div(
+                            p(messages.at(
+                                    MessageKey.TEXT_REPEATED_QUESTIONS_DESCRIPTION.getKeyName()))
+                                .withClass("margin-bottom-1"),
+                            p(messages.at(
+                                    MessageKey.TEXT_REPEATED_QUESTIONS_COPY_DESCRIPTION
+                                        .getKeyName()))
+                                .withClass("margin-bottom-1"))
+                        .withClasses("text-gray-cool-50", "font-ui-sm", "maxw-mobile-lg")));
 
     ImmutableList.Builder<DivTag> questionCardsBuilder = ImmutableList.builder();
 
-    IntStream.range(0, blockQuestions.size())
+    // An enumerator block only shows the enumerator's card, and not the
+    // initial question in the new and old flow.
+    ImmutableList<ProgramQuestionDefinition> displayedBlockQuestions =
+        blockDefinition.getIsEnumerator()
+            ? blockQuestions.stream()
+                .filter(
+                    question ->
+                        findQuestionDefinition(question, allPreviousVersionQuestions)
+                            .isEnumerator())
+                .collect(ImmutableList.toImmutableList())
+            : blockQuestions;
+
+    IntStream.range(0, displayedBlockQuestions.size())
         .forEach(
             index -> {
-              ProgramQuestionDefinition question = blockQuestions.get(index);
+              ProgramQuestionDefinition question = displayedBlockQuestions.get(index);
               QuestionDefinition questionDefinition =
                   findQuestionDefinition(question, allPreviousVersionQuestions);
 
@@ -704,7 +730,7 @@ public final class ProgramBlocksView extends ProgramBaseView {
                       questionDefinition,
                       question,
                       index,
-                      blockQuestions.size(),
+                      displayedBlockQuestions.size(),
                       request,
                       messages));
             });
@@ -747,11 +773,19 @@ public final class ProgramBlocksView extends ProgramBaseView {
       maybeEligibilityPredicateDisplay.ifPresent(div::with);
 
       if (isEnumeratorBlock) {
-        // When returning to this page after creating a new initial question during
-        // enumerator setup, the controller redirects with ?initialQuestionId=<id>
-        // so the view can render the new question as the initial question selection.
+        // Repeated sets created before initial questions existed have an enumerator question but no
+        // initial question, so offer a way to add one.
+        boolean showBackfillInitialQuestionButton =
+            blockHasEnumeratorQuestion
+                && blockDefinition
+                    .getEnumeratorQuestionDefinition()
+                    .getEnumeratorInitialQuestionId()
+                    .isEmpty();
+        // When returning to this page after creating a new initial question (during enumerator
+        // setup or when backfilling), the controller redirects with ?initialQuestionId=<id> so the
+        // view can render the new question as the initial question selection.
         Optional<QuestionDefinition> optionalNewInitialQuestion =
-            !blockHasEnumeratorQuestion
+            (!blockHasEnumeratorQuestion || showBackfillInitialQuestionButton)
                 ? request
                     .queryString(INITIAL_QUESTION_ID_PARAM)
                     .flatMap(
@@ -776,7 +810,8 @@ public final class ProgramBlocksView extends ProgramBaseView {
                 program,
                 blockDefinition,
                 questionCards.isEmpty() ? Optional.empty() : Optional.of(questionCards.get(0)),
-                optionalNewInitialQuestion));
+                optionalNewInitialQuestion,
+                showBackfillInitialQuestionButton));
       }
 
       // For repeated blocks, check if parent enumerator is at first level (not nested)
@@ -788,10 +823,8 @@ public final class ProgramBlocksView extends ProgramBaseView {
       if (showRepeatedQuestionsSectionStyling) {
         if (!isEnumeratorBlockComplete) {
           programQuestions.with(
-              AlertComponent.renderSlimInfoAlert(
-                  messages.at(MessageKey.ALERT_REPEATED_SET_ADD_QUESTION_DISABLED.getKeyName()),
-                  "maxw-mobile-lg",
-                  "margin-bottom-1"));
+              renderAddQuestionDisabledAlert(
+                  messages, program.id(), optionalParentEnumeratorBlock));
         }
         programQuestions.with(addQuestion);
 
@@ -821,6 +854,25 @@ public final class ProgramBlocksView extends ProgramBaseView {
     div.with(blockInfoDisplay, visibilityPredicateDisplay);
     maybeEligibilityPredicateDisplay.ifPresent(div::with);
     return div.with(programQuestions);
+  }
+
+  /**
+   * Returns the heading for the questions section of a repeated screen. Names the item listed on
+   * the parent list set screen, for example "Repeated questions about each household member". Falls
+   * back to "Repeated questions" when the parent screen has no list set yet.
+   */
+  private String getRepeatedQuestionsHeading(
+      Messages messages, Optional<BlockDefinition> optionalParentEnumeratorBlock) {
+    return optionalParentEnumeratorBlock
+        .filter(BlockDefinition::hasEnumeratorQuestion)
+        .map(block -> block.getEnumeratorQuestionDefinition().getEntityType())
+        .filter(entityType -> !entityType.isEmpty())
+        .map(
+            entityType ->
+                messages.at(
+                    MessageKey.HEADING_REPEATED_QUESTIONS_ABOUT_ENTITY.getKeyName(),
+                    entityType.getDefault()))
+        .orElseGet(() -> messages.at(MessageKey.HEADING_REPEATED_QUESTIONS.getKeyName()));
   }
 
   private Optional<BlockDefinition> optionallyGetParentEnumeratorBlock(
@@ -899,7 +951,8 @@ public final class ProgramBlocksView extends ProgramBaseView {
       ProgramDefinition program,
       BlockDefinition blockDefinition,
       Optional<DivTag> optionalEnumeratorQuestionCard,
-      Optional<QuestionDefinition> optionalNewInitialQuestion) {
+      Optional<QuestionDefinition> optionalNewInitialQuestion,
+      boolean showBackfillInitialQuestionButton) {
     // If it's an empty enumerator block
     if (!blockHasEnumeratorQuestion || optionalEnumeratorQuestionCard.isEmpty()) {
       return renderEnumeratorSetupSection(
@@ -914,25 +967,38 @@ public final class ProgramBlocksView extends ProgramBaseView {
           /* initialQuestionWasNewlyCreated= */ optionalNewInitialQuestion.isPresent());
     } else {
       return renderEnumeratorSectionWithSelectedQuestion(
+          request,
           messages,
           optionalEnumeratorQuestionCard,
           blockHasEnumeratorQuestion,
           blockDefinition,
-          program);
+          program,
+          showBackfillInitialQuestionButton,
+          optionalNewInitialQuestion);
     }
   }
 
   public DivTag renderEnumeratorSectionWithSelectedQuestion(
+      Request request,
       Messages messages,
       Optional<DivTag> optionalEnumeratorQuestionCard,
       boolean blockHasEnumeratorQuestion,
       BlockDefinition blockDefinition,
-      ProgramDefinition program) {
+      ProgramDefinition program,
+      boolean showBackfillInitialQuestionButton,
+      Optional<QuestionDefinition> optionalStagedInitialQuestion) {
     // For enumerators, only show nested button if enumerator is at first level (not nested itself)
     boolean shouldShowNestedButton = blockDefinition.enumeratorId().isEmpty();
     return div(
             renderEnumeratorQuestionCardSection(messages, optionalEnumeratorQuestionCard),
-            renderInitialQuestionDebugLine(blockDefinition),
+            iff(
+                showBackfillInitialQuestionButton,
+                renderBackfillInitialQuestionCard(
+                    request,
+                    messages,
+                    program.id(),
+                    blockDefinition.id(),
+                    optionalStagedInitialQuestion)),
             renderContinueToChildScreenButton(messages, program, blockDefinition),
             renderAddRepeatedScreenButtons(
                 messages,
@@ -941,6 +1007,58 @@ public final class ProgramBlocksView extends ProgramBaseView {
                 shouldShowNestedButton))
         .withId("repeated-set-question-section")
         .attr("data-clear-enumerator-form-storage", program.id() + ":" + blockDefinition.id());
+  }
+
+  /**
+   * Renders the card shown under the enumerator question card when the repeated set has no initial
+   * question yet, explaining what one is and offering a button to add it. The button and the picked
+   * question share the {@code #initial-question-slot} with the enumerator setup form, so choosing a
+   * question only stages it: nothing is attached to the block yet.
+   */
+  private DivTag renderBackfillInitialQuestionCard(
+      Request request,
+      Messages messages,
+      long programId,
+      long blockId,
+      Optional<QuestionDefinition> optionalStagedInitialQuestion) {
+    return div()
+        .withId("backfill-initial-question-card")
+        .withClasses("display-flex", "flex-align-start", "margin-top-2")
+        .with(
+            // A gutter the width of the indent in the design, holding the arrow level with the
+            // label
+            // (the box has 24px of padding above its label).
+            div(Icons.svg(Icons.SUBDIRECTORY_ARROW_RIGHT).withClasses("height-3", "width-3"))
+                .withClasses(
+                    "display-flex",
+                    "flex-justify-end",
+                    "flex-shrink-0",
+                    "width-5",
+                    "padding-top-3"),
+            div()
+                .withClasses("border", "border-base-lighter", "radius-md", "padding-3", "flex-1")
+                .with(
+                    div(span(messages.at(
+                                MessageKey.LABEL_REPEATED_SET_INITIAL_QUESTION.getKeyName()))
+                            .with(ViewUtils.requiredQuestionIndicator()))
+                        .withId("backfill-initial-question-label")
+                        .withClasses("usa-label", "margin-top-0"),
+                    div(renderInitialQuestionDescription(messages)).withClass("margin-top-105"),
+                    // Wrapper keeps the 12px gap to the description when the slot is swapped.
+                    div(optionalStagedInitialQuestion
+                            .map(
+                                question ->
+                                    renderSelectedBackfillInitialQuestion(
+                                        request,
+                                        messages,
+                                        question,
+                                        programId,
+                                        blockId,
+                                        // It comes from the create-new-question redirect.
+                                        /* initialQuestionWasNewlyCreated= */ true))
+                            .orElseGet(
+                                () -> renderEmptyInitialQuestionSlot(messages, programId, blockId)))
+                        .withClass("margin-top-1")));
   }
 
   /**
@@ -964,26 +1082,56 @@ public final class ProgramBlocksView extends ProgramBaseView {
         .with(Icons.svg(Icons.ARROW_FORWARD).withClasses("height-205", "width-205"));
   }
 
-  // TODO(#13393): Remove this debug line entirely once the UX migration of the
-  // question edit form is complete and we can show the initial question id on the
-  // enumerator question edit form.
-  // Temporary: unstyled line showing the linked initial question's admin id. Placeholder for the
-  // real UI treatment coming in a follow-up ticket.
-  private DivTag renderInitialQuestionDebugLine(BlockDefinition blockDefinition) {
-    if (!blockDefinition.hasEnumeratorQuestion()) {
-      return div();
-    }
-    Optional<Long> maybeInitialQuestionId =
-        blockDefinition.getEnumeratorQuestionDefinition().getEnumeratorInitialQuestionId();
-    if (maybeInitialQuestionId.isEmpty()) {
-      return div();
-    }
-    long initialQuestionId = maybeInitialQuestionId.get();
-    return blockDefinition.getQuestionDefinitions().stream()
-        .filter(qd -> qd.getId() == initialQuestionId)
-        .findFirst()
-        .map(qd -> div("Initial question: " + qd.getName()))
-        .orElseGet(() -> div());
+  /**
+   * Renders the warning shown on a repeated screen whose parent list set has no list set question
+   * yet. Built here instead of with {@link AlertComponent}, which adds {@code role="alert"} and
+   * {@code aria-live}. This warning is already on the page when it loads, and {@code role="alert"}
+   * makes VoiceOver split the sentence around the link. A hidden "Warning:" prefix tells screen
+   * reader users what kind of message it is.
+   */
+  // TODO(#14535): Move this static alert into AlertComponent so other pages can use it.
+  private DivTag renderAddQuestionDisabledAlert(
+      Messages messages, long programId, Optional<BlockDefinition> optionalParentEnumeratorBlock) {
+    return div()
+        .withClasses(
+            "usa-alert",
+            BaseStyles.ALERT_WARNING,
+            BaseStyles.ALERT_SLIM,
+            "maxw-mobile-lg",
+            "margin-bottom-1")
+        .with(
+            div()
+                .withClass("usa-alert__body")
+                .with(
+                    p(messages.at(MessageKey.HEADING_WARNING_PREFIX.getKeyName()))
+                        .withClass("usa-sr-only"),
+                    p().withClass("usa-alert__text")
+                        .with(
+                            renderAddQuestionDisabledAlertText(
+                                messages, programId, optionalParentEnumeratorBlock))));
+  }
+
+  /**
+   * Renders the text of the alert shown on a repeated screen whose parent list set has no list set
+   * question yet. "previous screen" links to the parent screen when it's known.
+   */
+  private DomContent renderAddQuestionDisabledAlertText(
+      Messages messages, long programId, Optional<BlockDefinition> optionalParentEnumeratorBlock) {
+    String linkText = messages.at(MessageKey.LINK_REPEATED_SET_PREVIOUS_SCREEN.getKeyName());
+    String linkHtml =
+        optionalParentEnumeratorBlock
+            .map(
+                parent ->
+                    a(linkText)
+                        .withHref(
+                            controllers.admin.routes.AdminProgramBlocksController.edit(
+                                    programId, parent.id())
+                                .url())
+                        .withClass("usa-link")
+                        .render())
+            .orElse(text(linkText).render());
+    return rawHtml(
+        messages.at(MessageKey.ALERT_REPEATED_SET_ADD_QUESTION_DISABLED.getKeyName(), linkHtml));
   }
 
   private DivTag renderEnumeratorQuestionCardSection(
@@ -1059,6 +1207,16 @@ public final class ProgramBlocksView extends ProgramBaseView {
       Optional<QuestionDefinition> optionalInitialQuestion,
       boolean initialQuestionWasNewlyCreated) {
     return div(
+            h2(messages.at(MessageKey.HEADING_REPEATED_SET_QUESTION.getKeyName()))
+                .withId("repeated-set-question-section-heading")
+                .withClasses("font-bold", "margin-bottom-05", "text-black-700")
+                .with(ViewUtils.requiredQuestionIndicator()),
+            div()
+                .withClasses("font-ui-sm", "text-base", "margin-bottom-1")
+                .with(
+                    span(
+                        messages.at(
+                            MessageKey.TEXT_REPEATED_SET_ADD_QUESTION_DESCRIPTION.getKeyName()))),
             renderCreationMethodRadioButtons(messages),
             renderNewEnumeratorQuestionForm(
                 request,
@@ -1094,7 +1252,7 @@ public final class ProgramBlocksView extends ProgramBaseView {
                 QuestionCard.renderForInitialQuestion(
                     selectedQuestion,
                     Optional.of(
-                        renderInitialQuestionDeleteButton(
+                        renderInitialQuestionRemoveButton(
                             messages, programId, blockId, selectedQuestion.getName()))),
                 input()
                     .withType("hidden")
@@ -1109,14 +1267,125 @@ public final class ProgramBlocksView extends ProgramBaseView {
   }
 
   /**
-   * Renders the empty {@code #initial-question-slot} containing the "Add question" button. Used
-   * both for the initial render when no initial question is selected and as the HTMX response when
-   * the admin clicks Delete on the initial question card to clear the selection.
+   * Renders the {@code #initial-question-slot} for backfilling an initial question onto an existing
+   * list set. Besides the picked question's card it has a warning and a "Save initial question"
+   * button, which posts the question to {@code hxBackfillInitialQuestion}. Nothing is attached
+   * until then.
+   */
+  public DivTag renderSelectedBackfillInitialQuestion(
+      Request request,
+      Messages messages,
+      QuestionDefinition selectedQuestion,
+      long programId,
+      long blockId,
+      boolean initialQuestionWasNewlyCreated) {
+    DivTag slot =
+        div(
+                QuestionCard.renderForInitialQuestion(
+                    selectedQuestion,
+                    Optional.of(
+                        renderInitialQuestionRemoveButton(
+                            messages, programId, blockId, selectedQuestion.getName()))),
+                input()
+                    .withType("hidden")
+                    .withName(INITIAL_QUESTION_ID_PARAM)
+                    .withValue(String.valueOf(selectedQuestion.getId())),
+                // Posted with the rest of the slot when the admin saves.
+                makeCsrfTokenInputTag(request))
+            .withId("initial-question-slot");
+    if (initialQuestionWasNewlyCreated) {
+      slot.with(
+          input().withType("hidden").withName("initialQuestionWasNewlyCreated").withValue("true"));
+    }
+    return slot.with(
+        hr().withClasses("margin-top-3", "border-base-lighter"),
+        AlertComponent.renderSlimAlert(
+            AlertType.WARNING,
+            backfillSaveWarning(messages, programId, blockId),
+            /* hidden= */ false),
+        button(messages.at(MessageKey.BUTTON_REPEATED_SET_INITIAL_QUESTION_SAVE.getKeyName()))
+            .withId("save-initial-question-button")
+            .withType("button")
+            .withClasses("usa-button", "margin-top-2")
+            .attr(
+                "hx-post",
+                controllers.admin.routes.AdminProgramBlockQuestionsController
+                    .hxBackfillInitialQuestion(programId, blockId)
+                    .url())
+            .attr("hx-include", "#initial-question-slot")
+            .attr("hx-target", "#repeated-set-question-section")
+            .attr("hx-swap", "outerHTML"));
+  }
+
+  /**
+   * The save warning, led by how many other programs will also get the initial question when there
+   * are any.
+   */
+  private DomContent backfillSaveWarning(Messages messages, long programId, long blockId) {
+    String warning = messages.at(MessageKey.ALERT_REPEATED_SET_BACKFILL_SAVE_WARNING.getKeyName());
+    int otherPrograms;
+    try {
+      otherPrograms = programService.countOtherProgramsUsingEnumeratorOnBlock(programId, blockId);
+    } catch (ProgramNotFoundException | ProgramBlockDefinitionNotFoundException e) {
+      logger.error("Could not count the other programs that use this list set.", e);
+      return text(warning);
+    }
+    if (otherPrograms == 0) {
+      return text(warning);
+    }
+    String count =
+        otherPrograms == 1
+            ? messages.at(MessageKey.TEXT_REPEATED_SET_BACKFILL_PROGRAM_COUNT_ONE.getKeyName())
+            : messages.at(
+                MessageKey.TEXT_REPEATED_SET_BACKFILL_PROGRAM_COUNT_MANY.getKeyName(),
+                otherPrograms);
+    String sentence =
+        messages.at(
+            otherPrograms == 1
+                ? MessageKey.ALERT_REPEATED_SET_BACKFILL_SAVE_WARNING_ONE_PROGRAM.getKeyName()
+                : MessageKey.ALERT_REPEATED_SET_BACKFILL_SAVE_WARNING_PROGRAMS.getKeyName(),
+            PROGRAM_COUNT_PLACEHOLDER);
+    int placeholderAt = sentence.indexOf(PROGRAM_COUNT_PLACEHOLDER);
+    if (placeholderAt < 0) {
+      // A translation dropped the count. Show the text as it is rather than lose the warning.
+      return text(sentence + " " + warning);
+    }
+    return join(
+        text(sentence.substring(0, placeholderAt)),
+        b(count),
+        text(
+            sentence.substring(placeholderAt + PROGRAM_COUNT_PLACEHOLDER.length())
+                + " "
+                + warning));
+  }
+
+  /**
+   * Renders the three-paragraph initial question description. The wrapper carries the id that the
+   * "Add initial question" button references with {@code aria-describedby}, so screen readers
+   * announce all three paragraphs.
+   */
+  private DivTag renderInitialQuestionDescription(Messages messages) {
+    return div(
+            p(messages.at(MessageKey.DESCRIPTION_REPEATED_SET_INITIAL_QUESTION.getKeyName()))
+                .withClass("margin-bottom-1"),
+            p(messages.at(MessageKey.DESCRIPTION_REPEATED_SET_INITIAL_QUESTION_COPY.getKeyName()))
+                .withClass("margin-bottom-1"),
+            p(messages.at(MessageKey.DESCRIPTION_REPEATED_SET_INITIAL_QUESTION_NOTE.getKeyName()))
+                .withClasses("text-italic", "margin-bottom-0"))
+        .withId("initial-question-description")
+        .withClasses("font-ui-sm", "text-base");
+  }
+
+  /**
+   * Renders the empty {@code #initial-question-slot} containing the "Add initial question" button.
+   * Used both for the initial render when no initial question is selected and as the HTMX response
+   * when the admin clicks Remove on the initial question card to clear the selection.
    */
   public DivTag renderEmptyInitialQuestionSlot(Messages messages, long programId, long blockId) {
     return div(button("")
+            .withId("add-initial-question-button")
             .withClasses("usa-button", "usa-button--outline", "margin-top-05")
-            .attr("aria-describedby", "initial-question-label initial-question-description")
+            .attr("aria-describedby", "initial-question-description")
             .attr("required")
             .attr(
                 "hx-get",
@@ -1126,21 +1395,22 @@ public final class ProgramBlocksView extends ProgramBaseView {
             .attr("hx-target", "#" + ProgramQuestionBank.PANEL_FORM_ID)
             .attr("hx-swap", "outerHTML")
             .with(Icons.svg(Icons.ADD).withClasses("height-205", "width-205"))
-            .withText(messages.at(MessageKey.BUTTON_ADD_QUESTION.getKeyName())))
+            .withText(
+                messages.at(MessageKey.BUTTON_REPEATED_SET_INITIAL_QUESTION_ADD.getKeyName())))
         .withId("initial-question-slot");
   }
 
   /**
-   * Renders the HTMX Delete button shown on the initial question card during the
+   * Renders the HTMX Remove button shown on the initial question card during the
    * enumerator-creation flow. Clicking it swaps {@code #initial-question-slot} back to its empty
-   * "Add question" state. The question has not yet been attached to the block, so this is a
+   * "Add initial question" state. The question has not yet been attached to the block, so this is a
    * view-state reset rather than a destructive delete.
    */
-  private ButtonTag renderInitialQuestionDeleteButton(
+  private ButtonTag renderInitialQuestionRemoveButton(
       Messages messages, long programId, long blockId, String questionAdminId) {
     return ViewUtils.makeSvgTextButton(
-            messages.at(MessageKey.BUTTON_REPEATED_SET_INITIAL_QUESTION_DELETE.getKeyName()),
-            Icons.DELETE)
+            messages.at(MessageKey.BUTTON_REMOVE_QUESTION.getKeyName()), Icons.DELETE)
+        .withId("initial-question-remove-button")
         .withType("button")
         .attr(
             "aria-label",
@@ -1159,31 +1429,20 @@ public final class ProgramBlocksView extends ProgramBaseView {
   }
 
   private DivTag renderChooseExistingQuestion(Messages messages, Long programId, Long blockId) {
-    return div(
-            h2(messages.at(MessageKey.HEADING_REPEATED_SET_QUESTION.getKeyName()))
-                .withId("repeated-set-question-section-heading")
-                .withClasses("font-bold", "margin-bottom-05", "text-black-700")
-                .with(ViewUtils.requiredQuestionIndicator()),
-            div()
-                .withClasses("font-ui-sm", "text-base", "margin-bottom-1")
-                .with(
-                    span(
-                        messages.at(
-                            MessageKey.TEXT_REPEATED_SET_ADD_QUESTION_DESCRIPTION.getKeyName()))),
-            button("")
-                .withId("add-question")
-                .withClasses("usa-button", "usa-button--outline")
-                .attr(
-                    "hx-get",
-                    controllers.admin.routes.AdminProgramBlocksController.hxQuestionBankPartial(
-                            programId,
-                            blockId,
-                            ProgramQuestionBank.Mode.EXISTING_ENUMERATOR_ONLY.name())
-                        .url())
-                .attr("hx-target", "#" + ProgramQuestionBank.PANEL_FORM_ID)
-                .attr("hx-swap", "outerHTML")
-                .with(Icons.svg(Icons.ADD).withClasses("height-205", "width-205"))
-                .withText(messages.at(MessageKey.BUTTON_ADD_QUESTION.getKeyName())))
+    return div(button("")
+            .withId("add-question")
+            .withClass("usa-button")
+            .attr(
+                "hx-get",
+                controllers.admin.routes.AdminProgramBlocksController.hxQuestionBankPartial(
+                        programId,
+                        blockId,
+                        ProgramQuestionBank.Mode.EXISTING_ENUMERATOR_ONLY.name())
+                    .url())
+            .attr("hx-target", "#" + ProgramQuestionBank.PANEL_FORM_ID)
+            .attr("hx-swap", "outerHTML")
+            .with(Icons.svg(Icons.ADD).withClasses("height-205", "width-205"))
+            .withText(messages.at(MessageKey.BUTTON_REPEATED_SET_CHOOSE_EXISTING.getKeyName())))
         .withId("add-question-section")
         .withClass("hidden");
   }
@@ -1327,7 +1586,8 @@ public final class ProgramBlocksView extends ProgramBaseView {
             FieldWithLabel.number()
                 .setId("min-entity-count-input")
                 .setFieldName("minEntities")
-                .setLabelText(messages.at(MessageKey.INPUT_REPEATED_SET_MIN_ENTITIES.getKeyName()))
+                .setLabelText(
+                    messages.at(MessageKey.INPUT_REPEATED_SET_MIN_LIST_COUNT.getKeyName()))
                 .setValue(
                     optionalQuestionForm
                         .map(EnumeratorQuestionForm::getMinEntities)
@@ -1336,7 +1596,8 @@ public final class ProgramBlocksView extends ProgramBaseView {
             FieldWithLabel.number()
                 .setId("max-entity-count-input")
                 .setFieldName("maxEntities")
-                .setLabelText(messages.at(MessageKey.INPUT_REPEATED_SET_MAX_ENTITIES.getKeyName()))
+                .setLabelText(
+                    messages.at(MessageKey.INPUT_REPEATED_SET_MAX_LIST_COUNT.getKeyName()))
                 .setValue(
                     optionalQuestionForm
                         .map(EnumeratorQuestionForm::getMaxEntities)
@@ -1346,11 +1607,8 @@ public final class ProgramBlocksView extends ProgramBaseView {
                 div(span(messages.at(MessageKey.LABEL_REPEATED_SET_INITIAL_QUESTION.getKeyName()))
                         .with(ViewUtils.requiredQuestionIndicator()))
                     .withId("initial-question-label")
-                    .withClasses("usa-label")
-                    .withTabindex(-1),
-                p(messages.at(MessageKey.DESCRIPTION_REPEATED_SET_INITIAL_QUESTION.getKeyName()))
-                    .withId("initial-question-description")
-                    .withClasses("font-ui-sm", "text-base"),
+                    .withClasses("usa-label"),
+                renderInitialQuestionDescription(messages),
                 optionalInitialQuestion
                     .map(
                         q ->
@@ -1873,7 +2131,8 @@ public final class ProgramBlocksView extends ProgramBaseView {
       boolean enumeratorImprovementsEnabled,
       Messages messages) {
     ButtonTag deleteButton =
-        ViewUtils.makeSvgTextButton("Delete", Icons.DELETE)
+        ViewUtils.makeSvgTextButton(
+                messages.at(MessageKey.BUTTON_REMOVE_QUESTION.getKeyName()), Icons.DELETE)
             .withType("submit")
             .withId("block-question-" + questionDefinition.getId())
             .withName("questionDefinitionId")
@@ -2101,7 +2360,6 @@ public final class ProgramBlocksView extends ProgramBaseView {
 
     return Modal.builder()
         .setModalId("block-delete-modal")
-        .setLocation(Modal.Location.ADMIN_FACING)
         .setContent(deleteBlockForm)
         .setModalTitle(String.format("Delete %s?", blockDefinition.name()))
         .setTriggerButtonContent(deleteScreenButton)
@@ -2158,7 +2416,6 @@ public final class ProgramBlocksView extends ProgramBaseView {
             .withClasses(ButtonStyles.OUTLINED_WHITE_WITH_ICON);
     return Modal.builder()
         .setModalId("block-description-modal")
-        .setLocation(Modal.Location.ADMIN_FACING)
         .setContent(blockDescriptionForm)
         .setModalTitle(modalTitle)
         .setTriggerButtonContent(editScreenButton)

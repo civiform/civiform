@@ -12,7 +12,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * test/resources/thymeleaf/admin/shared/legacyFieldFragments/}: it declares the fragment call, the
  * context/messages it needs, and the markup the fragment is expected to produce.
  */
-public class LegacyFieldFragmentsTest {
+public final class LegacyFieldFragmentsTest {
 
   private static final String DIR = "admin/shared/legacyFieldFragments/";
 
@@ -99,5 +99,20 @@ public class LegacyFieldFragmentsTest {
   @Test
   public void radioOption_unchecked() {
     ThymeleafFragmentTester.run(DIR + "radioOptionUnchecked.thtest");
+  }
+
+  @Test
+  public void emailField() {
+    ThymeleafFragmentTester.run(DIR + "emailField.thtest");
+  }
+
+  @Test
+  public void dateField_emptyValueFlexWrapper() {
+    ThymeleafFragmentTester.run(DIR + "dateFieldEmpty.thtest");
+  }
+
+  @Test
+  public void dateField_withValue() {
+    ThymeleafFragmentTester.run(DIR + "dateFieldValue.thtest");
   }
 }

@@ -19,7 +19,7 @@ services:
           - localhost.localstack.cloud
 
   azurite:
-    image: mcr.microsoft.com/azure-storage/azurite@sha256:37493d0f2e764467421ffe16eb3caa39277e5fa7f6adea18eb5bbfb3c5247f98
+    image: mcr.microsoft.com/azure-storage/azurite@sha256:c26024d62bf4a5b88a40968afd217234c00e1fc9a4790dc6105d1ca7979f6eec
     profiles: ['azure', 'emulator']
     expose:
       - '10000'
@@ -41,7 +41,7 @@ services:
     image: civiform-mock-web-services
 
   db:
-    image: postgres:16.15@sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5
+    image: postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     restart: always
     expose:
       - '5432'
@@ -119,6 +119,8 @@ services:
       - WHITELABEL_CIVIC_ENTITY_SHORT_NAME
       - WHITELABEL_CIVIC_ENTITY_FULL_NAME
       - FAVICON_URL
+      - DEMO_BANNER_EXPIRATION_DATE
+      - BANNER_TYPE
       - DISABLE_ERRORPRONE=${DISABLE_ERRORPRONE:-false}
       - USE_BUNDLER_DEV_SERVER=${USE_BUNDLER_DEV_SERVER:-true}
     entrypoint: /bin/bash

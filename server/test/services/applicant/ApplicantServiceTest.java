@@ -2,10 +2,12 @@ package services.applicant;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static support.FakeRequestBuilder.fakeRequest;
+import static support.FakeRequestBuilder.fakeRequestBuilder;
 import static support.TestProgramUtility.createProgramWithNongatingEligibility;
 
 import auth.CiviFormProfile;
@@ -18,6 +20,7 @@ import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
 import io.ebean.DB;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.HashSet;
 import java.util.Locale;
@@ -51,6 +54,7 @@ import repository.AccountRepository;
 import repository.ApplicationEventRepository;
 import repository.ApplicationRepository;
 import repository.ApplicationStatusesRepository;
+import repository.QuestionRepository;
 import repository.ResetPostgres;
 import repository.VersionRepository;
 import services.Address;
@@ -105,11 +109,13 @@ import services.question.types.NameQuestionDefinition;
 import services.question.types.PhoneQuestionDefinition;
 import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
+import services.question.types.QuestionType;
 import services.statuses.StatusDefinitions;
 import support.ProgramBuilder;
+import support.SqlStatementCounter.SqlCounts;
 import views.applicant.addresscorrection.AddressCorrectionBlockView;
 
-public class ApplicantServiceTest extends ResetPostgres {
+public final class ApplicantServiceTest extends ResetPostgres {
 
   private ApplicantService subject;
   private QuestionService questionService;
@@ -216,7 +222,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             ImmutableMap.of(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantData =
@@ -253,7 +260,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataMiddle =
@@ -274,7 +282,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -309,7 +318,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataMiddle =
@@ -326,7 +336,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -369,7 +380,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -390,7 +402,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -419,7 +432,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -435,7 +449,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             /* forceUpdate= */ true,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -482,7 +497,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                 updates,
                 false,
                 false,
-                /* apiBridgeEnabled= */ false)
+                /* apiBridgeEnabled= */ false,
+                /* enumeratorImprovementsEnabled= */ false)
             .toCompletableFuture()
             .join();
 
@@ -536,7 +552,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataMiddle =
@@ -559,7 +576,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataAfter =
@@ -590,7 +608,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataAfterDeletion =
@@ -629,7 +648,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataBefore =
@@ -658,7 +678,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicantData applicantDataAfter =
@@ -690,6 +711,7 @@ public class ApplicantServiceTest extends ResetPostgres {
   @Test
   public void stageAndUpdateIfValid_withUpdates_isOk() {
     ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    sqlStatementsSinceLastCount();
 
     subject
         .stageAndUpdateIfValid(
@@ -699,9 +721,12 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
+    // Guards against query count regressions when an applicant saves a block.
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withReadsAndWrites(27, 1));
 
     ApplicantData applicantDataAfter =
         accountRepository.lookupApplicantSync(applicant.id).get().getApplicantData();
@@ -721,7 +746,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ true)
+            /* apiBridgeEnabled= */ true,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -743,7 +769,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -799,7 +826,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -825,7 +853,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -848,7 +877,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -888,7 +918,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -896,6 +927,449 @@ public class ApplicantServiceTest extends ResetPostgres {
         accountRepository.lookupApplicantSync(applicant.id).get().getApplicantData();
 
     assertThat(applicantDataAfter.readRepeatedEntities(enumeratorPath)).containsExactly("second");
+  }
+
+  @Test
+  public void
+      stageAndUpdateIfValid_enumeratorWithTextInitialQuestion_savesPerEntityAnswerAndDerivesEntityName() {
+    QuestionDefinition enumeratorDefinition =
+        testQuestionBank
+            .enumeratorWithInitialQuestionApplicantHouseholdMembers()
+            .getQuestionDefinition();
+    QuestionDefinition initialQuestionDefinition = initialQuestionDefinition(enumeratorDefinition);
+    createProgram(enumeratorDefinition, initialQuestionDefinition);
+
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+
+    // Concrete paths for this program:
+    //   enumeratorPath     = applicant.applicant_household_members[]
+    //   firstEntityAnswer  =
+    // applicant.applicant_household_members[0].applicants_household_members_name
+    //   secondEntityAnswer =
+    // applicant.applicant_household_members[1].applicants_household_members_name
+    Path enumeratorPath =
+        ApplicantData.APPLICANT_PATH.join(enumeratorDefinition.getQuestionPathSegment());
+    Path firstEntityAnswer =
+        enumeratorPath.atIndex(0).join(initialQuestionDefinition.getQuestionPathSegment());
+    Path secondEntityAnswer =
+        enumeratorPath.atIndex(1).join(initialQuestionDefinition.getQuestionPathSegment());
+    ImmutableMap<String, String> updates =
+        ImmutableMap.of(
+            firstEntityAnswer.join(Scalar.TEXT).toString(), "Fern",
+            secondEntityAnswer.join(Scalar.TEXT).toString(), "Cactus");
+
+    subject
+        .stageAndUpdateIfValid(
+            applicant.id,
+            programDefinition.id(),
+            "1",
+            updates,
+            false,
+            false,
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
+        .toCompletableFuture()
+        .join();
+
+    ApplicantData applicantDataAfter =
+        accountRepository.lookupApplicantSync(applicant.id).get().getApplicantData();
+
+    // The initial question field values are saved at their per-entity paths.
+    assertThat(applicantDataAfter.readString(firstEntityAnswer.join(Scalar.TEXT))).hasValue("Fern");
+    assertThat(applicantDataAfter.readString(secondEntityAnswer.join(Scalar.TEXT)))
+        .hasValue("Cactus");
+    // Each entity name is derived from that entity's initial question answer, so the listed
+    // entities read back as the answers.
+    assertThat(applicantDataAfter.readString(enumeratorPath.atIndex(0).join(Scalar.ENTITY_NAME)))
+        .hasValue("Fern");
+    assertThat(applicantDataAfter.readString(enumeratorPath.atIndex(1).join(Scalar.ENTITY_NAME)))
+        .hasValue("Cactus");
+    assertThat(applicantDataAfter.readRepeatedEntities(enumeratorPath))
+        .containsExactly("Fern", "Cactus");
+  }
+
+  @Test
+  public void
+      stageAndUpdateIfValid_enumeratorWithNameInitialQuestion_derivesEntityNameFromJoinedScalars() {
+    QuestionDefinition enumeratorDefinition =
+        testQuestionBank.enumeratorWithInitialQuestion(QuestionType.NAME).getQuestionDefinition();
+    QuestionDefinition initialQuestionDefinition = initialQuestionDefinition(enumeratorDefinition);
+    createProgram(enumeratorDefinition, initialQuestionDefinition);
+
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+
+    // Concrete paths for this program:
+    //   enumeratorPath = applicant.household_members_by_name[]
+    //   nameAnswer     = applicant.household_members_by_name[0].household_member_name
+    Path enumeratorPath =
+        ApplicantData.APPLICANT_PATH.join(enumeratorDefinition.getQuestionPathSegment());
+    Path nameAnswer =
+        enumeratorPath.atIndex(0).join(initialQuestionDefinition.getQuestionPathSegment());
+    // The applicant leaves the middle name blank, as the form would submit for an empty field.
+    ImmutableMap<String, String> updates =
+        ImmutableMap.of(
+            nameAnswer.join(Scalar.FIRST_NAME).toString(), "Sarah",
+            nameAnswer.join(Scalar.MIDDLE_NAME).toString(), "",
+            nameAnswer.join(Scalar.LAST_NAME).toString(), "Brown");
+
+    subject
+        .stageAndUpdateIfValid(
+            applicant.id,
+            programDefinition.id(),
+            "1",
+            updates,
+            false,
+            false,
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
+        .toCompletableFuture()
+        .join();
+
+    ApplicantData applicantDataAfter =
+        accountRepository.lookupApplicantSync(applicant.id).get().getApplicantData();
+
+    assertThat(applicantDataAfter.readString(nameAnswer.join(Scalar.FIRST_NAME))).hasValue("Sarah");
+    assertThat(applicantDataAfter.readString(nameAnswer.join(Scalar.LAST_NAME))).hasValue("Brown");
+    // The entity name joins the non-blank scalars with spaces, skipping the blank middle name.
+    assertThat(applicantDataAfter.readString(enumeratorPath.atIndex(0).join(Scalar.ENTITY_NAME)))
+        .hasValue("Sarah Brown");
+    assertThat(applicantDataAfter.readRepeatedEntities(enumeratorPath))
+        .containsExactly("Sarah Brown");
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_enumeratorWithInitialQuestionNotOnBlock_savesEntityNames() {
+    // With the enumerator improvements flag off, adding a list set to a program doesn't add its
+    // initial question to the block.
+    QuestionDefinition enumeratorDefinition =
+        testQuestionBank.enumeratorWithInitialQuestion(QuestionType.NAME).getQuestionDefinition();
+    createProgram(enumeratorDefinition);
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    Path enumeratorPath =
+        ApplicantData.APPLICANT_PATH.join(enumeratorDefinition.getQuestionPathSegment());
+
+    stageEnumeratorUpdates(
+        programDefinition,
+        applicant,
+        "1",
+        ImmutableMap.of(enumeratorPath.atIndex(0).toString(), "Sarah"));
+
+    ApplicantData applicantDataAfter =
+        accountRepository.lookupApplicantSync(applicant.id).get().getApplicantData();
+    assertThat(applicantDataAfter.readRepeatedEntities(enumeratorPath)).containsExactly("Sarah");
+  }
+
+  /** Looks up the definition of the initial question linked to the given enumerator question. */
+  private QuestionDefinition initialQuestionDefinition(QuestionDefinition enumeratorDefinition) {
+    long initialQuestionId = enumeratorDefinition.getEnumeratorInitialQuestionId().orElseThrow();
+    return questionService
+        .getReadOnlyQuestionServiceSync()
+        .getQuestionDefinition(initialQuestionId);
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_dateInitialQuestion_storesTypedDateAndDerivesName() {
+    // The memorable-date UI submits separate year/month/day fields, which the controller
+    // consolidates
+    // into the single date scalar before staging.
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(
+            QuestionType.DATE,
+            ImmutableMap.of(Scalar.YEAR, "2020", Scalar.MONTH, "1", Scalar.DAY, "15"));
+
+    // Stored as a typed date (readable by readDate), not the raw "2020-01-15" string.
+    assertThat(staged.applicantData().readDate(staged.initialQuestionPath().join(Scalar.DATE)))
+        .hasValue(LocalDate.of(2020, 1, 15));
+    // The entity name is the formatted answer, not blank.
+    assertThat(staged.entityName()).hasValue("01/15/2020");
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_numberInitialQuestion_storesTypedLongAndDerivesName() {
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(QuestionType.NUMBER, ImmutableMap.of(Scalar.NUMBER, "5"));
+
+    assertThat(staged.applicantData().readLong(staged.initialQuestionPath().join(Scalar.NUMBER)))
+        .hasValue(5L);
+    assertThat(staged.entityName()).hasValue("5");
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_currencyInitialQuestion_storesCentsAndDerivesName() {
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(
+            QuestionType.CURRENCY, ImmutableMap.of(Scalar.CURRENCY_CENTS, "100.50"));
+
+    // Stored as cents (10050), not the raw "100.50" dollar string.
+    assertThat(
+            staged
+                .applicantData()
+                .readLong(staged.initialQuestionPath().join(Scalar.CURRENCY_CENTS)))
+        .hasValue(10050L);
+    assertThat(staged.entityName()).hasValue("100.50");
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_phoneInitialQuestion_storesDigitsAndDerivesName() {
+    // Only the phone number is submitted; the controller derives the country code before staging.
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(
+            QuestionType.PHONE, ImmutableMap.of(Scalar.PHONE_NUMBER, "(253) 867-5309"));
+
+    // Stored stripped to digits, not the raw "(253) 867-5309" string.
+    assertThat(
+            staged
+                .applicantData()
+                .readString(staged.initialQuestionPath().join(Scalar.PHONE_NUMBER)))
+        .hasValue("2538675309");
+    // The country code is derived and stored.
+    assertThat(
+            staged
+                .applicantData()
+                .readString(staged.initialQuestionPath().join(Scalar.COUNTRY_CODE)))
+        .hasValue("US");
+    // The entity name is the phone number formatted for display.
+    assertThat(staged.entityName()).hasValue("+1 253-867-5309");
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_idInitialQuestion_storesValueAndDerivesName() {
+    // ID questions only accept digits, so the derived entity name is the numeric id.
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(QuestionType.ID, ImmutableMap.of(Scalar.ID, "12345"));
+
+    assertThat(staged.applicantData().readString(staged.initialQuestionPath().join(Scalar.ID)))
+        .hasValue("12345");
+    assertThat(staged.entityName()).hasValue("12345");
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_emailInitialQuestion_storesValueAndDerivesName() {
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(
+            QuestionType.EMAIL, ImmutableMap.of(Scalar.EMAIL, "resident@example.com"));
+
+    assertThat(staged.applicantData().readString(staged.initialQuestionPath().join(Scalar.EMAIL)))
+        .hasValue("resident@example.com");
+    assertThat(staged.entityName()).hasValue("resident@example.com");
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_addressInitialQuestion_storesFieldsAndDerivesName() {
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(
+            QuestionType.ADDRESS,
+            ImmutableMap.of(
+                Scalar.STREET, "123 Main St",
+                Scalar.CITY, "Seattle",
+                Scalar.STATE, "WA",
+                Scalar.ZIP, "98101"));
+
+    assertThat(staged.applicantData().readString(staged.initialQuestionPath().join(Scalar.STREET)))
+        .hasValue("123 Main St");
+    // The entity name is the address formatted for display across lines.
+    assertThat(staged.entityName()).hasValue("123 Main St\nSeattle, WA 98101");
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_dropdownInitialQuestion_storesSelectionAndDerivesName() {
+    // The submitted selection is the option id; the entity name is the selected option's text.
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(QuestionType.DROPDOWN, ImmutableMap.of(Scalar.SELECTION, "1"));
+
+    assertThat(staged.applicantData().readLong(staged.initialQuestionPath().join(Scalar.SELECTION)))
+        .hasValue(1L);
+    assertThat(staged.entityName()).hasValue("Option One");
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_radioButtonInitialQuestion_storesSelectionAndDerivesName() {
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(
+            QuestionType.RADIO_BUTTON, ImmutableMap.of(Scalar.SELECTION, "2"));
+
+    assertThat(staged.applicantData().readLong(staged.initialQuestionPath().join(Scalar.SELECTION)))
+        .hasValue(2L);
+    assertThat(staged.entityName()).hasValue("Option Two");
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_initialQuestionAllFieldsEmpty_blockHasGroupRequiredError() {
+    // A fully empty required entry behaves like a standalone required name question: a single
+    // top-level "required" error at the question path.
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(
+            QuestionType.NAME, ImmutableMap.of(Scalar.FIRST_NAME, "", Scalar.LAST_NAME, ""));
+
+    assertThat(staged.block().hasErrors()).isTrue();
+    assertThat(
+            staged
+                .initialQuestion()
+                .getQuestion()
+                .getValidationErrors()
+                .get(staged.initialQuestionPath()))
+        .anyMatch(ValidationErrorMessage::isRequiredError);
+  }
+
+  @Test
+  public void
+      stageAndUpdateIfValid_radioInitialQuestionNothingSelected_keepsEntityWithRequiredError() {
+    // An unselected radio group submits no field, so only the row's marker is sent. The entity
+    // should still be created so the row stays on the screen with its error.
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(QuestionType.RADIO_BUTTON, ImmutableMap.of());
+
+    assertThat(staged.block().getContextualizedInitialQuestions()).hasSize(1);
+    assertThat(staged.block().hasErrors()).isTrue();
+    assertThat(
+            staged
+                .initialQuestion()
+                .getQuestion()
+                .getValidationErrors()
+                .get(staged.initialQuestionPath()))
+        .anyMatch(ValidationErrorMessage::isRequiredError);
+  }
+
+  @Test
+  public void
+      stageAndUpdateIfValid_dateInitialQuestionAllFieldsEmpty_keepsEntityWithRequiredError() {
+    // Date cleanup drops a fully empty date, so only the row's marker is left. The entity should
+    // still be created so the row stays on the screen with its error.
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(
+            QuestionType.DATE, ImmutableMap.of(Scalar.YEAR, "", Scalar.MONTH, "", Scalar.DAY, ""));
+
+    assertThat(staged.block().getContextualizedInitialQuestions()).hasSize(1);
+    assertThat(staged.block().hasErrors()).isTrue();
+    assertThat(
+            staged
+                .initialQuestion()
+                .getQuestion()
+                .getValidationErrors()
+                .get(staged.initialQuestionPath()))
+        .anyMatch(ValidationErrorMessage::isRequiredError);
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_initialQuestionMissingOneRequiredField_blockHasFieldError() {
+    // Only the last name is missing, so (like a standalone name question) a field-specific error
+    // attaches to the last-name path and there is no top-level "required" error.
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(
+            QuestionType.NAME, ImmutableMap.of(Scalar.FIRST_NAME, "Sarah", Scalar.LAST_NAME, ""));
+
+    assertThat(staged.block().hasErrors()).isTrue();
+    ImmutableMap<Path, ImmutableSet<ValidationErrorMessage>> errors =
+        staged.initialQuestion().getQuestion().getValidationErrors();
+    assertThat(errors.get(staged.initialQuestionPath().join(Scalar.LAST_NAME)))
+        .contains(
+            ValidationErrorMessage.create(
+                MessageKey.NAME_VALIDATION_LAST_REQUIRED_FOR_LIST_ITEM, "household member", 1));
+    // A partially answered entry has no top-level "required" error.
+    assertThat(errors).doesNotContainKey(staged.initialQuestionPath());
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_initialQuestionFullyAnswered_blockHasNoErrors() {
+    StagedInitialQuestion staged =
+        stageInitialQuestionAnswer(
+            QuestionType.NAME,
+            ImmutableMap.of(Scalar.FIRST_NAME, "Sarah", Scalar.LAST_NAME, "Brown"));
+
+    assertThat(staged.block().hasErrors()).isFalse();
+    assertThat(staged.initialQuestion().getQuestion().getValidationErrors()).isEmpty();
+  }
+
+  /** The saved applicant data and key paths after staging a one-entity initial-question answer. */
+  private record StagedInitialQuestion(
+      ApplicantData applicantData, Path enumeratorPath, Path initialQuestionPath, Block block) {
+    Optional<String> entityName() {
+      return applicantData.readString(enumeratorPath.atIndex(0).join(Scalar.ENTITY_NAME));
+    }
+
+    /** The contextualized initial question for the single entity (index 0) after staging. */
+    ApplicantQuestion initialQuestion() {
+      return block.createContextualizedInitialQuestion(0).orElseThrow();
+    }
+  }
+
+  /**
+   * Builds a program whose enumerator has an initial question of the given type, submits the given
+   * field values for a single entity (index 0) through the same form-data preprocessing the
+   * controller runs (date and phone cleanup) and then staging, and returns the saved data plus the
+   * entity's paths.
+   */
+  private StagedInitialQuestion stageInitialQuestionAnswer(
+      QuestionType initialQuestionType, ImmutableMap<Scalar, String> fieldValues) {
+    QuestionDefinition enumeratorDefinition =
+        testQuestionBank.enumeratorWithInitialQuestion(initialQuestionType).getQuestionDefinition();
+    QuestionDefinition initialQuestionDefinition = initialQuestionDefinition(enumeratorDefinition);
+    createProgram(enumeratorDefinition, initialQuestionDefinition);
+
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+
+    Path enumeratorPath =
+        ApplicantData.APPLICANT_PATH.join(enumeratorDefinition.getQuestionPathSegment());
+    // Base path of the first entity's initial-question answer; each scalar field is joined onto it.
+    // E.g. for a name initial question on an applicant.household_members[] enumerator, this is
+    // applicant.household_members[0].member_name, and first_name/last_name hang off it.
+    Path initialQuestionPath =
+        enumeratorPath.atIndex(0).join(initialQuestionDefinition.getQuestionPathSegment());
+    // Every entity row also submits a blank row marker, as the form does.
+    ImmutableMap<String, String> formData =
+        ImmutableMap.<String, String>builder()
+            .put(enumeratorPath.atIndex(0).join(RepeatedEntity.ENTITY_ROW_MARKER).toString(), "")
+            .putAll(
+                fieldValues.entrySet().stream()
+                    .collect(
+                        ImmutableMap.toImmutableMap(
+                            entry -> initialQuestionPath.join(entry.getKey()).toString(),
+                            entry -> entry.getValue())))
+            .build();
+
+    // Run the controller's form-data preprocessing (memorable-date consolidation, phone country
+    // code) so these are exercised for the initial question before staging.
+    Block block =
+        subject
+            .getReadOnlyApplicantProgramService(
+                applicant.id, programDefinition.id(), /* enumeratorImprovementsEnabled= */ true)
+            .toCompletableFuture()
+            .join()
+            .getActiveBlock("1")
+            .orElseThrow();
+    ImmutableMap<String, String> cleanedUpdates =
+        subject
+            .cleanDateQuestions(programDefinition.id(), Optional.of(block), "1", formData)
+            .thenCompose(
+                dateCleaned ->
+                    subject.setPhoneCountryCode(
+                        programDefinition.id(), Optional.of(block), "1", dateCleaned))
+            .toCompletableFuture()
+            .join();
+
+    // On a validation error, stageAndUpdateIfValid keeps the staged changes in memory and does not
+    // save them to the database. Those changes live in the service it returns, so the post-staging
+    // block must come from that returned service rather than a database re-read.
+    ReadOnlyApplicantProgramService postStagingService =
+        subject
+            .stageAndUpdateIfValid(
+                applicant.id,
+                programDefinition.id(),
+                "1",
+                cleanedUpdates,
+                false,
+                false,
+                /* apiBridgeEnabled= */ false,
+                /* enumeratorImprovementsEnabled= */ true)
+            .toCompletableFuture()
+            .join();
+    Block postStagingBlock = postStagingService.getActiveBlock("1").orElseThrow();
+
+    ApplicantData applicantData =
+        accountRepository.lookupApplicantSync(applicant.id).get().getApplicantData();
+
+    return new StagedInitialQuestion(
+        applicantData, enumeratorPath, initialQuestionPath, postStagingBlock);
   }
 
   @Test
@@ -920,7 +1394,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -947,7 +1422,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join())
         .withCauseInstanceOf(ApplicantNotFoundException.class)
@@ -971,7 +1447,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join());
 
@@ -996,7 +1473,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join());
 
@@ -1023,7 +1501,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join());
 
@@ -1048,7 +1527,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join())
         .withCauseInstanceOf(IllegalArgumentException.class)
@@ -1078,7 +1558,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join())
         .withCauseInstanceOf(IllegalArgumentException.class)
@@ -1105,11 +1586,51 @@ public class ApplicantServiceTest extends ResetPostgres {
                         updates,
                         false,
                         false,
-                        /* apiBridgeEnabled= */ false)
+                        /* apiBridgeEnabled= */ false,
+                        /* enumeratorImprovementsEnabled= */ false)
                     .toCompletableFuture()
                     .join())
         .withCauseInstanceOf(IllegalArgumentException.class)
         .withMessageContaining("Path contained reserved score key");
+  }
+
+  @Test
+  public void isReservedAddressDerivedUpdate_rejectsNonEmptyDerivedScalarWrites() {
+    Path address = Path.create("applicant.applicant_address");
+
+    assertThat(
+            ApplicantService.isReservedAddressDerivedUpdate(address.join(Scalar.LATITUDE), "100.0"))
+        .isTrue();
+    assertThat(ApplicantService.isReservedAddressDerivedUpdate(address.join(Scalar.LONGITUDE), "1"))
+        .isTrue();
+    assertThat(
+            ApplicantService.isReservedAddressDerivedUpdate(
+                address.join(Scalar.WELL_KNOWN_ID), "1"))
+        .isTrue();
+    assertThat(ApplicantService.isReservedAddressDerivedUpdate(address.join(Scalar.CORRECTED), "x"))
+        .isTrue();
+    // Whitespace is not the empty value the update flow uses to clear a scalar.
+    assertThat(ApplicantService.isReservedAddressDerivedUpdate(address.join(Scalar.LATITUDE), " "))
+        .isTrue();
+  }
+
+  @Test
+  public void isReservedAddressDerivedUpdate_allowsEmptyValuesEntityPathsAndOrdinaryScalars() {
+    Path address = Path.create("applicant.applicant_address");
+
+    assertThat(ApplicantService.isReservedAddressDerivedUpdate(address.join(Scalar.LATITUDE), ""))
+        .isFalse();
+    assertThat(ApplicantService.isReservedAddressDerivedUpdate(address.join(Scalar.CORRECTED), ""))
+        .isFalse();
+    // Enumerator entities addressed directly, e.g. an enumerator named "latitude".
+    assertThat(
+            ApplicantService.isReservedAddressDerivedUpdate(
+                Path.create("applicant.latitude[0]"), "x"))
+        .isFalse();
+    assertThat(
+            ApplicantService.isReservedAddressDerivedUpdate(
+                address.join(Scalar.STREET), "1 Main St"))
+        .isFalse();
   }
 
   @Test
@@ -1207,7 +1728,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
   }
@@ -1235,7 +1757,8 @@ public class ApplicantServiceTest extends ResetPostgres {
 
     ReadOnlyApplicantProgramService roApplicantProgramService =
         subject
-            .getReadOnlyApplicantProgramService(applicant.id, programDefinition.id())
+            .getReadOnlyApplicantProgramService(
+                applicant.id, programDefinition.id(), /* enumeratorImprovementsEnabled= */ false)
             .toCompletableFuture()
             .join();
 
@@ -1256,9 +1779,11 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
+    sqlStatementsSinceLastCount();
 
     ApplicationModel application =
         subject
@@ -1270,6 +1795,8 @@ public class ApplicantServiceTest extends ResetPostgres {
                 /* answerOptionScoringEnabled= */ false)
             .toCompletableFuture()
             .join();
+    // Guards against query count regressions when an applicant submits an application.
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withReadsAndWrites(23, 1));
 
     assertThat(application.getApplicant()).isEqualTo(applicant);
     assertThat(application.getProgram().id).isEqualTo(programDefinition.id());
@@ -1291,7 +1818,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1321,7 +1849,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1386,7 +1915,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             /* addressServiceAreaValidationEnabled= */ false,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1516,7 +2046,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             /* addressServiceAreaValidationEnabled= */ false,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1567,7 +2098,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             blankUpdates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1648,7 +2180,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1758,7 +2291,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             /* addressServiceAreaValidationEnabled= */ false,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1795,7 +2329,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1819,7 +2354,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates("Bob", "Elisa"),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1863,7 +2399,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1915,7 +2452,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -1947,7 +2485,7 @@ public class ApplicantServiceTest extends ResetPostgres {
                 programName,
                 baseUrl
                     + String.format(
-                        "/admin/programs/%1$d/applications?selectedApplicationUri=%%2Fadmin%%2Fprograms%%2F%1$d%%2Fapplications%%2F%2$d",
+                        "/admin/programs/%d/applications/%d",
                         programDefinition.id(), application.id)));
     // TI email
     Mockito.verify(emailSendClient)
@@ -2014,7 +2552,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2046,7 +2585,7 @@ public class ApplicantServiceTest extends ResetPostgres {
                 programName,
                 baseUrl
                     + String.format(
-                        "/admin/programs/%1$d/applications?selectedApplicationUri=%%2Fadmin%%2Fprograms%%2F%1$d%%2Fapplications%%2F%2$d",
+                        "/admin/programs/%d/applications/%d",
                         programDefinition.id(), application.id)));
     // TI email
     Mockito.verify(emailSendClient)
@@ -2100,7 +2639,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2169,7 +2709,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2223,7 +2764,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2266,7 +2808,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             applicationUpdates(),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2331,7 +2874,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             ImmutableMap.of(questionPath.join(Scalar.SELECTION).toString(), "1"),
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     return questionPath;
@@ -2443,6 +2987,27 @@ public class ApplicantServiceTest extends ResetPostgres {
   }
 
   @Test
+  public void submitApplication_missingProgram_failsWithProgramNotFoundException() {
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    applicant.setAccount(resourceCreator.insertAccount());
+    applicant.save();
+
+    assertThatExceptionOfType(CompletionException.class)
+        .isThrownBy(
+            () ->
+                subject
+                    .submitApplication(
+                        applicant.id,
+                        999999L,
+                        trustedIntermediaryProfile,
+                        fakeRequest(),
+                        /* answerOptionScoringEnabled= */ false)
+                    .toCompletableFuture()
+                    .join())
+        .withCauseInstanceOf(ProgramNotFoundException.class);
+  }
+
+  @Test
   public void submitApplication_failsWithApplicationNotEligibleException() {
     createProgramWithEligibility(questionDefinition);
     ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
@@ -2465,7 +3030,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2511,7 +3077,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2531,6 +3098,74 @@ public class ApplicantServiceTest extends ResetPostgres {
     assertThat(application.getApplicant()).isEqualTo(applicant);
     assertThat(application.getProgram().id).isEqualTo(programDefinition.id());
     assertThat(application.getLifecycleStage()).isEqualTo(LifecycleStage.ACTIVE);
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_forgedAddressScalars_doNotGrantServiceAreaInclusion() {
+    QuestionDefinition addressQuestion =
+        testQuestionBank.addressApplicantAddress().getQuestionDefinition();
+    EligibilityDefinition eligibilityDef =
+        EligibilityDefinition.builder()
+            .setPredicate(
+                PredicateDefinition.create(
+                    PredicateExpressionNode.create(
+                        LeafAddressServiceAreaExpressionNode.create(
+                            addressQuestion.getId(), "Seattle", Operator.IN_SERVICE_AREA)),
+                    PredicateAction.ELIGIBLE_BLOCK))
+            .build();
+    ProgramDefinition programDefinition =
+        ProgramBuilder.newActiveProgram("test program", "desc")
+            .withBlock()
+            .withRequiredCorrectedAddressQuestion(testQuestionBank.addressApplicantAddress())
+            .withEligibilityDefinition(eligibilityDef)
+            .buildDefinition();
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    Path rootPath = Path.create("applicant.applicant_address");
+    Path serviceAreaPath = rootPath.join(Scalar.SERVICE_AREAS).asArrayElement();
+
+    subject
+        .stageAndUpdateIfValid(
+            applicant.id,
+            programDefinition.id(),
+            "1",
+            ImmutableMap.<String, String>builder()
+                .put(rootPath.join(Scalar.STREET).toString(), "555 E 5th St")
+                .put(rootPath.join(Scalar.CITY).toString(), "City")
+                .put(rootPath.join(Scalar.STATE).toString(), "State")
+                .put(rootPath.join(Scalar.ZIP).toString(), "55555")
+                .build(),
+            true,
+            false,
+            false,
+            false)
+        .toCompletableFuture()
+        .join();
+
+    // Posting only the scalars the geocoding service derives must be rejected.
+    assertThatThrownBy(
+            () ->
+                subject
+                    .stageAndUpdateIfValid(
+                        applicant.id,
+                        programDefinition.id(),
+                        "1",
+                        ImmutableMap.<String, String>builder()
+                            .put(rootPath.join(Scalar.CORRECTED).toString(), "Corrected")
+                            .put(rootPath.join(Scalar.LATITUDE).toString(), "100.0")
+                            .put(rootPath.join(Scalar.LONGITUDE).toString(), "-100.0")
+                            .put(rootPath.join(Scalar.WELL_KNOWN_ID).toString(), "4326")
+                            .build(),
+                        true,
+                        false,
+                        false,
+                        false)
+                    .toCompletableFuture()
+                    .join())
+        .hasCauseInstanceOf(IllegalArgumentException.class);
+
+    ApplicantData data =
+        accountRepository.lookupApplicantSync(applicant.id).get().getApplicantData();
+    assertThat(data.readServiceAreaList(serviceAreaPath)).isEmpty();
   }
 
   @Test
@@ -2576,7 +3211,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             initialUpdates,
             /* addressServiceAreaValidationEnabled= */ true,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2604,14 +3240,15 @@ public class ApplicantServiceTest extends ResetPostgres {
             .build();
 
     subject
-        .stageAndUpdateIfValid(
+        .stageAndUpdateIfValidForAddressCorrection(
             applicant.id,
             programDefinition.id(),
             "1",
             correctedUpdates,
             true,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2678,7 +3315,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             initialUpdates,
             /* addressServiceAreaValidationEnabled= */ true,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2716,14 +3354,15 @@ public class ApplicantServiceTest extends ResetPostgres {
             .build();
 
     subject
-        .stageAndUpdateIfValid(
+        .stageAndUpdateIfValidForAddressCorrection(
             applicant.id,
             programDefinition.id(),
             "1",
             updates,
             true,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2800,7 +3439,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             initialUpdates,
             /* addressServiceAreaValidationEnabled= */ true,
             /* forceUpdate= */ false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2820,14 +3460,15 @@ public class ApplicantServiceTest extends ResetPostgres {
             .build();
 
     subject
-        .stageAndUpdateIfValid(
+        .stageAndUpdateIfValidForAddressCorrection(
             applicant.id,
             programDefinition.id(),
             "1",
             correctedUpdates,
             true,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2860,7 +3501,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             unchangedUpdates,
             true,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -2872,6 +3514,155 @@ public class ApplicantServiceTest extends ResetPostgres {
 
     assertThat(serviceAreaInclusionsAfterUnchangedSubmission)
         .isEqualTo(serviceAreaInclusionsAfterCorrected);
+  }
+
+  /**
+   * Returns a program with a corrected address question and a service area eligibility rule, after
+   * the applicant has entered an address and picked a corrected one that is in the service area.
+   */
+  private ProgramDefinition programWithCorrectedInAreaAddress(ApplicantModel applicant) {
+    QuestionDefinition addressQuestion =
+        testQuestionBank.addressApplicantAddress().getQuestionDefinition();
+    EligibilityDefinition eligibilityDef =
+        EligibilityDefinition.builder()
+            .setPredicate(
+                PredicateDefinition.create(
+                    PredicateExpressionNode.create(
+                        LeafAddressServiceAreaExpressionNode.create(
+                            addressQuestion.getId(), "Seattle", Operator.IN_SERVICE_AREA)),
+                    PredicateAction.ELIGIBLE_BLOCK))
+            .build();
+    ProgramDefinition program =
+        ProgramBuilder.newActiveProgram("test program", "desc")
+            .withBlock()
+            .withRequiredCorrectedAddressQuestion(testQuestionBank.addressApplicantAddress())
+            .withEligibilityDefinition(eligibilityDef)
+            .buildDefinition();
+    Path rootPath = Path.create("applicant.applicant_address");
+
+    subject
+        .stageAndUpdateIfValid(
+            applicant.id,
+            program.id(),
+            /* blockId= */ "1",
+            ImmutableMap.of(
+                rootPath.join(Scalar.STREET).toString(), "Address",
+                rootPath.join(Scalar.CITY).toString(), "City",
+                rootPath.join(Scalar.STATE).toString(), "State",
+                rootPath.join(Scalar.ZIP).toString(), "55555"),
+            /* addressServiceAreaValidationEnabled= */ true,
+            /* forceUpdate= */ false,
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
+        .toCompletableFuture()
+        .join();
+    subject
+        .stageAndUpdateIfValidForAddressCorrection(
+            applicant.id,
+            program.id(),
+            /* blockId= */ "1",
+            ImmutableMap.<String, String>builder()
+                .put(rootPath.join(Scalar.STREET).toString(), "Legit Address")
+                .put(rootPath.join(Scalar.CITY).toString(), "City")
+                .put(rootPath.join(Scalar.STATE).toString(), "State")
+                .put(rootPath.join(Scalar.ZIP).toString(), "55555")
+                .put(
+                    rootPath.join(Scalar.CORRECTED).toString(),
+                    CorrectedAddressState.CORRECTED.getSerializationFormat())
+                .put(rootPath.join(Scalar.LATITUDE).toString(), "100.0")
+                .put(rootPath.join(Scalar.LONGITUDE).toString(), "-100.0")
+                .put(rootPath.join(Scalar.WELL_KNOWN_ID).toString(), "4326")
+                .build(),
+            /* addressServiceAreaValidationEnabled= */ true,
+            /* forceUpdate= */ false,
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
+        .toCompletableFuture()
+        .join();
+    return program;
+  }
+
+  private void assertCorrectionAndServiceAreasCleared(long applicantId) {
+    Path rootPath = Path.create("applicant.applicant_address");
+    ApplicantData applicantData =
+        accountRepository.lookupApplicantSync(applicantId).get().getApplicantData();
+    assertThat(applicantData.readString(rootPath.join(Scalar.STREET)))
+        .hasValue("999 Out Of Area Rd");
+    assertThat(applicantData.readString(rootPath.join(Scalar.CORRECTED))).isEmpty();
+    assertThat(applicantData.readString(rootPath.join(Scalar.LATITUDE))).isEmpty();
+    assertThat(applicantData.readString(rootPath.join(Scalar.LONGITUDE))).isEmpty();
+    assertThat(applicantData.readString(rootPath.join(Scalar.WELL_KNOWN_ID))).isEmpty();
+    assertThat(
+            applicantData.readServiceAreaList(rootPath.join(Scalar.SERVICE_AREAS).asArrayElement()))
+        .isEmpty();
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_changedAddressWithoutLine2_clearsCorrectionAndServiceAreas() {
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    ProgramDefinition program = programWithCorrectedInAreaAddress(applicant);
+    Path rootPath = Path.create("applicant.applicant_address");
+
+    subject
+        .stageAndUpdateIfValid(
+            applicant.id,
+            program.id(),
+            /* blockId= */ "1",
+            ImmutableMap.of(
+                rootPath.join(Scalar.STREET).toString(), "999 Out Of Area Rd",
+                rootPath.join(Scalar.CITY).toString(), "Faraway",
+                rootPath.join(Scalar.STATE).toString(), "State",
+                rootPath.join(Scalar.ZIP).toString(), "99999"),
+            /* addressServiceAreaValidationEnabled= */ true,
+            /* forceUpdate= */ false,
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
+        .toCompletableFuture()
+        .join();
+
+    assertCorrectionAndServiceAreasCleared(applicant.id);
+  }
+
+  @Test
+  public void stageAndUpdateIfValid_addressChangedInProgramWithoutCorrection_clearsEligibility() {
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    ProgramDefinition programWithEligibility = programWithCorrectedInAreaAddress(applicant);
+    ProgramDefinition programWithoutCorrection =
+        ProgramBuilder.newActiveProgram("program without correction", "desc")
+            .withBlock()
+            .withRequiredQuestion(testQuestionBank.addressApplicantAddress())
+            .buildDefinition();
+    Path rootPath = Path.create("applicant.applicant_address");
+
+    subject
+        .stageAndUpdateIfValid(
+            applicant.id,
+            programWithoutCorrection.id(),
+            /* blockId= */ "1",
+            ImmutableMap.of(
+                rootPath.join(Scalar.STREET).toString(), "999 Out Of Area Rd",
+                rootPath.join(Scalar.LINE2).toString(), "",
+                rootPath.join(Scalar.CITY).toString(), "Faraway",
+                rootPath.join(Scalar.STATE).toString(), "State",
+                rootPath.join(Scalar.ZIP).toString(), "99999"),
+            /* addressServiceAreaValidationEnabled= */ true,
+            /* forceUpdate= */ false,
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
+        .toCompletableFuture()
+        .join();
+
+    assertCorrectionAndServiceAreasCleared(applicant.id);
+    assertThat(
+            subject
+                .getReadOnlyApplicantProgramService(
+                    applicant.id,
+                    programWithEligibility.id(),
+                    /* enumeratorImprovementsEnabled= */ false)
+                .toCompletableFuture()
+                .join()
+                .isApplicationEligible())
+        .isFalse();
   }
 
   @Test
@@ -2893,6 +3684,88 @@ public class ApplicantServiceTest extends ResetPostgres {
                     .join())
         .withCauseInstanceOf(ApplicationOutOfDateException.class)
         .withMessageContaining("Application", "failed to save");
+  }
+
+  @Test
+  public void submitApplication_legacyEntitiesWithoutInitialQuestionAnswers_withFlagOn_fails() {
+    ApplicantModel applicant = createApplicantWithLegacyEntitiesInInitialQuestionProgram();
+    Request request =
+        fakeRequestBuilder().addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "true").build();
+
+    assertThatExceptionOfType(CompletionException.class)
+        .isThrownBy(
+            () ->
+                subject
+                    .submitApplication(
+                        applicant.id,
+                        programDefinition.id(),
+                        trustedIntermediaryProfile,
+                        request,
+                        /* answerOptionScoringEnabled= */ false)
+                    .toCompletableFuture()
+                    .join())
+        .withCauseInstanceOf(ApplicationOutOfDateException.class);
+  }
+
+  @Test
+  public void submitApplication_legacyEntitiesWithoutInitialQuestionAnswers_withFlagOff_succeeds() {
+    ApplicantModel applicant = createApplicantWithLegacyEntitiesInInitialQuestionProgram();
+    Request request =
+        fakeRequestBuilder().addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "false").build();
+
+    ApplicationModel application =
+        subject
+            .submitApplication(
+                applicant.id,
+                programDefinition.id(),
+                trustedIntermediaryProfile,
+                request,
+                /* answerOptionScoringEnabled= */ false)
+            .toCompletableFuture()
+            .join();
+
+    assertThat(application.getLifecycleStage()).isEqualTo(LifecycleStage.ACTIVE);
+  }
+
+  /**
+   * Sets {@code programDefinition} to a program with an enumerator that has an initial question,
+   * and returns an applicant who entered the list items through the legacy free-text input (as with
+   * the enumerator improvements flag off), so the initial question has no answers.
+   */
+  private ApplicantModel createApplicantWithLegacyEntitiesInInitialQuestionProgram() {
+    QuestionDefinition enumeratorQuestion =
+        testQuestionBank.enumeratorWithInitialQuestion(QuestionType.TEXT).getQuestionDefinition();
+    QuestionDefinition initialQuestion =
+        instanceOf(QuestionRepository.class)
+            .lookupQuestion(enumeratorQuestion.getEnumeratorInitialQuestionId().orElseThrow())
+            .orElseThrow()
+            .getQuestionDefinition();
+    programDefinition =
+        ProgramBuilder.newActiveProgram("initial question program", "desc")
+            .withBlock()
+            .withRequiredQuestionDefinitions(ImmutableList.of(enumeratorQuestion, initialQuestion))
+            .buildDefinition();
+    ApplicantModel applicant = subject.createApplicant().toCompletableFuture().join();
+    applicant.setAccount(resourceCreator.insertAccount());
+    applicant.save();
+
+    Path enumeratorPath =
+        ApplicantData.APPLICANT_PATH.join(enumeratorQuestion.getQuestionPathSegment());
+    subject
+        .stageAndUpdateIfValid(
+            applicant.id,
+            programDefinition.id(),
+            /* blockId= */ "1",
+            ImmutableMap.of(
+                enumeratorPath.atIndex(0).toString(), "Alice",
+                enumeratorPath.atIndex(1).toString(), "Bob"),
+            /* addressServiceAreaValidationEnabled= */ false,
+            /* forceUpdate= */ false,
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
+        .toCompletableFuture()
+        .join();
+    return applicant;
   }
 
   @Test
@@ -3097,12 +3970,15 @@ public class ApplicantServiceTest extends ResetPostgres {
             /* scores= */ Optional.empty())
         .toCompletableFuture()
         .join();
+    sqlStatementsSinceLastCount();
 
     ApplicantService.ApplicationPrograms result =
         subject
             .relevantProgramsForApplicant(applicant.id, trustedIntermediaryProfile, fakeRequest())
             .toCompletableFuture()
             .join();
+    // Guards against query count regressions on the applicant program index.
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(38));
 
     assertThat(result.inProgress().stream().map(p -> p.program().id()))
         .containsExactly(programForDraft.id);
@@ -3496,7 +4372,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     applicationRepository
@@ -3533,7 +4410,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -4704,7 +5582,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
   }
@@ -5183,7 +6062,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             blockDefinition,
             applicant,
             applicantData,
-            Optional.empty());
+            Optional.empty(),
+            /* enumeratorImprovementsEnabled= */ false);
 
     // Act
     ApplicantQuestion applicantQuestionNew =
@@ -5219,7 +6099,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             blockDefinition,
             applicant,
             applicantData,
-            Optional.empty());
+            Optional.empty(),
+            /* enumeratorImprovementsEnabled= */ false);
 
     // Act & Assert
     assertThatExceptionOfType(RuntimeException.class)
@@ -5270,7 +6151,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             blockDefinition,
             applicant,
             applicantData,
-            Optional.empty());
+            Optional.empty(),
+            /* enumeratorImprovementsEnabled= */ false);
 
     // update address so values aren't empty
     ImmutableMap<String, String> updates =
@@ -5289,7 +6171,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             true,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
 
@@ -5301,7 +6184,8 @@ public class ApplicantServiceTest extends ResetPostgres {
         blockDefinition,
         applicantAfter,
         applicantDataAfter,
-        Optional.empty());
+        Optional.empty(),
+        /* enumeratorImprovementsEnabled= */ false);
   }
 
   @Test
@@ -5365,7 +6249,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     applicant = accountRepository.lookupApplicantSync(applicant.id).get();
@@ -5387,7 +6272,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     applicant = accountRepository.lookupApplicantSync(applicant.id).get();
@@ -5421,7 +6307,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     Request request = fakeRequest();
@@ -5451,7 +6338,8 @@ public class ApplicantServiceTest extends ResetPostgres {
             updates,
             false,
             false,
-            /* apiBridgeEnabled= */ false)
+            /* apiBridgeEnabled= */ false,
+            /* enumeratorImprovementsEnabled= */ false)
         .toCompletableFuture()
         .join();
     ApplicationModel eligibleApplication =

@@ -1,96 +1,92 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.reporting.AdminReportingPageViewModel"*/-->
 <th:block th:fragment="content">
-  <table class="usa-table">
-    <caption th:text="#{caption.submissionsByProgram}"></caption>
-    <thead>
-      <tr>
-        <th scope="col" th:text="#{content.program}"></th>
-        <th scope="col" th:text="#{content.submissions}"></th>
-        <th scope="col" th:text="#{content.timeToCompleteP25}"></th>
-        <th scope="col" th:text="#{content.medianTimeToComplete}"></th>
-        <th scope="col" th:text="#{content.timeToCompleteP75}"></th>
-        <th scope="col" th:text="#{content.timeToCompleteP99}"></th>
-      </tr>
-    </thead>
-    <tbody>
-      <th:block
-        th:each="stat : ${model.monthlyStats.totalSubmissionsByProgram}"
-      >
-        <tr>
-          <th scope="row">
+  <section class="margin-top-5" aria-labelledby="by-program-heading">
+    <div
+      th:replace="~{admin/reporting/ReportingTableFragments :: sectionHeading('by-program-heading', #{adminReporting.byProgram.heading}, ${model.getDownloadCsvUrl('APPLICATION_COUNTS_BY_PROGRAM')})}"
+    ></div>
+    <table
+      class="usa-table usa-table--sortable usa-table--stacked width-full margin-y-0"
+    >
+      <!--/* USWDS reads the caption to announce sort changes. Without one
+           its table script throws on sort. */-->
+      <caption
+        class="usa-sr-only"
+        th:text="#{adminReporting.byProgram.heading}"
+      ></caption>
+      <thead>
+        <tr
+          th:replace="~{admin/reporting/ReportingTableFragments :: headerRow('by-program', #{content.program})}"
+        ></tr>
+      </thead>
+      <tbody>
+        <tr th:each="stat : ${model.monthlyStats.totalSubmissionsByProgram}">
+          <th
+            scope="row"
+            class="text-normal"
+            th:data-label="#{content.program}"
+            th:data-sort-value="${stat.enUSLocalizedProgramName()}"
+          >
             <a
               class="usa-link"
               th:href="${model.getDetailsUrl(stat.programName)}"
               th:text="${stat.enUSLocalizedProgramName()}"
             ></a>
           </th>
-          <td th:text="${stat.applicationCount}"></td>
-          <td
-            th:text="${model.formatDuration(stat.submissionDurationSeconds25p)}"
-          ></td>
-          <td
-            th:text="${model.formatDuration(stat.submissionDurationSeconds50p)}"
-          ></td>
-          <td
-            th:text="${model.formatDuration(stat.submissionDurationSeconds75p)}"
-          ></td>
-          <td
-            th:text="${model.formatDuration(stat.submissionDurationSeconds99p)}"
-          ></td>
+          <th:block
+            th:replace="~{admin/reporting/ReportingTableFragments :: statCells(${stat}, ${model})}"
+          ></th:block>
         </tr>
-      </th:block>
-    </tbody>
-  </table>
-  <a
-    class="usa-button"
-    th:href="${model.getDownloadCsvUrl('APPLICATION_COUNTS_BY_PROGRAM')}"
-    th:text="#{button.downloadCsv}"
-  >
-  </a>
+      </tbody>
+    </table>
+    <div
+      class="usa-sr-only usa-table__announcement-region"
+      aria-live="polite"
+    ></div>
+    <th:block
+      th:replace="~{admin/reporting/ReportingTableFragments :: notes('by-program')}"
+    ></th:block>
+  </section>
 
-  <table class="usa-table">
-    <caption th:text="#{caption.submissionsByMonth}"></caption>
-    <thead>
-      <tr>
-        <th scope="col" th:text="#{content.month}"></th>
-        <th scope="col" th:text="#{content.submissions}"></th>
-        <th scope="col" th:text="#{content.timeToCompleteP25}"></th>
-        <th scope="col" th:text="#{content.medianTimeToComplete}"></th>
-        <th scope="col" th:text="#{content.timeToCompleteP75}"></th>
-        <th scope="col" th:text="#{content.timeToCompleteP99}"></th>
-      </tr>
-    </thead>
-    <tbody>
-      <th:block
-        th:each="stat : ${model.monthlyStats.monthlySubmissionsAggregated}"
-      >
-        <tr>
+  <section class="margin-top-8" aria-labelledby="by-month-heading">
+    <div
+      th:replace="~{admin/reporting/ReportingTableFragments :: sectionHeading('by-month-heading', #{adminReporting.byMonth.heading}, ${model.getDownloadCsvUrl('APPLICATION_COUNTS_BY_MONTH')})}"
+    ></div>
+    <table
+      class="usa-table usa-table--sortable usa-table--stacked width-full margin-y-0"
+    >
+      <!--/* USWDS reads the caption to announce sort changes. Without one
+           its table script throws on sort. */-->
+      <caption
+        class="usa-sr-only"
+        th:text="#{adminReporting.byMonth.heading}"
+      ></caption>
+      <thead>
+        <tr
+          th:replace="~{admin/reporting/ReportingTableFragments :: headerRow('by-month', #{content.month})}"
+        ></tr>
+      </thead>
+      <tbody>
+        <tr th:each="stat : ${model.monthlyStats.monthlySubmissionsAggregated}">
           <th
             scope="row"
-            th:text="${#dates.format(stat.timestamp.get(), 'MM/yy')}"
+            class="text-normal"
+            th:data-label="#{content.month}"
+            th:data-sort-value="${stat.timestamp().isPresent() ? stat.timestamp().get().getTime() : 0}"
+            th:text="${model.formatMonth(stat)}"
           ></th>
-          <td th:text="${stat.applicationCount}"></td>
-          <td
-            th:text="${model.formatDuration(stat.submissionDurationSeconds25p)}"
-          ></td>
-          <td
-            th:text="${model.formatDuration(stat.submissionDurationSeconds50p)}"
-          ></td>
-          <td
-            th:text="${model.formatDuration(stat.submissionDurationSeconds75p)}"
-          ></td>
-          <td
-            th:text="${model.formatDuration(stat.submissionDurationSeconds99p)}"
-          ></td>
+          <th:block
+            th:replace="~{admin/reporting/ReportingTableFragments :: statCells(${stat}, ${model})}"
+          ></th:block>
         </tr>
-      </th:block>
-    </tbody>
-  </table>
-  <a
-    class="usa-button"
-    th:href="${model.getDownloadCsvUrl('APPLICATION_COUNTS_BY_MONTH')}"
-    th:text="#{button.downloadCsv}"
-  >
-  </a>
+      </tbody>
+    </table>
+    <div
+      class="usa-sr-only usa-table__announcement-region"
+      aria-live="polite"
+    ></div>
+    <th:block
+      th:replace="~{admin/reporting/ReportingTableFragments :: notes('by-month')}"
+    ></th:block>
+  </section>
 </th:block>

@@ -8,7 +8,7 @@ import models.SettingsGroupModel;
 import org.junit.Before;
 import org.junit.Test;
 
-public class SettingsGroupRepositoryTest extends ResetPostgres {
+public final class SettingsGroupRepositoryTest extends ResetPostgres {
 
   private SettingsGroupRepository settingsGroupRepository;
 

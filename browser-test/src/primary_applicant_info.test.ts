@@ -1,5 +1,6 @@
 import {test, expect} from './support/civiform_fixtures'
 import {
+  disableFeatureFlag,
   enableFeatureFlag,
   loginAsAdmin,
   loginAsProgramAdmin,
@@ -12,6 +13,7 @@ import {
   PrimaryApplicantInfoAlertType,
   PrimaryApplicantInfoField,
 } from './support/admin_questions'
+import {SAMPLE_QUESTIONS} from './support/seeding'
 
 test.describe('primary applicant info questions', () => {
   test.beforeEach(async ({page}) => {
@@ -25,6 +27,7 @@ test.describe('primary applicant info questions', () => {
     page,
     adminQuestions,
   }) => {
+    await disableFeatureFlag(page, 'enumerator_improvements_enabled')
     await loginAsAdmin(page)
 
     const enumeratorName = 'name-enumerator'
@@ -240,21 +243,20 @@ test.describe('primary applicant info questions', () => {
     adminQuestions,
     adminPrograms,
     applicantQuestions,
+    seeding,
   }) => {
+    await seeding.seedQuestions()
     await loginAsAdmin(page)
 
-    await adminQuestions.addNameQuestion({
-      questionName: 'name',
-      universal: true,
-      primaryApplicantInfo: true,
-    })
     await adminPrograms.addProgram('test')
-    await adminPrograms.editProgramBlock('test', 'desc', ['name'])
+    await adminPrograms.editProgramBlock('test', 'desc', [
+      SAMPLE_QUESTIONS.name,
+    ])
     await adminPrograms.gotoAdminProgramsPage()
     await adminPrograms.expectDraftProgram('test')
     await adminPrograms.publishProgram('test')
     await adminPrograms.expectActiveProgram('test')
-    await adminQuestions.expectActiveQuestionExist('name')
+    await adminQuestions.expectActiveQuestionExist(SAMPLE_QUESTIONS.name)
 
     await logout(page)
     await loginAsTestUser(page)

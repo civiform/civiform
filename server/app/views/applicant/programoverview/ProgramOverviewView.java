@@ -6,10 +6,12 @@ import com.google.common.collect.ImmutableMap;
 import com.google.inject.Inject;
 import controllers.LanguageUtils;
 import controllers.applicant.ApplicantRoutes;
+import java.time.Clock;
 import java.util.Locale;
 import java.util.Optional;
 import modules.ThymeleafModule;
 import org.thymeleaf.TemplateEngine;
+import org.unbescape.html.HtmlEscape;
 import play.i18n.Messages;
 import play.mvc.Http;
 import services.AlertSettings;
@@ -29,7 +31,7 @@ import views.components.TextFormatter;
  * Renders the program overview page for applicants, which describes the program to the applicant
  * before they start an application.
  */
-public class ProgramOverviewView extends ApplicantBaseView {
+public final class ProgramOverviewView extends ApplicantBaseView {
 
   @Inject
   ProgramOverviewView(
@@ -39,7 +41,8 @@ public class ProgramOverviewView extends ApplicantBaseView {
       ApplicantRoutes applicantRoutes,
       SettingsManifest settingsManifest,
       LanguageUtils languageUtils,
-      DeploymentType deploymentType) {
+      DeploymentType deploymentType,
+      Clock clock) {
     super(
         templateEngine,
         playThymeleafContextFactory,
@@ -47,7 +50,8 @@ public class ProgramOverviewView extends ApplicantBaseView {
         applicantRoutes,
         settingsManifest,
         languageUtils,
-        deploymentType);
+        deploymentType,
+        clock);
   }
 
   public String render(
@@ -127,7 +131,9 @@ public class ProgramOverviewView extends ApplicantBaseView {
           messages.at(MessageKey.LINK_OPENS_NEW_TAB_SR.getKeyName()));
     }
 
-    return programDefinition.localizedShortDescription().getOrDefault(preferredLocale);
+    // The long description is sanitized above. The short description is plain text, so escape it.
+    return HtmlEscape.escapeHtml4Xml(
+        programDefinition.localizedShortDescription().getOrDefault(preferredLocale));
   }
 
   private AlertSettings createEligibilityAlertSettings(

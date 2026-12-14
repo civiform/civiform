@@ -6,7 +6,7 @@ import com.google.common.collect.ImmutableSet;
 import org.junit.Test;
 import services.question.types.QuestionType;
 
-public class ScalarTest {
+public final class ScalarTest {
 
   @Test
   public void getScoreScalarKeys_areTheStoredJsonKeys() {

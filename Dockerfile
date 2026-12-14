@@ -1,6 +1,6 @@
-# syntax=docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
-FROM eclipse-temurin:25.0.4_7-jdk-alpine@sha256:541729c21f9308a68cebbe5a0627e4cd465dfe8980fc03bac0b2feaee57daafd
+FROM eclipse-temurin:25.0.5.1_2-jdk-alpine@sha256:22edbb1021420ae6e248519d1af07577742314d67d4c60fcbb2e285b7e47fa78
 
 ARG SBT_VERSION
 ENV SBT_VERSION="${SBT_VERSION}"
@@ -38,8 +38,15 @@ RUN set -o pipefail && \
 RUN mkdir -p "${PROJECT_LOC}"
 WORKDIR "${PROJECT_LOC}"
 
-# SBT downloads a lot at run-time.
-RUN sbt update --allow-empty
+# Resolve sbt plugins and library dependencies from the build definition alone,
+# so this layer is only rebuilt when the build definition changes, not on every
+# source change. build.sbt reads .jvmopts at load time.
+COPY "${PROJECT_NAME}"/build.sbt "${PROJECT_NAME}"/.jvmopts "${PROJECT_NAME}"/.sbtopts ./
+COPY "${PROJECT_NAME}"/project/build.properties "${PROJECT_NAME}"/project/*.sbt "${PROJECT_NAME}"/project/*.scala ./project/
+
+# scalaCompilerBridgeBinaryJar also fetches the compiler bridge, which compile
+# otherwise downloads on first use.
+RUN sbt update scalaCompilerBridgeBinaryJar
 
 ########################################################
 ### Install dependancies and build the server,       ###
@@ -72,7 +79,7 @@ ENTRYPOINT ["/bin/bash"]
 # Save build results to anonymous volumes for reuse
 # We do this first, so they don't get shadowed by the
 # local server directory when running locally.
-VOLUME [ "/usr/src/server/target","/usr/src/server/project/project", "/usr/src/server/project/target", "/usr/src/server/node_modules", "/usr/src/server/.bsp/","/usr/src/server/public/stylesheets/" ]
+VOLUME [ "/usr/src/server/target","/usr/src/server/project/project", "/usr/src/server/project/target", "/usr/src/server/node_modules", "/usr/src/server/.bsp/" ]
 # Then map the server code to a volume, which can be shadowed
 # locally.
 VOLUME ["/usr/src/server"]

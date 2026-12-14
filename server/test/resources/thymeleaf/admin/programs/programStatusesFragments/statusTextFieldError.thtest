@@ -1,0 +1,33 @@
+%NAME statusTextField - input carrying a validation error
+%TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramStatuses.name=Status name (required)
+%CONTEXT
+errors = @com.google.common.collect.ImmutableList@of("Error: This field is required.")
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: statusTextField('abcdefgh', '', ${errors})}"></div>
+# ----------------------------------------------------------------------
+# An error adds the a11y attributes ahead of maxlength, the USWDS error classes
+# on the group, label and input, and unhides the error container.
+%OUTPUT
+<div class="usa-form-group usa-form-group--error">
+  <label for="abcdefgh" class="usa-label usa-label--error"
+    >Status name (required)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+  >
+  <div class="display-flex flex-column">
+    <input
+      type="text"
+      value=""
+      aria-describedby="abcdefgh-errors"
+      aria-invalid="true"
+      maxlength="10000"
+      id="abcdefgh"
+      name="statusText"
+      class="usa-input maxw-full usa-input--error"
+    />
+    <div id="abcdefgh-errors" class="usa-error-message">
+      <div>Error: This field is required.</div>
+    </div>
+  </div>
+</div>

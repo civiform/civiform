@@ -12,7 +12,6 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.typesafe.config.Config;
-import controllers.admin.routes;
 import io.ebean.DB;
 import io.ebean.Database;
 import io.ebean.Transaction;
@@ -30,6 +29,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
+import java.util.concurrent.Executor;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import javax.inject.Inject;
@@ -92,9 +92,13 @@ import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
 import services.program.ProgramService;
 import services.program.ProgramType;
+import services.question.exceptions.InvalidQuestionTypeException;
+import services.question.exceptions.UnsupportedQuestionTypeException;
 import services.question.exceptions.UnsupportedScalarTypeException;
+import services.question.types.QuestionDefinition;
 import services.question.types.QuestionType;
 import services.question.types.ScalarType;
+import services.settings.SettingsManifest;
 import services.statuses.StatusDefinitions;
 import views.applicant.addresscorrection.AddressCorrectionBlockView;
 
@@ -131,6 +135,7 @@ public final class ApplicantService {
   private final MessagesApi messagesApi;
   private final Database database;
   private final ApiBridgeProcessor apiBridgeProcessor;
+  private final SettingsManifest settingsManifest;
 
   @Inject
   public ApplicantService(
@@ -152,7 +157,8 @@ public final class ApplicantService {
       ServiceAreaUpdateResolver serviceAreaUpdateResolver,
       EsriClient esriClient,
       MessagesApi messagesApi,
-      ApiBridgeProcessor apiBridgeProcessor) {
+      ApiBridgeProcessor apiBridgeProcessor,
+      SettingsManifest settingsManifest) {
     this.applicationEventRepository = checkNotNull(applicationEventRepository);
     this.applicationRepository = checkNotNull(applicationRepository);
     this.accountRepository = checkNotNull(accountRepository);
@@ -180,6 +186,7 @@ public final class ApplicantService {
     this.esriClient = checkNotNull(esriClient);
     this.database = DB.getDefault();
     this.apiBridgeProcessor = checkNotNull(apiBridgeProcessor);
+    this.settingsManifest = checkNotNull(settingsManifest);
   }
 
   /** Create a new {@link ApplicantModel}. */
@@ -195,9 +202,13 @@ public final class ApplicantService {
    *
    * <p>A ProgramNotFoundException may be thrown when the future completes if the programId does not
    * correspond to a real Program.
+   *
+   * @param enumeratorImprovementsEnabled whether the enumerator improvements flag is on for the
+   *     current request. With it on, an enumerator's initial question must be answered for every
+   *     entity before its block counts as complete.
    */
   public CompletionStage<ReadOnlyApplicantProgramService> getReadOnlyApplicantProgramService(
-      long applicantId, long programId) {
+      long applicantId, long programId, boolean enumeratorImprovementsEnabled) {
     CompletableFuture<Optional<ApplicantModel>> applicantCompletableFuture =
         accountRepository.lookupApplicant(applicantId).toCompletableFuture();
     CompletableFuture<ProgramDefinition> programDefinitionCompletableFuture =
@@ -213,43 +224,76 @@ public final class ApplicantService {
                   jsonPathPredicateGeneratorFactory,
                   applicant,
                   applicant.getApplicantData(),
-                  programDefinition);
+                  programDefinition,
+                  /* failedUpdates= */ ImmutableMap.of(),
+                  enumeratorImprovementsEnabled);
             },
             classLoaderExecutionContext.current());
   }
 
-  /** Get a {@link ReadOnlyApplicantProgramService} from an application. */
+  /**
+   * Get a {@link ReadOnlyApplicantProgramService} from an application.
+   *
+   * @param enumeratorImprovementsEnabled whether the enumerator improvements flag is on. With it
+   *     on, an enumerator's initial question must be answered for every entity before its block
+   *     counts as complete.
+   */
   public CompletionStage<ReadOnlyApplicantProgramService> getReadOnlyApplicantProgramService(
-      ApplicationModel application) {
+      ApplicationModel application, boolean enumeratorImprovementsEnabled) {
     try {
       return CompletableFuture.completedFuture(
           new ReadOnlyApplicantProgramService(
               jsonPathPredicateGeneratorFactory,
               application.getApplicant(),
               application.getApplicantData(),
-              programService.getFullProgramDefinition(application.getProgram().id)));
+              programService.getFullProgramDefinition(application.getProgram().id),
+              /* failedUpdates= */ ImmutableMap.of(),
+              enumeratorImprovementsEnabled));
     } catch (ProgramNotFoundException e) {
       throw new RuntimeException("Cannot find a program that has applications for it.", e);
     }
   }
 
-  /** Get a {@link ReadOnlyApplicantProgramService} from an application and program definition. */
+  /**
+   * Get a {@link ReadOnlyApplicantProgramService} from an application and program definition.
+   *
+   * @param enumeratorImprovementsEnabled whether the enumerator improvements flag is on. With it
+   *     on, an enumerator's initial question must be answered for every entity before its block
+   *     counts as complete.
+   */
   public ReadOnlyApplicantProgramService getReadOnlyApplicantProgramService(
-      ApplicationModel application, ProgramDefinition programDefinition) {
+      ApplicationModel application,
+      ProgramDefinition programDefinition,
+      boolean enumeratorImprovementsEnabled) {
     return new ReadOnlyApplicantProgramService(
         jsonPathPredicateGeneratorFactory,
         application.getApplicant(),
         application.getApplicantData(),
-        programDefinition);
+        programDefinition,
+        /* failedUpdates= */ ImmutableMap.of(),
+        enumeratorImprovementsEnabled);
   }
 
-  /** Get a {@link ReadOnlyApplicantProgramService} from applicant data and a program definition. */
+  /**
+   * Get a {@link ReadOnlyApplicantProgramService} from applicant data and a program definition.
+   *
+   * @param enumeratorImprovementsEnabled whether the enumerator improvements flag is on. With it
+   *     on, an enumerator's initial question must be answered for every entity before its block
+   *     counts as complete.
+   */
   public ReadOnlyApplicantProgramService getReadOnlyApplicantProgramService(
-      ApplicantData applicantData, ProgramDefinition programDefinition) {
+      ApplicantData applicantData,
+      ProgramDefinition programDefinition,
+      boolean enumeratorImprovementsEnabled) {
     ApplicantModel applicant = new ApplicantModel();
     applicant.setApplicantData(applicantData);
     return new ReadOnlyApplicantProgramService(
-        jsonPathPredicateGeneratorFactory, applicant, applicantData, programDefinition);
+        jsonPathPredicateGeneratorFactory,
+        applicant,
+        applicantData,
+        programDefinition,
+        /* failedUpdates= */ ImmutableMap.of(),
+        enumeratorImprovementsEnabled);
   }
 
   /**
@@ -284,7 +328,57 @@ public final class ApplicantService {
       ImmutableMap<String, String> updateMap,
       boolean addressServiceAreaValidationEnabled,
       boolean forceUpdate,
-      boolean apiBridgeEnabled) {
+      boolean apiBridgeEnabled,
+      boolean enumeratorImprovementsEnabled) {
+    return stageAndUpdateIfValid(
+        applicantId,
+        programId,
+        blockId,
+        updateMap,
+        addressServiceAreaValidationEnabled,
+        forceUpdate,
+        apiBridgeEnabled,
+        enumeratorImprovementsEnabled,
+        /* allowAddressDerivedScalars= */ false);
+  }
+
+  /**
+   * Same as {@link #stageAndUpdateIfValid(long, long, String, ImmutableMap, boolean, boolean,
+   * boolean, boolean)}, but accepts the address scalars the geocoding service derives (corrected,
+   * latitude, longitude and well known ID). Only call this with values built from a suggestion the
+   * server itself fetched from the geocoding service, never from request data.
+   */
+  public CompletionStage<ReadOnlyApplicantProgramService> stageAndUpdateIfValidForAddressCorrection(
+      long applicantId,
+      long programId,
+      String blockId,
+      ImmutableMap<String, String> updateMap,
+      boolean addressServiceAreaValidationEnabled,
+      boolean forceUpdate,
+      boolean apiBridgeEnabled,
+      boolean enumeratorImprovementsEnabled) {
+    return stageAndUpdateIfValid(
+        applicantId,
+        programId,
+        blockId,
+        updateMap,
+        addressServiceAreaValidationEnabled,
+        forceUpdate,
+        apiBridgeEnabled,
+        enumeratorImprovementsEnabled,
+        /* allowAddressDerivedScalars= */ true);
+  }
+
+  private CompletionStage<ReadOnlyApplicantProgramService> stageAndUpdateIfValid(
+      long applicantId,
+      long programId,
+      String blockId,
+      ImmutableMap<String, String> updateMap,
+      boolean addressServiceAreaValidationEnabled,
+      boolean forceUpdate,
+      boolean apiBridgeEnabled,
+      boolean enumeratorImprovementsEnabled,
+      boolean allowAddressDerivedScalars) {
     ImmutableSet<Update> updates =
         updateMap.entrySet().stream()
             .map(entry -> Update.create(Path.create(entry.getKey()), entry.getValue()))
@@ -311,6 +405,16 @@ public final class ApplicantService {
           new IllegalArgumentException("Path contained reserved score key"));
     }
 
+    // Address scalars derived from the geocoding service decide service area eligibility, so only
+    // the address correction flow may set them. Empty values are fine: they clear the stored
+    // scalar when the street address changes.
+    if (!allowAddressDerivedScalars
+        && updates.stream()
+            .anyMatch(update -> isReservedAddressDerivedUpdate(update.path(), update.value()))) {
+      return CompletableFuture.failedFuture(
+          new IllegalArgumentException("Path contained reserved address scalar key"));
+    }
+
     return stageAndUpdateIfValid(
         applicantId,
         programId,
@@ -319,7 +423,21 @@ public final class ApplicantService {
         updates,
         addressServiceAreaValidationEnabled,
         forceUpdate,
-        apiBridgeEnabled);
+        apiBridgeEnabled,
+        enumeratorImprovementsEnabled,
+        allowAddressDerivedScalars);
+  }
+
+  /**
+   * Returns true if setting the given path to the given value writes a non-empty address scalar the
+   * server must derive. Enumerator entity paths such as {@code applicant.latitude[0]} are exempt.
+   */
+  @VisibleForTesting
+  static boolean isReservedAddressDerivedUpdate(Path path, String value) {
+    Path keyPath = path.isArrayElement() ? path.withoutArrayReference() : path;
+    return Scalar.getAddressDerivedScalarKeys().contains(keyPath.keyName())
+        && !isEnumeratorEntityPath(path)
+        && !value.isEmpty();
   }
 
   /**
@@ -365,7 +483,9 @@ public final class ApplicantService {
       ImmutableSet<Update> updates,
       boolean addressServiceAreaValidationEnabled,
       boolean forceUpdate,
-      boolean apiBridgeEnabled) {
+      boolean apiBridgeEnabled,
+      boolean enumeratorImprovementsEnabled,
+      boolean allowAddressDerivedScalars) {
     CompletableFuture<Optional<ApplicantModel>> applicantCompletableFuture =
         accountRepository.lookupApplicant(applicantId).toCompletableFuture();
 
@@ -383,12 +503,15 @@ public final class ApplicantService {
 
               // Create a ReadOnlyApplicantProgramService and get the current block.
               ProgramDefinition programDefinition = programDefinitionCompletableFuture.join();
+              ApplicantData applicantData = applicant.getApplicantData();
               ReadOnlyApplicantProgramService readOnlyApplicantProgramServiceBeforeUpdate =
                   new ReadOnlyApplicantProgramService(
                       jsonPathPredicateGeneratorFactory,
                       applicant,
-                      applicant.getApplicantData(),
-                      programDefinition);
+                      applicantData,
+                      programDefinition,
+                      /* failedUpdates= */ ImmutableMap.of(),
+                      enumeratorImprovementsEnabled);
               Optional<Block> maybeBlockBeforeUpdate =
                   readOnlyApplicantProgramServiceBeforeUpdate.getActiveBlock(blockId);
               if (maybeBlockBeforeUpdate.isEmpty()) {
@@ -419,6 +542,10 @@ public final class ApplicantService {
                             || addressQuestion.needsAddressCorrection());
               }
 
+              if (!allowAddressDerivedScalars) {
+                clearStaleAddressDerivedData(applicantData, blockBeforeUpdate, updateMap);
+              }
+
               if (shouldCheckServiceAreaValidation) {
                 return serviceAreaUpdateResolver
                     .getServiceAreaUpdate(blockBeforeUpdate, updateMap)
@@ -431,7 +558,8 @@ public final class ApplicantService {
                               updates,
                               serviceAreaUpdate,
                               forceUpdate,
-                              apiBridgeEnabled);
+                              apiBridgeEnabled,
+                              enumeratorImprovementsEnabled);
                         },
                         classLoaderExecutionContext.current());
               }
@@ -443,7 +571,8 @@ public final class ApplicantService {
                   updates,
                   Optional.empty(),
                   forceUpdate,
-                  apiBridgeEnabled);
+                  apiBridgeEnabled,
+                  enumeratorImprovementsEnabled);
             },
             classLoaderExecutionContext.current())
         .thenCompose(
@@ -453,6 +582,29 @@ public final class ApplicantService {
                     .thenApplyAsync(appDraft -> v));
   }
 
+  /**
+   * Removes the corrected address, coordinates and service area results for each address question
+   * whose address the update changes. They describe the old address, and the address correction
+   * flow and service area check write new ones. Only applies to updates from outside the address
+   * correction flow, and only saves if the update does.
+   */
+  private static void clearStaleAddressDerivedData(
+      ApplicantData applicantData, Block block, ImmutableMap<String, String> updateMap) {
+    block.getVisibleQuestions().stream()
+        .filter(question -> question.getType() == QuestionType.ADDRESS)
+        .map(ApplicantQuestion::createAddressQuestion)
+        .filter(addressQuestion -> addressQuestion.hasChanges(updateMap))
+        .flatMap(
+            addressQuestion ->
+                Stream.of(
+                    addressQuestion.getCorrectedPath(),
+                    addressQuestion.getLatitudePath(),
+                    addressQuestion.getLongitudePath(),
+                    addressQuestion.getWellKnownIdPath(),
+                    addressQuestion.getServiceAreasPath()))
+        .forEach(applicantData::maybeDelete);
+  }
+
   private CompletionStage<ReadOnlyApplicantProgramService> stageAndUpdateIfValid(
       ApplicantModel applicant,
       Block blockBeforeUpdate,
@@ -460,7 +612,8 @@ public final class ApplicantService {
       ImmutableSet<Update> updates,
       Optional<ServiceAreaUpdate> serviceAreaUpdate,
       boolean forceUpdate,
-      boolean apiBridgeEnabled) {
+      boolean apiBridgeEnabled,
+      boolean enumeratorImprovementsEnabled) {
     UpdateMetadata updateMetadata = UpdateMetadata.create(programDefinition.id(), clock.millis());
     ImmutableMap<Path, String> failedUpdates;
     try {
@@ -481,7 +634,8 @@ public final class ApplicantService {
             applicant,
             applicant.getApplicantData(),
             programDefinition,
-            failedUpdates);
+            failedUpdates,
+            enumeratorImprovementsEnabled);
 
     Optional<Block> blockMaybe =
         roApplicantProgramService.getActiveBlock(blockBeforeUpdate.getId());
@@ -533,43 +687,19 @@ public final class ApplicantService {
       CiviFormProfile submitterProfile,
       Request request,
       boolean answerOptionScoringEnabled) {
-    try {
-      ProgramDefinition pd = programService.getFullProgramDefinition(programId);
-      if (submitterProfile.isTrustedIntermediary()) {
-        return getReadOnlyApplicantProgramService(applicantId, programId)
-            .thenCompose(
-                ro ->
-                    validateApplicationForSubmission(ro, programId)
-                        .thenComposeAsync(
-                            v -> submitterProfile.getAccount(),
-                            classLoaderExecutionContext.current())
-                        .thenComposeAsync(
-                            tiAccount -> {
-                              EligibilityDetermination eligibilityDetermination =
-                                  calculateEligibilityDetermination(pd, ro);
-                              Optional<ApplicationScores> scores =
-                                  calculateScores(pd, ro, answerOptionScoringEnabled);
-                              return submitApplication(
-                                  applicantId,
-                                  programId,
-                                  // /* tiSubmitterEmail= */
-                                  // If the TI is submitting for themselves, don't set the
-                                  // tiSubmitterEmail. See #5325 for more.
-                                  tiAccount.ownedApplicantIds().contains(applicantId)
-                                      ? Optional.empty()
-                                      : Optional.of(tiAccount.getEmailAddress()),
-                                  eligibilityDetermination,
-                                  scores);
-                            },
-                            classLoaderExecutionContext.current()));
-      }
-
-      return getReadOnlyApplicantProgramService(applicantId, programId)
+    boolean enumeratorImprovementsEnabled =
+        settingsManifest.getEnumeratorImprovementsEnabled(request);
+    if (submitterProfile.isTrustedIntermediary()) {
+      return getReadOnlyApplicantProgramService(
+              applicantId, programId, enumeratorImprovementsEnabled)
           .thenCompose(
               ro ->
-                  validateApplicationForSubmission(ro, programId)
-                      .thenCompose(
-                          v -> {
+                  validateApplicationForSubmission(ro)
+                      .thenComposeAsync(
+                          v -> submitterProfile.getAccount(), classLoaderExecutionContext.current())
+                      .thenComposeAsync(
+                          tiAccount -> {
+                            ProgramDefinition pd = ro.getProgramDefinition();
                             EligibilityDetermination eligibilityDetermination =
                                 calculateEligibilityDetermination(pd, ro);
                             Optional<ApplicationScores> scores =
@@ -577,13 +707,36 @@ public final class ApplicantService {
                             return submitApplication(
                                 applicantId,
                                 programId,
-                                /* tiSubmitterEmail= */ Optional.empty(),
+                                /* tiSubmitterEmail= */
+                                // If the TI is submitting for themselves, don't set the
+                                // tiSubmitterEmail. See #5325 for more.
+                                tiAccount.ownedApplicantIds().contains(applicantId)
+                                    ? Optional.empty()
+                                    : Optional.of(tiAccount.getEmailAddress()),
                                 eligibilityDetermination,
                                 scores);
-                          }));
-    } catch (ProgramNotFoundException e) {
-      throw new RuntimeException("Could not find program.", e);
+                          },
+                          classLoaderExecutionContext.current()));
     }
+
+    return getReadOnlyApplicantProgramService(applicantId, programId, enumeratorImprovementsEnabled)
+        .thenCompose(
+            ro ->
+                validateApplicationForSubmission(ro)
+                    .thenCompose(
+                        v -> {
+                          ProgramDefinition pd = ro.getProgramDefinition();
+                          EligibilityDetermination eligibilityDetermination =
+                              calculateEligibilityDetermination(pd, ro);
+                          Optional<ApplicationScores> scores =
+                              calculateScores(pd, ro, answerOptionScoringEnabled);
+                          return submitApplication(
+                              applicantId,
+                              programId,
+                              /* tiSubmitterEmail= */ Optional.empty(),
+                              eligibilityDetermination,
+                              scores);
+                        }));
   }
 
   public EligibilityDetermination calculateEligibilityDetermination(
@@ -842,7 +995,7 @@ public final class ApplicantService {
    *     wrapped in a failed future with a user visible message for the issue.
    */
   private CompletableFuture<Void> validateApplicationForSubmission(
-      ReadOnlyApplicantProgramService roApplicantProgramService, long programId) {
+      ReadOnlyApplicantProgramService roApplicantProgramService) {
     // Check that all blocks have been answered.
     if (!roApplicantProgramService
         .getFirstBlockRequiringAction(/* includeStatic= */ false)
@@ -850,11 +1003,7 @@ public final class ApplicantService {
       throw new ApplicationOutOfDateException();
     }
 
-    try {
-      if (!programService.getFullProgramDefinition(programId).eligibilityIsGating()) {
-        return CompletableFuture.completedFuture(null);
-      }
-    } catch (ProgramNotFoundException e) {
+    if (!roApplicantProgramService.getProgramDefinition().eligibilityIsGating()) {
       return CompletableFuture.completedFuture(null);
     }
 
@@ -870,49 +1019,50 @@ public final class ApplicantService {
    * the application.
    */
   private CompletionStage<Void> updateStoredFileAclsForSubmit(long applicantId, long programId) {
-    CompletableFuture<ProgramDefinition> programDefinitionCompletableFuture =
-        programService.getFullProgramDefinitionAsync(programId).toCompletableFuture();
-
-    CompletableFuture<List<StoredFileModel>> storedFilesFuture =
-        getReadOnlyApplicantProgramService(applicantId, programId)
-            .thenApplyAsync(
-                applicantService -> applicantService.getStoredFileKeys(),
-                classLoaderExecutionContext.current())
-            .thenComposeAsync(
-                storedFileRepository::lookupFiles, classLoaderExecutionContext.current())
-            .toCompletableFuture();
-
-    return CompletableFuture.allOf(programDefinitionCompletableFuture, storedFilesFuture)
+    Executor executor = classLoaderExecutionContext.current();
+    // The enumerator improvements flag only changes block completion and validation checks.
+    // The stored file keys come from the answers to file upload questions, so the value
+    // doesn't matter.
+    return getReadOnlyApplicantProgramService(
+            applicantId, programId, /* enumeratorImprovementsEnabled= */ false)
         .thenComposeAsync(
-            (ignoreVoid) -> {
-              List<StoredFileModel> storedFiles = storedFilesFuture.join();
-              ProgramDefinition programDefinition = programDefinitionCompletableFuture.join();
-              CompletableFuture<Void> future = CompletableFuture.completedFuture(null);
+            roApplicantProgramService ->
+                storedFileRepository
+                    .lookupFiles(roApplicantProgramService.getStoredFileKeys())
+                    .thenComposeAsync(
+                        storedFiles -> {
+                          ProgramDefinition programDefinition =
+                              roApplicantProgramService.getProgramDefinition();
+                          CompletableFuture<Void> future = CompletableFuture.completedFuture(null);
 
-              for (StoredFileModel file : storedFiles) {
-                // Only grant the program read access to files this applicant may read; a
-                // referenced key the applicant neither owns nor was granted must not
-                // delegate the file to the program's admins.
-                boolean applicantCanReadFile =
-                    ApplicantFileNameFormatter.isApplicantOwnedFileKey(file.getName(), applicantId)
-                        || file.getAcls().hasApplicantReadPermission(applicantId);
-                if (!applicantCanReadFile) {
-                  logger.warn(
-                      "Applicant {} referenced a stored file it is not authorized to read while"
-                          + " submitting program {}; skipping program ACL grant.",
-                      applicantId,
-                      programId);
-                  continue;
-                }
-                file.getAcls().addProgramToReaders(programDefinition);
-                future =
-                    CompletableFuture.allOf(
-                        future, storedFileRepository.update(file).toCompletableFuture());
-              }
+                          for (StoredFileModel file : storedFiles) {
+                            // Only grant the program read access to files this applicant may read;
+                            // a referenced key the applicant neither owns nor was granted must not
+                            // delegate the file to the program's admins.
+                            boolean applicantCanReadFile =
+                                ApplicantFileNameFormatter.isApplicantOwnedFileKey(
+                                        file.getName(), applicantId)
+                                    || file.getAcls().hasApplicantReadPermission(applicantId);
+                            if (!applicantCanReadFile) {
+                              logger.warn(
+                                  "Applicant {} referenced a stored file it is not authorized to"
+                                      + " read while submitting program {}; skipping program ACL"
+                                      + " grant.",
+                                  applicantId,
+                                  programId);
+                              continue;
+                            }
+                            file.getAcls().addProgramToReaders(programDefinition);
+                            future =
+                                CompletableFuture.allOf(
+                                    future,
+                                    storedFileRepository.update(file).toCompletableFuture());
+                          }
 
-              return future;
-            },
-            classLoaderExecutionContext.current());
+                          return future;
+                        },
+                        executor),
+            executor);
   }
 
   /**
@@ -925,29 +1075,16 @@ public final class ApplicantService {
    */
   private void notifyProgramAdmins(
       long applicantId, long programId, long applicationId, String programName) {
-    String applicationViewLink =
-        controllers.admin.routes.AdminApplicationController.show(
-                programId,
-                applicationId,
-                /* search= */ Optional.empty(),
-                /* fromDate= */ Optional.empty(),
-                /* toDate= */ Optional.empty(),
-                /* page= */ Optional.empty(),
-                /* selectedApplicationStatus= */ Optional.empty())
-            .url();
-
     String viewLink =
         baseUrl
-            + routes.AdminApplicationController.index(
+            + controllers.admin.routes.AdminApplicationController.show(
                     programId,
+                    applicationId,
                     /* search= */ Optional.empty(),
-                    /* page= */ Optional.empty(),
                     /* fromDate= */ Optional.empty(),
-                    /* untilDate= */ Optional.empty(),
-                    /* applicationStatus= */ Optional.empty(),
-                    Optional.of(applicationViewLink),
-                    /* showDownloadModal= */ Optional.empty(),
-                    /* message= */ Optional.empty())
+                    /* toDate= */ Optional.empty(),
+                    /* page= */ Optional.empty(),
+                    /* selectedApplicationStatus= */ Optional.empty())
                 .url();
 
     String subject = String.format("New application %d submitted", applicationId);
@@ -1280,8 +1417,14 @@ public final class ApplicantService {
    */
   public Optional<Boolean> getApplicantMayBeEligibleStatus(
       ApplicantModel applicant, ProgramDefinition programDefinition) {
+    // The enumerator improvements flag only changes block completion and validation checks. The
+    // eligibility check only looks at eligibility conditions and whether their questions are
+    // answered, so the value doesn't matter.
     ReadOnlyApplicantProgramService roAppProgramService =
-        getReadOnlyApplicantProgramService(applicant.getApplicantData(), programDefinition);
+        getReadOnlyApplicantProgramService(
+            applicant.getApplicantData(),
+            programDefinition,
+            /* enumeratorImprovementsEnabled= */ false);
     return programDefinition.hasEligibilityEnabled()
         ? Optional.of(!roAppProgramService.isApplicationNotEligible())
         : Optional.empty();
@@ -1294,8 +1437,12 @@ public final class ApplicantService {
    */
   public Optional<Boolean> getApplicationEligibilityStatus(
       ApplicationModel application, ProgramDefinition programDefinition) {
+    // The enumerator improvements flag only changes block completion and validation checks. The
+    // eligibility check only looks at eligibility conditions and whether their questions are
+    // answered, so the value doesn't matter.
     ReadOnlyApplicantProgramService roAppProgramService =
-        getReadOnlyApplicantProgramService(application, programDefinition);
+        getReadOnlyApplicantProgramService(
+            application, programDefinition, /* enumeratorImprovementsEnabled= */ false);
     return programDefinition.hasEligibilityEnabled()
         ? Optional.of(!roAppProgramService.isApplicationNotEligible())
         : Optional.empty();
@@ -1667,8 +1814,9 @@ public final class ApplicantService {
       Block block,
       UpdateMetadata updateMetadata,
       ImmutableSet<Update> updates)
-      throws PathNotInBlockException {
+      throws PathNotInBlockException, UnsupportedScalarTypeException {
     Path enumeratorPath = block.getEnumeratorQuestion().getContextualizedPath();
+    ImmutableMap.Builder<Path, String> failedUpdatesBuilder = ImmutableMap.builder();
 
     ImmutableSet<Update> addsAndChanges = validateEnumeratorAddsAndChanges(block, updates);
     ImmutableSet<Update> deletes =
@@ -1677,12 +1825,27 @@ public final class ApplicantService {
                 update ->
                     update
                         .path()
-                        .withoutArrayReference()
+                        .safeWithoutArrayReference()
                         .equals(Path.empty().join(Scalar.DELETE_ENTITY)))
             .collect(ImmutableSet.toImmutableSet());
 
-    // If there are more updates than there are adds/changes and deletes, throw
-    Set<Update> unknownUpdates = Sets.difference(updates, Sets.union(addsAndChanges, deletes));
+    // When the enumerator has an initial question, the form submits the initial question's field
+    // values (nested paths under each entity slot, e.g.
+    // household_members[0].member_name.first_name) rather than the legacy entity-name text input.
+    // These are only present when the enumerator improvements flow is active, so a legacy
+    // enumerator yields an empty set and the legacy entity-name handling below runs unchanged.
+    ImmutableSet<Update> initialQuestionUpdates = ImmutableSet.of();
+    if (block.getInitialQuestion().isPresent()) {
+      initialQuestionUpdates =
+          updates.stream()
+              .filter(update -> isInitialQuestionUpdate(update.path(), enumeratorPath))
+              .collect(ImmutableSet.toImmutableSet());
+    }
+
+    // If there are updates that aren't adds/changes, deletes, or initial question updates, throw.
+    Set<Update> knownUpdates =
+        Sets.union(Sets.union(addsAndChanges, deletes), initialQuestionUpdates);
+    Set<Update> unknownUpdates = Sets.difference(updates, knownUpdates);
     if (!unknownUpdates.isEmpty()) {
       throw new PathNotInBlockException(block.getId(), unknownUpdates.iterator().next().path());
     }
@@ -1694,11 +1857,23 @@ public final class ApplicantService {
       applicantData.maybeDelete(enumeratorPath.withoutArrayReference());
     }
 
-    // Add and change entity names BEFORE deleting, because if deletes happened first, then changed
-    // entity names may not match the intended entities.
-    for (Update update : addsAndChanges) {
-      applicantData.putString(update.path().join(Scalar.ENTITY_NAME), update.value());
-      writeMetadataForPath(update.path(), applicantData, updateMetadata);
+    // Add and change entities BEFORE deleting, because if deletes happened first, then changed
+    // entity names may not match the intended entities. When the enumerator has an initial
+    // question, the entity names are derived from the initial question answers rather than a
+    // free-text entity-name input.
+    if (!initialQuestionUpdates.isEmpty()) {
+      stageInitialQuestionUpdates(
+          applicantData,
+          block,
+          updateMetadata,
+          initialQuestionUpdates,
+          enumeratorPath,
+          failedUpdatesBuilder);
+    } else {
+      for (Update update : addsAndChanges) {
+        applicantData.putString(update.path().join(Scalar.ENTITY_NAME), update.value());
+        writeMetadataForPath(update.path(), applicantData, updateMetadata);
+      }
     }
 
     ImmutableList<Integer> deleteIndices =
@@ -1713,7 +1888,124 @@ public final class ApplicantService {
     if (applicantData.maybeClearRepeatedEntities(enumeratorPath)) {
       writeMetadataForPath(enumeratorPath.withoutArrayReference(), applicantData, updateMetadata);
     }
-    return ImmutableMap.of();
+    return failedUpdatesBuilder.build();
+  }
+
+  /**
+   * Returns true if the update path is an initial question field nested under an entity slot of the
+   * enumerator — i.e., it starts with the enumerator path but has additional path segments beyond
+   * the entity index (e.g. {@code household_members[0].member_name.first_name}).
+   */
+  private boolean isInitialQuestionUpdate(Path updatePath, Path enumeratorPath) {
+    return updatePath.startsWith(enumeratorPath)
+        && updatePath.segments().size() > enumeratorPath.segments().size();
+  }
+
+  /**
+   * Writes the initial question's field values to {@link ApplicantData} per entity using each
+   * scalar's typed setter (so dates, currency, phone and numbers round-trip through the typed
+   * readers), then derives each entity's {@link Scalar#ENTITY_NAME} from the initial question's
+   * answer string. So a name initial question answered "Sarah" "Brown" names the listed entity
+   * "Sarah Brown", and a date initial question names it by the formatted date. Values that fail to
+   * parse for their scalar type are recorded in {@code failedUpdatesBuilder}.
+   */
+  private void stageInitialQuestionUpdates(
+      ApplicantData applicantData,
+      Block block,
+      UpdateMetadata updateMetadata,
+      ImmutableSet<Update> initialQuestionUpdates,
+      Path enumeratorPath,
+      ImmutableMap.Builder<Path, String> failedUpdatesBuilder)
+      throws UnsupportedScalarTypeException {
+    QuestionDefinition initialQuestionDef =
+        block.getInitialQuestion().get().getQuestionDefinition();
+
+    // A field's scalar type is the same for every entity, so resolve the field-name -> type map
+    // once. The initial question is excluded from Block#getScalarType, so build it from the
+    // question definition's scalars (keyed by each scalar's path segment).
+    ImmutableMap<String, ScalarType> scalarTypesByFieldName;
+    try {
+      scalarTypesByFieldName =
+          Scalar.getScalars(initialQuestionDef.getQuestionType()).stream()
+              .collect(
+                  ImmutableMap.toImmutableMap(
+                      scalar -> scalar.name().toLowerCase(Locale.ROOT), Scalar::toScalarType));
+    } catch (InvalidQuestionTypeException | UnsupportedQuestionTypeException e) {
+      throw new RuntimeException(
+          "Unsupported initial question type: " + initialQuestionDef.getQuestionType(), e);
+    }
+
+    // Write each field value using the setter for its scalar type.
+    for (Update update : initialQuestionUpdates) {
+      if (isEntityRowMarker(update.path(), enumeratorPath)) {
+        // The row's marker only says the entity exists, so it's counted in entityIndices below
+        // but not stored. The entity name is derived from the answer.
+        continue;
+      }
+      ScalarType type = scalarTypesByFieldName.get(update.path().keyName());
+      if (type == null) {
+        // The update was classified as an initial-question field, so its final segment should match
+        // one of the question's scalars; record anything unexpected as a failed update.
+        failedUpdatesBuilder.put(update.path(), update.value());
+        continue;
+      }
+      writeTypedScalarUpdate(
+          applicantData, type, update.path(), update.value(), failedUpdatesBuilder);
+    }
+
+    // Derive entity_name for each entity that had updates. getAnswerString reads the just-written
+    // typed values and formats them for every question type (a name as "Sarah Brown", a date as
+    // "01/15/2020"), keeping the listed entity name consistent with how the answer renders
+    // elsewhere.
+    ImmutableSet<Integer> entityIndices =
+        initialQuestionUpdates.stream()
+            .map(update -> getEntityIndexFromPath(update.path(), enumeratorPath.segments().size()))
+            .collect(ImmutableSet.toImmutableSet());
+    for (int entityIndex : entityIndices) {
+      Path entitySlot = enumeratorPath.atIndex(entityIndex);
+      // Read back from the live applicantData we just wrote to; the block's own data is a locked
+      // snapshot from before staging and would not reflect these writes.
+      String entityName =
+          block
+              .createContextualizedInitialQuestion(entityIndex, applicantData)
+              .filter(ApplicantQuestion::isAnswered)
+              .map(question -> question.getQuestion().getAnswerString())
+              .orElse("");
+      applicantData.putString(entitySlot.join(Scalar.ENTITY_NAME), entityName);
+      writeMetadataForPath(entitySlot, applicantData, updateMetadata);
+      writeMetadataForPath(
+          entitySlot.join(initialQuestionDef.getQuestionPathSegment()),
+          applicantData,
+          updateMetadata);
+    }
+  }
+
+  /**
+   * Returns true if the update path is the blank row marker that each initial question row submits
+   * (e.g. {@code household_members[0].entity_row}). It makes the server create the entity even when
+   * the row's answer submits no value, such as an unselected radio button or an empty date. See
+   * {@link RepeatedEntity#ENTITY_ROW_MARKER}.
+   */
+  private boolean isEntityRowMarker(Path updatePath, Path enumeratorPath) {
+    int enumeratorDepth = enumeratorPath.segments().size();
+    return updatePath.segments().size() == enumeratorDepth + 1
+        && updatePath.equals(
+            enumeratorPath
+                .atIndex(getEntityIndexFromPath(updatePath, enumeratorDepth))
+                .join(RepeatedEntity.ENTITY_ROW_MARKER));
+  }
+
+  /**
+   * Extracts the entity index from an initial question update path (e.g. {@code
+   * applicant.household_members[0].member_name.first_name}) by walking up to the depth of the
+   * enumerator path and reading the array index at that level.
+   */
+  private int getEntityIndexFromPath(Path updatePath, int enumeratorDepth) {
+    Path current = updatePath;
+    while (current.segments().size() > enumeratorDepth) {
+      current = current.parentPath();
+    }
+    return current.arrayIndex();
   }
 
   /**
@@ -1728,12 +2020,12 @@ public final class ApplicantService {
                 update ->
                     update
                         .path()
-                        .withoutArrayReference()
+                        .safeWithoutArrayReference()
                         .equals(
                             block
                                 .getEnumeratorQuestion()
                                 .getContextualizedPath()
-                                .withoutArrayReference()))
+                                .safeWithoutArrayReference()))
             .collect(ImmutableSet.toImmutableSet());
 
     // Early return if it is empty.
@@ -1797,54 +2089,8 @@ public final class ApplicantService {
           block
               .getScalarType(currentPath)
               .orElseThrow(() -> new PathNotInBlockException(block.getId(), currentPath));
-      // An empty update means the applicant doesn't want to store anything. We already cleared the
-      // multi-select array above in preparation for updates, so do not remove the path.
-      if (!update.path().isArrayElement() && update.value().isBlank()) {
-        applicantData.maybeDelete(update.path());
-      } else {
-        switch (type) {
-          case PHONE_NUMBER -> {
-            try {
-              applicantData.putPhoneNumber(currentPath, update.value());
-            } catch (IllegalArgumentException e) {
-              failedUpdatesBuilder.put(currentPath, update.value());
-            }
-          }
-          case CURRENCY_CENTS -> {
-            try {
-              applicantData.putCurrencyDollars(currentPath, update.value());
-            } catch (IllegalArgumentException e) {
-              failedUpdatesBuilder.put(currentPath, update.value());
-            }
-          }
-          case DATE -> {
-            try {
-              applicantData.putDate(currentPath, update.value());
-            } catch (DateTimeException e) {
-              failedUpdatesBuilder.put(currentPath, update.value());
-            }
-          }
-          case LIST_OF_STRINGS, STRING -> applicantData.putString(currentPath, update.value());
-          case LONG -> {
-            try {
-              applicantData.putLong(currentPath, update.value());
-            } catch (NumberFormatException e) {
-              failedUpdatesBuilder.put(currentPath, update.value());
-            }
-          }
-          case DOUBLE -> {
-            try {
-              applicantData.putDouble(currentPath, update.value());
-            } catch (NumberFormatException e) {
-              failedUpdatesBuilder.put(currentPath, update.value());
-            }
-          }
-          case SERVICE_AREA -> {
-            // service areas get updated below
-          }
-          default -> throw new UnsupportedScalarTypeException(type);
-        }
-      }
+      writeTypedScalarUpdate(
+          applicantData, type, currentPath, update.value(), failedUpdatesBuilder);
     }
 
     serviceAreaUpdate.ifPresent(
@@ -1858,6 +2104,70 @@ public final class ApplicantService {
         .map(ApplicantQuestion::getContextualizedPath)
         .forEach(path -> writeMetadataForPath(path, applicantData, updateMetadata));
     return failedUpdatesBuilder.build();
+  }
+
+  /**
+   * Writes a single scalar value to {@link ApplicantData} using the setter for its {@link
+   * ScalarType} (phone stripped to digits, currency dollars converted to cents, date to epoch
+   * millis, numbers to long/double), falling back to a plain string write for string scalars. A
+   * blank non-array value deletes the path rather than writing it. A value that cannot be parsed
+   * for its type is recorded in {@code failedUpdatesBuilder} and not written.
+   */
+  private void writeTypedScalarUpdate(
+      ApplicantData applicantData,
+      ScalarType type,
+      Path path,
+      String value,
+      ImmutableMap.Builder<Path, String> failedUpdatesBuilder)
+      throws UnsupportedScalarTypeException {
+    // An empty update means the applicant doesn't want to store anything. Any multi-select array is
+    // cleared by the caller before this, so a blank value deletes the path rather than writing it.
+    if (!path.isArrayElement() && value.isBlank()) {
+      applicantData.maybeDelete(path);
+      return;
+    }
+    switch (type) {
+      case PHONE_NUMBER -> {
+        try {
+          applicantData.putPhoneNumber(path, value);
+        } catch (IllegalArgumentException e) {
+          failedUpdatesBuilder.put(path, value);
+        }
+      }
+      case CURRENCY_CENTS -> {
+        try {
+          applicantData.putCurrencyDollars(path, value);
+        } catch (IllegalArgumentException e) {
+          failedUpdatesBuilder.put(path, value);
+        }
+      }
+      case DATE -> {
+        try {
+          applicantData.putDate(path, value);
+        } catch (DateTimeException e) {
+          failedUpdatesBuilder.put(path, value);
+        }
+      }
+      case LIST_OF_STRINGS, STRING -> applicantData.putString(path, value);
+      case LONG -> {
+        try {
+          applicantData.putLong(path, value);
+        } catch (NumberFormatException e) {
+          failedUpdatesBuilder.put(path, value);
+        }
+      }
+      case DOUBLE -> {
+        try {
+          applicantData.putDouble(path, value);
+        } catch (NumberFormatException e) {
+          failedUpdatesBuilder.put(path, value);
+        }
+      }
+      case SERVICE_AREA -> {
+        // Service areas are written separately by the caller, not via a typed scalar write.
+      }
+      default -> throw new UnsupportedScalarTypeException(type);
+    }
   }
 
   private void writeMetadataForPath(Path path, ApplicantData data, UpdateMetadata updateMetadata) {
@@ -1970,7 +2280,10 @@ public final class ApplicantService {
       String blockId,
       Optional<String> selectedAddress,
       ImmutableList<AddressSuggestion> addressSuggestions) {
-    return getReadOnlyApplicantProgramService(applicantId, programId)
+    // The enumerator improvements flag only changes block completion and validation checks. This
+    // only looks up the block's address question, so the value doesn't matter.
+    return getReadOnlyApplicantProgramService(
+            applicantId, programId, /* enumeratorImprovementsEnabled= */ false)
         .thenComposeAsync(
             roApplicantProgramService -> {
               Optional<Block> blockMaybe = roApplicantProgramService.getActiveBlock(blockId);
@@ -2144,11 +2457,8 @@ public final class ApplicantService {
     // Get a writeable map so the existing paths can be replaced
     Map<String, String> newFormData = new java.util.HashMap<>(formData);
 
-    for (ApplicantQuestion applicantQuestion : blockMaybe.get().getVisibleQuestions()) {
-      if (applicantQuestion.getType() != QuestionType.PHONE) {
-        continue;
-      }
-
+    for (ApplicantQuestion applicantQuestion :
+        questionsToCleanForType(blockMaybe.get(), formData, QuestionType.PHONE)) {
       PhoneQuestion phoneQuestion = applicantQuestion.createPhoneQuestion();
 
       Optional<String> phoneNumber =
@@ -2183,11 +2493,8 @@ public final class ApplicantService {
     // Get a writeable map so the existing paths can be replaced
     Map<String, String> newFormData = new java.util.HashMap<>(formData);
 
-    for (ApplicantQuestion applicantQuestion : blockMaybe.get().getVisibleQuestions()) {
-      if (applicantQuestion.getType() != QuestionType.DATE) {
-        continue;
-      }
-
+    for (ApplicantQuestion applicantQuestion :
+        questionsToCleanForType(blockMaybe.get(), formData, QuestionType.DATE)) {
       DateQuestion dateQuestion = applicantQuestion.createDateQuestion();
 
       String singleDateValue = formData.get(dateQuestion.getDatePath().toString());
@@ -2221,6 +2528,46 @@ public final class ApplicantService {
     }
 
     return CompletableFuture.completedFuture(ImmutableMap.copyOf(newFormData));
+  }
+
+  /**
+   * Returns the questions in the block whose raw form data should be cleaned up before staging: the
+   * visible questions of the given type, plus — when the block is an enumerator whose initial
+   * question is of that type — the initial question contextualized to each entity present in the
+   * form data. The initial question is excluded from {@link Block#getVisibleQuestions()}, so it
+   * must be added here, or memorable-date and phone form data would never be consolidated for it.
+   */
+  private ImmutableList<ApplicantQuestion> questionsToCleanForType(
+      Block block, ImmutableMap<String, String> formData, QuestionType type) {
+    ImmutableList.Builder<ApplicantQuestion> builder = ImmutableList.builder();
+    block.getVisibleQuestions().stream()
+        .filter(question -> question.getType() == type)
+        .forEach(builder::add);
+    if (block.getInitialQuestion().map(question -> question.getType() == type).orElse(false)) {
+      builder.addAll(initialQuestionsInFormData(block, formData));
+    }
+    return builder.build();
+  }
+
+  /**
+   * Returns the enumerator's initial question contextualized to each entity index present in the
+   * submitted form data. New entities aren't saved yet, so the indices are read from the form keys
+   * rather than {@link Block#getContextualizedInitialQuestions()} (which reflects saved entities).
+   */
+  private ImmutableList<ApplicantQuestion> initialQuestionsInFormData(
+      Block block, ImmutableMap<String, String> formData) {
+    if (block.getInitialQuestion().isEmpty() || !block.isEnumerator()) {
+      return ImmutableList.of();
+    }
+    Path enumeratorPath = block.getEnumeratorQuestion().getContextualizedPath();
+    return formData.keySet().stream()
+        .map(Path::create)
+        .filter(path -> isInitialQuestionUpdate(path, enumeratorPath))
+        .map(path -> getEntityIndexFromPath(path, enumeratorPath.segments().size()))
+        .distinct()
+        .map(block::createContextualizedInitialQuestion)
+        .flatMap(Optional::stream)
+        .collect(ImmutableList.toImmutableList());
   }
 
   /**

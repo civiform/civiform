@@ -1,0 +1,149 @@
+%NAME clientInfoForm - note, fields, CSRF token and buttons; no suffix select
+%TEMPLATE_MODE HTML
+%CONTEXT
+form = @views.trustedintermediary.TrustedIntermediaryClientInfoForm@builder() \
+    .formId("edit-ti") \
+    .actionUrl("/admin/tiDash/editClient/7") \
+    .showNameSuffix(false) \
+    .firstName(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("Ada", @com.google.common.collect.ImmutableList@of())) \
+    .middleName(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("", @com.google.common.collect.ImmutableList@of())) \
+    .lastName(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("Lovelace", @com.google.common.collect.ImmutableList@of())) \
+    .nameSuffix(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("", @com.google.common.collect.ImmutableList@of())) \
+    .phoneNumber(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("2065550123", @com.google.common.collect.ImmutableList@of())) \
+    .emailAddress(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("ada@example.com", @com.google.common.collect.ImmutableList@of())) \
+    .dateOfBirth(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("1815-12-10", @com.google.common.collect.ImmutableList@of())) \
+    .tiNote(new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("Note", @com.google.common.collect.ImmutableList@of())) \
+    .suffixOptions(@com.google.common.collect.ImmutableList@of()) \
+    .build()
+%MESSAGES
+content.requiredFieldsNote=Note: Fields marked with a {0} are required.
+content.optional=(optional)
+content.emailTooltip=Add an email address.
+label.firstName=First name
+label.middleName=Middle name
+label.lastName=Last name
+label.phoneNum=Phone number
+label.email=Email
+label.dob=Date of birth
+label.notes=Notes
+button.save=Save
+button.cancel=Cancel
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: clientInfoForm(${form}, 'https://civiform.example.com/admin/tiDash?page=1', 'csrf-token')}"></div>
+%INPUT[admin/shared/LegacySvgFragments]
+<svg th:fragment="iconInfo(classes)" th:text="|iconInfo(${classes})|"></svg>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div>
+  <p class="margin-y-2 text-base-dark">Note: Fields marked with a <span class="usa-hint--required">*</span> are required.</p>
+  <div>
+    <form
+      id="edit-ti"
+      method="POST"
+      action="/admin/tiDash/editClient/7"
+      class="maxw-mobile-lg"
+    >
+      <div class="usa-form-group">
+        <div class="display-flex flex-align-center">
+          <label id="first-name-input-label" for="first-name-input" class="usa-label margin-top-0"
+            >First name<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
+          >
+        </div>
+        <div class="display-flex flex-column">
+          <input type="text" value="Ada" maxlength="10000" aria-required="true" id="first-name-input" name="firstName" class="usa-input" />
+          <div id="first-name-input-errors" class="usa-error-message display-none">
+          </div>
+        </div>
+      </div>
+      <div class="usa-form-group">
+        <div class="display-flex flex-align-center">
+          <label id="middle-name-input-label" for="middle-name-input" class="usa-label margin-top-0"
+            >Middle name (optional)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+          >
+        </div>
+        <div class="display-flex flex-column">
+          <input type="text" value="" maxlength="10000" id="middle-name-input" name="middleName" class="usa-input" />
+          <div id="middle-name-input-errors" class="usa-error-message display-none">
+          </div>
+        </div>
+      </div>
+      <div class="usa-form-group">
+        <div class="display-flex flex-align-center">
+          <label id="last-name-input-label" for="last-name-input" class="usa-label margin-top-0"
+            >Last name<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
+          >
+        </div>
+        <div class="display-flex flex-column">
+          <input type="text" value="Lovelace" maxlength="10000" aria-required="true" id="last-name-input" name="lastName" class="usa-input" />
+          <div id="last-name-input-errors" class="usa-error-message display-none">
+          </div>
+        </div>
+      </div>
+      <div class="usa-form-group">
+        <div class="display-flex flex-align-center">
+          <label id="phone-number-input-label" for="phone-number-input" class="usa-label margin-top-0"
+            >Phone number (optional)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+          >
+        </div>
+        <div class="display-flex flex-column">
+          <input type="text" inputmode="tel" value="2065550123" maxlength="10000" id="phone-number-input" name="phoneNumber" placeholder="(xxx) xxx-xxxx" class="usa-input" />
+          <div id="phone-number-input-errors" class="usa-error-message display-none">
+          </div>
+        </div>
+      </div>
+      <div class="usa-form-group">
+        <div class="display-flex flex-align-center">
+          <label id="email-input-label" for="email-input" class="usa-label margin-top-0"
+            >Email (optional)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+          >
+          <button
+            type="button"
+            class="usa-button usa-button--unstyled usa-tooltip margin-left-05 width-auto text-ink"
+            data-position="right"
+            aria-labelledby="email-input-label"
+            title="Add an email address."
+          >
+            <svg>iconInfo(usa-icon)</svg>
+          </button>
+        </div>
+        <div class="display-flex flex-column">
+          <input type="email" value="ada@example.com" maxlength="10000" id="email-input" name="emailAddress" class="usa-input" />
+          <div id="email-input-errors" class="usa-error-message display-none">
+          </div>
+        </div>
+      </div>
+      <div class="usa-form-group">
+        <div class="display-flex flex-align-center">
+          <label id="date-of-birth-input-label" for="date-of-birth-input" class="usa-label margin-top-0"
+            >Date of birth<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
+          >
+        </div>
+        <div class="display-flex flex-column">
+          <input type="date" value="1815-12-10" maxlength="10000" aria-required="true" id="date-of-birth-input" name="dob" class="usa-input" />
+          <div id="date-of-birth-input-errors" class="usa-error-message display-none">
+          </div>
+        </div>
+      </div>
+      <div class="usa-form-group">
+        <label for="ti-note-input" class="usa-label"
+          >Notes (optional)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+        >
+        <div class="display-flex flex-column">
+          <textarea maxlength="10000" id="ti-note-input" name="tiNote" class="usa-textarea">Note</textarea>
+          <div id="ti-note-input-errors" class="usa-error-message display-none">
+          </div>
+        </div>
+      </div>
+      <input hidden value="csrf-token" name="csrfToken" />
+      <div class="margin-top-3">
+        <button type="submit" class="usa-button">Save</button>
+        <button
+          type="button"
+          class="usa-button usa-button--outline"
+          data-redirect-to="https://civiform.example.com/admin/tiDash?page=1"
+        >Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

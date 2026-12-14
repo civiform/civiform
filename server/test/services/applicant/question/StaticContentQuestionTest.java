@@ -17,7 +17,7 @@ import services.question.types.QuestionDefinitionConfig;
 import services.question.types.StaticContentQuestionDefinition;
 
 @RunWith(JUnitParamsRunner.class)
-public class StaticContentQuestionTest extends ResetPostgres {
+public final class StaticContentQuestionTest extends ResetPostgres {
 
   private static final StaticContentQuestionDefinition questionDefinition =
       new StaticContentQuestionDefinition(

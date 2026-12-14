@@ -19,7 +19,7 @@ import services.LocalizedStrings;
 import services.program.LocalizationUpdate;
 import support.ProgramBuilder;
 
-public class StatusServiceTest extends ResetPostgres {
+public final class StatusServiceTest extends ResetPostgres {
   private ApplicationStatusesRepository applicationStatusesRepo;
   private StatusService service;
 

@@ -1,0 +1,36 @@
+<!--/*
+  Labeled email input field, USWDS markup for migrated admin pages.
+
+  Mirrors TextField.html, but emits the <input type="email"> that
+  FieldWithLabel.email().getInputTag() produced.
+
+  Parameters:
+    wrapperClasses - extra classes appended to the usa-form-group wrapper;
+                     pass '' for none.
+
+  Field ids: callers pass a fixed id, or generate a random 8-character
+  alphabetic id so labels stay associated with inputs.
+*/-->
+<div
+  th:fragment="emailField(id, name, label, value, required, wrapperClasses)"
+  class="usa-form-group"
+  th:classappend="${wrapperClasses}"
+>
+  <label th:for="${id}" class="usa-label maxw-none"
+    >[[${label}]]<span
+      th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(${required})}"
+    ></span
+  ></label>
+  <div class="display-flex flex-column">
+    <input
+      type="email"
+      th:value="${value}"
+      maxlength="10000"
+      th:attr="aria-required=${required} ? 'true'"
+      th:id="${id}"
+      th:name="${name}"
+      class="usa-input maxw-full"
+    />
+    <div th:id="|${id}-errors|" class="usa-error-message display-none"></div>
+  </div>
+</div>

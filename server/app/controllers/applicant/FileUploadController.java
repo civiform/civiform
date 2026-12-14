@@ -4,6 +4,9 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import static java.util.concurrent.CompletableFuture.completedFuture;
 import static java.util.concurrent.CompletableFuture.failedFuture;
 
+import actions.ApplicantAccessAction;
+import actions.FileUploadImprovementsEnabledAction;
+import actions.ProgramAccessAction;
 import auth.Authorizers;
 import auth.ProfileUtils;
 import com.google.common.collect.ImmutableList;
@@ -26,6 +29,7 @@ import play.mvc.BodyParser;
 import play.mvc.Http;
 import play.mvc.Http.Request;
 import play.mvc.Result;
+import play.mvc.With;
 import repository.StoredFileRepository;
 import repository.VersionRepository;
 import services.applicant.ApplicantService;
@@ -78,14 +82,14 @@ public final class FileUploadController extends CiviFormController {
     this.fileUploadQuestionPartialView = checkNotNull(fileUploadQuestionPartialView);
   }
 
+  // The route defers body parsing (see conf/routes), so these checks run before the body parser
+  // writes the file to cloud storage. @Secure must stay first: the actions after it need the
+  // signed in user.
   @Secure(authorizers = DefaultAuthorizers.IS_AUTHENTICATED)
+  @With({FileUploadImprovementsEnabledAction.class, ProgramAccessAction.class})
   @BodyParser.Of(ApplicantStreamingMultipartBodyParser.class)
   public CompletionStage<Result> hxSelectFileForUpload(
       Request request, long programId, String blockId) {
-    if (!settingsManifest.getFileUploadQuestionImprovementsEnabled(request)) {
-      return CompletableFuture.completedFuture(notFound());
-    }
-
     Optional<Long> optionalApplicantId = getApplicantId(request);
     if (optionalApplicantId.isEmpty()) {
       return CompletableFuture.completedFuture(badRequest());
@@ -95,13 +99,14 @@ public final class FileUploadController extends CiviFormController {
   }
 
   @Secure(authorizers = Authorizers.Labels.TI_OR_CIVIFORM_ADMIN)
+  @With({
+    FileUploadImprovementsEnabledAction.class,
+    ApplicantAccessAction.class,
+    ProgramAccessAction.class
+  })
   @BodyParser.Of(ApplicantStreamingMultipartBodyParser.class)
   public CompletionStage<Result> hxSelectFileForUploadWithApplicantId(
       Request request, long applicantId, long programId, String blockId) {
-    if (!settingsManifest.getFileUploadQuestionImprovementsEnabled(request)) {
-      return CompletableFuture.completedFuture(notFound());
-    }
-
     return hxSelectFileForUploadInternal(request, applicantId, programId, blockId);
   }
 
@@ -134,10 +139,9 @@ public final class FileUploadController extends CiviFormController {
     String originalFileName = filePart.getFilename();
     String fileKey = filePart.getRef();
 
-    return checkApplicantAuthorization(request, applicantId)
-        .thenComposeAsync(
-            v -> applicantService.getReadOnlyApplicantProgramService(applicantId, programId),
-            classLoaderExecutionContext.current())
+    return applicantService
+        .getReadOnlyApplicantProgramService(
+            applicantId, programId, settingsManifest.getEnumeratorImprovementsEnabled(request))
         .thenComposeAsync(
             roApplicantProgramService -> {
               Optional<Block> block = roApplicantProgramService.getActiveBlock(blockId);
@@ -183,7 +187,8 @@ public final class FileUploadController extends CiviFormController {
                               formData,
                               settingsManifest.getEsriAddressServiceAreaValidationEnabled(request),
                               /* forceUpdate= */ true,
-                              settingsManifest.getApiBridgeEnabled(request)));
+                              settingsManifest.getApiBridgeEnabled(request),
+                              settingsManifest.getEnumeratorImprovementsEnabled(request)));
             },
             classLoaderExecutionContext.current())
         .thenComposeAsync(
@@ -205,6 +210,7 @@ public final class FileUploadController extends CiviFormController {
    * list and related UI (validation errors, number of allowed uploads left).
    */
   @Secure(authorizers = DefaultAuthorizers.IS_AUTHENTICATED)
+  @With(ProgramAccessAction.class)
   public CompletionStage<Result> hxRemoveFile(Request request, long programId, String blockId) {
     if (!settingsManifest.getFileUploadQuestionImprovementsEnabled(request)) {
       return CompletableFuture.completedFuture(notFound());
@@ -219,6 +225,7 @@ public final class FileUploadController extends CiviFormController {
   }
 
   @Secure(authorizers = Authorizers.Labels.TI_OR_CIVIFORM_ADMIN)
+  @With(ProgramAccessAction.class)
   public CompletionStage<Result> hxRemoveFileWithApplicantId(
       Request request, long applicantId, long programId, String blockId) {
     if (!settingsManifest.getFileUploadQuestionImprovementsEnabled(request)) {
@@ -249,7 +256,11 @@ public final class FileUploadController extends CiviFormController {
 
     return checkApplicantAuthorization(request, applicantId)
         .thenComposeAsync(
-            v -> applicantService.getReadOnlyApplicantProgramService(applicantId, programId),
+            v ->
+                applicantService.getReadOnlyApplicantProgramService(
+                    applicantId,
+                    programId,
+                    settingsManifest.getEnumeratorImprovementsEnabled(request)),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
             roApplicantProgramService -> {
@@ -272,7 +283,8 @@ public final class FileUploadController extends CiviFormController {
                   formData,
                   settingsManifest.getEsriAddressServiceAreaValidationEnabled(request),
                   /* forceUpdate= */ true,
-                  settingsManifest.getApiBridgeEnabled(request));
+                  settingsManifest.getApiBridgeEnabled(request),
+                  settingsManifest.getEnumeratorImprovementsEnabled(request));
             },
             classLoaderExecutionContext.current())
         .thenComposeAsync(

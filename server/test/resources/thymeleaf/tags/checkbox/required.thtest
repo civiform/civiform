@@ -1,0 +1,30 @@
+%NAME cf:checkbox - required via Thymeleaf expression
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'agreement'
+name = 'agreement'
+label = 'Agreement'
+required = 'true'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:checkbox
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:required="${required}">
+  <item id="agree" value="agree" label="I agree"/>
+</cf:checkbox>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Agreement</legend
+    ><span id="error-message-agreement" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="checkbox-group"
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="agree" name="agreement" value="agree" required="required"
+        /><label class="usa-checkbox__label" for="agree">I agree</label
+      ></div
+    ></div
+  ></fieldset
+></div>

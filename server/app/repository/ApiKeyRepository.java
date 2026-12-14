@@ -148,6 +148,16 @@ public final class ApiKeyRepository {
         dbExecutionContext);
   }
 
+  /** Find an ApiKey record by database primary ID synchronously. */
+  public Optional<ApiKeyModel> lookupApiKeySync(long id) {
+    return database
+        .find(ApiKeyModel.class)
+        .setId(id)
+        .setLabel("ApiKeyModel.findById")
+        .setProfileLocation(queryProfileLocationBuilder.create("lookupApiKey"))
+        .findOneOrEmpty();
+  }
+
   /** Find an ApiKey record by the key's string ID asynchronously. */
   public CompletionStage<Optional<ApiKeyModel>> lookupApiKey(String keyId) {
     return supplyAsync(
@@ -160,5 +170,16 @@ public final class ApiKeyRepository {
                 .setProfileLocation(queryProfileLocationBuilder.create("lookupApiKey"))
                 .findOneOrEmpty(),
         dbExecutionContext);
+  }
+
+  /** Find an ApiKey record by the key's string ID synchronously. */
+  public Optional<ApiKeyModel> lookupApiKeySync(String keyId) {
+    return database
+        .find(ApiKeyModel.class)
+        .where()
+        .eq("key_id", keyId)
+        .setLabel("ApiKeyModel.findById")
+        .setProfileLocation(queryProfileLocationBuilder.create("lookupApiKey"))
+        .findOneOrEmpty();
   }
 }

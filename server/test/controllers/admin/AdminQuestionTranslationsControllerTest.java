@@ -11,6 +11,7 @@ import static support.FakeRequestBuilder.fakeRequestBuilder;
 import com.google.common.collect.ImmutableMap;
 import controllers.BadRequestException;
 import controllers.FlashKey;
+import controllers.WithMockedProfiles;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
@@ -21,7 +22,6 @@ import org.junit.Test;
 import play.mvc.Http;
 import play.mvc.Result;
 import repository.QuestionRepository;
-import repository.ResetPostgres;
 import repository.VersionRepository;
 import services.LocalizedStrings;
 import services.TranslationNotFoundException;
@@ -30,7 +30,7 @@ import services.question.types.NameQuestionDefinition;
 import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
-public class AdminQuestionTranslationsControllerTest extends ResetPostgres {
+public final class AdminQuestionTranslationsControllerTest extends WithMockedProfiles {
 
   private static final Locale ES_LOCALE = Locale.forLanguageTag("es-US");
 
@@ -46,6 +46,9 @@ public class AdminQuestionTranslationsControllerTest extends ResetPostgres {
 
   @Before
   public void setup() {
+    resetDatabase();
+    createGlobalAdminWithMockedProfile();
+
     questionRepository = instanceOf(QuestionRepository.class);
     controller = instanceOf(AdminQuestionTranslationsController.class);
     // Create a new draft version.
@@ -116,12 +119,7 @@ public class AdminQuestionTranslationsControllerTest extends ResetPostgres {
     assertThat(result.status()).isEqualTo(OK);
 
     QuestionDefinition updatedQuestion =
-        questionRepository
-            .lookupQuestion(question.id)
-            .toCompletableFuture()
-            .join()
-            .get()
-            .getQuestionDefinition();
+        questionRepository.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(updatedQuestion.getQuestionText().get(ES_LOCALE))
         .isEqualTo("updated spanish question text");
     assertThat(updatedQuestion.getQuestionHelpText().get(ES_LOCALE))
@@ -150,16 +148,98 @@ public class AdminQuestionTranslationsControllerTest extends ResetPostgres {
     assertThat(result.status()).isEqualTo(OK);
 
     QuestionDefinition updatedQuestion =
-        questionRepository
-            .lookupQuestion(question.id)
-            .toCompletableFuture()
-            .join()
-            .get()
-            .getQuestionDefinition();
+        questionRepository.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(updatedQuestion.getQuestionText().get(ES_LOCALE))
         .isEqualTo("updated spanish question text");
     assertThat(updatedQuestion.getQuestionHelpText().get(ES_LOCALE))
         .isEqualTo("updated spanish question help text");
+  }
+
+  @Test
+  public void update_questionWithImage_updatesImageDescription()
+      throws TranslationNotFoundException, UnsupportedQuestionTypeException {
+    QuestionDefinition definition =
+        new NameQuestionDefinition(
+            QuestionDefinitionConfig.builder()
+                .setName("question with image")
+                .setDescription("description")
+                .setQuestionText(LocalizedStrings.withDefaultValue(ENGLISH_QUESTION_TEXT))
+                .setQuestionHelpText(LocalizedStrings.withDefaultValue(ENGLISH_QUESTION_HELP_TEXT))
+                .setImageFileKey("test-file-key")
+                .setLocalizedImageDescription(LocalizedStrings.withDefaultValue("default alt text"))
+                .build());
+    QuestionModel question = new QuestionModel(definition);
+    question.addVersion(draftVersion);
+    question.save();
+
+    Http.RequestBuilder requestBuilder =
+        fakeRequestBuilder()
+            .bodyForm(
+                ImmutableMap.of(
+                    "questionText",
+                    "updated spanish text",
+                    "questionHelpText",
+                    "updated spanish help text",
+                    "imageDescription",
+                    "updated spanish alt text",
+                    "concurrencyToken",
+                    question.getConcurrencyToken().toString()));
+
+    Result result =
+        controller.update(
+            requestBuilder.build(), question.getQuestionDefinition().getName(), "es-US");
+
+    assertThat(result.status()).isEqualTo(OK);
+
+    QuestionDefinition updatedQuestion =
+        questionRepository.lookupQuestion(question.id).get().getQuestionDefinition();
+    assertThat(updatedQuestion.getLocalizedImageDescription().get().get(ES_LOCALE))
+        .isEqualTo("updated spanish alt text");
+  }
+
+  @Test
+  public void update_questionWithImage_withoutImageDescription_preservesExistingImageDescription()
+      throws TranslationNotFoundException, UnsupportedQuestionTypeException {
+    QuestionDefinition definition =
+        new NameQuestionDefinition(
+            QuestionDefinitionConfig.builder()
+                .setName("question with image")
+                .setDescription("description")
+                .setQuestionText(LocalizedStrings.withDefaultValue(ENGLISH_QUESTION_TEXT))
+                .setQuestionHelpText(LocalizedStrings.withDefaultValue(ENGLISH_QUESTION_HELP_TEXT))
+                .setImageFileKey("test-file-key")
+                .setLocalizedImageDescription(
+                    LocalizedStrings.of(
+                        LocalizedStrings.DEFAULT_LOCALE,
+                        "default alt text",
+                        ES_LOCALE,
+                        "existing spanish alt text"))
+                .build());
+    QuestionModel question = new QuestionModel(definition);
+    question.addVersion(draftVersion);
+    question.save();
+
+    Http.RequestBuilder requestBuilder =
+        fakeRequestBuilder()
+            .bodyForm(
+                ImmutableMap.of(
+                    "questionText",
+                    "updated spanish text",
+                    "questionHelpText",
+                    "updated spanish help text",
+                    "concurrencyToken",
+                    question.getConcurrencyToken().toString()));
+
+    Result result =
+        controller.update(
+            requestBuilder.build(), question.getQuestionDefinition().getName(), "es-US");
+
+    assertThat(result.status()).isEqualTo(OK);
+
+    QuestionDefinition updatedQuestion =
+        questionRepository.lookupQuestion(question.id).get().getQuestionDefinition();
+    assertThat(updatedQuestion.getLocalizedImageDescription().get().get(ES_LOCALE))
+        .isEqualTo("existing spanish alt text");
   }
 
   @Test
@@ -244,6 +324,56 @@ public class AdminQuestionTranslationsControllerTest extends ResetPostgres {
   }
 
   @Test
+  public void update_repeatedQuestionWithoutThis_enumeratorImprovementsEnabled_savesTranslation()
+      throws TranslationNotFoundException {
+    QuestionModel question = createDraftRepeatedQuestionWithoutThis();
+    Http.RequestBuilder requestBuilder =
+        fakeRequestBuilder()
+            .addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "true")
+            .bodyForm(
+                ImmutableMap.of(
+                    "questionText",
+                    SPANISH_QUESTION_TEXT,
+                    "questionHelpText",
+                    SPANISH_QUESTION_HELP_TEXT,
+                    "concurrencyToken",
+                    question.getConcurrencyToken().toString()));
+
+    Result result =
+        controller.update(
+            requestBuilder.build(), question.getQuestionDefinition().getName(), "es-US");
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).doesNotContain("Repeated questions must reference");
+    QuestionDefinition updatedQuestion =
+        questionRepository.lookupQuestion(question.id).get().getQuestionDefinition();
+    assertThat(updatedQuestion.getQuestionText().get(ES_LOCALE)).isEqualTo(SPANISH_QUESTION_TEXT);
+  }
+
+  @Test
+  public void update_repeatedQuestionWithoutThis_enumeratorImprovementsDisabled_rendersError() {
+    QuestionModel question = createDraftRepeatedQuestionWithoutThis();
+    Http.RequestBuilder requestBuilder =
+        fakeRequestBuilder()
+            .addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "false")
+            .bodyForm(
+                ImmutableMap.of(
+                    "questionText",
+                    SPANISH_QUESTION_TEXT,
+                    "questionHelpText",
+                    SPANISH_QUESTION_HELP_TEXT,
+                    "concurrencyToken",
+                    question.getConcurrencyToken().toString()));
+
+    Result result =
+        controller.update(
+            requestBuilder.build(), question.getQuestionDefinition().getName(), "es-US");
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).contains("Repeated questions must reference");
+  }
+
+  @Test
   public void add_translation_activeQuestion() {
     QuestionModel question = createActiveQuestionEnglishOnly();
 
@@ -288,6 +418,23 @@ public class AdminQuestionTranslationsControllerTest extends ResetPostgres {
                 .build());
     QuestionModel question = new QuestionModel(definition);
     // Only draft questions are editable.
+    question.addVersion(draftVersion);
+    question.save();
+    return question;
+  }
+
+  /** A repeated question whose text has no "$this", which the new enumerator flow allows. */
+  private QuestionModel createDraftRepeatedQuestionWithoutThis() {
+    QuestionDefinition definition =
+        new NameQuestionDefinition(
+            QuestionDefinitionConfig.builder()
+                .setName("household member name")
+                .setDescription("name of household member")
+                .setQuestionText(LocalizedStrings.withDefaultValue(ENGLISH_QUESTION_TEXT))
+                .setQuestionHelpText(LocalizedStrings.withDefaultValue(ENGLISH_QUESTION_HELP_TEXT))
+                .setEnumeratorId(testQuestionBank.enumeratorApplicantHouseholdMembers().id)
+                .build());
+    QuestionModel question = new QuestionModel(definition);
     question.addVersion(draftVersion);
     question.save();
     return question;

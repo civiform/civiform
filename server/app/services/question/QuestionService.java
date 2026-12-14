@@ -10,7 +10,7 @@ import com.google.common.collect.ImmutableSet;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 import helpers.UniqueAdminNameGenerator;
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -204,7 +204,7 @@ public final class QuestionService {
         updatedDefinition.validate(previousDefinition, enumeratorImprovementsEnabled);
 
     Optional<QuestionModel> maybeQuestion =
-        questionRepository.lookupQuestion(updatedDefinition.getId()).toCompletableFuture().join();
+        questionRepository.lookupQuestion(updatedDefinition.getId());
     if (maybeQuestion.isEmpty()) {
       throw new InvalidUpdateException(
           String.format("question with id %d does not exist", updatedDefinition.getId()));
@@ -228,15 +228,16 @@ public final class QuestionService {
   }
 
   /**
-   * Creates a copy of the given QuestionDefinition with a unique admin name and an (optional)
-   * enumerator ID.
+   * Creates a copy of the given QuestionDefinition attached to the given enumerator (list set)
+   * question.
+   *
+   * <p>The copy's admin name is "{original name} ({enumerator name})". If that name is already
+   * taken, a unique suffix is appended.
    */
   public ErrorAnd<QuestionDefinition, CiviFormError> createCopy(
-      QuestionDefinition questionDefinition, Optional<Long> enumeratorId)
+      QuestionDefinition questionDefinition, QuestionDefinition enumeratorQuestion)
       throws UnsupportedQuestionTypeException {
-    String newAdminName =
-        uniqueAdminNameGenerator.generate(
-            questionDefinition.getName(), /* newNamesSoFar= */ new ArrayList<>());
+    String newAdminName = generateCopyAdminName(questionDefinition, enumeratorQuestion);
 
     QuestionDefinition copy =
         new QuestionDefinitionBuilder(questionDefinition)
@@ -244,10 +245,20 @@ public final class QuestionService {
             .setName(newAdminName)
             .setUniversal(false)
             .setPrimaryApplicantInfoTags(ImmutableSet.of())
-            .setEnumeratorId(enumeratorId)
+            .setEnumeratorId(Optional.of(enumeratorQuestion.getId()))
             .build();
 
     return create(copy, /* enumeratorImprovementsEnabled= */ true);
+  }
+
+  private String generateCopyAdminName(
+      QuestionDefinition questionDefinition, QuestionDefinition enumeratorQuestion) {
+    String listSetName =
+        String.format("%s (%s)", questionDefinition.getName(), enumeratorQuestion.getName());
+    if (!uniqueAdminNameGenerator.nameHasConflict(listSetName, /* newNamesSoFar= */ List.of())) {
+      return listSetName;
+    }
+    return uniqueAdminNameGenerator.generate(listSetName, /* newNamesSoFar= */ List.of());
   }
 
   /** The persisted initial question and the enumerator question linked to it. */
@@ -276,7 +287,7 @@ public final class QuestionService {
       persistedInitialQuestion = questionRepository.getQuestionDefinition(persisted);
     } else {
       ErrorAnd<QuestionDefinition, CiviFormError> copyResult =
-          createCopy(originalInitialQuestion, Optional.of(enumeratorQuestion.getId()));
+          createCopy(originalInitialQuestion, enumeratorQuestion);
       if (copyResult.isError()) {
         throw new RuntimeException(
             String.format(
@@ -292,7 +303,8 @@ public final class QuestionService {
     ErrorAnd<QuestionDefinition, CiviFormError> updatedEnumeratorQuestion =
         update(
             /* previousDefinition= */ Optional.of(enumeratorQuestion),
-            /* updatedDefinition= */ enumeratorQuestionWithInitialId);
+            /* updatedDefinition= */ enumeratorQuestionWithInitialId,
+            /* enumeratorImprovementsEnabled= */ true);
     if (updatedEnumeratorQuestion.isError()) {
       throw new RuntimeException(
           String.format(
@@ -305,8 +317,7 @@ public final class QuestionService {
 
   /** If this question is archived but a new version has not been published yet, un-archive it. */
   public void restoreQuestion(Long id) throws InvalidUpdateException {
-    Optional<QuestionModel> question =
-        questionRepository.lookupQuestion(id).toCompletableFuture().join();
+    Optional<QuestionModel> question = questionRepository.lookupQuestion(id);
     if (question.isEmpty()) {
       throw new InvalidUpdateException("Did not find question.");
     }
@@ -326,8 +337,7 @@ public final class QuestionService {
 
   /** If this question is not used in any program, archive it. */
   public void archiveQuestion(Long id) throws InvalidUpdateException {
-    Optional<QuestionModel> question =
-        questionRepository.lookupQuestion(id).toCompletableFuture().join();
+    Optional<QuestionModel> question = questionRepository.lookupQuestion(id);
     if (question.isEmpty()) {
       throw new InvalidUpdateException("Did not find question.");
     }
@@ -361,8 +371,6 @@ public final class QuestionService {
     QuestionModel question =
         questionRepository
             .lookupQuestion(draftId)
-            .toCompletableFuture()
-            .join()
             .orElseThrow(() -> new InvalidUpdateException("Did not find question."));
 
     // Find the Active version.
@@ -415,7 +423,7 @@ public final class QuestionService {
   public void setExportState(QuestionDefinition questionDefinition, QuestionTag questionExportState)
       throws QuestionNotFoundException, InvalidUpdateException {
     Optional<QuestionModel> questionMaybe =
-        questionRepository.lookupQuestion(questionDefinition.getId()).toCompletableFuture().join();
+        questionRepository.lookupQuestion(questionDefinition.getId());
     if (questionMaybe.isEmpty()) {
       throw new QuestionNotFoundException(questionDefinition.getId());
     }
@@ -573,6 +581,18 @@ public final class QuestionService {
           && !questionDefinition.getQuestionHelpText().hasTranslationFor(locale)) {
         return false;
       }
+      if (questionDefinition.getImageFileKey().filter(k -> !k.isBlank()).isPresent()) {
+        if (questionDefinition.getLocalizedImageDescription().isEmpty()
+            || !questionDefinition.getLocalizedImageDescription().get().hasTranslationFor(locale)
+            || questionDefinition
+                .getLocalizedImageDescription()
+                .get()
+                .maybeGet(locale)
+                .filter(s -> !s.isBlank())
+                .isEmpty()) {
+          return false;
+        }
+      }
       if (questionDefinition.getQuestionType().isMultiOptionType()) {
         MultiOptionQuestionDefinition multiOptionQuestionDefinition =
             (MultiOptionQuestionDefinition) questionDefinition;
@@ -630,7 +650,7 @@ public final class QuestionService {
   public QuestionDefinition setImageFileKeyAndDescription(
       long questionId, Optional<String> maybeFileKey, Locale locale, String imageDescription)
       throws QuestionNotFoundException, UnsupportedQuestionTypeException {
-    QuestionDefinition questionDefinition = getQuestionDefinition(questionId);
+    QuestionDefinition questionDefinition = resolveLatestQuestionDefinition(questionId);
 
     QuestionDefinitionBuilder builder = new QuestionDefinitionBuilder(questionDefinition);
     if (maybeFileKey.isPresent()) {
@@ -657,7 +677,7 @@ public final class QuestionService {
   public QuestionDefinition deleteImageFromQuestion(long questionId)
       throws QuestionNotFoundException, UnsupportedQuestionTypeException {
 
-    QuestionDefinition questionDefinition = getQuestionDefinition(questionId);
+    QuestionDefinition questionDefinition = resolveLatestQuestionDefinition(questionId);
     QuestionDefinition updatedQuestionDefinition =
         new QuestionDefinitionBuilder(questionDefinition)
             .setImageFileKey(Optional.empty())
@@ -669,12 +689,32 @@ public final class QuestionService {
     return questionRepository.getQuestionDefinition(updatedQuestion);
   }
 
+  /**
+   * Resolves the latest QuestionDefinition for the given ID. When an active question is edited and
+   * modified via HTMX (e.g. uploading or deleting an image), a draft row is created. Future HTMX
+   * requests from the same un-reloaded page continue targeting the active question ID from the
+   * initial URL. Resolving to the draft definition first ensures that we use the latest draft's
+   * state and concurrency token.
+   */
+  private QuestionDefinition resolveLatestQuestionDefinition(long questionId)
+      throws QuestionNotFoundException {
+    QuestionDefinition questionDefinition = getQuestionDefinition(questionId);
+    return versionRepositoryProvider
+        .get()
+        .getDraftVersion()
+        .flatMap(
+            draft ->
+                versionRepositoryProvider
+                    .get()
+                    .getQuestionByNameForVersion(questionDefinition.getName(), draft))
+        .map(questionRepository::getQuestionDefinition)
+        .orElse(questionDefinition);
+  }
+
   public QuestionDefinition getQuestionDefinition(long questionId)
       throws QuestionNotFoundException {
     return questionRepository
         .lookupQuestion(questionId)
-        .toCompletableFuture()
-        .join()
         .map(questionRepository::getQuestionDefinition)
         .orElseThrow(() -> new QuestionNotFoundException(questionId));
   }

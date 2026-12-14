@@ -1,0 +1,68 @@
+%NAME blockCard - multiple-file answer renders comma separated links, single-file answer links its text
+%TEMPLATE_MODE HTML
+%MESSAGES
+adminApplication.answeredOn=Answered on {0}
+%CONTEXT
+block = @views.admin.programs.ProgramApplicationPageViewModel$BlockCard@builder() \
+    .name("Documents").description("") \
+    .answers(@com.google.common.collect.ImmutableList@of( \
+        @views.admin.programs.ProgramApplicationPageViewModel$Answer@builder() \
+            .questionName("files-q") \
+            .contentType(@views.admin.programs.ProgramApplicationPageViewModel$Answer$ContentType@FILE_LIST) \
+            .files(@com.google.common.collect.ImmutableList@of( \
+                @views.admin.programs.ProgramApplicationPageViewModel$FileLink@builder().name("a.pdf").href("/admin/applicant-files/key-1").build(), \
+                @views.admin.programs.ProgramApplicationPageViewModel$FileLink@builder().name("b.pdf").href("/admin/applicant-files/key-2").build())) \
+            .answeredOn("2024/01/01") \
+            .showEligibilityText(false).eligible(false) \
+            .build(), \
+        @views.admin.programs.ProgramApplicationPageViewModel$Answer@builder() \
+            .questionName("file-q") \
+            .contentType(@views.admin.programs.ProgramApplicationPageViewModel$Answer$ContentType@FILE_LINK) \
+            .files(@com.google.common.collect.ImmutableList@of()) \
+            .fileHref("/admin/applicant-files/key-3") \
+            .answerText("resume.pdf") \
+            .answeredOn("2024/01/02") \
+            .showEligibilityText(false).eligible(false) \
+            .build())) \
+    .build()
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{admin/programs/fragments/ApplicationBlockCard :: blockCard(${block})}"></div>
+# ----------------------------------------------------------------------
+# Both the multi-file list and the single-file link are usa-link links.
+%OUTPUT
+<div class="usa-card cf-admin-application-block-card">
+  <div class="usa-card__container margin-x-0">
+    <div
+      class="usa-card__header display-flex flex-wrap flex-align-baseline flex-justify"
+    >
+      <h3 class="usa-card__heading margin-right-2">Documents</h3>
+      <p class="margin-0 text-base text-italic"></p>
+    </div>
+    <div class="usa-card__body spacing-2">
+      <div class="grid-row grid-gap-2">
+        <div class="grid-col-12 tablet:grid-col-4 text-base-dark">files-q</div>
+        <div class="grid-col-12 tablet:grid-col-fill">
+          <a href="/admin/applicant-files/key-1" class="usa-link">a.pdf</a><span>, </span>
+          <a href="/admin/applicant-files/key-2" class="usa-link">b.pdf</a>
+        </div>
+        <div
+          class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base"
+        >
+          <div class="cf-bt-date">Answered on 2024/01/01</div>
+        </div>
+      </div>
+      <div class="grid-row grid-gap-2">
+        <div class="grid-col-12 tablet:grid-col-4 text-base-dark">file-q</div>
+        <div class="grid-col-12 tablet:grid-col-fill">
+          <a href="/admin/applicant-files/key-3" class="usa-link">resume.pdf</a>
+        </div>
+        <div
+          class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base"
+        >
+          <div class="cf-bt-date">Answered on 2024/01/02</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

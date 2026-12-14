@@ -42,7 +42,7 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionType;
 
 /** Configuration used to generate a program specific swagger 2 schema */
-public class Swagger2SchemaGenerator extends AbstractOpenApiSchemaGenerator
+public final class Swagger2SchemaGenerator extends AbstractOpenApiSchemaGenerator
     implements OpenApiSchemaGenerator {
 
   public Swagger2SchemaGenerator(OpenApiSchemaSettings openApiSchemaSettings) {
@@ -190,7 +190,7 @@ public class Swagger2SchemaGenerator extends AbstractOpenApiSchemaGenerator
             .property("submitter_type", new StringProperty())
             .property("ti_email", new StringProperty().vendorExtension("x-nullable", true))
             .property("ti_organization", new StringProperty().vendorExtension("x-nullable", true));
-    if (includeScores(programDefinition)) {
+    if (includeScores()) {
       // Null when the application predates scoring or scoring wasn't applied; double precision.
       resultItem.property("total_score", new DoubleProperty().vendorExtension("x-nullable", true));
     }
@@ -203,7 +203,7 @@ public class Swagger2SchemaGenerator extends AbstractOpenApiSchemaGenerator
   private Property buildApplicationDefinitions(ProgramDefinition programDefinition)
       throws InvalidQuestionTypeException, UnsupportedQuestionTypeException {
     QuestionDefinitionNode rootNode = getQuestionDefinitionRootNode(programDefinition);
-    var results = buildApplicationDefinitions(rootNode, includeScores(programDefinition));
+    var results = buildApplicationDefinitions(rootNode, includeScores());
     var objectProperty = new ObjectProperty();
 
     results.entrySet().stream()
@@ -215,7 +215,7 @@ public class Swagger2SchemaGenerator extends AbstractOpenApiSchemaGenerator
   /**
    * Recursive method used to build out the full object graph from the tree of QuestionDefinitions
    */
-  protected ImmutableMap<String, Property> buildApplicationDefinitions(
+  ImmutableMap<String, Property> buildApplicationDefinitions(
       QuestionDefinitionNode parentQuestionDefinitionNode, boolean includeScores)
       throws InvalidQuestionTypeException, UnsupportedQuestionTypeException {
     ImmutableMap.Builder<String, Property> definitionList = ImmutableMap.builder();

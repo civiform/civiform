@@ -8,7 +8,7 @@ import java.net.URI;
 import java.util.Optional;
 import org.junit.Test;
 
-public class CustomOidcLogoutRequestTest {
+public final class CustomOidcLogoutRequestTest {
 
   @Test
   public void toUri_simple() throws Exception {
@@ -17,7 +17,7 @@ public class CustomOidcLogoutRequestTest {
             new URI("https://auth.com/logout"),
             "post_logout_redirect_uri",
             /* postLogoutRedirectURI= */ new URI("https://civiform.com/"),
-            /* clientId = */ Optional.empty(),
+            /* clientId= */ Optional.empty(),
             /* state= */ null,
             /* idTokenHint= */ null);
     assertThat(request.toURI().toString())
@@ -32,7 +32,7 @@ public class CustomOidcLogoutRequestTest {
             new URI("https://auth.com/logout"),
             "post_logout_redirect_uri",
             /* postLogoutRedirectURI= */ new URI("https://civiform.com/"),
-            /* clientId = */ Optional.of("12345"),
+            /* clientId= */ Optional.of("12345"),
             /* state= */ null,
             /* idTokenHint= */ null);
     assertThat(request.toURI().toString())
@@ -47,7 +47,7 @@ public class CustomOidcLogoutRequestTest {
             new URI("https://auth.com/logout"),
             "post_logout_redirect_uri",
             /* postLogoutRedirectURI= */ new URI("https://civiform.com/"),
-            /* clientId = */ Optional.empty(),
+            /* clientId= */ Optional.empty(),
             new State("stateValue"),
             /* idTokenHint= */ null);
     assertThat(request.toURI().toString())
@@ -65,7 +65,7 @@ public class CustomOidcLogoutRequestTest {
             new URI("https://auth.com/logout#fragmentHere"),
             "",
             /* postLogoutRedirectURI= */ new URI("https://civiform.com/"),
-            /* clientId = */ Optional.empty(),
+            /* clientId= */ Optional.empty(),
             /* state= */ null,
             /* idTokenHint= */ null);
     assertThat(request.toURI().toString()).isEqualTo("https://auth.com/logout#fragmentHere");

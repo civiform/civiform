@@ -16,7 +16,7 @@ import org.junit.runner.RunWith;
 import repository.ResetPostgres;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApplicantRoutesTest extends ResetPostgres {
+public final class ApplicantRoutesTest extends ResetPostgres {
   private ProfileFactory profileFactory;
   private static final long APPLICANT_ID = 123L;
   private static final long APPLICANT_ACCOUNT_ID = 456L;

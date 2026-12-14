@@ -17,7 +17,7 @@ import org.junit.Test;
 import services.application.ApplicationEventDetails;
 import services.application.ApplicationEventDetails.StatusEvent;
 
-public class ApplicationEventRepositoryTest extends ResetPostgres {
+public final class ApplicationEventRepositoryTest extends ResetPostgres {
 
   private ApplicationEventRepository repo;
   Database database;

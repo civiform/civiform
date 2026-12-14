@@ -1,0 +1,20 @@
+%NAME backLink - arrow icon then the text
+%TEMPLATE_MODE HTML
+%MESSAGES
+button.backToClientList=Back to client list
+# ----------------------------------------------------------------------
+%INPUT
+<a th:replace="~{trustedintermediary/fragments/ClientInfoForm :: backLink('https://civiform.example.com/admin/tiDash?page=1')}"></a>
+%INPUT[admin/shared/LegacySvgFragments]
+<svg th:fragment="iconInfo(classes)" th:text="|iconInfo(${classes})|"></svg>
+<svg th:fragment="iconArrowLeft(classes)" th:text="|iconArrowLeft(${classes})|"></svg>
+# ----------------------------------------------------------------------
+%OUTPUT
+<a
+  id="ti-dashboard-link"
+  href="https://civiform.example.com/admin/tiDash?page=1"
+  class="usa-link display-inline-flex flex-align-center"
+>
+  <svg>iconArrowLeft(usa-icon margin-right-05)</svg>
+  <span>Back to client list</span>
+</a>

@@ -14,6 +14,7 @@ import controllers.BadRequestException;
 import forms.BlockForm;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -143,6 +144,18 @@ public final class ProgramService {
     return programRepository.getSlug(programId);
   }
 
+  /** Get the slug of {@code programId} asynchronously. */
+  public CompletionStage<String> getSlugAsync(long programId) {
+    Optional<ProgramDefinition> cached =
+        programRepository.getFullProgramDefinitionFromCache(programId);
+    if (cached.isPresent()) {
+      return CompletableFuture.completedStage(cached.get().slug());
+    }
+    return programRepository
+        .getSlugAsync(programId)
+        .thenApplyAsync(slug -> slug, classLoaderExecutionContext.current());
+  }
+
   /** Get the slugs for all programs excluding external programs. */
   public ImmutableSet<String> getAllNonExternalProgramSlugs() {
     return getAllNonExternalProgramNames().stream()
@@ -187,9 +200,29 @@ public final class ProgramService {
    * Get the data object about the non-disabled programs that are in the active or draft version
    * with the full question definitions attached to the programs.
    */
-  public ActiveAndDraftPrograms getInUseActiveAndDraftPrograms() {
-    return ActiveAndDraftPrograms.buildInUseProgramFromCurrentVersionsSynced(
-        this, versionRepository);
+  public ActiveAndDraftPrograms getInUseActiveAndDraftPrograms(
+      ReadOnlyQuestionService roQuestionService) {
+    return ActiveAndDraftPrograms.buildInUsePrograms(versionRepository, this, roQuestionService);
+  }
+
+  ProgramDefinition toFullProgramDefinition(
+      ProgramModel program, ReadOnlyQuestionService roQuestionService, boolean isDraft) {
+    if (!isDraft) {
+      Optional<ProgramDefinition> cached =
+          programRepository.getFullProgramDefinitionFromCache(program);
+      if (cached.isPresent()) {
+        return cached.get();
+      }
+    }
+
+    ProgramDefinition synced =
+        syncProgramDefinitionQuestions(program.getProgramDefinition(), roQuestionService)
+            .orderBlockDefinitions();
+
+    if (!isDraft) {
+      programRepository.setFullProgramDefinitionCache(program.id, synced);
+    }
+    return synced;
   }
 
   /** Checks if there is any disabled program in active or draft version. */
@@ -230,6 +263,37 @@ public final class ProgramService {
   }
 
   /**
+   * Get the shallow definition for a given program without syncing question associations or
+   * ordering blocks.
+   *
+   * <p>Checks the full-program-definition cache first, and falls back to loading just the {@link
+   * ProgramModel} row from the database. Use this instead of {@link
+   * #getFullProgramDefinition(long)} when the caller only needs program-level metadata or
+   * block/question IDs.
+   *
+   * @param id the ID of the program to retrieve
+   * @return the {@link ProgramDefinition} for the given ID if it exists
+   * @throws ProgramNotFoundException when ID does not correspond to a real Program
+   */
+  public ProgramDefinition getShallowProgramDefinition(long id) throws ProgramNotFoundException {
+    Optional<ProgramDefinition> cached = programRepository.getFullProgramDefinitionFromCache(id);
+    if (cached.isPresent()) {
+      return cached.get();
+    }
+    ProgramModel program =
+        programRepository.lookupProgramSync(id).orElseThrow(() -> new ProgramNotFoundException(id));
+    return program.getProgramDefinition();
+  }
+
+  /**
+   * Batch-loads default localized program names for the given program IDs without loading full
+   * question associations or blocking on async futures.
+   */
+  public ImmutableMap<Long, String> getDefaultLocalizedProgramNames(Collection<Long> programIds) {
+    return programRepository.getDefaultLocalizedProgramNames(programIds);
+  }
+
+  /**
    * Get the full definition of a given program asynchronously. The ID may correspond to any
    * version.
    *
@@ -242,18 +306,19 @@ public final class ProgramService {
     return programRepository
         .getFullProgramDefinitionFromCache(id)
         .map(CompletableFuture::completedStage)
-        .orElse(
-            programRepository
-                .lookupProgram(id)
-                .thenComposeAsync(
-                    programMaybe -> {
-                      if (programMaybe.isEmpty()) {
-                        return CompletableFuture.failedFuture(new ProgramNotFoundException(id));
-                      }
+        .orElseGet(
+            () ->
+                programRepository
+                    .lookupProgram(id)
+                    .thenComposeAsync(
+                        programMaybe -> {
+                          if (programMaybe.isEmpty()) {
+                            return CompletableFuture.failedFuture(new ProgramNotFoundException(id));
+                          }
 
-                      return syncProgramAssociations(programMaybe.get());
-                    },
-                    classLoaderExecutionContext.current()));
+                          return syncProgramAssociations(programMaybe.get());
+                        },
+                        classLoaderExecutionContext.current()));
   }
 
   /**
@@ -271,7 +336,7 @@ public final class ProgramService {
     return programRepository
         .getFullProgramDefinitionFromCache(p)
         .map(programDef -> CompletableFuture.completedStage(programDef))
-        .orElse(syncProgramAssociations(p));
+        .orElseGet(() -> syncProgramAssociations(p));
   }
 
   /**
@@ -287,6 +352,24 @@ public final class ProgramService {
     return programRepository
         .getActiveProgramFromSlug(programSlug)
         .thenComposeAsync(this::getFullProgramDefinition, classLoaderExecutionContext.current());
+  }
+
+  /**
+   * Get the shallow definition of a given program asynchronously without syncing question
+   * associations or ordering blocks. Gets the active version for the slug.
+   *
+   * @param programSlug the slug of the program to retrieve
+   * @return the active shallow {@link ProgramDefinition} for the given slug if it exists, or a
+   *     {@link RuntimeException} wrapping {@link ProgramNotFoundException} when the future
+   *     completes and the slug does not correspond to an active program (note: on failure the stage
+   *     may complete on {@code database.dispatcher})
+   */
+  public CompletionStage<ProgramDefinition> getActiveShallowProgramDefinitionAsync(
+      String programSlug) {
+    return programRepository
+        .getActiveProgramFromSlug(programSlug)
+        .thenApplyAsync(
+            programRepository::getShallowProgramDefinition, classLoaderExecutionContext.current());
   }
 
   /**
@@ -315,6 +398,14 @@ public final class ProgramService {
     return programRepository
         .getDraftOrActiveProgramFromSlug(programSlug)
         .thenComposeAsync(this::getFullProgramDefinition, classLoaderExecutionContext.current());
+  }
+
+  /**
+   * Returns true if any version of the given program has scoring enabled, so exports can keep
+   * showing scores on applications that were scored even after scoring is turned off.
+   */
+  public boolean anyVersionUsesScoring(ProgramDefinition programDefinition) {
+    return programRepository.anyVersionUsesScoring(programDefinition.adminName());
   }
 
   /**
@@ -1509,10 +1600,8 @@ public final class ProgramService {
           "Something happened to the program's block while trying to move it", e);
     }
     return syncProgramDefinitionQuestions(
-            programRepository.getShallowProgramDefinition(
-                programRepository.updateProgramSync(program)))
-        .toCompletableFuture()
-        .join();
+        programRepository.getShallowProgramDefinition(programRepository.updateProgramSync(program)),
+        questionService.getReadOnlyQuestionServiceSync());
   }
 
   /**
@@ -1592,6 +1681,21 @@ public final class ProgramService {
   }
 
   /**
+   * Whether the question is the initial question of the enumerator that is already on the block,
+   * which is how an initial question is added to a block when it is backfilled onto an existing
+   * enumerator.
+   */
+  private static boolean isInitialQuestionOfBlockEnumerator(
+      BlockDefinition blockDefinition, QuestionDefinition questionDefinition) {
+    return blockDefinition.hasEnumeratorQuestion()
+        && blockDefinition
+            .getEnumeratorQuestionDefinition()
+            .getEnumeratorInitialQuestionId()
+            .map(id -> id == questionDefinition.getId())
+            .orElse(false);
+  }
+
+  /**
    * Update a {@link BlockDefinition} to include additional questions.
    *
    * <p>Questions in {@code questionIds} are added in the specified order.
@@ -1626,8 +1730,7 @@ public final class ProgramService {
     // Add existing block questions.
     updatedBlockQuestions.addAll(blockDefinition.programQuestionDefinitions());
 
-    ReadOnlyQuestionService roQuestionService =
-        questionService.getReadOnlyQuestionService().toCompletableFuture().join();
+    ReadOnlyQuestionService roQuestionService = questionService.getReadOnlyQuestionServiceSync();
 
     Set<Long> newFlowEnumIds = new HashSet<>();
     for (long questionId : questionIds) {
@@ -1650,7 +1753,8 @@ public final class ProgramService {
       ProgramQuestionDefinition question =
           ProgramQuestionDefinition.create(questionDefinition, Optional.of(programId));
       boolean isInitialQuestion =
-          questionDefinition.getEnumeratorId().map(newFlowEnumIds::contains).orElse(false);
+          questionDefinition.getEnumeratorId().map(newFlowEnumIds::contains).orElse(false)
+              || isInitialQuestionOfBlockEnumerator(blockDefinition, questionDefinition);
       AddQuestionResult canAddQuestion =
           programBlockValidationFactory
               .create()
@@ -2338,22 +2442,49 @@ public final class ProgramService {
     return updateProgramDefinitionWithBlockDefinitions(programDefinition, updatedBlockDefinitions);
   }
 
+  /**
+   * Counts the other programs (by admin name, using each one's draft if it has one) that use the
+   * enumerator question on the given block. Used to tell an admin how many programs a backfilled
+   * initial question will reach.
+   */
+  public int countOtherProgramsUsingEnumeratorOnBlock(long programId, long blockDefinitionId)
+      throws ProgramNotFoundException, ProgramBlockDefinitionNotFoundException {
+    ProgramDefinition program = getFullProgramDefinition(programId);
+    BlockDefinition block = program.getBlockDefinition(blockDefinitionId);
+    if (!block.hasEnumeratorQuestion()) {
+      return 0;
+    }
+    String enumeratorName = block.getEnumeratorQuestionDefinition().getName();
+    return (int)
+        getActiveAndDraftPrograms().getMostRecentProgramDefinitions().stream()
+            .filter(other -> !other.adminName().equals(program.adminName()))
+            .filter(
+                other ->
+                    other.blockDefinitions().stream()
+                        .anyMatch(
+                            otherBlock ->
+                                otherBlock.hasEnumeratorQuestion()
+                                    && otherBlock
+                                        .getEnumeratorQuestionDefinition()
+                                        .getName()
+                                        .equals(enumeratorName)))
+            .count();
+  }
+
   private QuestionDefinition createQuestionCopy(
       QuestionDefinition questionDefinition,
       ProgramDefinition programDefinition,
       BlockDefinition blockDefinition)
       throws ProgramBlockDefinitionNotFoundException {
     try {
-      // Get the question ID of the parent block's enumerator question
-      Optional<Long> enumeratorQuestionId =
-          Optional.of(
-              programDefinition
-                  .getBlockDefinition(blockDefinition.enumeratorId().get())
-                  .getEnumeratorQuestionDefinition()
-                  .getId());
+      // Get the parent block's enumerator question
+      QuestionDefinition enumeratorQuestion =
+          programDefinition
+              .getBlockDefinition(blockDefinition.enumeratorId().get())
+              .getEnumeratorQuestionDefinition();
       // Create the copy question, handle potential errors below
       ErrorAnd<QuestionDefinition, CiviFormError> maybeCopy =
-          questionService.createCopy(questionDefinition, enumeratorQuestionId);
+          questionService.createCopy(questionDefinition, enumeratorQuestion);
       if (maybeCopy.isError()) {
         throw new RuntimeException(
             String.format(

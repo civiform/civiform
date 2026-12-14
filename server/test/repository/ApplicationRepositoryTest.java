@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableListMultimap;
 import com.google.common.collect.ImmutableSet;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -31,8 +32,9 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 import support.CfTestHelpers;
 import support.ProgramBuilder;
+import support.SqlStatementCounter.SqlCounts;
 
-public class ApplicationRepositoryTest extends ResetPostgres {
+public final class ApplicationRepositoryTest extends ResetPostgres {
   private ApplicationRepository repo;
   private DateConverter dateConverter;
 
@@ -706,6 +708,44 @@ public class ApplicationRepositoryTest extends ResetPostgres {
         .hasCauseInstanceOf(DuplicateApplicationException.class);
   }
 
+  @Test
+  public void getActiveApplicationProgramIdsByApplicant_emptyInput_returnsEmptyWithoutQuery() {
+    sqlStatementsSinceLastCount();
+
+    ImmutableListMultimap<Long, Long> result =
+        repo.getActiveApplicationProgramIdsByApplicant(ImmutableList.of());
+
+    assertThat(result.isEmpty()).isTrue();
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+  }
+
+  @Test
+  public void getActiveApplicationProgramIdsByApplicant_batchesActiveAppsInSingleQuery() {
+    ApplicantModel applicantOne = saveApplicant("Alice");
+    ApplicantModel applicantTwo = saveApplicant("Bob");
+    ApplicantModel applicantThree = saveApplicant("Carol");
+    ProgramModel programOne = createActiveProgram("Program One");
+    ProgramModel programTwo = createActiveProgram("Program Two");
+    ProgramModel programThree = createActiveProgram("Program Three");
+
+    ApplicationModel.create(applicantOne, programOne, LifecycleStage.ACTIVE);
+    ApplicationModel.create(applicantOne, programTwo, LifecycleStage.DRAFT);
+    ApplicationModel.create(applicantOne, programThree, LifecycleStage.OBSOLETE);
+    ApplicationModel.create(applicantOne, programThree, LifecycleStage.ACTIVE);
+    ApplicationModel.create(applicantTwo, programTwo, LifecycleStage.ACTIVE);
+    ApplicationModel.create(applicantThree, programOne, LifecycleStage.DRAFT);
+
+    sqlStatementsSinceLastCount();
+    ImmutableListMultimap<Long, Long> result =
+        repo.getActiveApplicationProgramIdsByApplicant(
+            ImmutableList.of(applicantOne.id, applicantTwo.id, applicantThree.id));
+
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(1));
+    assertThat(result.get(applicantOne.id)).containsExactly(programOne.id, programThree.id);
+    assertThat(result.get(applicantTwo.id)).containsExactly(programTwo.id);
+    assertThat(result.get(applicantThree.id)).isEmpty();
+  }
+
   private ApplicantModel saveApplicant(String name) {
     AccountModel account = new AccountModel();
     // TODO (#5503): This can be removed when we are no longer checking name
@@ -726,5 +766,78 @@ public class ApplicationRepositoryTest extends ResetPostgres {
 
   private ProgramModel createActiveProgram(String name) {
     return ProgramBuilder.newActiveProgram(name).build();
+  }
+
+  @Test
+  public void hasApplicationForProgramAsync_draftApplication_returnsTrue() {
+    ProgramModel program = resourceCreator.insertActiveProgram("has-application-program");
+    ApplicantModel applicant = insertApplicantWithAccount();
+    resourceCreator.insertApplication(applicant, program, LifecycleStage.DRAFT);
+
+    assertThat(
+            repo.hasApplicationForProgramAsync(applicant.id, "has-application-program")
+                .toCompletableFuture()
+                .join())
+        .isTrue();
+  }
+
+  @Test
+  public void hasApplicationForProgramAsync_submittedApplication_returnsTrue() {
+    ProgramModel program = resourceCreator.insertActiveProgram("has-application-program");
+    ApplicantModel applicant = insertApplicantWithAccount();
+    resourceCreator.insertApplication(applicant, program, LifecycleStage.ACTIVE);
+
+    assertThat(
+            repo.hasApplicationForProgramAsync(applicant.id, "has-application-program")
+                .toCompletableFuture()
+                .join())
+        .isTrue();
+  }
+
+  @Test
+  public void hasApplicationForProgramAsync_obsoleteApplication_returnsFalse() {
+    ProgramModel program = resourceCreator.insertActiveProgram("has-application-program");
+    ApplicantModel applicant = insertApplicantWithAccount();
+    resourceCreator.insertApplication(applicant, program, LifecycleStage.OBSOLETE);
+
+    assertThat(
+            repo.hasApplicationForProgramAsync(applicant.id, "has-application-program")
+                .toCompletableFuture()
+                .join())
+        .isFalse();
+  }
+
+  @Test
+  public void hasApplicationForProgramAsync_anotherApplicantsApplication_returnsFalse() {
+    ProgramModel program = resourceCreator.insertActiveProgram("has-application-program");
+    ApplicantModel otherApplicant = insertApplicantWithAccount();
+    ApplicantModel applicant = insertApplicantWithAccount();
+    resourceCreator.insertApplication(otherApplicant, program, LifecycleStage.ACTIVE);
+
+    assertThat(
+            repo.hasApplicationForProgramAsync(applicant.id, "has-application-program")
+                .toCompletableFuture()
+                .join())
+        .isFalse();
+  }
+
+  @Test
+  public void hasApplicationForProgramAsync_applicationToADifferentProgram_returnsFalse() {
+    ProgramModel otherProgram = resourceCreator.insertActiveProgram("other-program");
+    ApplicantModel applicant = insertApplicantWithAccount();
+    resourceCreator.insertApplication(applicant, otherProgram, LifecycleStage.ACTIVE);
+
+    assertThat(
+            repo.hasApplicationForProgramAsync(applicant.id, "has-application-program")
+                .toCompletableFuture()
+                .join())
+        .isFalse();
+  }
+
+  private ApplicantModel insertApplicantWithAccount() {
+    ApplicantModel applicant = resourceCreator.insertApplicant();
+    applicant.setAccount(resourceCreator.insertAccount());
+    applicant.save();
+    return applicant;
   }
 }

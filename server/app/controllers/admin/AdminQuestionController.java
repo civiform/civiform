@@ -36,6 +36,7 @@ import services.DateConverter;
 import services.ErrorAnd;
 import services.LocalizedStrings;
 import services.TranslationLocales;
+import services.cloud.PublicStorageClient;
 import services.question.QuestionOption;
 import services.question.QuestionService;
 import services.question.QuestionSetting;
@@ -47,6 +48,7 @@ import services.question.exceptions.UnsupportedQuestionTypeException;
 import services.question.types.EnumeratorQuestionDefinition;
 import services.question.types.MapQuestionDefinition;
 import services.question.types.MultiOptionQuestionDefinition;
+import services.question.types.NullQuestionDefinition;
 import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionBuilder;
 import services.question.types.QuestionType;
@@ -55,20 +57,15 @@ import views.PartialView;
 import views.admin.questions.MapQuestionSettingsFiltersListPartialViewModel;
 import views.admin.questions.MapQuestionSettingsFiltersPartialViewModel;
 import views.admin.questions.MapQuestionSettingsPartialViewModel;
-import views.admin.questions.QuestionEditView;
 import views.admin.questions.QuestionFormPageView;
 import views.admin.questions.QuestionFormPageViewModel;
 import views.admin.questions.QuestionsListPageView;
 import views.admin.questions.QuestionsListPageViewModel;
-import views.admin.questions.QuestionsListView;
 import views.components.TextFormatter;
-import views.components.ToastMessage;
 
 /** Controller for handling methods for admins managing questions. */
 public final class AdminQuestionController extends CiviFormController {
   private final QuestionService service;
-  private final QuestionsListView listView;
-  private final QuestionEditView editView;
   private final FormFactory formFactory;
   private final ClassLoaderExecutionContext classLoaderExecutionContext;
   private final SettingsManifest settingsManifest;
@@ -82,14 +79,13 @@ public final class AdminQuestionController extends CiviFormController {
   private final QuestionsListPageView questionsListPageView;
   private final TranslationLocales translationLocales;
   private final DateConverter dateConverter;
+  private final PublicStorageClient publicStorageClient;
 
   @Inject
   public AdminQuestionController(
       ProfileUtils profileUtils,
       VersionRepository versionRepository,
       QuestionService service,
-      QuestionsListView listView,
-      QuestionEditView editView,
       SettingsManifest settingsManifest,
       FormFactory formFactory,
       PartialView<MapQuestionSettingsFiltersPartialViewModel> mapQuestionSettingsFiltersPartialView,
@@ -100,11 +96,10 @@ public final class AdminQuestionController extends CiviFormController {
       QuestionFormPageView questionFormPageView,
       QuestionsListPageView questionsListPageView,
       TranslationLocales translationLocales,
-      DateConverter dateConverter) {
+      DateConverter dateConverter,
+      PublicStorageClient publicStorageClient) {
     super(profileUtils, versionRepository);
     this.service = checkNotNull(service);
-    this.listView = checkNotNull(listView);
-    this.editView = checkNotNull(editView);
     this.settingsManifest = checkNotNull(settingsManifest);
     this.formFactory = checkNotNull(formFactory);
     this.classLoaderExecutionContext = checkNotNull(classLoaderExecutionContext);
@@ -115,6 +110,7 @@ public final class AdminQuestionController extends CiviFormController {
     this.questionsListPageView = checkNotNull(questionsListPageView);
     this.translationLocales = checkNotNull(translationLocales);
     this.dateConverter = checkNotNull(dateConverter);
+    this.publicStorageClient = checkNotNull(publicStorageClient);
   }
 
   /**
@@ -127,25 +123,20 @@ public final class AdminQuestionController extends CiviFormController {
         .getReadOnlyQuestionService()
         .thenApplyAsync(
             readOnlyService -> {
-              if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-                QuestionsListPageViewModel model =
-                    new QuestionsListPageMapper()
-                        .map(
-                            readOnlyService.getActiveAndDraftQuestions(),
-                            filter.map(TextFormatter::sanitizeHtml),
-                            translationLocales,
-                            question -> service.isTranslationComplete(translationLocales, question),
-                            dateConverter,
-                            settingsManifest.getEnumeratorImprovementsEnabled(request),
-                            request.flash().get(FlashKey.SUCCESS),
-                            request.flash().get(FlashKey.ERROR));
-                return ok(questionsListPageView.render(request, model)).as(Http.MimeTypes.HTML);
-              }
-              return ok(
-                  listView.render(
-                      readOnlyService.getActiveAndDraftQuestions(),
-                      filter.map(TextFormatter::sanitizeHtml),
-                      request));
+              QuestionsListPageViewModel model =
+                  new QuestionsListPageMapper()
+                      .map(
+                          readOnlyService.getActiveAndDraftQuestions(),
+                          filter.map(TextFormatter::sanitizeHtml),
+                          translationLocales,
+                          question -> service.isTranslationComplete(translationLocales, question),
+                          dateConverter,
+                          settingsManifest.getEnumeratorImprovementsEnabled(request),
+                          request.flash().get(FlashKey.SUCCESS),
+                          request.flash().get(FlashKey.ERROR),
+                          publicStorageClient,
+                          settingsManifest.getImagesInQuestionFeatureEnabled(request));
+              return ok(questionsListPageView.render(request, model)).as(Http.MimeTypes.HTML);
             },
             classLoaderExecutionContext.current());
   }
@@ -204,60 +195,39 @@ public final class AdminQuestionController extends CiviFormController {
     }
 
     ImmutableList<EnumeratorQuestionDefinition> enumeratorQuestionDefinitions =
-        service
-            .getReadOnlyQuestionService()
-            .toCompletableFuture()
-            .join()
-            .getUpToDateEnumeratorQuestions();
-
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      try {
-        QuestionForm questionForm = QuestionFormBuilder.create(questionType);
-        questionForm.setRedirectUrl(redirectUrl);
-        // Outside a repeating block the enumerator is locked to "does not
-        // repeat"; inside one, a provided enumerator is preselected and
-        // locked.
-        boolean isRepeatingBlock = isRepeatingBlockOptional.map(Boolean::parseBoolean).orElse(true);
-        if (!isRepeatingBlock) {
-          questionForm.setEnumeratorSelectEnabled(false);
-        } else {
-          enumeratorQuestionOptional.ifPresent(
-              enumeratorId -> {
-                questionForm.setEnumeratorId(enumeratorId);
-                questionForm.setEnumeratorSelectEnabled(false);
-              });
-        }
-        ReadOnlyQuestionService roService =
-            service.getReadOnlyQuestionService().toCompletableFuture().join();
-        MapQuestionSettingsPartialViewModel mapSettings = buildMapSettingsViewModel(questionForm);
-        QuestionFormPageViewModel model =
-            new QuestionFormPageMapper()
-                .mapNew(
-                    questionForm,
-                    enumeratorQuestionDefinitions,
-                    mapSettings,
-                    settingsManifest.getApiBridgeEnabled(request),
-                    settingsManifest.getEnumeratorImprovementsEnabled(request),
-                    settingsManifest.getAnswerOptionScoringEnabled(request),
-                    settingsManifest.getImagesInQuestionFeatureEnabled(request),
-                    roService,
-                    Optional.empty());
-        return ok(questionFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
-      } catch (UnsupportedQuestionTypeException e) {
-        return badRequest(e.getMessage());
-      }
-    }
+        service.getReadOnlyQuestionServiceSync().getUpToDateEnumeratorQuestions();
 
     try {
+      QuestionForm questionForm = QuestionFormBuilder.create(questionType);
+      questionForm.setRedirectUrl(redirectUrl);
+      // Outside a repeating block the enumerator is locked to "does not
+      // repeat"; inside one, a provided enumerator is preselected and
+      // locked.
       boolean isRepeatingBlock = isRepeatingBlockOptional.map(Boolean::parseBoolean).orElse(true);
-      return ok(
-          editView.renderNewQuestionForm(
-              request,
-              questionType,
-              enumeratorQuestionDefinitions,
-              enumeratorQuestionOptional,
-              redirectUrl,
-              isRepeatingBlock));
+      if (!isRepeatingBlock) {
+        questionForm.setEnumeratorSelectEnabled(false);
+      } else {
+        enumeratorQuestionOptional.ifPresent(
+            enumeratorId -> {
+              questionForm.setEnumeratorId(enumeratorId);
+              questionForm.setEnumeratorSelectEnabled(false);
+            });
+      }
+      ReadOnlyQuestionService roService = service.getReadOnlyQuestionServiceSync();
+      MapQuestionSettingsPartialViewModel mapSettings = buildMapSettingsViewModel(questionForm);
+      QuestionFormPageViewModel model =
+          new QuestionFormPageMapper()
+              .mapNew(
+                  questionForm,
+                  enumeratorQuestionDefinitions,
+                  mapSettings,
+                  settingsManifest.getApiBridgeEnabled(request),
+                  settingsManifest.getEnumeratorImprovementsEnabled(request),
+                  settingsManifest.getAnswerOptionScoringEnabled(request),
+                  settingsManifest.getImagesInQuestionFeatureEnabled(request),
+                  roService,
+                  Optional.empty());
+      return ok(questionFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
     } catch (UnsupportedQuestionTypeException e) {
       return badRequest(e.getMessage());
     }
@@ -378,46 +348,27 @@ public final class AdminQuestionController extends CiviFormController {
 
               Optional<QuestionDefinition> maybeEnumerationQuestion =
                   maybeGetEnumerationQuestion(readOnlyService, questionDefinition);
-
-              if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-                try {
-                  QuestionForm questionForm = QuestionFormBuilder.create(questionDefinition);
-                  if (!redirectUrl.isBlank()) {
-                    questionForm.setRedirectUrl(redirectUrl);
-                  }
-                  Optional<String> errorMessage = request.flash().get(FlashKey.CONCURRENT_UPDATE);
-                  Optional<String> existingImageFileKey = questionDefinition.getImageFileKey();
-                  QuestionFormPageViewModel model =
-                      buildEditQuestionPageModel(
-                          id,
-                          questionForm,
-                          maybeEnumerationQuestion,
-                          readOnlyService,
-                          request,
-                          errorMessage,
-                          existingImageFileKey);
-                  return ok(questionFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
-                } catch (InvalidQuestionTypeException e) {
-                  return badRequest(
-                      invalidQuestionTypeMessage(questionDefinition.getQuestionType().toString()));
-                }
-              }
+              Optional<String> initialQuestionAdminName =
+                  getInitialQuestionAdminName(request, readOnlyService, questionDefinition);
 
               try {
-                Optional<ToastMessage> message =
-                    request
-                        .flash()
-                        .get(FlashKey.CONCURRENT_UPDATE)
-                        .map(m -> ToastMessage.errorNonLocalized(m));
-                Optional<String> optionalRedirectUrl =
-                    redirectUrl.isBlank() ? Optional.empty() : Optional.of(redirectUrl);
-                return ok(
-                    editView.renderEditQuestionForm(
-                        request,
-                        questionDefinition,
+                QuestionForm questionForm = QuestionFormBuilder.create(questionDefinition);
+                if (!redirectUrl.isBlank()) {
+                  questionForm.setRedirectUrl(redirectUrl);
+                }
+                Optional<String> errorMessage = request.flash().get(FlashKey.CONCURRENT_UPDATE);
+                Optional<String> existingImageFileKey = questionDefinition.getImageFileKey();
+                QuestionFormPageViewModel model =
+                    buildEditQuestionPageModel(
+                        id,
+                        questionForm,
                         maybeEnumerationQuestion,
-                        message,
-                        optionalRedirectUrl));
+                        readOnlyService,
+                        request,
+                        errorMessage,
+                        existingImageFileKey,
+                        initialQuestionAdminName);
+                return ok(questionFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
               } catch (InvalidQuestionTypeException e) {
                 return badRequest(
                     invalidQuestionTypeMessage(questionDefinition.getQuestionType().toString()));
@@ -443,8 +394,7 @@ public final class AdminQuestionController extends CiviFormController {
             ? routes.AdminQuestionController.index(Optional.empty()).url()
             : questionForm.getRedirectUrl();
 
-    ReadOnlyQuestionService roService =
-        service.getReadOnlyQuestionService().toCompletableFuture().join();
+    ReadOnlyQuestionService roService = service.getReadOnlyQuestionServiceSync();
 
     // Resolve maybeExisting from the draft row when one already exists for this question name.
     // createOrUpdateDraft always targets the draft by name, not by the URL id. If the admin
@@ -542,44 +492,30 @@ public final class AdminQuestionController extends CiviFormController {
     return questionForm.getBuilder();
   }
 
-  /**
-   * Re-renders the new-question form with a form-level error, honoring the j2html-to-Thymeleaf
-   * migration flag.
-   */
+  /** Re-renders the new-question form with a form-level error. */
   private Result renderNewQuestionFormWithError(
       Request request, QuestionForm questionForm, String errorText) {
-    ReadOnlyQuestionService roService =
-        service.getReadOnlyQuestionService().toCompletableFuture().join();
+    ReadOnlyQuestionService roService = service.getReadOnlyQuestionServiceSync();
     ImmutableList<EnumeratorQuestionDefinition> enumeratorQuestionDefinitions =
         roService.getUpToDateEnumeratorQuestions();
 
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      MapQuestionSettingsPartialViewModel mapSettings = buildMapSettingsViewModel(questionForm);
-      QuestionFormPageViewModel model =
-          new QuestionFormPageMapper()
-              .mapNew(
-                  questionForm,
-                  enumeratorQuestionDefinitions,
-                  mapSettings,
-                  settingsManifest.getApiBridgeEnabled(request),
-                  settingsManifest.getEnumeratorImprovementsEnabled(request),
-                  settingsManifest.getAnswerOptionScoringEnabled(request),
-                  settingsManifest.getImagesInQuestionFeatureEnabled(request),
-                  roService,
-                  Optional.of(errorText));
-      return ok(questionFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
-    }
-
-    ToastMessage errorMessage = ToastMessage.errorNonLocalized(errorText);
-    return ok(
-        editView.renderNewQuestionForm(
-            request, questionForm, enumeratorQuestionDefinitions, errorMessage));
+    MapQuestionSettingsPartialViewModel mapSettings = buildMapSettingsViewModel(questionForm);
+    QuestionFormPageViewModel model =
+        new QuestionFormPageMapper()
+            .mapNew(
+                questionForm,
+                enumeratorQuestionDefinitions,
+                mapSettings,
+                settingsManifest.getApiBridgeEnabled(request),
+                settingsManifest.getEnumeratorImprovementsEnabled(request),
+                settingsManifest.getAnswerOptionScoringEnabled(request),
+                settingsManifest.getImagesInQuestionFeatureEnabled(request),
+                roService,
+                Optional.of(errorText));
+    return ok(questionFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
-  /**
-   * Re-renders the edit-question form with a form-level error, honoring the j2html-to-Thymeleaf
-   * migration flag.
-   */
+  /** Re-renders the edit-question form with a form-level error. */
   private Result renderEditQuestionFormWithError(
       Request request,
       Long id,
@@ -587,27 +523,24 @@ public final class AdminQuestionController extends CiviFormController {
       Optional<QuestionDefinition> maybeEnumerationQuestion,
       ReadOnlyQuestionService roService,
       String errorText) {
-    if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-      QuestionDefinition questionDefinition = roService.getQuestionDefinition(id);
+    QuestionDefinition questionDefinition = roService.getQuestionDefinition(id);
+    // The submitted form doesn't carry the initial question, so read it from the stored question.
+    Optional<String> initialQuestionAdminName =
+        getInitialQuestionAdminName(request, roService, questionDefinition);
 
-      Optional<String> existingImageFileKey = questionDefinition.getImageFileKey();
+    Optional<String> existingImageFileKey = questionDefinition.getImageFileKey();
 
-      QuestionFormPageViewModel model =
-          buildEditQuestionPageModel(
-              id,
-              questionForm,
-              maybeEnumerationQuestion,
-              roService,
-              request,
-              Optional.of(errorText),
-              existingImageFileKey);
-      return ok(questionFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
-    }
-
-    ToastMessage errorMessage = ToastMessage.errorNonLocalized(errorText);
-    return ok(
-        editView.renderEditQuestionForm(
-            request, id, questionForm, maybeEnumerationQuestion, errorMessage));
+    QuestionFormPageViewModel model =
+        buildEditQuestionPageModel(
+            id,
+            questionForm,
+            maybeEnumerationQuestion,
+            roService,
+            request,
+            Optional.of(errorText),
+            existingImageFileKey,
+            initialQuestionAdminName);
+    return ok(questionFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
   /**
@@ -912,7 +845,8 @@ public final class AdminQuestionController extends CiviFormController {
       ReadOnlyQuestionService readOnlyQuestionService,
       Request request,
       Optional<String> errorMessage,
-      Optional<String> existingImageFileKey) {
+      Optional<String> existingImageFileKey,
+      Optional<String> initialQuestionAdminName) {
     MapQuestionSettingsPartialViewModel mapSettings = buildMapSettingsViewModel(questionForm);
     return new QuestionFormPageMapper()
         .mapEdit(
@@ -926,7 +860,8 @@ public final class AdminQuestionController extends CiviFormController {
             settingsManifest.getImagesInQuestionFeatureEnabled(request),
             readOnlyQuestionService,
             errorMessage,
-            existingImageFileKey);
+            existingImageFileKey,
+            initialQuestionAdminName);
   }
 
   /**
@@ -964,6 +899,25 @@ public final class AdminQuestionController extends CiviFormController {
     return String.format(
         "unrecognized question type: '%s', accepted values include: %s",
         questionType.toUpperCase(Locale.ROOT), Arrays.toString(QuestionType.values()));
+  }
+
+  /**
+   * Returns the admin name of the enumerator question's initial question. Empty when the
+   * enumerator-improvements flag is off, the question is not an enumerator, or the enumerator has
+   * no initial question (e.g. one created before initial questions existed).
+   */
+  private Optional<String> getInitialQuestionAdminName(
+      Request request,
+      ReadOnlyQuestionService readOnlyQuestionService,
+      QuestionDefinition questionDefinition) {
+    if (!settingsManifest.getEnumeratorImprovementsEnabled(request)) {
+      return Optional.empty();
+    }
+    return questionDefinition
+        .getEnumeratorInitialQuestionId()
+        .map(readOnlyQuestionService::getQuestionDefinition)
+        .filter(initialQuestion -> !(initialQuestion instanceof NullQuestionDefinition))
+        .map(QuestionDefinition::getName);
   }
 
   /**

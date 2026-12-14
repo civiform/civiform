@@ -17,7 +17,7 @@ import services.cloud.StorageServiceName;
 
 /** An Azure Blob Storage implementation of {@link ApplicantStorageClient}. */
 @Singleton
-public class AzureApplicantStorage implements ApplicantStorageClient {
+public final class AzureApplicantStorage implements ApplicantStorageClient {
   @VisibleForTesting static final String AZURE_FILE_LIMIT_MB_CONF_PATH = "azure.blob.file_limit_mb";
 
   public static final String AZURE_STORAGE_ACCT_CONF_PATH = "azure.blob.account";
@@ -81,7 +81,7 @@ public class AzureApplicantStorage implements ApplicantStorageClient {
   @Override
   public String getPresignedUrlString(String fileKey, Optional<String> originalFileName) {
     String blobUrl = client.getBlobUrl(fileKey);
-    String sasToken = client.getSasToken(fileKey, originalFileName);
+    String sasToken = client.getDownloadSasToken(fileKey, originalFileName);
     String signedUrl = String.format("%s?%s", blobUrl, sasToken);
 
     try {

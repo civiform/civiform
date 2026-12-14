@@ -233,9 +233,7 @@ public final class QuestionDefinitionBuilder {
         yield new MultiOptionQuestionDefinition(
             builder.build(), questionOptions, MultiOptionQuestionType.CHECKBOX);
       }
-      case CURRENCY -> {
-        yield new CurrencyQuestionDefinition(builder.build());
-      }
+      case CURRENCY -> new CurrencyQuestionDefinition(builder.build());
       case DATE -> {
         if (!validationPredicatesString.isEmpty()) {
           builder.setValidationPredicates(
@@ -243,13 +241,10 @@ public final class QuestionDefinitionBuilder {
         }
         yield new DateQuestionDefinition(builder.build());
       }
-      case DROPDOWN -> {
-        yield new MultiOptionQuestionDefinition(
-            builder.build(), questionOptions, MultiOptionQuestionType.DROPDOWN);
-      }
-      case EMAIL -> {
-        yield new EmailQuestionDefinition(builder.build());
-      }
+      case DROPDOWN ->
+          new MultiOptionQuestionDefinition(
+              builder.build(), questionOptions, MultiOptionQuestionType.DROPDOWN);
+      case EMAIL -> new EmailQuestionDefinition(builder.build());
       case FILEUPLOAD -> {
         if (!validationPredicatesString.isEmpty()) {
           builder.setValidationPredicates(
@@ -284,10 +279,9 @@ public final class QuestionDefinitionBuilder {
         }
         yield new NumberQuestionDefinition(builder.build());
       }
-      case RADIO_BUTTON -> {
-        yield new MultiOptionQuestionDefinition(
-            builder.build(), questionOptions, MultiOptionQuestionType.RADIO_BUTTON);
-      }
+      case RADIO_BUTTON ->
+          new MultiOptionQuestionDefinition(
+              builder.build(), questionOptions, MultiOptionQuestionType.RADIO_BUTTON);
       case ENUMERATOR -> {
         // This shouldn't happen, but protects us in case there are enumerator questions in the prod
         // database that don't have entity type specified.
@@ -301,9 +295,7 @@ public final class QuestionDefinitionBuilder {
         }
         yield new EnumeratorQuestionDefinition(builder.build(), entityType);
       }
-      case STATIC -> {
-        yield new StaticContentQuestionDefinition(builder.build());
-      }
+      case STATIC -> new StaticContentQuestionDefinition(builder.build());
       case TEXT -> {
         if (!validationPredicatesString.isEmpty()) {
           builder.setValidationPredicates(

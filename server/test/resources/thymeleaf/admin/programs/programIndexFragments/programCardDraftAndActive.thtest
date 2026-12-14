@@ -1,0 +1,169 @@
+%NAME programCard - draft row above a bordered active row
+%TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramCard.adminNote=Admin note:
+adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.categories=Categories:
+adminProgramCard.active=Active
+adminProgramCard.draft=Draft
+adminProgramCard.publishedOn=Published on
+adminProgramCard.editedOn=Edited on
+adminProgramCard.screen=screen,
+adminProgramCard.screens=screens,
+adminProgramCard.question=question
+adminProgramCard.questions=questions
+adminProgramCard.translationComplete=Translation complete
+adminProgramCard.moreActions=More actions
+%CONTEXT
+templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
+card = @views.admin.programs.ProgramIndexPageViewModel$ProgramCard@builder() \
+    .title("Utility Discount").shortDescription("Help with utilities") \
+    .programType(@services.program.ProgramType@DEFAULT) \
+    .adminNote("Internal note").visibilityState("Public").categoriesText("Food, Housing") \
+    .draftRow(@views.admin.programs.ProgramIndexPageViewModel$ProgramRow@builder() \
+        .id(2L).active(false).secondRow(false) \
+        .updatedDateTime("2024/02/02 at 9:00 AM PST").updatedDate("2024/02/02") \
+        .blockCount(1).questionCount(1) \
+        .universalQuestionsText("Contains all universal questions ") \
+        .translationComplete(true) \
+        .rowActions(@com.google.common.collect.ImmutableList@of( \
+            @views.admin.programs.ProgramIndexPageViewModel$Action@builder() \
+                .id("publish-modal-utility-discount-button").label("Publish") \
+                .iconFragment("iconPublish").build())) \
+        .extraActions(@com.google.common.collect.ImmutableList@of( \
+            @views.admin.programs.ProgramIndexPageViewModel$Action@builder() \
+                .label("Export program").iconFragment("iconDownload") \
+                .redirectUrl("/export").build())) \
+        .build()) \
+    .activeRow(@views.admin.programs.ProgramIndexPageViewModel$ProgramRow@builder() \
+        .id(1L).active(true).secondRow(true) \
+        .updatedDateTime("2024/01/01 at 9:00 AM PST").updatedDate("2024/01/01") \
+        .blockCount(3).questionCount(5) \
+        .translationComplete(true) \
+        .rowActions(@com.google.common.collect.ImmutableList@of( \
+            @views.admin.programs.ProgramIndexPageViewModel$Action@builder() \
+                .label("Share link").iconFragment("iconContentCopy") \
+                .copyableLink("https://example.com/programs/utility-discount").build())) \
+        .extraActions(@com.google.common.collect.ImmutableList@of()) \
+        .build()) \
+    .build()
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{admin/programs/fragments/ProgramIndexProgramCard :: programCard(${card})}"></div>
+# ----------------------------------------------------------------------
+# The icons are faked so these tests stay about the card; each icon has its
+# own thtests under admin/shared/legacySvgFragments/.
+%INPUT[admin/shared/LegacySvgFragments]
+<svg th:fragment="iconCheck(classes)" th:text="|iconCheck(${classes})|"></svg>
+<svg th:fragment="iconClose(classes)" th:text="|iconClose(${classes})|"></svg>
+<svg th:fragment="iconImage(classes)" th:text="|iconImage(${classes})|"></svg>
+<svg th:fragment="iconNoiseControlOff(classes)" th:text="|iconNoiseControlOff(${classes})|"></svg>
+<svg th:fragment="iconMoreVert(classes)" th:text="|iconMoreVert(${classes})|"></svg>
+<svg th:fragment="iconPublish(classes)" th:text="|iconPublish(${classes})|"></svg>
+<svg th:fragment="iconDownload(classes)" th:text="|iconDownload(${classes})|"></svg>
+<svg th:fragment="iconContentCopy(classes)" th:text="|iconContentCopy(${classes})|"></svg>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="cf-admin-program-card grid-row padding-left-3 bg-white border-1px border-base-lighter radius-md shadow-1">
+  <div class="grid-col-12 desktop:grid-col-3 padding-y-3 padding-right-2 spacing-1">
+    <div class="cf-program-title font-sans-lg text-bold">Utility Discount</div>
+    <div class="cf-program-description text-base-dark">
+      <span>Help with utilities</span>
+    </div>
+    <div>
+      <span class="text-bold">Admin note: </span><span>Internal note</span>
+    </div>
+    <div>
+      <span class="text-bold">Visibility state: </span><span>Public</span>
+    </div>
+    <div>
+      <span class="text-bold">Categories:  </span><span>Food, Housing</span>
+    </div>
+  </div>
+  <div class="grid-col-12 desktop:grid-col-fill">
+    <div data-lifecycle-stage="draft" class="display-flex flex-align-center padding-y-3 padding-right-3 hover:bg-base-lightest">
+      <div class="width-8 flex-auto display-flex flex-justify-center">
+        <svg>iconImage(usa-icon usa-icon--size-5 text-base-lighter)</svg>
+      </div>
+      <span class="cf-lifecycle-pill margin-left-2 cf-lifecycle-pill--draft">
+        <svg>iconNoiseControlOff(usa-icon)</svg><span>Draft</span>
+      </span>
+      <div class="flex-1 margin-left-2 spacing-05">
+        <div>
+          <span>Edited on </span><span class="cf-bt-date text-bold display-none desktop:display-inline">2024/02/02 at 9:00 AM PST</span><span class="cf-bt-date text-bold desktop:display-none">2024/02/02</span>
+        </div>
+        <div>
+          <span class="text-bold">1</span><span> screen, </span><span class="text-bold">1</span><span> question</span>
+        </div>
+        <div>Contains all universal questions </div>
+        <div class="display-flex flex-align-center">
+          Translation complete
+          <svg>iconCheck(usa-icon margin-left-05)</svg>
+        </div>
+      </div>
+      <div class="display-flex flex-align-center flex-auto">
+        <button
+          id="publish-modal-utility-discount-button"
+          class="usa-button usa-button--unstyled display-flex flex-align-center width-auto margin-left-2"
+        >
+          <svg>iconPublish(usa-icon margin-right-05)</svg>
+          <span>Publish</span>
+        </button>
+        <div class="position-relative">
+          <button
+            id="extra-actions-2"
+            type="button"
+            aria-label="More actions"
+            aria-expanded="false"
+            aria-controls="extra-actions-2-dropdown"
+            class="cf-with-dropdown usa-button usa-button--unstyled display-flex flex-align-center width-auto margin-left-2 padding-1"
+          >
+            <svg>iconMoreVert(usa-icon usa-icon--size-3)</svg>
+          </button>
+          <div
+            id="extra-actions-2-dropdown"
+            class="display-none position-absolute right-0 z-100 width-card-lg padding-y-05 bg-white border-1px border-base-lighter radius-md shadow-2"
+          >
+            <button
+              data-redirect-to="/export"
+              class="usa-button usa-button--unstyled display-flex flex-align-center width-full margin-0 padding-x-2 padding-y-1 text-no-underline hover:bg-base-lightest"
+            >
+              <svg>iconDownload(usa-icon margin-right-05)</svg>
+              <span>Export program</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-lifecycle-stage="active" class="display-flex flex-align-center padding-y-3 padding-right-3 hover:bg-base-lightest border-top-1px border-base-lighter">
+      <div class="width-8 flex-auto display-flex flex-justify-center">
+        <svg>iconImage(usa-icon usa-icon--size-5 text-base-lighter)</svg>
+      </div>
+      <span class="cf-lifecycle-pill margin-left-2 cf-lifecycle-pill--active">
+        <svg>iconNoiseControlOff(usa-icon)</svg><span>Active</span>
+      </span>
+      <div class="flex-1 margin-left-2 spacing-05">
+        <div>
+          <span>Published on </span><span class="cf-bt-date text-bold display-none desktop:display-inline">2024/01/01 at 9:00 AM PST</span><span class="cf-bt-date text-bold desktop:display-none">2024/01/01</span>
+        </div>
+        <div>
+          <span class="text-bold">3</span><span> screens, </span><span class="text-bold">5</span><span> questions</span>
+        </div>
+        <div class="display-flex flex-align-center">
+          Translation complete
+          <svg>iconCheck(usa-icon margin-left-05)</svg>
+        </div>
+      </div>
+      <div class="display-flex flex-align-center flex-auto">
+        <button
+          data-copyable-program-link="https://example.com/programs/utility-discount"
+          class="usa-button usa-button--unstyled display-flex flex-align-center width-auto margin-left-2"
+        >
+          <svg>iconContentCopy(usa-icon margin-right-05)</svg>
+          <span>Share link</span>
+        </button>
+        <div class="width-7"></div>
+      </div>
+    </div>
+  </div>
+</div>

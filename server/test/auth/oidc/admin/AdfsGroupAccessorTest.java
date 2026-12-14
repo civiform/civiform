@@ -7,7 +7,7 @@ import java.util.List;
 import org.junit.Test;
 import org.pac4j.oidc.profile.OidcProfile;
 
-public class AdfsGroupAccessorTest {
+public final class AdfsGroupAccessorTest {
 
   private static final String AD_GROUPS_ATTRIBUTE_NAME = "ad-groups-attribute";
 

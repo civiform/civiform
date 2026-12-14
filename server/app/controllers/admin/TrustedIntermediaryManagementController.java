@@ -11,6 +11,8 @@ import forms.RemoveTrustedIntermediaryForm;
 import java.util.Map;
 import java.util.Optional;
 import javax.inject.Inject;
+import mapping.admin.ti.EditTrustedIntermediaryGroupPageMapper;
+import mapping.admin.ti.TrustedIntermediaryGroupIndexPageMapper;
 import models.TrustedIntermediaryGroupModel;
 import org.pac4j.play.java.Secure;
 import org.slf4j.LoggerFactory;
@@ -24,36 +26,38 @@ import services.settings.SettingsManifest;
 import services.ti.NoSuchTrustedIntermediaryError;
 import services.ti.NoSuchTrustedIntermediaryGroupError;
 import services.ti.NotEligibleToBecomeTiError;
-import views.admin.ti.EditTrustedIntermediaryGroupView;
+import views.admin.ti.EditTrustedIntermediaryGroupPageView;
+import views.admin.ti.EditTrustedIntermediaryGroupPageViewModel;
+import views.admin.ti.TrustedIntermediaryGroupIndexPageView;
+import views.admin.ti.TrustedIntermediaryGroupIndexPageViewModel;
 import views.admin.ti.TrustedIntermediaryGroupListPageView;
 import views.admin.ti.TrustedIntermediaryGroupListPageViewModel;
-import views.admin.ti.TrustedIntermediaryGroupListView;
 import views.components.QuestionSortOption;
 
 /** Controller for admins to manage trusted intermediaries of programs. */
-public class TrustedIntermediaryManagementController extends Controller {
-  private final TrustedIntermediaryGroupListView listView;
+public final class TrustedIntermediaryManagementController extends Controller {
   private final AccountRepository accountRepository;
   private final FormFactory formFactory;
-  private final EditTrustedIntermediaryGroupView editView;
+  private final EditTrustedIntermediaryGroupPageView editPageView;
   private final SettingsManifest settingsManifest;
   private final TrustedIntermediaryGroupListPageView trustedIntermediaryGroupListPageView;
+  private final TrustedIntermediaryGroupIndexPageView indexPageView;
 
   @Inject
   public TrustedIntermediaryManagementController(
-      TrustedIntermediaryGroupListView listView,
-      EditTrustedIntermediaryGroupView editView,
+      EditTrustedIntermediaryGroupPageView editPageView,
       AccountRepository accountRepository,
       FormFactory formFactory,
       SettingsManifest settingsManifest,
-      TrustedIntermediaryGroupListPageView trustedIntermediaryGroupListPageView) {
-    this.listView = Preconditions.checkNotNull(listView);
+      TrustedIntermediaryGroupListPageView trustedIntermediaryGroupListPageView,
+      TrustedIntermediaryGroupIndexPageView indexPageView) {
     this.accountRepository = Preconditions.checkNotNull(accountRepository);
     this.formFactory = Preconditions.checkNotNull(formFactory);
-    this.editView = Preconditions.checkNotNull(editView);
+    this.editPageView = Preconditions.checkNotNull(editPageView);
     this.settingsManifest = Preconditions.checkNotNull(settingsManifest);
     this.trustedIntermediaryGroupListPageView =
         Preconditions.checkNotNull(trustedIntermediaryGroupListPageView);
+    this.indexPageView = Preconditions.checkNotNull(indexPageView);
   }
 
   /** Return a HTML page displaying all trusted intermediary groups. */
@@ -145,7 +149,15 @@ public class TrustedIntermediaryManagementController extends Controller {
       return ok(trustedIntermediaryGroupListPageView.render(request, model))
           .as(Http.MimeTypes.HTML);
     }
-    return ok(listView.render(accountRepository.listTrustedIntermediaryGroups(), request));
+
+    TrustedIntermediaryGroupIndexPageViewModel model =
+        new TrustedIntermediaryGroupIndexPageMapper()
+            .map(
+                accountRepository.listTrustedIntermediaryGroups(),
+                request.flash().get(FlashKey.PROVIDED_NAME),
+                request.flash().get(FlashKey.PROVIDED_DESCRIPTION),
+                request.flash().get(FlashKey.ERROR));
+    return ok(indexPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
   /** POST endpoint for creating a new trusted intermediary group. */
@@ -208,7 +220,14 @@ public class TrustedIntermediaryManagementController extends Controller {
     if (tiGroup.isEmpty()) {
       return notFound("no such group.");
     }
-    return ok(editView.render(tiGroup.get(), request));
+
+    EditTrustedIntermediaryGroupPageViewModel model =
+        new EditTrustedIntermediaryGroupPageMapper()
+            .map(
+                tiGroup.get(),
+                request.flash().get(FlashKey.PROVIDED_EMAIL_ADDRESS),
+                request.flash().get(FlashKey.ERROR));
+    return ok(editPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
   /** POST endpoint for deleting a trusted intermediary group. */

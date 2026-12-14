@@ -1,5 +1,6 @@
 package views.applicant.blocks;
 
+import static com.google.common.base.Preconditions.checkNotNull;
 import static services.applicant.ApplicantPersonalInfo.ApplicantType.GUEST;
 
 import com.google.common.annotations.VisibleForTesting;
@@ -8,6 +9,8 @@ import controllers.LanguageUtils;
 import controllers.applicant.ApplicantRequestedAction;
 import controllers.applicant.ApplicantRoutes;
 import forms.questions.EnumeratorQuestionForm;
+import java.time.Clock;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,10 +30,13 @@ import services.applicant.question.AddressQuestion;
 import services.applicant.question.ApplicantQuestion;
 import services.applicant.question.MapQuestion;
 import services.cloud.ApplicantFileNameFormatter;
+import services.cloud.PublicFileNameFormatter;
+import services.cloud.PublicStorageClient;
 import services.cloud.StorageUploadRequest;
 import services.geojson.Feature;
 import services.geojson.FeatureCollection;
 import services.question.types.MapQuestionDefinition.MapValidationPredicates;
+import services.question.types.QuestionDefinition;
 import services.question.types.QuestionType;
 import services.settings.SettingsManifest;
 import views.applicant.ApplicantBaseView;
@@ -41,16 +47,9 @@ import views.trustedintermediary.ApplicationBaseViewParams;
 
 /** Renders a page for answering questions in a program screen (block). */
 public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
-  /**
-   * This fallback should not ever be reached, but it is here in the event that the {@link
-   * SettingsManifest} can't find it in the config to allow for basic functionality to continue.
-   * This should be kept in sync with the config value `file_upload_allowed_file_type_specifiers` in
-   * the application.conf file.
-   */
-  private static final String ALLOWED_FILE_TYPE_SPECIFIERS_FALLBACK = "image/*,.pdf";
-
   private final FileUploadViewStrategy fileUploadViewStrategy;
   private final GeoJsonDataRepository mapDataRepository;
+  private final PublicStorageClient publicStorageClient;
 
   @Inject
   ApplicantProgramBlockEditView(
@@ -62,7 +61,9 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
       SettingsManifest settingsManifest,
       LanguageUtils languageUtils,
       DeploymentType deploymentType,
-      GeoJsonDataRepository mapDataRepository) {
+      Clock clock,
+      GeoJsonDataRepository mapDataRepository,
+      PublicStorageClient publicStorageClient) {
     super(
         templateEngine,
         playThymeleafContextFactory,
@@ -70,9 +71,11 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
         applicantRoutes,
         settingsManifest,
         languageUtils,
-        deploymentType);
+        deploymentType,
+        clock);
     this.fileUploadViewStrategy = fileUploadViewStrategy;
     this.mapDataRepository = mapDataRepository;
+    this.publicStorageClient = checkNotNull(publicStorageClient);
   }
 
   public String render(Request request, ApplicationBaseViewParams applicationParams) {
@@ -145,9 +148,7 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
           "maxFileSizeMb", applicationParams.applicantStorageClient().getFileLimitMb());
       context.setVariable(
           "fileUploadAllowedFileTypeSpecifiers",
-          settingsManifest
-              .getFileUploadAllowedFileTypeSpecifiers()
-              .orElse(ALLOWED_FILE_TYPE_SPECIFIERS_FALLBACK));
+          settingsManifest.getFileUploadAllowedFileTypeSpecifiers().get());
       context.setVariable(
           "hxSelectFileForUploadUrl",
           applicantRoutes
@@ -193,13 +194,25 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
       context.setVariable(
           "isNameSuffixEnabled", settingsManifest.getNameSuffixDropdownEnabled(request));
 
-      // Initial-question context for enumerator blocks when enumerator improvements are enabled and
-      // the enumerator has an initial question configured. When absent, the enumerator fragment
-      // falls back to the legacy text input.
-      if (settingsManifest.getEnumeratorImprovementsEnabled(request)
-          && applicationParams.block().getInitialQuestion().isPresent()) {
+      // Whether the enumerator block uses the initial-question flow (the enumerator improvements
+      // flag is on and the enumerator has an initial question). Used to suppress blank/duplicate-
+      // blank entry error validation when the initial-question fields report those errors
+      // themselves, and to word the duplicate-entry error for the initial question's type.
+      // TODO(#11943): Part of the initialQuestionFlowIsActive signal; remove with the blank-name
+      // check in EnumeratorQuestion.
+      boolean initialQuestionFlowIsActive = applicationParams.block().initialQuestionFlowIsActive();
+      context.setVariable(
+          "initialQuestionTypeIfFlowIsActive",
+          applicationParams.block().initialQuestionTypeIfFlowIsActive());
+
+      // Initial-question context for enumerator blocks using the initial-question flow. When
+      // absent, the enumerator fragment falls back to the legacy text input.
+      if (initialQuestionFlowIsActive) {
         setInitialQuestionContext(context, applicationParams);
       }
+      context.setVariable(
+          "imagesInQuestionFeatureEnabled",
+          settingsManifest.getImagesInQuestionFeatureEnabled(request));
 
       return templateEngine.process("applicant/blocks/ApplicantProgramBlockEditTemplate", context);
     }
@@ -345,7 +358,7 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
   // Returns a mapping from Question ID to Renderer params for that question.
   private Map<Long, ApplicantQuestionRendererParams> getApplicantQuestionRendererParams(
       ApplicationBaseViewParams params) {
-    AtomicInteger ordinalErrorCount = new AtomicInteger(0);
+    AtomicInteger errorCount = new AtomicInteger(0);
 
     return params.block().getVisibleQuestions().stream()
         .collect(
@@ -353,7 +366,7 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
                 question -> question.getQuestionDefinition().getId(),
                 question -> {
                   if (question.hasErrors()) {
-                    ordinalErrorCount.incrementAndGet();
+                    errorCount.incrementAndGet();
                   }
                   ApplicantQuestionRendererParams.Builder paramsBuilder =
                       ApplicantQuestionRendererParams.builder()
@@ -363,7 +376,7 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
                               calculateAutoFocusTarget(
                                   params.errorDisplayMode(),
                                   params.block().hasErrors(),
-                                  ordinalErrorCount.get()));
+                                  errorCount.get()));
                   if (question.getType().equals(QuestionType.MAP)) {
                     paramsBuilder.setGeoJson(getQuestionGeoJsonData(question));
                   }
@@ -376,6 +389,19 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
                                 getFileUploadSignedRequestKey(params), redirectWithFile(params));
                     paramsBuilder.setSignedFileUploadRequest(signedRequest);
                   }
+
+                  QuestionDefinition qd = question.getQuestionDefinition();
+                  if (qd.getImageFileKey().isPresent() && !qd.getImageFileKey().get().isBlank()) {
+                    String fileKey = qd.getImageFileKey().get();
+                    if (PublicFileNameFormatter.isFileKeyForPublicQuestionImage(fileKey)) {
+                      paramsBuilder.setQuestionImageUrl(
+                          publicStorageClient.getPublicDisplayUrl(fileKey));
+                      qd.getLocalizedImageDescription()
+                          .map(desc -> desc.getOrDefault(params.messages().lang().toLocale()))
+                          .ifPresent(paramsBuilder::setQuestionImageAltText);
+                    }
+                  }
+
                   return paramsBuilder.build();
                 }));
   }
@@ -434,10 +460,10 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
   static ApplicantQuestionRendererParams.AutoFocusTarget calculateAutoFocusTarget(
       ApplicantQuestionRendererParams.ErrorDisplayMode errorDisplayMode,
       boolean formHasErrors,
-      int ordinalErrorCount) {
+      int errorCount) {
     if (formHasErrors
         && ApplicantQuestionRendererParams.ErrorDisplayMode.shouldShowErrors(errorDisplayMode)
-        && ordinalErrorCount == 1) {
+        && errorCount == 1) {
       return ApplicantQuestionRendererParams.AutoFocusTarget.FIRST_ERROR;
     }
     return ApplicantQuestionRendererParams.AutoFocusTarget.NONE;
@@ -451,17 +477,111 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
    */
   private void setInitialQuestionContext(
       ThymeleafModule.PlayThymeleafContext context, ApplicationBaseViewParams params) {
+    List<ApplicantQuestion> contextualizedInitialQuestions =
+        params.block().getContextualizedInitialQuestions();
     context.setVariable("initialQuestionType", params.block().getInitialQuestion().get().getType());
+    context.setVariable("contextualizedInitialQuestions", contextualizedInitialQuestions);
     context.setVariable(
-        "contextualizedInitialQuestions", params.block().getContextualizedInitialQuestions());
-    // TODO (#13398): Show validation errors and set the autofocus target
+        "enumeratorQuestion", params.block().getEnumeratorQuestion().createEnumeratorQuestion());
+    context.setVariable(
+        "hxAddEnumeratorEntityUrl",
+        applicantRoutes
+            .hxAddEnumeratorEntity(
+                params.profile(), params.applicantId(), params.programId(), params.block().getId())
+            .url());
+    // Build separate renderer params per entity so autofocus is calculated within a single
+    // entity answer. As with the standalone questions in getApplicantQuestionRendererParams,
+    // a running error count lets calculateAutoFocusTarget focus only the first entity row that has
+    // an error.
+    AtomicInteger errorCount = new AtomicInteger(0);
+    List<ApplicantQuestionRendererParams.AutoFocusTarget> autofocusTargets =
+        contextualizedInitialQuestions.stream()
+            .map(
+                initialQuestion -> {
+                  if (initialQuestion.hasErrors()) {
+                    errorCount.incrementAndGet();
+                  }
+                  return calculateAutoFocusTarget(
+                      params.errorDisplayMode(), params.block().hasErrors(), errorCount.get());
+                })
+            .collect(Collectors.toCollection(ArrayList::new));
+    // A list-level error (required, too few or too many items, duplicate names) has no field of its
+    // own. When no row has its own error to focus, focus the first row's first field, whose
+    // description starts with the list-level error, so the error is read. With no rows, the
+    // fragment autofocuses the Add button instead.
+    if (!autofocusTargets.isEmpty()
+        && autofocusTargets.stream()
+            .noneMatch(ApplicantQuestionRendererParams.AutoFocusTarget.FIRST_ERROR::equals)
+        && showsListLevelErrors(params)) {
+      autofocusTargets.set(0, ApplicantQuestionRendererParams.AutoFocusTarget.FIRST_FIELD);
+    }
+    List<ApplicantQuestionRendererParams> initialQuestionRendererParamsList =
+        autofocusTargets.stream()
+            .map(
+                autofocusTarget ->
+                    ApplicantQuestionRendererParams.builder()
+                        .setMessages(params.messages())
+                        .setErrorDisplayMode(params.errorDisplayMode())
+                        .setAutofocus(autofocusTarget)
+                        .build())
+            .collect(Collectors.toList());
+    context.setVariable("initialQuestionRendererParamsList", initialQuestionRendererParamsList);
+  }
+
+  /**
+   * Returns true if the enumerator on this block has list-level errors to show, using the same
+   * initial-question-flow signal as the enumerator fragment so a blank entity name in the new flow
+   * isn't counted.
+   */
+  private static boolean showsListLevelErrors(ApplicationBaseViewParams params) {
+    if (!ApplicantQuestionRendererParams.ErrorDisplayMode.shouldShowErrors(
+        params.errorDisplayMode())) {
+      return false;
+    }
+    ApplicantQuestion enumerator = params.block().getEnumeratorQuestion();
+    // TODO(#11943): Part of the initialQuestionFlowIsActive signal; call createEnumeratorQuestion()
+    // with no args when removing the blank-name check in EnumeratorQuestion.
+    var listErrors =
+        enumerator
+            .createEnumeratorQuestion(params.block().initialQuestionTypeIfFlowIsActive())
+            .getValidationErrors()
+            .get(enumerator.getContextualizedPath());
+    return listErrors != null && !listErrors.isEmpty();
+  }
+
+  /**
+   * Renders a single new enumerator repeated entity row for the HTMX add-entity flow. When the row
+   * is the first entity, its aria references the enumerator title/help, whose element ids are
+   * derived from {@code enumeratorQuestionId}. For subsequent rows the enumerator id is unused.
+   */
+  public String hxRenderNewEnumeratorEntityRow(
+      Request request,
+      ApplicantQuestion contextualizedInitialQuestion,
+      ApplicantQuestion enumeratorApplicantQuestion,
+      int entityIndex,
+      String enumeratorQuestionId,
+      play.i18n.Messages messages) {
+    ThymeleafModule.PlayThymeleafContext context = playThymeleafContextFactory.create(request);
+    context.setVariable("contextualizedInitialQuestion", contextualizedInitialQuestion);
+    context.setVariable("initialQuestionType", contextualizedInitialQuestion.getType());
+    context.setVariable(
+        "enumeratorQuestion", enumeratorApplicantQuestion.createEnumeratorQuestion());
+    context.setVariable("entityIndex", entityIndex);
+    context.setVariable("questionId", enumeratorQuestionId);
+    context.setVariable("stateAbbreviations", AddressQuestion.STATE_ABBREVIATIONS);
+    context.setVariable("nameSuffixOptions", Suffix.values());
+    context.setVariable(
+        "isNameSuffixEnabled", settingsManifest.getNameSuffixDropdownEnabled(request));
+    // A brand new entity row has no answers yet, so never shows errors.
     context.setVariable(
         "initialQuestionRendererParams",
         ApplicantQuestionRendererParams.builder()
-            .setMessages(params.messages())
+            .setMessages(messages)
             .setErrorDisplayMode(ApplicantQuestionRendererParams.ErrorDisplayMode.HIDE_ERRORS)
             .setAutofocus(ApplicantQuestionRendererParams.AutoFocusTarget.NONE)
             .build());
+
+    return templateEngine.process("questiontypes/EnumeratorNewEntityRowPartial", context);
   }
 
   private void addFileUploadParameters(
@@ -473,9 +593,7 @@ public final class ApplicantProgramBlockEditView extends ApplicantBaseView {
     context.setVariable("maxFileSizeMb", params.applicantStorageClient().getFileLimitMb());
     context.setVariable(
         "fileUploadAllowedFileTypeSpecifiers",
-        settingsManifest
-            .getFileUploadAllowedFileTypeSpecifiers()
-            .orElse(ALLOWED_FILE_TYPE_SPECIFIERS_FALLBACK));
+        settingsManifest.getFileUploadAllowedFileTypeSpecifiers().get());
 
     final String previousBlockRoute;
     final String reviewRoute;

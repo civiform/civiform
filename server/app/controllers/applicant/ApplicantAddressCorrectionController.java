@@ -7,6 +7,7 @@ import actions.ProgramDisabledAction;
 import auth.Authorizers;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import auth.controllers.MissingOptionalException;
 import com.google.common.collect.ImmutableList;
 import controllers.CiviFormController;
@@ -41,7 +42,7 @@ import views.applicant.addresscorrection.AddressCorrectionBlockView;
  * question for which address correction is enabled
  */
 @With(ProgramDisabledAction.class)
-public class ApplicantAddressCorrectionController extends CiviFormController {
+public final class ApplicantAddressCorrectionController extends CiviFormController {
 
   private final ApplicantService applicantService;
   private final MessagesApi messagesApi;
@@ -50,6 +51,8 @@ public class ApplicantAddressCorrectionController extends CiviFormController {
   private final ProgramSlugHandler programSlugHandler;
   private final AddressSuggestionJsonSerializer addressSuggestionJsonSerializer;
   private final MonitoringMetricCounters metricCounters;
+
+  private final ProgramAccessChecks programAccessChecks;
 
   @Inject
   public ApplicantAddressCorrectionController(
@@ -61,7 +64,9 @@ public class ApplicantAddressCorrectionController extends CiviFormController {
       VersionRepository versionRepository,
       ProgramSlugHandler programSlugHandler,
       AddressSuggestionJsonSerializer addressSuggestionJsonSerializer,
-      MonitoringMetricCounters metricCounters) {
+      MonitoringMetricCounters metricCounters,
+      ProgramAccessChecks programAccessChecks) {
+    this.programAccessChecks = checkNotNull(programAccessChecks);
     super(profileUtils, versionRepository);
     this.applicantService = checkNotNull(applicantService);
     this.messagesApi = checkNotNull(messagesApi);
@@ -152,12 +157,19 @@ public class ApplicantAddressCorrectionController extends CiviFormController {
                 checkApplicantAuthorization(request, applicantId)
                     .thenCompose(
                         v ->
+                            programAccessChecks.checkProgramAuthorization(
+                                request, applicantId, programId))
+                    .thenCompose(
+                        v ->
                             supplyAsync(
                                     () -> {
                                       ReadOnlyApplicantProgramService roApplicantProgramService =
                                           applicantService
                                               .getReadOnlyApplicantProgramService(
-                                                  applicantId, programId)
+                                                  applicantId,
+                                                  programId,
+                                                  settingsManifest.getEnumeratorImprovementsEnabled(
+                                                      request))
                                               .toCompletableFuture()
                                               .join();
                                       Block thisBlockUpdated =

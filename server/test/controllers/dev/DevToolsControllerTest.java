@@ -20,7 +20,7 @@ import play.mvc.Result;
 import play.test.Helpers;
 import repository.VersionRepository;
 
-public class DevToolsControllerTest {
+public final class DevToolsControllerTest {
 
   private Optional<Application> maybeApp = Optional.empty();
   private DevToolsController controller;

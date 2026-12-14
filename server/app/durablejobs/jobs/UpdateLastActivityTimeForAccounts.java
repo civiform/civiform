@@ -11,7 +11,7 @@ import models.PersistedDurableJobModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class UpdateLastActivityTimeForAccounts extends DurableJob {
+public final class UpdateLastActivityTimeForAccounts extends DurableJob {
   private static final Logger logger =
       LoggerFactory.getLogger(UpdateLastActivityTimeForAccounts.class);
   private final Database database;
@@ -32,7 +32,7 @@ public class UpdateLastActivityTimeForAccounts extends DurableJob {
     logger.debug("Starting job to calculate last activity time for accounts");
     Transaction jobTransaction = database.beginTransaction(TxIsolation.SERIALIZABLE);
     String sqlUpdate =
-        """
+"""
 UPDATE accounts
 SET last_activity_time = subquery.last_activity_time
 FROM (

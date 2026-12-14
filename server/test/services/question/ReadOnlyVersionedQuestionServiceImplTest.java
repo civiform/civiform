@@ -15,7 +15,7 @@ import services.question.exceptions.QuestionNotFoundException;
 import services.question.types.QuestionType;
 import support.TestQuestionBank;
 
-public class ReadOnlyVersionedQuestionServiceImplTest extends ResetPostgres {
+public final class ReadOnlyVersionedQuestionServiceImplTest extends ResetPostgres {
   private VersionRepository versionRepository;
   private TestQuestionBank testQuestionBank;
   private QuestionModel nameQuestion;

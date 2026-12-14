@@ -8,7 +8,7 @@ import java.time.Instant;
 import java.time.ZoneId;
 import org.junit.Test;
 
-public class RetryAfterHeaderParserTest {
+public final class RetryAfterHeaderParserTest {
   private final Clock clock = Clock.fixed(Instant.parse("2015-10-21T07:28:00Z"), ZoneId.of("UTC"));
 
   @Test

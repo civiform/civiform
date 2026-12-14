@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.Test;
 import services.question.exceptions.InvalidQuestionTypeException;
 
-public class QuestionTypeTest {
+public final class QuestionTypeTest {
 
   @Test
   public void label_regular() {

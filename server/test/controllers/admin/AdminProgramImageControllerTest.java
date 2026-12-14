@@ -47,7 +47,7 @@ import views.admin.programs.ProgramImageView;
 
 @RunWith(JUnitParamsRunner.class)
 @SuppressWarnings("deprecation") // Uses legacy AdminProgramImageController.updateDescription.
-public class AdminProgramImageControllerTest extends ResetPostgres {
+public final class AdminProgramImageControllerTest extends ResetPostgres {
   private static final String VALID_FILE_KEY = "program-summary-image/program-1/myImage.png";
 
   private ProgramService programService;
@@ -72,19 +72,6 @@ public class AdminProgramImageControllerTest extends ResetPostgres {
             messagesApi,
             instanceOf(ProfileUtils.class),
             instanceOf(VersionRepository.class));
-  }
-
-  @Test
-  public void uploadProgramImage_featureFlagDisabled_returnsNotFound() {
-    ProgramModel program = ProgramBuilder.newDraftProgram("test name").build();
-
-    Result result =
-        controller.uploadProgramImage(
-            fakeRequestBuilder().method("POST").build(),
-            program.id,
-            ProgramEditStatus.CREATION.name());
-
-    assertThat(result.status()).isEqualTo(NOT_FOUND);
   }
 
   @Test

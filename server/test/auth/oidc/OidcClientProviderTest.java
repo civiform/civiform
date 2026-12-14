@@ -25,7 +25,7 @@ import repository.ResetPostgres;
 import repository.StoredFileRepository;
 
 @RunWith(JUnitParamsRunner.class)
-public class OidcClientProviderTest extends ResetPostgres {
+public final class OidcClientProviderTest extends ResetPostgres {
   private OidcClientProvider oidcClientProvider;
   private ProfileFactory profileFactory;
   private static AccountRepository accountRepository;

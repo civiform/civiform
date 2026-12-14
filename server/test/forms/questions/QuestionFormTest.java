@@ -16,9 +16,9 @@ import services.question.types.QuestionDefinitionConfig;
 import services.question.types.QuestionType;
 import services.question.types.StaticContentQuestionDefinition;
 
-public class QuestionFormTest {
+public final class QuestionFormTest {
 
-  private static class TestQuestionForm extends QuestionForm {
+  private static final class TestQuestionForm extends QuestionForm {
 
     TestQuestionForm() {
       super();

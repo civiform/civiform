@@ -5,17 +5,6 @@ import views.components.ButtonStyles;
 /** Styles for admin pages. */
 public final class AdminStyles {
 
-  public static final String LINK_SELECTED =
-      StyleUtils.joinStyles("m-2", "border-blue-400", "border-b-2");
-
-  public static final String LINK_NOT_SELECTED = StyleUtils.joinStyles("m-2");
-
-  public static final String LANGUAGE_LINK_SELECTED =
-      StyleUtils.joinStyles(ReferenceClasses.ADMIN_LANGUAGE_LINK, LINK_SELECTED);
-
-  public static final String LANGUAGE_LINK_NOT_SELECTED =
-      StyleUtils.joinStyles(ReferenceClasses.ADMIN_LANGUAGE_LINK, LINK_NOT_SELECTED);
-
   public static final String BODY_GRADIENT_STYLE =
       StyleUtils.joinStyles("bg-gradient-to-r", "from-gray-100", "via-white", "to-gray-100");
 
@@ -26,15 +15,6 @@ public final class AdminStyles {
           "w-6",
           "text-center",
           "text-gray-500",
-          StyleUtils.hover("bg-gray-200", "text-gray-900"));
-
-  public static final String DELETE_ICON_BUTTON =
-      StyleUtils.joinStyles(
-          "bg-transparent",
-          "p-0",
-          "w-6",
-          "text-center",
-          "text-blue-900",
           StyleUtils.hover("bg-gray-200", "text-gray-900"));
 
   public static final String BODY =

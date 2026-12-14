@@ -1,0 +1,27 @@
+%NAME cf:select - Thymeleaf th:data-* attributes
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'tracking'
+name = 'tracking'
+label = 'Tracking'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:data-testid="${id}"
+  th:data-analytics="${name}">
+  <option value="">Select</option>
+  <option value="option1">Option 1</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="tracking">Tracking</label
+  ><span id="error-message-tracking" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select" id="tracking" name="tracking" data-testid="tracking" data-analytics="tracking">
+    <option value="">Select</option>
+    <option value="option1">Option 1</option>
+  </select
+></div>

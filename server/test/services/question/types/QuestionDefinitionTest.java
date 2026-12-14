@@ -9,6 +9,8 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 import junitparams.JUnitParamsRunner;
+import junitparams.Parameters;
+import junitparams.naming.TestCaseName;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -22,7 +24,7 @@ import services.question.types.MultiOptionQuestionDefinition.MultiOptionQuestion
 import services.question.types.TextQuestionDefinition.TextValidationPredicates;
 
 @RunWith(JUnitParamsRunner.class)
-public class QuestionDefinitionTest {
+public final class QuestionDefinitionTest {
   private QuestionDefinitionBuilder builder;
   private QuestionDefinitionConfig.Builder configBuilder;
 
@@ -308,6 +310,25 @@ public class QuestionDefinitionTest {
   }
 
   @Test
+  public void validateBadQuestion_withEnumeratorImprovementsEnabled_returnsDefaultErrors() {
+    QuestionDefinition question =
+        new TextQuestionDefinition(
+            configBuilder
+                .setName("")
+                .setDescription("")
+                .setQuestionText(LocalizedStrings.of())
+                .setQuestionHelpText(LocalizedStrings.empty())
+                .build());
+    assertThat(
+            question.validate(
+                /* previousDefinition= */ Optional.empty(),
+                /* enumeratorImprovementsEnabled= */ true))
+        .containsOnly(
+            CiviFormError.of("Administrative identifier cannot be blank"),
+            CiviFormError.of("Question text cannot be blank"));
+  }
+
+  @Test
   public void validate_withRepeatedQuestion_missingEntityNameFormatString_returnsErrors()
       throws Exception {
     QuestionDefinition question = builder.setEnumeratorId(Optional.of(1L)).build();
@@ -496,5 +517,55 @@ public class QuestionDefinitionTest {
 
     assertThat(definition.getSupportedLocales())
         .containsExactly(Locale.US, Locale.forLanguageTag("es-US"), Locale.FRANCE);
+  }
+
+  @Test
+  @Parameters(method = "questionNameKeyCases")
+  @TestCaseName("{method}(\"{0}\" -> \"{1}\")")
+  public void getQuestionNameKey_formatsAdminName(String adminName, String expectedKey)
+      throws UnsupportedQuestionTypeException {
+    QuestionDefinition question = builder.setName(adminName).build();
+
+    assertThat(question.getQuestionNameKey()).isEqualTo(expectedKey);
+  }
+
+  /**
+   * Each case is {admin name, expected key}. The first value is the question's admin name,
+   * typically entered by an admin or generated from one (for copies); the second is the key {@link
+   * QuestionDefinition#getQuestionNameKey()} should produce from it.
+   *
+   * <p>Keys keep only letters and spaces, then turn each space into an underscore. Generated copy
+   * names must stay distinct after that, which is why copy counts use letters (legacy) or words,
+   * never digits.
+   */
+  @SuppressWarnings("unused") // Used by @Parameters
+  private static Object[] questionNameKeyCases() {
+    return new Object[] {
+      new Object[] {"sample question", "sample_question"},
+      new Object[] {"Sample Question", "Sample_Question"},
+      new Object[] {"name-question", "namequestion"},
+      // Legacy copy names: " -_- a", " -_- b", ...
+      new Object[] {"sample question -_- a", "sample_question__a"},
+      new Object[] {"sample question -_- b", "sample_question__b"},
+      new Object[] {"sample question -_- aa", "sample_question__aa"},
+      new Object[] {"name-question -_- a", "namequestion__a"},
+      // Current copy names: " - copy", " - copy two", ...
+      new Object[] {"sample question - copy", "sample_question__copy"},
+      new Object[] {"sample question - copy two", "sample_question__copy_two"},
+      new Object[] {"sample question - copy twenty one", "sample_question__copy_twenty_one"},
+      new Object[] {"sample question - copy one hundred", "sample_question__copy_one_hundred"},
+      // A legacy name copied with the current format keeps both suffixes.
+      new Object[] {"sample question -_- a - copy", "sample_question__a__copy"},
+      // List set copies: "<question> (<list set>)"
+      new Object[] {"license date (pet list set)", "license_date_pet_list_set"},
+      new Object[] {"license date (pet list set) -_- a", "license_date_pet_list_set__a"},
+      new Object[] {"license date (pet list set) - copy", "license_date_pet_list_set__copy"},
+      new Object[] {
+        "license date (pet list set) - copy two", "license_date_pet_list_set__copy_two"
+      },
+      // Digits are dropped, so names that differ only by a number share a key.
+      new Object[] {"sample question 2", "sample_question_"},
+      new Object[] {"sample question 3", "sample_question_"},
+    };
   }
 }

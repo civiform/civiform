@@ -11,7 +11,7 @@ import play.libs.ws.WSRequest;
  * This is a decorator for {@link WSClient} that allows for customizing the HTTP headers before
  * having to commit to calling the URL.
  */
-public class WSClientWithHttpHeader implements WSClient {
+public final class WSClientWithHttpHeader implements WSClient {
   private final WSClient wsClient;
   private final Map<String, List<String>> headers = new HashMap<>();
 

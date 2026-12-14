@@ -14,9 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: check out ${{ env.GITHUB_REF }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Build test container
         env:
@@ -37,7 +37,7 @@ jobs:
         run: bin/run-test-ci
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         with:
@@ -51,9 +51,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: check out ${{ env.GITHUB_REF }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Build test container
         env:
@@ -70,6 +70,9 @@ jobs:
 
     outputs:
       matrix: ${{ steps.build-matrix.outputs.matrix }}
+      # Number of shards per cloud. Not strategy.job-total, which counts every job in the matrix
+      # (20 when both clouds run), so half the shards would never run.
+      shard_total: ${{ steps.build-matrix.outputs.shard_total }}
 
     steps:
       - id: build-matrix
@@ -84,14 +87,15 @@ jobs:
           echo "BranchName: $BRANCH_NAME"
           echo "$BRANCH_NAME" | grep --quiet --ignore-case "azure"
           if [[ $? -eq 0 ]]; then
-              matrix='{"cloud": ["aws", "azure"], "shard_number": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}'
+              matrix='{"cloud": ["aws", "azure"], "shard_number": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}'
           else
-              matrix='{"cloud": ["aws"], "shard_number": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}'
+              matrix='{"cloud": ["aws"], "shard_number": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}'
           fi
           # Re-enable error checking
           set -e
           echo "matrix=${matrix}"
           echo "matrix=${matrix}" >> $GITHUB_OUTPUT
+          echo "shard_total=$(echo "${matrix}" | jq '.shard_number | length')" >> $GITHUB_OUTPUT
 
   run_browser_tests:
     needs: setup-browser-test-matrix
@@ -101,10 +105,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: check out ${{ env.GITHUB_REF }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Build test app container
         env:
@@ -142,9 +146,9 @@ jobs:
           CI: true
         run: |
           if [[ "${{ matrix.cloud }}" == "azure" ]]; then
-            bin/run-browser-tests-ci --shard="${{ matrix.shard_number }}/${{ strategy.job-total }}" --grep-invert "@skip-on-azure"
+            bin/run-browser-tests-ci --shard="${{ matrix.shard_number }}/${{ needs.setup-browser-test-matrix.outputs.shard_total }}" --grep-invert "@skip-on-azure"
           else
-            bin/run-browser-tests-ci --shard="${{ matrix.shard_number }}/${{ strategy.job-total }}"
+            bin/run-browser-tests-ci --shard="${{ matrix.shard_number }}/${{ needs.setup-browser-test-matrix.outputs.shard_total }}"
           fi
 
       # We'll treat aws as the source of truth for images snapshots. Attempts to run both will
@@ -159,7 +163,7 @@ jobs:
       # We want this for aws and azure so we have access to what happened in failed tests.
       - name: Upload image diff outputs
         if: failure()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: image diff output directory (${{ matrix.cloud }}) - shard-${{ matrix.shard_number }}-run-${{ github.run_attempt }}
           retention-days: 3
@@ -169,7 +173,7 @@ jobs:
       # attempt to update the same images
       - name: Upload updated snapshots
         if: ${{ matrix.cloud == 'aws' && failure() }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: updated snapshots output directory (${{ matrix.cloud }}) - shard-${{ matrix.shard_number }}-run-${{ github.run_attempt }}
           retention-days: 3
@@ -179,7 +183,7 @@ jobs:
       # have access to what happened in failed tests.
       - name: Upload test videos on failure
         if: failure()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tests videos (${{ matrix.cloud }}) - shard-${{ matrix.shard_number }}-run-${{ github.run_attempt }}
           retention-days: 3
@@ -188,13 +192,15 @@ jobs:
             browser-test/tmp/videos/
 
       # Upload the Playwright JSON report from passing runs. It carries per-test durations, which
-      # is the data needed to balance shards by time rather than by file count. Note the gate is
+      # browser-test/bin/update_shard_durations.mjs turns into browser-test/shard-durations.json,
+      # used by browser-test/bin/shard_tests.mjs to balance shards by time rather than by test
+      # count. Note the gate is
       # coarse: success() only skips shards where a test failed even after its retry. A test that
       # fails and then passes on retry is still uploaded with both attempts, each carrying `status`
       # and `retry`, so anything balancing on this data must filter to passed results itself.
       - name: Upload test results JSON
         if: success()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: test results json (${{ matrix.cloud }}) - shard-${{ matrix.shard_number }}-run-${{ github.run_attempt }}
           retention-days: 3
@@ -208,9 +214,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: check out ${{ env.GITHUB_REF }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Build prod container
         env:

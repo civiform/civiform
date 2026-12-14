@@ -1,0 +1,36 @@
+%NAME cf:radio - item with selected attribute renders checked
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'size'
+name = 'size'
+label = 'Size'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <item id="small" value="small" label="Small"/>
+  <item id="medium" value="medium" label="Medium" selected="true"/>
+  <item id="large" value="large" label="Large"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Size</legend
+    ><span id="error-message-size" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="small" name="size" value="small"
+      /><label class="usa-radio__label" for="small">Small</label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="medium" name="size" value="medium" checked="checked"
+      /><label class="usa-radio__label" for="medium">Medium</label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="large" name="size" value="large"
+      /><label class="usa-radio__label" for="large">Large</label
+    ></div
+  ></fieldset
+></div>

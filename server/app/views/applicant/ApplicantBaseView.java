@@ -5,14 +5,15 @@ import static services.applicant.ApplicantPersonalInfo.ApplicantType.GUEST;
 
 import actions.RouteExtractor;
 import auth.CiviFormProfile;
-import auth.FakeAdminClient;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import controllers.LanguageUtils;
 import controllers.applicant.ApplicantRoutes;
 import controllers.routes;
+import java.time.Clock;
 import java.util.Optional;
 import modules.ThymeleafModule;
+import org.apache.commons.lang3.StringUtils;
 import org.thymeleaf.TemplateEngine;
 import play.i18n.Lang;
 import play.i18n.Messages;
@@ -28,6 +29,8 @@ import services.settings.SettingsManifest;
 import views.CspUtil;
 import views.components.Icons;
 import views.html.helper.CSRF;
+import views.shared.BannerUtils;
+import views.shared.DemoBanner;
 import views.shared.FeatureFlags;
 
 public abstract class ApplicantBaseView {
@@ -38,6 +41,7 @@ public abstract class ApplicantBaseView {
   protected final SettingsManifest settingsManifest;
   protected final LanguageUtils languageUtils;
   protected final boolean isDevOrStaging;
+  protected final Clock clock;
   protected static final String THEME_PRIMARY_HEX = "#005ea2";
   protected static final String THEME_PRIMARY_DARKER_HEX = "#162e51";
 
@@ -48,7 +52,8 @@ public abstract class ApplicantBaseView {
       ApplicantRoutes applicantRoutes,
       SettingsManifest settingsManifest,
       LanguageUtils languageUtils,
-      DeploymentType deploymentType) {
+      DeploymentType deploymentType,
+      Clock clock) {
     this.templateEngine = checkNotNull(templateEngine);
     this.playThymeleafContextFactory = checkNotNull(playThymeleafContextFactory);
     this.bundledAssetsFinder = checkNotNull(bundledAssetsFinder);
@@ -56,6 +61,7 @@ public abstract class ApplicantBaseView {
     this.settingsManifest = checkNotNull(settingsManifest);
     this.languageUtils = checkNotNull(languageUtils);
     this.isDevOrStaging = checkNotNull(deploymentType).isDevOrStaging();
+    this.clock = checkNotNull(clock);
   }
 
   protected ThymeleafModule.PlayThymeleafContext createThymeleafContext(
@@ -122,9 +128,14 @@ public abstract class ApplicantBaseView {
 
     // Add auth parameters.
     boolean isTi = profile.map(CiviFormProfile::isTrustedIntermediary).orElse(false);
+    boolean isAdminOrTi =
+        profile
+            .map(p -> p.isCiviFormAdmin() || p.isProgramAdmin() || p.isTrustedIntermediary())
+            .orElse(false);
     boolean isGuest = applicantPersonalInfo.getType() == GUEST && !isTi;
 
     context.setVariable("isTrustedIntermediary", isTi);
+    context.setVariable("isAdminOrTi", isAdminOrTi);
     context.setVariable("isGuest", isGuest);
     context.setVariable("hasProfile", profile.isPresent());
     context.setVariable("applicantDisplayName", applicantPersonalInfo.getDisplayString(messages));
@@ -173,7 +184,10 @@ public abstract class ApplicantBaseView {
 
     context.setVariable("isDevOrStaging", isDevOrStaging);
 
+    context.setVariable(
+        "demoBanner", DemoBanner.create(settingsManifest, request, profile, isDevOrStaging, clock));
     maybeSetUpNotProductionBanner(context, request, messages);
+
     boolean sessionTimeoutEnabled = settingsManifest.getSessionTimeoutEnabled();
     context.setVariable("sessionTimeoutEnabled", sessionTimeoutEnabled);
     if (sessionTimeoutEnabled) {
@@ -189,34 +203,6 @@ public abstract class ApplicantBaseView {
 
     boolean loginDropdownEnabled = settingsManifest.getLoginDropdownEnabled(request);
     context.setVariable("loginDropdownEnabled", loginDropdownEnabled);
-
-    boolean showDebugTools =
-        isDevOrStaging && !settingsManifest.getStagingDisableDemoModeLogins(request);
-    context.setVariable("showDebugTools", showDebugTools);
-    if (showDebugTools) {
-      context.setVariable(
-          "fakeCiviformAdminUrl",
-          routes.CallbackController.fakeAdmin(
-                  FakeAdminClient.CLIENT_NAME, FakeAdminClient.GLOBAL_ADMIN)
-              .url());
-      context.setVariable(
-          "fakeProgramAdminUrl",
-          routes.CallbackController.fakeAdmin(
-                  FakeAdminClient.CLIENT_NAME, FakeAdminClient.PROGRAM_ADMIN)
-              .url());
-      context.setVariable(
-          "fakeDualAdminUrl",
-          routes.CallbackController.fakeAdmin(
-                  FakeAdminClient.CLIENT_NAME, FakeAdminClient.DUAL_ADMIN)
-              .url());
-      context.setVariable(
-          "fakeTrustedIntermediaryUrl",
-          routes.CallbackController.fakeAdmin(
-                  FakeAdminClient.CLIENT_NAME, FakeAdminClient.TRUSTED_INTERMEDIARY)
-              .url());
-      context.setVariable(
-          "additionalToolsUrl", controllers.dev.routes.DevToolsController.index().url());
-    }
 
     return context;
   }
@@ -320,38 +306,48 @@ public abstract class ApplicantBaseView {
     if (!(routeContainsProgramId || routeContainsProgramParam)) {
       return request.uri();
     }
-    final long programId;
-    if (routeContainsProgramId) {
-      programId = routeExtractor.getParamLongValue("programId");
-    } else {
-      programId = Long.parseLong(routeExtractor.getParamStringValue("programParam"));
-    }
 
     // If the language was changed during a block update, redirect to /block/edit or /block/review
-    if (routeExtractor.containsKey("blockId") && profile.isPresent() && applicantId.isPresent()) {
-      boolean inReview =
-          routeExtractor.containsKey("inReview")
-              && Boolean.valueOf(routeExtractor.getParamStringValue("inReview"));
+    if (!routeExtractor.containsKey("blockId") || profile.isEmpty() || applicantId.isEmpty()) {
+      return request.uri();
+    }
+    String blockId = routeExtractor.getParamStringValue("blockId");
+    boolean inReview =
+        routeExtractor.containsKey("inReview")
+            && Boolean.valueOf(routeExtractor.getParamStringValue("inReview"));
+
+    if (routeContainsProgramId) {
       return applicantRoutes
           .blockEditOrBlockReview(
               profile.get(),
               applicantId.get(),
-              programId,
-              routeExtractor.getParamStringValue("blockId"),
+              routeExtractor.getParamLongValue("programId"),
+              blockId,
               inReview)
           .url();
     }
-    return request.uri();
+    // programParam is a program slug when program slug URLs are enabled, and a program ID
+    // otherwise.
+    String programParam = routeExtractor.getParamStringValue("programParam");
+    if (StringUtils.isNumeric(programParam)) {
+      return applicantRoutes
+          .blockEditOrBlockReview(
+              profile.get(), applicantId.get(), Long.parseLong(programParam), blockId, inReview)
+          .url();
+    }
+    return applicantRoutes
+        .blockEditOrBlockReview(profile.get(), applicantId.get(), programParam, blockId, inReview)
+        .url();
   }
 
   private void maybeSetUpNotProductionBanner(
       ThymeleafModule.PlayThymeleafContext context, Request request, Messages messages) {
-    if (!settingsManifest.getShowNotProductionBannerEnabled(request)) {
+    boolean showNotProductionBannerEnabled =
+        BannerUtils.isNotProductionBannerEnabled(settingsManifest, request);
+    if (!showNotProductionBannerEnabled) {
       return;
     }
-    context.setVariable(
-        "showNotProductionBannerEnabled",
-        settingsManifest.getShowNotProductionBannerEnabled(request));
+    context.setVariable("showNotProductionBannerEnabled", true);
 
     // In Thymeleaf, it's impossible to add escaped text inside unescaped text, which makes it
     // difficult to add HTML within a message. So we have to manually build the html for a link

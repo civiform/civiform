@@ -2,6 +2,10 @@
 # This file defines all application routes (Higher priority routes first)
 # ~~~~
 
+# Turn away paths that start with a second slash or a backslash. Browsers read "//host" and "/\host"
+# as another host, so the routes below must never see them. This has to come first.
+GET     /$path<[/\\].*>                                                                                 controllers.RejectedPathController.rejected(path: String)
+
 # Untrail trailing slashes
 GET     /*path/                                                                                         controllers.UntrailingController.untrail(path: String)
 
@@ -75,6 +79,7 @@ POST    /admin/programs/:programId/blocks/:blockDefinitionId/predicates/:predica
 # A controller for adding and removing questions from program blocks
 POST    /admin/programs/:programId/blocks/:blockDefinitionId/questions                                                              controllers.admin.AdminProgramBlockQuestionsController.create(request: Request, programId: Long, blockDefinitionId: Long)
 POST    /admin/programs/:programId/blocks/:blockDefinitionId/hx/addEnumerator                                                       controllers.admin.AdminProgramBlockQuestionsController.hxCreateEnumerator(request: Request, programId: Long, blockDefinitionId: Long)
+POST    /admin/programs/:programId/blocks/:blockDefinitionId/hx/backfillInitialQuestion                                         controllers.admin.AdminProgramBlockQuestionsController.hxBackfillInitialQuestion(request: Request, programId: Long, blockDefinitionId: Long)
 POST    /admin/programs/:programId/blocks/:blockDefinitionId/hx/selectInitialQuestion                                               controllers.admin.AdminProgramBlockQuestionsController.hxSelectInitialQuestion(request: Request, programId: Long, blockDefinitionId: Long)
 GET     /admin/programs/:programId/blocks/:blockDefinitionId/hx/clearInitialQuestion                                                controllers.admin.AdminProgramBlockQuestionsController.hxClearInitialQuestionSlot(request: Request, programId: Long, blockDefinitionId: Long)
 POST    /admin/programs/:programId/blocks/:blockDefinitionId/questions/:questionDefinitionId/delete                                 controllers.admin.AdminProgramBlockQuestionsController.delete(request: Request, programId: Long, blockDefinitionId: Long, questionDefinitionId: Long)
@@ -94,11 +99,15 @@ POST    /admin/questions/:id/restore                                           c
 POST    /admin/questions/:id/archive                                           controllers.admin.AdminQuestionController.archive(request: Request, id: Long)
 POST    /admin/questions/hx/addMapQuestionFilter                               controllers.admin.AdminQuestionController.addMapQuestionFilter(request: Request)
 POST    /admin/questions/hx/deleteMapQuestionFilter                            controllers.admin.AdminQuestionController.deleteMapQuestionFilter(request: Request)
++ deferBodyParsing
 POST    /admin/questions/:questionId/hx/image/upload                           controllers.admin.AdminQuestionImageController.hxUploadQuestionImage(request: Request, questionId: Long)
 POST    /admin/questions/:questionId/hx/image/delete                           controllers.admin.AdminQuestionImageController.hxDeleteQuestionImage(request: Request, questionId: Long)
 
 # For rendering question previews on the admin question page
-GET     /admin/preview/:questionType                                           controllers.admin.QuestionPreviewController.sampleQuestion(request: Request, questionType: String)
+GET     /admin/preview/:questionType                                           controllers.admin.QuestionPreviewController.sampleQuestion(request: Request, questionType: String, questionId: java.util.Optional[java.lang.Long])
+
+# Renders a new row for the initial question in an enumerator question's preview
+POST    /admin/preview/enumerator/:questionId/hx/addEntity                      controllers.admin.QuestionPreviewController.hxAddEnumeratorEntity(request: Request, questionId: Long)
 
 # Routes for editing question localizations
 GET     /admin/questions/:questionName/translations/edit                       controllers.admin.AdminQuestionTranslationsController.redirectToFirstLocale(request: Request, questionName: String)
@@ -107,6 +116,7 @@ POST    /admin/questions/:questionName/translations/:locale                    c
 
 # Routes for a CiviForm admin to manage program image
 GET     /admin/programs/:programId/image/:editStatus                           controllers.admin.AdminProgramImageController.index(request: Request, programId: Long, editStatus: String)
++ deferBodyParsing
 POST    /admin/programs/:programId/image/upload/:editStatus                    controllers.admin.AdminProgramImageController.uploadProgramImage(request: Request, programId: Long, editStatus: String)
 POST    /admin/programs/:programId/image/delete/:editStatus                    controllers.admin.AdminProgramImageController.deleteProgramImage(request: Request, programId: Long, editStatus: String)
 POST    /admin/programs/:programId/image/description/:editStatus               controllers.admin.AdminProgramImageController.updateDescription(request: Request, programId: Long, editStatus: String)
@@ -162,8 +172,8 @@ POST    /admin/settings                                                        c
 # Admin reporting
 GET     /admin/reporting                                                       controllers.admin.AdminReportingController.index(request: Request)
 GET     /admin/reporting/:programSlug                                          controllers.admin.AdminReportingController.show(request: Request, programSlug: String)
-GET     /admin/reporting/:programSlug/download                                 controllers.admin.AdminReportingController.downloadProgramCsv(programSlug: String)
-GET     /admin/reporting/download/:dataSetName                                 controllers.admin.AdminReportingController.downloadCsv(dataSetName: String)
+GET     /admin/reporting/:programSlug/download                                 controllers.admin.AdminReportingController.downloadProgramCsv(request: Request, programSlug: String)
+GET     /admin/reporting/download/:dataSetName                                 controllers.admin.AdminReportingController.downloadCsv(request: Request, dataSetName: String)
 
 # Admin api bridge
 GET     /admin/api-bridge/discovery                                            controllers.admin.apibridge.DiscoveryController.discovery(request: Request)
@@ -207,8 +217,10 @@ POST    /programs/:programId/blocks/:blockId/confirmAddress/:inReview/:applicant
 GET     /programs/:programParam/blocks/:previousBlockIndex/previous/:inReview                                                     controllers.applicant.ApplicantProgramBlocksController.previous(request: Request, programParam: String, previousBlockIndex: Int, inReview: Boolean)
 GET     /programs/:programId/blocks/:blockId/addFile/:inReview                                                                    controllers.applicant.ApplicantProgramBlocksController.addFile(request: Request, programId: Long, blockId: String, inReview: Boolean)
 GET     /programs/:programId/blocks/:blockId/removeFile/:fileKey/:inReview                                                        controllers.applicant.ApplicantProgramBlocksController.removeFile(request: Request, programId: Long, blockId: String, fileKey: String, inReview: Boolean)
++ deferBodyParsing
 POST    /programs/:programId/blocks/:blockId/hx/selectFileForUpload                                                               controllers.applicant.FileUploadController.hxSelectFileForUpload(request: Request, programId: Long, blockId: String)
 POST    /programs/:programId/blocks/:blockId/hx/removeFile                                                                        controllers.applicant.FileUploadController.hxRemoveFile(request: Request, programId: Long, blockId: String)
+POST    /programs/:programId/blocks/:blockId/hx/addEntity                                                                         controllers.applicant.ApplicantProgramBlocksController.hxAddEnumeratorEntity(request: Request, programId: Long, blockId: String)
 POST    /programs/:programParam/blocks/:blockId/:inReview/:applicantRequestedActionWrapper                                        controllers.applicant.ApplicantProgramBlocksController.update(request: Request, programParam: String, blockId: String, inReview: Boolean, applicantRequestedActionWrapper: controllers.applicant.ApplicantRequestedActionWrapper)
 GET     /programs/:programParam/ineligible                                                                                        controllers.applicant.ApplicantProgramIneligibleController.ineligible(request: Request, programParam: String, blockId: java.util.Optional[String])
 GET     /programs/:programParam/blocks/:blockId/addressCorrection/:inReview/:applicantRequestedActionWrapper                      controllers.applicant.ApplicantAddressCorrectionController.addressCorrection(request: Request, programParam: String, blockId: String, inReview: Boolean, applicantRequestedActionWrapper: controllers.applicant.ApplicantRequestedActionWrapper)
@@ -236,8 +248,10 @@ POST    /applicants/:applicantId/programs/:programId/blocks/:blockId/confirmAddr
 GET     /applicants/:applicantId/programs/:programParam/blocks/:previousBlockIndex/previous/:inReview                             controllers.applicant.ApplicantProgramBlocksController.previousWithApplicantId(request: Request, applicantId: Long, programParam: String, previousBlockIndex: Int, inReview: Boolean)
 GET     /applicants/:applicantId/programs/:programId/blocks/:blockId/addFile/:inReview                                            controllers.applicant.ApplicantProgramBlocksController.addFileWithApplicantId(request: Request, applicantId: Long, programId: Long, blockId: String, inReview: Boolean)
 GET     /applicants/:applicantId/programs/:programId/blocks/:blockId/removeFile/:fileKey/:inReview                                controllers.applicant.ApplicantProgramBlocksController.removeFileWithApplicantId(request: Request, applicantId: Long, programId: Long, blockId: String, fileKey: String, inReview: Boolean)
++ deferBodyParsing
 POST    /applicants/:applicantId/programs/:programId/blocks/:blockId/hx/selectFileForUpload                                       controllers.applicant.FileUploadController.hxSelectFileForUploadWithApplicantId(request: Request, applicantId: Long, programId: Long, blockId: String)
 POST    /applicants/:applicantId/programs/:programId/blocks/:blockId/hx/removeFile                                                controllers.applicant.FileUploadController.hxRemoveFileWithApplicantId(request: Request, applicantId: Long, programId: Long, blockId: String)
+POST    /applicants/:applicantId/programs/:programId/blocks/:blockId/hx/addEntity                                                 controllers.applicant.ApplicantProgramBlocksController.hxAddEnumeratorEntityWithApplicantId(request: Request, applicantId: Long, programId: Long, blockId: String)
 POST    /applicants/:applicantId/programs/:programParam/blocks/:blockId/:inReview/:applicantRequestedActionWrapper                controllers.applicant.ApplicantProgramBlocksController.updateWithApplicantId(request: Request, applicantId: Long, programParam: String, blockId: String, inReview: Boolean, applicantRequestedActionWrapper: controllers.applicant.ApplicantRequestedActionWrapper)
 GET     /applicants/:applicantId/programs/:programParam/ineligible                                                                controllers.applicant.ApplicantProgramIneligibleController.ineligibleWithApplicantId(request: Request, applicantId: Long, programParam: String, blockId: java.util.Optional[String])
 GET     /applicants/:applicantId/programs/:programParam/blocks/:blockId/addressCorrection/:inReview/:applicantRequestedActionWrapper                          controllers.applicant.ApplicantAddressCorrectionController.addressCorrectionWithApplicantId(request: Request, applicantId: Long, programParam: String, blockId: String, inReview: Boolean, applicantRequestedActionWrapper: controllers.applicant.ApplicantRequestedActionWrapper)

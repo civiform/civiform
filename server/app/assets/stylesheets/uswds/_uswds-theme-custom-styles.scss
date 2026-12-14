@@ -26,22 +26,91 @@ See the radio-option below as an example.
 @use 'usa-label' as *;
 @use 'usa-error-message' as *;
 
+/*
+ * Tailwind's base reset zeroed <p> margins on the question form and its
+ * preview, and the confirmation message preview. Keep that here, including for
+ * the bare <p> tags rendered from markdown, which templates can't attach utility
+ * classes to.
+ * :where() keeps specificity at (0,0,1) so spacing-*, utility classes and USWDS
+ * component rules win.
+ */
+:where(#question-form, #sample-question, #program-confirmation-message-preview)
+  p {
+  margin: 0;
+}
+
+// The spacing-* classes drop the gap between a label and its input. Put it back
+// so the input's focus outline doesn't cover the label.
+#question-form .usa-input,
+#program-details-form .usa-input {
+  @include u-margin-top(1);
+}
+
+// Checkbox tiles in the question settings box. The box's spacing-* class handles
+// the gap between tiles, and the checkbox centers on labels with multiple lines.
+.cf-question-config .usa-checkbox__label {
+  @include u-margin-top(0);
+
+  &::before {
+    margin-top: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+// Centers a legacy modal (modal.ts) in the viewport-sized #modal-container.
+.cf-modal--centered {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 2rem);
+  height: fit-content;
+}
+
+// Zero the <p> margins on the question list cards, as Tailwind's base reset did.
+// This covers the bare <p> tags rendered from markdown. :where() keeps the
+// specificity low so utility classes win.
+:where(.cf-admin-question-table-row) p {
+  margin: 0;
+}
+
+// Keep icons on the list cards full size when the text beside them wraps.
+:is(.cf-admin-program-card, .cf-admin-question-table-row) .usa-icon {
+  flex-shrink: 0;
+}
+
+// Draft, active and archived pills on the program and question lists. The fixed
+// width keeps the columns after the pill aligned between rows. The colors are the
+// CiviForm brand colors, which have no matching USWDS tokens.
+.cf-lifecycle-pill {
+  @include u-radius('pill');
+  @include u-height(5);
+  align-items: center;
+  display: flex;
+  flex: none;
+  font-weight: 500;
+  gap: 0.5rem;
+  justify-content: center;
+  width: 8rem;
+}
+
+.cf-lifecycle-pill--active {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+}
+
+.cf-lifecycle-pill--draft {
+  background-color: #f3e5f5;
+  color: #4a148c;
+}
+
+.cf-lifecycle-pill--archived {
+  background-color: #ffefc9;
+  color: #6b4b00;
+}
+
 .cf-radio-option:focus-within {
   @include u-border('blue-40v');
-}
-
-// Put the focus outline around the chip instead of the underlying checkbox
-.filter-chip:focus-within {
-  @include u-outline('05');
-  @include u-outline-color('blue-40v');
-  outline-offset: 4px;
-}
-
-// Display a check mark icon on the program filter when it is selected
-[id^='check-category-']:checked ~ label::before {
-  content: '\2713 \fe0e';
-  color: inherit;
-  @include u-margin-right('05');
 }
 
 /*
@@ -62,8 +131,7 @@ See the radio-option below as an example.
   @include u-border-left('05', 'secondary-dark');
 }
 
-.cf-applicant-question-field,
-.cf-question-header {
+.cf-applicant-question-field {
   @include u-padding-left(2);
 }
 
@@ -77,9 +145,20 @@ ol.usa-list {
 }
 
 /*
- * Less padding when there is an error, since we add a border and still want the inputs to line up.
+ * Question-level errors put both classes on the outer container. Use less
+ * padding than the default field padding above so the border width is
+ * accounted for and the inputs still line up.
  */
 .cf-applicant-question-field.cf-question-field-with-error {
+  @include u-padding-left('105');
+}
+
+/*
+ * Field-level errors on compound questions (name, address) put the error
+ * border on the inner field, which does not also have
+ * cf-applicant-question-field. Keep that field's content off the border.
+ */
+.cf-applicant-question-field .cf-question-field-with-error {
   @include u-padding-left('105');
 }
 
@@ -133,55 +212,12 @@ ol.usa-list {
   @include u-margin-bottom(0);
 }
 
-/**
- * We use h1 instead of h4 as a progress bar heading for a11y reasons, but we want to keep the
- * USWDS styles, so we ignore the default line height of h1 elements.
- */
-h1.usa-step-indicator__heading {
-  line-height: inherit;
-}
-
-/**
- * USWDS color utils are turned off, so we use the USWDS color manually.
- * See #7951 for detils
- */
-.cf-footer-help-links a {
-  @include u-text('base-darkest');
-}
-
-.text-ink {
-  @include u-text('ink');
-}
-
-/**
- * On tablet and mobile, give each link it's own row. Most of this logic is to make the border
- * extend the full width of the screen.
- */
-@media (max-width: 640px) {
-  .cf-footer-help-bar {
-    padding: 0;
-  }
-
-  .cf-footer-help-links {
-    width: 100%;
-  }
-
-  .cf-footer-help-links a {
-    @include u-border-bottom('base', 1px);
-    @include u-padding-x(6);
-    width: 100%;
-  }
-
-  .cf-footer-technical-suppport {
-    @include u-padding-x(6);
-  }
-}
-
 // The following styles support an HTMX request "loading" spinner on buttons.
 @keyframes spinner {
   0% {
     transform: translate3d(-50%, -50%, 0) rotate(0deg);
   }
+
   100% {
     transform: translate3d(-50%, -50%, 0) rotate(360deg);
   }
@@ -211,10 +247,12 @@ button.usa-button.htmx-request {
     width: 25px;
     will-change: transform;
   }
+
   // Sometimes, we may also disable the button when the request is pending.
   // In this case, we should remove default disabled-button styling.
   &:disabled {
     box-shadow: inset 0 0 0 2px #005ea2;
+
     &:hover {
       // Make text transparent, so the spinner can show.
       color: rgba(0, 0, 0, 0);
@@ -231,6 +269,7 @@ button.usa-button.usa-button--unstyled.htmx-request {
     border: solid 3px rgba(0, 94, 162, 0.125);
     border-bottom-color: #005ea2;
   }
+
   &:disabled:hover {
     background-color: transparent;
   }
@@ -259,18 +298,6 @@ button.usa-button.usa-button--unstyled.htmx-request {
   }
 }
 
-.admin-normal-main {
-  @include u-padding-x(4);
-  @include u-padding-y(9);
-  @include u-maxw('widescreen');
-}
-
-.admin-widescreen-main {
-  @include u-padding-y(9);
-  @include u-margin-x(0);
-  @include u-maxw('full');
-}
-
 // At widescreen (≥1400px) the admin content column (maxw 1200px)
 // sits inside a gray page chrome per the Figma desktop-lg/widescreen
 // spec (node 3522:2651). Below widescreen the body stays white so
@@ -287,6 +314,8 @@ body {
   }
 }
 
+// The rest of the widescreen main styles are utility classes in TransitionalLayout.html.
+// USWDS has no 1500px breakpoint, so this one stays custom.
 @media (screen and min-width: 1500px) {
   .admin-widescreen-main {
     @include u-margin-x(8);
@@ -349,56 +378,10 @@ body {
   }
 }
 
-.cf-legacy-program-header {
-  // Set background and text colors to match
-  // tailwind colors for admin program status
-  // pills in non-tailwind pages
-  .cf-background-green-light {
-    background-color: rgb(232, 245, 233);
-  }
-
-  .cf-background-purple-light {
-    background-color: rgb(243, 229, 245);
-  }
-
-  .cf-background-yellow-light {
-    background-color: rgb(255, 239, 201);
-  }
-
-  .cf-text-green {
-    color: rgb(27, 94, 32);
-  }
-
-  .cf-text-purple {
-    color: rgb(74, 20, 140);
-  }
-
-  .cf-text-yellow {
-    color: rgb(107, 75, 0);
-  }
-
-  p.cf-no-margin-padding,
-  .cf-no-margin-padding p {
-    margin: 0px;
-    padding: 0px;
-  }
-
-  // -- start
-  // Backwards compatible step for migrating tailwind to keep some SVGs correctly
-  // sized. This is shared in admin and applicant sides so until we rewrite SVG
-  // support or migrate the admin we'll use the same settings from tailwind.
-  svg.legacy-program-svg {
-    &.w-auto {
-      width: auto;
-    }
-    &.h-5 {
-      height: 1.25rem;
-    }
-    &.h-4\.5 {
-      height: 18px;
-    }
-  }
-  // -- end
+// The program description is rendered HTML, so its <p> tags can't take utility classes.
+.cf-legacy-program-header .cf-no-margin-padding p {
+  margin: 0;
+  padding: 0;
 }
 
 .usa-button.usa-button--unstyled.cf-map-question-filter-button {
@@ -526,16 +509,11 @@ Example with two column checkbox list
   }
 }
 
-pre.api-docs-tag:has(code) {
-  @include u-bg('base-lightest');
-  display: inline;
-}
-
 // Inline page-section nav used to switch between sibling views
-// (e.g. API Docs / Schema Viewer). Styled to read as an h2, with
-// the current view marked via aria-current="page".
+// (e.g. API Docs / Schema Viewer). Styled to read as a bold sans h2, matching
+// the admin headings, with the current view marked via aria-current="page".
 .cf-navigation-tabs {
-  @include u-font('heading', 'xl');
+  @include u-font('sans', 'xl');
   @include u-text('bold');
   @include u-margin-bottom(4);
 
@@ -569,4 +547,205 @@ hr.code-separator {
   @include u-border('1px', 'dashed');
   @include u-margin-y(4);
   @include u-margin-x(0);
+}
+
+// Inline question image block
+.cf-question-image-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.cf-question-image-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: units(1);
+  width: 100%;
+  text-decoration: none;
+  border-radius: 8px;
+
+  &:hover {
+    .cf-question-image-caption {
+      color: color('primary-dark');
+    }
+  }
+
+  &:active {
+    .cf-question-image-caption {
+      color: color('primary-darker');
+    }
+  }
+}
+
+.cf-question-image-frame {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  align-self: stretch;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cf-question-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cf-question-image-caption {
+  display: inline-flex;
+  align-items: center;
+  color: color('primary');
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+  text-underline-offset: auto;
+  text-underline-position: from-font;
+
+  .usa-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+// Demo banner custom background color and responsive layout
+.usa-site-alert.cf-demo-banner {
+  .usa-alert {
+    border: none;
+  }
+
+  .usa-alert,
+  .usa-alert .usa-alert__body {
+    background-color: #e7f0f9;
+  }
+
+  .usa-alert .usa-alert__body {
+    display: flex;
+    flex-direction: column;
+    gap: units(1);
+    max-width: units('desktop');
+    margin-left: auto;
+    margin-right: auto;
+
+    @include at-media('tablet') {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .cf-demo-banner__info {
+    .usa-alert__text {
+      white-space: nowrap;
+    }
+
+    .usa-tag {
+      white-space: nowrap;
+    }
+  }
+
+  .cf-demo-banner__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: units(1);
+
+    @include at-media('tablet') {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    div.usa-button {
+      cursor: default;
+
+      &:hover,
+      &:active {
+        background-color: color('primary');
+      }
+    }
+
+    .usa-button-group--segmented {
+      .usa-button-group__item {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+
+      @include at-media-max('desktop') {
+        flex-direction: column;
+        flex-wrap: wrap;
+        gap: units(1);
+
+        @include at-media('tablet') {
+          flex-direction: row;
+          justify-content: flex-end;
+        }
+
+        .usa-button-group__item {
+          margin: 0;
+          width: 100%;
+
+          @include at-media('tablet') {
+            width: auto;
+          }
+
+          > .usa-button,
+          &:first-child > .usa-button,
+          &:last-child > .usa-button,
+          &:where(:not(:first-child):not(:last-child)) > .usa-button {
+            border-radius: radius($theme-button-border-radius);
+            margin-left: 0;
+            margin-right: 0;
+            width: 100%;
+
+            @include at-media('tablet') {
+              width: auto;
+            }
+          }
+
+          &:where(:not(:last-child)) .usa-button::before {
+            display: none;
+          }
+        }
+      }
+    }
+
+    > .usa-button {
+      margin: 0;
+      width: 100%;
+
+      @include at-media('tablet') {
+        width: auto;
+      }
+    }
+
+    .cf-demo-banner__icon-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: units(1);
+
+      @include at-media-max('desktop') {
+        margin-top: units(1);
+
+        @include at-media('tablet') {
+          margin-top: 0;
+          margin-left: units(1);
+        }
+      }
+
+      .usa-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+    }
+  }
 }

@@ -42,10 +42,19 @@ if [[ -z "$(docker ps --filter "name=${CONTAINER_NAME}" --format "{{.Names}}")" 
     civiform-browser-test:latest
 fi
 
+interactive_flag="$(docker::interactive_flags)"
+
+# Playwright prints color codes even without a terminal, which clutters logs. Turn
+# color off when stdout isn't a terminal (piped, redirected, CI, agents).
+color_env=()
+if [[ ! -t 1 ]]; then
+  color_env=(--env NO_COLOR=1)
+fi
+
 # Run browser tests from within the civiform-browser-test container.
 docker exec \
-  --interactive \
-  --tty \
+  ${interactive_flag} \
+  "${color_env[@]}" \
   --env RECORD_VIDEO="${RECORD_VIDEO}" \
   --env TEST_CIVIC_ENTITY_SHORT_NAME="${TEST_CIVIC_ENTITY_SHORT_NAME}" \
   "${CONTAINER_NAME}" \

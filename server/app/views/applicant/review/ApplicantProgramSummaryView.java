@@ -9,6 +9,7 @@ import com.google.inject.Inject;
 import controllers.FlashKey;
 import controllers.LanguageUtils;
 import controllers.applicant.ApplicantRoutes;
+import java.time.Clock;
 import java.util.Optional;
 import modules.ThymeleafModule;
 import org.thymeleaf.TemplateEngine;
@@ -37,7 +38,8 @@ public final class ApplicantProgramSummaryView extends ApplicantBaseView {
       ApplicantRoutes applicantRoutes,
       SettingsManifest settingsManifest,
       LanguageUtils languageUtils,
-      DeploymentType deploymentType) {
+      DeploymentType deploymentType,
+      Clock clock) {
     super(
         templateEngine,
         playThymeleafContextFactory,
@@ -45,7 +47,8 @@ public final class ApplicantProgramSummaryView extends ApplicantBaseView {
         applicantRoutes,
         settingsManifest,
         languageUtils,
-        deploymentType);
+        deploymentType,
+        clock);
   }
 
   public String render(Request request, Params params) {
@@ -73,6 +76,7 @@ public final class ApplicantProgramSummaryView extends ApplicantBaseView {
     context.setVariable(
         "hasCompletedAllBlocks", params.completedBlockCount() == params.totalBlockCount());
     context.setVariable("submitUrl", getSubmitUrl(params));
+    context.setVariable("viewOnly", params.viewOnly());
 
     // Progress Bar
     ProgressBar progressBar =
@@ -239,6 +243,9 @@ public final class ApplicantProgramSummaryView extends ApplicantBaseView {
 
     abstract boolean loginOnly();
 
+    /** Whether the applicant may only view their application, not edit or submit it. */
+    abstract boolean viewOnly();
+
     @AutoValue.Builder
     public abstract static class Builder {
 
@@ -273,6 +280,8 @@ public final class ApplicantProgramSummaryView extends ApplicantBaseView {
       public abstract Builder setProgramType(ProgramType programType);
 
       public abstract Builder setLoginOnly(boolean loginOnly);
+
+      public abstract Builder setViewOnly(boolean viewOnly);
 
       public abstract Params build();
     }

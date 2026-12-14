@@ -8,7 +8,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 @RunWith(JUnitParamsRunner.class)
-public class ColorUtilTest {
+public final class ColorUtilTest {
 
   @Test
   public void contrastsWithWhite_true() {

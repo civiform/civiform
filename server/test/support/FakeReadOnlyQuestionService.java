@@ -8,7 +8,7 @@ import services.question.types.NullQuestionDefinition;
 import services.question.types.QuestionDefinition;
 
 /** Wraps a list of {@link QuestionDefinition}s for testing purposes. */
-public class FakeReadOnlyQuestionService implements ReadOnlyQuestionService {
+public final class FakeReadOnlyQuestionService implements ReadOnlyQuestionService {
 
   private final ImmutableList<QuestionDefinition> questions;
 

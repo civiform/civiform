@@ -1,0 +1,18 @@
+%NAME cf:input - mixed Thymeleaf and plain attributes
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'mixed'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  name="mixedInput"
+  label="Mixed Input"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="mixed">Mixed Input</label
+  ><span id="error-message-mixedInput" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input" id="mixed" name="mixedInput"
+/></div>

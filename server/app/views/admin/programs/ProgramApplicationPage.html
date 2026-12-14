@@ -1,0 +1,147 @@
+<!--/*
+  Program admin view of a single submitted application. Slated for
+  replacement during the admin redesign.
+*/-->
+<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
+<!--/*@thymesVar id="model" type="views.admin.programs.ProgramApplicationPageViewModel"*/-->
+<th:block th:fragment="content">
+  <!--/* Flash success toast, consumed by toast.ts. It is a hidden data div, so
+         position does not matter. */-->
+  <div
+    th:if="${model.successToast != null}"
+    class="display-none cf-toast-data"
+    th:id="${model.successToast.id}"
+    canDismiss="true"
+    canIgnore="false"
+    toastDuration="0"
+    condOnStorageKey
+    toastType="SUCCESS"
+    th:text="${model.successToast.message}"
+  ></div>
+
+  <div
+    id="application-view"
+    class="padding-x-4 padding-top-4 padding-bottom-6 spacing-3"
+  >
+    <div>
+      <a
+        id="application-table-view-"
+        th:href="${model.backUrl}"
+        class="usa-link display-inline-flex flex-align-center"
+      >
+        <svg
+          th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-1')}"
+        ></svg>
+        <span th:text="#{adminApplication.back}"></span>
+      </a>
+    </div>
+
+    <h2 th:text="#{adminApplication.program(${model.programName})}"></h2>
+
+    <div class="spacing-1">
+      <div class="display-flex flex-wrap flex-align-center flex-justify">
+        <p
+          class="font-sans-lg margin-y-1 margin-right-2 cf-application-id"
+          th:text="${model.applicantNameWithApplicationId}"
+        ></p>
+        <div class="display-flex flex-wrap flex-align-center">
+          <!--/* Status options, only if configured on the program. */-->
+          <div
+            th:if="${model.hasStatuses}"
+            class="display-flex flex-align-center margin-right-2"
+          >
+            <div
+              class="display-flex flex-align-center margin-right-2 cf-program-admin-status-selector"
+            >
+              <label
+                class="usa-label margin-top-0 margin-right-1"
+                th:for="${model.statusSelectorId}"
+                th:text="#{adminApplication.status}"
+              ></label>
+              <select
+                th:id="${model.statusSelectorId}"
+                class="usa-select width-auto margin-top-0"
+              >
+                <!--/* Placeholder, selected when no status is applied yet. */-->
+                <option
+                  disabled
+                  th:selected="${model.noStatusSelected}"
+                  th:text="#{adminApplication.status.placeholder}"
+                ></option>
+                <option
+                  th:each="status : ${model.statusOptions}"
+                  th:value="${status.text}"
+                  th:selected="${status.selected}"
+                  th:text="${status.text}"
+                ></option>
+              </select>
+            </div>
+            <!--/* Note modal trigger; modal.ts wires up "<id>-button". */-->
+            <button
+              type="button"
+              th:id="|${model.noteModal.id}-button|"
+              class="usa-button usa-button--unstyled display-flex flex-align-center width-auto"
+            >
+              <svg
+                th:replace="~{admin/shared/LegacySvgFragments :: iconEdit('usa-icon margin-right-05')}"
+              ></svg>
+              <span
+                th:text="${model.hasNote} ? #{adminApplication.note.edit} : #{adminApplication.note.add}"
+              ></span>
+            </button>
+          </div>
+          <!--/* data-redirect-to is picked up by main.ts, as
+                 BaseHtmlView.asRedirectElement intended. */-->
+          <button
+            th:if="${model.showDownloadButton}"
+            type="button"
+            class="usa-button usa-button--outline display-flex flex-align-center margin-right-0"
+            th:data-redirect-to="${model.downloadUrl}"
+          >
+            <svg
+              th:replace="~{admin/shared/LegacySvgFragments :: iconDownload('usa-icon margin-right-05')}"
+            ></svg>
+            <span th:text="#{adminApplication.exportPdf}"></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="font-sans-2xs text-base margin-bottom-0 cf-bt-date">
+        <span
+          th:text="${model.submitTime} ?: #{adminApplication.noSubmitTime}"
+        ></span>
+      </p>
+    </div>
+
+    <div class="spacing-2">
+      <th:block th:each="block : ${model.blocks}">
+        <div
+          th:replace="~{admin/programs/fragments/ApplicationBlockCard :: blockCard(${block})}"
+        ></div>
+      </th:block>
+    </div>
+
+    <!--/* Hidden triggers of the status confirmation modals; admin_application_view.ts
+           clicks the one whose data attribute matches the selected status. */-->
+    <button
+      th:each="modal : ${model.statusModals}"
+      type="button"
+      class="display-none"
+      th:data-status-update-confirm-for-status="${modal.statusText}"
+      th:id="|${modal.id}-button|"
+    ></button>
+  </div>
+</th:block>
+
+<!--/* Modals, inserted by the layout into #modal-container: the note modal
+       first, then one confirmation modal per status. */-->
+<th:block th:fragment="modals">
+  <div
+    th:replace="~{admin/programs/fragments/LegacyModal :: modal(${model.noteModal.id}, #{adminApplication.note.edit}, ~{admin/programs/fragments/ApplicationNoteModal :: noteForm(${model.programId}, ${model.applicationId}, ${model.noteModal})})}"
+  ></div>
+  <th:block th:each="modal : ${model.statusModals}">
+    <div
+      th:replace="~{admin/programs/fragments/LegacyModal :: modal(${modal.id}, #{adminApplication.statusChange.heading}, ~{admin/programs/fragments/ApplicationStatusModal :: statusUpdateForm(${model.programId}, ${model.applicationId}, ${model.programName}, ${model.applicantNameWithApplicationId}, ${modal})})}"
+    ></div>
+  </th:block>
+</th:block>

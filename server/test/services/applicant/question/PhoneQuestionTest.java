@@ -26,7 +26,7 @@ import services.question.types.PhoneQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
 @RunWith(JUnitParamsRunner.class)
-public class PhoneQuestionTest extends ResetPostgres {
+public final class PhoneQuestionTest extends ResetPostgres {
   private static final PhoneQuestionDefinition phoneQuestionDefinition =
       new PhoneQuestionDefinition(
           QuestionDefinitionConfig.builder()

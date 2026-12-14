@@ -14,7 +14,7 @@ import java.time.format.DateTimeParseException;
 import java.util.Locale;
 import org.junit.Test;
 
-public class DateConverterTest {
+public final class DateConverterTest {
 
   private Clock clockUTC = Clock.fixed(Instant.parse("2022-12-07T10:15:30.00Z"), ZoneId.of("UTC"));
   private DateConverter dateConverterUTC = new DateConverter(clockUTC);

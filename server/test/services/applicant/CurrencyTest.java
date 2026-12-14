@@ -11,7 +11,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 @RunWith(JUnitParamsRunner.class)
-public class CurrencyTest {
+public final class CurrencyTest {
 
   private static ImmutableList<Object[]> getTestData() {
     return ImmutableList.of(

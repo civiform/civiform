@@ -9,7 +9,7 @@ import services.Address;
 import services.geo.AddressLocation;
 import services.geo.AddressSuggestion;
 
-public class AddressSuggestionJsonSerializerTest extends WithApplication {
+public final class AddressSuggestionJsonSerializerTest extends WithApplication {
   @Test
   public void serializingAndDeserializingANode() {
     AddressSuggestionJsonSerializer addressSuggestionJsonSerializer =

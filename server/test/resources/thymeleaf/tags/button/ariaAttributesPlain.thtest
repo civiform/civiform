@@ -1,0 +1,13 @@
+%NAME cf:button - plain aria-* attributes
+%TEMPLATE_MODE HTML
+%CONTEXT
+text = 'Close'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button
+  th:text="${text}"
+  aria-label="Close dialog"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="button" class="usa-button" aria-label="Close dialog">Close</button>

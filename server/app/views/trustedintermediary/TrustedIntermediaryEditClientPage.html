@@ -1,0 +1,31 @@
+<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
+<!--/*@thymesVar id="model" type="views.trustedintermediary.TrustedIntermediaryEditClientPageViewModel"*/-->
+<th:block th:fragment="content">
+  <h1
+    class="margin-0 padding-x-10 padding-y-8 bg-base-lightest"
+    th:text="${model.tiGroupName}"
+  ></h1>
+  <nav
+    th:replace="~{trustedintermediary/fragments/TabButtons :: tabButtons(${model.clientListUrl}, ${model.accountSettingsUrl}, 'CLIENT_LIST')}"
+  ></nav>
+  <h2
+    class="margin-0 padding-x-10 padding-y-4 bg-base-lightest"
+    id="edit-client"
+    th:text="#{title.editClient}"
+  ></h2>
+  <div class="padding-x-10 padding-y-5">
+    <a
+      th:replace="~{trustedintermediary/fragments/ClientInfoForm :: backLink(${model.clientListUrl})}"
+    ></a>
+    <!--/* th:replace nests inside the conditional: fragment inclusion is
+           evaluated before th:if on the same element. */-->
+    <th:block th:if="${model.showSuccessAlert}">
+      <div
+        th:replace="~{trustedintermediary/fragments/ClientInfoForm :: successAlert(null, #{banner.clientInfoUpdated})}"
+      ></div>
+    </th:block>
+    <div
+      th:replace="~{trustedintermediary/fragments/ClientInfoForm :: clientInfoForm(${model.form}, ${model.clientListUrl}, ${templateGlobals.csrfToken()})}"
+    ></div>
+  </div>
+</th:block>

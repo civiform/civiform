@@ -1,0 +1,72 @@
+%NAME programCard - external program shows the External program indicator and has no row actions
+%TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramCard.externalProgram=External program
+adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.categories=Categories:
+adminProgramCard.active=Active
+adminProgramCard.publishedOn=Published on
+adminProgramCard.screens=screens,
+adminProgramCard.question=question
+adminProgramCard.questions=questions
+%CONTEXT
+card = @views.admin.programs.ProgramAdminIndexPageViewModel$ProgramCard@builder() \
+    .id(1L).title("Utility Discount").shortDescription("Help with utilities") \
+    .programType(@services.program.ProgramType@EXTERNAL).preScreenerForm(false) \
+    .adminNote(null).visibilityState("Public").categoriesText("None") \
+    .publishedDateTime("2024/01/01 at 9:00 AM PST").publishedDate("2024/01/01") \
+    .blockCount(3).questionCount(5) \
+    .programLink(null).applicationsUrl(null) \
+    .build()
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{admin/programs/fragments/ProgramAdminProgramCard :: programCard(${card})}"></div>
+# ----------------------------------------------------------------------
+# The icons are faked so these tests stay about the card; each icon has its
+# own thtests under admin/shared/legacySvgFragments/.
+%INPUT[admin/shared/LegacySvgFragments]
+<svg th:fragment="iconCheck(classes)" th:text="|iconCheck(${classes})|"></svg>
+<svg th:fragment="iconLabel(classes)" th:text="|iconLabel(${classes})|"></svg>
+<svg th:fragment="iconNoiseControlOff(classes)" th:text="|iconNoiseControlOff(${classes})|"></svg>
+<svg th:fragment="iconContentCopy(classes)" th:text="|iconContentCopy(${classes})|"></svg>
+<svg th:fragment="iconTextSnippet(classes)" th:text="|iconTextSnippet(${classes})|"></svg>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="cf-admin-program-card grid-row padding-left-3 bg-white border-1px border-base-lighter radius-md shadow-1">
+  <div class="grid-col-12 desktop:grid-col-3 padding-y-3 padding-right-2 spacing-1">
+    <div class="cf-program-title font-sans-lg text-bold">Utility Discount</div>
+    <div class="cf-program-description text-base-dark">
+      <span>Help with utilities</span>
+    </div>
+    <div class="display-flex flex-align-center text-bold">
+      <svg>iconLabel(usa-icon margin-right-05)</svg>
+      <span>External program</span>
+    </div>
+    <div>
+      <span class="text-bold">Visibility state: </span><span>Public</span>
+    </div>
+    <div>
+      <span class="text-bold">Categories:  </span><span>None</span>
+    </div>
+  </div>
+  <div class="grid-col-12 desktop:grid-col-fill">
+    <div
+      data-lifecycle-stage="active"
+      class="display-flex flex-align-center padding-y-3 padding-right-3 hover:bg-base-lightest"
+    >
+      <span
+        class="cf-lifecycle-pill cf-lifecycle-pill--active"
+      >
+        <svg>iconNoiseControlOff(usa-icon)</svg><span>Active</span>
+      </span>
+      <div class="flex-1 margin-left-2 spacing-05">
+        <div>
+          <span>Published on </span><span class="cf-bt-date text-bold display-none desktop:display-inline">2024/01/01 at 9:00 AM PST</span><span class="cf-bt-date text-bold desktop:display-none">2024/01/01</span>
+        </div>
+        <div>
+          <span class="text-bold">3</span><span> screens, </span><span class="text-bold">5</span><span> questions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

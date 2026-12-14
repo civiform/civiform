@@ -11,7 +11,7 @@ import play.data.FormFactory;
 import play.mvc.Http;
 import repository.ResetPostgres;
 
-public class AdminProgramExportFormTest extends ResetPostgres {
+public final class AdminProgramExportFormTest extends ResetPostgres {
   private FormFactory formFactory;
 
   @Before

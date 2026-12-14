@@ -30,8 +30,7 @@ import services.applicant.predicate.JsonPathPredicate;
 import services.applicant.question.Scalar;
 import services.export.JsonPrettifier;
 
-// NON_ABSTRACT_CLASS_ALLOWS_SUBCLASSING CfJsonDocumentContext
-
+@SuppressWarnings("FinalOrAbstractClass")
 public class CfJsonDocumentContext {
   private static final TypeRef<List<Object>> LIST_OF_OBJECTS_TYPE = new TypeRef<>() {};
   private static final PhoneNumberUtil PHONE_NUMBER_UTIL = PhoneNumberUtil.getInstance();
@@ -144,13 +143,14 @@ public class CfJsonDocumentContext {
   /**
    * Stores the date string as a millisecond timestamp at the given {@link Path}.
    *
-   * <p>This method requires the input string to be in "yyyy-MM-dd" format.
+   * <p>The input must be a real calendar date in {@code yyyy-MM-dd} form. Impossible dates such as
+   * February 31 are rejected.
    */
   public void putDate(Path path, String dateString) {
     if (dateString.isEmpty()) {
       putNull(path);
     } else {
-      LocalDate localDate = LocalDate.parse(dateString, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+      LocalDate localDate = LocalDate.parse(dateString, DateTimeFormatter.ISO_LOCAL_DATE);
       put(path, localDate.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli());
     }
   }
@@ -650,7 +650,7 @@ public class CfJsonDocumentContext {
 
   @Override
   public int hashCode() {
-    return Objects.hash(jsonData.jsonString());
+    return Objects.hashCode(jsonData.jsonString());
   }
 
   /**

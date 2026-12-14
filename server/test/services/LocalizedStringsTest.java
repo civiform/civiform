@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.Optional;
 import org.junit.Test;
 
-public class LocalizedStringsTest {
+public final class LocalizedStringsTest {
 
   @Test
   public void equalsWorks() {

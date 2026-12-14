@@ -7,6 +7,7 @@ import actions.ProgramDisabledAction;
 import auth.Authorizers;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import auth.controllers.MissingOptionalException;
 import controllers.CiviFormController;
 import java.util.NoSuchElementException;
@@ -31,7 +32,6 @@ import services.program.BlockDefinition;
 import services.program.ProgramBlockDefinitionNotFoundException;
 import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
-import services.program.ProgramService;
 import services.settings.SettingsManifest;
 import views.applicant.ineligible.ApplicantIneligibleView;
 
@@ -39,15 +39,16 @@ import views.applicant.ineligible.ApplicantIneligibleView;
  * Controller for the ineligible screen shown to applicants when they are not eligible for a program
  */
 @With(ProgramDisabledAction.class)
-public class ApplicantProgramIneligibleController extends CiviFormController {
+public final class ApplicantProgramIneligibleController extends CiviFormController {
 
   private final ApplicantService applicantService;
   private final MessagesApi messagesApi;
   private final ApplicantIneligibleView applicantIneligibleView;
   private final SettingsManifest settingsManifest;
-  private final ProgramService programService;
   private final ProgramSlugHandler programSlugHandler;
   private final MonitoringMetricCounters metricCounters;
+
+  private final ProgramAccessChecks programAccessChecks;
 
   @Inject
   public ApplicantProgramIneligibleController(
@@ -56,16 +57,16 @@ public class ApplicantProgramIneligibleController extends CiviFormController {
       ApplicantIneligibleView applicantIneligibleView,
       ProfileUtils profileUtils,
       SettingsManifest settingsManifest,
-      ProgramService programService,
       VersionRepository versionRepository,
       ProgramSlugHandler programSlugHandler,
-      MonitoringMetricCounters metricCounters) {
+      MonitoringMetricCounters metricCounters,
+      ProgramAccessChecks programAccessChecks) {
+    this.programAccessChecks = checkNotNull(programAccessChecks);
     super(profileUtils, versionRepository);
     this.applicantService = checkNotNull(applicantService);
     this.messagesApi = checkNotNull(messagesApi);
     this.applicantIneligibleView = checkNotNull(applicantIneligibleView);
     this.settingsManifest = checkNotNull(settingsManifest);
-    this.programService = checkNotNull(programService);
     this.programSlugHandler = checkNotNull(programSlugHandler);
     this.metricCounters = checkNotNull(metricCounters);
   }
@@ -128,12 +129,19 @@ public class ApplicantProgramIneligibleController extends CiviFormController {
                 checkApplicantAuthorization(request, applicantId)
                     .thenCompose(
                         v ->
+                            programAccessChecks.checkProgramAuthorization(
+                                request, applicantId, programId))
+                    .thenCompose(
+                        v ->
                             supplyAsync(
                                     () -> {
                                       ReadOnlyApplicantProgramService roApplicantProgramService =
                                           applicantService
                                               .getReadOnlyApplicantProgramService(
-                                                  applicantId, programId)
+                                                  applicantId,
+                                                  programId,
+                                                  settingsManifest.getEnumeratorImprovementsEnabled(
+                                                      request))
                                               .toCompletableFuture()
                                               .join();
                                       CiviFormProfile profile =
@@ -144,19 +152,17 @@ public class ApplicantProgramIneligibleController extends CiviFormController {
                                               .toCompletableFuture()
                                               .join();
 
-                                      ProgramDefinition programDefinition;
+                                      ProgramDefinition programDefinition =
+                                          roApplicantProgramService.getProgramDefinition();
                                       Optional<BlockDefinition> blockDefinition = Optional.empty();
                                       try {
-                                        programDefinition =
-                                            programService.getFullProgramDefinition(programId);
                                         if (blockId.isPresent()) {
                                           blockDefinition =
                                               Optional.of(
                                                   programDefinition.getBlockDefinition(
                                                       blockId.get()));
                                         }
-                                      } catch (ProgramNotFoundException
-                                          | ProgramBlockDefinitionNotFoundException
+                                      } catch (ProgramBlockDefinitionNotFoundException
                                           | NoSuchElementException e) {
                                         return notFound();
                                       }

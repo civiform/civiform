@@ -4,6 +4,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import static j2html.TagCreator.div;
 import static j2html.TagCreator.input;
 
+import actions.QuestionImagesEnabledAction;
 import auth.Authorizers;
 import auth.ProfileUtils;
 import com.google.common.collect.ImmutableList;
@@ -21,6 +22,7 @@ import play.i18n.MessagesApi;
 import play.mvc.BodyParser;
 import play.mvc.Http;
 import play.mvc.Result;
+import play.mvc.With;
 import repository.VersionRepository;
 import services.ImageDescriptionNotRemovableException;
 import services.LocalizedStrings;
@@ -31,7 +33,7 @@ import services.question.exceptions.UnsupportedQuestionTypeException;
 import services.question.types.QuestionDefinition;
 import services.settings.SettingsManifest;
 
-public class AdminQuestionImageController extends CiviFormController {
+public final class AdminQuestionImageController extends CiviFormController {
   private final SettingsManifest settingsManifest;
   private final QuestionService questionService;
   private final Messages messages;
@@ -51,12 +53,9 @@ public class AdminQuestionImageController extends CiviFormController {
 
   /** Uploads a question image and saves its alt text. */
   @Secure(authorizers = Authorizers.Labels.CIVIFORM_ADMIN)
+  @With(QuestionImagesEnabledAction.class)
   @BodyParser.Of(QuestionImageStreamingMultipartBodyParser.class)
   public Result hxUploadQuestionImage(Http.Request request, long questionId) {
-    if (!settingsManifest.getImagesInQuestionFeatureEnabled(request)) {
-      return notFound();
-    }
-
     Http.MultipartFormData<String> body = request.body().asMultipartFormData();
     if (body == null) {
       return renderError("Bad request: no upload body received.");
@@ -103,18 +102,17 @@ public class AdminQuestionImageController extends CiviFormController {
     String newConcurrencyToken =
         updatedQuestion.getConcurrencyToken().map(UUID::toString).orElse("");
 
-    // 6. On success: return 200 OK and clear out errors via OOB swap
-    return ok(div()
-                .withClasses("text-red-600", "text-xs", "p-1", "hidden")
-                .withId("question-image-file-input-errors")
-                .render()
-            + input()
-                .withType("hidden")
-                .withId("concurrencyToken")
-                .withName("concurrencyToken")
-                .withValue(newConcurrencyToken)
-                .attr("hx-swap-oob", "true")
-                .render())
+    // 6. On success: return 200 OK with empty primary body (clearing
+    // #question-image-file-input-errors via innerHTML swap) and update concurrencyToken via OOB
+    // swap.
+    return ok(input()
+            .withType("hidden")
+            .withId("concurrencyToken")
+            .withName("concurrencyToken")
+            .withValue(newConcurrencyToken)
+            .attr("hx-swap-oob", "true")
+            .render())
+        .withHeader("HX-Trigger", "question-image-changed")
         .as(Http.MimeTypes.HTML);
   }
 
@@ -132,6 +130,8 @@ public class AdminQuestionImageController extends CiviFormController {
       return notFound();
     } catch (UnsupportedQuestionTypeException e) {
       return renderError("Unsupported question type");
+    } catch (ConcurrentUpdateException e) {
+      return renderError("Please try your edits again");
     }
 
     String newConcurrencyToken =
@@ -144,16 +144,12 @@ public class AdminQuestionImageController extends CiviFormController {
             .withValue(newConcurrencyToken)
             .attr("hx-swap-oob", "true")
             .render())
-        .withHeader("HX-Trigger", "question-image-deleted")
+        .withHeader("HX-Trigger", "question-image-changed")
         .as(Http.MimeTypes.HTML);
   }
 
   private Result renderError(String errorMessage) {
-    return badRequest(
-            div(errorMessage)
-                .withClasses("text-red-500", "text-base", "py-2")
-                .withId("question-image-file-input-errors")
-                .toString())
+    return badRequest(div(errorMessage).withClass("usa-error-message").toString())
         .as(Http.MimeTypes.HTML);
   }
 }

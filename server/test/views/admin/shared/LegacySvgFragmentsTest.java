@@ -13,7 +13,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * every sizing-class combination the legacy j2html admin views pass to {@code Icons.svg} for it, so
  * migrated pages can reuse these fragments beyond the question pages without visual drift.
  */
-public class LegacySvgFragmentsTest {
+public final class LegacySvgFragmentsTest {
 
   private static final String DIR = "admin/shared/legacySvgFragments/";
 
@@ -59,10 +59,10 @@ public class LegacySvgFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "iconDeletePredicateEditor.thtest");
   }
 
-  /** Legacy source: FieldWithLabel markdown indicator, which fixes the sizing and text color. */
+  /** USWDS markdown hint on the question translations page; caller passes the sizing classes. */
   @Test
-  public void iconMarkdown() {
-    ThymeleafFragmentTester.run(DIR + "iconMarkdown.thtest");
+  public void iconMarkdownUswds() {
+    ThymeleafFragmentTester.run(DIR + "iconMarkdownUswds.thtest");
   }
 
   /** Legacy source: QuestionBank.renderFilterAndSort filter input. */
@@ -123,6 +123,12 @@ public class LegacySvgFragmentsTest {
   @Test
   public void iconTranslate_svgTextButton() {
     ThymeleafFragmentTester.run(DIR + "iconTranslateSvgTextButton.thtest");
+  }
+
+  /** Legacy source: AdminLayout.createManageTranslationsButton ("Manage translations"). */
+  @Test
+  public void iconLanguage_svgTextButton() {
+    ThymeleafFragmentTester.run(DIR + "iconLanguageSvgTextButton.thtest");
   }
 
   /** Legacy source: ViewUtils.makeSvgTextButton ("Archive"). */
@@ -249,5 +255,101 @@ public class LegacySvgFragmentsTest {
   @Test
   public void iconArrowLeft_backLink() {
     ThymeleafFragmentTester.run(DIR + "iconArrowLeft.thtest");
+  }
+
+  /** Legacy source: ViewUtils.makeSvgTextButton ("Share link" on program cards). */
+  @Test
+  public void iconContentCopy_svgTextButton() {
+    ThymeleafFragmentTester.run(DIR + "iconContentCopySvgTextButton.thtest");
+  }
+
+  /** Legacy source: ViewUtils.makeSvgTextButton ("Applications"/"Forms" on program cards). */
+  @Test
+  public void iconTextSnippet_svgTextButton() {
+    ThymeleafFragmentTester.run(DIR + "iconTextSnippetSvgTextButton.thtest");
+  }
+
+  /** Program type indicator on the admin program card (external program). */
+  @Test
+  public void iconLabel_programTypeIndicator() {
+    ThymeleafFragmentTester.run(DIR + "iconLabelProgramTypeIndicator.thtest");
+  }
+
+  /** Legacy source: ViewUtils.makeSvgTextButton ("Export to PDF" and "Download" buttons). */
+  @Test
+  public void iconDownload_svgTextButton() {
+    ThymeleafFragmentTester.run(DIR + "iconDownloadSvgTextButton.thtest");
+  }
+
+  /** Legacy source: ViewUtils.makeSvgTextButton ("Filter" on the applications list). */
+  @Test
+  public void iconFilterAlt_svgTextButton() {
+    ThymeleafFragmentTester.run(DIR + "iconFilterAltSvgTextButton.thtest");
+  }
+
+  /** Legacy source: BaseHtmlView.renderPreviousPageButton (pagination). */
+  @Test
+  public void iconNavigateBefore_pagination() {
+    ThymeleafFragmentTester.run(DIR + "iconNavigateBefore.thtest");
+  }
+
+  /** Legacy source: BaseHtmlView.renderNextPageButton (pagination). */
+  @Test
+  public void iconNavigateNext_pagination() {
+    ThymeleafFragmentTester.run(DIR + "iconNavigateNext.thtest");
+  }
+
+  /** Legacy source: ViewUtils.makeSvgTextButton ("Create new program"). */
+  @Test
+  public void iconAdd_svgTextButton() {
+    ThymeleafFragmentTester.run(DIR + "iconAddSvgTextButton.thtest");
+  }
+
+  /** Legacy source: ViewUtils.makeSvgTextButton ("Publish", "Publish all drafts"). */
+  @Test
+  public void iconPublish_svgTextButton() {
+    ThymeleafFragmentTester.run(DIR + "iconPublishSvgTextButton.thtest");
+  }
+
+  /** Legacy source: ViewUtils.makeSvgTextButton ("View" on program cards). */
+  @Test
+  public void iconView_svgTextButton() {
+    ThymeleafFragmentTester.run(DIR + "iconViewSvgTextButton.thtest");
+  }
+
+  /** Legacy source: ViewUtils.makeSvgTextButton ("Manage application statuses"). */
+  @Test
+  public void iconFlaky_svgTextButton() {
+    ThymeleafFragmentTester.run(DIR + "iconFlakySvgTextButton.thtest");
+  }
+
+  /** Legacy source: ViewUtils.makeSvgTextButton ("Manage program admins"). */
+  @Test
+  public void iconGroup_svgTextButton() {
+    ThymeleafFragmentTester.run(DIR + "iconGroupSvgTextButton.thtest");
+  }
+
+  /** Image placeholder icon on the admin program card. */
+  @Test
+  public void iconImage_programCard() {
+    ThymeleafFragmentTester.run(DIR + "iconImageProgramCard.thtest");
+  }
+
+  /** Legacy source: TrustedIntermediaryClientListView client date of birth. */
+  @Test
+  public void iconCake_clientDateOfBirth() {
+    ThymeleafFragmentTester.run(DIR + "iconCake.thtest");
+  }
+
+  /** Legacy source: ViewUtils.makeUswdsModal close button. */
+  @Test
+  public void iconCloseUswdsModal_modalCloseButton() {
+    ThymeleafFragmentTester.run(DIR + "iconCloseUswdsModal.thtest");
+  }
+
+  /** Legacy source: gov banner lock icon (BaseHtmlLayout.getGovBanner, TI common header). */
+  @Test
+  public void iconLock_govBanner() {
+    ThymeleafFragmentTester.run(DIR + "iconLock.thtest");
   }
 }

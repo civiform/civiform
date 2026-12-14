@@ -40,7 +40,7 @@ import services.apikey.ApiKeyService;
 import services.settings.SettingsManifest;
 import support.ResourceCreator;
 
-public class ApiAuthenticatorTest {
+public final class ApiAuthenticatorTest {
   @Inject Application application;
 
   @Inject

@@ -23,7 +23,7 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.model.ListObjectsV2Request;
 import support.cloud.FakeS3Client;
 
-public class AwsPublicStorageTest extends ResetPostgres {
+public final class AwsPublicStorageTest extends ResetPostgres {
   private static final URI FAKE_URI = URI.create("fakeEndpoint.com");
 
   private final FakeS3Client fakeS3Client = new FakeS3Client();

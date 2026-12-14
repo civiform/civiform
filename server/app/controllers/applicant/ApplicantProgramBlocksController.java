@@ -10,9 +10,11 @@ import static views.questiontypes.ApplicantQuestionRendererParams.ErrorDisplayMo
 import static views.questiontypes.ApplicantQuestionRendererParams.ErrorDisplayMode.DISPLAY_ERRORS_WITH_MODAL_PREVIOUS;
 import static views.questiontypes.ApplicantQuestionRendererParams.ErrorDisplayMode.DISPLAY_ERRORS_WITH_MODAL_REVIEW;
 
+import actions.ProgramDisabledAction;
 import auth.Authorizers;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -27,6 +29,7 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.CompletionStage;
+import java.util.regex.Pattern;
 import javax.inject.Inject;
 import models.StoredFileModel;
 import org.apache.commons.lang3.StringUtils;
@@ -41,6 +44,7 @@ import play.libs.concurrent.ClassLoaderExecutionContext;
 import play.mvc.Http;
 import play.mvc.Http.Request;
 import play.mvc.Result;
+import play.mvc.With;
 import repository.StoredFileRepository;
 import repository.VersionRepository;
 import services.AlertSettings;
@@ -51,6 +55,7 @@ import services.applicant.ReadOnlyApplicantProgramService;
 import services.applicant.exception.ApplicantNotFoundException;
 import services.applicant.exception.ProgramBlockNotFoundException;
 import services.applicant.question.AddressQuestion;
+import services.applicant.question.ApplicantQuestion;
 import services.applicant.question.FileUploadQuestion;
 import services.cloud.ApplicantFileNameFormatter;
 import services.cloud.ApplicantStorageClient;
@@ -58,9 +63,7 @@ import services.geo.AddressSuggestion;
 import services.geo.AddressSuggestionGroup;
 import services.monitoring.MonitoringMetricCounters;
 import services.program.PathNotInBlockException;
-import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
-import services.program.ProgramService;
 import services.question.exceptions.UnsupportedScalarTypeException;
 import services.question.types.QuestionType;
 import services.settings.SettingsManifest;
@@ -73,11 +76,18 @@ import views.trustedintermediary.ApplicationBaseViewParams;
  * Controller for handling an applicant filling out a single program. CAUTION: you must explicitly
  * check the current profile so that an unauthorized user cannot access another applicant's data!
  */
+@With(ProgramDisabledAction.class)
 public final class ApplicantProgramBlocksController extends CiviFormController {
   // "file" is stripped because file uploads are handled separately
   // not by the form submission.
   private static final ImmutableSet<String> STRIPPED_FORM_FIELDS =
       ImmutableSet.of("csrfToken", "file");
+
+  // The enumerator question's HTML element id ("id-" + 8 alphanumerics), sent by the client on the
+  // add-entity request so the server can render the first entity row's aria references. Validated
+  // before being echoed back into the rendered HTML.
+  private static final Pattern ENUMERATOR_QUESTION_ID_PATTERN =
+      Pattern.compile("id-[A-Za-z0-9]{8}");
 
   private final ApplicantService applicantService;
   private final MessagesApi messagesApi;
@@ -89,13 +99,14 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
   private final SettingsManifest settingsManifest;
   private final String baseUrl;
   private final AddressSuggestionJsonSerializer addressSuggestionJsonSerializer;
-  private final ProgramService programService;
   private final ProgramSlugHandler programSlugHandler;
   private final ApplicantRoutes applicantRoutes;
   private final EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator;
   private final MonitoringMetricCounters metricCounters;
 
   private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+  private final ProgramAccessChecks programAccessChecks;
 
   @Inject
   public ApplicantProgramBlocksController(
@@ -110,12 +121,13 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
       Config configuration,
       SettingsManifest settingsManifest,
       AddressSuggestionJsonSerializer addressSuggestionJsonSerializer,
-      ProgramService programService,
       VersionRepository versionRepository,
       ProgramSlugHandler programSlugHandler,
       ApplicantRoutes applicantRoutes,
       EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator,
-      MonitoringMetricCounters metricCounters) {
+      MonitoringMetricCounters metricCounters,
+      ProgramAccessChecks programAccessChecks) {
+    this.programAccessChecks = checkNotNull(programAccessChecks);
     super(profileUtils, versionRepository);
     this.applicantService = checkNotNull(applicantService);
     this.messagesApi = checkNotNull(messagesApi);
@@ -129,7 +141,6 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
     this.applicantRoutes = checkNotNull(applicantRoutes);
     this.eligibilityAlertSettingsCalculator = checkNotNull(eligibilityAlertSettingsCalculator);
     this.applicantProgramBlockEditView = checkNotNull(applicantProgramBlockEditView);
-    this.programService = checkNotNull(programService);
     this.programSlugHandler = checkNotNull(programSlugHandler);
     this.metricCounters = checkNotNull(metricCounters);
   }
@@ -366,7 +377,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
 
     return CompletableFuture.allOf(
             checkApplicantAuthorization(request, applicantId), applicantStage)
-        .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+        .thenComposeAsync(
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId))
         .thenComposeAsync(
             v ->
                 applicantService.getCorrectedAddress(
@@ -374,14 +386,15 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
             classLoaderExecutionContext.current())
         .thenComposeAsync(
             questionPathToValueMap ->
-                applicantService.stageAndUpdateIfValid(
+                applicantService.stageAndUpdateIfValidForAddressCorrection(
                     applicantId,
                     programId,
                     blockId,
                     cleanForm(questionPathToValueMap),
                     settingsManifest.getEsriAddressServiceAreaValidationEnabled(request),
                     false,
-                    settingsManifest.getApiBridgeEnabled(request)),
+                    settingsManifest.getApiBridgeEnabled(request),
+                    settingsManifest.getEnumeratorImprovementsEnabled(request)),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
             roApplicantProgramService -> {
@@ -455,11 +468,16 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
               CompletableFuture<ReadOnlyApplicantProgramService>
                   applicantProgramServiceCompletableFuture =
                       applicantStage
-                          .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+                          .thenComposeAsync(
+                              v ->
+                                  programAccessChecks.checkProgramAuthorization(
+                                      request, applicantId, programId))
                           .thenComposeAsync(
                               v ->
                                   applicantService.getReadOnlyApplicantProgramService(
-                                      applicantId, programId),
+                                      applicantId,
+                                      programId,
+                                      settingsManifest.getEnumeratorImprovementsEnabled(request)),
                               classLoaderExecutionContext.current())
                           .toCompletableFuture();
 
@@ -581,9 +599,14 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
         .thenComposeAsync(
             v -> checkApplicantAuthorization(request, applicantId),
             classLoaderExecutionContext.current())
-        .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
         .thenComposeAsync(
-            v -> applicantService.getReadOnlyApplicantProgramService(applicantId, programId),
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId))
+        .thenComposeAsync(
+            v ->
+                applicantService.getReadOnlyApplicantProgramService(
+                    applicantId,
+                    programId,
+                    settingsManifest.getEnumeratorImprovementsEnabled(request)),
             classLoaderExecutionContext.current())
         .thenApplyAsync(
             (roApplicantProgramService) -> {
@@ -689,10 +712,14 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
             v -> checkApplicantAuthorization(request, applicantId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
-            v -> checkProgramAuthorization(request, programId),
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
-            v -> applicantService.getReadOnlyApplicantProgramService(applicantId, programId),
+            v ->
+                applicantService.getReadOnlyApplicantProgramService(
+                    applicantId,
+                    programId,
+                    settingsManifest.getEnumeratorImprovementsEnabled(request)),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
             (roApplicantProgramService) -> {
@@ -756,7 +783,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
                   fileUploadQuestionFormData.build(),
                   settingsManifest.getEsriAddressServiceAreaValidationEnabled(request),
                   /* forceUpdate= */ true,
-                  settingsManifest.getApiBridgeEnabled(request));
+                  settingsManifest.getApiBridgeEnabled(request),
+                  settingsManifest.getEnumeratorImprovementsEnabled(request));
             },
             classLoaderExecutionContext.current())
         .thenComposeAsync(
@@ -789,6 +817,138 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
             },
             classLoaderExecutionContext.current())
         .exceptionally(this::handleUpdateExceptions);
+  }
+
+  /**
+   * Renders the HTML for a new enumerator entity row and returns it for HTMX to append to the
+   * enumerator block. Used when an applicant clicks "Add &lt;entity&gt;" on an enumerator block
+   * that has an initial question. Resolves the applicant id from the session.
+   *
+   * @param request the HTTP request containing context and session information
+   * @param programId ID of the program
+   * @param blockId the unique identifier of the enumerator block
+   * @return a CompletionStage that resolves to a Result handled by
+   *     hxAddEnumeratorEntityWithApplicantId()
+   */
+  @Secure(authorizers = DefaultAuthorizers.IS_AUTHENTICATED)
+  public CompletionStage<Result> hxAddEnumeratorEntity(
+      Request request, Long programId, String blockId) {
+    Optional<Long> optionalApplicantId = getApplicantId(request);
+    if (optionalApplicantId.isEmpty()) {
+      // This route should not have been computed for the user in this case, but they may have
+      // gotten the URL from another source.
+      return CompletableFuture.completedFuture(redirectToHome());
+    }
+
+    return hxAddEnumeratorEntityWithApplicantId(
+        request, optionalApplicantId.get(), programId, blockId);
+  }
+
+  /**
+   * Renders the HTML for a new enumerator entity row and returns it for HTMX to append to the
+   * enumerator block.
+   *
+   * @param request the HTTP request containing context and session information
+   * @param applicantId ID of the applicant the entity is being added for
+   * @param programId ID of the program
+   * @param blockId the unique identifier of the enumerator block
+   * @return a CompletionStage resolving to the rendered entity row HTML, or notFound() when the
+   *     flag is off or the block is not an enumerator with an initial question
+   */
+  @Secure(authorizers = Authorizers.Labels.TI_OR_CIVIFORM_ADMIN)
+  public CompletionStage<Result> hxAddEnumeratorEntityWithApplicantId(
+      Request request, long applicantId, Long programId, String blockId) {
+    if (!settingsManifest.getEnumeratorImprovementsEnabled(request)) {
+      return CompletableFuture.completedFuture(notFound());
+    }
+
+    return checkApplicantAuthorization(request, applicantId)
+        .thenComposeAsync(
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId),
+            classLoaderExecutionContext.current())
+        .thenComposeAsync(
+            v ->
+                applicantService.getReadOnlyApplicantProgramService(
+                    applicantId,
+                    programId,
+                    settingsManifest.getEnumeratorImprovementsEnabled(request)),
+            classLoaderExecutionContext.current())
+        .thenApplyAsync(
+            roApplicantProgramService -> {
+              Optional<Block> maybeBlock = roApplicantProgramService.getActiveBlock(blockId);
+              if (maybeBlock.isEmpty() || !maybeBlock.get().isEnumerator()) {
+                return notFound();
+              }
+
+              Block block = maybeBlock.get();
+              DynamicForm form = formFactory.form().bindFromRequest(request);
+              int entityIndex = nextEntityIndex(form, block);
+
+              Optional<ApplicantQuestion> maybeInitialQuestion =
+                  block.createContextualizedInitialQuestion(entityIndex);
+              if (maybeInitialQuestion.isEmpty()) {
+                return notFound();
+              }
+
+              String entityRowHtml =
+                  applicantProgramBlockEditView.hxRenderNewEnumeratorEntityRow(
+                      request,
+                      maybeInitialQuestion.get(),
+                      block.getEnumeratorQuestion(),
+                      entityIndex,
+                      enumeratorQuestionId(form),
+                      messagesApi.preferred(request));
+              return ok(entityRowHtml).as(Http.MimeTypes.HTML);
+            },
+            classLoaderExecutionContext.current())
+        .exceptionally(
+            ex -> {
+              if (ex instanceof CompletionException) {
+                Throwable cause = ex.getCause();
+                if (cause instanceof SecurityException) {
+                  return unauthorized();
+                }
+                if (cause instanceof ProgramNotFoundException) {
+                  return notFound();
+                }
+                throw new RuntimeException(cause);
+              }
+              throw new RuntimeException(ex);
+            });
+  }
+
+  /**
+   * Returns the index to assign to the next entity row. Defaults to the number of saved entities,
+   * but honors a larger {@code entityCount} sent by the client (via HTMX hx-vals) so rows added
+   * before the form is submitted still get contiguous indices.
+   */
+  private int nextEntityIndex(DynamicForm form, Block block) {
+    int entityIndex = block.getEnumeratorEntityCount();
+
+    String entityCountParam = form.get("entityCount");
+    if (entityCountParam != null && !entityCountParam.isBlank()) {
+      try {
+        entityIndex = Math.max(entityIndex, Integer.parseInt(entityCountParam));
+      } catch (NumberFormatException e) {
+        // Fall back to the server-side count.
+      }
+    }
+    return entityIndex;
+  }
+
+  /**
+   * Returns the enumerator question's HTML element id sent by the client (via HTMX hx-vals), used
+   * to render the first entity row's aria references. Returns an empty string when it is absent or
+   * does not match the expected "id-" + 8-alphanumeric shape, since the value is echoed into the
+   * rendered HTML.
+   */
+  private String enumeratorQuestionId(DynamicForm form) {
+    String enumeratorQuestionId = form.get("enumeratorQuestionId");
+    if (enumeratorQuestionId == null
+        || !ENUMERATOR_QUESTION_ID_PATTERN.matcher(enumeratorQuestionId).matches()) {
+      return "";
+    }
+    return enumeratorQuestionId;
   }
 
   /**
@@ -837,10 +997,14 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
             v -> checkApplicantAuthorization(request, applicantId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
-            v -> checkProgramAuthorization(request, programId),
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
-            v -> applicantService.getReadOnlyApplicantProgramService(applicantId, programId),
+            v ->
+                applicantService.getReadOnlyApplicantProgramService(
+                    applicantId,
+                    programId,
+                    settingsManifest.getEnumeratorImprovementsEnabled(request)),
             classLoaderExecutionContext.current())
         .thenComposeAsync(
             (roApplicantProgramService) -> {
@@ -972,7 +1136,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
                               fileUploadQuestionFormData.build(),
                               settingsManifest.getEsriAddressServiceAreaValidationEnabled(request),
                               false,
-                              settingsManifest.getApiBridgeEnabled(request)));
+                              settingsManifest.getApiBridgeEnabled(request),
+                              settingsManifest.getEnumeratorImprovementsEnabled(request)));
             },
             classLoaderExecutionContext.current())
         .thenComposeAsync(
@@ -1065,7 +1230,11 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
                 v -> checkApplicantAuthorization(request, applicantId),
                 classLoaderExecutionContext.current())
             .thenComposeAsync(
-                v -> applicantService.getReadOnlyApplicantProgramService(applicantId, programId),
+                v ->
+                    applicantService.getReadOnlyApplicantProgramService(
+                        applicantId,
+                        programId,
+                        settingsManifest.getEnumeratorImprovementsEnabled(request)),
                 classLoaderExecutionContext.current())
             .toCompletableFuture();
 
@@ -1073,7 +1242,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
     CompletableFuture<ImmutableMap<String, String>> formDataCompletableFuture =
         CompletableFuture.allOf(
                 applicantStage.toCompletableFuture(), applicantProgramServiceCompletableFuture)
-            .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+            .thenComposeAsync(
+                v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId))
             .thenComposeAsync(
                 v -> {
                   ReadOnlyApplicantProgramService readOnlyApplicantProgramService =
@@ -1163,7 +1333,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
                       formData,
                       settingsManifest.getEsriAddressServiceAreaValidationEnabled(request),
                       false,
-                      settingsManifest.getApiBridgeEnabled(request))
+                      settingsManifest.getApiBridgeEnabled(request),
+                      settingsManifest.getEnumeratorImprovementsEnabled(request))
                   .thenComposeAsync(
                       newReadOnlyApplicantProgramService ->
                           renderErrorOrRedirectToRequestedPage(
@@ -1335,27 +1506,20 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
       }
     }
 
-    try {
-      ProgramDefinition programDefinition = programService.getFullProgramDefinition(programId);
-      if (shouldRenderIneligibleBlockView(roApplicantProgramService, programDefinition, blockId)) {
-        if (settingsManifest.getProgramSlugUrlsEnabled(request)) {
-          return supplyAsync(
-              () ->
-                  redirect(
-                      applicantRoutes.showIneligible(
-                          submittingProfile,
-                          applicantId,
-                          programSlugHandler.getProgramSlug(String.valueOf(programId)),
-                          Optional.of(blockId))));
-        }
-        return supplyAsync(
-            () ->
-                redirect(
-                    applicantRoutes.showIneligible(
-                        submittingProfile, applicantId, programId, Optional.of(blockId))));
+    if (shouldRenderIneligibleBlockView(roApplicantProgramService, blockId)) {
+      if (settingsManifest.getProgramSlugUrlsEnabled(request)) {
+        return completedFuture(
+            redirect(
+                applicantRoutes.showIneligible(
+                    submittingProfile,
+                    applicantId,
+                    roApplicantProgramService.getProgramSlug(),
+                    Optional.of(blockId))));
       }
-    } catch (ProgramNotFoundException e) {
-      return supplyAsync(() -> notFound());
+      return completedFuture(
+          redirect(
+              applicantRoutes.showIneligible(
+                  submittingProfile, applicantId, programId, Optional.of(blockId))));
     }
 
     Map<String, String> flashingMap = new HashMap<>();
@@ -1513,10 +1677,8 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
 
   /** Returns true if eligibility is gating and the block is ineligible, false otherwise. */
   private boolean shouldRenderIneligibleBlockView(
-      ReadOnlyApplicantProgramService roApplicantProgramService,
-      ProgramDefinition programDefinition,
-      String blockId) {
-    if (programDefinition.eligibilityIsGating()) {
+      ReadOnlyApplicantProgramService roApplicantProgramService, String blockId) {
+    if (roApplicantProgramService.getProgramDefinition().eligibilityIsGating()) {
       return !roApplicantProgramService.isActiveBlockEligible(blockId);
     }
     return false;
@@ -1627,6 +1789,19 @@ public final class ApplicantProgramBlocksController extends CiviFormController {
                               applicantId)));
                 }
                 return completedFuture(existingFile);
+              }
+
+              // A new file record may only be created for a key in the creating applicant's
+              // own namespace; possession of a key is not authorization. This mirrors the
+              // authorization check on the existing-record path above. Cross-applicant read
+              // access is granted deliberately elsewhere, never at record creation.
+              if (!ApplicantFileNameFormatter.isApplicantOwnedFileKey(key, applicantId)) {
+                return failedFuture(
+                    new SecurityException(
+                        String.format(
+                            "Applicant %d may not create a file record for a key it does not"
+                                + " own.",
+                            applicantId)));
               }
 
               var storedFile = new StoredFileModel();

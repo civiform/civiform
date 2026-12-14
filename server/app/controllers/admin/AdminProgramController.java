@@ -8,71 +8,110 @@ import auth.ProfileUtils;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
+import com.typesafe.config.Config;
 import controllers.CiviFormController;
 import controllers.FlashKey;
 import forms.ProgramForm;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.CompletionException;
 import javax.inject.Inject;
+import mapping.admin.programs.ProgramFormPageMapper;
+import mapping.admin.programs.ProgramIndexPageMapper;
 import models.ApplicationStep;
 import models.ProgramModel;
+import models.ProgramNotificationPreference;
 import models.ProgramTab;
 import org.pac4j.play.java.Secure;
 import play.data.Form;
 import play.data.FormFactory;
+import play.i18n.Lang;
+import play.i18n.MessagesApi;
+import play.mvc.Http;
 import play.mvc.Http.Request;
 import play.mvc.Result;
+import repository.AccountRepository;
+import repository.CategoryRepository;
 import repository.VersionRepository;
 import services.CiviFormError;
+import services.DateConverter;
 import services.ErrorAnd;
 import services.LocalizedStrings;
+import services.MessageKey;
+import services.TranslationLocales;
+import services.cloud.PublicStorageClient;
+import services.program.ActiveAndDraftPrograms;
 import services.program.CantPublishProgramWithSharedQuestionsException;
 import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
 import services.program.ProgramService;
 import services.program.ProgramType;
 import services.question.QuestionService;
+import services.question.ReadOnlyQuestionService;
 import services.settings.SettingsManifest;
 import views.admin.programs.ProgramEditStatus;
-import views.admin.programs.ProgramIndexView;
-import views.admin.programs.ProgramMetaDataEditView;
-import views.admin.programs.ProgramNewOneView;
-import views.components.ToastMessage;
+import views.admin.programs.ProgramFormPageView;
+import views.admin.programs.ProgramFormPageViewModel;
+import views.admin.programs.ProgramIndexPageView;
+import views.admin.programs.ProgramIndexPageViewModel;
 
 /** Controller for handling methods for admins managing program definitions. */
 public final class AdminProgramController extends CiviFormController {
 
   private final ProgramService programService;
   private final QuestionService questionService;
-  private final ProgramIndexView listView;
-  private final ProgramNewOneView newOneView;
-  private final ProgramMetaDataEditView editView;
+  private final ProgramFormPageView programFormPageView;
+  private final ProgramIndexPageView programIndexPageView;
+  private final PublicStorageClient publicStorageClient;
+  private final TranslationLocales translationLocales;
+  private final DateConverter dateConverter;
   private final FormFactory formFactory;
   private final RequestChecker requestChecker;
   private final SettingsManifest settingsManifest;
+  private final CategoryRepository categoryRepository;
+  private final AccountRepository accountRepository;
+  private final String baseUrl;
+  private final String defaultConfirmationMessage;
 
   @Inject
   public AdminProgramController(
       ProgramService programService,
       QuestionService questionService,
-      ProgramIndexView listView,
-      ProgramNewOneView newOneView,
-      ProgramMetaDataEditView editView,
+      ProgramFormPageView programFormPageView,
+      ProgramIndexPageView programIndexPageView,
+      PublicStorageClient publicStorageClient,
+      TranslationLocales translationLocales,
+      DateConverter dateConverter,
       VersionRepository versionRepository,
       ProfileUtils profileUtils,
       FormFactory formFactory,
       RequestChecker requestChecker,
+      MessagesApi messagesApi,
+      CategoryRepository categoryRepository,
+      AccountRepository accountRepository,
+      Config configuration,
       SettingsManifest settingsManifest) {
     super(profileUtils, versionRepository);
     this.programService = checkNotNull(programService);
     this.questionService = checkNotNull(questionService);
-    this.listView = checkNotNull(listView);
-    this.newOneView = checkNotNull(newOneView);
-    this.editView = checkNotNull(editView);
+    this.programFormPageView = checkNotNull(programFormPageView);
+    this.programIndexPageView = checkNotNull(programIndexPageView);
+    this.publicStorageClient = checkNotNull(publicStorageClient);
+    this.translationLocales = checkNotNull(translationLocales);
+    this.dateConverter = checkNotNull(dateConverter);
     this.formFactory = checkNotNull(formFactory);
     this.requestChecker = checkNotNull(requestChecker);
     this.settingsManifest = checkNotNull(settingsManifest);
+    this.categoryRepository = checkNotNull(categoryRepository);
+    this.accountRepository = checkNotNull(accountRepository);
+    this.baseUrl = checkNotNull(configuration).getString("base_url");
+
+    // Rendered in the default locale rather than the request locale.
+    this.defaultConfirmationMessage =
+        messagesApi
+            .preferred(ImmutableList.of(Lang.defaultLang()))
+            .at(MessageKey.CONTENT_CONFIRMED.getKeyName());
   }
 
   /**
@@ -81,14 +120,13 @@ public final class AdminProgramController extends CiviFormController {
    */
   @Secure(authorizers = Authorizers.Labels.CIVIFORM_ADMIN)
   public Result index(Request request) {
-    Optional<CiviFormProfile> profileMaybe = profileUtils.optionalCurrentUserProfile(request);
-    return ok(
-        listView.render(
-            programService.getInUseActiveAndDraftPrograms(),
-            questionService.getReadOnlyQuestionServiceSync(),
-            request,
-            ProgramTab.IN_USE,
-            profileMaybe));
+    ReadOnlyQuestionService roService = questionService.getReadOnlyQuestionServiceSync();
+
+    return renderProgramIndexPage(
+        request,
+        programService.getInUseActiveAndDraftPrograms(roService),
+        roService,
+        ProgramTab.IN_USE);
   }
 
   /**
@@ -97,20 +135,81 @@ public final class AdminProgramController extends CiviFormController {
    */
   @Secure(authorizers = Authorizers.Labels.CIVIFORM_ADMIN)
   public Result indexDisabled(Request request) {
-    Optional<CiviFormProfile> profileMaybe = profileUtils.optionalCurrentUserProfile(request);
-    return ok(
-        listView.render(
-            programService.getDisabledActiveAndDraftProgramsWithoutQuestionLoad(),
-            questionService.getReadOnlyQuestionServiceSync(),
-            request,
-            ProgramTab.DISABLED,
-            profileMaybe));
+    return renderProgramIndexPage(
+        request,
+        programService.getDisabledActiveAndDraftProgramsWithoutQuestionLoad(),
+        questionService.getReadOnlyQuestionServiceSync(),
+        ProgramTab.DISABLED);
+  }
+
+  private Result renderProgramIndexPage(
+      Request request,
+      ActiveAndDraftPrograms programs,
+      ReadOnlyQuestionService roService,
+      ProgramTab selectedTab) {
+    CiviFormProfile profile = profileUtils.currentUserProfile(request);
+
+    ProgramIndexPageViewModel model =
+        new ProgramIndexPageMapper()
+            .map(
+                ProgramIndexPageMapper.Params.builder()
+                    .programs(programs)
+                    .allDraftPrograms(
+                        () ->
+                            programService
+                                .getActiveAndDraftProgramsWithoutQuestionLoad()
+                                .getDraftPrograms())
+                    .questions(roService.getActiveAndDraftQuestions())
+                    .upToDateQuestions(roService.getUpToDateQuestions())
+                    .selectedTab(selectedTab)
+                    .anyDisabledPrograms(programService.anyDisabledPrograms())
+                    .civicEntityShortName(
+                        settingsManifest.getWhitelabelCivicEntityShortName(request).get())
+                    .baseUrl(baseUrl)
+                    .hasTranslatableLocales(!translationLocales.translatableLocales().isEmpty())
+                    .canViewApplications(program -> canViewApplications(profile, program, request))
+                    .isTranslationComplete(this::isTranslationComplete)
+                    .publicImageUrl(publicStorageClient::getPublicDisplayUrl)
+                    .dateConverter(dateConverter)
+                    .successMessage(request.flash().get(FlashKey.SUCCESS))
+                    .errorMessage(request.flash().get(FlashKey.ERROR))
+                    .build());
+
+    return ok(programIndexPageView.render(request, model)).as(Http.MimeTypes.HTML);
+  }
+
+  private static boolean canViewApplications(
+      CiviFormProfile profile, ProgramDefinition program, Request request) {
+    try {
+      profile.checkProgramAuthorization(program.adminName(), request).join();
+      return true;
+    } catch (CompletionException e) {
+      return false;
+    }
+  }
+
+  private boolean isTranslationComplete(ProgramDefinition program) {
+    try {
+      return programService.isTranslationComplete(program);
+    } catch (ProgramNotFoundException e) {
+      throw new RuntimeException(e);
+    }
   }
 
   /** Returns an HTML page containing a form to create a new program in the draft version. */
   @Secure(authorizers = Authorizers.Labels.CIVIFORM_ADMIN)
   public Result newOne(Request request) {
-    return ok(newOneView.render(request));
+    ProgramForm programForm = new ProgramForm();
+    // Set here instead of in the ProgramForm constructor because an unset
+    // checkbox value is not included in the POST at all, so re-rendering after
+    // an error would re-enable the setting.
+    programForm.setNotificationPreferences(ProgramNotificationPreference.getDefaultsForForm());
+
+    return renderNewProgramPage(
+        request,
+        programForm,
+        /* preScreenerFormDisplayName= */ Optional.empty(),
+        /* errorMessage= */ Optional.empty());
   }
 
   /** POST endpoint for creating a new program in the draft version. */
@@ -141,8 +240,11 @@ public final class AdminProgramController extends CiviFormController {
             ImmutableMap.of(),
             programData.getProgramType());
     if (!errors.isEmpty()) {
-      ToastMessage message = ToastMessage.errorNonLocalized(joinErrors(errors));
-      return ok(newOneView.render(request, programData, message));
+      return renderNewProgramPage(
+          request,
+          programData,
+          /* preScreenerFormDisplayName= */ Optional.empty(),
+          /* errorMessage= */ Optional.of(joinErrors(errors)));
     }
 
     // If the user needs to confirm that they want to change the pre-screener form from a different
@@ -151,9 +253,11 @@ public final class AdminProgramController extends CiviFormController {
         && !programData.getConfirmedChangePreScreenerForm()) {
       Optional<ProgramDefinition> maybePreScreenerForm = programService.getPreScreenerForm();
       if (maybePreScreenerForm.isPresent()) {
-        return ok(
-            newOneView.renderChangePreScreenerConfirmation(
-                request, programData, maybePreScreenerForm.get().localizedName().getDefault()));
+        return renderNewProgramPage(
+            request,
+            programData,
+            Optional.of(maybePreScreenerForm.get().localizedName().getDefault()),
+            /* errorMessage= */ Optional.empty());
       }
     }
 
@@ -185,8 +289,11 @@ public final class AdminProgramController extends CiviFormController {
     // There shouldn't be any errors since we already validated the program, but check for errors
     // again just in case.
     if (result.isError()) {
-      ToastMessage message = ToastMessage.errorNonLocalized(joinErrors(result.getErrors()));
-      return ok(newOneView.render(request, programData, message));
+      return renderNewProgramPage(
+          request,
+          programData,
+          /* preScreenerFormDisplayName= */ Optional.empty(),
+          /* errorMessage= */ Optional.of(joinErrors(result.getErrors())));
     }
 
     return getSaveProgramDetailsRedirect(result.getResult().id(), ProgramEditStatus.CREATION);
@@ -201,7 +308,14 @@ public final class AdminProgramController extends CiviFormController {
   public Result edit(Request request, long id, String editStatus) throws ProgramNotFoundException {
     ProgramDefinition program = programService.getFullProgramDefinition(id);
     requestChecker.throwIfProgramNotDraft(id);
-    return ok(editView.render(request, program, ProgramEditStatus.getStatusFromString(editStatus)));
+
+    return renderEditProgramPage(
+        request,
+        program,
+        ProgramEditStatus.getStatusFromString(editStatus),
+        /* programForm= */ Optional.empty(),
+        /* preScreenerFormDisplayName= */ Optional.empty(),
+        /* errorMessage= */ Optional.empty());
   }
 
   /** POST endpoint for publishing all programs in the draft version. */
@@ -290,9 +404,13 @@ public final class AdminProgramController extends CiviFormController {
             applicationSteps,
             programData.getProgramType());
     if (!validationErrors.isEmpty()) {
-      ToastMessage message = ToastMessage.errorNonLocalized(joinErrors(validationErrors));
-      return ok(
-          editView.render(request, programDefinition, programEditStatus, programData, message));
+      return renderEditProgramPage(
+          request,
+          programDefinition,
+          programEditStatus,
+          Optional.of(programData),
+          /* preScreenerFormDisplayName= */ Optional.empty(),
+          /* errorMessage= */ Optional.of(joinErrors(validationErrors)));
     }
 
     // If the user needs to confirm that they want to change the pre-screener form from a different
@@ -302,13 +420,13 @@ public final class AdminProgramController extends CiviFormController {
       Optional<ProgramDefinition> maybePreScreenerForm = programService.getPreScreenerForm();
       if (maybePreScreenerForm.isPresent()
           && !maybePreScreenerForm.get().adminName().equals(programDefinition.adminName())) {
-        return ok(
-            editView.renderChangePreScreenerConfirmation(
-                request,
-                programDefinition,
-                programEditStatus,
-                programData,
-                maybePreScreenerForm.get().localizedName().getDefault()));
+        return renderEditProgramPage(
+            request,
+            programDefinition,
+            programEditStatus,
+            Optional.of(programData),
+            Optional.of(maybePreScreenerForm.get().localizedName().getDefault()),
+            /* errorMessage= */ Optional.empty());
       }
     }
 
@@ -338,6 +456,49 @@ public final class AdminProgramController extends CiviFormController {
         ImmutableList.copyOf(programData.getCategories()),
         ImmutableList.copyOf(applicationSteps));
     return getSaveProgramDetailsRedirect(programId, programEditStatus);
+  }
+
+  /** Renders the new-program page (happy path and failed-create re-renders). */
+  private Result renderNewProgramPage(
+      Request request,
+      ProgramForm programForm,
+      Optional<String> preScreenerFormDisplayName,
+      Optional<String> errorMessage) {
+    ProgramFormPageViewModel model =
+        new ProgramFormPageMapper()
+            .mapNew(
+                programForm,
+                settingsManifest.getAnswerOptionScoringEnabled(request),
+                categoryRepository,
+                accountRepository,
+                defaultConfirmationMessage,
+                preScreenerFormDisplayName,
+                errorMessage);
+    return ok(programFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
+  }
+
+  /** Renders the edit-program page (happy path and failed-update re-renders). */
+  private Result renderEditProgramPage(
+      Request request,
+      ProgramDefinition program,
+      ProgramEditStatus programEditStatus,
+      Optional<ProgramForm> programForm,
+      Optional<String> preScreenerFormDisplayName,
+      Optional<String> errorMessage) {
+    ProgramFormPageViewModel model =
+        new ProgramFormPageMapper()
+            .mapEdit(
+                program,
+                programEditStatus,
+                programForm,
+                settingsManifest.getAnswerOptionScoringEnabled(request),
+                baseUrl,
+                categoryRepository,
+                accountRepository,
+                defaultConfirmationMessage,
+                preScreenerFormDisplayName,
+                errorMessage);
+    return ok(programFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
   /** Returns where admins should be taken to after saving program detail edits. */

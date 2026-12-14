@@ -1,0 +1,89 @@
+<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
+<!--/*@thymesVar id="model" type="views.admin.programs.ManageProgramAdminsPageViewModel"*/-->
+<!--/*
+  Manage program admins page on the transitional layout. Slated for
+  replacement by an AdminLayoutBaseView page in the admin redesign.
+*/-->
+<th:block th:fragment="content">
+  <!--/* Error toast of a failed add, consumed by toast.ts. It is a hidden
+         data div, so position does not matter. Error toasts are not dismissible (ToastMessage sets
+         canDismiss=false for ERROR); this one auto-hides after 6s. */-->
+  <div
+    th:if="${model.errorMessage != null}"
+    class="display-none cf-toast-data"
+    th:id="${model.errorToastId}"
+    canDismiss="false"
+    canIgnore="false"
+    toastDuration="6000"
+    condOnStorageKey
+    toastType="ERROR"
+    th:text="${model.errorMessage}"
+  ></div>
+
+  <div class="padding-x-4 padding-y-4 spacing-4">
+    <div class="spacing-2">
+      <div>
+        <a
+          th:href="${model.backUrl}"
+          class="usa-link display-inline-flex flex-align-center"
+        >
+          <svg
+            th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-05')}"
+          ></svg>
+          <span th:text="#{adminProgramAdmins.back}"></span>
+        </a>
+      </div>
+      <!--/* Keep the message in sync with ManageProgramAdminsPageView.PAGE_TITLE_PREFIX. */-->
+      <h1
+        th:text="#{adminProgramAdmins.heading(${model.programAdminName})}"
+      ></h1>
+    </div>
+
+    <section class="spacing-2">
+      <h2 th:text="#{adminProgramAdmins.add.heading}"></h2>
+      <form
+        method="POST"
+        th:action="${model.addAdminUrl}"
+        class="maxw-tablet spacing-2"
+      >
+        <div
+          th:replace="~{admin/shared/LegacyFieldWithLabel/EmailField :: emailField('admin-email-input', 'adminEmail', #{adminProgramAdmins.add.email}, '', false, 'margin-top-0')}"
+        ></div>
+        <button
+          type="submit"
+          id="add-admin-button"
+          class="usa-button"
+          th:text="#{adminProgramAdmins.add.submit}"
+        ></button>
+        <input
+          hidden
+          th:value="${templateGlobals.csrfToken()}"
+          name="csrfToken"
+        />
+      </form>
+    </section>
+
+    <section class="spacing-2">
+      <h2 th:text="#{adminProgramAdmins.existing.heading}"></h2>
+      <table class="usa-table width-full">
+        <thead>
+          <tr>
+            <th scope="col" th:text="#{adminProgramAdmins.existing.email}"></th>
+            <th
+              scope="col"
+              class="text-right"
+              th:text="#{adminProgramAdmins.existing.actions}"
+            ></th>
+          </tr>
+        </thead>
+        <tbody>
+          <th:block th:each="adminEmail : ${model.existingAdminEmails}">
+            <tr
+              th:replace="~{admin/programs/fragments/ProgramAdminRow :: adminRow(${adminEmail}, ${model.deleteAdminUrl})}"
+            ></tr>
+          </th:block>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</th:block>

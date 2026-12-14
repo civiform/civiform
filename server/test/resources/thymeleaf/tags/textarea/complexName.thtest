@@ -1,0 +1,22 @@
+%NAME cf:textarea - complex bracketed name normalizes error message id
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'complex'
+name = 'user[profile][bio]'
+label = 'Biography'
+isValid = 'true'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:is-valid="${isValid}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="complex">Biography</label
+  ><span id="error-message-user-profile-bio" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea" id="complex" name="user[profile][bio]"></textarea
+></div>

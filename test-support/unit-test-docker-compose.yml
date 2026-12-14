@@ -1,7 +1,7 @@
 # Use postgres/example user/password credentials
 services:
   db:
-    image: postgres:16.15@sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5
+    image: postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     restart: always
     expose:
       - '5432'
@@ -26,12 +26,16 @@ services:
     restart: always
     volumes:
       - ../server/code-coverage:/usr/src/server/code-coverage
+      # Read-only, so MetricsControllerTest can check the dashboard against /metrics.
+      - ../monitoring:/usr/src/monitoring:ro
     entrypoint: /bin/bash
     tty: true # keep the container running
     stdin_open: true
-    ports: # For debugging
-      - 9100:9000
-      - 8459:8459
+    # For debugging. Override the host ports to run more than one test
+    # environment at once (e.g. from separate worktrees); 0 picks a free port.
+    ports:
+      - ${CIVIFORM_TEST_HTTP_HOST_PORT:-9100}:9000
+      - ${CIVIFORM_TEST_DEBUG_HOST_PORT:-8459}:8459
     environment:
       - AWS_ACCESS_KEY_ID=testAccessKey
       - AWS_SECRET_ACCESS_KEY=testSecretKey

@@ -15,7 +15,7 @@ import org.junit.Test;
 import repository.ResetPostgres;
 import services.program.ProgramType;
 
-public class ProgramCardsSectionParamsFactoryTest extends ResetPostgres {
+public final class ProgramCardsSectionParamsFactoryTest extends ResetPostgres {
   private CiviFormProfile testProfile;
   private CiviFormProfileData testProfileData;
 

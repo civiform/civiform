@@ -10,7 +10,7 @@ import org.junit.Test;
 import repository.ResetPostgres;
 import services.cloud.StorageServiceName;
 
-public class AzureApplicantStorageTest extends ResetPostgres {
+public final class AzureApplicantStorageTest extends ResetPostgres {
 
   private static final String TEST_FILE_NAME = "fileName";
   private AzureApplicantStorage azureApplicantStorage;
@@ -59,10 +59,18 @@ public class AzureApplicantStorageTest extends ResetPostgres {
   }
 
   @Test
-  public void getPresignedUrl() {
+  public void getPresignedUrl_usesDownloadToken() {
     String url = azureApplicantStorage.getPresignedUrlString(TEST_FILE_NAME, Optional.empty());
 
-    assertThat(url).isEqualTo("http://localhost?sasToken");
+    assertThat(url).isEqualTo("http://localhost?downloadSasToken");
+  }
+
+  @Test
+  public void getPresignedUrl_originalFileNameSet_usesDownloadToken() {
+    String url =
+        azureApplicantStorage.getPresignedUrlString(TEST_FILE_NAME, Optional.of("file.pdf"));
+
+    assertThat(url).isEqualTo("http://localhost?downloadSasTokenWithContentHeaders");
   }
 
   @Test

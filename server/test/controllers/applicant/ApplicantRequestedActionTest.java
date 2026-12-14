@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.Test;
 
-public class ApplicantRequestedActionTest {
+public final class ApplicantRequestedActionTest {
 
   @Test
   public void stripActionFromEndOfUrl_noActionInUrl_notStripped() {

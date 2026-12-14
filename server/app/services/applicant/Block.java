@@ -56,22 +56,31 @@ public final class Block {
   private final ApplicantModel applicant;
   private final ApplicantData applicantData;
   private final Optional<RepeatedEntity> repeatedEntity;
+  private final boolean enumeratorImprovementsEnabled;
 
   private Optional<ImmutableList<ApplicantQuestion>> questionsMemo = Optional.empty();
   private Optional<ImmutableMap<Path, ScalarType>> scalarsMemo = Optional.empty();
   private Optional<ApplicantQuestion> enumeratorQuestion = Optional.empty();
 
+  /**
+   * @param enumeratorImprovementsEnabled whether the enumerator improvements flag is on for the
+   *     request this block is built for. It decides whether an enumerator's initial question takes
+   *     part in the block's answered, completion, and error checks; see {@link
+   *     #initialQuestionFlowIsActive}.
+   */
   Block(
       String id,
       BlockDefinition blockDefinition,
       ApplicantModel applicant,
       ApplicantData applicantData,
-      Optional<RepeatedEntity> repeatedEntity) {
+      Optional<RepeatedEntity> repeatedEntity,
+      boolean enumeratorImprovementsEnabled) {
     this.id = id;
     this.blockDefinition = checkNotNull(blockDefinition);
     this.applicant = checkNotNull(applicant);
     this.applicantData = checkNotNull(applicantData);
     this.repeatedEntity = checkNotNull(repeatedEntity);
+    this.enumeratorImprovementsEnabled = enumeratorImprovementsEnabled;
   }
 
   public String getId() {
@@ -162,9 +171,15 @@ public final class Block {
         "Only an enumerator block can have an enumeration question definition.");
   }
 
+  /** Returns the number of entities the applicant has added to this enumerator block. */
+  public int getEnumeratorEntityCount() {
+    return getEnumeratorQuestion().createEnumeratorQuestion().getEntityNames().size();
+  }
+
   /**
    * Returns the initial {@link ApplicantQuestion} for an enumerator block, or {@link
-   * Optional#empty()} if the enumerator has no initial question set.
+   * Optional#empty()} if the enumerator has no initial question set or the initial question isn't
+   * on this block.
    */
   public Optional<ApplicantQuestion> getInitialQuestion() {
     Optional<Long> optionalInitialQuestionId = getEnumeratorInitialQuestionId();
@@ -175,28 +190,20 @@ public final class Block {
     // Search getAllQuestions() rather than getVisibleQuestions() because the initial question is
     // filtered out of getVisibleQuestions() to prevent block-level checks from reading its
     // non-contextualized (wrong) path.
-    Optional<ApplicantQuestion> found =
-        getAllQuestions().stream()
-            .filter(question -> question.getQuestionDefinition().getId() == initialQuestionId)
-            .findFirst();
-    if (found.isEmpty()) {
-      throw new IllegalStateException(
-          String.format(
-              "Enumerator question has enumeratorInitialQuestionId=%d, but no matching question was"
-                  + " found on the block.",
-              initialQuestionId));
-    }
-    return found;
+    //
+    // The initial question isn't on the block when the list set was added to the program with the
+    // enumerator improvements flag off. Treat that as no initial question, so the block uses the
+    // legacy entity-name input.
+    return getAllQuestions().stream()
+        .filter(question -> question.getQuestionDefinition().getId() == initialQuestionId)
+        .findFirst();
   }
 
   /**
    * Returns a list of {@link ApplicantQuestion}s for the initial question, one per existing entity,
-   * each contextualized to the entity's index. When there are no entities yet, returns a single
-   * empty question at index 0 so the applicant always sees the initial-question fields for the
-   * first entity. Used to render the initial-question inputs per entity row on the enumerator
-   * screen.
-   *
-   * <p>Returns an empty list when there is no initial question.
+   * each contextualized to the entity's index. Returns an empty list when there are no entities yet
+   * or when there is no initial question. Used to render the initial-question inputs per entity row
+   * on the enumerator screen.
    */
   public ImmutableList<ApplicantQuestion> getContextualizedInitialQuestions() {
     Optional<ApplicantQuestion> maybeInitialQuestion = getInitialQuestion();
@@ -211,33 +218,104 @@ public final class Block {
     ImmutableList<String> entityNames =
         enumeratorApplicantQuestion.createEnumeratorQuestion().getEntityNames();
 
-    if (entityNames.isEmpty()) {
-      return ImmutableList.of(
-          createContextualizedInitialQuestionAtIndex(
-              initialQuestion,
-              enumeratorQuestionDefinition,
-              /* entityName= */ "",
-              /* entityIndex= */ 0));
-    }
-
     return IntStream.range(0, entityNames.size())
         .mapToObj(
             index ->
                 createContextualizedInitialQuestionAtIndex(
-                    initialQuestion, enumeratorQuestionDefinition, entityNames.get(index), index))
+                    initialQuestion,
+                    enumeratorQuestionDefinition,
+                    entityNames.get(index),
+                    index,
+                    applicantData))
         .collect(toImmutableList());
   }
 
   /**
-   * Creates an {@link ApplicantQuestion} for the initial question, contextualized to the entity at
-   * the given index so its scalar paths resolve to that entity (e.g. {@code
-   * applicant.household_members[0].member_name.first_name}).
+   * Returns true when this enumerator block should use the initial-question flow.
+   *
+   * <p>TODO(#11943): Part of the initialQuestionFlowIsActive signal; remove with the blank-name
+   * check in {@link services.applicant.question.EnumeratorQuestion}.
+   */
+  public boolean initialQuestionFlowIsActive() {
+    return enumeratorImprovementsEnabled && getInitialQuestion().isPresent();
+  }
+
+  /**
+   * Returns the initial question's type when this enumerator block uses the initial-question flow,
+   * or empty otherwise.
+   *
+   * <p>TODO(#11943): Part of the initialQuestionFlowIsActive signal.
+   */
+  public Optional<QuestionType> initialQuestionTypeIfFlowIsActive() {
+    return initialQuestionFlowIsActive()
+        ? getInitialQuestion().map(ApplicantQuestion::getType)
+        : Optional.empty();
+  }
+
+  /**
+   * Returns the questions that should be used in determining if this block has been correctly
+   * filled out.
+   */
+  private ImmutableList<ApplicantQuestion> getQuestionsToValidate() {
+    if (!initialQuestionFlowIsActive()) {
+      return getVisibleQuestions();
+    }
+    return ImmutableList.<ApplicantQuestion>builder()
+        .addAll(getVisibleQuestions())
+        .addAll(getContextualizedInitialQuestions())
+        .build();
+  }
+
+  /**
+   * Creates an empty {@link ApplicantQuestion} for an enumerator initial question, contextualized
+   * to the entity at the given index, or {@link Optional#empty()} if this block has no initial
+   * question. Used by the HTMX add-entity endpoint to render the field(s) for a newly added entity
+   * row.
+   */
+  public Optional<ApplicantQuestion> createContextualizedInitialQuestion(int entityIndex) {
+    return createContextualizedInitialQuestion(entityIndex, applicantData);
+  }
+
+  /**
+   * Like {@link #createContextualizedInitialQuestion(int)} but reads answers from the provided
+   * {@link ApplicantData} rather than the block's. The block's data is a locked snapshot taken at
+   * construction, so staging must pass the live applicant data here to read back values it just
+   * wrote (e.g. when deriving the entity name from the initial question answer).
+   */
+  public Optional<ApplicantQuestion> createContextualizedInitialQuestion(
+      int entityIndex, ApplicantData applicantData) {
+    if (!isEnumerator()) {
+      return Optional.empty();
+    }
+    Optional<ApplicantQuestion> maybeInitialQuestion = getInitialQuestion();
+    if (maybeInitialQuestion.isEmpty()) {
+      return Optional.empty();
+    }
+    ApplicantQuestion initialQuestion = maybeInitialQuestion.get();
+
+    EnumeratorQuestionDefinition enumeratorQuestionDefinition =
+        (EnumeratorQuestionDefinition) getEnumeratorQuestion().getQuestionDefinition();
+    return Optional.of(
+        createContextualizedInitialQuestionAtIndex(
+            initialQuestion,
+            enumeratorQuestionDefinition,
+            /* entityName= */ "",
+            entityIndex,
+            applicantData));
+  }
+
+  /**
+   * Creates an {@link ApplicantQuestion} for an enumerator initial question, contextualized to the
+   * entity at the given index so its scalar paths resolve to that entity (e.g. {@code
+   * applicant.household_members[0].member_name.first_name}). Reads answers from the provided {@link
+   * ApplicantData}.
    */
   private ApplicantQuestion createContextualizedInitialQuestionAtIndex(
       ApplicantQuestion initialQuestion,
       EnumeratorQuestionDefinition enumeratorQuestionDefinition,
       String entityName,
-      int entityIndex) {
+      int entityIndex,
+      ApplicantData applicantData) {
     RepeatedEntity entity =
         RepeatedEntity.create(
             enumeratorQuestionDefinition,
@@ -330,14 +408,24 @@ public final class Block {
 
   /**
    * Returns the list of questions in this block that are VISIBLE to applicants, excluding the
-   * initial question. The initial question's data lives per-entity under the enumerator path, so
-   * its non-contextualized version on the block reads from the wrong path. It is accessed
-   * separately via {@link #getInitialQuestion} and {@link #getContextualizedInitialQuestions}.
+   * initial question. See {@link #getAllQuestionsExceptInitialQuestion}.
    */
   public ImmutableList<ApplicantQuestion> getVisibleQuestions() {
+    return getAllQuestionsExceptInitialQuestion().stream()
+        .filter(x -> x.getQuestionDefinition().getDisplayMode() == QuestionDisplayMode.VISIBLE)
+        .collect(toImmutableList());
+  }
+
+  /**
+   * Returns ALL questions in this block regardless of display mode (including HIDDEN questions),
+   * excluding the initial question. The initial question's data lives per-entity under the
+   * enumerator path, so its non-contextualized version on the block reads from the wrong path. It
+   * is accessed separately via {@link #getInitialQuestion} and {@link
+   * #getContextualizedInitialQuestions}.
+   */
+  public ImmutableList<ApplicantQuestion> getAllQuestionsExceptInitialQuestion() {
     Optional<Long> initialQuestionId = getEnumeratorInitialQuestionId();
     return getAllQuestions().stream()
-        .filter(x -> x.getQuestionDefinition().getDisplayMode() == QuestionDisplayMode.VISIBLE)
         .filter(
             question ->
                 initialQuestionId.isEmpty()
@@ -421,7 +509,7 @@ public final class Block {
    * failures to update the {@link ApplicantData}.
    */
   public boolean hasErrors() {
-    return getVisibleQuestions().stream().anyMatch(ApplicantQuestion::hasErrors)
+    return getQuestionsToValidate().stream().anyMatch(ApplicantQuestion::hasErrors)
         || !applicantData.getFailedUpdates().isEmpty();
   }
 
@@ -441,7 +529,7 @@ public final class Block {
    * AbstractQuestion#isAnswered()}.
    */
   private boolean isAnswered() {
-    return getVisibleQuestions().stream().allMatch(ApplicantQuestion::isAnswered);
+    return getQuestionsToValidate().stream().allMatch(ApplicantQuestion::isAnswered);
   }
 
   public int answeredQuestionsCount() {
@@ -486,9 +574,8 @@ public final class Block {
    * AND each of its optional questions is answered or intentionally skipped.
    */
   private boolean isCompleteInProgram() {
-    return getVisibleQuestions().isEmpty()
-        || getVisibleQuestions().stream()
-            .allMatch(ApplicantQuestion::isAnsweredOrSkippedOptionalInProgram);
+    return getQuestionsToValidate().stream()
+        .allMatch(ApplicantQuestion::isAnsweredOrSkippedOptionalInProgram);
   }
 
   /** Returns true if this block contains only optional questions and false otherwise. */
@@ -507,7 +594,7 @@ public final class Block {
    */
   public boolean wasAnsweredInProgram(long programId) {
     return isAnsweredWithoutErrors()
-        && getVisibleQuestions().stream()
+        && getQuestionsToValidate().stream()
             .anyMatch(
                 q -> {
                   Optional<Long> lastUpdatedInProgram = q.getUpdatedInProgramMetadata();

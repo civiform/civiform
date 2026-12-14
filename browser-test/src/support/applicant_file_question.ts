@@ -1,3 +1,4 @@
+import {Buffer} from 'buffer'
 import {expect} from './civiform_fixtures'
 import {Page} from '@playwright/test'
 
@@ -5,6 +6,7 @@ import {Page} from '@playwright/test'
 export class ApplicantFileQuestion {
   private fileSelectionErrorLocator = '[data-fileupload-error="required"]'
   private fileTooLargeErrorLocator = '[data-fileupload-error="too-large"]'
+  private uploadFailedErrorLocator = '[data-fileupload-error="request-failed"]'
   private fileLimitErrorLocator = '[data-fileupload-error="file-limit-reached"]'
   private continueButtonLocator = '#fileupload-continue-button'
   private continueFormLocator = '#cf-fileupload-continue-form'
@@ -24,6 +26,25 @@ export class ApplicantFileQuestion {
     ).toBeVisible()
   }
 
+  /** The red bar on the question and aria-invalid on the file input, set when the server shows errors. */
+  async expectQuestionMarkedInvalid(questionText: string) {
+    const question = this.questionContainer(questionText)
+    await expect(question).toHaveClass(/cf-question-field-with-error/)
+    await expect(question.locator('input[type=file]')).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    )
+  }
+
+  async expectQuestionNotMarkedInvalid(questionText: string) {
+    const question = this.questionContainer(questionText)
+    await expect(question).not.toHaveClass(/cf-question-field-with-error/)
+    await expect(question.locator('input[type=file]')).not.toHaveAttribute(
+      'aria-invalid',
+      'true',
+    )
+  }
+
   async expectQuestionErrorHidden() {
     await expect(
       this.page.locator(this.questionErrorLocator).filter({visible: true}),
@@ -40,6 +61,57 @@ export class ApplicantFileQuestion {
 
   async expectFileTooLargeErrorHidden() {
     await expect(this.page.locator(this.fileTooLargeErrorLocator)).toBeHidden()
+  }
+
+  /** Chooses a file in the file upload question with the given text, without waiting for the upload. */
+  async chooseFileInQuestion(
+    questionText: string,
+    file: {name: string; mimeType: string; buffer: Buffer},
+  ) {
+    await this.page.getByLabel(questionText).setInputFiles(file)
+  }
+
+  /** The container of the file upload question with the given text. */
+  private questionContainer(questionText: string) {
+    return this.page
+      .locator('[data-cf-file-upload-container]')
+      .filter({hasText: questionText})
+  }
+
+  async expectFileNameInQuestion(questionText: string, fileName: string) {
+    await expect(
+      this.questionContainer(questionText).getByText(fileName),
+    ).toBeVisible()
+  }
+
+  async expectFileNameNotInQuestion(questionText: string, fileName: string) {
+    await expect(
+      this.questionContainer(questionText).getByText(fileName),
+    ).toHaveCount(0)
+  }
+
+  async expectUploadFailedErrorShownInQuestion(questionText: string) {
+    await expect(
+      this.questionContainer(questionText).locator(
+        this.uploadFailedErrorLocator,
+      ),
+    ).toBeVisible()
+  }
+
+  async expectUploadFailedErrorHiddenInQuestion(questionText: string) {
+    await expect(
+      this.questionContainer(questionText).locator(
+        this.uploadFailedErrorLocator,
+      ),
+    ).toBeHidden()
+  }
+
+  async expectUploadFailedErrorShown() {
+    await expect(this.page.locator(this.uploadFailedErrorLocator)).toBeVisible()
+  }
+
+  async expectUploadFailedErrorHidden() {
+    await expect(this.page.locator(this.uploadFailedErrorLocator)).toBeHidden()
   }
 
   async expectFileLimitErrorShown() {
@@ -96,21 +168,15 @@ export class ApplicantFileQuestion {
   }
 
   async expectFileInputEnabled() {
-    await expect(
-      this.page.getByLabel('Drag file here or choose from folder'),
-    ).toBeEnabled()
+    await expect(this.page.locator('input[type="file"]')).toBeEnabled()
   }
 
   async expectFileInputDisabled() {
-    await expect(
-      this.page.getByLabel('Drag file here or choose from folder'),
-    ).toBeDisabled()
+    await expect(this.page.locator('input[type="file"]')).toBeDisabled()
   }
 
   async expectFileInputFocused() {
-    await expect(
-      this.page.getByLabel('Drag file here or choose from folder'),
-    ).toBeFocused()
+    await expect(this.page.locator('input[type="file"]')).toBeFocused()
   }
 
   async clickSkip() {

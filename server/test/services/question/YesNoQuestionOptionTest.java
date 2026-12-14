@@ -7,7 +7,7 @@ import com.google.common.collect.ImmutableSet;
 import java.util.Optional;
 import org.junit.Test;
 
-public class YesNoQuestionOptionTest {
+public final class YesNoQuestionOptionTest {
 
   @Test
   public void testBooleanConvention() {

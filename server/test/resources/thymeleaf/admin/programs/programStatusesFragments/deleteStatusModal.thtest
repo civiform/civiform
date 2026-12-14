@@ -1,0 +1,48 @@
+%NAME deleteStatusModal - delete confirmation posting the status text
+%TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramStatuses.delete=Delete
+adminProgramStatuses.defaultChange.to=to
+adminProgramStatuses.close=Close
+adminProgramStatuses.delete.heading=Delete this status
+adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
+%CONTEXT
+templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: deleteStatusModal('uuid-delete', 'Approved', '/admin/programs/7/statuses/delete')}"></div>
+# ----------------------------------------------------------------------
+%INPUT[admin/shared/LegacySvgFragments]
+<svg th:fragment="iconClose(classes)" th:text="|iconClose(${classes})|"></svg>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div
+  id="uuid-delete"
+  aria-labelledby="uuid-delete-title"
+  tabindex="0"
+  class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxw-mobile-lg maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
+>
+  <div
+    id="uuid-delete-title"
+    class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
+  >
+    <div class="font-sans-lg text-base-dark">Delete this status</div>
+  </div>
+  <div class="padding-x-3 padding-bottom-3">
+    <form method="POST" action="/admin/programs/7/statuses/delete" class="spacing-3">
+      <p>Warning: This will also remove any translated content for the status and email body.</p>
+      <div>
+        <button type="submit" class="usa-button usa-button--secondary">Delete</button>
+      </div>
+      <input type="hidden" value="token" name="csrfToken" />
+      <input type="hidden" name="deleteStatusText" value="Approved" />
+    </form>
+  </div>
+  <button
+    type="button"
+    aria-label="Close"
+    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
+  >
+    <svg>iconClose(usa-icon usa-icon--size-3)</svg>
+  </button>
+</div>

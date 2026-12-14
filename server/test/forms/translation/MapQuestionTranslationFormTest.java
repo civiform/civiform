@@ -15,7 +15,7 @@ import services.question.types.MapQuestionDefinition;
 import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
-public class MapQuestionTranslationFormTest {
+public final class MapQuestionTranslationFormTest {
 
   @Test
   public void buildsQuestion_newLocale_savesUpdates() throws Exception {

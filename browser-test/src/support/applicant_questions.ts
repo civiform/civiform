@@ -158,13 +158,36 @@ export class ApplicantQuestions {
       buffer: bufferForApplicantFileUpload(text, fileName),
     })
     await waitForHtmxReady(this.page)
+    await this.waitBetweenFileUploads()
+  }
+
+  private async waitBetweenFileUploads() {
+    // Uploads in quick succession fail against AWS in the probers, so space them out.
+    // There is no page state to wait on here, only time. See #13179.
+
+    // eslint-disable-next-line playwright/no-wait-for-timeout
     await this.page.waitForTimeout(1000)
   }
 
   async answerFileUploadQuestionFromAssets(fileName: string) {
     await this.page.setInputFiles('input[type=file]', 'src/assets/' + fileName)
     await waitForHtmxReady(this.page)
-    await this.page.waitForTimeout(1000)
+    await this.waitBetweenFileUploads()
+  }
+
+  /**
+   * Uploads a PDF-named file whose contents are plain text, which the server rejects because the
+   * contents don't match the file type.
+   */
+  async answerFileUploadQuestionWithMismatchedContent(
+    fileName = 'not-really-a-pdf.pdf',
+  ) {
+    await this.page.setInputFiles('input[type=file]', {
+      name: fileName,
+      mimeType: 'application/pdf',
+      buffer: Buffer.from('This is plain text, not a PDF.'),
+    })
+    await waitForHtmxReady(this.page)
   }
 
   /** Creates a file with the given size in MB and uploads it to the file upload question. */
@@ -176,8 +199,18 @@ export class ApplicantQuestions {
       header + 'C'.repeat(mbSize * 1024 * 1024 - header.length),
     )
     await this.page.setInputFiles('input[type=file]', filePath)
-    unlinkSync(filePath)
-    await waitForHtmxReady(this.page)
+    // The browser reads the file from disk when it uploads it, which can be
+    // after this method returns (the upload may still be in flight, or start
+    // on a later form submit). Keep the file until the page closes.
+    this.page.once('close', () => {
+      try {
+        unlinkSync(filePath)
+      } catch {
+        // Already removed by an earlier call with the same size.
+      }
+    })
+    // Sending a file this large can take longer than the default wait on a slow runner.
+    await waitForHtmxReady(this.page, 30_000)
   }
 
   async answerIdQuestion(id: string, index = 0) {
@@ -729,6 +762,117 @@ export class ApplicantQuestions {
       .click()
   }
 
+  // The helpers below drive an enumerator whose list set has an initial question. Each entity is
+  // a row labeled "{entityType} #N" (N is 1-based, as shown in the UI). The first row is also
+  // labeled by the enumerator question text, so lookups match the row label as a substring.
+
+  /** Clicks "Add {entityType}" and waits for the new initial-question row to render. */
+  async clickAddInitialQuestionEntity(entityType: string) {
+    await this.page
+      .locator('#cf-block-form')
+      .getByRole('button', {name: `Add ${entityType}`})
+      .click()
+    await waitForHtmxReady(this.page)
+  }
+
+  /** Adds a row for a single-input text initial question and fills it with `value`. */
+  async addTextInitialQuestionEntity(entityType: string, value: string) {
+    const rowNumber = (await this.countInitialQuestionEntities(entityType)) + 1
+    await this.clickAddInitialQuestionEntity(entityType)
+    await this.page
+      .locator('#cf-block-form')
+      .getByRole('textbox', {name: `${entityType} #${rowNumber}`})
+      .fill(value)
+  }
+
+  /** Adds a row for a name initial question and fills its first and last name. */
+  async addNameInitialQuestionEntity(
+    entityType: string,
+    firstName: string,
+    lastName: string,
+  ) {
+    const rowNumber = (await this.countInitialQuestionEntities(entityType)) + 1
+    await this.clickAddInitialQuestionEntity(entityType)
+    const row = this.nameInitialQuestionEntityRow(entityType, rowNumber)
+    await row.getByRole('textbox', {name: 'First name'}).fill(firstName)
+    await row.getByRole('textbox', {name: 'Last name'}).fill(lastName)
+  }
+
+  /** Adds a row for a radio button initial question and selects `option` in it. */
+  async addRadioButtonInitialQuestionEntity(
+    entityType: string,
+    option: string,
+  ) {
+    await this.clickAddInitialQuestionEntity(entityType)
+    await this.page
+      .locator('#cf-block-form')
+      .getByText(option, {exact: true})
+      .last()
+      .click()
+  }
+
+  /**
+   * Removes the initial-question row with an input whose value attribute is `entityText`, and
+   * accepts the confirmation dialog.
+   * Note: like deleteEnumeratorEntity, this only works for rows saved before the page loaded, since
+   * typing does not update the value attribute. Use removeInitialQuestionEntityByIndex for rows
+   * that text can't single out: blank rows, duplicate rows, rows added since the page loaded, and
+   * radio button rows (whose inputs carry every option's value).
+   */
+  async removeInitialQuestionEntity(entityText: string) {
+    this.page.once('dialog', (dialog) => void dialog.accept())
+    await this.page
+      .locator(
+        `#cf-block-form .cf-enumerator-field:has(input[value="${entityText}"])`,
+      )
+      .getByRole('button', {name: /^Remove /})
+      .click()
+  }
+
+  /**
+   * Removes the initial-question row numbered `entityIndex` (1-based, as in its "Remove
+   * {entityType} #N" button) and accepts the confirmation dialog. Works for both saved rows and
+   * rows added since the page loaded. The entity type isn't needed since a list set screen shows a
+   * single list set.
+   */
+  async removeInitialQuestionEntityByIndex(entityIndex: number) {
+    this.page.once('dialog', (dialog) => void dialog.accept())
+    await this.page
+      .locator('#cf-block-form')
+      .getByRole('button', {name: new RegExp(`^Remove .+ #${entityIndex}$`)})
+      .click()
+  }
+
+  /**
+   * Removes the name initial-question row whose first and last name match, and accepts the
+   * confirmation dialog.
+   * Note: like deleteEnumeratorEntity, this only works for rows saved before the page loaded, since
+   * it matches the inputs' value attributes, which typing does not update.
+   */
+  async removeNameInitialQuestionEntity(firstName: string, lastName: string) {
+    this.page.once('dialog', (dialog) => void dialog.accept())
+    await this.page
+      .locator(
+        `#cf-block-form .cf-enumerator-field:has(input[value="${firstName}"]):has(input[value="${lastName}"])`,
+      )
+      .getByRole('button', {name: /^Remove /})
+      .click()
+  }
+
+  // A name initial-question row is a group labeled "{entityType} #{rowNumber}".
+  private nameInitialQuestionEntityRow(entityType: string, rowNumber: number) {
+    return this.page
+      .locator('#cf-block-form')
+      .getByRole('group', {name: `${entityType} #${rowNumber}`})
+  }
+
+  private async countInitialQuestionEntities(entityType: string) {
+    return this.page
+      .locator('#cf-block-form')
+      .getByRole('button', {name: `Remove ${entityType} #`})
+      .count()
+  }
+
   /**
    * On the review page, users can download already-uploaded files;
    * this method downloads one of them and returns the file content.
@@ -833,7 +977,7 @@ export class ApplicantQuestions {
   // Expect the program index (home) page
   async expectProgramsPage() {
     await waitForPageJsLoad(this.page)
-    expect(this.page.url().split('/').pop()).toEqual('programs')
+    await expect(this.page).toHaveURL(/\/programs$/)
   }
 
   async expectReviewPage() {
@@ -1093,7 +1237,7 @@ export class ApplicantQuestions {
     const modalContinueButton = 'Go to the review page without saving'
     const modalFixButton = 'Stay here and fix your answers'
 
-    const modal = this.page.getByRole('dialog', {state: 'visible'})
+    const modal = this.page.getByRole('dialog')
     await expect(modal.getByText(modalTitle)).toBeVisible()
     await expect(modal.getByText(modalContent)).toBeVisible()
     await expect(
@@ -1116,7 +1260,7 @@ export class ApplicantQuestions {
     const modalContinueButton = 'Go to the previous page without saving'
     const modalFixButton = 'Stay here and fix your answers'
 
-    const modal = this.page.getByRole('dialog', {state: 'visible'})
+    const modal = this.page.getByRole('dialog')
     await expect(modal.getByText(modalTitle)).toBeVisible()
     await expect(modal.getByText(modalContent)).toBeVisible()
     await expect(

@@ -1,0 +1,49 @@
+%NAME statusUpdateForm - email configured and applicant reachable: checked notify checkbox with the addresses
+%TEMPLATE_MODE HTML
+%MESSAGES
+adminApplication.statusChange.label=Status Change:
+adminApplication.statusChange.visible=(visible to applicant)
+adminApplication.statusChange.applicant=Applicant:
+adminApplication.statusChange.program=Program:
+adminApplication.statusChange.notify.beforeName=Notify
+adminApplication.statusChange.notify.beforeEmail=of this change at
+adminApplication.cancel=Cancel
+adminApplication.statusChange.confirm=Confirm
+%CONTEXT
+templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
+modal = @views.admin.programs.ProgramApplicationPageViewModel$StatusModal@builder() \
+    .id("uuid-modal").statusText("Approved") \
+    .previousStatusDisplay("Unset").previousStatusData("") \
+    .emailMode(@views.admin.programs.ProgramApplicationPageViewModel$StatusModal$EmailMode@NOTIFY) \
+    .emailAddresses("jane@example.com and jane.doe@example.com").build()
+# ----------------------------------------------------------------------
+%INPUT
+<form th:replace="~{admin/programs/fragments/ApplicationStatusModal :: statusUpdateForm(5, 42, 'Utility Discount', 'Doe, Jane (42)', ${modal})}"></form>
+# ----------------------------------------------------------------------
+%OUTPUT
+<form class="cf-program-admin-status-update-form">
+  <input name="programId" value="5" hidden />
+  <input name="applicationId" value="42" hidden />
+  <p>
+    <span>Status Change: </span><span class="text-bold">Unset</span><span class="text-bold"> -&gt; </span><span class="text-bold">Approved</span><span> (visible to applicant)</span>
+  </p>
+  <p>
+    <span>Applicant: </span><span class="text-bold cf-application-id">Doe, Jane (42)</span>
+  </p>
+  <p>
+    <span>Program: </span><span class="text-bold">Utility Discount</span>
+  </p>
+  <div class="margin-top-2">
+    <input hidden type="text" name="newStatus" value="Approved" />
+    <input hidden type="text" name="currentStatus" value="" />
+    <label class="display-flex flex-align-start">
+      <input type="checkbox" name="sendEmail" class="margin-right-1 margin-top-05" checked />
+      <span><span>Notify </span><span class="text-bold cf-application-id">Doe, Jane (42)</span><span> of this change at </span><span class="text-bold">jane@example.com and jane.doe@example.com</span></span>
+    </label>
+  </div>
+  <div class="display-flex flex-justify-end margin-top-3">
+    <button type="button" class="cf-modal-close usa-button usa-button--outline">Cancel</button>
+    <button type="submit" class="usa-button margin-right-0">Confirm</button>
+    <input hidden value="token" name="csrfToken" />
+  </div>
+</form>

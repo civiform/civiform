@@ -1,0 +1,16 @@
+%NAME cf:button - inverse with outline variant
+%TEMPLATE_MODE HTML
+%CONTEXT
+variant = 'outline'
+inverse = 'true'
+text = 'Inverse Outline'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button
+  th:variant="${variant}"
+  th:inverse="${inverse}"
+  th:text="${text}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="button" class="usa-button usa-button--outline usa-button--inverse">Inverse Outline</button>

@@ -61,6 +61,20 @@ public abstract class RepeatedEntity {
     return repeatedEntitiesBuilder.build();
   }
 
+  /**
+   * Creates a top-level repeated entity with no name, for rendering the fields of an enumerator's
+   * initial question outside of an application, such as in the admin question preview.
+   */
+  public static RepeatedEntity createForPreview(
+      EnumeratorQuestionDefinition enumeratorQuestionDefinition, int index) {
+    return create(
+        enumeratorQuestionDefinition,
+        /* visibility= */ Optional.empty(),
+        /* parent= */ Optional.empty(),
+        /* entityName= */ "",
+        index);
+  }
+
   /** Creates an instance of RepeatedEntity, using AutoValue. */
   static RepeatedEntity create(
       EnumeratorQuestionDefinition enumeratorQuestionDefinition,
@@ -102,6 +116,22 @@ public abstract class RepeatedEntity {
     return parentPath
         .join(enumeratorQuestionDefinition().getQuestionPathSegment())
         .atIndex(index());
+  }
+
+  /**
+   * The last path segment of the blank marker that each initial question row submits, so the server
+   * counts the row even when its answer submits no value. It is deliberately not {@code
+   * entity_name}: the server ignores the marker's value and derives the stored entity name from the
+   * answer.
+   */
+  public static final String ENTITY_ROW_MARKER = "entity_row";
+
+  /**
+   * The path of this repeated entity's row marker, e.g. {@code
+   * applicant.household_members[0].entity_row}.
+   */
+  public Path entityRowMarkerPath() {
+    return contextualizedPath().join(ENTITY_ROW_MARKER);
   }
 
   /** The depth is how deeply nested this repeated entity is. */

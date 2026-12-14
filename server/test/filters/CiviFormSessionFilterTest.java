@@ -36,7 +36,7 @@ import repository.DatabaseExecutionContext;
 import services.session.SessionTimeoutService;
 import services.settings.SettingsManifest;
 
-public class CiviFormSessionFilterTest extends WithApplication {
+public final class CiviFormSessionFilterTest extends WithApplication {
   private static final String TIMEOUT_COOKIE_NAME = "session_timeout_data";
   private static final long CURRENT_TIME = 1000000000L;
   private static final String SESSION_ID = "test-session-id";

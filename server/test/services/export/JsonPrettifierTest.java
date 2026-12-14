@@ -6,7 +6,7 @@ import static services.export.JsonPrettifier.asPrettyJsonString;
 import org.junit.Test;
 import services.applicant.JsonPathProvider;
 
-public class JsonPrettifierTest {
+public final class JsonPrettifierTest {
   @Test
   public void asPrettyJsonString_prettyPrintsJsonString() {
     String testData = "{ \"deeply\": { \"nested\": { \"age\": 12 } } }";
@@ -22,7 +22,8 @@ public class JsonPrettifierTest {
                   "age\" : 12
                 }
               }
-            }""");
+            }\
+            """);
   }
 
   @Test
@@ -50,7 +51,8 @@ public class JsonPrettifierTest {
                   "age" : 12
                 }
               }
-            }""");
+            }\
+            """);
   }
 
   @Test

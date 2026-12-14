@@ -1,0 +1,120 @@
+%NAME programCard - pre-screener indicator and an extra action that POSTs through a hidden form
+%TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramCard.preScreener=Pre-Screener
+adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.categories=Categories:
+adminProgramCard.active=Active
+adminProgramCard.publishedOn=Published on
+adminProgramCard.screen=screen,
+adminProgramCard.question=question
+adminProgramCard.translationComplete=Translation complete
+adminProgramCard.moreActions=More actions
+%CONTEXT
+templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
+card = @views.admin.programs.ProgramIndexPageViewModel$ProgramCard@builder() \
+    .title("Screener").shortDescription("Find programs") \
+    .programType(@services.program.ProgramType@PRE_SCREENER_FORM) \
+    .visibilityState("Public").categoriesText("None") \
+    .activeRow(@views.admin.programs.ProgramIndexPageViewModel$ProgramRow@builder() \
+        .id(1L).active(true).secondRow(false) \
+        .updatedDateTime("unknown").updatedDate("unknown") \
+        .blockCount(1).questionCount(1) \
+        .translationComplete(true) \
+        .rowActions(@com.google.common.collect.ImmutableList@of()) \
+        .extraActions(@com.google.common.collect.ImmutableList@of( \
+            @views.admin.programs.ProgramIndexPageViewModel$Action@builder() \
+                .id("program-new-version-link-1").label("Edit").iconFragment("iconEdit") \
+                .postUrl("/admin/programs/1/newVersion") \
+                .formId("program-new-version-form-1").build())) \
+        .build()) \
+    .build()
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{admin/programs/fragments/ProgramIndexProgramCard :: programCard(${card})}"></div>
+# ----------------------------------------------------------------------
+# The icons are faked so these tests stay about the card; each icon has its
+# own thtests under admin/shared/legacySvgFragments/.
+%INPUT[admin/shared/LegacySvgFragments]
+<svg th:fragment="iconCheck(classes)" th:text="|iconCheck(${classes})|"></svg>
+<svg th:fragment="iconImage(classes)" th:text="|iconImage(${classes})|"></svg>
+<svg th:fragment="iconNoiseControlOff(classes)" th:text="|iconNoiseControlOff(${classes})|"></svg>
+<svg th:fragment="iconMoreVert(classes)" th:text="|iconMoreVert(${classes})|"></svg>
+<svg th:fragment="iconEdit(classes)" th:text="|iconEdit(${classes})|"></svg>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="cf-admin-program-card grid-row padding-left-3 bg-white border-1px border-base-lighter radius-md shadow-1">
+  <div class="grid-col-12 desktop:grid-col-3 padding-y-3 padding-right-2 spacing-1">
+    <div class="cf-program-title font-sans-lg text-bold">Screener</div>
+    <div class="cf-program-description text-base-dark">
+      <span>Find programs</span>
+    </div>
+    <div class="display-flex flex-align-center text-bold">
+      <svg>iconCheck(usa-icon margin-right-05)</svg>
+      <span>Pre-Screener</span>
+    </div>
+    <div>
+      <span class="text-bold">Visibility state: </span><span>Public</span>
+    </div>
+    <div>
+      <span class="text-bold">Categories:  </span><span>None</span>
+    </div>
+  </div>
+  <div class="grid-col-12 desktop:grid-col-fill">
+    <div data-lifecycle-stage="active" class="display-flex flex-align-center padding-y-3 padding-right-3 hover:bg-base-lightest">
+      <div class="width-8 flex-auto display-flex flex-justify-center">
+        <svg>iconImage(usa-icon usa-icon--size-5 text-base-lighter)</svg>
+      </div>
+      <span class="cf-lifecycle-pill margin-left-2 cf-lifecycle-pill--active">
+        <svg>iconNoiseControlOff(usa-icon)</svg><span>Active</span>
+      </span>
+      <div class="flex-1 margin-left-2 spacing-05">
+        <div>
+          <span>Published on </span><span class="cf-bt-date text-bold display-none desktop:display-inline">unknown</span><span class="cf-bt-date text-bold desktop:display-none">unknown</span>
+        </div>
+        <div>
+          <span class="text-bold">1</span><span> screen, </span><span class="text-bold">1</span><span> question</span>
+        </div>
+        <div class="display-flex flex-align-center">
+          Translation complete
+          <svg>iconCheck(usa-icon margin-left-05)</svg>
+        </div>
+      </div>
+      <div class="display-flex flex-align-center flex-auto">
+        <div class="position-relative">
+          <button
+            id="extra-actions-1"
+            type="button"
+            aria-label="More actions"
+            aria-expanded="false"
+            aria-controls="extra-actions-1-dropdown"
+            class="cf-with-dropdown usa-button usa-button--unstyled display-flex flex-align-center width-auto margin-left-2 padding-1"
+          >
+            <svg>iconMoreVert(usa-icon usa-icon--size-3)</svg>
+          </button>
+          <div
+            id="extra-actions-1-dropdown"
+            class="display-none position-absolute right-0 z-100 width-card-lg padding-y-05 bg-white border-1px border-base-lighter radius-md shadow-2"
+          >
+            <button
+              id="program-new-version-link-1"
+              form="program-new-version-form-1"
+              class="usa-button usa-button--unstyled display-flex flex-align-center width-full margin-0 padding-x-2 padding-y-1 text-no-underline hover:bg-base-lightest"
+            >
+              <svg>iconEdit(usa-icon margin-right-05)</svg>
+              <span>Edit</span>
+              <form
+                id="program-new-version-form-1"
+                class="display-none"
+                method="POST"
+                action="/admin/programs/1/newVersion"
+              >
+                <input hidden value="token" name="csrfToken" />
+              </form>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

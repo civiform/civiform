@@ -1,0 +1,24 @@
+%NAME cf:input - tel input type
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'phone'
+name = 'phone'
+label = 'Phone'
+type = 'tel'
+placeholder = '123-456-7890'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:type="${type}"
+  th:placeholder="${placeholder}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="phone">Phone</label
+  ><span id="error-message-phone" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="tel" class="usa-input" id="phone" name="phone" placeholder="123-456-7890"
+/></div>

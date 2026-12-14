@@ -1,0 +1,27 @@
+%NAME cf:select - basic select via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'country'
+name = 'country'
+label = 'Country'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <option value="">Select a country</option>
+  <option value="us">United States</option>
+  <option value="ca">Canada</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="country">Country</label
+  ><span id="error-message-country" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select" id="country" name="country">
+    <option value="">Select a country</option>
+    <option value="us">United States</option>
+    <option value="ca">Canada</option>
+  </select
+></div>

@@ -1,0 +1,23 @@
+%NAME sessionTimeoutModals - renders nothing when session timeout is off
+%TEMPLATE_MODE HTML
+%MESSAGES
+session.warning.title=Session ending soon
+session.inactivity.warning.message=Inactive message
+session.extend.button=Extend Session
+button.cancel=Cancel
+session.length.warning.message.loggedIn=Length message
+session.login.button.loggedIn=Log in
+session.extended.success=Extended
+session.extended.error=Not extended
+%CONTEXT
+templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
+# ----------------------------------------------------------------------
+%INPUT
+<main><div th:replace="~{shared/SessionTimeoutModals :: sessionTimeoutModals(false, '/extend')}"></div></main>
+# ----------------------------------------------------------------------
+# The close icon is faked so this test stays about the modals.
+%INPUT[admin/shared/LegacySvgFragments]
+<svg th:fragment="iconCloseUswdsModal(classes)" th:text="|iconCloseUswdsModal(${classes})|"></svg>
+# ----------------------------------------------------------------------
+%OUTPUT
+<main></main>

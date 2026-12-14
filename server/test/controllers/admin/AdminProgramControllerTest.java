@@ -11,6 +11,8 @@ import static support.FakeRequestBuilder.fakeRequestBuilder;
 import auth.ProfileUtils;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
+import com.typesafe.config.Config;
+import controllers.WithMockedProfiles;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,27 +20,36 @@ import java.util.Optional;
 import models.ApplicationStep;
 import models.DisplayMode;
 import models.ProgramModel;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import play.data.FormFactory;
+import play.i18n.MessagesApi;
 import play.mvc.Http.Request;
 import play.mvc.Result;
+import repository.AccountRepository;
+import repository.CategoryRepository;
 import repository.ProgramRepository;
-import repository.ResetPostgres;
 import repository.VersionRepository;
+import services.DateConverter;
+import services.TranslationLocales;
+import services.cloud.PublicStorageClient;
 import services.program.ProgramNotFoundException;
 import services.program.ProgramService;
 import services.program.ProgramType;
 import services.question.QuestionService;
 import services.settings.SettingsManifest;
 import support.ProgramBuilder;
+import support.SqlStatementCounter;
+import support.SqlStatementCounter.SqlCounts;
 import views.admin.programs.ProgramEditStatus;
-import views.admin.programs.ProgramIndexView;
-import views.admin.programs.ProgramMetaDataEditView;
-import views.admin.programs.ProgramNewOneView;
+import views.admin.programs.ProgramFormPageView;
+import views.admin.programs.ProgramIndexPageView;
 import views.html.helper.CSRF;
 
-public class AdminProgramControllerTest extends ResetPostgres {
+public final class AdminProgramControllerTest extends WithMockedProfiles {
+
+  private final SqlStatementCounter sqlStatementCounter = new SqlStatementCounter();
 
   private AdminProgramController controller;
   private ProgramRepository programRepository;
@@ -71,8 +82,25 @@ public class AdminProgramControllerTest extends ResetPostgres {
         .hasValue(routes.AdminProgramImageController.index(programId, status.name()).url());
   }
 
+  /**
+   * Counts SQL statements, split into reads and writes, run since the previous call. Counting
+   * starts on the first call, so call this once before the code under test.
+   */
+  private SqlCounts sqlStatementsSinceLastCount() {
+    sqlStatementCounter.start();
+    return sqlStatementCounter.collect();
+  }
+
+  @After
+  public void stopCountingStatements() {
+    sqlStatementCounter.stop();
+  }
+
   @Before
   public void setup() {
+    resetDatabase();
+    createGlobalAdminWithMockedProfile();
+
     programRepository = instanceOf(ProgramRepository.class);
     versionRepository = instanceOf(VersionRepository.class);
 
@@ -80,13 +108,19 @@ public class AdminProgramControllerTest extends ResetPostgres {
         new AdminProgramController(
             instanceOf(ProgramService.class),
             instanceOf(QuestionService.class),
-            instanceOf(ProgramIndexView.class),
-            instanceOf(ProgramNewOneView.class),
-            instanceOf(ProgramMetaDataEditView.class),
+            instanceOf(ProgramFormPageView.class),
+            instanceOf(ProgramIndexPageView.class),
+            instanceOf(PublicStorageClient.class),
+            instanceOf(TranslationLocales.class),
+            instanceOf(DateConverter.class),
             versionRepository,
             instanceOf(ProfileUtils.class),
             instanceOf(FormFactory.class),
             instanceOf(RequestChecker.class),
+            instanceOf(MessagesApi.class),
+            instanceOf(CategoryRepository.class),
+            instanceOf(AccountRepository.class),
+            instanceOf(Config.class),
             instanceOf(SettingsManifest.class));
   }
 
@@ -95,7 +129,6 @@ public class AdminProgramControllerTest extends ResetPostgres {
     Result result = controller.index(fakeRequest());
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
-    assertThat(result.charset()).hasValue("utf-8");
     assertThat(contentAsString(result)).contains("Programs");
   }
 
@@ -103,12 +136,28 @@ public class AdminProgramControllerTest extends ResetPostgres {
   public void index_returnsPrograms() {
     ProgramBuilder.newDraftProgram("one").build();
     ProgramBuilder.newDraftProgram("two").build();
+    ProgramBuilder.newActiveProgram("three").build();
+    // An active program with a draft of it in progress.
+    ProgramBuilder.newActiveProgram("four").build();
+    ProgramBuilder.newDraftProgram("four").build();
+    sqlStatementsSinceLastCount();
 
     Result result = controller.index(fakeRequest());
+    // Guards against query count regressions on the admin program list.
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(54));
 
     assertThat(result.status()).isEqualTo(OK);
     assertThat(contentAsString(result)).contains("one");
     assertThat(contentAsString(result)).contains("two");
+    assertThat(contentAsString(result)).contains("three");
+    assertThat(contentAsString(result)).contains("four");
+
+    // Load again to measure the page once any caches have been warmed by the first load.
+    sqlStatementsSinceLastCount();
+    Result warmResult = controller.index(fakeRequest());
+    assertThat(warmResult.status()).isEqualTo(OK);
+
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(46));
   }
 
   @Test

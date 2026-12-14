@@ -92,7 +92,9 @@ public final class CsvExporterService {
             applications,
             programDefinitionsForAllVersions,
             currentProgram.hasEligibilityEnabled(),
-            /* includeScores= */ scoringEnabled && currentProgram.usesScoring());
+            /* includeScores= */ scoringEnabled
+                && programDefinitionsForAllVersions.values().stream()
+                    .anyMatch(ProgramDefinition::usesScoring));
 
     return exportCsv(
         exportConfig,
@@ -111,12 +113,16 @@ public final class CsvExporterService {
       throws ProgramNotFoundException {
     Map<Path, ApplicantQuestion> uniqueQuestions = new HashMap<>();
 
+    // The enumerator improvements flag only changes block completion and validation checks.
+    // Listing the questions doesn't use those, so the value doesn't matter.
     applications.stream()
         .flatMap(
             app ->
                 applicantService
                     .getReadOnlyApplicantProgramService(
-                        app, programDefinitionsForAllVersions.get(app.getProgram().id))
+                        app,
+                        programDefinitionsForAllVersions.get(app.getProgram().id),
+                        /* enumeratorImprovementsEnabled= */ false)
                     .getAllQuestions())
         .forEach(aq -> uniqueQuestions.putIfAbsent(aq.getContextualizedPath(), aq));
 
@@ -159,9 +165,13 @@ public final class CsvExporterService {
         for (ApplicationModel application : applications) {
           ProgramDefinition programDefForApplication =
               getProgramDefinition.apply(application.getProgram().id);
+          // The enumerator improvements flag only changes block completion and validation checks.
+          // The export only reads the answers, so the value doesn't matter.
           ReadOnlyApplicantProgramService roApplicantService =
               applicantService.getReadOnlyApplicantProgramService(
-                  application, programDefForApplication);
+                  application,
+                  programDefForApplication,
+                  /* enumeratorImprovementsEnabled= */ false);
 
           Optional<Boolean> optionalEligibilityStatus =
               shouldCheckEligibility

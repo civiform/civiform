@@ -222,7 +222,7 @@ public final class EligibilityAlertSettingsCalculator {
    */
   private boolean canShowEligibilitySettings(long programId) {
     try {
-      var programDefinition = programService.getFullProgramDefinition(programId);
+      var programDefinition = programService.getShallowProgramDefinition(programId);
 
       return !programDefinition.isPreScreenerForm() && programDefinition.hasEligibilityEnabled();
     } catch (ProgramNotFoundException ex) {

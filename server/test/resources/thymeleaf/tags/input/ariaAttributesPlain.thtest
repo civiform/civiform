@@ -1,0 +1,21 @@
+%NAME cf:input - plain aria-* attributes
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'search'
+name = 'search'
+label = 'Search'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  aria-label="Search the site"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="search">Search</label
+  ><span id="error-message-search" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input" id="search" name="search" aria-label="Search the site"
+/></div>

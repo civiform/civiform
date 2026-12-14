@@ -7,14 +7,17 @@ import static org.mockito.Mockito.when;
 import static play.mvc.Http.Status.FORBIDDEN;
 import static play.mvc.Http.Status.OK;
 import static play.mvc.Http.Status.SEE_OTHER;
+import static play.test.Helpers.contentAsString;
 import static support.FakeRequestBuilder.fakeRequest;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import controllers.WithMockedProfiles;
 import java.util.Optional;
 import junitparams.JUnitParamsRunner;
 import models.ApplicantModel;
+import models.DisplayMode;
 import models.ProgramModel;
 import org.junit.Before;
 import org.junit.Test;
@@ -23,15 +26,15 @@ import play.i18n.MessagesApi;
 import play.mvc.Http.Request;
 import play.mvc.Result;
 import repository.VersionRepository;
+import services.LocalizedStrings;
 import services.applicant.ApplicantService;
 import services.monitoring.MonitoringMetricCounters;
-import services.program.ProgramService;
 import services.settings.SettingsManifest;
 import support.ProgramBuilder;
 import views.applicant.ineligible.ApplicantIneligibleView;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApplicantProgramIneligibleControllerTest extends WithMockedProfiles {
+public final class ApplicantProgramIneligibleControllerTest extends WithMockedProfiles {
 
   private ApplicantProgramIneligibleController subject;
   private ProgramModel program;
@@ -57,10 +60,10 @@ public class ApplicantProgramIneligibleControllerTest extends WithMockedProfiles
             instanceOf(ApplicantIneligibleView.class),
             instanceOf(ProfileUtils.class),
             settingsManifest,
-            instanceOf(ProgramService.class),
             instanceOf(VersionRepository.class),
             instanceOf(ProgramSlugHandler.class),
-            instanceOf(MonitoringMetricCounters.class));
+            instanceOf(MonitoringMetricCounters.class),
+            instanceOf(ProgramAccessChecks.class));
   }
 
   @Test
@@ -111,6 +114,34 @@ public class ApplicantProgramIneligibleControllerTest extends WithMockedProfiles
             .toCompletableFuture()
             .join();
     assertThat(result.status()).isEqualTo(OK);
+  }
+
+  @Test
+  public void ineligible_escapesHtmlInShortDescription() {
+    // newActiveProgram already sets a default-locale short description, so replace it here.
+    ProgramModel programWithMarkup =
+        ProgramBuilder.newActiveProgram()
+            .withBlock()
+            .withRequiredQuestion(testQuestionBank().nameApplicantName())
+            .buildDefinition()
+            .toBuilder()
+            .setLocalizedShortDescription(LocalizedStrings.withDefaultValue("<b>Food</b>"))
+            .build()
+            .toProgram();
+    programWithMarkup.update();
+
+    Result result =
+        subject
+            .ineligible(
+                fakeRequest(),
+                String.valueOf(programWithMarkup.id),
+                /* blockId= */ Optional.empty())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).doesNotContain("<b>Food</b>");
+    assertThat(contentAsString(result)).contains("&lt;b&gt;Food&lt;/b&gt;");
   }
 
   @Test
@@ -210,6 +241,24 @@ public class ApplicantProgramIneligibleControllerTest extends WithMockedProfiles
                 otherApplicant.id,
                 String.valueOf(program.id),
                 /* blockId= */ Optional.empty())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(FORBIDDEN);
+  }
+
+  @Test
+  public void ineligible_tiOnlyProgram_applicantWhoIsNotTi_isRejected() {
+    ProgramModel tiOnlyProgram =
+        ProgramBuilder.newActiveProgram("ti-only-program", DisplayMode.TI_ONLY)
+            .withBlock()
+            .withRequiredQuestion(testQuestionBank().nameApplicantName())
+            .build();
+
+    Result result =
+        subject
+            .ineligible(
+                fakeRequest(), String.valueOf(tiOnlyProgram.id), /* blockId= */ Optional.empty())
             .toCompletableFuture()
             .join();
 

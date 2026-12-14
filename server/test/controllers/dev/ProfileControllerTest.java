@@ -12,7 +12,7 @@ import org.junit.Test;
 import play.mvc.Http;
 import play.mvc.Result;
 
-public class ProfileControllerTest extends WithMockedProfiles {
+public final class ProfileControllerTest extends WithMockedProfiles {
   private ApplicantModel applicant;
   private ProfileController controller;
 

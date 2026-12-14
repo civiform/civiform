@@ -49,7 +49,7 @@ import views.admin.programs.predicates.SubconditionListPartialViewModel;
 import views.shared.BaseViewDeps;
 
 @RunWith(JUnitParamsRunner.class)
-public class AdminProgramBlockPredicatesControllerTest extends ResetPostgres {
+public final class AdminProgramBlockPredicatesControllerTest extends ResetPostgres {
   private static final Request ADD_CONDITION_REQUEST =
       fakeRequestBuilder()
           .bodyForm(ImmutableMap.of("conditionId", "1", "root-node-type", "AND"))

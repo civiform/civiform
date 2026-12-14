@@ -13,6 +13,7 @@ import static org.mockito.Mockito.when;
 import com.google.common.collect.ImmutableMap;
 import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import org.apache.pekko.actor.ActorSystem;
@@ -27,7 +28,7 @@ import parsers.StreamingMultipartUploadResult;
 import services.cloud.BucketType;
 import services.cloud.StorageServiceName;
 
-public class AwsS3MultipartUploadSinkProviderTest {
+public final class AwsS3MultipartUploadSinkProviderTest {
   private static final String FILE_KEY = "test-file-key";
   private static final Integer CHUNK_SIZE = 1024 * 1024; // 1 MB
 
@@ -84,7 +85,48 @@ public class AwsS3MultipartUploadSinkProviderTest {
     assertThat(result.getStatus()).isEqualTo(StreamingMultipartUploadResult.Status.FAILURE);
     assertThat(result.getStorageServiceName()).isEqualTo(StorageServiceName.AWS_S3);
     assertThat(result.getErrorMessage().get()).contains(s3Exception.getMessage());
+    assertThat(result.getCause()).contains(s3Exception);
     assertThat(result.getStoredFilePath()).isEmpty();
+  }
+
+  @Test
+  public void getUploadSink_uploadFailsWithNullMessage_returnsFailureWithCause() throws Exception {
+    RuntimeException exceptionWithNullMessage = new RuntimeException();
+    Sink<ByteString, CompletionStage<MultipartUploadResult>> failingBaseSink =
+        Sink.<ByteString>cancelled()
+            .mapMaterializedValue(_ -> CompletableFuture.failedFuture(exceptionWithNullMessage));
+    doReturn(failingBaseSink)
+        .when(uploadSinkProvider)
+        .getBaseSink(any(BucketType.class), anyString(), anyInt());
+
+    StreamingMultipartUploadResult result = runSink();
+
+    assertThat(result.getStatus()).isEqualTo(StreamingMultipartUploadResult.Status.FAILURE);
+    assertThat(result.getErrorMessage()).isEmpty();
+    assertThat(result.getCause()).contains(exceptionWithNullMessage);
+  }
+
+  @Test
+  public void getUploadSink_withContentTypeAndContentDisposition_successfulUpload()
+      throws Exception {
+    doReturn(fakeAwsSink)
+        .when(uploadSinkProvider)
+        .getBaseSink(any(BucketType.class), anyString(), any(), any(), anyInt());
+
+    Sink<ByteString, CompletionStage<StreamingMultipartUploadResult>> sink =
+        checkNotNull(
+            uploadSinkProvider.getUploadSink(
+                BucketType.PUBLIC_BUCKET,
+                FILE_KEY,
+                Optional.of("image/png"),
+                Optional.of("inline"),
+                CHUNK_SIZE));
+    CompletionStage<StreamingMultipartUploadResult> completionStage =
+        Source.single(ByteString.fromString("test")).runWith(sink, system);
+
+    StreamingMultipartUploadResult result = completionStage.toCompletableFuture().get();
+    assertThat(result.getStatus()).isEqualTo(StreamingMultipartUploadResult.Status.SUCCESS);
+    assertThat(result.getStoredFilePath().get()).isEqualTo(FILE_KEY);
   }
 
   private StreamingMultipartUploadResult runSink() throws Exception {

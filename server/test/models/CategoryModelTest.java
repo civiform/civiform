@@ -11,7 +11,7 @@ import play.i18n.Lang;
 import repository.CategoryRepository;
 import repository.ResetPostgres;
 
-public class CategoryModelTest extends ResetPostgres {
+public final class CategoryModelTest extends ResetPostgres {
 
   private CategoryRepository repo;
 

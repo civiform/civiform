@@ -1,0 +1,128 @@
+%NAME statusFormModal - rejected edit re-rendered on load with global and field errors, email warning, default checked
+%TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramStatuses.edit=Edit
+adminProgramStatuses.edit.heading=Edit this status
+adminProgramStatuses.defaultChange.from=from {0} to
+adminProgramStatuses.defaultChange.to=to
+adminProgramStatuses.emailDeletionWarning=Please be aware that clearing the email body will also clear any associated translations
+adminProgramStatuses.setDefault=Set as default status
+adminProgramStatuses.confirm=Confirm
+adminProgramStatuses.close=Close
+adminProgramStatuses.name=Status name (required)
+adminProgramStatuses.emailBody=Email the applicant about the status change
+%CONTEXT
+templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").build()
+modal = @views.admin.programs.ProgramStatusesPageViewModel$StatusFormModal@builder() \
+    .id("uuid-edit").creation(false).displayOnLoad(true) \
+    .showEmailDeletionWarning(true) \
+    .configuredStatusText("Approved").statusText("Rejected").emailBody("You are approved") \
+    .defaultStatus(true) \
+    .globalErrors(@com.google.common.collect.ImmutableList@of("Something global")) \
+    .statusTextErrors(@com.google.common.collect.ImmutableList@of("Error: A status with name Rejected already exists")) \
+    .emailBodyErrors(@com.google.common.collect.ImmutableList@of()) \
+    .build()
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: statusFormModal(${modal}, '/admin/programs/7/statuses', 'Approved', 'abcdefgh', 'ijklmnop')}"></div>
+# ----------------------------------------------------------------------
+%INPUT[admin/shared/LegacySvgFragments]
+<svg th:fragment="iconClose(classes)" th:text="|iconClose(${classes})|"></svg>
+# ----------------------------------------------------------------------
+# displayOnLoad appends cf-modal-display-on-load; the current default status
+# is spliced into data-messagepart; the field error adds the a11y attributes,
+# adds the USWDS error classes and unhides the errors div.
+%OUTPUT
+<div
+  id="uuid-edit"
+  aria-labelledby="uuid-edit-title"
+  tabindex="0"
+  class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxw-tablet maxh-viewport overflow-y-auto bg-white radius-lg shadow-3 cf-modal-display-on-load"
+>
+  <div
+    id="uuid-edit-title"
+    class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
+  >
+    <div class="font-sans-lg text-base-dark">Edit this status</div>
+  </div>
+  <div class="padding-x-3 padding-bottom-3">
+    <form
+      method="POST"
+      action="/admin/programs/7/statuses"
+      class="cf-status-change-form spacing-3"
+      data-dontshow="true"
+      data-messagepart="from Approved to "
+    >
+      <div class="usa-alert usa-alert--error usa-alert--slim">
+        <div class="usa-alert__body">
+          <p class="usa-alert__text">Something global</p>
+        </div>
+      </div>
+      <div class="usa-form-group usa-form-group--error">
+        <label for="abcdefgh" class="usa-label usa-label--error"
+          >Status name (required)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+        >
+        <div class="display-flex flex-column">
+          <input
+            type="text"
+            value="Rejected"
+            aria-describedby="abcdefgh-errors"
+            aria-invalid="true"
+            maxlength="10000"
+            id="abcdefgh"
+            name="statusText"
+            class="usa-input maxw-full usa-input--error"
+          />
+          <div id="abcdefgh-errors" class="usa-error-message">
+            <div>Error: A status with name Rejected already exists</div>
+          </div>
+        </div>
+      </div>
+      <div class="usa-form-group">
+        <label for="ijklmnop" class="usa-label"
+          >Email the applicant about the status change<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+        >
+        <div class="display-flex flex-column">
+          <textarea
+            rows="5"
+            maxlength="10000"
+            id="ijklmnop"
+            name="emailBody"
+            class="usa-textarea maxw-full"
+          >You are approved</textarea>
+          <div id="ijklmnop-errors" class="usa-error-message display-none">
+          </div>
+        </div>
+      </div>
+      <div class="usa-alert usa-alert--warning usa-alert--slim">
+        <div class="usa-alert__body">
+          <p class="usa-alert__text">Please be aware that clearing the email body will also clear any associated translations</p>
+        </div>
+      </div>
+      <div class="usa-checkbox">
+        <input
+          type="checkbox"
+          id="uuid-edit-default-status"
+          name="defaultStatusCheckbox"
+          checked="checked"
+          class="usa-checkbox__input cf-set-default-status-checkbox"
+        />
+        <label for="uuid-edit-default-status" class="usa-checkbox__label"
+          >Set as default status</label
+        >
+      </div>
+      <div>
+        <button type="submit" class="usa-button">Confirm</button>
+      </div>
+      <input type="hidden" value="token" name="csrfToken" />
+      <input type="hidden" name="configuredStatusText" value="Approved" />
+    </form>
+  </div>
+  <button
+    type="button"
+    aria-label="Close"
+    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
+  >
+    <svg>iconClose(usa-icon usa-icon--size-3)</svg>
+  </button>
+</div>

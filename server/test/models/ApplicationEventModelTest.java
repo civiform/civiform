@@ -11,7 +11,7 @@ import services.application.ApplicationEventDetails;
 import services.application.ApplicationEventDetails.NoteEvent;
 import services.application.ApplicationEventDetails.StatusEvent;
 
-public class ApplicationEventModelTest extends ResetPostgres {
+public final class ApplicationEventModelTest extends ResetPostgres {
   private ApplicationEventRepository applicationEventRepository;
 
   @Before

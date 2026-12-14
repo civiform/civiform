@@ -32,7 +32,6 @@ const assetPaths = {
   uswds_js: 'node_modules/@uswds/uswds/dist/js/uswds.min.js',
   uswdsinit_js: 'node_modules/@uswds/uswds/dist/js/uswds-init.min.js',
   northstar_css: 'app/assets/stylesheets/northstar/styles.scss',
-  tailwind: 'app/assets/stylesheets/styles.css',
   maplibregl_css: 'node_modules/maplibre-gl/dist/maplibre-gl.css',
   swaggerui_css: 'node_modules/swagger-ui-dist/swagger-ui.css',
   swaggerui_js: 'node_modules/swagger-ui-dist/swagger-ui-bundle.js',
@@ -44,6 +43,10 @@ export default defineConfig({
   // Server options are for the dev server and are for local development
   server: {
     port: 5173,
+    // Pages are served by Play on a different port, so asset URLs emitted
+    // into JS (such as the MapLibre worker) must be absolute to reach this
+    // server. Must match bundler.devServerUrl in application.dev.conf.
+    origin: 'http://localhost:5173',
     host: '0.0.0.0', // Listen on all network interfaces for Docker
     cors: true,
     strictPort: true, // Make Vite error if the default port is in use, otherwise it will try the next port up.
@@ -68,7 +71,6 @@ export default defineConfig({
         assetPaths.uswds_css,
         assetPaths.northstar_css,
         assetPaths.maplibregl_css,
-        assetPaths.tailwind,
       ],
     },
     watch: {
@@ -102,6 +104,10 @@ export default defineConfig({
     // Output to the location Play will look for assets
     outDir: 'app/assets/dist',
     emptyOutDir: true,
+    // Play serves public/ itself, so don't copy it into outDir. Keep publicDir
+    // enabled because the dev server serves the frozen
+    // public/stylesheets/tailwind.css from it.
+    copyPublicDir: false,
     // Up the warning size limit past our largest chunk
     chunkSizeWarningLimit: 1100,
     // Generate source maps
@@ -115,7 +121,6 @@ export default defineConfig({
         uswds_css: resolve(import.meta.dirname, assetPaths.uswds_css),
         northstar_css: resolve(import.meta.dirname, assetPaths.northstar_css),
         maplibregl: resolve(import.meta.dirname, assetPaths.maplibregl_css),
-        tailwind: resolve(import.meta.dirname, assetPaths.tailwind),
         // Load page specific files
         ...Object.fromEntries(
           Object.entries(pageEntries).map(([key, path]) => [
@@ -162,7 +167,7 @@ export default defineConfig({
           groups: [
             {name: 'vendor-htmx', test: /htmx\.org/},
             {name: 'vendor-markdown', test: /markdown-it|dompurify/},
-            {name: 'vendor-maps', test: /maplibre-gl/},
+            {name: 'vendor-maps', test: /maplibre-gl.*\.m?js$/},
           ],
         },
       },

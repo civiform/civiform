@@ -7,6 +7,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.inject.Inject;
 import controllers.LanguageUtils;
 import controllers.applicant.ApplicantRoutes;
+import java.time.Clock;
 import java.util.Locale;
 import java.util.Optional;
 import modules.ThymeleafModule;
@@ -25,7 +26,7 @@ import views.applicant.ApplicantBaseView;
  * two sections: one for programs that match the filters and another for programs that do not match
  * the filters.
  */
-public class FilteredProgramsViewPartial extends ApplicantBaseView {
+public final class FilteredProgramsViewPartial extends ApplicantBaseView {
 
   private final ProgramCardsSectionParamsFactory programCardsSectionParamsFactory;
 
@@ -38,7 +39,8 @@ public class FilteredProgramsViewPartial extends ApplicantBaseView {
       ProgramCardsSectionParamsFactory programCardsSectionParamsFactory,
       SettingsManifest settingsManifest,
       LanguageUtils languageUtils,
-      DeploymentType deploymentType) {
+      DeploymentType deploymentType,
+      Clock clock) {
     super(
         templateEngine,
         playThymeleafContextFactory,
@@ -46,7 +48,8 @@ public class FilteredProgramsViewPartial extends ApplicantBaseView {
         applicantRoutes,
         settingsManifest,
         languageUtils,
-        deploymentType);
+        deploymentType,
+        clock);
     this.programCardsSectionParamsFactory = checkNotNull(programCardsSectionParamsFactory);
   }
 

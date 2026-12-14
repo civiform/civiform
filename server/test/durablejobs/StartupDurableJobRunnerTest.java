@@ -25,7 +25,7 @@ import repository.ResetPostgres;
 import services.email.EmailSendClient;
 import support.TestRetry;
 
-public class StartupDurableJobRunnerTest extends ResetPostgres {
+public final class StartupDurableJobRunnerTest extends ResetPostgres {
 
   @Rule public TestRetry testRetry = new TestRetry(5);
 

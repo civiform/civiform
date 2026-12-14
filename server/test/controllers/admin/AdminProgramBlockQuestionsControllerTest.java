@@ -15,6 +15,7 @@ import com.google.common.collect.ImmutableMap;
 import java.util.Locale;
 import models.LifecycleStage;
 import models.ProgramModel;
+import models.QuestionModel;
 import org.junit.Before;
 import org.junit.Test;
 import play.mvc.Http.Request;
@@ -24,6 +25,7 @@ import services.LocalizedStrings;
 import services.program.BlockDefinition;
 import services.program.InvalidQuestionPositionException;
 import services.program.ProgramBlockDefinitionNotFoundException;
+import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
 import services.program.ProgramQuestionDefinition;
 import services.program.ProgramService;
@@ -37,7 +39,7 @@ import services.question.types.TextQuestionDefinition;
 import support.ProgramBuilder;
 import views.admin.programs.ProgramBlocksView;
 
-public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
+public final class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
 
   private AdminProgramBlockQuestionsController controller;
   private ProgramService programService;
@@ -86,7 +88,7 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
   public void create_addEnumeratorWithInitialQuestion_addsInitialQuestionToBlock()
       throws ProgramBlockDefinitionNotFoundException, ProgramNotFoundException {
     var enumeratorQuestionModel =
-        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdMembers();
     long enumeratorId = enumeratorQuestionModel.id;
     long initialQuestionId =
         enumeratorQuestionModel
@@ -174,8 +176,9 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
     QuestionDefinition initialOnBlock =
         blockAfter.programQuestionDefinitions().get(1).getQuestionDefinition();
     assertThat(enumeratorOnBlock.isEnumerator()).isTrue();
-    // A copy of the initial question was created with " -_- a" suffix.
-    assertThat(initialOnBlock.getName()).isEqualTo(initialQuestion.getName() + " -_- a");
+    // A copy of the initial question was created with the list set name as a suffix.
+    assertThat(initialOnBlock.getName())
+        .isEqualTo(String.format("%s (pets enumerator)", initialQuestion.getName()));
     assertThat(initialOnBlock.getEnumeratorId()).contains(enumeratorOnBlock.getId());
     // The enumerator links to the persisted initial question copy.
     assertThat(enumeratorOnBlock.getEnumeratorInitialQuestionId()).contains(initialOnBlock.getId());
@@ -224,11 +227,58 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
     QuestionDefinition initialOnBlock =
         blockAfter.programQuestionDefinitions().get(1).getQuestionDefinition();
     assertThat(enumeratorOnBlock.isEnumerator()).isTrue();
-    // Update-in-place: same id, no " -_- a" suffix on the name.
+    // Update-in-place: same id, no list set suffix on the name.
     assertThat(initialOnBlock.getId()).isEqualTo(initialQuestion.getId());
     assertThat(initialOnBlock.getName()).isEqualTo(initialQuestion.getName());
     assertThat(initialOnBlock.getEnumeratorId()).contains(enumeratorOnBlock.getId());
     assertThat(enumeratorOnBlock.getEnumeratorInitialQuestionId()).contains(initialOnBlock.getId());
+  }
+
+  @Test
+  public void hxCreateEnumerator_onNestedBlock_setsEnumeratorIdToParentEnumerator()
+      throws ProgramBlockDefinitionNotFoundException, ProgramNotFoundException {
+    QuestionDefinition initialQuestion =
+        testQuestionBank.nameApplicantName().getQuestionDefinition();
+    QuestionModel parentEnumerator = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram().withBlock().withRequiredQuestion(parentEnumerator).build();
+    long nestedBlockId =
+        programService
+            .addNestedRepeatedSetToProgram(
+                program.id,
+                /* parentEnumeratorBlockId= */ 1L,
+                /* enumeratorImprovementsEnabled= */ true)
+            .getResult()
+            .maybeAddedBlock()
+            .orElseThrow()
+            .id();
+
+    Request request =
+        fakeRequestBuilder()
+            .addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "true")
+            .bodyForm(
+                ImmutableMap.of(
+                    "entityType", "Jobs",
+                    "questionName", "jobs enumerator",
+                    // No "$this", which the new flow doesn't require.
+                    "questionText", "List the jobs.",
+                    "questionHelpText", "help text",
+                    "initialQuestionId", String.valueOf(initialQuestion.getId())))
+            .build();
+
+    Result result = controller.hxCreateEnumerator(request, program.id, nestedBlockId);
+
+    assertThat(result.status()).withFailMessage(contentAsString(result)).isEqualTo(OK);
+    BlockDefinition blockAfter =
+        programService.getFullProgramDefinition(program.id).getBlockDefinition(nestedBlockId);
+    assertThat(blockAfter.programQuestionDefinitions()).hasSize(2);
+    QuestionDefinition enumeratorOnBlock =
+        blockAfter.programQuestionDefinitions().get(0).getQuestionDefinition();
+    QuestionDefinition initialOnBlock =
+        blockAfter.programQuestionDefinitions().get(1).getQuestionDefinition();
+    assertThat(enumeratorOnBlock.isEnumerator()).isTrue();
+    assertThat(enumeratorOnBlock.getEnumeratorId()).contains(parentEnumerator.id);
+    assertThat(initialOnBlock.getEnumeratorId()).contains(enumeratorOnBlock.getId());
   }
 
   @Test
@@ -359,7 +409,45 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
     assertThat(contentAsString(result))
         .contains("<div id=\"enumerator-setup\" class=\"maxw-mobile-lg\">");
     assertThat(contentAsString(result))
-        .contains("Error: Question text cannot be blank. Initial question must be added.");
+        .contains("Error: Enter prompt text. Please add an initial question.");
+  }
+
+  @Test
+  public void hxCreateEnumerator_onNestedBlockWithoutInitialQuestion_doesNotRequireThis()
+      throws ProgramBlockDefinitionNotFoundException, ProgramNotFoundException {
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram()
+            .withBlock()
+            .withRequiredQuestion(testQuestionBank.enumeratorApplicantHouseholdMembers())
+            .build();
+    long nestedBlockId =
+        programService
+            .addNestedRepeatedSetToProgram(
+                program.id,
+                /* parentEnumeratorBlockId= */ 1L,
+                /* enumeratorImprovementsEnabled= */ true)
+            .getResult()
+            .maybeAddedBlock()
+            .orElseThrow()
+            .id();
+
+    Request request =
+        fakeRequestBuilder()
+            .addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "true")
+            .bodyForm(
+                // Missing initialQuestionId, and no "$this" in the question text.
+                ImmutableMap.of(
+                    "entityType", "Jobs",
+                    "questionName", "jobs enumerator",
+                    "questionText", "List the jobs.",
+                    "questionHelpText", "help text"))
+            .build();
+
+    Result result = controller.hxCreateEnumerator(request, program.id, nestedBlockId);
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).contains("Error: Please add an initial question.");
+    assertThat(contentAsString(result)).doesNotContain("Repeated questions must reference");
   }
 
   @Test
@@ -411,6 +499,363 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
   }
 
   @Test
+  public void hxSelectInitialQuestion_onLegacyEnumeratorBlock_onlyStagesTheSelection()
+      throws Exception {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    QuestionDefinition nameQuestion = testQuestionBank.nameApplicantName().getQuestionDefinition();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram()
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .build();
+    long blockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+
+    Request request =
+        fakeRequestBuilder()
+            .bodyForm(
+                ImmutableMap.of(
+                    "question-" + nameQuestion.getId(), String.valueOf(nameQuestion.getId())))
+            .build();
+
+    Result result = controller.hxSelectInitialQuestion(request, program.id, blockId);
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result))
+        .contains(
+            """
+            <input type="hidden" name="initialQuestionId" value="%s">\
+            """
+                .formatted(nameQuestion.getId()));
+    assertThat(result.header("HX-Trigger-After-Swap")).hasValue("closeQuestionBank");
+    // Nothing is saved: the block still holds only the enumerator question, and the enumerator
+    // still has no initial question.
+    BlockDefinition blockAfter =
+        programService.getFullProgramDefinition(program.id).getBlockDefinition(blockId);
+    assertThat(blockAfter.programQuestionDefinitions()).hasSize(1);
+    assertThat(blockAfter.getEnumeratorQuestionDefinition().getEnumeratorInitialQuestionId())
+        .isEmpty();
+  }
+
+  @Test
+  public void hxBackfillInitialQuestion_attachesInitialQuestionToEnumeratorAndBlock()
+      throws Exception {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    QuestionDefinition nameQuestion = testQuestionBank.nameApplicantName().getQuestionDefinition();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram()
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .build();
+    long blockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+
+    Result result =
+        controller.hxBackfillInitialQuestion(
+            backfillRequest(nameQuestion.getId(), /* flagOn= */ true), program.id, blockId);
+
+    assertThat(result.status()).isEqualTo(OK);
+    // The bank is already closed when Save can be clicked, so there is nothing to close.
+    assertThat(result.header("HX-Trigger")).isEmpty();
+    BlockDefinition blockAfter =
+        programService.getFullProgramDefinition(program.id).getBlockDefinition(blockId);
+    // The enumerator and its new initial question are both on the block.
+    assertThat(blockAfter.programQuestionDefinitions()).hasSize(2);
+    QuestionDefinition enumeratorAfter = blockAfter.getEnumeratorQuestionDefinition();
+    long initialQuestionId = enumeratorAfter.getEnumeratorInitialQuestionId().orElseThrow();
+    QuestionDefinition initialQuestion =
+        blockAfter.getQuestionDefinitions().stream()
+            .filter(q -> q.getId() == initialQuestionId)
+            .findFirst()
+            .orElseThrow();
+    // The initial question is a copy that repeats under the enumerator.
+    assertThat(initialQuestion.getEnumeratorId()).hasValue(enumeratorAfter.getId());
+    assertThat(initialQuestion.getName()).isNotEqualTo(nameQuestion.getName());
+  }
+
+  @Test
+  public void
+      hxBackfillInitialQuestion_propagatesInitialQuestionToOtherDraftProgramsUsingEnumerator()
+          throws Exception {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    QuestionDefinition nameQuestion = testQuestionBank.nameApplicantName().getQuestionDefinition();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram("program one")
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .build();
+    ProgramModel otherDraft =
+        ProgramBuilder.newDraftProgram("program two")
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .build();
+    long blockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+    long otherBlockId = otherDraft.getProgramDefinition().blockDefinitions().get(0).id();
+
+    Result result =
+        controller.hxBackfillInitialQuestion(
+            backfillRequest(nameQuestion.getId(), /* flagOn= */ true), program.id, blockId);
+
+    assertThat(result.status()).isEqualTo(OK);
+    BlockDefinition savedBlock =
+        programService.getFullProgramDefinition(program.id).getBlockDefinition(blockId);
+    long initialQuestionId =
+        savedBlock.getEnumeratorQuestionDefinition().getEnumeratorInitialQuestionId().orElseThrow();
+    BlockDefinition otherBlock =
+        programService.getFullProgramDefinition(otherDraft.id).getBlockDefinition(otherBlockId);
+    // The other program uses the same shared initial question, not another copy.
+    assertThat(otherBlock.getEnumeratorQuestionDefinition().getEnumeratorInitialQuestionId())
+        .hasValue(initialQuestionId);
+    assertThat(otherBlock.getQuestionDefinitions().stream().map(QuestionDefinition::getId))
+        .contains(initialQuestionId);
+  }
+
+  @Test
+  public void
+      hxBackfillInitialQuestion_propagatesInitialQuestionToOtherActiveProgramsUsingEnumerator()
+          throws Exception {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    QuestionDefinition nameQuestion = testQuestionBank.nameApplicantName().getQuestionDefinition();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram("program one")
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .build();
+    ProgramBuilder.newActiveProgram("published program")
+        .withBlock()
+        .withRequiredQuestion(enumeratorQuestion)
+        .build();
+    long blockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+
+    Result result =
+        controller.hxBackfillInitialQuestion(
+            backfillRequest(nameQuestion.getId(), /* flagOn= */ true), program.id, blockId);
+
+    assertThat(result.status()).isEqualTo(OK);
+    long initialQuestionId =
+        programService
+            .getFullProgramDefinition(program.id)
+            .getBlockDefinition(blockId)
+            .getEnumeratorQuestionDefinition()
+            .getEnumeratorInitialQuestionId()
+            .orElseThrow();
+    // Saving made a draft of the published program, and the draft has the initial question.
+    ProgramDefinition draftOfPublished =
+        programService
+            .getActiveAndDraftPrograms()
+            .getDraftProgramDefinition("published program")
+            .orElseThrow();
+    BlockDefinition otherBlock = draftOfPublished.blockDefinitions().get(0);
+    assertThat(otherBlock.getEnumeratorQuestionDefinition().getEnumeratorInitialQuestionId())
+        .hasValue(initialQuestionId);
+    assertThat(otherBlock.getQuestionDefinitions().stream().map(QuestionDefinition::getId))
+        .contains(initialQuestionId);
+  }
+
+  @Test
+  public void hxBackfillInitialQuestion_whenPropagationFails_savesNothing() throws Exception {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    QuestionModel nameQuestion = testQuestionBank.nameApplicantName();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram("program one")
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .build();
+    // Another program uses the same enumerator and already has the question that is about to
+    // become the initial question, so adding it to that enumerator screen fails as a duplicate.
+    ProgramBuilder.newDraftProgram("program two")
+        .withBlock()
+        .withRequiredQuestion(enumeratorQuestion)
+        .withBlock()
+        .withRequiredQuestion(nameQuestion)
+        .build();
+    long blockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+
+    Result result =
+        controller.hxBackfillInitialQuestion(
+            fakeRequestBuilder()
+                .addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "true")
+                .bodyForm(
+                    ImmutableMap.of(
+                        "initialQuestionId",
+                        String.valueOf(nameQuestion.id),
+                        "initialQuestionWasNewlyCreated",
+                        "true"))
+                .build(),
+            program.id,
+            blockId);
+
+    assertThat(result.status()).isNotEqualTo(OK);
+    BlockDefinition blockAfter =
+        programService.getFullProgramDefinition(program.id).getBlockDefinition(blockId);
+    assertThat(blockAfter.getEnumeratorQuestionDefinition().getEnumeratorInitialQuestionId())
+        .isEmpty();
+    assertThat(blockAfter.programQuestionDefinitions()).hasSize(1);
+  }
+
+  @Test
+  public void hxBackfillInitialQuestion_whenEnumeratorAlreadyHasInitialQuestion_isBadRequest() {
+    QuestionModel enumeratorQuestion =
+        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdMembers();
+    QuestionDefinition nameQuestion = testQuestionBank.nameApplicantName().getQuestionDefinition();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram()
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .build();
+    long blockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+
+    Result result =
+        controller.hxBackfillInitialQuestion(
+            backfillRequest(nameQuestion.getId(), /* flagOn= */ true), program.id, blockId);
+
+    assertThat(result.status()).isEqualTo(BAD_REQUEST);
+  }
+
+  @Test
+  public void hxBackfillInitialQuestion_withInvalidQuestionType_isBadRequestAndSavesNothing()
+      throws Exception {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    QuestionDefinition checkboxQuestion =
+        testQuestionBank.checkboxApplicantKitchenTools().getQuestionDefinition();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram()
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .build();
+    long blockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+
+    Result result =
+        controller.hxBackfillInitialQuestion(
+            backfillRequest(checkboxQuestion.getId(), /* flagOn= */ true), program.id, blockId);
+
+    assertThat(result.status()).isEqualTo(BAD_REQUEST);
+    BlockDefinition blockAfter =
+        programService.getFullProgramDefinition(program.id).getBlockDefinition(blockId);
+    assertThat(blockAfter.programQuestionDefinitions()).hasSize(1);
+    assertThat(blockAfter.getEnumeratorQuestionDefinition().getEnumeratorInitialQuestionId())
+        .isEmpty();
+  }
+
+  @Test
+  public void hxBackfillInitialQuestion_withFlagOff_isBadRequest() {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    QuestionDefinition nameQuestion = testQuestionBank.nameApplicantName().getQuestionDefinition();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram()
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .build();
+    long blockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+
+    Result result =
+        controller.hxBackfillInitialQuestion(
+            backfillRequest(nameQuestion.getId(), /* flagOn= */ false), program.id, blockId);
+
+    assertThat(result.status()).isEqualTo(BAD_REQUEST);
+  }
+
+  private Request backfillRequest(long initialQuestionId, boolean flagOn) {
+    return fakeRequestBuilder()
+        .addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", String.valueOf(flagOn))
+        .bodyForm(ImmutableMap.of("initialQuestionId", String.valueOf(initialQuestionId)))
+        .build();
+  }
+
+  @Test
+  public void hxSelectInitialQuestion_onLegacyEnumeratorBlock_warningSaysHowManyOtherProgramsUseIt()
+      throws Exception {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    QuestionDefinition nameQuestion = testQuestionBank.nameApplicantName().getQuestionDefinition();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram("program one")
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .build();
+    ProgramBuilder.newDraftProgram("program two")
+        .withBlock()
+        .withRequiredQuestion(enumeratorQuestion)
+        .build();
+    ProgramBuilder.newActiveProgram("program three")
+        .withBlock()
+        .withRequiredQuestion(enumeratorQuestion)
+        .build();
+    // A program that doesn't use the enumerator isn't counted.
+    ProgramBuilder.newDraftProgram("program four")
+        .withBlock()
+        .withRequiredQuestion(testQuestionBank.textApplicantFavoriteColor())
+        .build();
+    long blockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+
+    Request request =
+        fakeRequestBuilder()
+            .bodyForm(
+                ImmutableMap.of(
+                    "question-" + nameQuestion.getId(), String.valueOf(nameQuestion.getId())))
+            .build();
+
+    Result result = controller.hxSelectInitialQuestion(request, program.id, blockId);
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result))
+        .contains("This will also update <b>2 programs</b> that use this list set.");
+  }
+
+  @Test
+  public void
+      hxSelectInitialQuestion_onLegacyEnumeratorBlock_whenOneOtherProgramUsesIt_usesSingular()
+          throws Exception {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    QuestionDefinition nameQuestion = testQuestionBank.nameApplicantName().getQuestionDefinition();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram("program one")
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .build();
+    ProgramBuilder.newDraftProgram("program two")
+        .withBlock()
+        .withRequiredQuestion(enumeratorQuestion)
+        .build();
+    long blockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+
+    Request request =
+        fakeRequestBuilder()
+            .bodyForm(
+                ImmutableMap.of(
+                    "question-" + nameQuestion.getId(), String.valueOf(nameQuestion.getId())))
+            .build();
+
+    Result result = controller.hxSelectInitialQuestion(request, program.id, blockId);
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result))
+        .contains("This will also update <b>1 program</b> that uses this list set.");
+  }
+
+  @Test
+  public void hxSelectInitialQuestion_onLegacyEnumeratorBlock_whenNoOtherProgramUsesIt_hasNoCount()
+      throws Exception {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    QuestionDefinition nameQuestion = testQuestionBank.nameApplicantName().getQuestionDefinition();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram("program one")
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .build();
+    long blockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+
+    Request request =
+        fakeRequestBuilder()
+            .bodyForm(
+                ImmutableMap.of(
+                    "question-" + nameQuestion.getId(), String.valueOf(nameQuestion.getId())))
+            .build();
+
+    Result result = controller.hxSelectInitialQuestion(request, program.id, blockId);
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).doesNotContain("This will also update");
+  }
+
+  @Test
   public void hxSelectInitialQuestion_withNoQuestionInForm_returnsBadRequest() {
     ProgramModel program = ProgramBuilder.newDraftProgram().withEnumeratorBlock().build();
 
@@ -450,7 +895,7 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
     assertThat(result.status()).isEqualTo(OK);
     String content = contentAsString(result);
     assertThat(content).contains("id=\"initial-question-slot\"");
-    assertThat(content).contains("Add question");
+    assertThat(content).contains("Add initial question");
   }
 
   @Test
@@ -508,7 +953,7 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
   public void delete_enumeratorWithInitialQuestion_removesBothFromBlock()
       throws ProgramBlockDefinitionNotFoundException, ProgramNotFoundException {
     var enumeratorQuestionModel =
-        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdMembers();
     long enumeratorId = enumeratorQuestionModel.id;
 
     ProgramModel program = ProgramBuilder.newDraftProgram().withEnumeratorBlock().build();

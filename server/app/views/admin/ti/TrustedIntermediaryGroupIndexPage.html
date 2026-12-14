@@ -1,0 +1,183 @@
+<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
+<!--/*@thymesVar id="model" type="views.admin.ti.TrustedIntermediaryGroupIndexPageViewModel"*/-->
+
+<!--/* Create group form, rendered in the heading group below the H1. Inline
+       on desktop, stacked on mobile. */-->
+<th:block th:fragment="callToAction">
+  <form method="POST" th:action="${model.createGroupUrl}">
+    <input
+      type="hidden"
+      th:value="${templateGlobals.csrfToken()}"
+      name="csrfToken"
+    />
+    <div class="grid-row grid-gap-1 flex-align-end">
+      <!--/* Built by hand instead of with cf:input, which does not escape the
+             value attribute. These values are user submitted text sent back
+             through the flash after a failed create. */-->
+      <div class="grid-col-12 tablet:grid-col-4">
+        <label
+          class="usa-label margin-top-0 margin-bottom-1"
+          for="group-name-input"
+          th:text="#{adminTiGroups.create.name}"
+        ></label>
+        <input
+          type="text"
+          id="group-name-input"
+          name="name"
+          class="usa-input maxw-full"
+          maxlength="10000"
+          th:value="${model.providedName}"
+        />
+      </div>
+      <div
+        class="grid-col-12 tablet:grid-col-fill margin-top-2 tablet:margin-top-0"
+      >
+        <label
+          class="usa-label margin-top-0 margin-bottom-1"
+          for="group-description-input"
+          th:text="#{adminTiGroups.create.description}"
+        ></label>
+        <input
+          type="text"
+          id="group-description-input"
+          name="description"
+          class="usa-input maxw-full"
+          maxlength="10000"
+          th:value="${model.providedDescription}"
+        />
+      </div>
+      <div
+        class="grid-col-12 tablet:grid-col-auto margin-top-3 tablet:margin-top-0"
+      >
+        <button
+          type="submit"
+          class="usa-button usa-button--outline width-full tablet:width-auto margin-right-0"
+          th:text="#{adminTiGroups.create.submit}"
+        ></button>
+      </div>
+    </div>
+  </form>
+</th:block>
+
+<th:block th:fragment="content">
+  <!--/* Flash error toast, consumed by toast.ts. It is a hidden data div, so
+         position does not matter. The id is the fixed one the legacy view
+         passed to addToastMessagesOnError. Error toasts are not dismissible:
+         the ToastMessage constructor overrides the canDismiss=true field
+         default for ERROR. */-->
+  <div
+    th:if="${model.errorMessage != null}"
+    id="warning-message-ti-form-fill"
+    class="display-none cf-toast-data"
+    canDismiss="false"
+    canIgnore="false"
+    toastDuration="0"
+    condOnStorageKey
+    toastType="ERROR"
+    th:text="${model.errorMessage}"
+  ></div>
+
+  <!--/* The section carries the spacing: the admin layout's spacing-0 wrapper
+         zeroes margins on headings. */-->
+  <section class="margin-top-5" aria-labelledby="ti-groups-heading">
+    <h2
+      id="ti-groups-heading"
+      class="font-sans-xl text-bold"
+      th:text="#{adminTiGroups.list.heading}"
+    ></h2>
+
+    <!--/* Sorting is handled by the USWDS sortable table script through the
+           data-sortable headers and each cell's data-sort-value.
+           The name header starts as aria-sort="descending" on purpose. USWDS
+           3.14's init flips the initial direction, so "descending" makes it
+           sort the rows ascending and set aria-sort="ascending". */-->
+    <table
+      class="usa-table usa-table--sortable usa-table--striped usa-table--stacked width-full margin-top-3"
+    >
+      <!--/* USWDS reads the caption to announce sort changes. Without one its
+           table script throws on sort. */-->
+      <caption
+        class="usa-sr-only"
+        th:text="#{adminTiGroups.list.heading}"
+      ></caption>
+      <thead>
+        <tr>
+          <th
+            scope="col"
+            role="columnheader"
+            data-sortable
+            aria-sort="descending"
+            th:text="#{adminTiGroups.list.nameAndDescription}"
+          ></th>
+          <th
+            scope="col"
+            role="columnheader"
+            data-sortable
+            th:text="#{adminTiGroups.list.size}"
+          ></th>
+          <th
+            scope="col"
+            class="text-right"
+            th:text="#{adminTiGroups.list.actions}"
+          ></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="group : ${model.groups}" class="cf-ti-row">
+          <th
+            scope="row"
+            data-testid="ti-info"
+            th:data-label="#{adminTiGroups.list.nameAndDescription}"
+            th:data-sort-value="${#strings.toLowerCase(group.name)}"
+          >
+            <div class="text-bold" th:text="${group.name}"></div>
+            <div
+              class="text-base text-normal"
+              th:text="${group.description}"
+            ></div>
+          </th>
+          <td
+            data-testid="ti-member"
+            class="text-right"
+            th:data-label="#{adminTiGroups.list.size}"
+            th:data-sort-value="${group.memberCount}"
+          >
+            <div
+              th:text="#{adminTiGroups.list.members(${#strings.toString(group.memberCount)})}"
+            ></div>
+            <div
+              th:text="#{adminTiGroups.list.clients(${#strings.toString(group.clientCount)})}"
+            ></div>
+          </td>
+          <td class="text-right" th:data-label="#{adminTiGroups.list.actions}">
+            <div
+              class="display-flex flex-align-center flex-justify-end flex-wrap"
+            >
+              <form method="POST" th:action="${group.deleteUrl}">
+                <input
+                  type="hidden"
+                  th:value="${templateGlobals.csrfToken()}"
+                  name="csrfToken"
+                />
+                <button
+                  type="submit"
+                  class="usa-button usa-button--unstyled width-auto margin-right-3"
+                  th:text="#{adminTiGroups.list.delete}"
+                ></button>
+              </form>
+              <a
+                class="usa-link"
+                th:href="${group.editUrl}"
+                th:text="#{adminTiGroups.list.editMembers}"
+              ></a>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div
+      class="usa-sr-only usa-table__announcement-region"
+      aria-live="polite"
+    ></div>
+  </section>
+</th:block>

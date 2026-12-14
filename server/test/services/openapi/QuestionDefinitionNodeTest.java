@@ -10,7 +10,7 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 import services.question.types.TextQuestionDefinition;
 
-public class QuestionDefinitionNodeTest {
+public final class QuestionDefinitionNodeTest {
   @Test
   public void default_empty_settings() {
     QuestionDefinitionNode node = QuestionDefinitionNode.createRootNode();

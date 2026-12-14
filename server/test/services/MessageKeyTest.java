@@ -18,7 +18,7 @@ import repository.ResetPostgres;
 // in bin/run-test-ci will need to be updated.
 
 @RunWith(JUnitParamsRunner.class)
-public class MessageKeyTest extends ResetPostgres {
+public final class MessageKeyTest extends ResetPostgres {
 
   private MessagesApi messagesApi;
 

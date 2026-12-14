@@ -45,7 +45,7 @@ import repository.StoredFileRepository;
 import support.CfTestHelpers;
 
 @RunWith(MockitoJUnitRunner.class)
-public class CiviformOidcLogoutActionBuilderTest extends ResetPostgres {
+public final class CiviformOidcLogoutActionBuilderTest extends ResetPostgres {
   private static final String oidcHost = "dev-oidc";
   private static final int oidcPort = 3390;
   private static final String clientId = "test-client-id";

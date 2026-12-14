@@ -13,7 +13,11 @@
     >
       <div class="font-body-sm">
         [[#{${labelKey}}]]
-        <span title="required" class="usa-hint usa-hint--required">*</span>
+        <span
+          th:title="#{map.requiredTooltip}"
+          class="usa-hint usa-hint--required"
+          >*</span
+        >
       </div>
       <div class="font-body-2xs" th:text="#{${helpTextKey}}"></div>
     </label>
@@ -58,7 +62,11 @@
         th:inline="text"
       >
         [[#{map.keyLabel}]]
-        <span title="required" class="usa-hint usa-hint--required">*</span>
+        <span
+          th:title="#{map.requiredTooltip}"
+          class="usa-hint usa-hint--required"
+          >*</span
+        >
       </label>
       <span
         th:if="${hasKeyError}"
@@ -88,7 +96,11 @@
         th:inline="text"
       >
         [[#{map.displayNameLabel}]]
-        <span title="required" class="usa-hint usa-hint--required">*</span>
+        <span
+          th:title="#{map.requiredTooltip}"
+          class="usa-hint usa-hint--required"
+          >*</span
+        >
       </label>
       <input
         data-testid="display-name-input"
@@ -101,7 +113,7 @@
     <button
       type="button"
       class="cf-map-question-filter-button usa-button usa-button--unstyled flex-align-self-end"
-      aria-label="Delete filter"
+      th:aria-label="#{map.deleteFilterAriaLabel}"
       th:hx-post="${hxDeleteMapFilterEndpoint}"
       th:hx-vals='|{"filterIndex": ${index}}|'
       hx-include="closest form"
@@ -118,11 +130,14 @@
 >
   <fieldset class="usa-fieldset margin-top-3">
     <legend class="usa-legend text-base-dark margin-top-105">
-      <h3 class="font-body-sm" th:text="#{map.addTagTitle}"></h3>
-      <h4 class="font-body-2xs" th:text="#{map.addTagSubtitle}"></h4>
+      <h3 class="font-body-sm text-normal" th:text="#{map.addTagTitle}"></h3>
+      <h4
+        class="font-body-2xs text-normal"
+        th:text="#{map.addTagSubtitle}"
+      ></h4>
     </legend>
     <div
-      th:class="|map-tag-setting-container ${selectedKey != '' ? '' : 'hidden'}|"
+      th:class="|map-tag-setting-container ${selectedKey != '' ? '' : 'display-none'}|"
       th:classappend="${hasKeyError ? 'cf-question-field-with-error padding-left-105' : ''}"
       th:with="hasKeyError=${selectedKey != null && selectedKey != '' && !possibleKeys.contains(selectedKey)}"
       data-key-field
@@ -138,7 +153,11 @@
             th:inline="text"
           >
             [[#{map.keyLabel}]]
-            <span title="required" class="usa-hint usa-hint--required">*</span>
+            <span
+              th:title="#{map.requiredTooltip}"
+              class="usa-hint usa-hint--required"
+              >*</span
+            >
           </label>
           <span
             th:if="${hasKeyError}"
@@ -168,7 +187,11 @@
             th:inline="text"
           >
             [[#{map.valueLabel}]]
-            <span title="required" class="usa-hint usa-hint--required">*</span>
+            <span
+              th:title="#{map.requiredTooltip}"
+              class="usa-hint usa-hint--required"
+              >*</span
+            >
           </label>
           <input
             data-testid="tag-value-input"
@@ -183,7 +206,11 @@
             th:inline="text"
           >
             [[#{map.displayNameLabel}]]
-            <span title="required" class="usa-hint usa-hint--required">*</span>
+            <span
+              th:title="#{map.requiredTooltip}"
+              class="usa-hint usa-hint--required"
+              >*</span
+            >
           </label>
           <input
             data-testid="tag-display-name-input"
@@ -209,7 +236,7 @@
         <button
           type="button"
           class="cf-map-question-filter-button usa-button usa-button--unstyled flex-align-self-end"
-          aria-label="Delete tag"
+          th:aria-label="#{map.deleteTagAriaLabel}"
           id="delete-map-tag-button"
         >
           <cf:icon type="icon-delete" />
@@ -220,7 +247,7 @@
       id="add-map-tag-button"
       type="button"
       role="button"
-      th:class="|add-map-tag-button usa-button usa-button--outline margin-top-3 ${selectedKey != '' ? 'hidden' : ''}|"
+      th:class="|add-map-tag-button usa-button usa-button--outline bg-white margin-top-3 ${selectedKey != '' ? 'display-none' : ''}|"
       th:inline="text"
     >
       <cf:icon type="icon-add" />[[#{map.addTagButton}]]

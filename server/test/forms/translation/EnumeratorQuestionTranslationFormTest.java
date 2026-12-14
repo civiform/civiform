@@ -9,7 +9,7 @@ import services.question.types.EnumeratorQuestionDefinition;
 import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
-public class EnumeratorQuestionTranslationFormTest {
+public final class EnumeratorQuestionTranslationFormTest {
 
   @Test
   public void buildsQuestion_newLocale_savesUpdates() throws Exception {

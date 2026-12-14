@@ -2,6 +2,7 @@ package parsers.admin;
 
 import com.google.common.collect.ImmutableList;
 import controllers.ErrorHandler;
+import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.inject.Inject;
@@ -18,6 +19,7 @@ import play.mvc.Http;
 import play.mvc.Result;
 import services.cloud.BucketType;
 import services.cloud.PublicFileNameFormatter;
+import services.cloud.PublicStorageClient;
 
 /**
  * Question image upload implementation of the streaming multipart parser.
@@ -25,9 +27,7 @@ import services.cloud.PublicFileNameFormatter;
  * <p>Streams a question image file upload to the public applicant bucket. The cloud-storage file
  * key is generated server-side using {@link services.cloud.PublicFileNameFormatter}.
  */
-public class QuestionImageStreamingMultipartBodyParser extends StreamingMultipartBodyParser {
-  public static final long MAX_FILE_SIZE = 1L * 1024L * 1024L; // 1MB
-
+public final class QuestionImageStreamingMultipartBodyParser extends StreamingMultipartBodyParser {
   // Matches /admin/questions/questionId/hx/image/upload in the request path.
   private static final Pattern QUESTION_IMAGE_UPLOAD_PATH_PATTERN =
       Pattern.compile("/admin/questions/(\\d+)/hx/image/upload(/|$)");
@@ -39,13 +39,14 @@ public class QuestionImageStreamingMultipartBodyParser extends StreamingMultipar
       Materializer materializer,
       ErrorHandler errorHandler,
       MultipartUploadSinks streamingMultipartUploadSinks,
-      FileTypeValidation fileTypeValidation) {
+      FileTypeValidation fileTypeValidation,
+      PublicStorageClient publicStorageClient) {
     super(
         materializer,
         errorHandler,
         streamingMultipartUploadSinks,
         fileTypeValidation,
-        MAX_FILE_SIZE);
+        publicStorageClient.getFileLimitMb() * 1024L * 1024L);
   }
 
   @Override
@@ -74,5 +75,10 @@ public class QuestionImageStreamingMultipartBodyParser extends StreamingMultipar
   @Override
   protected ImmutableList<FileTypeSpecifier> getAllowedFileTypeSpecifiers() {
     return ImmutableList.of(FileTypeSpecifier.JPG, FileTypeSpecifier.JPEG, FileTypeSpecifier.PNG);
+  }
+
+  @Override
+  protected Optional<String> getContentDisposition() {
+    return Optional.of("inline");
   }
 }

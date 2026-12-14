@@ -71,9 +71,10 @@ import services.question.types.QuestionDefinition;
 import services.question.types.TextQuestionDefinition;
 import services.settings.SettingsManifest;
 import support.ProgramBuilder;
+import support.SqlStatementCounter.SqlCounts;
 
 @RunWith(JUnitParamsRunner.class)
-public class ProgramServiceTest extends ResetPostgres {
+public final class ProgramServiceTest extends ResetPostgres {
 
   private QuestionDefinition addressQuestion;
   private QuestionDefinition secondaryAddressQuestion;
@@ -241,10 +242,12 @@ public class ProgramServiceTest extends ResetPostgres {
         .withRequiredQuestionDefinition(questionOne)
         .buildDefinition();
 
+    ReadOnlyQuestionService roQuestionService =
+        instanceOf(services.question.QuestionService.class).getReadOnlyQuestionServiceSync();
     ImmutableList<ProgramDefinition> draftPrograms =
-        ps.getInUseActiveAndDraftPrograms().getDraftPrograms();
+        ps.getInUseActiveAndDraftPrograms(roQuestionService).getDraftPrograms();
     ImmutableList<ProgramDefinition> activePrograms =
-        ps.getInUseActiveAndDraftPrograms().getActivePrograms();
+        ps.getInUseActiveAndDraftPrograms(roQuestionService).getActivePrograms();
 
     ProgramDefinition draftProgramDef = draftPrograms.get(0);
     assertThat(draftProgramDef.getBlockCount()).isEqualTo(2);
@@ -2155,6 +2158,83 @@ public class ProgramServiceTest extends ResetPostgres {
   }
 
   @Test
+  public void getFullProgramDefinitionAsync_cacheHit_doesNotQueryDatabase() {
+    QuestionDefinition question = nameQuestion;
+    ProgramModel program =
+        ProgramBuilder.newActiveProgram()
+            .withBlock()
+            .withRequiredQuestionDefinition(question)
+            .build();
+
+    // Prime the full-program-definition cache.
+    ProgramDefinition initial =
+        ps.getFullProgramDefinitionAsync(program.id).toCompletableFuture().join();
+    assertThat(programDefCache.get(String.valueOf(program.id))).isPresent();
+
+    // Subsequent cache hits should not execute any SQL queries (neither getDraftVersion nor
+    // lookupProgramSync / syncProgramAssociations).
+    sqlStatementsSinceLastCount();
+    ProgramDefinition fromIdCache =
+        ps.getFullProgramDefinitionAsync(program.id).toCompletableFuture().join();
+    ProgramDefinition fromModelCache =
+        ps.getFullProgramDefinition(program).toCompletableFuture().join();
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+    assertThat(fromIdCache).isEqualTo(initial);
+    assertThat(fromModelCache).isEqualTo(initial);
+  }
+
+  @Test
+  public void getShallowProgramDefinition_doesNotHydrateQuestionDefinitionsOrPopulateCache()
+      throws Exception {
+    QuestionDefinition question = nameQuestion;
+    ProgramModel program =
+        ProgramBuilder.newActiveProgram()
+            .withBlock()
+            .withRequiredQuestionDefinition(question)
+            .build();
+
+    ProgramDefinition found = ps.getShallowProgramDefinition(program.id);
+
+    assertThat(found.id()).isEqualTo(program.id);
+    assertThat(found.adminName()).isEqualTo(program.getProgramDefinition().adminName());
+    assertThat(
+            found
+                .blockDefinitions()
+                .get(0)
+                .programQuestionDefinitions()
+                .get(0)
+                .hasQuestionDefinition())
+        .isFalse();
+    assertThat(programDefCache.get(String.valueOf(program.id))).isEmpty();
+  }
+
+  @Test
+  public void getShallowProgramDefinition_throwsWhenProgramNotFound() {
+    assertThatThrownBy(() -> ps.getShallowProgramDefinition(9999L))
+        .isInstanceOf(ProgramNotFoundException.class)
+        .hasMessageContaining("Program not found for ID");
+  }
+
+  @Test
+  public void getShallowProgramDefinition_cacheHit_doesNotQueryDatabase() throws Exception {
+    QuestionDefinition question = nameQuestion;
+    ProgramModel program =
+        ProgramBuilder.newActiveProgram()
+            .withBlock()
+            .withRequiredQuestionDefinition(question)
+            .build();
+
+    ProgramDefinition initial =
+        ps.getFullProgramDefinitionAsync(program.id).toCompletableFuture().join();
+    assertThat(programDefCache.get(String.valueOf(program.id))).isPresent();
+
+    sqlStatementsSinceLastCount();
+    ProgramDefinition syncResult = ps.getShallowProgramDefinition(program.id);
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+    assertThat(syncResult).isEqualTo(initial);
+  }
+
+  @Test
   public void getProgramDefinitionAsync_doesNotSetCacheForDraft() throws Exception {
     QuestionDefinition question = nameQuestion;
     ProgramDefinition program =
@@ -2196,6 +2276,45 @@ public class ProgramServiceTest extends ResetPostgres {
         .isInstanceOf(CompletionException.class)
         .hasRootCauseInstanceOf(ProgramNotFoundException.class)
         .hasMessageContaining("Program not found for slug: non-existent-program");
+  }
+
+  @Test
+  public void getActiveShallowProgramDefinitionAsync_getsActiveProgramWithoutHydratingQuestions() {
+    QuestionDefinition question = nameQuestion;
+    ProgramDefinition programDefinition =
+        ProgramBuilder.newActiveProgram("Test Program")
+            .withBlock()
+            .withRequiredQuestionDefinition(question)
+            .buildDefinition();
+
+    ProgramDefinition found =
+        ps.getActiveShallowProgramDefinitionAsync(programDefinition.slug())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(found.id()).isEqualTo(programDefinition.id());
+    assertThat(
+            found
+                .blockDefinitions()
+                .get(0)
+                .programQuestionDefinitions()
+                .get(0)
+                .hasQuestionDefinition())
+        .isFalse();
+    assertThat(programDefCache.get(String.valueOf(programDefinition.id()))).isEmpty();
+  }
+
+  @Test
+  public void getActiveShallowProgramDefinitionAsync_cannotFindRequestedProgram_throwsException() {
+    ProgramBuilder.newDraftProgram("Draft Only Program").buildDefinition();
+
+    CompletionStage<ProgramDefinition> found =
+        ps.getActiveShallowProgramDefinitionAsync("draft-only-program");
+
+    assertThatThrownBy(() -> found.toCompletableFuture().join())
+        .isInstanceOf(CompletionException.class)
+        .hasRootCauseInstanceOf(ProgramNotFoundException.class)
+        .hasMessageContaining("Program not found for slug: draft-only-program");
   }
 
   @Test
@@ -2252,6 +2371,36 @@ public class ProgramServiceTest extends ResetPostgres {
     var throwableAssert = assertThatThrownBy(() -> ps.getSlug(1));
 
     throwableAssert.isExactlyInstanceOf(ProgramNotFoundException.class);
+  }
+
+  @Test
+  public void getSlugAsync_returnsSlugAndUsesCache() {
+    QuestionDefinition question = nameQuestion;
+    ProgramModel program =
+        ProgramBuilder.newActiveProgram()
+            .withBlock()
+            .withRequiredQuestionDefinition(question)
+            .build();
+
+    // Cache miss reads from DB.
+    String slugFromDb = ps.getSlugAsync(program.id).toCompletableFuture().join();
+    assertThat(slugFromDb).isEqualTo(program.getSlug());
+
+    // Prime cache, then verify getSlugAsync does zero SQL reads.
+    ps.getFullProgramDefinitionAsync(program.id).toCompletableFuture().join();
+    sqlStatementsSinceLastCount();
+    String slugFromCache = ps.getSlugAsync(program.id).toCompletableFuture().join();
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+    assertThat(slugFromCache).isEqualTo(program.getSlug());
+  }
+
+  @Test
+  public void getSlugAsync_programMissing_throws() {
+    CompletionStage<String> found = ps.getSlugAsync(9999L);
+
+    assertThatThrownBy(() -> found.toCompletableFuture().join())
+        .isInstanceOf(CompletionException.class)
+        .hasRootCauseInstanceOf(ProgramNotFoundException.class);
   }
 
   @Test
@@ -2728,7 +2877,10 @@ public class ProgramServiceTest extends ResetPostgres {
     QuestionDefinition repeatedQuestion = repeatedBlock.getQuestionDefinition(0);
     assertThat(repeatedQuestion.getEnumeratorId().get())
         .isEqualTo(testQuestionBank.enumeratorApplicantHouseholdMembers().id);
-    assertThat(repeatedQuestion.getName()).isEqualTo(nameQuestion.getName() + " -_- a");
+    String listSetName =
+        testQuestionBank.enumeratorApplicantHouseholdMembers().getQuestionDefinition().getName();
+    assertThat(repeatedQuestion.getName())
+        .isEqualTo(String.format("%s (%s)", nameQuestion.getName(), listSetName));
   }
 
   @Test

@@ -29,7 +29,7 @@ import services.geo.esri.models.FindAddressCandidatesResponse;
 import services.settings.SettingsManifest;
 
 @RunWith(JUnitParamsRunner.class)
-public class RealEsriClientTest extends WithApplication {
+public final class RealEsriClientTest extends WithApplication {
   private EsriTestHelper helper;
 
   @After

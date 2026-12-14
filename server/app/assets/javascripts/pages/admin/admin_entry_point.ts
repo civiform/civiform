@@ -15,8 +15,6 @@ import * as adminPrograms from '@/admin_programs'
 import * as adminProgramStatusesView from '@/admin_program_statuses_view'
 import * as adminSettingsView from '@/admin_settings_view'
 import * as adminValidation from '@/admin_validation'
-import * as apiDocs from '@/api_docs'
-import * as devIcons from '@/dev_icons'
 import * as map from '@/mapquestion/map'
 import * as modal from '@/modal'
 import * as northStarModal from '@/north_star_modal'
@@ -28,7 +26,6 @@ import * as phoneNumber from '@/phone'
 import * as adminQuestionEdit from '@/admin_question_edit'
 import * as adminExportView from '@/admin_export_view'
 import * as adminImportView from '@/admin_import_view'
-import * as trustedIntermediaryController from '@/admin_trusted_intermediary_list'
 import * as legacyFileUpload from '@/legacy_file_upload'
 import * as azureUpload from '@/azure_upload'
 import htmx from '@/htmx'
@@ -73,8 +70,6 @@ function initializeEverything(): void {
   adminProgramStatusesView.init()
   adminSettingsView.init()
   adminValidation.init()
-  apiDocs.init()
-  devIcons.init()
   modal.init()
   northStarModal.init()
   questionBank.init()
@@ -84,7 +79,6 @@ function initializeEverything(): void {
   adminQuestionEdit.init()
   adminExportView.init()
   adminImportView.init()
-  trustedIntermediaryController.init()
   legacyFileUpload.init()
   azureUpload.init(AZURE_ADMIN_FILEUPLOAD_FORM_ID)
   SessionTimeoutHandler.init()

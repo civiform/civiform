@@ -10,7 +10,7 @@ import org.junit.Before;
 import org.junit.Test;
 import play.i18n.Lang;
 
-public class CategoryRepositoryTest extends ResetPostgres {
+public final class CategoryRepositoryTest extends ResetPostgres {
 
   private CategoryRepository repo;
 

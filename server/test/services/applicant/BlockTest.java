@@ -34,7 +34,7 @@ import services.question.types.StaticContentQuestionDefinition;
 import services.question.types.TextQuestionDefinition;
 import support.TestQuestionBank;
 
-public class BlockTest {
+public final class BlockTest {
 
   private static final long UNUSED_PROGRAM_ID = 1L;
 
@@ -81,7 +81,7 @@ public class BlockTest {
               .setEnumeratorInitialQuestionId(INITIAL_QUESTION_ID)
               .setLastModifiedTime(Optional.empty())
               .build(),
-          LocalizedStrings.empty());
+          LocalizedStrings.of(Locale.US, "household member"));
 
   private static final TextQuestionDefinition INITIAL_QUESTION =
       new TextQuestionDefinition(
@@ -92,6 +92,34 @@ public class BlockTest {
               .setQuestionHelpText(LocalizedStrings.of(Locale.US, "help text"))
               .setId(OptionalLong.of(INITIAL_QUESTION_ID))
               .setEnumeratorId(ENUMERATOR_QUESTION_ID)
+              .setLastModifiedTime(Optional.empty())
+              .build());
+
+  private static final long ENUMERATOR_WITH_NAME_INITIAL_QUESTION_ID = 710L;
+  private static final long NAME_INITIAL_QUESTION_ID = 711L;
+
+  private static final EnumeratorQuestionDefinition ENUMERATOR_WITH_NAME_INITIAL_QUESTION =
+      new EnumeratorQuestionDefinition(
+          QuestionDefinitionConfig.builder()
+              .setName("household members with name")
+              .setDescription("The applicant's household members")
+              .setQuestionText(LocalizedStrings.of(Locale.US, "Who are your household members?"))
+              .setQuestionHelpText(LocalizedStrings.of(Locale.US, "help text"))
+              .setId(OptionalLong.of(ENUMERATOR_WITH_NAME_INITIAL_QUESTION_ID))
+              .setEnumeratorInitialQuestionId(NAME_INITIAL_QUESTION_ID)
+              .setLastModifiedTime(Optional.empty())
+              .build(),
+          LocalizedStrings.of(Locale.US, "household member"));
+
+  private static final NameQuestionDefinition NAME_INITIAL_QUESTION =
+      new NameQuestionDefinition(
+          QuestionDefinitionConfig.builder()
+              .setName("household member name")
+              .setDescription("The household member's name")
+              .setQuestionText(LocalizedStrings.of(Locale.US, "What is their name?"))
+              .setQuestionHelpText(LocalizedStrings.of(Locale.US, "help text"))
+              .setId(OptionalLong.of(NAME_INITIAL_QUESTION_ID))
+              .setEnumeratorId(ENUMERATOR_WITH_NAME_INITIAL_QUESTION_ID)
               .setLastModifiedTime(Optional.empty())
               .build());
 
@@ -1270,7 +1298,13 @@ public class BlockTest {
             .build();
 
     Block block =
-        new Block("id", blockDefinition, new ApplicantModel(), applicantData, Optional.empty());
+        new Block(
+            "id",
+            blockDefinition,
+            new ApplicantModel(),
+            applicantData,
+            Optional.empty(),
+            /* enumeratorImprovementsEnabled= */ false);
 
     String resultingName = block.getLocalizedName(Locale.getDefault());
     assertThat(resultingName).isEqualTo(expectedName);
@@ -1304,7 +1338,8 @@ public class BlockTest {
             blockDefinition,
             new ApplicantModel(),
             applicantData,
-            Optional.of(repeatedEntity));
+            Optional.of(repeatedEntity),
+            /* enumeratorImprovementsEnabled= */ false);
 
     String resultingName = block.getLocalizedName(Locale.getDefault());
     assertThat(resultingName).isEqualTo(expectedName);
@@ -1340,7 +1375,8 @@ public class BlockTest {
             blockDefinition,
             new ApplicantModel(),
             applicantData,
-            Optional.of(repeatedEntity));
+            Optional.of(repeatedEntity),
+            /* enumeratorImprovementsEnabled= */ false);
 
     String resultingName = block.getLocalizedName(Locale.getDefault());
     assertThat(resultingName).isEqualTo(entityName + " - " + expectedName);
@@ -1383,7 +1419,12 @@ public class BlockTest {
 
     Block block =
         new Block(
-            "id", blockDefinition, new ApplicantModel(), applicantData, Optional.of(childEntity));
+            "id",
+            blockDefinition,
+            new ApplicantModel(),
+            applicantData,
+            Optional.of(childEntity),
+            /* enumeratorImprovementsEnabled= */ false);
 
     String resultingName = block.getLocalizedName(Locale.getDefault());
     assertThat(resultingName)
@@ -1412,6 +1453,34 @@ public class BlockTest {
   }
 
   @Test
+  public void getInitialQuestion_withInitialQuestionNotOnBlock_returnsEmpty() {
+    Block block =
+        makeUnrepeatedBlock(
+            "1",
+            enumeratorBlockMissingInitialQuestion(),
+            new ApplicantModel(),
+            new ApplicantData());
+
+    assertThat(block.getInitialQuestion()).isEmpty();
+  }
+
+  @Test
+  public void hasErrors_withInitialQuestionNotOnBlock_usesLegacyValidation() {
+    ApplicantData applicantData = new ApplicantData();
+    Block block =
+        makeUnrepeatedBlockWithEnumeratorImprovements(
+            "1", enumeratorBlockMissingInitialQuestion(), new ApplicantModel(), applicantData);
+    QuestionAnswerer.answerEnumeratorQuestion(
+        applicantData,
+        block.getEnumeratorQuestion().getContextualizedPath(),
+        ImmutableList.of("Sarah", "Jonathan"));
+
+    assertThat(block.initialQuestionFlowIsActive()).isFalse();
+    assertThat(block.hasErrors()).isFalse();
+    assertThat(block.isCompletedInProgramWithoutErrors()).isTrue();
+  }
+
+  @Test
   public void getInitialQuestion_withNonEnumeratorBlock_returnsEmpty() {
     Block block =
         makeUnrepeatedBlock(
@@ -1432,6 +1501,30 @@ public class BlockTest {
             .collect(ImmutableList.toImmutableList());
 
     assertThat(visibleQuestionIds).containsExactly(ENUMERATOR_QUESTION_ID);
+  }
+
+  @Test
+  public void getAllQuestionsExceptInitialQuestion_excludesInitialQuestion() {
+    Block block =
+        makeUnrepeatedBlock(
+            "1", enumeratorBlockWithInitialQuestion(), new ApplicantModel(), new ApplicantData());
+
+    ImmutableList<Long> questionIds =
+        block.getAllQuestionsExceptInitialQuestion().stream()
+            .map(question -> question.getQuestionDefinition().getId())
+            .collect(ImmutableList.toImmutableList());
+
+    assertThat(questionIds).containsExactly(ENUMERATOR_QUESTION_ID);
+  }
+
+  @Test
+  public void getAllQuestionsExceptInitialQuestion_withNonEnumeratorBlock_returnsAllQuestions() {
+    Block block =
+        makeUnrepeatedBlock(
+            "1", setUpBlockWithQuestions(), new ApplicantModel(), new ApplicantData());
+
+    assertThat(block.getAllQuestionsExceptInitialQuestion())
+        .containsExactlyElementsOf(block.getAllQuestions());
   }
 
   @Test
@@ -1462,16 +1555,258 @@ public class BlockTest {
   }
 
   @Test
-  public void getContextualizedInitialQuestions_withNoEntities_returnsSingleEmptyQuestion() {
+  public void getContextualizedInitialQuestions_withNoEntities_returnsEmpty() {
     Block block =
         makeUnrepeatedBlock(
             "1", enumeratorBlockWithInitialQuestion(), new ApplicantModel(), new ApplicantData());
 
-    ImmutableList<ApplicantQuestion> contextualizedQuestions =
-        block.getContextualizedInitialQuestions();
+    // No entities yet means no rows; the applicant adds the first entity row with the "Add" button.
+    assertThat(block.getContextualizedInitialQuestions()).isEmpty();
+  }
 
-    assertThat(contextualizedQuestions).hasSize(1);
-    assertThat(contextualizedQuestions.get(0).getContextualizedPath().toString()).contains("[0]");
+  @Test
+  public void initialQuestionFlowIsActive_withFlagOnAndInitialQuestion_returnsTrue() {
+    Block block =
+        makeUnrepeatedBlockWithEnumeratorImprovements(
+            "1", enumeratorBlockWithInitialQuestion(), new ApplicantModel(), new ApplicantData());
+
+    assertThat(block.initialQuestionFlowIsActive()).isTrue();
+  }
+
+  @Test
+  public void initialQuestionFlowIsActive_withFlagOff_returnsFalse() {
+    Block block =
+        makeUnrepeatedBlock(
+            "1", enumeratorBlockWithInitialQuestion(), new ApplicantModel(), new ApplicantData());
+
+    assertThat(block.initialQuestionFlowIsActive()).isFalse();
+  }
+
+  @Test
+  public void initialQuestionFlowIsActive_withNoInitialQuestion_returnsFalse() {
+    Block block =
+        makeUnrepeatedBlockWithEnumeratorImprovements(
+            "1",
+            enumeratorBlockWithoutInitialQuestion(),
+            new ApplicantModel(),
+            new ApplicantData());
+
+    assertThat(block.initialQuestionFlowIsActive()).isFalse();
+  }
+
+  @Test
+  public void initialQuestionFlowIsActive_withNonEnumeratorBlock_returnsFalse() {
+    Block block =
+        makeUnrepeatedBlockWithEnumeratorImprovements(
+            "1", setUpBlockWithQuestions(), new ApplicantModel(), new ApplicantData());
+
+    assertThat(block.initialQuestionFlowIsActive()).isFalse();
+  }
+
+  @Test
+  public void entitiesFromLegacyInput_withFlagOff_areComplete() {
+    ApplicantData applicantData = new ApplicantData();
+    Block block =
+        makeUnrepeatedBlock(
+            "1", enumeratorBlockWithNameInitialQuestion(), new ApplicantModel(), applicantData);
+    answerEnumeratorWithLegacyInput(applicantData, block);
+
+    assertThat(block.hasErrors()).isFalse();
+    assertThat(block.isAnsweredWithoutErrors()).isTrue();
+    assertThat(block.isCompletedInProgramWithoutErrors()).isTrue();
+  }
+
+  @Test
+  public void entitiesFromLegacyInput_withFlagOn_areNotComplete() {
+    ApplicantData applicantData = new ApplicantData();
+    Block block =
+        makeUnrepeatedBlockWithEnumeratorImprovements(
+            "1", enumeratorBlockWithNameInitialQuestion(), new ApplicantModel(), applicantData);
+    answerEnumeratorWithLegacyInput(applicantData, block);
+
+    // The initial question, which is required, hasn't been answered for either entity.
+    assertThat(block.hasErrors()).isTrue();
+    assertThat(block.isAnsweredWithoutErrors()).isFalse();
+    assertThat(block.isCompletedInProgramWithoutErrors()).isFalse();
+    assertThat(block.wasAnsweredInProgram(/* programId= */ 1L)).isFalse();
+  }
+
+  @Test
+  public void entitiesWithInitialQuestionAnswered_withFlagOn_areComplete() {
+    ApplicantData applicantData = new ApplicantData();
+    Block block =
+        makeUnrepeatedBlockWithEnumeratorImprovements(
+            "1", enumeratorBlockWithNameInitialQuestion(), new ApplicantModel(), applicantData);
+    answerEnumeratorWithLegacyInput(applicantData, block);
+    for (ApplicantQuestion initialQuestion : block.getContextualizedInitialQuestions()) {
+      QuestionAnswerer.answerNameQuestion(
+          applicantData,
+          initialQuestion.getContextualizedPath(),
+          "First",
+          /* middle= */ "",
+          "Last",
+          /* suffix= */ "");
+      QuestionAnswerer.addMetadata(
+          applicantData,
+          initialQuestion.getContextualizedPath(),
+          /* programId= */ 1L,
+          /* timestamp= */ 1L);
+    }
+
+    assertThat(block.hasErrors()).isFalse();
+    assertThat(block.isAnsweredWithoutErrors()).isTrue();
+    assertThat(block.isCompletedInProgramWithoutErrors()).isTrue();
+  }
+
+  @Test
+  public void hasErrors_withBlankEntityFromInitialQuestionFlow_withFlagOn_returnsTrue() {
+    ApplicantData applicantData = new ApplicantData();
+    Block block =
+        makeUnrepeatedBlockWithEnumeratorImprovements(
+            "1", enumeratorBlockWithNameInitialQuestion(), new ApplicantModel(), applicantData);
+    answerEnumeratorWithBlankInitialQuestionRow(applicantData, block);
+
+    assertThat(block.hasErrors()).isTrue();
+    assertThat(block.isCompletedInProgramWithoutErrors()).isFalse();
+  }
+
+  @Test
+  public void hasErrors_withInvalidInitialQuestionAnswer_withFlagOn_returnsTrue() {
+    ApplicantData applicantData = new ApplicantData();
+    Block block =
+        makeUnrepeatedBlockWithEnumeratorImprovements(
+            "1", enumeratorBlockWithNameInitialQuestion(), new ApplicantModel(), applicantData);
+    answerEnumeratorWithMissingLastName(applicantData, block);
+
+    assertThat(block.hasErrors()).isTrue();
+  }
+
+  @Test
+  public void hasErrors_withInvalidInitialQuestionAnswer_withFlagOff_ignoresInitialQuestion() {
+    ApplicantData applicantData = new ApplicantData();
+    Block block =
+        makeUnrepeatedBlock(
+            "1", enumeratorBlockWithNameInitialQuestion(), new ApplicantModel(), applicantData);
+    answerEnumeratorWithMissingLastName(applicantData, block);
+
+    // With the flag off the applicant sees the legacy input, which can't fix the initial question.
+    assertThat(block.getContextualizedInitialQuestions().get(0).hasErrors()).isTrue();
+    assertThat(block.hasErrors()).isFalse();
+    assertThat(block.isCompletedInProgramWithoutErrors()).isTrue();
+  }
+
+  /**
+   * Saves one entity through the initial-question flow with a name initial question that is missing
+   * its last name. The entity name is set, so the enumerator itself has no errors.
+   */
+  private static void answerEnumeratorWithMissingLastName(
+      ApplicantData applicantData, Block block) {
+    QuestionAnswerer.answerEnumeratorQuestion(
+        applicantData,
+        block.getEnumeratorQuestion().getContextualizedPath(),
+        ImmutableList.of("Sarah"));
+    QuestionAnswerer.addMetadata(
+        applicantData,
+        block.getEnumeratorQuestion().getContextualizedPath().atIndex(0),
+        /* programId= */ 1L,
+        /* timestamp= */ 1L);
+    QuestionAnswerer.answerNameQuestion(
+        applicantData,
+        block.getContextualizedInitialQuestions().get(0).getContextualizedPath(),
+        "Sarah",
+        /* middle= */ "",
+        /* last= */ "",
+        /* suffix= */ "");
+  }
+
+  /**
+   * Saves entity names the way the legacy free-text input does (e.g. with the enumerator
+   * improvements flag off): on the enumerator question only. Nothing is written at the initial
+   * question's path, not even metadata.
+   */
+  private static void answerEnumeratorWithLegacyInput(ApplicantData applicantData, Block block) {
+    QuestionAnswerer.answerEnumeratorQuestion(
+        applicantData,
+        block.getEnumeratorQuestion().getContextualizedPath(),
+        ImmutableList.of("Sarah", "Jonathan"));
+    QuestionAnswerer.addMetadata(
+        applicantData,
+        block.getEnumeratorQuestion().getContextualizedPath().atIndex(0),
+        /* programId= */ 1L,
+        /* timestamp= */ 1L);
+  }
+
+  /**
+   * Saves a single blank row the way the initial-question flow does: it writes metadata at the
+   * initial question's path, even for a blank row.
+   */
+  private static void answerEnumeratorWithBlankInitialQuestionRow(
+      ApplicantData applicantData, Block block) {
+    QuestionAnswerer.answerEnumeratorQuestion(
+        applicantData, block.getEnumeratorQuestion().getContextualizedPath(), ImmutableList.of(""));
+    QuestionAnswerer.addMetadata(
+        applicantData,
+        block.getContextualizedInitialQuestions().get(0).getContextualizedPath(),
+        /* programId= */ 1L,
+        /* timestamp= */ 1L);
+  }
+
+  @Test
+  public void getEnumeratorEntityCount_withNoEntities_returnsZero() {
+    Block block =
+        makeUnrepeatedBlock(
+            "1", enumeratorBlockWithInitialQuestion(), new ApplicantModel(), new ApplicantData());
+
+    assertThat(block.getEnumeratorEntityCount()).isEqualTo(0);
+  }
+
+  @Test
+  public void getEnumeratorEntityCount_withEntities_returnsCount() {
+    ApplicantData applicantData = new ApplicantData();
+    Block block =
+        makeUnrepeatedBlock(
+            "1", enumeratorBlockWithInitialQuestion(), new ApplicantModel(), applicantData);
+    QuestionAnswerer.answerEnumeratorQuestion(
+        applicantData,
+        block.getEnumeratorQuestion().getContextualizedPath(),
+        ImmutableList.of("first", "second"));
+
+    assertThat(block.getEnumeratorEntityCount()).isEqualTo(2);
+  }
+
+  @Test
+  public void createContextualizedInitialQuestion_contextualizesToGivenIndex() {
+    Block block =
+        makeUnrepeatedBlock(
+            "1", enumeratorBlockWithInitialQuestion(), new ApplicantModel(), new ApplicantData());
+
+    Optional<ApplicantQuestion> initialQuestion = block.createContextualizedInitialQuestion(3);
+
+    assertThat(initialQuestion).isPresent();
+    assertThat(initialQuestion.get().getContextualizedPath().toString()).contains("[3]");
+    assertThat(initialQuestion.get().getQuestionDefinition().getId())
+        .isEqualTo(INITIAL_QUESTION_ID);
+  }
+
+  @Test
+  public void createContextualizedInitialQuestion_withNoInitialQuestion_returnsEmpty() {
+    Block block =
+        makeUnrepeatedBlock(
+            "1",
+            enumeratorBlockWithoutInitialQuestion(),
+            new ApplicantModel(),
+            new ApplicantData());
+
+    assertThat(block.createContextualizedInitialQuestion(0)).isEmpty();
+  }
+
+  @Test
+  public void createContextualizedInitialQuestion_withNonEnumeratorBlock_returnsEmpty() {
+    Block block =
+        makeUnrepeatedBlock(
+            "1", setUpBlockWithQuestions(), new ApplicantModel(), new ApplicantData());
+
+    assertThat(block.createContextualizedInitialQuestion(0)).isEmpty();
   }
 
   private static BlockDefinition enumeratorBlockWithInitialQuestion() {
@@ -1487,6 +1822,40 @@ public class BlockTest {
         .addQuestion(
             ProgramQuestionDefinition.create(
                 INITIAL_QUESTION, /* programDefinitionId= */ Optional.empty()))
+        .build();
+  }
+
+  private static BlockDefinition enumeratorBlockWithNameInitialQuestion() {
+    return BlockDefinition.builder()
+        .setId(32L)
+        .setName("household enumerator block")
+        .setDescription("description")
+        .setLocalizedName(LocalizedStrings.withDefaultValue("household enumerator block"))
+        .setLocalizedDescription(LocalizedStrings.withDefaultValue("description"))
+        .addQuestion(
+            ProgramQuestionDefinition.create(
+                ENUMERATOR_WITH_NAME_INITIAL_QUESTION, /* programDefinitionId= */ Optional.empty()))
+        .addQuestion(
+            ProgramQuestionDefinition.create(
+                NAME_INITIAL_QUESTION, /* programDefinitionId= */ Optional.empty()))
+        .build();
+  }
+
+  /**
+   * An enumerator block whose enumerator has an initial question set, but without the initial
+   * question on the block, as when the list set is added to a program with the enumerator
+   * improvements flag off.
+   */
+  private static BlockDefinition enumeratorBlockMissingInitialQuestion() {
+    return BlockDefinition.builder()
+        .setId(33L)
+        .setName("household enumerator block")
+        .setDescription("description")
+        .setLocalizedName(LocalizedStrings.withDefaultValue("household enumerator block"))
+        .setLocalizedDescription(LocalizedStrings.withDefaultValue("description"))
+        .addQuestion(
+            ProgramQuestionDefinition.create(
+                ENUMERATOR_WITH_INITIAL_QUESTION, /* programDefinitionId= */ Optional.empty()))
         .build();
   }
 
@@ -1509,7 +1878,28 @@ public class BlockTest {
       BlockDefinition definition,
       ApplicantModel applicant,
       ApplicantData applicantData) {
-    return new Block(id, definition, applicant, applicantData, Optional.empty());
+    return new Block(
+        id,
+        definition,
+        applicant,
+        applicantData,
+        Optional.empty(),
+        /* enumeratorImprovementsEnabled= */ false);
+  }
+
+  /** Makes a block as it is built for a request that has the enumerator improvements flag on. */
+  private static Block makeUnrepeatedBlockWithEnumeratorImprovements(
+      String id,
+      BlockDefinition definition,
+      ApplicantModel applicant,
+      ApplicantData applicantData) {
+    return new Block(
+        id,
+        definition,
+        applicant,
+        applicantData,
+        Optional.empty(),
+        /* enumeratorImprovementsEnabled= */ true);
   }
 
   private static BlockDefinition setUpBlockWithQuestions() {

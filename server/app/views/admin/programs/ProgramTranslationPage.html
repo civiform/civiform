@@ -1,0 +1,253 @@
+<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
+<!--/*@thymesVar id="model" type="views.admin.programs.ProgramTranslationPageViewModel"*/-->
+<th:block th:fragment="content">
+  <div class="padding-x-4 padding-y-4 spacing-2">
+    <div class="spacing-1">
+      <h1 th:text="${model.title}"></h1>
+      <h2 th:text="#{adminProgramTranslations.instructions}"></h2>
+    </div>
+
+    <!--/* Language picker. The selected locale is ink with a primary
+         underline and aria-current="page"; the rest are bold usa-links.
+         cf-admin-language-link is the hook the browser tests click. */-->
+    <nav
+      th:aria-label="#{adminProgramTranslations.languageNav.ariaLabel}"
+      class="display-flex flex-wrap flex-align-start text-bold"
+    >
+      <a
+        th:each="link : ${model.languageLinks}"
+        th:href="${link.href}"
+        class="cf-admin-language-link font-body-sm text-no-underline margin-right-2"
+        th:classappend="${link.selected} ? 'text-ink border-bottom-05 border-primary padding-bottom-05' : 'usa-link'"
+        th:attr="aria-current=${link.selected} ? 'page' : null"
+        th:text="${link.displayLanguage}"
+      ></a>
+    </nav>
+
+    <form
+      method="POST"
+      th:action="${model.formActionUrl}"
+      id="program-translation-form"
+      class="spacing-2 spacing-override-4"
+    >
+      <input
+        hidden
+        th:value="${templateGlobals.csrfToken()}"
+        name="csrfToken"
+      />
+
+      <fieldset
+        class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
+      >
+        <legend>
+          <span th:text="#{adminProgramTranslations.details.heading}"></span
+          ><a
+            th:href="${model.editProgramDetailsUrl}"
+            class="usa-link margin-left-1"
+            th:text="#{adminProgramTranslations.editDefault}"
+          ></a>
+        </legend>
+        <div class="spacing-2">
+          <div
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.displayNameField}, #{adminProgramTranslations.details.name}, false)}"
+          ></div>
+          <!--/* Only DEFAULT programs have a long description. */-->
+          <th:block th:if="${model.showDisplayDescription}">
+            <div
+              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.displayDescriptionField}, #{adminProgramTranslations.details.description}, false)}"
+            ></div>
+          </th:block>
+          <!--/* External programs have no confirmation screen. */-->
+          <th:block th:if="${model.showConfirmationMessage}">
+            <div
+              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.confirmationMessageField}, #{adminProgramTranslations.details.confirmationMessage}, false)}"
+            ></div>
+          </th:block>
+          <!--/* Only shown when a summary image description is configured. */-->
+          <th:block th:if="${model.showImageDescription}">
+            <div
+              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.imageDescriptionField}, #{adminProgramTranslations.details.imageDescription}, false)}"
+            ></div>
+          </th:block>
+          <div
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${model.shortDescriptionField}, #{adminProgramTranslations.details.shortDescription}, false)}"
+          ></div>
+        </div>
+      </fieldset>
+
+      <!--/* One section per application step with a default-locale title. */-->
+      <fieldset
+        th:each="step : ${model.applicationSteps}"
+        class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
+      >
+        <legend>
+          <span
+            th:text="#{adminProgramTranslations.step.heading(${#strings.toString(step.stepNumber)})}"
+          ></span
+          ><a
+            th:href="${model.editProgramDetailsUrl}"
+            class="usa-link margin-left-1"
+            th:text="#{adminProgramTranslations.editDefault}"
+          ></a>
+        </legend>
+        <div class="spacing-2">
+          <div
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${step.titleField}, #{adminProgramTranslations.step.title}, false)}"
+          ></div>
+          <div
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${step.descriptionField}, #{adminProgramTranslations.step.description}, false)}"
+          ></div>
+        </div>
+      </fieldset>
+
+      <!--/* One section per application status. The fields of a status are
+           siblings grouped by a shared index in their names. */-->
+      <fieldset
+        th:each="status : ${model.statuses}"
+        class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
+      >
+        <legend>
+          <span
+            th:text="#{adminProgramTranslations.status.heading(${status.statusText})}"
+          ></span
+          ><a
+            th:href="${model.editStatusesUrl}"
+            class="usa-link margin-left-1"
+            th:text="#{adminProgramTranslations.editDefault}"
+          ></a>
+        </legend>
+        <!--/* Tells the form which status the translations belong to; not
+             configurable. */-->
+        <input
+          hidden
+          th:name="${status.statusKeyFieldName}"
+          th:value="${status.statusText}"
+        />
+        <div class="spacing-2">
+          <div
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${status.statusNameField}, #{adminProgramTranslations.status.name}, false)}"
+          ></div>
+          <th:block th:if="${status.showEmailBody}">
+            <div
+              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${status.emailBodyField}, #{adminProgramTranslations.status.email}, true)}"
+            ></div>
+          </th:block>
+        </div>
+      </fieldset>
+
+      <!--/* One section per screen. Empty for external programs. */-->
+      <fieldset
+        th:each="screen : ${model.screens}"
+        class="padding-x-2 padding-top-05 padding-bottom-2 border-1px border-base-lighter"
+      >
+        <legend>
+          <span
+            th:text="#{adminProgramTranslations.screen.heading(${#strings.toString(screen.screenNumber)})}"
+          ></span
+          ><a
+            th:href="${screen.editUrl}"
+            class="usa-link margin-left-1"
+            th:text="#{adminProgramTranslations.editDefault}"
+          ></a>
+        </legend>
+        <div class="spacing-2">
+          <div
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${screen.nameField}, #{adminProgramTranslations.screen.name}, false)}"
+          ></div>
+          <div
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${screen.descriptionField}, #{adminProgramTranslations.screen.description}, false)}"
+          ></div>
+          <!--/* Only screens with an eligibility message configured get this
+               field. */-->
+          <th:block th:if="${screen.showEligibilityMessage}">
+            <div
+              th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${screen.eligibilityMessageField}, #{adminProgramTranslations.screen.eligibilityMessage}, false)}"
+            ></div>
+          </th:block>
+        </div>
+      </fieldset>
+
+      <button
+        type="submit"
+        id="update-localizations-button"
+        class="usa-button"
+        th:text="#{adminProgramTranslations.save(${model.displayLanguage})}"
+      ></button>
+    </form>
+
+    <!--/* Error toast (save failures and flash errors), consumed by toast.ts. */-->
+    <div
+      th:if="${model.errorMessage.isPresent()}"
+      class="display-none cf-toast-data"
+      th:id="${model.errorToastId}"
+      canDismiss="true"
+      canIgnore="false"
+      toastDuration="0"
+      condOnStorageKey
+      toastType="ERROR"
+      th:text="${model.errorMessage.get()}"
+    ></div>
+  </div>
+</th:block>
+
+<!--/*
+  A single translatable field beside its default-locale (English) text so
+  admins can see what they are translating. Only the layout's content
+  fragment is rendered, so this definition never renders on its own.
+
+  Parameters:
+    field    - a ProgramTranslationPageViewModel.TranslationField
+    label    - the field's label text
+    textarea - true renders an 8-row textarea in place of the text input
+*/-->
+<!--/*@thymesVar id="field" type="views.admin.programs.ProgramTranslationPageViewModel.TranslationField"*/-->
+<div
+  th:fragment="translationField(field, label, textarea)"
+  class="grid-row grid-gap-3"
+>
+  <div class="grid-col-6">
+    <div class="usa-form-group spacing-05">
+      <label class="usa-label" th:for="${field.id}"
+        >[[${label}]]<span
+          th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(${field.required})}"
+        ></span
+      ></label>
+      <textarea
+        th:if="${textarea}"
+        rows="8"
+        maxlength="10000"
+        class="usa-textarea maxw-full height-auto"
+        th:id="${field.id}"
+        th:name="${field.name}"
+        th:attr="aria-required=${field.required} ? 'true'"
+        th:text="${field.value}"
+      ></textarea>
+      <input
+        th:unless="${textarea}"
+        type="text"
+        maxlength="10000"
+        class="usa-input maxw-full"
+        th:id="${field.id}"
+        th:name="${field.name}"
+        th:attr="aria-required=${field.required} ? 'true'"
+        th:value="${field.value}"
+      />
+    </div>
+  </div>
+  <!--/* Stretches the English text box to the full height of the field
+       column. */-->
+  <div class="grid-col-6 display-flex flex-column">
+    <div
+      class="flex-fill spacing-05 padding-x-1 padding-y-05 bg-base-lightest font-sans-2xs"
+    >
+      <div
+        class="text-bold"
+        th:text="#{adminProgramTranslations.englishText}"
+      ></div>
+      <!--/* Markdown-rendered and sanitized by the mapper. spacing-0 drops
+           the top margin on the rendered <p> so the text sits right under
+           the "English text:" label. */-->
+      <div class="spacing-0" th:utext="${field.defaultTextHtml}"></div>
+    </div>
+  </div>
+</div>

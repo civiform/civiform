@@ -19,8 +19,11 @@ import models.DisplayMode;
 import repository.VersionRepository.PublishProgramPreview;
 import services.DateConverter;
 import services.DeletionStatus;
+import services.LocalizedStrings;
 import services.RandomStringUtils;
 import services.TranslationLocales;
+import services.cloud.PublicFileNameFormatter;
+import services.cloud.PublicStorageClient;
 import services.program.ProgramDefinition;
 import services.question.ActiveAndDraftQuestions;
 import services.question.types.QuestionDefinition;
@@ -48,7 +51,9 @@ public final class QuestionsListPageMapper {
       DateConverter dateConverter,
       boolean enumeratorImprovementsEnabled,
       Optional<String> successMessage,
-      Optional<String> errorMessage) {
+      Optional<String> errorMessage,
+      PublicStorageClient publicStorageClient,
+      boolean imagesInQuestionFeatureEnabled) {
 
     List<Toast> toasts = new ArrayList<>();
     successMessage.ifPresent(
@@ -84,7 +89,9 @@ public final class QuestionsListPageMapper {
               translationLocales,
               isTranslationComplete,
               dateConverter,
-              modals);
+              modals,
+              publicStorageClient,
+              imagesInQuestionFeatureEnabled);
       if (isPendingDeletion(card.displayQuestion(), activeAndDraftQuestions)) {
         archivedRows.add(row);
       } else if (card.displayQuestion().isUniversal()) {
@@ -204,7 +211,9 @@ public final class QuestionsListPageMapper {
       TranslationLocales translationLocales,
       Predicate<QuestionDefinition> isTranslationComplete,
       DateConverter dateConverter,
-      List<ModalModel> modals) {
+      List<ModalModel> modals,
+      PublicStorageClient publicStorageClient,
+      boolean imagesInQuestionFeatureEnabled) {
     Preconditions.checkArgument(
         card.draftQuestion().isPresent() || card.activeQuestion().isPresent(),
         "Did not receive a valid question.");
@@ -257,6 +266,21 @@ public final class QuestionsListPageMapper {
             ? ""
             : latestDefinition.getQuestionHelpText().getDefault();
 
+    String imageUrl = null;
+    String imageAltText = null;
+    if (imagesInQuestionFeatureEnabled
+        && latestDefinition.getImageFileKey().filter(k -> !k.isBlank()).isPresent()
+        && PublicFileNameFormatter.isFileKeyForPublicQuestionImage(
+            latestDefinition.getImageFileKey().get())) {
+      imageUrl = publicStorageClient.getPublicDisplayUrl(latestDefinition.getImageFileKey().get());
+      imageAltText =
+          latestDefinition
+              .getLocalizedImageDescription()
+              .filter(d -> !d.isEmpty())
+              .map(LocalizedStrings::getDefault)
+              .orElse("");
+    }
+
     return QuestionRow.builder()
         .universalBadgeText(universalBadgeText)
         .iconFragment(
@@ -271,6 +295,8 @@ public final class QuestionsListPageMapper {
         .seeListTriggerId(referencingModal.map(modal -> modal.getId() + "-button").orElse(null))
         .draftRow(draftRow)
         .activeRow(activeRow)
+        .imageUrl(imageUrl)
+        .imageAltText(imageAltText)
         .build();
   }
 
@@ -310,7 +336,7 @@ public final class QuestionsListPageMapper {
                 .type(ModalModel.Type.DISCARD_DRAFT)
                 .id("discard-confirmation-modal")
                 .title("Discard draft?")
-                .widthClass("lg:w-1/4")
+                .widthClass("maxw-mobile-lg")
                 .discardUrl(routes.AdminQuestionController.discardDraft(question.getId()).url())
                 .discardFormId(RandomStringUtils.randomAlphabetic(32))
                 .build());
@@ -329,20 +355,16 @@ public final class QuestionsListPageMapper {
     }
 
     String badgeText;
-    String badgeBgClass;
-    String badgeTextClass;
+    String badgeStage;
     if (isActive) {
       badgeText = "Active";
-      badgeBgClass = "bg-civiform-green-light";
-      badgeTextClass = "text-civiform-green";
+      badgeStage = "active";
     } else if (isPendingDeletion(question, activeAndDraftQuestions)) {
       badgeText = "Archived";
-      badgeBgClass = "bg-civiform-yellow-light";
-      badgeTextClass = "text-civiform-yellow";
+      badgeStage = "archived";
     } else {
       badgeText = "Draft";
-      badgeBgClass = "bg-civiform-purple-light";
-      badgeTextClass = "text-civiform-purple";
+      badgeStage = "draft";
     }
 
     Optional<Instant> lastModified = question.getLastModifiedTime();
@@ -350,8 +372,7 @@ public final class QuestionsListPageMapper {
     return VersionRow.builder()
         .secondRow(isSecondRow)
         .badgeText(badgeText)
-        .badgeBgClass(badgeBgClass)
-        .badgeTextClass(badgeTextClass)
+        .badgeStage(badgeStage)
         .editedOnTimeText(
             lastModified.map(dateConverter::renderDateTimeHumanReadable).orElse("unknown"))
         .editedOnDateText(lastModified.map(dateConverter::renderDate).orElse("unknown"))
@@ -456,7 +477,7 @@ public final class QuestionsListPageMapper {
             .type(ModalModel.Type.REFERENCING_PROGRAMS)
             .id("uuid-" + UUID.randomUUID())
             .title(String.format("Programs referencing %s", questionName))
-            .widthClass("lg:w-1/2")
+            .widthClass("maxw-tablet-lg")
             .showCantArchiveHeader(showCantArchiveHeader)
             .usedProgramNames(defaultNames(grouped.usedPrograms()))
             .addedProgramNames(defaultNames(grouped.addedPrograms()))

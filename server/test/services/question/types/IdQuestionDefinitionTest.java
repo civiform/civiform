@@ -16,7 +16,7 @@ import services.LocalizedStrings;
 import services.question.types.IdQuestionDefinition.IdValidationPredicates;
 
 @RunWith(JUnitParamsRunner.class)
-public class IdQuestionDefinitionTest {
+public final class IdQuestionDefinitionTest {
   @SuppressWarnings("unused") // Is used via reflection by the @Parameters annotation below
   private static ImmutableList<Object[]> getValidationTestData() {
     return ImmutableList.of(

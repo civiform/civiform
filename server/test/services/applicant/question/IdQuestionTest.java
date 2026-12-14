@@ -23,7 +23,7 @@ import services.question.types.IdQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
 @RunWith(JUnitParamsRunner.class)
-public class IdQuestionTest extends ResetPostgres {
+public final class IdQuestionTest extends ResetPostgres {
   private static final IdQuestionDefinition idQuestionDefinition =
       new IdQuestionDefinition(
           QuestionDefinitionConfig.builder()

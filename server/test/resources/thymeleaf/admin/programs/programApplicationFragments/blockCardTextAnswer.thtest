@@ -1,0 +1,43 @@
+%NAME blockCard - screen with one plain text answer and no eligibility text
+%TEMPLATE_MODE HTML
+%MESSAGES
+adminApplication.answeredOn=Answered on {0}
+%CONTEXT
+block = @views.admin.programs.ProgramApplicationPageViewModel$BlockCard@builder() \
+    .name("Screen 1").description("Personal information") \
+    .answers(@com.google.common.collect.ImmutableList@of( \
+        @views.admin.programs.ProgramApplicationPageViewModel$Answer@builder() \
+            .questionName("address-q") \
+            .contentType(@views.admin.programs.ProgramApplicationPageViewModel$Answer$ContentType@TEXT) \
+            .files(@com.google.common.collect.ImmutableList@of()) \
+            .answerText("123 Main St; Seattle, WA") \
+            .answeredOn("2024/01/01") \
+            .showEligibilityText(false).eligible(false) \
+            .build())) \
+    .build()
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{admin/programs/fragments/ApplicationBlockCard :: blockCard(${block})}"></div>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-card cf-admin-application-block-card">
+  <div class="usa-card__container margin-x-0">
+    <div
+      class="usa-card__header display-flex flex-wrap flex-align-baseline flex-justify"
+    >
+      <h3 class="usa-card__heading margin-right-2">Screen 1</h3>
+      <p class="margin-0 text-base text-italic">Personal information</p>
+    </div>
+    <div class="usa-card__body spacing-2">
+      <div class="grid-row grid-gap-2">
+        <div class="grid-col-12 tablet:grid-col-4 text-base-dark">address-q</div>
+        <div class="grid-col-12 tablet:grid-col-fill">123 Main St; Seattle, WA</div>
+        <div
+          class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base"
+        >
+          <div class="cf-bt-date">Answered on 2024/01/01</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

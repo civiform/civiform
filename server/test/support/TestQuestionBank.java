@@ -51,7 +51,7 @@ import services.question.types.TextQuestionDefinition;
  * cached question. Add new methods in alphabetical order by {@link QuestionType}, grouping those
  * methods with the same type together.
  */
-public class TestQuestionBank {
+public final class TestQuestionBank {
   private final Map<QuestionEnum, QuestionModel> questionCache = new ConcurrentHashMap<>();
   private final AtomicLong nextId = new AtomicLong(1L);
 
@@ -216,7 +216,7 @@ public class TestQuestionBank {
    * Returns a sample ENUMERATOR question with an initial question listing the applicant's household
    * members.
    */
-  public QuestionModel enumeratorWithInitialQuestionApplicantHouseholdPlantNames() {
+  public QuestionModel enumeratorWithInitialQuestionApplicantHouseholdMembers() {
     return questionCache.computeIfAbsent(
         QuestionEnum.ENUMERATOR_APPLICANT_HOUSEHOLD_MEMBERS_WITH_INITIAL,
         this::enumeratorNewFlowApplicantHouseholdMembers);
@@ -615,7 +615,8 @@ public class TestQuestionBank {
                 .setName("applicant's household member's name")
                 .setDescription("The household member's name")
                 .setQuestionText(LocalizedStrings.of(Locale.US, "What is your name?"))
-                .setQuestionHelpText(LocalizedStrings.of(Locale.US, "This is sample help text."))
+                .setQuestionHelpText(
+                    LocalizedStrings.of(Locale.US, "This is sample initial question help text."))
                 .build());
     var initialQuestionModel = maybeSave(initialQuestion);
 
@@ -625,10 +626,11 @@ public class TestQuestionBank {
                 .setName("applicant household members")
                 .setDescription("The applicant's household members")
                 .setQuestionText(LocalizedStrings.of(Locale.US, "Who are your household members?"))
-                .setQuestionHelpText(LocalizedStrings.of(Locale.US, "This is sample help text."))
+                .setQuestionHelpText(
+                    LocalizedStrings.of(Locale.US, "This is sample enumerator help text."))
                 .setEnumeratorInitialQuestionId(initialQuestionModel.id)
                 .build(),
-            LocalizedStrings.empty());
+            LocalizedStrings.of(Locale.US, "household member"));
     var enumeratorQuestionModel = maybeSave(enumeratorQuestion);
 
     try {
@@ -642,6 +644,57 @@ public class TestQuestionBank {
       throw new RuntimeException(e);
     }
     return enumeratorQuestionModel;
+  }
+
+  /**
+   * Returns a new-flow enumerator whose initial question is of the given {@link QuestionType}, used
+   * to exercise saving and entity-name derivation across the typed initial-question types (date,
+   * currency, phone, number, etc.). Builds fresh on each call, so call it once per test.
+   */
+  public QuestionModel enumeratorWithInitialQuestion(QuestionType initialQuestionType) {
+    String typeName = initialQuestionType.name().toLowerCase(Locale.ROOT);
+    try {
+      QuestionDefinitionBuilder initialQuestionBuilder =
+          new QuestionDefinitionBuilder()
+              .setQuestionType(initialQuestionType)
+              .setName("household member " + typeName)
+              .setDescription("The household member's " + typeName)
+              .setQuestionText(LocalizedStrings.of(Locale.US, "Initial " + typeName + " question?"))
+              .setQuestionHelpText(LocalizedStrings.of(Locale.US, "This is sample help text."));
+      if (initialQuestionType.isMultiOptionType()) {
+        initialQuestionBuilder.setQuestionOptions(
+            ImmutableList.of(
+                QuestionOption.create(
+                    1L, "option-one", LocalizedStrings.of(Locale.US, "Option One")),
+                QuestionOption.create(
+                    2L, "option-two", LocalizedStrings.of(Locale.US, "Option Two"))));
+      }
+      QuestionDefinition initialQuestion = initialQuestionBuilder.build();
+      var initialQuestionModel = maybeSave(initialQuestion);
+
+      QuestionDefinition enumeratorQuestion =
+          new EnumeratorQuestionDefinition(
+              QuestionDefinitionConfig.builder()
+                  .setName("household members by " + typeName)
+                  .setDescription("The applicant's household members")
+                  .setQuestionText(
+                      LocalizedStrings.of(Locale.US, "Who are your household members?"))
+                  .setQuestionHelpText(LocalizedStrings.of(Locale.US, "This is sample help text."))
+                  .setEnumeratorInitialQuestionId(initialQuestionModel.id)
+                  .build(),
+              LocalizedStrings.of(Locale.US, "household member"));
+      var enumeratorQuestionModel = maybeSave(enumeratorQuestion);
+
+      QuestionModel updatedInitial =
+          new QuestionModel(
+              new QuestionDefinitionBuilder(initialQuestionModel.getQuestionDefinition())
+                  .setEnumeratorId(Optional.of(enumeratorQuestionModel.id))
+                  .build());
+      updatedInitial.update();
+      return enumeratorQuestionModel;
+    } catch (UnsupportedQuestionTypeException e) {
+      throw new RuntimeException(e);
+    }
   }
 
   // File upload

@@ -6,6 +6,7 @@ import actions.ProgramDisabledAction;
 import auth.Authorizers;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import auth.controllers.MissingOptionalException;
 import com.google.common.collect.ImmutableList;
 import controllers.CiviFormController;
@@ -48,7 +49,7 @@ import views.applicant.review.ApplicantProgramSummaryView;
  * access another applicant's data!
  */
 @With(ProgramDisabledAction.class)
-public class ApplicantProgramReviewController extends CiviFormController {
+public final class ApplicantProgramReviewController extends CiviFormController {
 
   private final ApplicantService applicantService;
   private final ClassLoaderExecutionContext classLoaderExecutionContext;
@@ -60,6 +61,8 @@ public class ApplicantProgramReviewController extends CiviFormController {
   private final ApplicantRoutes applicantRoutes;
   private final EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator;
   private final MonitoringMetricCounters metricCounters;
+
+  private final ProgramAccessChecks programAccessChecks;
 
   @Inject
   public ApplicantProgramReviewController(
@@ -74,7 +77,9 @@ public class ApplicantProgramReviewController extends CiviFormController {
       ProgramSlugHandler programSlugHandler,
       ApplicantRoutes applicantRoutes,
       EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator,
-      MonitoringMetricCounters metricCounters) {
+      MonitoringMetricCounters metricCounters,
+      ProgramAccessChecks programAccessChecks) {
+    this.programAccessChecks = checkNotNull(programAccessChecks);
     super(profileUtils, versionRepository);
     this.applicantService = checkNotNull(applicantService);
     this.classLoaderExecutionContext = checkNotNull(classLoaderExecutionContext);
@@ -119,13 +124,21 @@ public class ApplicantProgramReviewController extends CiviFormController {
 
               CompletionStage<ApplicantPersonalInfo> applicantStage =
                   applicantService.getPersonalInfo(applicantId);
-              return applicantStage
-                  .thenComposeAsync(v -> checkApplicantAuthorization(request, applicantId))
-                  .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+              CompletableFuture<ProgramAccessChecks.Access> accessStage =
+                  applicantStage
+                      .thenComposeAsync(v -> checkApplicantAuthorization(request, applicantId))
+                      .thenComposeAsync(
+                          v ->
+                              programAccessChecks.checkProgramViewAuthorization(
+                                  request, applicantId, programId))
+                      .toCompletableFuture();
+              return accessStage
                   .thenComposeAsync(
                       v ->
                           applicantService.getReadOnlyApplicantProgramService(
-                              applicantId, programId),
+                              applicantId,
+                              programId,
+                              settingsManifest.getEnumeratorImprovementsEnabled(request)),
                       classLoaderExecutionContext.current())
                   .thenApplyAsync(
                       (roApplicantProgramService) -> {
@@ -180,6 +193,8 @@ public class ApplicantProgramReviewController extends CiviFormController {
                                 .setProgramType(roApplicantProgramService.getProgramType())
                                 .setLoginOnly(
                                     roApplicantProgramService.isProgramOnlyForLoggedInApplicants())
+                                .setViewOnly(
+                                    accessStage.join() == ProgramAccessChecks.Access.VIEW_ONLY)
                                 .build();
                         return ok(summaryView.render(request, params)).as(Http.MimeTypes.HTML);
                       },
@@ -244,7 +259,8 @@ public class ApplicantProgramReviewController extends CiviFormController {
   private CompletionStage<Result> submitInternalWithAuth(
       Request request, long applicantId, long programId) {
     return checkApplicantAuthorization(request, applicantId)
-        .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+        .thenComposeAsync(
+            v -> programAccessChecks.checkProgramAuthorization(request, applicantId, programId))
         .thenComposeAsync(
             v -> {
               CiviFormProfile profile = profileUtils.currentUserProfile(request);

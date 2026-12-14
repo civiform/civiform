@@ -60,14 +60,6 @@ test.describe('Radio button question for applicant flow', () => {
         {fullPage: false, mobileScreenshot: true},
       )
     })
-  })
-
-  test.describe('single radio button question', () => {
-    const programName = 'Test program for single radio button'
-
-    test.beforeEach(async ({page, adminPrograms, seeding}) => {
-      await setUpForSingleQuestion(programName, page, seeding, adminPrograms)
-    })
 
     test('Updates options in preview', async ({page, adminQuestions}) => {
       await loginAsAdmin(page)

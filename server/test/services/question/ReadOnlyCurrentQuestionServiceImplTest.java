@@ -10,7 +10,7 @@ import repository.VersionRepository;
 import services.question.exceptions.QuestionNotFoundException;
 import support.TestQuestionBank;
 
-public class ReadOnlyCurrentQuestionServiceImplTest extends ResetPostgres {
+public final class ReadOnlyCurrentQuestionServiceImplTest extends ResetPostgres {
 
   private VersionRepository versionRepository;
   private TestQuestionBank testQuestionBank;

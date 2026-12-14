@@ -1,10 +1,12 @@
 package auth.oidc;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import auth.CiviFormProfile;
 import auth.CiviFormProfileData;
 import auth.ProfileFactory;
+import auth.ProfileMergeConflictException;
 import auth.oidc.applicant.IdcsApplicantProfileCreator;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
@@ -31,7 +33,7 @@ import repository.StoredFileRepository;
 import support.CfTestHelpers;
 
 @RunWith(JUnitParamsRunner.class)
-public class CiviformOidcProfileCreatorTest extends ResetPostgres {
+public final class CiviformOidcProfileCreatorTest extends ResetPostgres {
   private static final String EMAIL = "foo@bar.com";
   private static final String NAME = "Philip J. Fry";
   private static final String ISSUER = "issuer";
@@ -65,9 +67,18 @@ public class CiviformOidcProfileCreatorTest extends ResetPostgres {
 
   private CiviformOidcProfileCreator getOidcProfileCreator(
       boolean enhancedLogoutEnabled, boolean includePhoneScope) {
+    return getOidcProfileCreator(
+        enhancedLogoutEnabled, includePhoneScope, /* allowMissingEmailVerified= */ false);
+  }
+
+  private CiviformOidcProfileCreator getOidcProfileCreator(
+      boolean enhancedLogoutEnabled, boolean includePhoneScope, boolean allowMissingEmailVerified) {
     ImmutableMap.Builder<String, Object> configMapBuilder =
         ImmutableMap.<String, Object>builder()
-            .put("applicant_oidc_enhanced_logout_enabled", String.valueOf(enhancedLogoutEnabled));
+            .put("applicant_oidc_enhanced_logout_enabled", String.valueOf(enhancedLogoutEnabled))
+            .put(
+                "applicant_oidc_allow_missing_email_verified",
+                String.valueOf(allowMissingEmailVerified));
 
     Optional<String> phoneNumberAttribute = Optional.empty();
 
@@ -104,12 +115,198 @@ public class CiviformOidcProfileCreatorTest extends ResetPostgres {
     return getOidcProfileCreator(false, false);
   }
 
+  private CiviformOidcProfileCreator getOidcProfileCreatorAllowingMissingEmailVerified() {
+    return getOidcProfileCreator(false, false, /* allowMissingEmailVerified= */ true);
+  }
+
   private CiviformOidcProfileCreator getOidcProfileCreatorWithEnhancedLogoutEnabled() {
     return getOidcProfileCreator(true, false);
   }
 
   private CiviformOidcProfileCreator getOidcProfileCreatorWithPhoneScope() {
     return getOidcProfileCreator(false, true);
+  }
+
+  private OidcProfile profileWithDifferentSubject(Object emailVerified) {
+    OidcProfile other = new OidcProfile();
+    other.addAttribute("user_emailid", EMAIL);
+    if (emailVerified != null) {
+      other.addAttribute("email_verified", emailVerified);
+    }
+    other.addAttribute("iss", ISSUER);
+    other.setId("other-subject");
+    other.setIdTokenString(ID_TOKEN_STRING);
+    return other;
+  }
+
+  @Test
+  public void getExistingApplicant_unverifiedEmail_doesNotFallBackToEmail() {
+    resourceCreator.insertAccount().setEmailAddress(EMAIL).save();
+
+    Optional<ApplicantModel> applicant =
+        getOidcProfileCreator().getExistingApplicant(profileWithDifferentSubject(false));
+
+    assertThat(applicant).isEmpty();
+  }
+
+  @Test
+  public void getExistingApplicant_unverifiedEmailAsString_doesNotFallBackToEmail() {
+    resourceCreator.insertAccount().setEmailAddress(EMAIL).save();
+
+    Optional<ApplicantModel> applicant =
+        getOidcProfileCreator().getExistingApplicant(profileWithDifferentSubject("false"));
+
+    assertThat(applicant).isEmpty();
+  }
+
+  @Test
+  public void getExistingApplicant_missingEmailVerifiedClaim_doesNotFallBackToEmail() {
+    resourceCreator.insertAccount().setEmailAddress(EMAIL).save();
+
+    Optional<ApplicantModel> applicant =
+        getOidcProfileCreator().getExistingApplicant(profileWithDifferentSubject(null));
+
+    assertThat(applicant).isEmpty();
+  }
+
+  @Test
+  public void getExistingApplicant_missingEmailVerifiedClaim_settingOn_fallsBackToEmail() {
+    // A deployment whose identity provider doesn't send the claim can turn the setting on, which
+    // is how a trusted intermediary added by email gets their account at first login.
+    var emailAccount = resourceCreator.insertAccount().setEmailAddress(EMAIL);
+    emailAccount.save();
+
+    Optional<ApplicantModel> applicant =
+        getOidcProfileCreatorAllowingMissingEmailVerified()
+            .getExistingApplicant(profileWithDifferentSubject(null));
+
+    assertThat(applicant).isPresent();
+    assertThat(applicant.get().getAccount().id).isEqualTo(emailAccount.id);
+  }
+
+  @Test
+  public void getExistingApplicant_unverifiedEmail_settingOn_doesNotFallBackToEmail() {
+    resourceCreator.insertAccount().setEmailAddress(EMAIL).save();
+
+    Optional<ApplicantModel> applicant =
+        getOidcProfileCreatorAllowingMissingEmailVerified()
+            .getExistingApplicant(profileWithDifferentSubject(false));
+
+    assertThat(applicant).isEmpty();
+  }
+
+  @Test
+  public void getExistingApplicant_verifiedEmailAsString_fallsBackToEmail() {
+    var emailAccount = resourceCreator.insertAccount().setEmailAddress(EMAIL);
+    emailAccount.save();
+
+    Optional<ApplicantModel> applicant =
+        getOidcProfileCreator().getExistingApplicant(profileWithDifferentSubject("true"));
+
+    assertThat(applicant).isPresent();
+    assertThat(applicant.get().getAccount().id).isEqualTo(emailAccount.id);
+  }
+
+  @Test
+  public void
+      innerCreate_unverifiedEmailMatchingExistingAccount_failsLoginAndLeavesAccountUnbound() {
+    var victim = resourceCreator.insertAccount().setEmailAddress(EMAIL);
+    victim.save();
+
+    Optional<UserProfile> result =
+        getOidcProfileCreator()
+            .innerCreate(
+                Optional.of(profileWithDifferentSubject(false)),
+                /* guestProfile= */ Optional.empty());
+
+    assertThat(result).isEmpty();
+    victim.refresh();
+    assertThat(victim.getAuthorityId()).isNull();
+  }
+
+  @Test
+  public void innerCreate_trustedIntermediaryAddedByEmail_missingClaim_failsLogin() {
+    accountRepository.addTrustedIntermediaryToGroup(tiGroup.id, EMAIL);
+    AccountModel tiAccount = accountRepository.lookupAccountByEmail(EMAIL).orElseThrow();
+
+    Optional<UserProfile> result =
+        getOidcProfileCreator()
+            .innerCreate(
+                Optional.of(profileWithDifferentSubject(null)),
+                /* guestProfile= */ Optional.empty());
+
+    assertThat(result).isEmpty();
+    tiAccount.refresh();
+    assertThat(tiAccount.getAuthorityId()).isNull();
+  }
+
+  @Test
+  public void innerCreate_trustedIntermediaryAddedByEmail_missingClaim_settingOn_logsIn() {
+    accountRepository.addTrustedIntermediaryToGroup(tiGroup.id, EMAIL);
+    AccountModel tiAccount = accountRepository.lookupAccountByEmail(EMAIL).orElseThrow();
+
+    Optional<UserProfile> result =
+        getOidcProfileCreatorAllowingMissingEmailVerified()
+            .innerCreate(
+                Optional.of(profileWithDifferentSubject(null)),
+                /* guestProfile= */ Optional.empty());
+
+    assertThat(result).isPresent();
+    assertThat(((CiviFormProfileData) result.get()).getEmail()).isEqualTo(EMAIL);
+    tiAccount.refresh();
+    assertThat(tiAccount.getMemberOfGroup()).isPresent();
+    assertThat(accountRepository.lookupAccountByEmail(EMAIL).orElseThrow().id)
+        .isEqualTo(tiAccount.id);
+  }
+
+  @Test
+  public void innerCreate_trustedIntermediaryAddedByEmail_savesAuthorityId() {
+    accountRepository.addTrustedIntermediaryToGroup(tiGroup.id, EMAIL);
+    AccountModel tiAccount = accountRepository.lookupAccountByEmail(EMAIL).orElseThrow();
+
+    Optional<UserProfile> result =
+        getOidcProfileCreator()
+            .innerCreate(
+                Optional.of(profileWithDifferentSubject(true)),
+                /* guestProfile= */ Optional.empty());
+
+    assertThat(result).isPresent();
+    tiAccount.refresh();
+    assertThat(tiAccount.getAuthorityId()).isEqualTo("iss: issuer sub: other-subject");
+  }
+
+  @Test
+  public void innerCreate_trustedIntermediary_otherIdentityWithSameEmail_isRejected() {
+    accountRepository.addTrustedIntermediaryToGroup(tiGroup.id, EMAIL);
+    accountRepository.lookupAccountByEmail(EMAIL).orElseThrow().setAuthorityId(AUTHORITY_ID).save();
+
+    assertThatThrownBy(
+            () ->
+                getOidcProfileCreator()
+                    .innerCreate(
+                        Optional.of(profileWithDifferentSubject(true)),
+                        /* guestProfile= */ Optional.empty()))
+        .hasRootCauseInstanceOf(ProfileMergeConflictException.class);
+  }
+
+  @Test
+  public void innerCreate_otherIdentityWithSameEmail_leavesApplicantUnchanged() {
+    AccountModel account = resourceCreator.insertAccount();
+    account.setEmailAddress(EMAIL).setAuthorityId(AUTHORITY_ID).save();
+    ApplicantModel applicant = resourceCreator.insertApplicant();
+    applicant.setAccount(account);
+    applicant.getApplicantData().setPreferredLocale(Locale.ENGLISH);
+    applicant.save();
+    OidcProfile otherIdentity = profileWithDifferentSubject(true);
+    otherIdentity.addAttribute("user_locale", "es-US");
+
+    assertThatThrownBy(
+            () ->
+                getOidcProfileCreator()
+                    .innerCreate(Optional.of(otherIdentity), /* guestProfile= */ Optional.empty()))
+        .hasRootCauseInstanceOf(ProfileMergeConflictException.class);
+    applicant.refresh();
+    assertThat(applicant.getApplicantData().preferredLocale()).isEqualTo(Locale.ENGLISH);
   }
 
   @Test
@@ -122,6 +319,7 @@ public class CiviformOidcProfileCreatorTest extends ResetPostgres {
     var emailAccount = resourceCreator.insertAccount().setEmailAddress(EMAIL);
     emailAccount.save();
     CiviformOidcProfileCreator oidcProfileCreator = getOidcProfileCreator();
+    oidcProfile.addAttribute("email_verified", true);
 
     // Execute.
     Optional<ApplicantModel> applicant = oidcProfileCreator.getExistingApplicant(oidcProfile);
@@ -265,7 +463,7 @@ public class CiviformOidcProfileCreatorTest extends ResetPostgres {
   }
 
   @Test
-  public void mergeCiviFormProfile_skipped_forTrustedIntermediaries() {
+  public void mergeCiviFormProfile_trustedIntermediary_savesEmailAndAuthorityId() {
     ApplicantModel tiApplicant = makeTrustedIntermediary();
 
     CiviFormProfile trustedIntermediary = profileFactory.wrap(tiApplicant);
@@ -278,22 +476,19 @@ public class CiviformOidcProfileCreatorTest extends ResetPostgres {
         oidcProfileCreator.mergeCiviFormProfile(Optional.of(trustedIntermediary), oidcProfile);
 
     // Verify.
-    // Profile data should still be present after the no-op merge.
-    assertThat(profileData).isNotNull();
-    // The profile ID should be unchanged (no merge happened).
+    // The TI keeps their own account.
     assertThat(profileData.getId()).isEqualTo(originalProfileId);
-
-    // email is set
     assertThat(profileData.getEmail()).isEqualTo(EMAIL);
     assertThat(profileData.getDisplayName()).isNull();
 
-    // The OIDC profile should not have created a new applicant.
+    // The account is now tied to the identity they signed in with.
     Optional<ApplicantModel> maybeApplicant = oidcProfileCreator.getExistingApplicant(oidcProfile);
-    assertThat(maybeApplicant).isNotPresent();
+    assertThat(maybeApplicant.map(applicant -> applicant.getAccount().id))
+        .hasValue(tiApplicant.getAccount().id);
   }
 
   @Test
-  public void mergeCiviFormProfile_skippedWithEnhancedLogout_forTrustedIntermediaries() {
+  public void mergeCiviFormProfile_trustedIntermediaryWithEnhancedLogout_savesIdToken() {
     ApplicantModel tiApplicant = makeTrustedIntermediary();
     AccountModel tiAccount = tiApplicant.getAccount();
 
@@ -308,18 +503,15 @@ public class CiviformOidcProfileCreatorTest extends ResetPostgres {
         oidcProfileCreator.mergeCiviFormProfile(Optional.of(trustedIntermediary), oidcProfile);
 
     // Verify.
-    // Profile data should still be present after the no-op merge.
-    assertThat(profileData).isNotNull();
-    // The profile ID should be unchanged (no merge happened).
+    // The TI keeps their own account.
     assertThat(profileData.getId()).isEqualTo(originalProfileId);
-
-    // email is set
     assertThat(profileData.getEmail()).isEqualTo(EMAIL);
     assertThat(profileData.getDisplayName()).isNull();
 
-    // The OIDC profile should not have created a new applicant.
+    // The account is now tied to the identity they signed in with.
     Optional<ApplicantModel> maybeApplicant = oidcProfileCreator.getExistingApplicant(oidcProfile);
-    assertThat(maybeApplicant).isNotPresent();
+    assertThat(maybeApplicant.map(applicant -> applicant.getAccount().id))
+        .hasValue(tiApplicant.getAccount().id);
 
     // Additional validations for enhanced logout behavior.
     // Refresh the account to get the latest id_tokens

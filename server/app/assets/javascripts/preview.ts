@@ -3,7 +3,12 @@ import {
   YesNoOptionAdminId,
   YesNoOptionValue,
 } from '@/admin_yes_no_question_option'
-import {assertNotNull, formatText, formatTextHtml} from '@/util'
+import {
+  assertNotNull,
+  formatText,
+  formatTextHtml,
+  setElementHidden,
+} from '@/util'
 import DOMPurify from 'dompurify'
 
 // This doesn't include all the possible question types, just the ones we need to
@@ -33,6 +38,9 @@ export default class PreviewController {
   private static readonly QUESTION_TEXT_SELECTOR = '.cf-applicant-question-text'
   private static readonly QUESTION_HELP_TEXT_SELECTOR =
     '.cf-applicant-question-help-text'
+  private static readonly QUESTION_IMAGE_DESCRIPTION_INPUT_ID =
+    'questionImageDescription'
+  private static readonly QUESTION_IMAGE_SELECTOR = '.cf-question-image'
   private static readonly QUESTION_ENTITY_NAME_INPUT_SELECTOR =
     '.cf-entity-name-input'
   private static readonly QUESTION_ENTITY_DELETE_BUTTON_SELECTOR =
@@ -122,6 +130,21 @@ export default class PreviewController {
         false,
       )
       PreviewController.updateFromNewEntityType(entityTypeInput.value)
+    }
+
+    const imageDescriptionInput = document.getElementById(
+      PreviewController.QUESTION_IMAGE_DESCRIPTION_INPUT_ID,
+    ) as HTMLInputElement | null
+    if (imageDescriptionInput) {
+      imageDescriptionInput.addEventListener('input', () => {
+        const text = imageDescriptionInput.value.trim()
+        const imageElement = document.querySelector<HTMLImageElement>(
+          PreviewController.QUESTION_IMAGE_SELECTOR,
+        )
+        if (imageElement) {
+          imageElement.alt = text
+        }
+      })
     }
 
     const questionSettings = document.getElementById(
@@ -240,12 +263,14 @@ export default class PreviewController {
       const filterContainer = questionPreviewContainer.querySelector(
         PreviewController.QUESTION_MAP_FILTERS_CONTAINER_SELECTOR,
       )
-      if (newFilterCount === 0) {
-        filterContainer?.classList.add('hidden')
-        filterContainer?.setAttribute('aria-hidden', 'true')
-      } else {
-        filterContainer?.classList.remove('hidden')
-        filterContainer?.removeAttribute('aria-hidden')
+      if (filterContainer) {
+        setElementHidden(filterContainer, newFilterCount === 0)
+
+        if (newFilterCount === 0) {
+          filterContainer.setAttribute('aria-hidden', 'true')
+        } else {
+          filterContainer.removeAttribute('aria-hidden')
+        }
       }
 
       if (newFilterCount !== currentFilterCount) {
@@ -450,7 +475,7 @@ export default class PreviewController {
       const contentElement = formatTextHtml(text)
       const paragraph = contentElement.querySelector('p')
       if (paragraph) {
-        paragraph.classList.add('break-words', 'break-all', 'whitespace-normal')
+        paragraph.classList.add('text-break-all')
       }
 
       const contentParent = document.querySelector(
@@ -494,16 +519,18 @@ export default class PreviewController {
         PreviewController.REPEATED_QUESTION_INFORMATION_ID,
       ),
     )
-    repeatedQuestionInformation.classList.toggle(
-      'hidden',
+    setElementHidden(
+      repeatedQuestionInformation,
       enumeratorSelectorValue === '',
     )
   }
 
   private static updateFromNewEntityType(entityType: string) {
     entityType = entityType || PreviewController.DEFAULT_ENTITY_TYPE
+    // Legacy free-text rows label their input inside .cf-entity-name-input; initial-question rows
+    // use .cf-entity-index-label.
     PreviewController.setAllMatchingElements(
-      PreviewController.QUESTION_ENTITY_NAME_INPUT_SELECTOR + ' label',
+      `${PreviewController.QUESTION_ENTITY_NAME_INPUT_SELECTOR} label, .cf-entity-index-label`,
       entityType + ' name',
     )
     PreviewController.setTextContent(
@@ -541,7 +568,7 @@ export default class PreviewController {
     pieces.forEach((piece) => {
       if (piece.match(PreviewController.THIS_REGEX)) {
         const thisSpan = document.createElement('span')
-        thisSpan.classList.add('bg-amber-300')
+        thisSpan.classList.add('bg-warning-light')
         thisSpan.textContent = piece
         previewDiv.appendChild(thisSpan)
       } else {

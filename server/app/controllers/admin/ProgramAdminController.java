@@ -5,31 +5,40 @@ import auth.CiviFormProfile;
 import auth.ProfileUtils;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
+import com.typesafe.config.Config;
 import controllers.CiviFormController;
-import java.util.Optional;
 import javax.inject.Inject;
+import mapping.admin.programs.ProgramAdminIndexPageMapper;
 import org.pac4j.play.java.Secure;
 import play.mvc.Http;
 import play.mvc.Result;
 import repository.VersionRepository;
+import services.DateConverter;
 import services.program.ActiveAndDraftPrograms;
 import services.program.ProgramService;
-import views.admin.programs.ProgramAdministratorProgramListView;
+import views.admin.programs.ProgramAdminIndexPageView;
+import views.admin.programs.ProgramAdminIndexPageViewModel;
 
 /** Controller for program admins to view programs. */
-public class ProgramAdminController extends CiviFormController {
-  private final ProgramAdministratorProgramListView listView;
+public final class ProgramAdminController extends CiviFormController {
+  private final ProgramAdminIndexPageView indexPageView;
   private final ProgramService programService;
+  private final DateConverter dateConverter;
+  private final String baseUrl;
 
   @Inject
   public ProgramAdminController(
-      ProgramAdministratorProgramListView listView,
+      ProgramAdminIndexPageView indexPageView,
       ProgramService programService,
       ProfileUtils profileUtils,
-      VersionRepository versionRepository) {
+      VersionRepository versionRepository,
+      DateConverter dateConverter,
+      Config config) {
     super(profileUtils, versionRepository);
-    this.listView = Preconditions.checkNotNull(listView);
+    this.indexPageView = Preconditions.checkNotNull(indexPageView);
     this.programService = Preconditions.checkNotNull(programService);
+    this.dateConverter = Preconditions.checkNotNull(dateConverter);
+    this.baseUrl = Preconditions.checkNotNull(config).getString("base_url");
   }
 
   /** Return a HTML page showing all programs the program admin administers. */
@@ -42,8 +51,13 @@ public class ProgramAdminController extends CiviFormController {
     ActiveAndDraftPrograms activeAndDraftPrograms =
         this.programService.getActiveAndDraftProgramsWithoutQuestionLoad();
 
-    return ok(
-        listView.render(
-            request, activeAndDraftPrograms, administeredPrograms, Optional.of(profile)));
+    ProgramAdminIndexPageViewModel model =
+        new ProgramAdminIndexPageMapper()
+            .map(
+                activeAndDraftPrograms.getActivePrograms(),
+                administeredPrograms,
+                baseUrl,
+                dateConverter);
+    return ok(indexPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 }

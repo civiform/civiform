@@ -11,8 +11,16 @@ import {
   selectApplicantLanguage,
 } from './support'
 import {ProgramCategories} from './support/admin_programs'
+import {SAMPLE_QUESTIONS, SAMPLE_QUESTION_TEXT} from './support/seeding'
 
 test.describe('Trusted intermediaries', () => {
+  test.beforeEach(async ({page}) => {
+    await enableFeatureFlag(
+      page,
+      'ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED',
+    )
+  })
+
   test('sees client name and link in sub-banner while applying on behalf of applicant', async ({
     page,
     tiDashboard,
@@ -113,10 +121,12 @@ test.describe('Trusted intermediaries', () => {
     await test.step('publish programs with categories', async () => {
       await adminPrograms.publishAllDrafts()
     })
+
     await test.step('Navigate to homepage', async () => {
       await logout(page)
       await loginAsTrustedIntermediary(page)
     })
+
     await test.step('Create a new client', async () => {
       await waitForPageJsLoad(page)
       const client: ClientInformation = {
@@ -130,6 +140,7 @@ test.describe('Trusted intermediaries', () => {
       await tiDashboard.expectDashboardContainClient(client)
       await tiDashboard.clickOnViewApplications()
     })
+
     await test.step('Apply to a program and verify that applied program is under my applicatins section of view application page', async () => {
       await applicantQuestions.applyProgram(primaryProgramName)
       await applicantQuestions.answerTextQuestion('first answer')
@@ -192,6 +203,7 @@ test.describe('Trusted intermediaries', () => {
         /* filtersOn= */ false,
       )
     })
+
     await test.step('Select a filter, click the filter submit button and verify the Recommended and Other programs sections with finished application', async () => {
       await applicantQuestions.filterProgramsAndExpectInCorrectSections(
         {
@@ -208,6 +220,7 @@ test.describe('Trusted intermediaries', () => {
       )
     })
   })
+
   test('expect Client Date Of Birth to be Updated', async ({
     page,
     tiDashboard,
@@ -242,6 +255,7 @@ test.describe('Trusted intermediaries', () => {
     await waitForPageJsLoad(page)
     await tiDashboard.expectDashboardContainClient(updatedClient)
   })
+
   test('expect client info to be updated with empty emails', async ({
     page,
     tiDashboard,
@@ -789,7 +803,7 @@ test.describe('Trusted intermediaries', () => {
     await waitForPageJsLoad(page)
 
     await tiDashboard.expectDateSearchError()
-    tiDashboard.expectRedDateFieldOutline(true, true, false)
+    await tiDashboard.expectRedDateFieldOutline(true, true, false)
     await tiDashboard.expectDashboardNotContainClient(client1)
     await tiDashboard.expectDashboardNotContainClient(client2)
     await expect(page.getByTestId('displaying-clients')).toBeHidden()
@@ -854,6 +868,7 @@ test.describe('Trusted intermediaries', () => {
     adminTiGroups,
   }) => {
     await loginAsAdmin(page)
+
     await test.step('set up group aaa with 3 memebers', async () => {
       await adminTiGroups.gotoAdminTIPage()
       await adminTiGroups.fillInGroupBasics('aaa', 'aaa')
@@ -876,34 +891,45 @@ test.describe('Trusted intermediaries', () => {
     })
 
     await adminTiGroups.gotoAdminTIPage()
-    await page.locator('#cf-ti-list').selectOption('tiname-asc')
-    const tiNamesAsc = await page.getByTestId('ti-info').allInnerTexts()
-    console.log(page.getByTestId('ti-info'))
-    expect(tiNamesAsc).toEqual(['aaa\naaa', 'bbb\nbbb', 'ccc\nccc'])
-    await validateScreenshot(page, 'ti-list-sort-dropdown-tiname-asc')
+    // Sorting uses the USWDS sortable table headers. The name column starts
+    // sorted ascending.
+    const sortButton = (column: number) =>
+      page.locator('th[data-sortable]').nth(column).locator('button')
 
-    await page.locator('#cf-ti-list').selectOption('tiname-desc')
-    const tiNamesDesc = await page.getByTestId('ti-info').allInnerTexts()
-    expect(tiNamesDesc).toEqual(['ccc\nccc', 'bbb\nbbb', 'aaa\naaa'])
-    await validateScreenshot(page, 'ti-list-sort-dropdown-tiname-desc')
+    await expect(page.getByTestId('ti-info')).toHaveText(
+      ['aaa\naaa', 'bbb\nbbb', 'ccc\nccc'],
+      {useInnerText: true},
+    )
+    await validateScreenshot(page, 'ti-list-sort-tiname-asc')
 
-    await page.locator('#cf-ti-list').selectOption('nummember-desc')
-    const tiMemberDesc = await page.getByTestId('ti-member').allInnerTexts()
-    expect(tiMemberDesc).toEqual([
-      'Members: 3\nClients: 0',
-      'Members: 1\nClients: 0',
-      'Members: 0\nClients: 0',
-    ])
-    await validateScreenshot(page, 'ti-list-sort-dropdown-nummember-desc')
+    await sortButton(0).click()
+    await expect(page.getByTestId('ti-info')).toHaveText(
+      ['ccc\nccc', 'bbb\nbbb', 'aaa\naaa'],
+      {useInnerText: true},
+    )
+    await validateScreenshot(page, 'ti-list-sort-tiname-desc')
 
-    await page.locator('#cf-ti-list').selectOption('nummember-asc')
-    const tiMemberAsc = await page.getByTestId('ti-member').allInnerTexts()
-    expect(tiMemberAsc).toEqual([
-      'Members: 0\nClients: 0',
-      'Members: 1\nClients: 0',
-      'Members: 3\nClients: 0',
-    ])
-    await validateScreenshot(page, 'ti-list-sort-dropdown-nummember-asc')
+    await sortButton(1).click()
+    await expect(page.getByTestId('ti-member')).toHaveText(
+      [
+        'Members: 0\nClients: 0',
+        'Members: 1\nClients: 0',
+        'Members: 3\nClients: 0',
+      ],
+      {useInnerText: true},
+    )
+    await validateScreenshot(page, 'ti-list-sort-nummember-asc')
+
+    await sortButton(1).click()
+    await expect(page.getByTestId('ti-member')).toHaveText(
+      [
+        'Members: 3\nClients: 0',
+        'Members: 1\nClients: 0',
+        'Members: 0\nClients: 0',
+      ],
+      {useInnerText: true},
+    )
+    await validateScreenshot(page, 'ti-list-sort-nummember-desc')
   })
 
   test('logging in as a trusted intermediary', async ({page}) => {
@@ -1134,9 +1160,9 @@ test.describe('Trusted intermediaries', () => {
       )
 
       // Verifying the column headers
-      expect(page.getByTestId('org-members-name')).not.toBeNull()
-      expect(page.getByTestId('org-members-email')).not.toBeNull()
-      expect(page.getByTestId('org-members-status')).not.toBeNull()
+      await expect(page.getByTestId('org-members-name')).toBeVisible()
+      await expect(page.getByTestId('org-members-email')).toBeVisible()
+      await expect(page.getByTestId('org-members-status')).toBeVisible()
     })
 
     test('displays multiple rows when there are several TIs in the group', async ({
@@ -1232,35 +1258,17 @@ test.describe('Trusted intermediaries', () => {
       phoneNumber: '9178675309',
     }
 
-    test.beforeEach(async ({page, adminQuestions, adminPrograms}) => {
+    test.beforeEach(async ({page, adminPrograms, seeding}) => {
       await test.step('create a program with PAI questions', async () => {
+        await seeding.seedQuestions()
         await loginAsAdmin(page)
-        await adminQuestions.addDateQuestion({
-          questionName: 'dob',
-          questionText: 'Date of birth',
-          universal: true,
-          primaryApplicantInfo: true,
-        })
-        await adminQuestions.addNameQuestion({
-          questionName: 'name',
-          questionText: 'Name',
-          universal: true,
-          primaryApplicantInfo: true,
-        })
-        await adminQuestions.addPhoneQuestion({
-          questionName: 'phone',
-          questionText: 'Phone',
-          universal: true,
-          primaryApplicantInfo: true,
-        })
-        await adminQuestions.addEmailQuestion({
-          questionName: 'email',
-          questionText: 'Email',
-          universal: true,
-          primaryApplicantInfo: true,
-        })
         await adminPrograms.addAndPublishProgramWithQuestions(
-          ['dob', 'name', 'phone', 'email'],
+          [
+            SAMPLE_QUESTIONS.date,
+            SAMPLE_QUESTIONS.name,
+            SAMPLE_QUESTIONS.phone,
+            SAMPLE_QUESTIONS.email,
+          ],
           'PAI Program',
         )
         await logout(page)
@@ -1281,25 +1289,27 @@ test.describe('Trusted intermediaries', () => {
       await test.step('verify client info is pre-populated on the application review page', async () => {
         await page.getByRole('button', {name: 'Review and submit'}).click()
         await applicantQuestions.expectQuestionAnsweredOnReviewPage(
-          'Date of birth',
+          SAMPLE_QUESTION_TEXT.date,
           '01/01/2001',
         )
         await applicantQuestions.expectQuestionAnsweredOnReviewPage(
-          'Name',
+          SAMPLE_QUESTION_TEXT.name,
           'first middle last',
         )
         await applicantQuestions.expectQuestionAnsweredOnReviewPage(
-          'Phone',
+          SAMPLE_QUESTION_TEXT.phone,
           '+1 917-867-5309',
         )
         await applicantQuestions.expectQuestionAnsweredOnReviewPage(
-          'Email',
+          SAMPLE_QUESTION_TEXT.email,
           'test@email.com',
         )
       })
 
       await test.step('verify client info is pre-populated in the application form', async () => {
-        await applicantQuestions.editQuestionFromReviewPage('Date of birth')
+        await applicantQuestions.editQuestionFromReviewPage(
+          SAMPLE_QUESTION_TEXT.date,
+        )
 
         await expect(page.getByRole('textbox', {name: 'Day'})).toHaveValue('1')
         await expect(page.getByRole('textbox', {name: 'Year'})).toHaveValue(
@@ -1347,19 +1357,19 @@ test.describe('Trusted intermediaries', () => {
 
       await test.step('verify the new values for name are shown in the application and the other values are unchanged', async () => {
         await applicantQuestions.expectQuestionAnsweredOnReviewPage(
-          'Date of birth',
+          SAMPLE_QUESTION_TEXT.date,
           '01/01/2001',
         )
         await applicantQuestions.expectQuestionAnsweredOnReviewPage(
-          'Name',
+          SAMPLE_QUESTION_TEXT.name,
           'newfirst middle newlast',
         )
         await applicantQuestions.expectQuestionAnsweredOnReviewPage(
-          'Phone',
+          SAMPLE_QUESTION_TEXT.phone,
           '+1 917-867-5309',
         )
         await applicantQuestions.expectQuestionAnsweredOnReviewPage(
-          'Email',
+          SAMPLE_QUESTION_TEXT.email,
           'test@email.com',
         )
       })
@@ -1408,6 +1418,7 @@ test.describe('Trusted intermediaries', () => {
         dobDate: '2001-01-01',
         notes: 'Notes',
       }
+
       await test.step('verify the client info is shown in the TI Dashboard', async () => {
         await tiDashboard.gotoTIDashboardPage(page, true)
         await waitForPageJsLoad(page)

@@ -10,7 +10,7 @@ import java.util.Optional;
 import org.junit.Before;
 import org.junit.Test;
 
-public class EsriServiceAreaValidationConfigTest {
+public final class EsriServiceAreaValidationConfigTest {
   private Config config;
   private EsriServiceAreaValidationConfig esriServiceAreaValidationConfig;
 

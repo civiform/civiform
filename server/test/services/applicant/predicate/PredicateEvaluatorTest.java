@@ -22,7 +22,7 @@ import services.program.predicate.PredicateValue;
 import services.question.types.QuestionDefinition;
 import support.TestQuestionBank;
 
-public class PredicateEvaluatorTest {
+public final class PredicateEvaluatorTest {
 
   private final TestQuestionBank questionBank = new TestQuestionBank(false);
   private final QuestionDefinition addressQuestion =

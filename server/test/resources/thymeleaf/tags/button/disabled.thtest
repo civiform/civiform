@@ -1,0 +1,11 @@
+%NAME cf:button - disabled via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+disabled = 'true'
+text = 'Disabled'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button th:disabled="${disabled}" th:text="${text}" />
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="button" class="usa-button" disabled="disabled">Disabled</button>

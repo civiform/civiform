@@ -19,7 +19,7 @@ import repository.ResetPostgres;
 import services.program.ProgramDefinition;
 import support.ProgramBuilder;
 
-public class AccountModelTest extends ResetPostgres {
+public final class AccountModelTest extends ResetPostgres {
 
   private AccountRepository repository;
 

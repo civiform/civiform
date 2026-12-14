@@ -1,0 +1,29 @@
+<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
+<!--/*
+  One row of the existing admins table on the manage program admins page.
+
+  adminEmail: the admin's email address
+  deleteUrl:  the delete form target, shared by every row
+*/-->
+<tr th:fragment="adminRow(adminEmail, deleteUrl)">
+  <td class="text-bold" th:text="${adminEmail}"></td>
+  <td class="text-right">
+    <form method="POST" th:action="${deleteUrl}">
+      <input
+        hidden
+        th:value="${templateGlobals.csrfToken()}"
+        name="csrfToken"
+      />
+      <input type="hidden" th:value="${adminEmail}" name="adminEmail" />
+      <button
+        type="submit"
+        class="usa-button usa-button--outline display-inline-flex flex-align-center margin-right-0"
+      >
+        <svg
+          th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-05')}"
+        ></svg>
+        <span th:text="#{adminProgramAdmins.existing.delete}"></span>
+      </button>
+    </form>
+  </td>
+</tr>

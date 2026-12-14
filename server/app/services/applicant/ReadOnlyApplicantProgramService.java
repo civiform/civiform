@@ -13,6 +13,7 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 import models.ApplicantModel;
+import org.unbescape.html.HtmlEscape;
 import services.LocalizedStrings;
 import services.Path;
 import services.applicant.predicate.JsonPathPredicateGenerator;
@@ -46,29 +47,23 @@ public final class ReadOnlyApplicantProgramService {
 
   private final ProgramDefinition programDefinition;
   private final JsonPathPredicateGeneratorFactory jsonPathPredicateGeneratorFactory;
+  private final boolean enumeratorImprovementsEnabled;
   private ImmutableList<Block> allActiveBlockList;
   private ImmutableList<Block> allHiddenBlockList;
   private ImmutableList<Block> currentBlockList;
 
-  public ReadOnlyApplicantProgramService(
-      JsonPathPredicateGeneratorFactory jsonPathPredicateGeneratorFactory,
-      ApplicantModel applicant,
-      ApplicantData applicantData,
-      ProgramDefinition programDefinition) {
-    this(
-        jsonPathPredicateGeneratorFactory,
-        applicant,
-        applicantData,
-        programDefinition,
-        /* failedUpdates= */ ImmutableMap.of());
-  }
-
+  /**
+   * @param enumeratorImprovementsEnabled whether the enumerator improvements flag is on for the
+   *     request this service is built for. With it on, an enumerator's initial question must be
+   *     answered for every entity before its block counts as complete.
+   */
   public ReadOnlyApplicantProgramService(
       JsonPathPredicateGeneratorFactory jsonPathPredicateGeneratorFactory,
       ApplicantModel applicant,
       ApplicantData applicantData,
       ProgramDefinition programDefinition,
-      ImmutableMap<Path, String> failedUpdates) {
+      ImmutableMap<Path, String> failedUpdates,
+      boolean enumeratorImprovementsEnabled) {
     this.jsonPathPredicateGeneratorFactory = checkNotNull(jsonPathPredicateGeneratorFactory);
     this.applicant = checkNotNull(applicant);
     this.applicantData = new ApplicantData(checkNotNull(applicantData).asJsonString());
@@ -76,6 +71,7 @@ public final class ReadOnlyApplicantProgramService {
     this.applicantData.setFailedUpdates(failedUpdates);
     this.applicantData.lock();
     this.programDefinition = checkNotNull(programDefinition);
+    this.enumeratorImprovementsEnabled = enumeratorImprovementsEnabled;
   }
 
   /** Returns the applicant model for this application. */
@@ -88,6 +84,11 @@ public final class ReadOnlyApplicantProgramService {
     return applicantData;
   }
 
+  /** Returns the {@link ProgramDefinition} for this application. */
+  public ProgramDefinition getProgramDefinition() {
+    return this.programDefinition;
+  }
+
   /** Returns the program title, localized to the applicant's preferred locale. */
   public String getProgramTitle() {
     return programDefinition.localizedName().getOrDefault(applicantData.preferredLocale());
@@ -98,11 +99,15 @@ public final class ReadOnlyApplicantProgramService {
     return programDefinition.localizedDescription().getOrDefault(applicantData.preferredLocale());
   }
 
-  /** Returns the program short description, localized to the applicant's preferred locale. */
+  /**
+   * Returns the program short description, localized to the applicant's preferred locale, with HTML
+   * characters escaped. The applicant pages render it as HTML, and admins can enter any text.
+   */
   public String getProgramShortDescription() {
-    return programDefinition
-        .localizedShortDescription()
-        .getOrDefault(applicantData.preferredLocale());
+    return HtmlEscape.escapeHtml4Xml(
+        programDefinition
+            .localizedShortDescription()
+            .getOrDefault(applicantData.preferredLocale()));
   }
 
   /** Returns the ID of the program. */
@@ -487,8 +492,11 @@ public final class ReadOnlyApplicantProgramService {
       boolean showAnswerText,
       boolean includeHiddenQuestions) {
     for (Block block : blocks) {
+      // The initial question is excluded because its answers are shown under the enumerator.
       ImmutableList<ApplicantQuestion> questions =
-          includeHiddenQuestions ? block.getAllQuestions() : block.getVisibleQuestions();
+          includeHiddenQuestions
+              ? block.getAllQuestionsExceptInitialQuestion()
+              : block.getVisibleQuestions();
 
       for (int questionIndex = 0; questionIndex < questions.size(); questionIndex++) {
         ApplicantQuestion applicantQuestion = questions.get(questionIndex);
@@ -613,7 +621,8 @@ public final class ReadOnlyApplicantProgramService {
               blockDefinition,
               applicant,
               applicantData,
-              maybeRepeatedEntity);
+              maybeRepeatedEntity,
+              enumeratorImprovementsEnabled);
       if (includeBlockIfTrue.test(block)) {
         blockListBuilder.add(block);
       }

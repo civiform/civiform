@@ -41,7 +41,7 @@ import services.question.types.StaticContentQuestionDefinition;
 import services.settings.SettingsManifest;
 import support.FakeRequestBuilder;
 
-public class AdminQuestionImageControllerTest extends ResetPostgres {
+public final class AdminQuestionImageControllerTest extends ResetPostgres {
   private AdminQuestionImageController controller;
   private QuestionService questionService;
   private Messages messages;
@@ -58,21 +58,6 @@ public class AdminQuestionImageControllerTest extends ResetPostgres {
   }
 
   @Test
-  public void hxUploadQuestionImage_featureFlagDisabled_returnsNotFound() {
-    QuestionModel question = testQuestionBank.nameApplicantName();
-
-    Result result =
-        controller.hxUploadQuestionImage(
-            fakeRequestBuilder()
-                .addCiviFormSetting("IMAGES_IN_QUESTION_FEATURE_ENABLED", "false")
-                .method("POST")
-                .build(),
-            question.id);
-
-    assertThat(result.status()).isEqualTo(NOT_FOUND);
-  }
-
-  @Test
   public void hxUploadQuestionImage_withFileAndDescription_setsKeyAndRedirects() throws Exception {
     QuestionModel question = createDraftQuestion();
     long id = question.id;
@@ -83,10 +68,13 @@ public class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
+    assertThat(result.headers()).containsEntry("HX-Trigger", "question-image-changed");
     String htmlContent = contentAsString(result);
     assertThat(htmlContent).contains("hx-swap-oob=\"true\"");
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
-    assertThat(htmlContent).contains("hidden");
+    assertThat(htmlContent).contains("id=\"concurrencyToken\"");
+    assertThat(htmlContent).doesNotContain("id=\"question-image-file-input-errors\"");
+    assertThat(htmlContent).doesNotContain("role=\"alert\"");
+    assertThat(htmlContent).doesNotContain("aria-label=\"Image upload error\"");
 
     QuestionDefinition updatedQuestion = questionService.getQuestionDefinition(id);
     assertThat(updatedQuestion.getImageFileKey()).contains(fileKey);
@@ -124,7 +112,8 @@ public class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String htmlContent = contentAsString(result);
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
+    assertThat(htmlContent).doesNotContain("id=\"question-image-file-input-errors\"");
+    assertThat(htmlContent).doesNotContain("aria-label=\"Image upload error\"");
     assertThat(htmlContent).contains(messages.at("validation.adminQuestionImage.altTextRequired"));
     assertThat(htmlContent).doesNotContain("hidden");
 
@@ -218,7 +207,6 @@ public class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String htmlContent = contentAsString(result);
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
     assertThat(htmlContent).contains("Key incorrectly formatted for question image file.");
   }
 
@@ -239,7 +227,6 @@ public class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String htmlContent = contentAsString(result);
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
     assertThat(StringEscapeUtils.unescapeHtml4(htmlContent))
         .contains(messages.at("validation.adminQuestionImage.descriptionNotRemovable"));
   }
@@ -259,7 +246,6 @@ public class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String htmlContent = contentAsString(result);
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
     assertThat(htmlContent).contains("Unsupported question type");
   }
 
@@ -278,7 +264,6 @@ public class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String htmlContent = contentAsString(result);
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
     assertThat(htmlContent).contains("Please try your edits again");
   }
 
@@ -328,7 +313,6 @@ public class AdminQuestionImageControllerTest extends ResetPostgres {
 
     assertThat(result.status()).isEqualTo(BAD_REQUEST);
     String htmlContent = contentAsString(result);
-    assertThat(htmlContent).contains("id=\"question-image-file-input-errors\"");
     assertThat(htmlContent).contains("Unsupported question type");
   }
 
@@ -352,7 +336,7 @@ public class AdminQuestionImageControllerTest extends ResetPostgres {
             id);
 
     assertThat(result.status()).isEqualTo(OK);
-    assertThat(result.headers()).containsEntry("HX-Trigger", "question-image-deleted");
+    assertThat(result.headers()).containsEntry("HX-Trigger", "question-image-changed");
     String htmlContent = contentAsString(result);
     assertThat(htmlContent).contains("hx-swap-oob=\"true\"");
     assertThat(htmlContent).contains("id=\"concurrencyToken\"");
@@ -361,5 +345,39 @@ public class AdminQuestionImageControllerTest extends ResetPostgres {
     QuestionDefinition updated = questionService.getQuestionDefinition(id);
     assertThat(updated.getImageFileKey()).isEmpty();
     assertThat(updated.getLocalizedImageDescription()).isEmpty();
+  }
+
+  @Test
+  public void
+      hxUploadAndChangeAndThenDelete_activeQuestion_succeedsWithoutConcurrentUpdateException() {
+    // Active question with no draft
+    QuestionModel activeQuestion = testQuestionBank.staticContent();
+    long activeId = activeQuestion.id;
+    String fileKey1 =
+        PublicFileNameFormatter.formatPublicQuestionImageFileKey(activeId, "firstImage.png");
+    String fileKey2 =
+        PublicFileNameFormatter.formatPublicQuestionImageFileKey(activeId, "secondImage.png");
+
+    // 1. Initial upload using active question ID (creates draft)
+    Result uploadResult1 =
+        controller.hxUploadQuestionImage(
+            createUploadRequest(fileKey1, "First description"), activeId);
+    assertThat(uploadResult1.status()).isEqualTo(OK);
+
+    // 2. "Change file": second upload using the active question ID (updates existing draft)
+    Result uploadResult2 =
+        controller.hxUploadQuestionImage(
+            createUploadRequest(fileKey2, "Second description"), activeId);
+    assertThat(uploadResult2.status()).isEqualTo(OK);
+
+    // 3. "Delete image" using the active question ID (clears image on existing draft)
+    Result deleteResult =
+        controller.hxDeleteQuestionImage(
+            fakeRequestBuilder()
+                .addCiviFormSetting("IMAGES_IN_QUESTION_FEATURE_ENABLED", "true")
+                .method("POST")
+                .build(),
+            activeId);
+    assertThat(deleteResult.status()).isEqualTo(OK);
   }
 }

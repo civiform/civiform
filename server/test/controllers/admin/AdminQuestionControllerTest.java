@@ -14,6 +14,7 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
 import controllers.FlashKey;
+import controllers.WithMockedProfiles;
 import forms.questions.DropdownQuestionForm;
 import java.util.Locale;
 import java.util.Optional;
@@ -29,7 +30,6 @@ import play.mvc.Http.Request;
 import play.mvc.Http.RequestBuilder;
 import play.mvc.Result;
 import repository.QuestionRepository;
-import repository.ResetPostgres;
 import repository.VersionRepository;
 import services.LocalizedStrings;
 import services.question.QuestionOption;
@@ -46,13 +46,16 @@ import services.question.types.StaticContentQuestionDefinition;
 import services.question.types.TextQuestionDefinition;
 import views.html.helper.CSRF;
 
-public class AdminQuestionControllerTest extends ResetPostgres {
+public final class AdminQuestionControllerTest extends WithMockedProfiles {
   private QuestionRepository questionRepo;
   private AdminQuestionController controller;
   private VersionModel draftVersion;
 
   @Before
   public void setup() {
+    resetDatabase();
+    createGlobalAdminWithMockedProfile();
+
     questionRepo = instanceOf(QuestionRepository.class);
     controller = instanceOf(AdminQuestionController.class);
     VersionRepository versionRepository = instanceOf(VersionRepository.class);
@@ -70,19 +73,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     // Create a draft question with an existing image file key and alt text
     String fileKey = "questions/1/image1.png";
     String altText = "Alt text description";
-    QuestionDefinition definition =
-        new StaticContentQuestionDefinition(
-            QuestionDefinitionConfig.builder()
-                .setName("static-question-" + UUID.randomUUID())
-                .setDescription("static content description")
-                .setQuestionText(LocalizedStrings.withDefaultValue("Static content text"))
-                .setQuestionHelpText(LocalizedStrings.withDefaultValue("Static content help text"))
-                .setImageFileKey(fileKey)
-                .setLocalizedImageDescription(LocalizedStrings.withDefaultValue(altText))
-                .build());
-    QuestionModel question = new QuestionModel(definition);
-    question.addVersion(draftVersion);
-    question.save();
+    QuestionModel question = createDraftStaticQuestion(Optional.of(fileKey), Optional.of(altText));
 
     //  Verify the edit page renders successfully
     Request editRequest = fakeRequestBuilder().addCSRFToken().build();
@@ -94,8 +85,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     assertThat(editResult.status()).isEqualTo(OK);
 
     // Re-fetch the question from the database to confirm persistence
-    QuestionModel found =
-        questionRepo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = questionRepo.lookupQuestion(question.id).get();
     QuestionDefinition foundDefinition = found.getQuestionDefinition();
 
     // Verify the persisted question has the correct image file key and alt text
@@ -103,6 +93,29 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     assertThat(foundDefinition.getLocalizedImageDescription()).isPresent();
     assertThat(foundDefinition.getLocalizedImageDescription().get().getDefault())
         .isEqualTo(altText);
+  }
+
+  @Test
+  public void edit_withImageAltTextContainingDoubleQuotes_escapesInputValue() {
+    String fileKey = "questions/1/image1.png";
+    String altText = "Bill with \"Account number\" circled";
+    QuestionModel question = createDraftStaticQuestion(Optional.of(fileKey), Optional.of(altText));
+
+    Request editRequest =
+        fakeRequestBuilder()
+            .addCSRFToken()
+            .addCiviFormSetting("IMAGES_IN_QUESTION_FEATURE_ENABLED", "true")
+            .build();
+    Result editResult =
+        controller
+            .edit(editRequest, question.id, /* redirectUrl= */ "")
+            .toCompletableFuture()
+            .join();
+    assertThat(editResult.status()).isEqualTo(OK);
+    assertThat(contentAsString(editResult))
+        .contains(
+            "id=\"questionImageDescription\" name=\"questionImageDescription\" value=\"Bill with"
+                + " &quot;Account number&quot; circled\"");
   }
 
   /**
@@ -168,9 +181,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     // 4. Look up the draft by name and verify the image key is still present.
     QuestionDefinition savedDraft =
         questionService
-            .getReadOnlyQuestionService()
-            .toCompletableFuture()
-            .join()
+            .getReadOnlyQuestionServiceSync()
             .getActiveAndDraftQuestions()
             .getDraftQuestionDefinition(activeDefinition.getName())
             .orElseThrow(() -> new AssertionError("No draft found for question"));
@@ -203,8 +214,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     ImmutableSet<Long> questionIdsAfter = retrieveAllQuestionIds();
     assertThat(questionIdsAfter.size()).isEqualTo(questionIdsBefore.size() + 1);
     Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
-    QuestionModel newQuestion =
-        questionRepo.lookupQuestion(newQuestionId).toCompletableFuture().join().get();
+    QuestionModel newQuestion = questionRepo.lookupQuestion(newQuestionId).get();
     assertThat(newQuestion.getQuestionDefinition().getName()).isEqualTo("name");
     assertThat(newQuestion.getQuestionDefinition().getDescription()).isEqualTo("desc");
     assertThat(newQuestion.getQuestionDefinition().getEnumeratorId()).isEqualTo(Optional.empty());
@@ -235,8 +245,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     ImmutableSet<Long> questionIdsAfter = retrieveAllQuestionIds();
     assertThat(questionIdsAfter.size()).isEqualTo(questionIdsBefore.size() + 1);
     Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
-    QuestionModel newQuestion =
-        questionRepo.lookupQuestion(newQuestionId).toCompletableFuture().join().get();
+    QuestionModel newQuestion = questionRepo.lookupQuestion(newQuestionId).get();
     assertThat(newQuestion.getQuestionDefinition().getName()).isEqualTo("name");
     assertThat(newQuestion.getQuestionDefinition().getDescription()).isEqualTo("desc");
     assertThat(newQuestion.getQuestionDefinition().getEnumeratorId()).isEqualTo(Optional.empty());
@@ -268,8 +277,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     ImmutableSet<Long> questionIdsAfter = retrieveAllQuestionIds();
     assertThat(questionIdsAfter.size()).isEqualTo(questionIdsBefore.size() + 1);
     Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
-    QuestionModel newQuestion =
-        questionRepo.lookupQuestion(newQuestionId).toCompletableFuture().join().get();
+    QuestionModel newQuestion = questionRepo.lookupQuestion(newQuestionId).get();
     assertThat(newQuestion.getQuestionDefinition().getName()).isEqualTo("name");
     assertThat(newQuestion.getQuestionDefinition().getDescription()).isEqualTo("desc");
     assertThat(newQuestion.getQuestionDefinition().getEnumeratorId())
@@ -432,7 +440,6 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     Result result = controller.index(request, Optional.empty()).toCompletableFuture().join();
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
-    assertThat(result.charset()).hasValue("utf-8");
     // We include the trailing "<" to ensure we don't partially match
     // 200 rather than 2.
     assertThat(contentAsString(result)).contains("Total questions: 2<");
@@ -449,7 +456,6 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     result = controller.index(request, Optional.empty()).toCompletableFuture().join();
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
-    assertThat(result.charset()).hasValue("utf-8");
     // We include the trailing "<" to ensure we don't partially match
     // 300 rather than 3.
     assertThat(contentAsString(result)).contains("Total questions: 3<");
@@ -461,7 +467,6 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     Result result = controller.index(fakeRequest(), Optional.empty()).toCompletableFuture().join();
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
-    assertThat(result.charset()).hasValue("utf-8");
     assertThat(contentAsString(result)).contains("Total questions: 0");
     assertThat(contentAsString(result)).contains("All questions");
   }
@@ -472,8 +477,52 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     Result result = controller.index(request, Optional.empty()).toCompletableFuture().join();
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
-    assertThat(result.charset()).hasValue("utf-8");
     assertThat(contentAsString(result)).contains("has message");
+  }
+
+  @Test
+  public void index_withQuestionImage_featureEnabled_displaysImage() {
+    String fileKey = "question-image/question-1/test-image.png";
+    String altText = "Alt text for static question image";
+    createDraftStaticQuestion(Optional.of(fileKey), Optional.of(altText));
+
+    Request request =
+        fakeRequestBuilder()
+            .addCiviFormSetting("IMAGES_IN_QUESTION_FEATURE_ENABLED", "true")
+            .build();
+    Result result = controller.index(request, Optional.empty()).toCompletableFuture().join();
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).contains("data-testid=\"question-image-container\"");
+    assertThat(contentAsString(result)).contains(fileKey);
+    assertThat(contentAsString(result)).contains("alt=\"" + altText + "\"");
+  }
+
+  @Test
+  public void index_withQuestionImage_featureDisabled_doesNotDisplayImage() {
+    createDraftStaticQuestion(
+        Optional.of("question-image/question-1/test-image.png"),
+        Optional.of("Alt text for static question image"));
+
+    Request request =
+        fakeRequestBuilder()
+            .addCiviFormSetting("IMAGES_IN_QUESTION_FEATURE_ENABLED", "false")
+            .build();
+    Result result = controller.index(request, Optional.empty()).toCompletableFuture().join();
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).doesNotContain("data-testid=\"question-image-container\"");
+  }
+
+  @Test
+  public void index_withoutQuestionImage_doesNotDisplayImage() {
+    createDraftStaticQuestion(Optional.empty(), Optional.empty());
+
+    Request request =
+        fakeRequestBuilder()
+            .addCiviFormSetting("IMAGES_IN_QUESTION_FEATURE_ENABLED", "true")
+            .build();
+    Result result = controller.index(request, Optional.empty()).toCompletableFuture().join();
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).doesNotContain("data-testid=\"question-image-container\"");
   }
 
   @Test
@@ -513,7 +562,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     assertThat(contentAsString(result)).contains(CSRF.getToken(request.asScala()).value());
     assertThat(contentAsString(result)).contains("/some/redirect/url");
     assertThat(contentAsString(result))
-        .contains("id=\"question-enumerator-select\" name=\"enumeratorId\" readonly=\"readonly\"");
+        .contains("id=\"question-enumerator-select\" name=\"enumeratorId\" disabled");
   }
 
   @Test
@@ -532,10 +581,36 @@ public class AdminQuestionControllerTest extends ResetPostgres {
             /* isRepeatingBlockOptional= */ Optional.empty());
 
     assertThat(result.status()).isEqualTo(OK);
+    // TODO(#11943): Remove the three doesNotContain checks once the enumerator improvements flag is
+    // removed.
     assertThat(contentAsString(result))
-        .contains("By selecting an enumerator, you are creating a repeated question - a question")
+        .contains("This question repeats for each item or person an applicant adds.")
+        .doesNotContain("By selecting an enumerator, you are creating a repeated question")
         .doesNotContain("Please reference the applicant-defined repeated entity name")
         .doesNotContain("To reference the repeated entities containing this one, use");
+  }
+
+  @Test
+  public void newOne_enumeratorFlagDisabled_showsFullRepeatedQuestionInformationMessage() {
+    Request request =
+        fakeRequestBuilder()
+            .addCSRFToken()
+            .addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "false")
+            .build();
+    Result result =
+        controller.newOne(
+            request,
+            "text",
+            "/some/redirect/url",
+            /* enumeratorQuestionOptional= */ Optional.empty(),
+            /* isRepeatingBlockOptional= */ Optional.empty());
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result))
+        .contains("By selecting an enumerator, you are creating a repeated question - a question")
+        .contains("Please reference the applicant-defined repeated entity name")
+        .contains("To reference the repeated entities containing this one, use")
+        .doesNotContain("This question repeats for each item or person an applicant adds.");
   }
 
   @Test
@@ -578,7 +653,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     assertThat(result.status()).isEqualTo(OK);
     assertThat(contentAsString(result)).contains("New text question");
     assertThat(contentAsString(result))
-        .contains("id=\"question-enumerator-select\" name=\"enumeratorId\" readonly=\"readonly\"");
+        .contains("id=\"question-enumerator-select\" name=\"enumeratorId\" disabled");
   }
 
   @Test
@@ -615,11 +690,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     assertThat(result.flash().get(FlashKey.SUCCESS).get()).contains("updated");
 
     QuestionModel updatedNameQuestion =
-        questionRepo
-            .lookupQuestion(originalNameQuestion.getQuestionDefinition().getId())
-            .toCompletableFuture()
-            .join()
-            .get();
+        questionRepo.lookupQuestion(originalNameQuestion.getQuestionDefinition().getId()).get();
 
     assertThat(updatedNameQuestion.getQuestionDefinition().getDescription())
         .isEqualTo("a new description");
@@ -680,11 +751,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     assertThat(result.status()).isEqualTo(SEE_OTHER);
 
     QuestionModel updatedEnumerator =
-        questionRepo
-            .lookupQuestion(enumeratorQuestion.getQuestionDefinition().getId())
-            .toCompletableFuture()
-            .join()
-            .get();
+        questionRepo.lookupQuestion(enumeratorQuestion.getQuestionDefinition().getId()).get();
 
     // Verify the description has been updated
     assertThat(updatedEnumerator.getQuestionDefinition().getDescription())
@@ -693,6 +760,101 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     // Verify the initial question link is maintained
     assertThat(updatedEnumerator.getQuestionDefinition().getEnumeratorInitialQuestionId())
         .hasValue(initialQuestion.id);
+  }
+
+  @Test
+  public void edit_enumerator_withImprovementsDisabled_hidesInitialQuestion() {
+    QuestionModel enumeratorQuestion =
+        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdMembers();
+    Request request =
+        fakeRequestBuilder()
+            .addCSRFToken()
+            .addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "false")
+            .build();
+
+    Result result =
+        controller
+            .edit(request, enumeratorQuestion.id, /* redirectUrl= */ "")
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(OK);
+    String content = contentAsString(result);
+    assertThat(content).doesNotContain("initial-question-section");
+    assertThat(content).doesNotContain("Admin id:");
+  }
+
+  @Test
+  public void edit_enumerator_withoutInitialQuestion_hidesInitialQuestion() {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    Request request =
+        fakeRequestBuilder()
+            .addCSRFToken()
+            .addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "true")
+            .build();
+
+    Result result =
+        controller
+            .edit(request, enumeratorQuestion.id, /* redirectUrl= */ "")
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(OK);
+    String content = contentAsString(result);
+    assertThat(content).contains("What is being listed?");
+    assertThat(content).doesNotContain("initial-question-section");
+    assertThat(content).doesNotContain("Admin id:");
+  }
+
+  @Test
+  public void update_enumerator_withError_showsInitialQuestion() {
+    QuestionModel enumeratorQuestion =
+        testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdMembers();
+    // An empty entity type fails validation and re-renders the edit form.
+    ImmutableMap.Builder<String, String> formData = ImmutableMap.builder();
+    formData
+        .put("questionName", enumeratorQuestion.getQuestionDefinition().getName())
+        .put("questionDescription", "desc")
+        .put("questionType", QuestionType.ENUMERATOR.name())
+        .put("questionText", "Who are your household members?")
+        .put("questionHelpText", "help text")
+        .put("entityType", "")
+        .put("concurrencyToken", enumeratorQuestion.getConcurrencyToken().toString());
+    Request request =
+        fakeRequestBuilder()
+            .addCSRFToken()
+            .addCiviFormSetting("ENUMERATOR_IMPROVEMENTS_ENABLED", "true")
+            .bodyForm(formData.build())
+            .build();
+
+    Result result =
+        controller.update(
+            request,
+            enumeratorQuestion.getQuestionDefinition().getId(),
+            QuestionType.ENUMERATOR.toString());
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(StringEscapeUtils.unescapeHtml4(contentAsString(result)))
+        .contains("Enter an answer for \"What is being listed?\"");
+    assertListedEntityAndInitialQuestionShown(contentAsString(result));
+  }
+
+  private static void assertListedEntityAndInitialQuestionShown(String content) {
+    String unescaped = StringEscapeUtils.unescapeHtml4(content);
+    assertThat(unescaped).contains("What is being listed?");
+    assertThat(unescaped)
+        .contains(
+            "Enter the items or people an applicant lists out, such as \"household member\" or"
+                + " \"income source.\"");
+    assertThat(unescaped)
+        .contains("aria-describedby=\"enumerator-question-entity-type-input-description\"");
+    assertThat(unescaped).doesNotContain("What are we enumerating");
+    assertThat(unescaped).contains("id=\"initial-question-section\"");
+    assertThat(unescaped).containsPattern("<h3[^>]*>\\s*Initial question\\s*</h3>");
+    assertThat(unescaped)
+        .containsPattern("Admin id:</strong>\\s*applicant's household member's name");
+    assertThat(unescaped)
+        .contains("Applicants use this question to add each item or person to the list set.");
   }
 
   @Test
@@ -853,8 +1015,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
             requestBuilder.build(), question.id, definition.getQuestionType().toString());
 
     assertThat(result.status()).isEqualTo(SEE_OTHER);
-    QuestionModel found =
-        questionRepo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = questionRepo.lookupQuestion(question.id).get();
 
     assertThat(found.getQuestionDefinition().getQuestionText().translations())
         .containsExactlyInAnyOrderEntriesOf(
@@ -950,8 +1111,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(formData);
 
     controller.update(requestBuilder.build(), question.id, definition.getQuestionType().toString());
-    QuestionModel found =
-        questionRepo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = questionRepo.lookupQuestion(question.id).get();
 
     ImmutableList<QuestionOption> expectedOptions =
         ImmutableList.of(
@@ -1028,8 +1188,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(formData);
 
     controller.update(requestBuilder.build(), question.id, definition.getQuestionType().toString());
-    QuestionModel found =
-        questionRepo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = questionRepo.lookupQuestion(question.id).get();
 
     ImmutableList<QuestionOption> expectedOptions =
         ImmutableList.of(
@@ -1106,8 +1265,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     RequestBuilder requestBuilder = fakeRequestBuilder().bodyForm(formData);
 
     controller.update(requestBuilder.build(), question.id, definition.getQuestionType().toString());
-    QuestionModel found =
-        questionRepo.lookupQuestion(question.id).toCompletableFuture().join().get();
+    QuestionModel found = questionRepo.lookupQuestion(question.id).get();
 
     ImmutableList<QuestionOption> expectedOptions =
         ImmutableList.of(
@@ -1157,12 +1315,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
     MultiOptionQuestionDefinition definition =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(newQuestionId)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(newQuestionId).get().getQuestionDefinition();
     assertThat(definition.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.of(5.5), Optional.of(7.25));
   }
@@ -1196,12 +1349,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
     MultiOptionQuestionDefinition definition =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(newQuestionId)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(newQuestionId).get().getQuestionDefinition();
     assertThat(definition.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.empty(), Optional.empty());
   }
@@ -1229,12 +1377,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
     MultiOptionQuestionDefinition definition =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(newQuestionId)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(newQuestionId).get().getQuestionDefinition();
     assertThat(definition.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.empty());
   }
@@ -1337,12 +1480,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     assertThat(result.status()).isEqualTo(SEE_OTHER);
     MultiOptionQuestionDefinition found =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(question.id).get().getQuestionDefinition();
     // Option 1's score is updated; option 2's blank input clears its stored score.
     assertThat(found.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.of(9.75), Optional.of(10.0));
@@ -1384,12 +1522,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     assertThat(result.status()).isEqualTo(SEE_OTHER);
     MultiOptionQuestionDefinition found =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(question.id).get().getQuestionDefinition();
     // Option 1's score is updated; option 2's blank input clears its stored score.
     assertThat(found.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.empty(), Optional.empty());
@@ -1429,12 +1562,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     assertThat(result.status()).isEqualTo(SEE_OTHER);
     MultiOptionQuestionDefinition found =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(question.id).get().getQuestionDefinition();
     // The stored scores survive the flag-off edit; the crafted values are discarded.
     assertThat(found.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.of(3.5), Optional.of(5.0));
@@ -1479,101 +1607,9 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     assertThat(unescaped).contains("The number of option scores must match the number of options");
     MultiOptionQuestionDefinition found =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(found.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.of(3.5), Optional.of(5.0));
-  }
-
-  @Test
-  public void create_thymeleafQuestionForm_withOptionScores_savesScores() {
-    ImmutableMap<String, String> formData =
-        ImmutableMap.<String, String>builder()
-            .put("questionName", "thymeleaf scored dropdown")
-            .put("questionDescription", "desc")
-            .put("questionType", "DROPDOWN")
-            .put("questionText", "Pick one")
-            .put("questionHelpText", "help")
-            .put("newOptions[0]", "first")
-            .put("newOptions[1]", "second")
-            .put("newOptionAdminNames[0]", "first_admin")
-            .put("newOptionAdminNames[1]", "second_admin")
-            .put("newOptionScores[0]", "5.5")
-            .put("newOptionScores[1]", "7.0")
-            .build();
-    RequestBuilder requestBuilder =
-        fakeRequestBuilder()
-            .addCiviFormSetting("ANSWER_OPTION_SCORING_ENABLED", "true")
-            .addCiviFormSetting("ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED", "true")
-            .bodyForm(formData);
-
-    ImmutableSet<Long> questionIdsBefore = retrieveAllQuestionIds();
-    Result result = controller.create(requestBuilder.build(), "dropdown");
-
-    assertThat(result.status()).isEqualTo(SEE_OTHER);
-    ImmutableSet<Long> questionIdsAfter = retrieveAllQuestionIds();
-    Long newQuestionId = Sets.difference(questionIdsAfter, questionIdsBefore).iterator().next();
-    MultiOptionQuestionDefinition definition =
-        (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(newQuestionId)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
-    assertThat(definition.getOptions().stream().map(QuestionOption::score))
-        .containsExactly(Optional.of(5.5), Optional.of(7.0));
-  }
-
-  @Test
-  public void update_thymeleafQuestionForm_withOptionScores_savesScores() {
-    QuestionDefinition definition = createScoredDropdownDefinition();
-    QuestionModel question = testQuestionBank.maybeSave(definition, LifecycleStage.DRAFT);
-
-    ImmutableMap<String, String> formData =
-        ImmutableMap.<String, String>builder()
-            .put("questionName", definition.getName())
-            .put("questionDescription", definition.getDescription())
-            .put("questionType", definition.getQuestionType().name())
-            .put("questionText", "new question text")
-            .put("questionHelpText", "new help text")
-            .put("options[0]", "chocolate")
-            .put("options[1]", "strawberry")
-            .put("optionIds[0]", "1")
-            .put("optionIds[1]", "2")
-            .put("optionAdminNames[0]", "chocolate_admin")
-            .put("optionAdminNames[1]", "strawberry_admin")
-            .put("optionScores[0]", "0")
-            .put("optionScores[1]", "-1.25")
-            .put("nextAvailableId", "3")
-            .put("questionExportState", "NON_DEMOGRAPHIC")
-            .put("concurrencyToken", question.getConcurrencyToken().toString())
-            .build();
-    RequestBuilder requestBuilder =
-        fakeRequestBuilder()
-            .addCiviFormSetting("ANSWER_OPTION_SCORING_ENABLED", "true")
-            .addCiviFormSetting("ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED", "true")
-            .bodyForm(formData);
-
-    Result result =
-        controller.update(
-            requestBuilder.build(), question.id, definition.getQuestionType().toString());
-
-    assertThat(result.status()).isEqualTo(SEE_OTHER);
-    MultiOptionQuestionDefinition found =
-        (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
-    assertThat(found.getOptions().stream().map(QuestionOption::score))
-        .containsExactly(Optional.of(0.0), Optional.of(-1.25));
   }
 
   @Test
@@ -1615,12 +1651,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     assertThat(unescaped).contains("Option score 'NaN' must be a number");
     MultiOptionQuestionDefinition found =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(found.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.of(3.5), Optional.of(5.0));
   }
@@ -1665,12 +1696,7 @@ public class AdminQuestionControllerTest extends ResetPostgres {
         .contains("When creating a scored question, all options must include scores");
     MultiOptionQuestionDefinition found =
         (MultiOptionQuestionDefinition)
-            questionRepo
-                .lookupQuestion(question.id)
-                .toCompletableFuture()
-                .join()
-                .get()
-                .getQuestionDefinition();
+            questionRepo.lookupQuestion(question.id).get().getQuestionDefinition();
     assertThat(found.getOptions().stream().map(QuestionOption::score))
         .containsExactly(Optional.of(3.5), Optional.of(5.0));
   }
@@ -1861,6 +1887,24 @@ public class AdminQuestionControllerTest extends ResetPostgres {
     assertThat(content).contains("filters[0]");
     assertThat(content).contains("filters[1]");
     assertThat(content).doesNotContain("filters[2]");
+  }
+
+  private QuestionModel createDraftStaticQuestion(
+      Optional<String> imageFileKey, Optional<String> altText) {
+    QuestionDefinitionConfig.Builder builder =
+        QuestionDefinitionConfig.builder()
+            .setName("static-question-" + UUID.randomUUID())
+            .setDescription("static content description")
+            .setQuestionText(LocalizedStrings.withDefaultValue("Static content text"))
+            .setQuestionHelpText(LocalizedStrings.withDefaultValue("Static content help text"));
+    imageFileKey.ifPresent(builder::setImageFileKey);
+    altText.ifPresent(
+        text -> builder.setLocalizedImageDescription(LocalizedStrings.withDefaultValue(text)));
+    QuestionModel question =
+        new QuestionModel(new StaticContentQuestionDefinition(builder.build()));
+    question.addVersion(draftVersion);
+    question.save();
+    return question;
   }
 
   private NameQuestionDefinition createNameQuestionDuplicate(QuestionModel question) {

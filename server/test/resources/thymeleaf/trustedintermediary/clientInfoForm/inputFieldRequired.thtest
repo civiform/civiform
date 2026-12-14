@@ -1,0 +1,29 @@
+%NAME inputField - required text input with a value and no errors
+%TEMPLATE_MODE HTML
+%CONTEXT
+field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("Ada", @com.google.common.collect.ImmutableList@of())
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: inputField('text', 'first-name-input', 'firstName', 'First name', true, ${field}, null, null, null)}"></div>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group">
+  <div class="display-flex flex-align-center">
+    <label id="first-name-input-label" for="first-name-input" class="usa-label margin-top-0"
+      >First name<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
+    >
+  </div>
+  <div class="display-flex flex-column">
+    <input
+      type="text"
+      value="Ada"
+      maxlength="10000"
+      aria-required="true"
+      id="first-name-input"
+      name="firstName"
+      class="usa-input"
+    />
+    <div id="first-name-input-errors" class="usa-error-message display-none">
+    </div>
+  </div>
+</div>

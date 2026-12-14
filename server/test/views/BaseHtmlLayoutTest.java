@@ -19,7 +19,7 @@ import services.BundledAssetsFinder;
 import services.DeploymentType;
 import services.settings.SettingsManifest;
 
-public class BaseHtmlLayoutTest extends ResetPostgres {
+public final class BaseHtmlLayoutTest extends ResetPostgres {
 
   private static final ImmutableMap<String, String> DEFAULT_CONFIG =
       ImmutableMap.of(
@@ -34,7 +34,6 @@ public class BaseHtmlLayoutTest extends ResetPostgres {
   public void setUp() {
     layout =
         new BaseHtmlLayout(
-            instanceOf(ViewUtils.class),
             new SettingsManifest(ConfigFactory.parseMap(DEFAULT_CONFIG)),
             instanceOf(DeploymentType.class),
             instanceOf(BundledAssetsFinder.class));
@@ -66,7 +65,6 @@ public class BaseHtmlLayoutTest extends ResetPostgres {
     config.put("measurement_id", "abcdef");
     layout =
         new BaseHtmlLayout(
-            instanceOf(ViewUtils.class),
             new SettingsManifest(ConfigFactory.parseMap(config)),
             instanceOf(DeploymentType.class),
             instanceOf(BundledAssetsFinder.class));

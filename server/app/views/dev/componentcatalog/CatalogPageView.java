@@ -2,11 +2,10 @@ package views.dev.componentcatalog;
 
 import com.google.inject.Inject;
 import play.i18n.Messages;
-import views.LayoutType;
 import views.admin.DevLayoutBaseView;
 import views.shared.LayoutDeps;
 
-public class CatalogPageView extends DevLayoutBaseView<CatalogPageViewModel> {
+public final class CatalogPageView extends DevLayoutBaseView<CatalogPageViewModel> {
 
   @Inject
   public CatalogPageView(LayoutDeps layoutDeps) {
@@ -16,11 +15,6 @@ public class CatalogPageView extends DevLayoutBaseView<CatalogPageViewModel> {
   @Override
   protected String pageTitle(CatalogPageViewModel model, Messages messages) {
     return model.getLabel();
-  }
-
-  @Override
-  protected LayoutType layoutType() {
-    return LayoutType.CONTENT_WITH_RIGHT_SIDEBAR;
   }
 
   @Override

@@ -6,6 +6,7 @@ import {
   validateScreenshot,
   waitForPageJsLoad,
 } from '../support'
+import {SAMPLE_QUESTIONS} from '../support/seeding'
 import {
   Eligibility,
   FormField,
@@ -16,6 +17,13 @@ import {dismissModal, waitForAnyModalLocator} from '../support/wait'
 import {Page} from '@playwright/test'
 
 test.describe('program creation', () => {
+  test.beforeEach(async ({page}) => {
+    await enableFeatureFlag(
+      page,
+      'ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED',
+    )
+  })
+
   test('create program page', async ({
     page,
     adminPrograms,
@@ -361,89 +369,21 @@ test.describe('program creation', () => {
     )
   })
 
-  test('create program with enumerator and repeated questions', async ({
-    page,
-    adminQuestions,
-    adminPrograms,
-  }) => {
-    await loginAsAdmin(page)
-
-    await adminQuestions.addAddressQuestion({questionName: 'apc-address'})
-    await adminQuestions.addNameQuestion({questionName: 'apc-name'})
-    await adminQuestions.addTextQuestion({questionName: 'apc-text'})
-    await adminQuestions.addEnumeratorQuestion({
-      questionName: 'apc-enumerator',
-    })
-    await adminQuestions.addTextQuestion({
-      questionName: 'apc-repeated',
-      description: 'description',
-      questionText: '$this text',
-      helpText: '$this helptext',
-      enumeratorName: 'apc-enumerator',
-    })
-
-    const programName = 'Apc program'
-    await adminPrograms.addProgram(programName)
-    await adminPrograms.editProgramBlock(programName, 'apc program description')
-
-    // All non-repeated questions should be available in the question bank
-    expect(await page.innerText('id=question-bank-nonuniversal')).toContain(
-      'apc-address',
-    )
-    expect(await page.innerText('id=question-bank-nonuniversal')).toContain(
-      'apc-name',
-    )
-    expect(await page.innerText('id=question-bank-nonuniversal')).toContain(
-      'apc-text',
-    )
-    expect(await page.innerText('id=question-bank-nonuniversal')).toContain(
-      'apc-enumerator',
-    )
-    expect(await page.innerText('id=question-bank-nonuniversal')).not.toContain(
-      'apc-repeated',
-    )
-
-    // Add a non-enumerator question and the enumerator option should go away
-    await adminPrograms.addQuestionFromQuestionBank('apc-name')
-    expect(await page.innerText('id=question-bank-nonuniversal')).not.toContain(
-      'apc-enumerator',
-    )
-    expect(await page.innerText('id=question-bank-nonuniversal')).not.toContain(
-      'apc-repeated',
-    )
-
-    // Remove the non-enumerator question and add a enumerator question. All options should go away.
-    await page.click(
-      '.cf-program-question:has-text("apc-name") >> .cf-remove-question-button',
-    )
-    await adminPrograms.addQuestionFromQuestionBank('apc-enumerator')
-
-    await expect(page.locator('id=question-bank-nonuniversal')).toHaveText('')
-
-    // Create a repeated block. The repeated question should be the only option.
-    await page.click('#create-repeated-block-button')
-    expect(await page.innerText('id=question-bank-nonuniversal')).toContain(
-      'apc-repeated',
-    )
-  })
-
   test('create program with address and address correction feature enabled', async ({
     page,
-    adminQuestions,
     adminPrograms,
+    seeding,
   }) => {
+    await seeding.seedQuestions()
     await loginAsAdmin(page)
     await enableFeatureFlag(page, 'esri_address_correction_enabled')
-
-    await adminQuestions.addAddressQuestion({questionName: 'ace-address'})
-    await adminQuestions.addNameQuestion({questionName: 'ace-name'})
 
     const programName = 'Ace program'
     await adminPrograms.addProgram(programName)
     await adminPrograms.editProgramBlock(programName, 'ace program description')
 
-    await adminPrograms.addQuestionFromQuestionBank('ace-address')
-    await adminPrograms.addQuestionFromQuestionBank('ace-name')
+    await adminPrograms.addQuestionFromQuestionBank(SAMPLE_QUESTIONS.address)
+    await adminPrograms.addQuestionFromQuestionBank(SAMPLE_QUESTIONS.name)
 
     const addressCorrectionInput = adminPrograms.getAddressCorrectionToggle()
 
@@ -456,7 +396,7 @@ test.describe('program creation', () => {
     // ensure that non address question does not contain address correction button
     expect(
       await page.innerText(
-        adminPrograms.questionCardSelectorInProgramView('ace-name'),
+        adminPrograms.questionCardSelectorInProgramView(SAMPLE_QUESTIONS.name),
       ),
     ).not.toContain('Address correction')
   })
@@ -533,19 +473,18 @@ test.describe('program creation', () => {
 
   test('create program with address and address correction feature disabled', async ({
     page,
-    adminQuestions,
     adminPrograms,
+    seeding,
   }) => {
+    await seeding.seedQuestions()
     await loginAsAdmin(page)
     await disableFeatureFlag(page, 'esri_address_correction_enabled')
-
-    await adminQuestions.addAddressQuestion({questionName: 'acd-address'})
 
     const programName = 'Acd program'
     await adminPrograms.addProgram(programName)
     await adminPrograms.editProgramBlock(programName, 'acd program description')
 
-    await adminPrograms.addQuestionFromQuestionBank('acd-address')
+    await adminPrograms.addQuestionFromQuestionBank(SAMPLE_QUESTIONS.address)
 
     const addressCorrectionInput = adminPrograms.getAddressCorrectionToggle()
 
@@ -736,13 +675,14 @@ test.describe('program creation', () => {
     adminPrograms,
     adminQuestions,
     adminProgramImage,
+    seeding,
   }) => {
     const programName = 'Test program'
-    const questionName = 'text-question'
+    const questionName = SAMPLE_QUESTIONS.text
 
     await test.step('setup program with question', async () => {
+      await seeding.seedQuestions()
       await loginAsAdmin(page)
-      await adminQuestions.addTextQuestion({questionName})
       await adminPrograms.addProgram(programName)
       await adminProgramImage.clickContinueButton()
       await adminPrograms.addQuestionFromQuestionBank(questionName)

@@ -11,7 +11,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * test/resources/thymeleaf/admin/apikeys/apiKeyFragments/}: it declares the fragment call, the
  * context it needs, and the markup the fragment is expected to produce.
  */
-public class ApiKeyFragmentsTest {
+public final class ApiKeyFragmentsTest {
 
   private static final String DIR = "admin/apikeys/apiKeyFragments/";
 

@@ -1,0 +1,25 @@
+%NAME emailField - optional, empty value renders an empty value attribute
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{admin/shared/LegacyFieldWithLabel/EmailField :: emailField('email-input', 'email', 'Email', '', false, '')}"></div>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group">
+  <label
+    for="email-input"
+    class="usa-label maxw-none"
+    >Email<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+  >
+  <div class="display-flex flex-column">
+    <input
+      type="email"
+      value=""
+      maxlength="10000"
+      id="email-input"
+      name="email"
+      class="usa-input maxw-full"
+    />
+    <div id="email-input-errors" class="usa-error-message display-none"></div>
+  </div>
+</div>

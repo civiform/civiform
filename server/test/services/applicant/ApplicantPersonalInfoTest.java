@@ -10,7 +10,7 @@ import play.i18n.Lang;
 import play.i18n.Messages;
 import services.applicant.ApplicantPersonalInfo.Representation;
 
-public class ApplicantPersonalInfoTest {
+public final class ApplicantPersonalInfoTest {
 
   private Messages messages;
 
