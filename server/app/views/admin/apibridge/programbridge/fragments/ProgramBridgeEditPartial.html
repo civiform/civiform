@@ -1,7 +1,23 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.apibridge.programbridge.fragments.ProgramBridgeEditPartialViewModel"*/-->
 <th:block th:fragment="content">
-  <form method="post" th:action="${model.getSaveUrl()}">
+  <form method="post" th:action="${model.getSaveUrl()}" class="spacing-4">
+    <section
+      class="spacing-3"
+      th:insert="~{admin/apibridge/programbridge/fragments/QuestionGroup::group('Input', ${model.getRequestSchema()})}"
+    ></section>
+
+    <section
+      class="spacing-3"
+      th:insert="~{admin/apibridge/programbridge/fragments/QuestionGroup::group('Output', ${model.getResponseSchema()})}"
+    ></section>
+
+    <ul class="usa-button-group">
+      <li class="usa-button-group__item">
+        <button type="submit" class="usa-button usa-button--big">Save</button>
+      </li>
+    </ul>
+
     <input
       type="hidden"
       th:value="${templateGlobals.csrfToken()}"
@@ -12,16 +28,6 @@
       th:value="${model.bridgeConfiguration().adminName()}"
       name="bridgeAdminName"
     />
-
-    <th:block
-      th:insert="~{admin/apibridge/programbridge/fragments/QuestionGroup::group('Input', ${model.getRequestSchema()})}"
-    ></th:block>
-
-    <th:block
-      th:insert="~{admin/apibridge/programbridge/fragments/QuestionGroup::group('Output', ${model.getResponseSchema()})}"
-    ></th:block>
-
-    <button type="submit" class="usa-button">Save</button>
   </form>
 
   <!--/* Bootstrap the edit form javascript */-->

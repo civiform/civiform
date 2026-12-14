@@ -48,6 +48,13 @@ public final class ApiKeyNewOnePageMapperTest {
   }
 
   @Test
+  public void map_setsCancelUrlToIndex() {
+    ApiKeyNewOnePageViewModel result = mapWithoutForm();
+
+    assertThat(result.getCancelUrl()).isEqualTo("/admin/apiKeys");
+  }
+
+  @Test
   public void map_noForm_leavesFieldsEmptyAndErrorFree() {
     ApiKeyNewOnePageViewModel result = mapWithoutForm();
 
