@@ -10,14 +10,15 @@ import services.question.types.QuestionType;
 /** Form for updating a file upload question. */
 public final class FileUploadQuestionForm extends QuestionForm {
   /**
-   * The maximum number of files as submitted. A caller has to handle both cases, so a value that
+   * The maximum number of files as submitted. A caller has to handle every case, so a value that
    * could not be read as a whole number is never mistaken for a real maximum.
    */
   public sealed interface MaxFilesInput {
-    /**
-     * A whole number, or no maximum. The question definition checks that the number is in range.
-     */
-    record Valid(OptionalInt value) implements MaxFilesInput {}
+    /** A whole number. The question definition checks that the number is in range. */
+    record Valid(int value) implements MaxFilesInput {}
+
+    /** The field was left empty, so there is no maximum. */
+    record NoValueSpecified() implements MaxFilesInput {}
 
     /** Text that is not a whole number, kept as typed so it can be shown back to the admin. */
     record Invalid(String text) implements MaxFilesInput {}
@@ -27,12 +28,15 @@ public final class FileUploadQuestionForm extends QuestionForm {
 
   public FileUploadQuestionForm() {
     super();
-    maxFiles = new MaxFilesInput.Valid(OptionalInt.empty());
+    maxFiles = new MaxFilesInput.NoValueSpecified();
   }
 
   public FileUploadQuestionForm(FileUploadQuestionDefinition qd) {
     super(qd);
-    maxFiles = new MaxFilesInput.Valid(qd.getMaxFiles());
+    maxFiles =
+        qd.getMaxFiles().isPresent()
+            ? new MaxFilesInput.Valid(qd.getMaxFiles().getAsInt())
+            : new MaxFilesInput.NoValueSpecified();
   }
 
   public MaxFilesInput getMaxFiles() {
@@ -42,15 +46,15 @@ public final class FileUploadQuestionForm extends QuestionForm {
   /** The maximum as it should appear in the form field: the number, or the text as typed. */
   public String getMaxFilesText() {
     return switch (maxFiles) {
-      case MaxFilesInput.Valid valid ->
-          valid.value().isPresent() ? String.valueOf(valid.value().getAsInt()) : "";
+      case MaxFilesInput.Valid valid -> String.valueOf(valid.value());
+      case MaxFilesInput.NoValueSpecified noValue -> "";
       case MaxFilesInput.Invalid invalid -> invalid.text();
     };
   }
 
   /**
    * We use a string parameter here so that if the field is empty (i.e. unset), we can correctly set
-   * to an empty OptionalInt. If we instead used an int here, we see an "Invalid value" error when
+   * to no maximum. If we instead used an int here, we see an "Invalid value" error when
    * binding the empty value in the form.
    *
    * <p>The HTML input is type "number", but a value can still be too large for an int, or not a
@@ -60,11 +64,11 @@ public final class FileUploadQuestionForm extends QuestionForm {
   public void setMaxFiles(String maxFiles) {
     String trimmedMaxFiles = maxFiles.trim();
     if (trimmedMaxFiles.isEmpty()) {
-      this.maxFiles = new MaxFilesInput.Valid(OptionalInt.empty());
+      this.maxFiles = new MaxFilesInput.NoValueSpecified();
       return;
     }
     try {
-      this.maxFiles = new MaxFilesInput.Valid(OptionalInt.of(Integer.parseInt(trimmedMaxFiles)));
+      this.maxFiles = new MaxFilesInput.Valid(Integer.parseInt(trimmedMaxFiles));
     } catch (NumberFormatException e) {
       this.maxFiles = new MaxFilesInput.Invalid(trimmedMaxFiles);
     }
@@ -98,7 +102,10 @@ public final class FileUploadQuestionForm extends QuestionForm {
             FileUploadQuestionDefinition.FileUploadValidationPredicates.builder();
 
     switch (maxFiles) {
-      case MaxFilesInput.Valid valid -> fileUploadPredicatesBuilder.setMaxFiles(valid.value());
+      case MaxFilesInput.Valid valid ->
+          fileUploadPredicatesBuilder.setMaxFiles(OptionalInt.of(valid.value()));
+      case MaxFilesInput.NoValueSpecified noValue ->
+          fileUploadPredicatesBuilder.setMaxFiles(OptionalInt.empty());
       case MaxFilesInput.Invalid invalid ->
           throw new IllegalStateException(
               "The maximum number of files is not a whole number: " + invalid.text());

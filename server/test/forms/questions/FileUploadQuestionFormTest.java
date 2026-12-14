@@ -75,13 +75,12 @@ public final class FileUploadQuestionFormTest {
     FileUploadQuestionForm form = new FileUploadQuestionForm();
     form.setMaxFiles("4");
 
-    assertThat(form.getMaxFiles())
-        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(OptionalInt.of(4)));
+    assertThat(form.getMaxFiles()).isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(4));
 
     form.setMaxFiles("");
 
     assertThat(form.getMaxFiles())
-        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(OptionalInt.empty()));
+        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.NoValueSpecified());
   }
 
   @Test
@@ -91,7 +90,7 @@ public final class FileUploadQuestionFormTest {
     form.setMaxFiles("");
 
     assertThat(form.getMaxFiles())
-        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(OptionalInt.empty()));
+        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.NoValueSpecified());
     assertThat(form.getMaxFilesText()).isEmpty();
     assertThat(form.getMaxFilesErrors()).isEmpty();
   }
@@ -102,8 +101,7 @@ public final class FileUploadQuestionFormTest {
 
     form.setMaxFiles(" 12 ");
 
-    assertThat(form.getMaxFiles())
-        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(OptionalInt.of(12)));
+    assertThat(form.getMaxFiles()).isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(12));
     assertThat(form.getMaxFilesText()).isEqualTo("12");
   }
 
@@ -113,8 +111,7 @@ public final class FileUploadQuestionFormTest {
 
     form.setMaxFiles("5000");
 
-    assertThat(form.getMaxFiles())
-        .isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(OptionalInt.of(5000)));
+    assertThat(form.getMaxFiles()).isEqualTo(new FileUploadQuestionForm.MaxFilesInput.Valid(5000));
     assertThat(form.getMaxFilesErrors()).isEmpty();
   }
 
