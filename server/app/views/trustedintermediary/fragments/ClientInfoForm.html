@@ -212,7 +212,7 @@
       ></div>
       <!--/* Date of birth memorable date; fieldErrors owns the message (below, like inputField). */-->
       <div class="usa-form-group" th:with="dob=${form.dateOfBirth}">
-        <p id="date-of-birth-label" class="usa-label margin-top-0">
+        <p id="date-of-birth-label" class="usa-label margin-y-0">
           <th:block th:text="#{label.dob}"></th:block
           ><span
             th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
