@@ -20,56 +20,27 @@ yesNoConfig = new views.admin.questions.YesNoConfig(true, \
 <th:block th:replace="~{admin/questions/fragments/YesNoFragment :: build(${yesNoConfig})}"></th:block>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div>
-  <label data-testId="yes-no-options-label" class="usa-label margin-top-0"
-    >Select answer options<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
-  >
+<div
+  class="cf-required-options" data-testid="yes-no-options-label"
+>
+  <div class="usa-form-group"><fieldset class="usa-fieldset"><legend class="usa-legend">Select answer options</legend><span id="error-message-displayedOptionIds" class="usa-error-message" role="alert" hidden="hidden"></span><div class="checkbox-group"><div class="usa-checkbox"><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="yes" name="displayedOptionIds[]" value="1" aria-label="Admin ID: yes. Option text: Yes." checked="checked" disabled="disabled"/><label class="usa-checkbox__label" for="yes">Admin ID: yes<span class="usa-checkbox__label-description">Option text: Yes</span></label></div><div class="usa-checkbox"><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="maybe" name="displayedOptionIds[]" value="3" aria-label="Admin ID: maybe. Option text: Maybe." checked="checked"/><label class="usa-checkbox__label" for="maybe">Admin ID: maybe<span class="usa-checkbox__label-description">Option text: Maybe</span></label></div></div></fieldset></div>
 </div>
-<div class="cf-multi-option-question-option">
-  <input name="optionIds[]" value="1" class="display-none" />
-  <input name="optionAdminNames[]" value="yes" class="display-none" />
-  <input name="options[]" value="Yes" class="display-none" />
-  <div class="usa-checkbox">
-    <input
-      id="yes"
-      type="checkbox"
-      name="displayedOptionIds[]"
-      value="1"
-      class="usa-checkbox__input usa-checkbox__input--tile"
-      checked="checked"
-      disabled="disabled"
-    />
-    <label
-      for="yes"
-      aria-label="Admin ID: yes. Option text: Yes."
-      class="usa-checkbox__label"
-    >
-      <span class="display-block"><strong>Admin ID: </strong>yes</span>
-      <span class="display-block"><strong>Option text: </strong>Yes</span>
-    </label>
-  </div>
-  <input type="hidden" name="displayedOptionIds[]" value="1" />
-</div>
-<div class="cf-multi-option-question-option">
-  <input name="optionIds[]" value="3" class="display-none" />
-  <input name="optionAdminNames[]" value="maybe" class="display-none" />
-  <input name="options[]" value="Maybe" class="display-none" />
-  <div class="usa-checkbox">
-    <input
-      id="maybe"
-      type="checkbox"
-      name="displayedOptionIds[]"
-      value="3"
-      class="usa-checkbox__input usa-checkbox__input--tile"
-      checked="checked"
-    />
-    <label
-      for="maybe"
-      aria-label="Admin ID: maybe. Option text: Maybe."
-      class="usa-checkbox__label"
-    >
-      <span class="display-block"><strong>Admin ID: </strong>maybe</span>
-      <span class="display-block"><strong>Option text: </strong>Maybe</span>
-    </label>
-  </div>
-</div>
+  <input type="hidden" name="optionIds[]" value="1" />
+  <input
+    type="hidden"
+    name="optionAdminNames[]"
+    value="yes"
+  />
+  <input type="hidden" name="options[]" value="Yes" />
+  <input
+    type="hidden"
+    name="displayedOptionIds[]"
+    value="1"
+  />
+  <input type="hidden" name="optionIds[]" value="3" />
+  <input
+    type="hidden"
+    name="optionAdminNames[]"
+    value="maybe"
+  />
+  <input type="hidden" name="options[]" value="Maybe" />

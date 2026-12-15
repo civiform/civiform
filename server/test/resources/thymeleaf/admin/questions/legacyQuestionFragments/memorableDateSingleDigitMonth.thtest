@@ -26,64 +26,61 @@ option.memorableDate.December=12 - December
 <fieldset th:replace="~{admin/questions/fragments/MemorableDate :: memorableDate('min-custom-date', false, 'minCustomMonth', '3', 'minCustomDay', '15', 'minCustomYear', '2026')}"></fieldset>
 # ----------------------------------------------------------------------
 %OUTPUT
-<fieldset id="min-custom-date-fieldset" class="usa-fieldset">
+<fieldset
+  id="min-custom-date-fieldset"
+  class="usa-fieldset"
+>
   <div class="usa-error-message" id="memorable_date_error"></div>
   <div class="usa-memorable-date">
-    <div class="usa-form-group usa-form-group--month usa-form-group--select">
-      <label class="usa-label" for="min-custom-date-month"
-        >Month<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
-      >
-      <select
-        class="usa-select"
-        id="min-custom-date-month"
-        name="minCustomMonth"
-        aria-describedby="mdHint"
-      >
-        <option value="">- Select -</option>
-        <option value="1">01 - January</option>
-        <option value="2">02 - February</option>
-        <option value="3" selected="selected">03 - March</option>
-        <option value="4">04 - April</option>
-        <option value="5">05 - May</option>
-        <option value="6">06 - June</option>
-        <option value="7">07 - July</option>
-        <option value="8">08 - August</option>
-        <option value="9">09 - September</option>
-        <option value="10">10 - October</option>
-        <option value="11">11 - November</option>
-        <option value="12">12 - December</option>
-      </select>
+    <div class="usa-form-group--month usa-form-group--select">
+      <div class="usa-form-group"><label class="usa-label" for="min-custom-date-month">Month</label><span id="error-message-minCustomMonth" class="usa-error-message" role="alert" hidden="hidden"></span><select class="usa-select" id="min-custom-date-month" name="minCustomMonth" aria-required="true">
+        <option
+          value=""
+        >- Select -</option>
+        <option
+          value="1"
+        >01 - January</option>
+        <option
+          value="2"
+        >02 - February</option>
+        <option
+          value="3"
+          selected="selected"
+        >03 - March</option>
+        <option
+          value="4"
+        >04 - April</option>
+        <option
+          value="5"
+        >05 - May</option>
+        <option
+          value="6"
+        >06 - June</option>
+        <option
+          value="7"
+        >07 - July</option>
+        <option
+          value="8"
+        >08 - August</option>
+        <option
+          value="9"
+        >09 - September</option>
+        <option
+          value="10"
+        >10 - October</option>
+        <option
+          value="11"
+        >11 - November</option>
+        <option
+          value="12"
+        >12 - December</option>
+      </select></div>
     </div>
-    <div class="usa-form-group usa-form-group--day">
-      <label class="usa-label" for="min-custom-date-day"
-        >Day<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
-      >
-      <input
-        class="usa-input"
-        id="min-custom-date-day"
-        name="minCustomDay"
-        aria-describedby="mdHint"
-        inputmode="numeric"
-        maxlength="2"
-        pattern="[0-9]*"
-        value="15"
-      />
+    <div class="usa-form-group--day">
+      <div class="usa-form-group"><label class="usa-label" for="min-custom-date-day">Day</label><span id="error-message-minCustomDay" class="usa-error-message" role="alert" hidden="hidden"></span><input type="text" class="usa-input" id="min-custom-date-day" name="minCustomDay" value="15" maxlength="2" pattern="[0-9]*" aria-required="true" inputmode="numeric"/></div>
     </div>
-    <div class="usa-form-group usa-form-group--year">
-      <label class="usa-label" for="min-custom-date-year"
-        >Year<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
-      >
-      <input
-        class="usa-input"
-        id="min-custom-date-year"
-        name="minCustomYear"
-        aria-describedby="mdHint"
-        minlength="4"
-        inputmode="numeric"
-        maxlength="4"
-        pattern="[0-9]*"
-        value="2026"
-      />
+    <div class="usa-form-group--year">
+      <div class="usa-form-group"><label class="usa-label" for="min-custom-date-year">Year</label><span id="error-message-minCustomYear" class="usa-error-message" role="alert" hidden="hidden"></span><input type="text" class="usa-input" id="min-custom-date-year" name="minCustomYear" value="2026" minlength="4" maxlength="4" pattern="[0-9]*" aria-required="true" inputmode="numeric"/></div>
     </div>
   </div>
 </fieldset>

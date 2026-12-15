@@ -1,43 +1,30 @@
 <!--/* Date validation type select shared by the question new/edit pages. */-->
-<div
-  th:fragment="dateTypeSelect(id, name, label, anyLabel, value)"
-  class="usa-form-group"
->
-  <label th:for="${id}" class="usa-label"
-    >[[${label}]]<span
-      th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-    ></span
-  ></label>
-  <div class="display-flex flex-column">
-    <select
-      maxlength="10000"
-      aria-required="true"
-      th:id="${id}"
-      th:name="${name}"
-      class="usa-select maxw-full"
-    >
-      <option value="" hidden th:selected="${#strings.isEmpty(value)}"></option>
-      <optgroup label="">
-        <option
-          class="cf-multi-option-question-option cf-multi-option-value"
-          value="ANY"
-          th:selected="${value == 'ANY'}"
-          th:text="${anyLabel}"
-        ></option>
-        <option
-          class="cf-multi-option-question-option cf-multi-option-value"
-          value="APPLICATION_DATE"
-          th:selected="${value == 'APPLICATION_DATE'}"
-          th:text="#{adminQuestionForm.date.applicationDate}"
-        ></option>
-        <option
-          class="cf-multi-option-question-option cf-multi-option-value"
-          value="CUSTOM"
-          th:selected="${value == 'CUSTOM'}"
-          th:text="#{adminQuestionForm.date.custom}"
-        ></option>
-      </optgroup>
-    </select>
-    <div th:id="|${id}-errors|" class="usa-error-message display-none"></div>
-  </div>
-</div>
+<th:block th:fragment="dateTypeSelect(id, name, label, anyLabel, value)"
+  ><cf:select
+    th:id="${id}"
+    th:name="${name}"
+    th:label="${label}"
+    required="true"
+  >
+    <option value="" hidden th:selected="${#strings.isEmpty(value)}"></option>
+    <optgroup label="">
+      <option
+        class="cf-multi-option-question-option cf-multi-option-value"
+        value="ANY"
+        th:selected="${value == 'ANY'}"
+        th:text="${anyLabel}"
+      ></option>
+      <option
+        class="cf-multi-option-question-option cf-multi-option-value"
+        value="APPLICATION_DATE"
+        th:selected="${value == 'APPLICATION_DATE'}"
+        th:text="#{adminQuestionForm.date.applicationDate}"
+      ></option>
+      <option
+        class="cf-multi-option-question-option cf-multi-option-value"
+        value="CUSTOM"
+        th:selected="${value == 'CUSTOM'}"
+        th:text="#{adminQuestionForm.date.custom}"
+      ></option>
+    </optgroup> </cf:select
+></th:block>

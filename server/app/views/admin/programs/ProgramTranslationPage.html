@@ -200,7 +200,7 @@
   Parameters:
     field    - a ProgramTranslationPageViewModel.TranslationField
     label    - the field's label text
-    textarea - true renders an 8-row textarea in place of the text input
+    textarea - true renders a textarea in place of the text input
 */-->
 <!--/*@thymesVar id="field" type="views.admin.programs.ProgramTranslationPageViewModel.TranslationField"*/-->
 <div
@@ -208,33 +208,25 @@
   class="grid-row grid-gap-3"
 >
   <div class="grid-col-12 tablet:grid-col-6">
-    <div class="usa-form-group spacing-05">
-      <label class="usa-label" th:for="${field.id}"
-        >[[${label}]]<span
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(${field.required})}"
-        ></span
-      ></label>
-      <textarea
-        th:if="${textarea}"
-        rows="8"
-        maxlength="10000"
-        class="usa-textarea maxw-full height-auto"
-        th:id="${field.id}"
-        th:name="${field.name}"
-        th:attr="aria-required=${field.required} ? 'true'"
-        th:text="${field.value}"
-      ></textarea>
-      <input
-        th:unless="${textarea}"
-        type="text"
-        maxlength="10000"
-        class="usa-input maxw-full"
-        th:id="${field.id}"
-        th:name="${field.name}"
-        th:attr="aria-required=${field.required} ? 'true'"
-        th:value="${field.value}"
-      />
-    </div>
+    <cf:textarea
+      data-th-attr="rows=8"
+      th:if="${textarea}"
+      th:id="${field.id}"
+      th:name="${field.name}"
+      th:label="${label}"
+      th:value="${field.value}"
+      maxlength="10000"
+      th:aria-required="${field.required}"
+    />
+    <cf:input
+      th:unless="${textarea}"
+      th:id="${field.id}"
+      th:name="${field.name}"
+      th:label="${label}"
+      th:value="${field.value}"
+      maxlength="10000"
+      th:aria-required="${field.required}"
+    />
   </div>
   <!--/* Stretches the English text box to the full height of the field
        column. */-->

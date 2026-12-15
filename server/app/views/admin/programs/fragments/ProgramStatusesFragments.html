@@ -136,19 +136,21 @@
         ></p>
       </div>
     </div>
-    <div class="usa-checkbox">
-      <input
-        type="checkbox"
-        th:id="|${modal.id}-default-status|"
-        name="defaultStatusCheckbox"
-        th:checked="${modal.defaultStatus}"
-        class="usa-checkbox__input cf-set-default-status-checkbox"
-      />
-      <label
-        th:for="|${modal.id}-default-status|"
-        class="usa-checkbox__label"
-        th:text="#{adminProgramStatuses.setDefault}"
-      ></label>
+    <div class="cf-single-checkbox">
+      <cf:checkbox
+        th:id="|${modal.id}-default|"
+        th:name="|${modal.id}-default|"
+        tiled="false"
+        th:label="#{adminProgramStatuses.setDefault}"
+      >
+        <item
+          th:id="|${modal.id}-default-status|"
+          value="on"
+          data-th-attr="name='defaultStatusCheckbox'"
+          th:selected="${modal.defaultStatus}"
+          th:label="#{adminProgramStatuses.setDefault}"
+        />
+      </cf:checkbox>
     </div>
     <div>
       <button
@@ -228,87 +230,30 @@
   </button>
 </div>
 
-<!--/*
-  "Status name" input. Unlike the shared LegacyFieldWithLabel
-  fragments this renders the field errors a rejected form carries, with the
-  a11y attributes and USWDS error styling.
-
-  Parameters:
-    id     - random field id, also the base of the errors div id.
-    value  - current value.
-    errors - formatted errors, already wrapped in the "Error: " outline.
-*/-->
-<div
-  th:fragment="statusTextField(id, value, errors)"
-  th:with="hasError=${!errors.isEmpty()}"
-  class="usa-form-group"
-  th:classappend="${hasError} ? 'usa-form-group--error'"
->
-  <label
-    th:for="${id}"
-    class="usa-label"
-    th:classappend="${hasError} ? 'usa-label--error'"
-    >[[#{adminProgramStatuses.name}]]<span
-      th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-    ></span
-  ></label>
-  <div class="display-flex flex-column">
-    <input
-      type="text"
-      th:value="${value}"
-      th:attr="aria-describedby=${hasError} ? |${id}-errors|, aria-invalid=${hasError} ? 'true'"
-      maxlength="10000"
-      aria-required="true"
-      th:id="${id}"
-      name="statusText"
-      class="usa-input maxw-full"
-      th:classappend="${hasError} ? 'usa-input--error'"
-    />
-    <div
-      th:id="|${id}-errors|"
-      class="usa-error-message"
-      th:classappend="${hasError} ? '' : 'display-none'"
-    >
-      <div th:each="error : ${errors}" th:text="${error}"></div>
-    </div>
-  </div>
-</div>
-
-<!--/*
-  "Email the applicant about the status change" textarea with 5 rows. Same
-  parameters as statusTextField.
-*/-->
-<div
-  th:fragment="emailBodyField(id, value, errors)"
-  th:with="hasError=${!errors.isEmpty()}"
-  class="usa-form-group"
-  th:classappend="${hasError} ? 'usa-form-group--error'"
->
-  <label
-    th:for="${id}"
-    class="usa-label"
-    th:classappend="${hasError} ? 'usa-label--error'"
-    >[[#{adminProgramStatuses.emailBody}]]<span
-      th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
-    ></span
-  ></label>
-  <div class="display-flex flex-column">
-    <textarea
-      rows="5"
-      th:attr="aria-describedby=${hasError} ? |${id}-errors|, aria-invalid=${hasError} ? 'true'"
-      maxlength="10000"
-      th:id="${id}"
-      name="emailBody"
-      class="usa-textarea maxw-full"
-      th:classappend="${hasError} ? 'usa-input--error'"
-      th:text="${value}"
-    ></textarea>
-    <div
-      th:id="|${id}-errors|"
-      class="usa-error-message"
-      th:classappend="${hasError} ? '' : 'display-none'"
-    >
-      <div th:each="error : ${errors}" th:text="${error}"></div>
-    </div>
-  </div>
-</div>
+<!--/* Multiple modals share the same Play field names. Use the unique
+field id for validation and set the submitted name on the generated control. */-->
+<th:block th:fragment="statusTextField(id, value, errors)">
+  <cf:input
+    th:id="${id}"
+    th:name="${id}"
+    data-th-attr="name='statusText'"
+    th:label="#{adminProgramStatuses.name}"
+    th:value="${value}"
+    maxlength="10000"
+    aria-required="true"
+    th:is-valid="${errors.isEmpty()}"
+    th:validation-message="${#strings.listJoin(errors, ' ')}"
+  />
+</th:block>
+<th:block th:fragment="emailBodyField(id, value, errors)">
+  <cf:textarea
+    th:id="${id}"
+    th:name="${id}"
+    data-th-attr="name='emailBody',rows=5"
+    th:label="#{adminProgramStatuses.emailBody}"
+    th:value="${value}"
+    maxlength="10000"
+    th:is-valid="${errors.isEmpty()}"
+    th:validation-message="${#strings.listJoin(errors, ' ')}"
+  />
+</th:block>

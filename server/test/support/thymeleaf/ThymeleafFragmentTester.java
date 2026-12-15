@@ -55,7 +55,7 @@ public final class ThymeleafFragmentTester {
    * Executes the given test file or folder.
    *
    * @param path path under {@code test/resources/thymeleaf/}, e.g. {@code
-   *     admin/questions/legacyFieldFragments/toggle.thtest}
+   *     admin/shared/sharedFragments/markdownIndicator.thtest}
    */
   public static void run(String path) {
     ConsoleTestReporter reporter = new ConsoleTestReporter();

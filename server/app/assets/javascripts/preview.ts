@@ -52,7 +52,7 @@ export default class PreviewController {
   private static readonly QUESTION_MULTI_OPTION_VALUE_CLASS =
     'cf-multi-option-value'
   private static readonly QUESTION_MAP_FILTER_DISPLAY_NAME_INPUT_SELECTOR =
-    '.cf-display-name-input'
+    '[data-filter-display-name]'
   private static readonly QUESTION_MAP_FILTER_FIELDSET_SELECTOR =
     '.cf-map-question-filter-fieldset'
   private static readonly QUESTION_MAP_FILTER_SELECTOR =

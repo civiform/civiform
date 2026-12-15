@@ -26,7 +26,7 @@ class AdminProgramStatusesView {
     const messagePart = assertNotNull(statusForm.dataset.messagepart)
     const checked = assertNotNull(
       statusForm.querySelector(
-        '.cf-set-default-status-checkbox',
+        'input[name="defaultStatusCheckbox"]',
       ) as HTMLInputElement,
     ).checked
     const confirmationMessage =

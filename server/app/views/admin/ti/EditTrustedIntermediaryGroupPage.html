@@ -25,20 +25,12 @@
       name="csrfToken"
     />
     <div class="grid-row grid-gap-1 flex-align-end">
-      <!--/* Built by hand instead of with cf:input, which does not escape the
-             value attribute. This value is user submitted text sent back
-             through the flash after a failed add. */-->
       <div class="grid-col-12 tablet:grid-col-6">
-        <label
-          class="usa-label margin-top-0 margin-bottom-1"
-          for="group-name-input"
-          th:text="#{adminTiGroupMembers.emailAddress}"
-        ></label>
-        <input
+        <cf:input
+          th:label="#{adminTiGroupMembers.emailAddress}"
           type="email"
           id="group-name-input"
           name="emailAddress"
-          class="usa-input maxw-full"
           maxlength="10000"
           th:value="${model.providedEmailAddress}"
         />

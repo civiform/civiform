@@ -7,62 +7,40 @@
   so their value still posts.
 */-->
 <th:block th:fragment="build(yesNoConfig)" xmlns:th="http://www.thymeleaf.org">
-  <div th:if="${yesNoConfig.showLabel()}">
-    <label data-testId="yes-no-options-label" class="usa-label margin-top-0"
-      >[[#{adminQuestionForm.yesNo.selectOptions}]]<span
-        th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-      ></span
-    ></label>
-  </div>
   <div
-    th:each="row : ${yesNoConfig.options()}"
-    class="cf-multi-option-question-option"
+    th:class="${yesNoConfig.showLabel()} ? 'cf-required-options' : 'cf-hidden-legend'"
+    th:attr="data-testid=${yesNoConfig.showLabel()} ? 'yes-no-options-label'"
   >
-    <input
-      name="optionIds[]"
-      th:value="${row.optionId()}"
-      class="display-none"
-    />
-    <input
-      name="optionAdminNames[]"
-      th:value="${row.adminName()}"
-      class="display-none"
-    />
-    <input
-      name="options[]"
-      th:value="${row.optionText()}"
-      class="display-none"
-    />
-    <div class="usa-checkbox">
-      <input
+    <cf:checkbox
+      id="yes-no-options"
+      name="displayedOptionIds[]"
+      th:label="#{adminQuestionForm.yesNo.selectOptions}"
+    >
+      <item
+        th:each="row : ${yesNoConfig.options()}"
         th:id="${row.adminName()}"
-        type="checkbox"
-        name="displayedOptionIds[]"
         th:value="${row.optionId()}"
-        class="usa-checkbox__input usa-checkbox__input--tile"
-        th:checked="${row.checked()}"
+        th:label="|#{adminQuestionForm.yesNo.adminId} ${row.adminName()}|"
+        th:description="|#{adminQuestionForm.yesNo.optionText} ${row.optionText()}|"
+        th:aria-label="${row.ariaLabel()}"
+        th:selected="${row.checked()}"
         th:disabled="${row.required()}"
       />
-      <label
-        th:for="${row.adminName()}"
-        th:aria-label="${row.ariaLabel()}"
-        class="usa-checkbox__label"
-      >
-        <span class="display-block"
-          ><strong th:text="|#{adminQuestionForm.yesNo.adminId} |"></strong
-          >[[${row.adminName()}]]</span
-        >
-        <span class="display-block"
-          ><strong th:text="|#{adminQuestionForm.yesNo.optionText} |"></strong
-          >[[${row.optionText()}]]</span
-        >
-      </label>
-    </div>
+    </cf:checkbox>
+  </div>
+  <th:block th:each="row : ${yesNoConfig.options()}">
+    <input type="hidden" name="optionIds[]" th:value="${row.optionId()}" />
+    <input
+      type="hidden"
+      name="optionAdminNames[]"
+      th:value="${row.adminName()}"
+    />
+    <input type="hidden" name="options[]" th:value="${row.optionText()}" />
     <input
       th:if="${row.required()}"
       type="hidden"
       name="displayedOptionIds[]"
       th:value="${row.optionId()}"
     />
-  </div>
+  </th:block>
 </th:block>

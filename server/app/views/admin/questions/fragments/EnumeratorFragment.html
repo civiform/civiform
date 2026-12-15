@@ -4,47 +4,33 @@
      enumerator-improvements flag is on, the fields use the "What is being listed?"
      and "list count" terminology and the entity type input has a description. */-->
 <th:block th:fragment="build(questionForm)" xmlns:th="http://www.thymeleaf.org">
-  <div class="usa-form-group">
-    <label for="enumerator-question-entity-type-input" class="usa-label"
-      ><th:block
-        th:if="${model.enumeratorImprovementsEnabled}"
-        th:text="#{input.repeatedSet.listedEntity}"
-      ></th:block
-      ><th:block
-        th:unless="${model.enumeratorImprovementsEnabled}"
-        th:text="#{adminQuestionForm.enumerator.entityType}"
-      ></th:block
-      ><span
-        th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-      ></span
-    ></label>
-    <p
-      th:if="${model.enumeratorImprovementsEnabled}"
-      id="enumerator-question-entity-type-input-description"
-      class="usa-hint"
-      th:text="#{description.repeatedSet.listedEntity}"
-    ></p>
-    <div class="display-flex flex-column">
-      <input
-        type="text"
-        th:value="${questionForm.getEntityType()}"
-        maxlength="10000"
-        aria-required="true"
-        th:attr="aria-describedby=${model.enumeratorImprovementsEnabled} ? 'enumerator-question-entity-type-input-description' : null"
-        id="enumerator-question-entity-type-input"
-        name="entityType"
-        class="usa-input maxw-full"
-      />
-      <div
-        id="enumerator-question-entity-type-input-errors"
-        class="usa-error-message display-none"
-      ></div>
-    </div>
-  </div>
-  <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'minEntities', ${model.enumeratorImprovementsEnabled} ? #{input.repeatedSet.minListCount} : #{input.repeatedSet.minEntities}, ${questionForm.getMinEntities().isPresent() ? questionForm.getMinEntities().getAsInt() : null}, '0', '')}"
-  ></div>
-  <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'maxEntities', ${model.enumeratorImprovementsEnabled} ? #{input.repeatedSet.maxListCount} : #{input.repeatedSet.maxEntities}, ${questionForm.getMaxEntities().isPresent() ? questionForm.getMaxEntities().getAsInt() : null}, '1', '')}"
-  ></div>
+  <cf:input
+    id="enumerator-question-entity-type-input"
+    name="entityType"
+    th:label="${model.enumeratorImprovementsEnabled} ? #{input.repeatedSet.listedEntity} : #{adminQuestionForm.enumerator.entityType}"
+    th:help-text="${model.enumeratorImprovementsEnabled} ? #{description.repeatedSet.listedEntity} : null"
+    th:value="${questionForm.getEntityType()}"
+    maxlength="10000"
+    aria-required="true"
+  />
+  <cf:input
+    th:id="${model.randomFieldId()}"
+    name="minEntities"
+    th:label="${model.enumeratorImprovementsEnabled} ? #{input.repeatedSet.minListCount} : #{input.repeatedSet.minEntities}"
+    th:value="${questionForm.getMinEntities().isPresent() ? questionForm.getMinEntities().getAsInt() : null}"
+    maxlength="10000"
+    type="number"
+    data-th-attr="inputmode=decimal,step=any"
+    min="0"
+  />
+  <cf:input
+    th:id="${model.randomFieldId()}"
+    name="maxEntities"
+    th:label="${model.enumeratorImprovementsEnabled} ? #{input.repeatedSet.maxListCount} : #{input.repeatedSet.maxEntities}"
+    th:value="${questionForm.getMaxEntities().isPresent() ? questionForm.getMaxEntities().getAsInt() : null}"
+    maxlength="10000"
+    type="number"
+    data-th-attr="inputmode=decimal,step=any"
+    min="1"
+  />
 </th:block>

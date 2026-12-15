@@ -38,19 +38,17 @@
 <th:block th:fragment="callToAction">
   <div class="grid-row grid-gap-2 flex-align-end">
     <div class="grid-col-12 tablet:grid-col-fill">
-      <label
-        for="question-bank-filter"
-        class="usa-label margin-top-0"
-        th:text="#{adminQuestionsList.search}"
-      ></label>
-      <div class="display-flex flex-column tablet:flex-row margin-top-1">
-        <input
-          id="question-bank-filter"
-          type="text"
-          name="questionFilter"
-          th:value="${model.filterValue}"
-          class="usa-input maxw-full margin-top-0"
-        />
+      <div
+        class="display-flex flex-column tablet:flex-row tablet:flex-align-end"
+      >
+        <div class="flex-fill">
+          <cf:input
+            id="question-bank-filter"
+            name="questionFilter"
+            th:label="#{adminQuestionsList.search}"
+            th:value="${model.filterValue}"
+          />
+        </div>
         <!--/* Filtering is live on input; the button re-runs it through an
              input event so it behaves like a search for those who expect one. */-->
         <button
@@ -62,15 +60,10 @@
       </div>
     </div>
     <div class="grid-col-12 tablet:grid-col-3 desktop:grid-col-2">
-      <label
-        for="question-bank-sort"
-        class="usa-label tablet:margin-top-0"
-        th:text="#{adminQuestionsList.sortBy}"
-      ></label>
-      <select
+      <cf:select
         id="question-bank-sort"
-        name=""
-        class="usa-select maxw-full margin-top-1"
+        name="questionSort"
+        th:label="#{adminQuestionsList.sortBy}"
       >
         <option value="" hidden>-Select-</option>
         <optgroup th:label="#{adminQuestionsList.sortBy}">
@@ -82,7 +75,7 @@
             th:text="${sortOption.label}"
           ></option>
         </optgroup>
-      </select>
+      </cf:select>
     </div>
   </div>
 </th:block>

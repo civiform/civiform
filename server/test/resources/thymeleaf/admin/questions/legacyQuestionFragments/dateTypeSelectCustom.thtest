@@ -8,37 +8,20 @@ adminQuestionForm.date.custom=Custom date
 <div th:replace="~{admin/questions/fragments/DateTypeSelect :: dateTypeSelect('max-date-type', 'maxDateType', 'End date', 'Any future date', 'CUSTOM')}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="usa-form-group">
-  <label
-    for="max-date-type"
-    class="usa-label"
-    >End date<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
-  >
-  <div class="display-flex flex-column">
-    <select
-      maxlength="10000"
-      aria-required="true"
-      id="max-date-type"
-      name="maxDateType"
-      class="usa-select maxw-full"
-    >
-      <option value="" hidden></option>
-      <optgroup label="">
-        <option
-          class="cf-multi-option-question-option cf-multi-option-value"
-          value="ANY"
-        >Any future date</option>
-        <option
-          class="cf-multi-option-question-option cf-multi-option-value"
-          value="APPLICATION_DATE"
-        >Current date of application</option>
-        <option
-          class="cf-multi-option-question-option cf-multi-option-value"
-          value="CUSTOM"
-          selected="selected"
-        >Custom date</option>
-      </optgroup>
-    </select>
-    <div id="max-date-type-errors" class="usa-error-message display-none"></div>
-  </div>
-</div>
+<div class="usa-form-group"><label class="usa-label" for="max-date-type">End date</label><span id="error-message-maxDateType" class="usa-error-message" role="alert" hidden="hidden"></span><select class="usa-select" id="max-date-type" name="maxDateType" required="required">
+    <option value="" hidden></option>
+    <optgroup label="">
+      <option
+        class="cf-multi-option-question-option cf-multi-option-value"
+        value="ANY"
+      >Any future date</option>
+      <option
+        class="cf-multi-option-question-option cf-multi-option-value"
+        value="APPLICATION_DATE"
+      >Current date of application</option>
+      <option
+        class="cf-multi-option-question-option cf-multi-option-value"
+        value="CUSTOM"
+        selected="selected"
+      >Custom date</option>
+    </optgroup> </select></div>

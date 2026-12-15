@@ -11,20 +11,12 @@
       name="csrfToken"
     />
     <div class="grid-row grid-gap-1 flex-align-end">
-      <!--/* Built by hand instead of with cf:input, which does not escape the
-             value attribute. These values are user submitted text sent back
-             through the flash after a failed create. */-->
       <div class="grid-col-12 tablet:grid-col-4">
-        <label
-          class="usa-label margin-top-0 margin-bottom-1"
-          for="group-name-input"
-          th:text="#{adminTiGroups.create.name}"
-        ></label>
-        <input
+        <cf:input
+          th:label="#{adminTiGroups.create.name}"
           type="text"
           id="group-name-input"
           name="name"
-          class="usa-input maxw-full"
           maxlength="10000"
           th:value="${model.providedName}"
         />
@@ -32,16 +24,11 @@
       <div
         class="grid-col-12 tablet:grid-col-fill margin-top-2 tablet:margin-top-0"
       >
-        <label
-          class="usa-label margin-top-0 margin-bottom-1"
-          for="group-description-input"
-          th:text="#{adminTiGroups.create.description}"
-        ></label>
-        <input
+        <cf:input
+          th:label="#{adminTiGroups.create.description}"
           type="text"
           id="group-description-input"
           name="description"
-          class="usa-input maxw-full"
           maxlength="10000"
           th:value="${model.providedDescription}"
         />

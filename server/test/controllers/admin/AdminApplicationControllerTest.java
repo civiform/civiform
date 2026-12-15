@@ -305,8 +305,10 @@ public final class AdminApplicationControllerTest extends ResetPostgres {
             /* showDownloadModal= */ Optional.empty(),
             /* message= */ Optional.empty());
     assertThat(result.status()).isEqualTo(OK);
-    // check if the bulk status update form is present using its form id
-    assertThat(contentAsString(result)).contains("bulk-status-update");
+    assertThat(contentAsString(result))
+        .contains("bulk-status-update", "id=\"selectAll\"", "name=\"applicationsIds[]\"")
+        .contains("id=\"current-application-selection-" + application.id + "\"")
+        .containsPattern("name=\"ignoreFilters\"[^>]*value=\"\"[^>]*checked");
   }
 
   @Test

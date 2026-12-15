@@ -22,67 +22,77 @@
           th:text="#{adminApplicationsList.filter.dateRange}"
         ></legend>
         <div class="grid-row grid-gap-2">
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField(${model.randomFieldId()}, 'fromDate', #{adminApplicationsList.filter.from}, ${model.fromDate}, 'grid-col-12 tablet:grid-col-auto margin-top-0')}"
-          ></div>
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField(${model.randomFieldId()}, 'untilDate', #{adminApplicationsList.filter.until}, ${model.untilDate}, 'grid-col-12 tablet:grid-col-auto margin-top-0')}"
-          ></div>
+          <div class="grid-col-12 tablet:grid-col-auto margin-top-0">
+            <cf:input
+              th:id="${model.randomFieldId()}"
+              name="fromDate"
+              th:label="#{adminApplicationsList.filter.from}"
+              th:value="${model.fromDate}"
+              maxlength="10000"
+              type="date"
+            />
+          </div>
+          <div class="grid-col-12 tablet:grid-col-auto margin-top-0">
+            <cf:input
+              th:id="${model.randomFieldId()}"
+              name="untilDate"
+              th:label="#{adminApplicationsList.filter.until}"
+              th:value="${model.untilDate}"
+              maxlength="10000"
+              type="date"
+            />
+          </div>
         </div>
       </fieldset>
-      <div
-        th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${model.randomFieldId()}, 'search', #{adminApplicationsList.filter.search}, ${model.search}, false, false, '10000', 'maxw-tablet')}"
-      ></div>
+      <div class="maxw-tablet">
+        <cf:input
+          th:id="${model.randomFieldId()}"
+          name="search"
+          th:label="#{adminApplicationsList.filter.search}"
+          th:value="${model.search}"
+          maxlength="10000"
+        />
+      </div>
       <!--/*
         Status filter. The hidden placeholder option and the "Any application
         status" option share the empty value, so both carry the selected
         attribute when no status is selected.
       */-->
-      <div
+      <cf:select
         th:if="${model.hasApplicationStatuses()}"
-        th:with="selectId=${model.randomFieldId()}"
-        class="usa-form-group"
+        th:id="${model.randomFieldId()}"
+        name="applicationStatus"
+        th:label="#{adminApplicationsList.filter.status}"
       >
-        <label
-          th:for="${selectId}"
-          class="usa-label"
-          th:text="#{adminApplicationsList.filter.status}"
-        ></label>
-        <select th:id="${selectId}" name="applicationStatus" class="usa-select">
+        <option
+          value=""
+          hidden
+          th:selected="${model.selectedApplicationStatus == ''}"
+        ></option>
+        <optgroup th:label="#{adminApplicationsList.filter.status.general}">
           <option
+            class="cf-multi-option-question-option cf-multi-option-value"
             value=""
-            hidden
             th:selected="${model.selectedApplicationStatus == ''}"
+            th:text="#{adminApplicationsList.filter.status.any}"
           ></option>
-          <optgroup th:label="#{adminApplicationsList.filter.status.general}">
-            <option
-              class="cf-multi-option-question-option cf-multi-option-value"
-              value=""
-              th:selected="${model.selectedApplicationStatus == ''}"
-              th:text="#{adminApplicationsList.filter.status.any}"
-            ></option>
-            <option
-              class="cf-multi-option-question-option cf-multi-option-value"
-              th:value="${model.noStatusFilterOptionValue}"
-              th:selected="${model.selectedApplicationStatus == model.noStatusFilterOptionValue}"
-              th:text="#{adminApplicationsList.filter.status.none}"
-            ></option>
-          </optgroup>
-          <optgroup th:label="#{adminApplicationsList.filter.status.specific}">
-            <option
-              th:each="status : ${model.applicationStatusOptions}"
-              class="cf-multi-option-question-option cf-multi-option-value"
-              th:value="${status}"
-              th:selected="${model.selectedApplicationStatus == status}"
-              th:text="${status}"
-            ></option>
-          </optgroup>
-        </select>
-        <div
-          th:id="|${selectId}-errors|"
-          class="usa-error-message display-none"
-        ></div>
-      </div>
+          <option
+            class="cf-multi-option-question-option cf-multi-option-value"
+            th:value="${model.noStatusFilterOptionValue}"
+            th:selected="${model.selectedApplicationStatus == model.noStatusFilterOptionValue}"
+            th:text="#{adminApplicationsList.filter.status.none}"
+          ></option>
+        </optgroup>
+        <optgroup th:label="#{adminApplicationsList.filter.status.specific}">
+          <option
+            th:each="status : ${model.applicationStatusOptions}"
+            class="cf-multi-option-question-option cf-multi-option-value"
+            th:value="${status}"
+            th:selected="${model.selectedApplicationStatus == status}"
+            th:text="${status}"
+          ></option>
+        </optgroup>
+      </cf:select>
       <!--/* usa-button-group stacks the buttons full width on mobile. */-->
       <ul class="usa-button-group">
         <!--/* Filter has to be first among submit buttons so Enter in the
@@ -137,16 +147,11 @@
       >
         <!--/* Bulk status bar: the new status, whether to notify the
                applicants, and the submit button. */-->
-        <div class="display-flex flex-wrap flex-align-center">
-          <label
-            for="bulk-status-selector"
-            class="usa-sr-only"
-            th:text="#{adminApplicationsList.bulkStatus.label}"
-          ></label>
-          <select
-            name="statusText"
+        <div class="display-flex flex-wrap flex-align-end grid-gap-2">
+          <cf:select
             id="bulk-status-selector"
-            class="usa-select width-auto margin-top-0 margin-right-2"
+            name="statusText"
+            th:label="#{adminApplicationsList.bulkStatus.label}"
           >
             <option th:text="${model.bulkStatusPlaceholder}"></option>
             <option
@@ -154,18 +159,20 @@
               th:value="${status}"
               th:text="${status}"
             ></option>
-          </select>
-          <div class="display-flex flex-align-center margin-right-2">
-            <input
-              type="checkbox"
+          </cf:select>
+          <div class="cf-single-checkbox margin-x-2">
+            <cf:checkbox
+              id="bulk-notification"
               name="shouldSendEmail"
-              id="bulk-status-notification"
-              class="margin-right-1"
-            />
-            <label
-              for="bulk-status-notification"
-              th:text="#{adminApplicationsList.bulkStatus.sendNotification}"
-            ></label>
+              tiled="false"
+              th:label="#{adminApplicationsList.bulkStatus.label}"
+            >
+              <item
+                id="bulk-status-notification"
+                th:label="#{adminApplicationsList.bulkStatus.sendNotification}"
+                value="on"
+              />
+            </cf:checkbox>
           </div>
           <button
             type="submit"
@@ -230,12 +237,20 @@
     <thead>
       <tr>
         <th th:if="${model.hasApplicationStatuses()}" scope="col">
-          <input
-            name="selectall"
-            type="checkbox"
-            id="selectAll"
-            th:aria-label="#{adminApplicationsList.table.selectAll}"
-          />
+          <div class="cf-selection-checkbox">
+            <cf:checkbox
+              id="select-all"
+              name="selectall"
+              tiled="false"
+              th:label="#{adminApplicationsList.table.selectAll}"
+            >
+              <item
+                id="selectAll"
+                value="on"
+                th:label="#{adminApplicationsList.table.selectAll}"
+              />
+            </cf:checkbox>
+          </div>
         </th>
         <th scope="col" th:text="#{adminApplicationsList.table.name}"></th>
         <th
@@ -264,13 +279,24 @@
         class="cf-admin-application-row"
       >
         <td th:if="${model.hasApplicationStatuses()}">
-          <input
-            type="checkbox"
-            name="applicationsIds[]"
-            th:id="|current-application-selection-${row.id}|"
-            th:value="${row.id}"
-            th:aria-label="#{adminApplicationsList.table.select(${row.applicantNameWithApplicationId})}"
-          />
+          <div
+            class="cf-selection-checkbox"
+            th:with="selectionLabel=#{adminApplicationsList.table.select(${row.applicantNameWithApplicationId})}"
+          >
+            <cf:checkbox
+              th:id="|application-${row.id}|"
+              th:name="|application-${row.id}|"
+              tiled="false"
+              th:label="${selectionLabel}"
+            >
+              <item
+                th:id="|current-application-selection-${row.id}|"
+                data-th-attr="name='applicationsIds[]'"
+                th:value="${row.id}"
+                th:label="${selectionLabel}"
+              />
+            </cf:checkbox>
+          </div>
         </td>
         <td>
           <a
@@ -315,41 +341,26 @@
       th:text="#{adminApplicationsList.download.heading}"
     ></h2>
     <form method="GET" class="spacing-3">
-      <fieldset class="usa-fieldset">
-        <legend
-          class="usa-sr-only"
-          th:text="#{adminApplicationsList.download.choose}"
-        ></legend>
-        <div class="usa-radio" th:with="radioId=${model.randomFieldId()}">
-          <input
-            type="radio"
-            value=""
-            th:id="${radioId}"
-            name="ignoreFilters"
-            class="usa-radio__input"
-            checked
-          />
-          <label
-            th:for="${radioId}"
-            class="usa-radio__label margin-top-0"
-            th:text="#{adminApplicationsList.download.currentResults}"
-          ></label>
-        </div>
-        <div class="usa-radio" th:with="radioId=${model.randomFieldId()}">
-          <input
-            type="radio"
-            value="1"
-            th:id="${radioId}"
-            name="ignoreFilters"
-            class="usa-radio__input"
-          />
-          <label
-            th:for="${radioId}"
-            class="usa-radio__label"
-            th:text="#{adminApplicationsList.download.all}"
-          ></label>
-        </div>
-      </fieldset>
+      <!--/* The controller applies the current filters only for an empty value. */-->
+      <cf:radio
+        id="download-filters"
+        name="ignoreFilters"
+        th:label="#{adminApplicationsList.download.choose}"
+        tiled="false"
+      >
+        <item
+          th:id="${model.randomFieldId()}"
+          value="current"
+          data-th-value="''"
+          selected="true"
+          th:label="#{adminApplicationsList.download.currentResults}"
+        />
+        <item
+          th:id="${model.randomFieldId()}"
+          value="1"
+          th:label="#{adminApplicationsList.download.all}"
+        />
+      </cf:radio>
       <input name="fromDate" hidden th:value="${model.fromDate}" />
       <input name="untilDate" hidden th:value="${model.untilDate}" />
       <input name="search" hidden th:value="${model.search}" />

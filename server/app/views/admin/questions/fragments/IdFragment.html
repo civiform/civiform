@@ -2,10 +2,24 @@
 <!--/* Type-specific question config for ID questions: min/max length
      fields. */-->
 <th:block th:fragment="build(questionForm)" xmlns:th="http://www.thymeleaf.org">
-  <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'minLength', #{adminQuestionForm.text.minLength}, ${questionForm.getMinLength().isPresent() ? questionForm.getMinLength().getAsInt() : null}, '0', 'margin-top-0')}"
-  ></div>
-  <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'maxLength', #{adminQuestionForm.text.maxLength}, ${questionForm.getMaxLength().isPresent() ? questionForm.getMaxLength().getAsInt() : null}, '1', '')}"
-  ></div>
+  <cf:input
+    th:id="${model.randomFieldId()}"
+    name="minLength"
+    th:label="#{adminQuestionForm.text.minLength}"
+    th:value="${questionForm.getMinLength().isPresent() ? questionForm.getMinLength().getAsInt() : null}"
+    maxlength="10000"
+    type="number"
+    data-th-attr="inputmode=decimal,step=any"
+    min="0"
+  />
+  <cf:input
+    th:id="${model.randomFieldId()}"
+    name="maxLength"
+    th:label="#{adminQuestionForm.text.maxLength}"
+    th:value="${questionForm.getMaxLength().isPresent() ? questionForm.getMaxLength().getAsInt() : null}"
+    maxlength="10000"
+    type="number"
+    data-th-attr="inputmode=decimal,step=any"
+    min="1"
+  />
 </th:block>

@@ -15,16 +15,13 @@
 
 <th:block th:fragment="content">
   <div class="padding-y-4 spacing-4">
-    <div class="usa-form-group maxw-mobile-lg">
-      <label class="usa-label" for="bridgeAdminName">API Bridge</label>
-
-      <select
+    <div class="maxw-mobile-lg">
+      <cf:select
         id="bridgeAdminName"
         name="bridgeAdminName"
-        class="usa-select"
-        th:hx-post="${model.getBridgeConfigurationUrl()}"
-        hx-target="#output"
-        required="required"
+        label="API Bridge"
+        data-th-attr="hx-post=${model.getBridgeConfigurationUrl()},hx-target='#output'"
+        required="true"
       >
         <option value="">--- Select ---</option>
         <option
@@ -32,7 +29,7 @@
           th:value="${config.adminName()}"
           th:text="${config.description()}"
         ></option>
-      </select>
+      </cf:select>
     </div>
 
     <!--/* htmx swaps the field mapping form or an alert in here. */-->

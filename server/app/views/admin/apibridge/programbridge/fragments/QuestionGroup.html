@@ -27,21 +27,18 @@
         th:name="${nameArray} + '.externalName'"
       />
 
+      <!--/* Set Play's indexed property names on the generated selects.
+           cf:select uses the field ids to generate unique validation ids. */-->
       <div class="grid-row grid-gap-2">
         <div class="grid-col-12 tablet:grid-col-6">
-          <label
-            class="usa-label margin-top-0"
-            th:for="${questionDropDownId}"
-            th:aria-label="${heading + ' field question for ' + schemafield.title()}"
-            >Question</label
-          >
-
-          <select
-            class="usa-select"
+          <cf:select
+            label="Question"
             th:id="${questionDropDownId}"
-            th:name="${nameArray} + '.questionName'"
+            th:name="${questionDropDownId}"
+            data-th-attr="name=${nameArray} + '.questionName'"
+            th:aria-label="${heading + ' field question for ' + schemafield.title()}"
             th:data-scalar-target-id="${scalarDropDownId}"
-            required="required"
+            required="true"
           >
             <option value="">-- Select One --</option>
             <option
@@ -50,24 +47,20 @@
               th:value="${question.getQuestionNameKey()}"
               th:selected="${question.getQuestionNameKey().equals(schemafield.questionName())}"
             ></option>
-          </select>
+          </cf:select>
         </div>
 
         <div
           class="grid-col-12 tablet:grid-col-6 margin-top-2 tablet:margin-top-0"
           th:with="allScalars=${model.getScalarInfo(schemafield.questionName())}"
         >
-          <label
-            class="usa-label margin-top-0"
-            th:for="${scalarDropDownId}"
-            th:aria-label="${heading + ' field scalar for ' + schemafield.title()}"
-            >Scalar</label
-          >
-          <select
-            class="usa-select"
+          <cf:select
+            label="Scalar"
             th:id="${scalarDropDownId}"
-            th:name="${nameArray} + '.questionScalar'"
-            required="required"
+            th:name="${scalarDropDownId}"
+            data-th-attr="name=${nameArray} + '.questionScalar'"
+            th:aria-label="${heading + ' field scalar for ' + schemafield.title()}"
+            required="true"
           >
             <option value="" th:if="${allScalars.size() > 1}">
               -- Select One --
@@ -78,7 +71,7 @@
               th:value="${scalar.name()}"
               th:selected="${scalar.name().equals(schemafield.questionScalar())}"
             ></option>
-          </select>
+          </cf:select>
         </div>
       </div>
     </div>

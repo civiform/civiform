@@ -271,7 +271,7 @@ test.describe('view program statuses', () => {
             await adminPrograms.setStatusOptionAndAwaitModal(emailStatusName)
 
           const notifyCheckbox = modal.getByRole('checkbox', {name: 'Notify'})
-          await notifyCheckbox.uncheck()
+          await modal.locator('label[for$="-send-email"]').uncheck()
           await expect(notifyCheckbox).not.toBeChecked()
 
           await adminPrograms.confirmStatusUpdateModal(modal)

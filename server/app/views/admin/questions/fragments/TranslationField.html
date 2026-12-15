@@ -1,57 +1,47 @@
 <!--/*
   A single translatable field, paired with the default (English) text so admins
   can see what they are translating.
-
-  The field is built by hand instead of with cf:input, which does not escape
-  the value attribute. The value is admin-entered translation text. The two
-  columns stack below tablet, English text second.
 */-->
 <!--/*@thymesVar id="field" type="views.admin.questions.QuestionTranslationPageViewModel.TranslationField"*/-->
 <div th:fragment="translationField(field)" class="grid-row grid-gap-3">
   <div class="grid-col-12 tablet:grid-col-6">
-    <div class="usa-form-group spacing-05">
-      <label
-        class="usa-label"
-        th:for="${field.id}"
-        th:text="${field.label}"
-      ></label>
-      <th:block th:if="${field.textarea}">
-        <textarea
-          class="usa-textarea maxw-full"
-          maxlength="10000"
-          th:id="${field.id}"
-          th:name="${field.name}"
-          th:text="${field.value}"
-        ></textarea>
-        <div
-          th:if="${field.markdown}"
-          class="usa-hint display-flex flex-align-center"
-        >
-          <svg
-            th:replace="~{admin/shared/LegacySvgFragments :: iconMarkdownUswds('usa-icon usa-icon--size-3 margin-right-05')}"
-          ></svg>
-          <span
-            >[[#{adminQuestionTranslations.markdown.beforeLink}]]
-            <a
-              href="https://docs.civiform.us/user-manual/civiform-admin-guide/using-markdown"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="usa-link usa-link--external"
-              th:text="#{adminQuestionTranslations.markdown.linkText}"
-            ></a
-          ></span>
-        </div>
-      </th:block>
-      <input
-        th:unless="${field.textarea}"
-        type="text"
-        class="usa-input maxw-full"
-        maxlength="10000"
+    <th:block th:if="${field.textarea}">
+      <cf:textarea
         th:id="${field.id}"
-        th:name="${field.name}"
+        th:name="${field.id}"
+        data-th-attr="name=${field.name}"
+        th:label="${field.label}"
         th:value="${field.value}"
+        maxlength="10000"
       />
-    </div>
+      <div
+        th:if="${field.markdown}"
+        class="usa-hint display-flex flex-align-center"
+      >
+        <svg
+          th:replace="~{admin/shared/LegacySvgFragments :: iconMarkdownUswds('usa-icon usa-icon--size-3 margin-right-05')}"
+        ></svg>
+        <span
+          >[[#{adminQuestionTranslations.markdown.beforeLink}]]
+          <a
+            href="https://docs.civiform.us/user-manual/civiform-admin-guide/using-markdown"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="usa-link usa-link--external"
+            th:text="#{adminQuestionTranslations.markdown.linkText}"
+          ></a
+        ></span>
+      </div>
+    </th:block>
+    <cf:input
+      th:unless="${field.textarea}"
+      th:id="${field.id}"
+      th:name="${field.id}"
+      data-th-attr="name=${field.name}"
+      th:label="${field.label}"
+      th:value="${field.value}"
+      maxlength="10000"
+    />
   </div>
   <!--/* Stretches the English text box to the full height of the field
          column, from the label down to the markdown hint. */-->

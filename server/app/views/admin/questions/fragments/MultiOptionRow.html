@@ -12,8 +12,8 @@
   newOptionScores[] / optionScores[]; scoreValue is the pre-formatted display
   value or null. Icons live in LegacySvgFragments.html.
 
-  admin_validation.ts finds each error div through its input's parent, so
-  every input shares a parent with its error div.
+  Use the field id for the validation message and apply Play's shared array
+  name to the input so each row has its own accessible error message.
 */-->
 <div
   th:fragment="multiOptionRow(isForNewOption, optionId, adminName, optionText, optionIdFieldId, adminNameFieldId, optionTextFieldId, showScores, scoreValue, scoreFieldId)"
@@ -27,82 +27,44 @@
     th:value="${optionId}"
   />
   <div class="flex-fill spacing-3">
-    <div class="cf-multi-option-admin-input usa-form-group">
-      <label th:for="${adminNameFieldId}" class="usa-label"
-        >[[#{adminQuestionForm.option.adminId}]]<span
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-        ></span
-      ></label>
-      <div class="display-flex flex-column">
-        <input
-          type="text"
-          th:value="${adminName}"
-          maxlength="10000"
-          aria-required="true"
-          th:id="${adminNameFieldId}"
-          th:name="${isForNewOption} ? 'newOptionAdminNames[]' : 'optionAdminNames[]'"
-          th:readonly="${!isForNewOption}"
-          class="usa-input maxw-full"
-          th:classappend="${!isForNewOption} ? 'bg-base-lightest'"
-        />
-        <div
-          th:id="|${adminNameFieldId}-errors|"
-          class="cf-multi-option-admin-input-error usa-error-message display-none"
-          th:text="#{toast.errorMessageOutline(#{adminValidation.multiOptionAdminError})}"
-        ></div>
-      </div>
+    <div class="cf-multi-option-admin-input">
+      <cf:input
+        th:id="${adminNameFieldId}"
+        th:name="${adminNameFieldId}"
+        data-th-attr="name=${isForNewOption} ? 'newOptionAdminNames[]' : 'optionAdminNames[]'"
+        th:label="#{adminQuestionForm.option.adminId}"
+        th:value="${adminName}"
+        maxlength="10000"
+        aria-required="true"
+        th:readonly="${!isForNewOption}"
+        th:validation-message="#{toast.errorMessageOutline(#{adminValidation.multiOptionAdminError})}"
+      />
     </div>
-    <div class="cf-multi-option-input usa-form-group">
-      <label th:for="${optionTextFieldId}" class="usa-label"
-        >[[#{adminQuestionForm.option.text}]]<span
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-        ></span
-      ></label>
-      <div class="display-flex flex-column">
-        <input
-          type="text"
-          th:value="${optionText}"
-          maxlength="10000"
-          aria-required="true"
-          th:id="${optionTextFieldId}"
-          th:name="${isForNewOption} ? 'newOptions[]' : 'options[]'"
-          class="usa-input maxw-full"
-        />
-        <div
-          th:id="|${optionTextFieldId}-errors|"
-          class="cf-multi-option-input-error usa-error-message display-none"
-          th:text="#{toast.errorMessageOutline(#{adminValidation.multiOptionEmpty})}"
-        ></div>
-      </div>
+    <div class="cf-multi-option-input">
+      <cf:input
+        th:id="${optionTextFieldId}"
+        th:name="${optionTextFieldId}"
+        data-th-attr="name=${isForNewOption} ? 'newOptions[]' : 'options[]'"
+        th:label="#{adminQuestionForm.option.text}"
+        th:value="${optionText}"
+        maxlength="10000"
+        aria-required="true"
+        th:validation-message="#{toast.errorMessageOutline(#{adminValidation.multiOptionEmpty})}"
+      />
       <span
-        th:replace="~{admin/shared/LegacyFieldWithLabel/MarkdownIndicator :: markdownIndicator(|#{adminQuestionForm.option.markdown} |)}"
+        th:replace="~{admin/shared/MarkdownIndicator :: markdownIndicator(|#{adminQuestionForm.option.markdown} |)}"
       ></span>
     </div>
-    <div
-      th:if="${showScores}"
-      class="cf-multi-option-score-input usa-form-group"
-    >
-      <label
-        th:for="${scoreFieldId}"
-        class="usa-label"
-        th:text="#{adminQuestionForm.option.score}"
-      ></label>
-      <div class="display-flex flex-column">
-        <input
-          type="number"
-          inputmode="decimal"
-          step="any"
-          th:value="${scoreValue}"
-          maxlength="10000"
-          th:id="${scoreFieldId}"
-          th:name="${isForNewOption} ? 'newOptionScores[]' : 'optionScores[]'"
-          class="usa-input maxw-full"
-        />
-        <div
-          th:id="|${scoreFieldId}-errors|"
-          class="usa-error-message display-none"
-        ></div>
-      </div>
+    <div th:if="${showScores}" class="cf-multi-option-score-input">
+      <cf:input
+        type="number"
+        th:id="${scoreFieldId}"
+        th:name="${scoreFieldId}"
+        data-th-attr="name=${isForNewOption} ? 'newOptionScores[]' : 'optionScores[]',step=any,inputmode=decimal"
+        th:label="#{adminQuestionForm.option.score}"
+        th:value="${scoreValue}"
+        maxlength="10000"
+      />
     </div>
   </div>
   <div

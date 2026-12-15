@@ -3,110 +3,64 @@
 >
   <div
     th:with="hasKeyError=${setting.key != null && setting.key != '' && !possibleKeys.contains(setting.key)}"
-    th:class="${hasKeyError ? 'cf-question-field-with-error padding-left-105' : ''}"
-    data-key-field
   >
-    <label
-      class="usa-label text-base-dark"
-      th:for="${fieldName + '.key'}"
-      th:inline="text"
-    >
-      <div class="font-body-sm">
-        [[#{${labelKey}}]]
-        <span
-          th:title="#{map.requiredTooltip}"
-          class="usa-hint usa-hint--required"
-          >*</span
-        >
-      </div>
-      <div class="font-body-2xs" th:text="#{${helpTextKey}}"></div>
-    </label>
-    <span
-      th:if="${hasKeyError}"
-      class="usa-error-message"
-      role="alert"
-      data-key-error
-      th:text="#{map.keyNotFoundError}"
-    ></span>
-    <select
-      class="usa-select"
+    <cf:select
+      th:id="|${fieldName}-key|"
       th:name="${fieldName + '.key'}"
-      th:id="${fieldName + '.key'}"
+      th:label="#{${labelKey}}"
+      th:help-text="#{${helpTextKey}}"
+      aria-required="true"
       data-key-select
-    >
-      <option value th:text="#{map.selectOptionPlaceholderText}"></option>
+      th:is-valid="${!hasKeyError}"
+      th:validation-message="${hasKeyError} ? #{map.keyNotFoundError} : null"
+      ><option value th:text="#{map.selectOptionPlaceholderText}"></option>
       <option
         th:each="key: ${possibleKeys}"
         th:value="${key}"
         th:text="${key}"
         th:selected="${key == setting.key}"
       ></option>
-    </select>
+    </cf:select>
   </div>
 </th:block>
 
+<!--/* Play expects filters[index].property. Apply that name to the
+generated control while keeping each validation id unique. */-->
 <th:block
   th:fragment="filterInput(index, possibleKeys, hxDeleteMapFilterEndpoint, selectedKey, displayNameValue)"
 >
   <div
     class="display-flex flex-justify filter-input"
-    th:classappend="${hasKeyError ? 'cf-question-field-with-error padding-left-105' : ''}"
     th:data-testid="filter-input"
     th:with="keyId=|filter-${index}-key|, displayNameId=|filter-${index}-displayName|, hasKeyError=${selectedKey != null && selectedKey != '' && !possibleKeys.contains(selectedKey)}"
-    data-key-field
   >
     <div class="width-full">
-      <label
-        class="usa-label text-base-dark margin-top-105"
-        th:for="${keyId}"
-        th:inline="text"
-      >
-        [[#{map.keyLabel}]]
-        <span
-          th:title="#{map.requiredTooltip}"
-          class="usa-hint usa-hint--required"
-          >*</span
-        >
-      </label>
-      <span
-        th:if="${hasKeyError}"
-        class="usa-error-message"
-        role="alert"
-        data-key-error
-        th:text="#{map.keyNotFoundError}"
-      ></span>
-      <select
-        data-testid="key-select"
-        class="usa-select"
-        th:name="'filters[' + ${index} + '].key'"
+      <cf:select
         th:id="${keyId}"
+        th:name="${keyId}"
+        th:label="#{map.keyLabel}"
+        data-testid="key-select"
+        data-th-attr="name=|filters[${index}].key|"
+        aria-required="true"
         data-key-select
-      >
-        <option value th:text="#{map.selectOptionPlaceholderText}"></option>
+        th:is-valid="${!hasKeyError}"
+        th:validation-message="${hasKeyError} ? #{map.keyNotFoundError} : null"
+        ><option value th:text="#{map.selectOptionPlaceholderText}"></option>
         <option
           th:each="key : ${possibleKeys}"
           th:value="${key}"
           th:text="${key}"
           th:selected="${selectedKey != null && key == selectedKey}"
         ></option>
-      </select>
-      <label
-        class="usa-label text-base-dark margin-top-105"
-        th:for="${displayNameId}"
-        th:inline="text"
-      >
-        [[#{map.displayNameLabel}]]
-        <span
-          th:title="#{map.requiredTooltip}"
-          class="usa-hint usa-hint--required"
-          >*</span
-        >
-      </label>
-      <input
+      </cf:select>
+      <cf:input
         data-testid="display-name-input"
-        class="usa-input cf-display-name-input"
-        th:name="'filters[' + ${index} + '].displayName'"
+        data-filter-display-name
         th:id="${displayNameId}"
+        th:name="${displayNameId}"
+        data-th-attr="name=|filters[${index}].displayName|"
+        th:label="#{map.displayNameLabel}"
+        aria-required="true"
         th:value="${displayNameValue}"
       />
     </div>
@@ -138,100 +92,56 @@
     </legend>
     <div
       th:class="|map-tag-setting-container ${selectedKey != '' ? '' : 'display-none'}|"
-      th:classappend="${hasKeyError ? 'cf-question-field-with-error padding-left-105' : ''}"
       th:with="hasKeyError=${selectedKey != null && selectedKey != '' && !possibleKeys.contains(selectedKey)}"
-      data-key-field
     >
       <div
         class="display-flex flex-justify tag-input"
         th:data-testid="tag-input"
       >
         <div class="width-full">
-          <label
-            class="usa-label text-base-dark margin-top-105"
-            for="tag-key"
-            th:inline="text"
-          >
-            [[#{map.keyLabel}]]
-            <span
-              th:title="#{map.requiredTooltip}"
-              class="usa-hint usa-hint--required"
-              >*</span
-            >
-          </label>
-          <span
-            th:if="${hasKeyError}"
-            class="usa-error-message"
-            role="alert"
-            data-key-error
-            th:text="#{map.keyNotFoundError}"
-          ></span>
-          <select
-            data-testid="tag-key-select"
-            class="usa-select cf-tag-key-select"
-            name="locationTag.key"
+          <cf:select
             id="tag-key"
+            name="locationTag.key"
+            th:label="#{map.keyLabel}"
+            data-testid="tag-key-select"
+            aria-required="true"
             data-key-select
-          >
-            <option value th:text="#{map.selectOptionPlaceholderText}"></option>
+            th:is-valid="${!hasKeyError}"
+            th:validation-message="${hasKeyError} ? #{map.keyNotFoundError} : null"
+            ><option
+              value
+              th:text="#{map.selectOptionPlaceholderText}"
+            ></option>
             <option
               th:each="key : ${possibleKeys}"
               th:value="${key}"
               th:text="${key}"
               th:selected="${selectedKey != '' && key == selectedKey}"
             ></option>
-          </select>
-          <label
-            class="usa-label text-base-dark margin-top-105"
-            for="tag-value"
-            th:inline="text"
-          >
-            [[#{map.valueLabel}]]
-            <span
-              th:title="#{map.requiredTooltip}"
-              class="usa-hint usa-hint--required"
-              >*</span
-            >
-          </label>
-          <input
+          </cf:select>
+          <cf:input
             data-testid="tag-value-input"
-            class="usa-input cf-tag-value-input"
-            name="locationTag.value"
-            th:value="${value}"
             id="tag-value"
+            name="locationTag.value"
+            th:label="#{map.valueLabel}"
+            aria-required="true"
+            th:value="${value}"
           />
-          <label
-            class="usa-label text-base-dark margin-top-105"
-            for="tag-displayName"
-            th:inline="text"
-          >
-            [[#{map.displayNameLabel}]]
-            <span
-              th:title="#{map.requiredTooltip}"
-              class="usa-hint usa-hint--required"
-              >*</span
-            >
-          </label>
-          <input
+          <cf:input
             data-testid="tag-display-name-input"
-            class="usa-input cf-tag-display-name-input"
-            name="locationTag.displayName"
-            th:value="${displayName}"
             id="tag-displayName"
+            name="locationTag.displayName"
+            th:label="#{map.displayNameLabel}"
+            aria-required="true"
+            th:value="${displayName}"
           />
-          <label
-            class="usa-label text-base-dark margin-top-105"
-            for="tag-alertText"
-            th:text="#{map.settingTextLabel}"
-          >
-          </label>
-          <textarea
+          <cf:textarea
             data-testid="tag-text-input"
-            class="usa-textarea cf-tag-textarea"
-            name="locationTag.alertText"
-            th:text="${alertText}"
             id="tag-alertText"
-          ></textarea>
+            name="locationTag.alertText"
+            th:label="#{map.settingTextLabel}"
+            th:value="${alertText}"
+          />
         </div>
         <button
           type="button"

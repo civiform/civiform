@@ -37,17 +37,15 @@
   <div>
     <!--/* The new status, and the status this UI was generated for so the
            server can detect a concurrent change. */-->
-    <input hidden type="text" name="newStatus" th:value="${modal.statusText}" />
+    <input type="hidden" name="newStatus" th:value="${modal.statusText}" />
     <input
-      hidden
-      type="text"
+      type="hidden"
       name="currentStatus"
       th:value="${modal.previousStatusData}"
     />
     <th:block th:switch="${modal.emailMode.name()}">
       <th:block th:case="'NO_EMAIL_CONTENT'">
         <div>
-          <input type="checkbox" name="sendEmail" hidden />
           <p class="margin-0">
             <span
               class="text-bold cf-application-id"
@@ -61,7 +59,6 @@
       </th:block>
       <th:block th:case="'NO_APPLICANT_EMAIL'">
         <div>
-          <input type="checkbox" name="sendEmail" hidden />
           <p class="margin-0">
             <span
               class="text-bold"
@@ -74,29 +71,22 @@
         </div>
       </th:block>
       <th:block th:case="'NOTIFY'">
-        <!--/* Checked by default when visible. A native checkbox rather than
-               usa-checkbox, whose input is moved off screen. */-->
-        <label class="display-flex flex-align-start">
-          <input
-            type="checkbox"
-            name="sendEmail"
-            class="margin-right-1 margin-top-05"
-            checked
-          />
-          <span
-            ><span
-              th:text="|#{adminApplication.statusChange.notify.beforeName} |"
-            ></span
-            ><span
-              class="text-bold cf-application-id"
-              th:text="${applicantNameWithApplicationId}"
-            ></span
-            ><span
-              th:text="| #{adminApplication.statusChange.notify.beforeEmail} |"
-            ></span
-            ><span class="text-bold" th:text="${modal.emailAddresses}"></span
-          ></span>
-        </label>
+        <div class="cf-single-checkbox">
+          <cf:checkbox
+            th:id="|${modal.id}-notification|"
+            th:name="|${modal.id}-notification|"
+            th:label="#{adminApplication.statusChange.notify.beforeName}"
+            tiled="false"
+          >
+            <item
+              th:id="|${modal.id}-send-email|"
+              data-th-attr="name='sendEmail'"
+              value="on"
+              selected="true"
+              th:label="|#{adminApplication.statusChange.notify.beforeName} ${applicantNameWithApplicationId} #{adminApplication.statusChange.notify.beforeEmail} ${modal.emailAddresses}|"
+            />
+          </cf:checkbox>
+        </div>
       </th:block>
     </th:block>
   </div>

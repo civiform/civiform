@@ -13,6 +13,7 @@ export class MultiOptionQuestion {
   private readonly templateId: string
   private readonly addButtonId: string
   private readonly wiredOptions = new WeakSet<Element>()
+  private nextOptionId = 0
 
   constructor(
     containerId = 'multi-option-container',
@@ -72,6 +73,16 @@ export class MultiOptionQuestion {
       HTMLDivElement | undefined
     if (newField == null) return
 
+    // A cloned row needs its own label and validation message associations.
+    const rowId = this.nextOptionId++
+    newField.querySelectorAll('input').forEach((input) => {
+      const group = input.closest('.usa-form-group')
+      const label = group?.querySelector('label')
+      const error = group?.querySelector('.usa-error-message')
+      input.id = `${input.id}-${rowId}`
+      if (label) label.htmlFor = input.id
+      if (error) error.id = 'error-message-' + input.id
+    })
     document.getElementById(this.containerId)?.appendChild(newField)
   }
 

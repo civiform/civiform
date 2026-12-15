@@ -6,9 +6,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
 /**
  * Renders the question-specific field fragments under {@code admin/questions/fragments/} (one file
  * per fragment, e.g. {@code MultiOptionRow.html}) with thymeleaf-testing and compares the result
- * against the expected markup. The generic field fragments these build on live under {@code
- * admin/shared/LegacyFieldWithLabel/} and are covered by {@code
- * views.admin.shared.LegacyFieldFragmentsTest}.
+ * against the expected markup.
  *
  * <p>Each case is a {@code .thtest} file under {@code
  * test/resources/thymeleaf/admin/questions/legacyQuestionFragments/}: it declares the fragment

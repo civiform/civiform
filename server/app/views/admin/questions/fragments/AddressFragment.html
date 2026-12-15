@@ -4,16 +4,22 @@
   disallowPoBox, so "Yes" (allow) posts false and "No" posts true.
 */-->
 <th:block th:fragment="build(questionForm)" xmlns:th="http://www.thymeleaf.org">
-  <fieldset class="usa-fieldset">
-    <legend
-      class="usa-legend margin-top-0"
-      th:text="#{adminQuestionForm.address.allowPoBox}"
-    ></legend>
-    <div
-      th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'disallowPoBox', #{option.yes}, 'false', ${!questionForm.getDisallowPoBox()})}"
-    ></div>
-    <div
-      th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'disallowPoBox', #{option.no}, 'true', ${questionForm.getDisallowPoBox()})}"
-    ></div>
-  </fieldset>
+  <cf:radio
+    id="disallowPoBox"
+    name="disallowPoBox"
+    th:label="#{adminQuestionForm.address.allowPoBox}"
+  >
+    <item
+      th:id="${model.randomFieldId()}"
+      th:label="#{option.yes}"
+      value="false"
+      th:selected="${!questionForm.getDisallowPoBox()}"
+    />
+    <item
+      th:id="${model.randomFieldId()}"
+      th:label="#{option.no}"
+      value="true"
+      th:selected="${questionForm.getDisallowPoBox()}"
+    />
+  </cf:radio>
 </th:block>

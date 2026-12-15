@@ -428,7 +428,38 @@ fieldset .usa-error-message {
   display: none;
 }
 
-// Add asterisk for required fields
+// These controls already have a visible heading or a single option label.
+.cf-single-checkbox .usa-legend,
+.cf-selection-checkbox .usa-legend {
+  display: none;
+}
+
+.cf-hidden-legend .usa-legend,
+.cf-setting-input :is(.usa-label, .usa-legend) {
+  @include sr-only;
+}
+
+// Keep the USWDS checkbox clickable without repeating the applicant's
+// name in the selection column. The label still names the control.
+.cf-selection-checkbox {
+  .usa-form-group,
+  .usa-checkbox__label {
+    margin-top: 0;
+  }
+  .usa-checkbox__label {
+    width: 2rem;
+    text-indent: -9999px;
+    white-space: nowrap;
+  }
+}
+
+// Server-validated admin fields use aria-required. Some labels already
+// contain a required marker, and status forms live outside the page wrapper.
+:is(.cf-admin-page-wrapper, .cf-status-change-form)
+  .usa-label:not(:has(.usa-hint--required)):has(
+    ~ [aria-required='true']:enabled
+  )::after,
+.cf-admin-page-wrapper .cf-required-options .usa-legend::after,
 .usa-label:has(~ input.usa-input[required]:enabled)::after,
 .usa-label:has(~ textarea.usa-textarea[required]:enabled)::after,
 .usa-label:has(~ select.usa-select[required]:enabled)::after,

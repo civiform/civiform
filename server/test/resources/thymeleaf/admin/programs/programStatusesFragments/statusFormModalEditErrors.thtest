@@ -35,11 +35,11 @@ modal = @views.admin.programs.ProgramStatusesPageViewModel$StatusFormModal@build
 %OUTPUT
 <div
   id="uuid-edit"
-  aria-labelledby="uuid-edit-title"
   tabindex="0"
   role="dialog"
   aria-modal="true"
   class="cf-modal cf-modal--centered display-none maxw-tablet maxh-viewport overflow-y-auto bg-white radius-md shadow-3 padding-y-6 padding-x-4 tablet:padding-x-10 cf-modal-display-on-load"
+  aria-labelledby="uuid-edit-title"
 >
   <h2
     id="uuid-edit-title"
@@ -48,74 +48,47 @@ modal = @views.admin.programs.ProgramStatusesPageViewModel$StatusFormModal@build
   <form
     method="POST"
     action="/admin/programs/7/statuses"
-    class="cf-status-change-form spacing-3"
-    data-dontshow="true"
-    data-messagepart="from Approved to "
+    class="cf-status-change-form spacing-3" data-dontshow="true" data-messagepart="from Approved to "
   >
-    <div class="usa-alert usa-alert--error usa-alert--slim">
+    <div
+      class="usa-alert usa-alert--error usa-alert--slim"
+    >
       <div class="usa-alert__body">
-        <p class="usa-alert__text">Something global</p>
+        <p
+          class="usa-alert__text"
+        >Something global</p>
       </div>
     </div>
-    <div class="usa-form-group usa-form-group--error">
-      <label for="abcdefgh" class="usa-label usa-label--error"
-        >Status name<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
-      >
-      <div class="display-flex flex-column">
-        <input
-          type="text"
-          value="Rejected"
-          aria-describedby="abcdefgh-errors"
-          aria-invalid="true"
-          maxlength="10000"
-          aria-required="true"
-          id="abcdefgh"
-          name="statusText"
-          class="usa-input maxw-full usa-input--error"
-        />
-        <div id="abcdefgh-errors" class="usa-error-message">
-          <div>Error: A status with name Rejected already exists</div>
-        </div>
-      </div>
-    </div>
-    <div class="usa-form-group">
-      <label for="ijklmnop" class="usa-label"
-        >Email the applicant about the status change<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
-      >
-      <div class="display-flex flex-column">
-        <textarea
-          rows="5"
-          maxlength="10000"
-          id="ijklmnop"
-          name="emailBody"
-          class="usa-textarea maxw-full"
-        >You are approved</textarea>
-        <div id="ijklmnop-errors" class="usa-error-message display-none">
-        </div>
-      </div>
-    </div>
-    <div class="usa-alert usa-alert--warning usa-alert--slim">
+  <div class="usa-form-group usa-form-group--error"><label class="usa-label" for="abcdefgh">Status name</label><span id="error-message-abcdefgh" class="usa-error-message" role="alert">Error: A status with name Rejected already exists</span><input type="text" class="usa-input" id="abcdefgh" name="statusText" value="Rejected" aria-describedby="error-message-abcdefgh" aria-invalid="true" maxlength="10000" aria-required="true"/></div>
+  <div class="usa-form-group"><label class="usa-label" for="ijklmnop">Email the applicant about the status change</label><span id="error-message-ijklmnop" class="usa-error-message" role="alert" hidden="hidden"></span><textarea class="usa-textarea" id="ijklmnop" name="emailBody" maxlength="10000" rows="5">You are approved</textarea></div>
+    <div
+      class="usa-alert usa-alert--warning usa-alert--slim"
+    >
       <div class="usa-alert__body">
-        <p class="usa-alert__text">Please be aware that clearing the email body will also clear any associated translations</p>
+        <p
+          class="usa-alert__text"
+        >Please be aware that clearing the email body will also clear any associated translations</p>
       </div>
     </div>
-    <div class="usa-checkbox">
-      <input
-        type="checkbox"
-        id="uuid-edit-default-status"
-        name="defaultStatusCheckbox"
-        checked="checked"
-        class="usa-checkbox__input cf-set-default-status-checkbox"
-      />
-      <label for="uuid-edit-default-status" class="usa-checkbox__label"
-        >Set as default status</label
-      >
+    <div class="cf-single-checkbox">
+      <div class="usa-form-group"><fieldset class="usa-fieldset"><legend class="usa-legend">Set as default status</legend><span id="error-message-uuid-edit-default" class="usa-error-message" role="alert" hidden="hidden"></span><div class="checkbox-group"><div class="usa-checkbox"><input type="checkbox" class="usa-checkbox__input" id="uuid-edit-default-status" name="defaultStatusCheckbox" value="on" checked="checked"/><label class="usa-checkbox__label" for="uuid-edit-default-status">Set as default status</label></div></div></fieldset></div>
     </div>
     <div>
-      <button type="submit" class="usa-button">Confirm</button>
+      <button
+        type="submit"
+        class="usa-button"
+      >Confirm</button>
     </div>
-    <input type="hidden" value="token" name="csrfToken" />
-    <input type="hidden" name="configuredStatusText" value="Approved" />
+    <input
+      type="hidden"
+      value="token"
+      name="csrfToken"
+    />
+    <input
+      type="hidden"
+      name="configuredStatusText"
+      value="Approved"
+    />
   </form>
   <button
     type="button"

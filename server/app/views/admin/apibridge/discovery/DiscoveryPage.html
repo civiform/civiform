@@ -11,29 +11,22 @@
       hx-indicator="#searchButton"
       th:hx-post="${model.hxDiscoveryPopulateUrl()}"
     >
-      <div class="usa-form-group">
-        <label class="usa-label" for="hostUrl"
-          >URL<span
-            th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-          ></span
-        ></label>
-
-        <div class="display-flex">
-          <input
-            class="usa-input margin-top-0 margin-right-1"
+      <div class="display-flex flex-align-end">
+        <div class="flex-fill margin-right-1">
+          <cf:input
             id="hostUrl"
             name="hostUrl"
+            label="URL"
             aria-required="true"
           />
-
-          <button
-            id="searchButton"
-            class="usa-button usa-button--outline margin-0"
-            type="submit"
-          >
-            Search
-          </button>
         </div>
+        <button
+          id="searchButton"
+          class="usa-button usa-button--outline margin-0"
+          type="submit"
+        >
+          Search
+        </button>
       </div>
     </form>
 

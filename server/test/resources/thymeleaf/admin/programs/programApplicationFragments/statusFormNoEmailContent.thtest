@@ -1,4 +1,4 @@
-%NAME statusUpdateForm - status without email content: hidden sendEmail checkbox and explanation, "Unset" previous status
+%NAME statusUpdateForm - status without email content: explanation without a notify checkbox, "Unset" previous status
 %TEMPLATE_MODE HTML
 %MESSAGES
 adminApplication.statusChange.label=Status Change:
@@ -35,10 +35,9 @@ modal = @views.admin.programs.ProgramApplicationPageViewModel$StatusModal@builde
     </p>
   </div>
   <div>
-    <input hidden type="text" name="newStatus" value="Approved" />
-    <input hidden type="text" name="currentStatus" value="" />
+    <input type="hidden" name="newStatus" value="Approved" />
+    <input type="hidden" name="currentStatus" value="" />
     <div>
-      <input type="checkbox" name="sendEmail" hidden />
       <p class="margin-0">
         <span class="text-bold cf-application-id">Doe, Jane (42)</span><span> will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.</span>
       </p>

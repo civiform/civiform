@@ -19,23 +19,23 @@ export class AdminSettings {
   }
 
   async enableSetting(settingName: string) {
-    await this.page.getByTestId(`enable-${settingName}`).click()
+    await this.page
+      .locator(`[data-testid="enable-${settingName}"] + label`)
+      .click()
   }
 
   async disableSetting(settingName: string) {
-    await this.page.getByTestId(`disable-${settingName}`).click()
+    await this.page
+      .locator(`[data-testid="disable-${settingName}"] + label`)
+      .click()
   }
 
   async expectEnabled(settingName: string) {
-    await expect(
-      this.page.getByTestId(`enable-${settingName}`).getByRole('radio'),
-    ).toBeChecked()
+    await expect(this.page.getByTestId(`enable-${settingName}`)).toBeChecked()
   }
 
   async expectDisabled(settingName: string) {
-    await expect(
-      this.page.getByTestId(`disable-${settingName}`).getByRole('radio'),
-    ).toBeChecked()
+    await expect(this.page.getByTestId(`disable-${settingName}`)).toBeChecked()
   }
 
   async setStringSetting(settingName: string, value: string) {

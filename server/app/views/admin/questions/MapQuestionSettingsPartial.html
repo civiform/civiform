@@ -1,12 +1,7 @@
 <!-- TODO(#11161): Update styling to match design specifications -->
 <div id="geoJsonOutput">
-  <label
-    for="maxLocationSelections"
-    class="usa-label text-base-dark margin-top-0"
-    th:text="#{map.maxLocationSelectionsLabel}"
-  ></label>
-  <input
-    class="usa-input"
+  <cf:input
+    th:label="#{map.maxLocationSelectionsLabel}"
     name="maxLocationSelections"
     id="maxLocationSelections"
     type="number"

@@ -32,12 +32,11 @@ class AdminImportView {
    * interactions between the top-level radio and each question's individual question.
    */
   addDuplicateHandlingListeners() {
-    const toplevelRadio = document
-      .getElementsByName('toplevelDuplicateQuestionHandling')
-      .item(0) as HTMLFieldSetElement
+    const toplevelRadio = document.getElementById('toplevel-duplicate-handling')
+    if (!toplevelRadio) return
 
-    const duplicateQuestionRadios = document.getElementsByName(
-      this.duplicateQuestionHandlingPrefix,
+    const duplicateQuestionRadios = document.querySelectorAll<HTMLElement>(
+      '[data-duplicate-handling]',
     )
 
     toplevelRadio.addEventListener('change', (event) => {
@@ -54,10 +53,7 @@ class AdminImportView {
     })
   }
 
-  onDuplicateQuestionRadioChange(
-    event: Event,
-    toplevelRadio: HTMLFieldSetElement,
-  ) {
+  onDuplicateQuestionRadioChange(event: Event, toplevelRadio: HTMLElement) {
     this.setRadioToValue(toplevelRadio, 'DECIDE_FOR_EACH')
     this.setRepeatedQuestionHandling(event)
   }
@@ -75,21 +71,15 @@ class AdminImportView {
     // then its repeated questions can do whatever they want.
     // If it's creating a duplicate, then its repeated Qs must as well.
     if (repeatedQs.length > 0) {
-      const parentFieldset = target?.closest('fieldset') as HTMLFieldSetElement
-      const warnings = parentFieldset.getElementsByClassName(
-        'repeated-disabled-warning',
-      )
+      const group = target.closest<HTMLElement>('[data-duplicate-handling]')
       const duplicate = selection === 'CREATE_DUPLICATE'
-      for (let i = 0; i < (warnings?.length || 0); i++) {
-        warnings[i].toggleAttribute('hidden', !duplicate)
-      }
+      if (group) this.hideRepeatedWarning(group, !duplicate)
 
       repeatedQs.forEach((repeatedQ) => {
-        const radios = repeatedQ.getElementsByTagName('fieldset')
-        if (radios.length > 0) {
-          const radio = <HTMLFieldSetElement>(
-            repeatedQ.getElementsByTagName('fieldset').item(0)
-          )
+        const radio = repeatedQ.querySelector<HTMLElement>(
+          '[data-duplicate-handling]',
+        )
+        if (radio) {
           if (duplicate) {
             this.disableRadioValuesExcept(radio, 'CREATE_DUPLICATE')
           } else {
@@ -101,15 +91,15 @@ class AdminImportView {
   }
 
   setAllQuestionRadiosToSpecifiedValue(
-    questionRadios: NodeList,
+    questionRadios: NodeListOf<HTMLElement>,
     value: string,
   ) {
     Array.from(questionRadios).forEach((radio) => {
-      this.setRadioToValue(<HTMLFieldSetElement>radio, value)
+      this.setRadioToValue(radio, value)
     })
   }
 
-  setRadioToValue(radio: HTMLFieldSetElement, value: string) {
+  setRadioToValue(radio: HTMLElement, value: string) {
     Array.from(radio.getElementsByTagName('input')).forEach((radioInput) => {
       if (radioInput.value === value) {
         radioInput.checked = true
@@ -117,7 +107,7 @@ class AdminImportView {
     })
   }
 
-  disableRadioValuesExcept(radio: HTMLFieldSetElement, value: string) {
+  disableRadioValuesExcept(radio: HTMLElement, value: string) {
     Array.from(radio.getElementsByTagName('input')).forEach((radioInput) => {
       const shouldDisableInput = radioInput.value !== value
       radioInput.disabled = shouldDisableInput
@@ -126,7 +116,7 @@ class AdminImportView {
     this.setRadioToValue(radio, value)
   }
 
-  enableAllRadioValues(radio: HTMLFieldSetElement) {
+  enableAllRadioValues(radio: HTMLElement) {
     Array.from(radio.getElementsByTagName('input')).forEach((radioInput) => {
       radioInput.disabled = false
     })

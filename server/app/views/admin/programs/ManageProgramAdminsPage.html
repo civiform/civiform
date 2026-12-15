@@ -25,16 +25,11 @@
     />
     <div class="grid-row grid-gap-1 flex-align-end">
       <div class="grid-col-12 tablet:grid-col-6">
-        <label
-          class="usa-label margin-top-0 margin-bottom-1"
-          for="admin-email-input"
-          th:text="#{adminProgramAdmins.add.email}"
-        ></label>
-        <input
+        <cf:input
+          th:label="#{adminProgramAdmins.add.email}"
           type="email"
           id="admin-email-input"
           name="adminEmail"
-          class="usa-input maxw-full"
           maxlength="10000"
         />
       </div>

@@ -1,5 +1,5 @@
 import {ToastController} from '@/toast'
-import {addEventListenerToElements, setElementHidden} from '@/util'
+import {addEventListenerToElements} from '@/util'
 
 enum ProgramType {
   DEFAULT = 'CiviForm program',
@@ -23,14 +23,9 @@ class AdminPrograms {
       '#confirm-pre-screener-change-button',
       'click',
       () => {
-        const confirmationCheckbox = <HTMLInputElement>(
-          document.querySelector('#confirmed-change-pre-screener-checkbox')
-        )
-        if (!confirmationCheckbox) {
-          return
-        }
-        confirmationCheckbox.value = 'true'
-        confirmationCheckbox.checked = true
+        document
+          .getElementById('confirmed-change-pre-screener')
+          ?.removeAttribute('disabled')
       },
     )
   }
@@ -56,7 +51,7 @@ class AdminPrograms {
 
     // Listen for changes to the program type radio button, which is only used
     // when EXTERNAL_PROGRAM_CARDS feature is enabled.
-    addEventListenerToElements('#program-type', 'click', () => {
+    addEventListenerToElements('#program-type', 'change', () => {
       const preScreenerCheckbox = <HTMLInputElement>(
         document.querySelector('#pre-screener-program-option')
       )
@@ -93,17 +88,13 @@ class AdminPrograms {
       programType === ProgramType.PRE_SCREENER_FORM ||
       programType === ProgramType.EXTERNAL
     this.updateUSWDSCheckboxesDisabledState(
-      /* fieldSelectors= */ '[id^="program-eligibility"]',
+      /* fieldSelectors= */ 'input[name="eligibilityIsGating"]',
       /* shouldDisable= */ disableProgramEligibility,
-    )
-    this.updateRequiredIndicatorState(
-      /* fieldSelector= */ '#program-eligibility',
-      /* shouldHide= */ disableProgramEligibility,
     )
 
     // Application scoring
     this.updateUSWDSCheckboxesDisabledState(
-      /* fieldSelectors= */ '[id^="program-scoring"]',
+      /* fieldSelectors= */ '#program-uses-scoring',
       /* shouldDisable= */ programType === ProgramType.EXTERNAL,
     )
 
@@ -117,10 +108,6 @@ class AdminPrograms {
     this.updateTextFieldElementDisabledState(
       /* fieldElement= */ externalLink,
       /* shouldDisable= */ disableExternalLink,
-    )
-    this.updateRequiredIndicatorState(
-      /* fieldSelector= */ 'label[for="program-external-link-input"]',
-      /* shouldHide= */ programType !== ProgramType.EXTERNAL,
     )
 
     // Notification preferences
@@ -157,14 +144,6 @@ class AdminPrograms {
     this.updateTextFieldSelectorsDisabledState(
       /* fieldSelectors= */ 'textarea[id^="apply-step"]',
       /* shouldDisable= */ disableApplicationSteps,
-    )
-    this.updateRequiredIndicatorState(
-      /* fieldSelector= */ 'label[for="apply-step-1-title"]',
-      /* shouldHide= */ disableApplicationSteps,
-    )
-    this.updateRequiredIndicatorState(
-      /* fieldSelector= */ 'label[for="apply-step-1-description"]',
-      /* shouldHide= */ disableApplicationSteps,
     )
 
     // Confirmation message
@@ -227,29 +206,6 @@ class AdminPrograms {
         checkboxElement.disabled = false
       }
     })
-  }
-
-  /**
-   * Adds or removes the required indicator for a field
-   *
-   * @param {string} fieldSelector - The selector for the field
-   * @param {boolean} shouldHide - Whether to show or hide the required indicator
-   */
-  static updateRequiredIndicatorState(
-    fieldSelector: string,
-    shouldHide: boolean,
-  ) {
-    const labelElement = document.querySelector(fieldSelector)
-    if (!labelElement) {
-      return
-    }
-
-    const requiredSpan = labelElement.querySelector('.usa-hint--required')
-    if (!requiredSpan) {
-      return
-    }
-
-    setElementHidden(requiredSpan, shouldHide)
   }
 
   static attachEventListenersToEditTIButton() {

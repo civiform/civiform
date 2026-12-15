@@ -164,30 +164,20 @@
     <!--/* The field names should be kept in sync with
            AdminApplicationController.downloadDemographics. */-->
     <div class="grid-row grid-gap-4">
-      <div class="grid-col-12 tablet:grid-col-6 usa-form-group margin-top-1">
-        <label
-          class="usa-label"
-          for="demographics-from-date"
-          th:text="#{adminProgramsList.demographics.from}"
-        ></label>
-        <input
+      <div class="grid-col-12 tablet:grid-col-6 margin-top-1">
+        <cf:input
+          th:label="#{adminProgramsList.demographics.from}"
           type="date"
           id="demographics-from-date"
           name="fromDate"
-          class="usa-input"
         />
       </div>
-      <div class="grid-col-12 tablet:grid-col-6 usa-form-group margin-top-1">
-        <label
-          class="usa-label"
-          for="demographics-until-date"
-          th:text="#{adminProgramsList.demographics.until}"
-        ></label>
-        <input
+      <div class="grid-col-12 tablet:grid-col-6 margin-top-1">
+        <cf:input
+          th:label="#{adminProgramsList.demographics.until}"
           type="date"
           id="demographics-until-date"
           name="untilDate"
-          class="usa-input"
         />
       </div>
     </div>

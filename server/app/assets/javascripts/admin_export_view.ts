@@ -14,9 +14,11 @@ class AdminExportView {
     if (copyButton) {
       copyButton.addEventListener('click', () => {
         const json = assertNotNull(
-          document.getElementById(AdminExportView.PROGRAM_JSON_ID),
+          document.querySelector<HTMLTextAreaElement>(
+            `#${AdminExportView.PROGRAM_JSON_ID}`,
+          ),
         )
-        void writeClipboardText(json.innerHTML)
+        void writeClipboardText(json.value)
         alert('Copied the JSON to the clipboard')
       })
     }

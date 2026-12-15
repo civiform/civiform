@@ -1,62 +1,27 @@
-<!--/*
-  Form fields for the new API key page.
-
-  These are not the shared admin/shared/LegacyFieldWithLabel fragments because
-  those render neither an input type nor the field errors a rejected form
-  carries, both of which this page needs.
-
-  The label carries the gap above the input: the admin layout's spacing-0
-  wrapper zeroes the input's top margin.
-*/-->
-
-<!--/*
-  id: the form key, used as both the input id and name, as in the legacy view.
-  errorMessage: null when the field has no error, already prefixed "Error: ".
-*/-->
-<div
-  th:fragment="inputField(id, label, type, value, errorMessage)"
-  th:with="hasError=${errorMessage != null}"
-  class="usa-form-group"
-  th:classappend="${hasError} ? 'usa-form-group--error'"
->
-  <label
-    th:for="${id}"
-    class="usa-label margin-bottom-1"
-    th:classappend="${hasError} ? 'usa-label--error'"
-    th:text="${label}"
-  ></label>
-  <span
-    th:if="${hasError}"
-    th:id="|${id}-errors|"
-    class="usa-error-message"
-    th:text="${errorMessage}"
-  ></span>
-  <!--/* The a11y attributes only appear when the field has an error. */-->
-  <input
-    th:type="${type}"
-    th:value="${value}"
-    th:attr="aria-describedby=${hasError} ? |${id}-errors|, aria-invalid=${hasError} ? 'true'"
-    maxlength="10000"
+<th:block th:fragment="inputField(id, label, type, value, errorMessage)">
+  <cf:input
     th:id="${id}"
     th:name="${id}"
-    class="usa-input maxw-full"
-    th:classappend="${hasError} ? 'usa-input--error'"
+    th:label="${label}"
+    th:type="${type}"
+    th:value="${value}"
+    maxlength="10000"
+    th:is-valid="${errorMessage == null}"
+    th:validation-message="${errorMessage}"
   />
-</div>
-
+</th:block>
 <!--/*@thymesVar id="program" type="views.admin.apikeys.ApiKeyNewOnePageViewModel.ProgramCheckbox"*/-->
-<div th:fragment="programCheckbox(program)" class="usa-checkbox">
-  <input
-    type="checkbox"
-    value="true"
-    th:id="${program.id}"
+<div th:fragment="programCheckbox(program)" class="cf-single-checkbox">
+  <cf:checkbox
+    th:id="|grant-${program.id}|"
     th:name="${program.name}"
-    class="usa-checkbox__input usa-checkbox__input--tile"
-    th:checked="${program.checked}"
-  />
-  <label
-    class="usa-checkbox__label"
-    th:for="${program.id}"
-    th:text="${program.label}"
-  ></label>
+    th:label="${program.label}"
+  >
+    <item
+      th:id="${program.id}"
+      value="true"
+      th:selected="${program.checked}"
+      th:label="${program.label}"
+    />
+  </cf:checkbox>
 </div>

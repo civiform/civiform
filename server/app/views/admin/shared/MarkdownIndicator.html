@@ -19,14 +19,3 @@
     ></span
   >
 </span>
-
-<!--/* Link-less variant. */-->
-<span
-  th:fragment="markdownIndicatorNoLink(text)"
-  class="usa-hint display-flex flex-align-center margin-top-1"
->
-  <svg
-    th:replace="~{admin/shared/LegacySvgFragments :: iconMarkdownUswds('usa-icon usa-icon--size-3 margin-right-05')}"
-  ></svg>
-  <span class="flex-1" th:text="${text}"></span>
-</span>

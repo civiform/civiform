@@ -846,8 +846,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
         .contains(
             "Enter the items or people an applicant lists out, such as \"household member\" or"
                 + " \"income source.\"");
-    assertThat(unescaped)
-        .contains("aria-describedby=\"enumerator-question-entity-type-input-description\"");
+    assertThat(unescaped).contains("aria-describedby=\"help-text-entityType\"");
     assertThat(unescaped).doesNotContain("What are we enumerating");
     assertThat(unescaped).contains("id=\"initial-question-section\"");
     assertThat(unescaped).containsPattern("<h3[^>]*>\\s*Initial question\\s*</h3>");
@@ -1716,7 +1715,7 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
 
     assertThat(result.status()).isEqualTo(OK);
     assertThat(contentAsString(result))
-        .containsPattern("value=\"3.5\"[^>]*name=\"optionScores\\[\\]\"");
+        .containsPattern("name=\"optionScores\\[\\]\"[^>]*value=\"3\\.5\"[^>]*step=\"any\"");
   }
 
   @Test
@@ -1884,8 +1883,9 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
     assertThat(content).contains("Library Address");
 
     // Verify the filters are re-indexed (should be filters[0] and filters[1] now, not [1] and [2])
-    assertThat(content).contains("filters[0]");
-    assertThat(content).contains("filters[1]");
+    assertThat(content).contains("name=\"filters[0].key\"", "name=\"filters[0].displayName\"");
+    assertThat(content).contains("name=\"filters[1].key\"", "name=\"filters[1].displayName\"");
+    assertThat(content).contains("data-key-select", "data-filter-display-name");
     assertThat(content).doesNotContain("filters[2]");
   }
 

@@ -1757,7 +1757,7 @@ export class AdminPrograms {
   }
 
   private statusSelector() {
-    return '.cf-program-admin-status-selector label:has-text("Status:")'
+    return '.cf-program-admin-status-selector select'
   }
 
   async isEditNoteVisible(): Promise<boolean> {
@@ -1991,7 +1991,9 @@ export class AdminPrograms {
   }
 
   getRequiredIndicatorFor(labelId: string): Locator {
-    return this.page.locator(`label[for="${labelId}"] span.usa-hint--required`)
+    return this.page.locator(
+      `label[for="${labelId}"]:has(~ [required]:enabled)`,
+    )
   }
 
   getLongDescriptionField(): Locator {

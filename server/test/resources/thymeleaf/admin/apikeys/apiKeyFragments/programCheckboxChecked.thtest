@@ -10,14 +10,6 @@ program = @views.admin.apikeys.ApiKeyNewOnePageViewModel$ProgramCheckbox@builder
 <div th:replace="~{admin/apikeys/fragments/ApiKeyFormFields :: programCheckbox(${program})}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="usa-checkbox">
-  <input
-    type="checkbox"
-    value="true"
-    id="utility-discount"
-    name="grant-program-read[utility-discount]"
-    class="usa-checkbox__input usa-checkbox__input--tile"
-    checked="checked"
-  />
-  <label class="usa-checkbox__label" for="utility-discount">Utility Discount</label>
+<div class="cf-single-checkbox">
+  <div class="usa-form-group"><fieldset class="usa-fieldset"><legend class="usa-legend">Utility Discount</legend><span id="error-message-grant-program-read-utility-discount" class="usa-error-message" role="alert" hidden="hidden"></span><div class="checkbox-group"><div class="usa-checkbox"><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="utility-discount" name="grant-program-read[utility-discount]" value="true" checked="checked"/><label class="usa-checkbox__label" for="utility-discount">Utility Discount</label></div></div></fieldset></div>
 </div>

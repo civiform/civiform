@@ -91,22 +91,14 @@
               hx-disabled-elt="#hx-submit-button"
               class="spacing-3"
             >
-              <th:block th:with="fieldId=${model.randomFieldId()}">
-                <label
-                  th:for="${fieldId}"
-                  class="usa-sr-only"
-                  th:text="#{adminProgramImport.json.label}"
-                ></label>
-                <textarea
-                  rows="10"
-                  spellcheck="false"
-                  maxlength="512000"
-                  th:id="${fieldId}"
-                  name="programJson"
-                  th:placeholder="#{adminProgramImport.json.placeholder}"
-                  class="usa-textarea maxw-full height-auto"
-                ></textarea>
-              </th:block>
+              <cf:textarea
+                th:id="${model.randomFieldId()}"
+                name="programJson"
+                th:label="#{adminProgramImport.json.label}"
+                maxlength="512000"
+                data-th-attr="rows=10,spellcheck='false'"
+                th:placeholder="#{adminProgramImport.json.placeholder}"
+              />
               <button
                 type="submit"
                 class="usa-button usa-button--outline"

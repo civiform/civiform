@@ -4,9 +4,6 @@
 adminQuestionTranslations.markdown.beforeLink=Markdown is supported,
 adminQuestionTranslations.markdown.linkText=see how it works
 adminQuestionTranslations.englishText=English text:
-# Mirror of the textarea case: with textarea=false only the text input
-# renders. The value attribute is escaped, which is why the fragment builds
-# the input by hand instead of using cf:input.
 %CONTEXT
 # TranslationField(id, name, label, value, textarea, markdown, defaultTextHtml)
 field = @views.admin.questions.QuestionTranslationPageViewModel$TranslationField@builder() \
@@ -20,14 +17,17 @@ field = @views.admin.questions.QuestionTranslationPageViewModel$TranslationField
 %OUTPUT
 <div class="grid-row grid-gap-3">
   <div class="grid-col-12 tablet:grid-col-6">
-    <div class="usa-form-group spacing-05">
-      <label class="usa-label" for="opt-1-es">Answer option</label>
-      <input type="text" class="usa-input maxw-full" maxlength="10000" id="opt-1-es" name="options[]" value="Si &lt;b&gt;" />
-    </div>
+    <div class="usa-form-group"><label class="usa-label" for="opt-1-es">Answer option</label><span id="error-message-opt-1-es" class="usa-error-message" role="alert" hidden="hidden"></span><input type="text" class="usa-input" id="opt-1-es" name="options[]" value="Si &lt;b&gt;" maxlength="10000"/></div>
   </div>
-  <div class="grid-col-12 tablet:grid-col-6 margin-top-1 tablet:margin-top-0 display-flex flex-column">
-    <div class="flex-fill spacing-05 padding-x-105 padding-y-1 radius-md bg-gray-2 text-ink font-sans-2xs">
-      <div class="text-bold">English text:</div>
+  <div
+    class="grid-col-12 tablet:grid-col-6 margin-top-1 tablet:margin-top-0 display-flex flex-column"
+  >
+    <div
+      class="flex-fill spacing-05 padding-x-105 padding-y-1 radius-md bg-gray-2 text-ink font-sans-2xs"
+    >
+      <div
+        class="text-bold"
+      >English text:</div>
       <div class="spacing-0"><p>Yes</p></div>
     </div>
   </div>

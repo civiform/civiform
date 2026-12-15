@@ -41,13 +41,12 @@
     class="usa-form"
     th:action="${model.tiGroupListUrl}"
     name="sortForm"
+    onchange="this.submit()"
   >
-    <label for="cf-ti-list" th:text="#{adminTiGroups.list.sortBy}"></label>
-    <select
+    <cf:select
       id="cf-ti-list"
       name="sort"
-      class="usa-select"
-      onchange="this.form.submit()"
+      th:label="#{adminTiGroups.list.sortBy}"
     >
       <option
         value=""
@@ -64,7 +63,7 @@
           ></option>
         </th:block>
       </th:block>
-    </select>
+    </cf:select>
     <cf:button
       type="submit"
       class="usa-button"

@@ -39,26 +39,15 @@
           </li>
         </ul>
 
-        <label
-          for="program-json"
-          class="usa-sr-only"
-          th:text="#{adminProgramExport.json.label}"
-        ></label>
-        <textarea
-          rows="12"
-          maxlength="10000"
+        <cf:textarea
           id="program-json"
-          readonly
-          class="usa-textarea maxw-full height-auto"
-          th:text="${model.programJson}"
-        ></textarea>
-
-        <textarea
-          maxlength="10000"
           name="programJson"
-          class="display-none"
-          th:text="${model.programJson}"
-        ></textarea>
+          th:label="#{adminProgramExport.json.label}"
+          readonly="true"
+          maxlength="10000"
+          data-th-attr="rows=12"
+          th:value="${model.programJson}"
+        />
         <input
           type="hidden"
           th:value="${templateGlobals.csrfToken()}"

@@ -8,20 +8,9 @@
       hx-indicator="#submit"
       hx-target="#results"
     >
-      <!--/* The label carries the gap above the input: the admin layout's
-             spacing-0 wrapper zeroes the input's top margin. */-->
-      <label for="url" class="usa-label margin-top-0 margin-bottom-1"
-        >URL</label
-      >
       <div class="grid-row grid-gap-1 flex-align-end maxw-tablet">
         <div class="grid-col-12 tablet:grid-col-fill">
-          <input
-            id="url"
-            name="url"
-            type="text"
-            class="usa-input maxw-full"
-            required="required"
-          />
+          <cf:input id="url" name="url" label="URL" required="true" />
         </div>
         <div
           class="grid-col-12 tablet:grid-col-auto margin-top-2 tablet:margin-top-0"

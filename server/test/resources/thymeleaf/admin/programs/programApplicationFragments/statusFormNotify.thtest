@@ -21,32 +21,51 @@ modal = @views.admin.programs.ProgramApplicationPageViewModel$StatusModal@builde
 <form th:replace="~{admin/programs/fragments/ApplicationStatusModal :: statusUpdateForm(5, 42, 'Utility Discount', 'Doe, Jane (42)', ${modal})}"></form>
 # ----------------------------------------------------------------------
 %OUTPUT
-<form class="cf-program-admin-status-update-form spacing-3">
+<form
+  class="cf-program-admin-status-update-form spacing-3"
+>
   <div class="spacing-1">
     <p class="margin-0">
-      <span>Status Change: </span><span class="text-bold">Unset</span><span class="text-bold"> -&gt; </span><span class="text-bold">Approved</span><span> (visible to applicant)</span>
+      <span>Status Change: </span
+      ><span class="text-bold">Unset</span
+      ><span class="text-bold"> -&gt; </span
+      ><span class="text-bold">Approved</span
+      ><span> (visible to applicant)</span>
     </p>
     <p class="margin-0">
-      <span>Applicant: </span><span class="text-bold cf-application-id">Doe, Jane (42)</span>
+      <span>Applicant: </span
+      ><span
+        class="text-bold cf-application-id"
+      >Doe, Jane (42)</span>
     </p>
     <p class="margin-0">
-      <span>Program: </span><span class="text-bold">Utility Discount</span>
+      <span>Program: </span
+      ><span class="text-bold">Utility Discount</span>
     </p>
   </div>
   <div>
-    <input hidden type="text" name="newStatus" value="Approved" />
-    <input hidden type="text" name="currentStatus" value="" />
-    <label class="display-flex flex-align-start">
-      <input type="checkbox" name="sendEmail" class="margin-right-1 margin-top-05" checked />
-      <span><span>Notify </span><span class="text-bold cf-application-id">Doe, Jane (42)</span><span> of this change at </span><span class="text-bold">jane@example.com and jane.doe@example.com</span></span>
-    </label>
+    <input type="hidden" name="newStatus" value="Approved" />
+    <input
+      type="hidden"
+      name="currentStatus"
+      value=""
+    />
+        <div class="cf-single-checkbox">
+          <div class="usa-form-group"><fieldset class="usa-fieldset"><legend class="usa-legend">Notify</legend><span id="error-message-uuid-modal-notification" class="usa-error-message" role="alert" hidden="hidden"></span><div class="checkbox-group"><div class="usa-checkbox"><input type="checkbox" class="usa-checkbox__input" id="uuid-modal-send-email" name="sendEmail" value="on" checked="checked"/><label class="usa-checkbox__label" for="uuid-modal-send-email">Notify Doe, Jane (42) of this change at jane@example.com and jane.doe@example.com</label></div></div></fieldset></div>
+        </div>
   </div>
   <ul class="usa-button-group flex-align-center">
     <li class="usa-button-group__item">
-      <button type="submit" class="usa-button">Confirm</button>
+      <button
+        type="submit"
+        class="usa-button"
+      >Confirm</button>
     </li>
     <li class="usa-button-group__item">
-      <button type="button" class="cf-modal-close usa-button usa-button--unstyled">Cancel</button>
+      <button
+        type="button"
+        class="cf-modal-close usa-button usa-button--unstyled"
+      >Cancel</button>
     </li>
   </ul>
   <input name="programId" value="5" hidden />

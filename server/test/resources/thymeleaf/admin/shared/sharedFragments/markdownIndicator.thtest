@@ -2,7 +2,7 @@
 %TEMPLATE_MODE HTML
 # ----------------------------------------------------------------------
 %INPUT
-<span th:replace="~{admin/shared/LegacyFieldWithLabel/MarkdownIndicator :: markdownIndicator('Markdown is supported, ')}"></span>
+<span th:replace="~{admin/shared/MarkdownIndicator :: markdownIndicator('Markdown is supported, ')}"></span>
 # ----------------------------------------------------------------------
 %OUTPUT
 <span class="usa-hint display-flex flex-align-center margin-top-1">

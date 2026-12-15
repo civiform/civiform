@@ -49,7 +49,7 @@
         <form th:hx-post="${model.hxAddUrl()}">
           <input type="hidden" name="hostUrl" th:value="${model.hostUrl}" />
           <input type="hidden" name="urlPath" th:value="${urlPath}" />
-          <input class="usa-button" type="submit" value="Add Endpoint" />
+          <cf:button type="submit">Add Endpoint</cf:button>
         </form>
       </div>
     </li>

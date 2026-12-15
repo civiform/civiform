@@ -64,106 +64,62 @@
       </div>
     </div>
     <th:block th:if="${card.duplicateHandling != null}">
-      <fieldset
+      <div
         th:replace="~{admin/migration/AdminImportProgramDataFragments :: duplicateHandlingOptions(${card.duplicateHandling})}"
-      ></fieldset>
+      ></div>
     </th:block>
   </div>
 </div>
 
-<!--/* Radio group for handling one duplicate question. The legacy view
-     preferred this over RadioButtonQuestionRenderer for higher information
-     density. */-->
-<fieldset
+<!--/* Admin names may include spaces. Use the generated group id for
+     validation and apply the original name to each submitted option. */-->
+<div
   th:fragment="duplicateHandlingOptions(dh)"
-  name="duplicateQuestionHandling-"
-  class="usa-fieldset flex-auto margin-left-2 margin-bottom-2"
+  th:with="groupId=${model.randomFieldId()}, fieldName=|duplicateQuestionHandling-${dh.adminName}|"
+  data-duplicate-handling
+  class="flex-auto margin-left-2 margin-bottom-2"
 >
-  <legend
-    class="usa-legend text-semibold font-sans-xs"
-    th:text="#{adminProgramImport.duplicates.one.heading}"
-  ></legend>
+  <cf:radio
+    th:id="${groupId}"
+    th:name="${groupId}"
+    th:label="#{adminProgramImport.duplicates.one.heading}"
+    tiled="false"
+  >
+    <item
+      data-th-attr="name=${fieldName}"
+      th:id="${model.randomFieldId()}"
+      value="USE_EXISTING"
+      th:label="|#{adminProgramImport.duplicates.one.useExisting.beforeLink} #{adminProgramImport.duplicates.one.linkText}|"
+      selected="true"
+    />
+    <item
+      data-th-attr="name=${fieldName}"
+      th:id="${model.randomFieldId()}"
+      value="CREATE_DUPLICATE"
+      th:label="#{adminProgramImport.duplicates.one.createDuplicate}"
+    />
+    <item
+      data-th-attr="name=${fieldName}"
+      th:id="${model.randomFieldId()}"
+      value="OVERWRITE_EXISTING"
+      th:label="|#{adminProgramImport.duplicates.one.overwrite.beforeLink} #{adminProgramImport.duplicates.one.linkText}|"
+    />
+  </cf:radio>
+  <a
+    th:href="${dh.existingQuestionUrl}"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="usa-link usa-link--external"
+    th:text="#{adminProgramImport.duplicates.one.linkText}"
+  ></a>
   <th:block th:if="${dh.enumerator}"
     ><div
-      th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(#{adminProgramImport.duplicates.one.repeatedAlsoDuplicated}, true, 'margin-bottom-1 repeated-disabled-warning')}"
+      th:replace="~{admin/shared/SlimInfoAlert :: slimInfoAlert(#{adminProgramImport.duplicates.one.repeatedAlsoDuplicated}, true, 'margin-bottom-1 repeated-disabled-warning')}"
     ></div
   ></th:block>
   <th:block th:if="${dh.repeated}"
     ><div
-      th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(#{adminProgramImport.duplicates.one.optionsDisabled}, true, 'margin-bottom-1 repeated-disabled-warning')}"
+      th:replace="~{admin/shared/SlimInfoAlert :: slimInfoAlert(#{adminProgramImport.duplicates.one.optionsDisabled}, true, 'margin-bottom-1 repeated-disabled-warning')}"
     ></div
   ></th:block>
-  <!--/* The USE_EXISTING and OVERWRITE_EXISTING labels contain the "existing
-       question" link, so they inline the radio option markup instead of
-       calling the importRadioOption fragment. */-->
-  <div th:with="fieldId=${model.randomFieldId()}">
-    <input
-      th:id="${fieldId}"
-      type="radio"
-      th:name="|duplicateQuestionHandling-${dh.adminName}|"
-      value="USE_EXISTING"
-      checked
-      class="usa-radio__input"
-    />
-    <label
-      th:for="${fieldId}"
-      class="usa-radio__label display-inline-block width-full height-full font-sans-xs"
-      ><span
-        >[[#{adminProgramImport.duplicates.one.useExisting.beforeLink}]]
-        <a
-          th:href="${dh.existingQuestionUrl}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="usa-link usa-link--external"
-          th:text="#{adminProgramImport.duplicates.one.linkText}"
-        ></a></span
-    ></label>
-  </div>
-  <div
-    th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption(|duplicateQuestionHandling-${dh.adminName}|, 'CREATE_DUPLICATE', #{adminProgramImport.duplicates.one.createDuplicate}, false)}"
-  ></div>
-  <div th:with="fieldId=${model.randomFieldId()}">
-    <input
-      th:id="${fieldId}"
-      type="radio"
-      th:name="|duplicateQuestionHandling-${dh.adminName}|"
-      value="OVERWRITE_EXISTING"
-      class="usa-radio__input"
-    />
-    <label
-      th:for="${fieldId}"
-      class="usa-radio__label display-inline-block width-full height-full font-sans-xs"
-      ><span
-        >[[#{adminProgramImport.duplicates.one.overwrite.beforeLink}]]
-        <a
-          th:href="${dh.existingQuestionUrl}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="usa-link usa-link--external"
-          th:text="#{adminProgramImport.duplicates.one.linkText}"
-        ></a></span
-    ></label>
-  </div>
-</fieldset>
-
-<!--/* Radio option with USWDS style. A fully-styled USWDS radio would
-     include the "usa-radio" class; the legacy view omitted it to avoid the
-     default white background. */-->
-<div
-  th:fragment="importRadioOption(name, value, label, checked)"
-  th:with="fieldId=${model.randomFieldId()}"
->
-  <input
-    th:id="${fieldId}"
-    type="radio"
-    th:name="${name}"
-    th:value="${value}"
-    th:checked="${checked}"
-    class="usa-radio__input"
-  />
-  <label
-    th:for="${fieldId}"
-    class="usa-radio__label display-inline-block width-full height-full font-sans-xs"
-    th:text="${label}"
-  ></label>
 </div>

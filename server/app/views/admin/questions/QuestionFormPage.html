@@ -71,13 +71,30 @@
               </div>
             </div>
 
-            <div
-              th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('question-text-textarea', 'questionText', #{adminQuestionForm.questionText}, ${model.questionText}, true, false, true, true, '')}"
-            ></div>
+            <div>
+              <cf:textarea
+                id="question-text-textarea"
+                name="questionText"
+                th:label="#{adminQuestionForm.questionText}"
+                th:value="${model.questionText}"
+                maxlength="10000"
+                aria-required="true"
+              /><span
+                th:replace="~{admin/shared/MarkdownIndicator :: markdownIndicator('Markdown is supported, ')}"
+              ></span>
+            </div>
             <th:block th:if="${model.showHelpText}">
-              <div
-                th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('question-help-text-textarea', 'questionHelpText', #{adminQuestionForm.helpText}, ${model.questionHelpText}, false, false, true, true, '')}"
-              ></div>
+              <div>
+                <cf:textarea
+                  id="question-help-text-textarea"
+                  name="questionHelpText"
+                  th:label="#{adminQuestionForm.helpText}"
+                  th:value="${model.questionHelpText}"
+                  maxlength="10000"
+                /><span
+                  th:replace="~{admin/shared/MarkdownIndicator :: markdownIndicator('Markdown is supported, ')}"
+                ></span>
+              </div>
             </th:block>
 
             <div
@@ -184,33 +201,16 @@
             <!--/* Administrative identifier: editable on create, static when
                  editing, with a hidden input carrying the value. */-->
             <th:block th:unless="${model.editMode}">
-              <div class="usa-form-group">
-                <label for="question-name-input" class="usa-label"
-                  >[[#{adminQuestionForm.adminId.new}]]<span
-                    th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-                  ></span
-                ></label>
-                <div
-                  id="question-name-input-hint"
-                  class="usa-hint"
-                  th:text="#{adminQuestionForm.adminId.hint}"
-                ></div>
-                <div class="display-flex flex-column">
-                  <input
-                    type="text"
-                    th:value="${model.questionName}"
-                    maxlength="10000"
-                    aria-required="true"
-                    aria-describedby="question-name-input-hint"
-                    id="question-name-input"
-                    name="questionName"
-                    class="usa-input maxw-full"
-                  />
-                  <div
-                    id="question-name-input-errors"
-                    class="usa-error-message display-none"
-                  ></div>
-                </div>
+              <div>
+                <cf:input
+                  id="question-name-input"
+                  name="questionName"
+                  th:label="#{adminQuestionForm.adminId.new}"
+                  th:help-text="#{adminQuestionForm.adminId.hint}"
+                  th:value="${model.questionName}"
+                  maxlength="10000"
+                  aria-required="true"
+                />
                 <p id="question-name-preview" class="usa-hint margin-top-1">
                   <span
                     th:text="|#{adminQuestionForm.adminId.apiPreview} |"
@@ -238,9 +238,13 @@
               </div>
             </th:block>
 
-            <div
-              th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField(${model.randomFieldId()}, 'questionDescription', #{adminQuestionForm.adminNote}, ${model.questionDescription}, false, false, false, false, '')}"
-            ></div>
+            <cf:textarea
+              th:id="${model.randomFieldId()}"
+              name="questionDescription"
+              th:label="#{adminQuestionForm.adminNote}"
+              th:value="${model.questionDescription}"
+              maxlength="10000"
+            />
 
             <!--/* The enumerator select is disabled when editing, or when the admin may not
                  choose an enumerator (creating a repeated question under a fixed enumerator).
@@ -254,102 +258,55 @@
 
             <!--/* Question enumerator select. Locked when editing or when the admin may
                  not choose an enumerator; the hidden input above carries the value. */-->
-            <div class="usa-form-group">
-              <label for="question-enumerator-select" class="usa-label"
-                ><th:block
-                  th:text="${model.enumeratorImprovementsEnabled} ? #{label.repeatedQuestion.associatedListSet} : #{adminQuestionForm.enumerator}"
-                ></th:block
-                ><span
-                  th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-                ></span
-              ></label>
-              <div class="display-flex flex-column">
-                <select
-                  th:unless="${model.editMode}"
-                  maxlength="10000"
-                  aria-required="true"
-                  class="usa-select maxw-full"
-                  th:attr="id='question-enumerator-select',name='enumeratorId',disabled=${!model.enumeratorSelectEnabled} ? 'disabled'"
-                >
+            <cf:select
+              id="question-enumerator-select"
+              name="enumeratorId"
+              th:label="${model.enumeratorImprovementsEnabled} ? #{label.repeatedQuestion.associatedListSet} : #{adminQuestionForm.enumerator}"
+              aria-required="true"
+              th:disabled="${model.editMode || !model.enumeratorSelectEnabled}"
+            >
+              <option
+                value=""
+                hidden
+                th:selected="${#strings.isEmpty(model.selectedEnumeratorId)}"
+              ></option>
+              <optgroup label="">
+                <th:block th:unless="${model.editMode}">
                   <option
-                    value=""
-                    hidden
-                    th:selected="${#strings.isEmpty(model.selectedEnumeratorId)}"
+                    th:each="opt : ${model.enumeratorOptions}"
+                    class="cf-multi-option-question-option cf-multi-option-value"
+                    th:value="${opt.value}"
+                    th:text="${opt.label}"
+                    th:selected="${opt.value == model.selectedEnumeratorId}"
                   ></option>
-                  <optgroup label="">
-                    <option
-                      th:each="opt : ${model.enumeratorOptions}"
-                      class="cf-multi-option-question-option cf-multi-option-value"
-                      th:value="${opt.value}"
-                      th:text="${opt.label}"
-                      th:selected="${opt.value == model.selectedEnumeratorId}"
-                    ></option>
-                  </optgroup>
-                </select>
-                <select
+                </th:block>
+                <option
                   th:if="${model.editMode}"
-                  maxlength="10000"
-                  aria-required="true"
-                  class="usa-select maxw-full"
-                  th:attr="id='question-enumerator-select',name='enumeratorId',disabled='disabled'"
-                >
-                  <option
-                    value=""
-                    hidden
-                    th:selected="${#strings.isEmpty(model.selectedEnumeratorId)}"
-                  ></option>
-                  <optgroup label="">
-                    <option
-                      class="cf-multi-option-question-option cf-multi-option-value"
-                      th:value="${model.selectedEnumeratorId}"
-                      th:text="${model.enumeratorDisplayName}"
-                      selected
-                    ></option>
-                  </optgroup>
-                </select>
-                <div
-                  id="question-enumerator-select-errors"
-                  class="usa-error-message display-none"
-                ></div>
-              </div>
-            </div>
-
+                  class="cf-multi-option-question-option cf-multi-option-value"
+                  th:value="${model.selectedEnumeratorId}"
+                  th:text="${model.enumeratorDisplayName}"
+                  selected
+                ></option>
+              </optgroup>
+            </cf:select>
             <!--/* GeoJSON endpoint URL (MAP questions only; editable on create,
                  read-only when editing). */-->
-            <div th:if="${model.mapQuestion}" class="usa-form-group">
-              <label for="geoJsonURL" class="usa-label"
-                >[[#{adminQuestionForm.geoJson.url}]]<span
-                  th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-                ></span
-              ></label>
+            <div th:if="${model.mapQuestion}">
+              <cf:input
+                id="geoJsonURL"
+                name="geoJsonEndpoint"
+                th:label="#{adminQuestionForm.geoJson.url}"
+                th:help-text="#{adminQuestionForm.geoJson.hint}"
+                th:value="${model.geoJsonEndpoint}"
+                maxlength="10000"
+                aria-required="true"
+                th:readonly="${model.editMode}"
+                data-th-attr="hx-post=${model.geoJsonPostUrl}, hx-target='#geoJsonOutput', hx-target-error='#geoJsonURL-errors', hx-swap='outerHTML', hx-trigger='input changed delay:300ms'"
+              />
               <div
-                id="geoJsonURL-hint"
-                class="usa-hint"
-                th:text="#{adminQuestionForm.geoJson.hint}"
+                id="geoJsonURL-errors"
+                class="usa-error-message display-none"
               ></div>
-              <div class="display-flex flex-column">
-                <input
-                  type="text"
-                  th:hx-post="${model.geoJsonPostUrl}"
-                  hx-target="#geoJsonOutput"
-                  hx-target-error="#geoJsonURL-errors"
-                  hx-swap="outerHTML"
-                  hx-trigger="input changed delay:300ms"
-                  th:value="${model.geoJsonEndpoint}"
-                  maxlength="10000"
-                  aria-required="true"
-                  aria-describedby="geoJsonURL-hint"
-                  id="geoJsonURL"
-                  name="geoJsonEndpoint"
-                  th:readonly="${model.editMode}"
-                  class="usa-input maxw-full"
-                  th:classappend="${model.editMode} ? 'bg-base-lightest'"
-                />
-                <div
-                  id="geoJsonURL-errors"
-                  class="usa-error-message display-none"
-                ></div>
-              </div>
             </div>
           </div>
 
@@ -474,42 +431,24 @@
             </div>
 
             <!--/* Universal question */-->
-            <fieldset class="usa-fieldset spacing-1">
-              <legend
-                class="usa-legend"
-                th:text="#{adminQuestionForm.universal.heading}"
-              ></legend>
-              <p
-                id="universal-question-hint"
-                class="usa-hint"
-                th:text="#{adminQuestionForm.universal.description}"
-              ></p>
-              <!--/* Tile checkbox. admin_question_edit.ts reads
-                   #universal-toggle-input. The hidden companion field MUST
-                   come after the checkbox: when unchecked only `false` posts;
-                   when checked both post and Play binds the first value. */-->
-              <div class="usa-checkbox">
-                <input
-                  type="checkbox"
-                  class="usa-checkbox__input usa-checkbox__input--tile"
+            <div id="universal-toggle">
+              <cf:checkbox
+                id="universal"
+                name="isUniversal"
+                th:label="#{adminQuestionForm.universal.heading}"
+                th:help-text="#{adminQuestionForm.universal.description}"
+              >
+                <item
                   id="universal-toggle-input"
-                  name="isUniversal"
                   value="true"
-                  aria-describedby="universal-question-hint"
-                  th:checked="${model.currentlyUniversal}"
+                  th:label="#{adminQuestionForm.universal.toggle}"
+                  data-th-attr="aria-describedby='help-text-isUniversal'"
+                  th:selected="${model.currentlyUniversal}"
                 />
-                <label
-                  id="universal-toggle"
-                  class="usa-checkbox__label"
-                  for="universal-toggle-input"
-                  th:text="#{adminQuestionForm.universal.toggle}"
-                ></label>
-                <!--/* After the label, not between it and the checkbox: the
-                     USWDS tile styles use the adjacent sibling selector. */-->
-                <input type="hidden" name="isUniversal" value="false" />
-              </div>
-            </fieldset>
-
+              </cf:checkbox>
+              <!--/* Play binds the first value. Keep false after each checkbox. */-->
+              <input type="hidden" name="isUniversal" value="false" />
+            </div>
             <!--/* Primary applicant information */-->
             <fieldset
               th:if="${model.showPrimaryApplicantInfo}"
@@ -526,34 +465,71 @@
               >
                 <p class="usa-hint" th:text="${tag.description}"></p>
                 <div
-                  th:replace="~{admin/shared/LegacyFieldWithLabel/Toggle :: toggle(${tag.fieldName}, ${tag.fieldName}, ${tag.enabled}, ${tag.toggleHidden}, ${tag.displayName})}"
-                ></div>
+                  class="cf-single-checkbox"
+                  th:id="|${tag.fieldName}-toggle|"
+                  th:hidden="${tag.toggleHidden}"
+                  data-pai-toggle
+                >
+                  <cf:checkbox
+                    th:id="${tag.fieldName}"
+                    th:name="${tag.fieldName}"
+                    th:label="${tag.displayName}"
+                  >
+                    <item
+                      th:id="|${tag.fieldName}-toggle-input|"
+                      value="true"
+                      th:label="${tag.displayName}"
+                      th:selected="${tag.enabled}"
+                    />
+                  </cf:checkbox>
+                  <input
+                    type="hidden"
+                    th:name="${tag.fieldName}"
+                    value="false"
+                  />
+                </div>
                 <th:block th:unless="${tag.differentQuestionHasTag}">
                   <div
-                    th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(#{adminQuestionForm.primaryApplicantInfo.notUniversal}, ${model.currentlyUniversal}, 'cf-pai-not-universal-alert')}"
+                    th:replace="~{admin/shared/SlimInfoAlert :: slimInfoAlert(#{adminQuestionForm.primaryApplicantInfo.notUniversal}, ${model.currentlyUniversal}, 'cf-pai-not-universal-alert')}"
                   ></div>
                 </th:block>
                 <th:block th:if="${tag.differentQuestionHasTag}">
                   <div
-                    th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(${tag.alreadySetAlertText}, ${!model.currentlyUniversal}, 'cf-pai-tag-set-alert')}"
+                    th:replace="~{admin/shared/SlimInfoAlert :: slimInfoAlert(${tag.alreadySetAlertText}, ${!model.currentlyUniversal}, 'cf-pai-tag-set-alert')}"
                   ></div>
                   <div
-                    th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(${tag.notUniversalAlreadySetAlertText}, ${model.currentlyUniversal}, 'cf-pai-tag-set-not-universal-alert')}"
+                    th:replace="~{admin/shared/SlimInfoAlert :: slimInfoAlert(${tag.notUniversalAlreadySetAlertText}, ${model.currentlyUniversal}, 'cf-pai-tag-set-not-universal-alert')}"
                   ></div>
                 </th:block>
               </div>
             </fieldset>
 
             <!--/* Demographic data privacy settings */-->
-            <fieldset
-              th:if="${model.showDemographicFields}"
-              class="usa-fieldset spacing-1"
-            >
-              <legend class="usa-legend">
-                [[#{adminQuestionForm.demographic.heading}]]<span
-                  th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-                ></span>
-              </legend>
+            <div th:if="${model.showDemographicFields}">
+              <cf:radio
+                id="questionExportState"
+                name="questionExportState"
+                th:label="#{adminQuestionForm.demographic.heading}"
+                required="true"
+                ><item
+                  th:id="${model.randomFieldId()}"
+                  th:label="#{adminQuestionForm.demographic.exclude}"
+                  value="NON_DEMOGRAPHIC"
+                  th:selected="${model.questionExportState == 'NON_DEMOGRAPHIC'}"
+                />
+                <item
+                  th:id="${model.randomFieldId()}"
+                  th:label="#{adminQuestionForm.demographic.include}"
+                  value="DEMOGRAPHIC"
+                  th:selected="${model.questionExportState == 'DEMOGRAPHIC'}"
+                />
+                <item
+                  th:id="${model.randomFieldId()}"
+                  th:label="#{adminQuestionForm.demographic.obfuscate}"
+                  value="DEMOGRAPHIC_PII"
+                  th:selected="${model.questionExportState == 'DEMOGRAPHIC_PII'}"
+                />
+              </cf:radio>
               <p class="usa-hint">
                 [[#{adminQuestionForm.demographic.description}]]
                 [[#{adminQuestionForm.demographic.learnMore.beforeLink}]]
@@ -566,42 +542,30 @@
                 ></a
                 >[[#{adminQuestionForm.demographic.learnMore.afterLink}]]
               </p>
-              <div>
-                <div
-                  th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'questionExportState', #{adminQuestionForm.demographic.exclude}, 'NON_DEMOGRAPHIC', ${model.questionExportState == 'NON_DEMOGRAPHIC'})}"
-                ></div>
-                <div
-                  th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'questionExportState', #{adminQuestionForm.demographic.include}, 'DEMOGRAPHIC', ${model.questionExportState == 'DEMOGRAPHIC'})}"
-                ></div>
-                <div
-                  th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'questionExportState', #{adminQuestionForm.demographic.obfuscate}, 'DEMOGRAPHIC_PII', ${model.questionExportState == 'DEMOGRAPHIC_PII'})}"
-                ></div>
-              </div>
-            </fieldset>
+            </div>
 
             <!--/* Display mode */-->
-            <fieldset
-              th:if="${model.showDisplayModeFields}"
-              class="usa-fieldset spacing-1"
-            >
-              <legend class="usa-legend">
-                [[#{adminQuestionForm.displayMode.heading}]]<span
-                  th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-                ></span>
-              </legend>
-              <p
-                class="usa-hint"
-                th:text="#{adminQuestionForm.displayMode.description}"
-              ></p>
-              <div>
-                <div
-                  th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'displayMode', #{adminQuestionForm.displayMode.visible}, 'VISIBLE', ${model.displayMode == 'VISIBLE'})}"
-                ></div>
-                <div
-                  th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'displayMode', #{adminQuestionForm.displayMode.hidden}, 'HIDDEN', ${model.displayMode == 'HIDDEN'})}"
-                ></div>
-              </div>
-            </fieldset>
+            <div th:if="${model.showDisplayModeFields}">
+              <cf:radio
+                id="displayMode"
+                name="displayMode"
+                th:label="#{adminQuestionForm.displayMode.heading}"
+                required="true"
+                th:help-text="#{adminQuestionForm.displayMode.description}"
+                ><item
+                  th:id="${model.randomFieldId()}"
+                  th:label="#{adminQuestionForm.displayMode.visible}"
+                  value="VISIBLE"
+                  th:selected="${model.displayMode == 'VISIBLE'}"
+                />
+                <item
+                  th:id="${model.randomFieldId()}"
+                  th:label="#{adminQuestionForm.displayMode.hidden}"
+                  value="HIDDEN"
+                  th:selected="${model.displayMode == 'HIDDEN'}"
+                />
+              </cf:radio>
+            </div>
           </div>
 
           <!--/* In edit mode the Update button opens the unset-universal

@@ -9,22 +9,4 @@ errors = @com.google.common.collect.ImmutableList@of("Error: Too long")
 <div th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: emailBodyField('ijklmnop', 'An email', ${errors})}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="usa-form-group usa-form-group--error">
-  <label for="ijklmnop" class="usa-label usa-label--error"
-    >Email the applicant about the status change<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
-  >
-  <div class="display-flex flex-column">
-    <textarea
-      rows="5"
-      aria-describedby="ijklmnop-errors"
-      aria-invalid="true"
-      maxlength="10000"
-      id="ijklmnop"
-      name="emailBody"
-      class="usa-textarea maxw-full usa-input--error"
-    >An email</textarea>
-    <div id="ijklmnop-errors" class="usa-error-message">
-      <div>Error: Too long</div>
-    </div>
-  </div>
-</div>
+<div class="usa-form-group usa-form-group--error"><label class="usa-label" for="ijklmnop">Email the applicant about the status change</label><span id="error-message-ijklmnop" class="usa-error-message" role="alert">Error: Too long</span><textarea class="usa-textarea" id="ijklmnop" name="emailBody" aria-describedby="error-message-ijklmnop" aria-invalid="true" maxlength="10000" rows="5">An email</textarea></div>

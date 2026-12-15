@@ -1,8 +1,0 @@
-%NAME requiredIndicator - not visible
-%TEMPLATE_MODE HTML
-# ----------------------------------------------------------------------
-%INPUT
-<span th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"></span>
-# ----------------------------------------------------------------------
-%OUTPUT
-<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span>

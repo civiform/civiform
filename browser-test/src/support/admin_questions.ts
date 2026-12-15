@@ -164,7 +164,7 @@ export class AdminQuestions {
     blankIndices: number[],
   ) {
     const errors = this.page.locator(
-      '#question-settings .cf-multi-option-input-error',
+      '#question-settings .cf-multi-option-input .usa-error-message',
     )
     // Checks that the error is not hidden when its corresponding option is blank.
     // The order of the options array corresponds to the order of the errors array.
@@ -182,7 +182,7 @@ export class AdminQuestions {
     invalidIndices: number[],
   ) {
     const errors = this.page.locator(
-      '#question-settings .cf-multi-option-admin-input-error',
+      '#question-settings .cf-multi-option-admin-input .usa-error-message',
     )
     // Checks that the error is not hidden when its corresponding option adminName is invalid.
     // The order of the options array corresponds to the order of the errors array.
@@ -1557,7 +1557,7 @@ export class AdminQuestions {
   }
 
   async clickUniversalToggle() {
-    await this.page.click('#universal-toggle')
+    await this.page.click('label[for="universal-toggle-input"]')
   }
 
   async getUniversalToggleValue(): Promise<string> {
@@ -1565,7 +1565,7 @@ export class AdminQuestions {
   }
 
   async clickPrimaryApplicantInfoToggle(field: PrimaryApplicantInfoField) {
-    await this.page.click(`#${field}-toggle`)
+    await this.page.click(`label[for="${field}-toggle-input"]`)
   }
 
   async getPrimaryApplicantInfoToggleValue(fieldName: string) {

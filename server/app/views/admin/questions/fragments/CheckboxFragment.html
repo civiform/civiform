@@ -8,11 +8,25 @@
     th:replace="~{admin/questions/fragments/MultiOptionContainerFragment :: build(${questionForm})}"
   ></th:block>
   <div class="padding-top-3 border-top-1px border-base-light spacing-3">
-    <div
-      th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'minChoicesRequired', #{adminQuestionForm.checkbox.minChoices}, ${questionForm.getMinChoicesRequired().isPresent() ? questionForm.getMinChoicesRequired().getAsInt() : null}, '0', '')}"
-    ></div>
-    <div
-      th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'maxChoicesAllowed', #{adminQuestionForm.checkbox.maxChoices}, ${questionForm.getMaxChoicesAllowed().isPresent() ? questionForm.getMaxChoicesAllowed().getAsInt() : null}, '1', '')}"
-    ></div>
+    <cf:input
+      th:id="${model.randomFieldId()}"
+      name="minChoicesRequired"
+      th:label="#{adminQuestionForm.checkbox.minChoices}"
+      th:value="${questionForm.getMinChoicesRequired().isPresent() ? questionForm.getMinChoicesRequired().getAsInt() : null}"
+      maxlength="10000"
+      type="number"
+      data-th-attr="inputmode=decimal,step=any"
+      min="0"
+    />
+    <cf:input
+      th:id="${model.randomFieldId()}"
+      name="maxChoicesAllowed"
+      th:label="#{adminQuestionForm.checkbox.maxChoices}"
+      th:value="${questionForm.getMaxChoicesAllowed().isPresent() ? questionForm.getMaxChoicesAllowed().getAsInt() : null}"
+      maxlength="10000"
+      type="number"
+      data-th-attr="inputmode=decimal,step=any"
+      min="1"
+    />
   </div>
 </th:block>

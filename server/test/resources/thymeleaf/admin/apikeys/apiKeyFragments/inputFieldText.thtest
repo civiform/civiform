@@ -5,14 +5,4 @@
 # ----------------------------------------------------------------------
 # No error means no a11y attributes and no error message.
 %OUTPUT
-<div class="usa-form-group">
-  <label for="keyName" class="usa-label margin-bottom-1">API key name</label>
-  <input
-    type="text"
-    value="my key"
-    maxlength="10000"
-    id="keyName"
-    name="keyName"
-    class="usa-input maxw-full"
-  />
-</div>
+<div class="usa-form-group"><label class="usa-label" for="keyName">API key name</label><span id="error-message-keyName" class="usa-error-message" role="alert" hidden="hidden"></span><input type="text" class="usa-input" id="keyName" name="keyName" value="my key" maxlength="10000"/></div>

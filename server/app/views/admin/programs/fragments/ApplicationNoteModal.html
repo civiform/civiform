@@ -12,26 +12,15 @@
   th:id="${modal.formId}"
   class="cf-program-admin-edit-note-form spacing-3"
 >
-  <div>
-    <label
-      th:for="${modal.fieldId}"
-      class="usa-sr-only"
-      th:text="#{adminApplication.note.label}"
-    ></label>
-    <textarea
-      rows="8"
-      maxlength="10000"
-      th:id="${modal.fieldId}"
-      name="note"
-      th:form="${modal.formId}"
-      class="usa-textarea maxw-full height-auto margin-top-0"
-      th:text="${modal.note}"
-    ></textarea>
-    <div
-      th:id="|${modal.fieldId}-errors|"
-      class="usa-error-message display-none"
-    ></div>
-  </div>
+  <cf:textarea
+    th:id="${modal.fieldId}"
+    name="note"
+    data-th-attr="rows=8"
+    th:label="#{adminApplication.note.label}"
+    th:form="${modal.formId}"
+    maxlength="10000"
+    th:value="${modal.note}"
+  />
   <ul class="usa-button-group flex-align-center">
     <li class="usa-button-group__item">
       <button

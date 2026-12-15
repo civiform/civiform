@@ -8,17 +8,12 @@
 >
   <div class="usa-error-message" id="memorable_date_error"></div>
   <div class="usa-memorable-date">
-    <div class="usa-form-group usa-form-group--month usa-form-group--select">
-      <label class="usa-label" th:for="|${idPrefix}-month|"
-        >[[#{label.month}]]<span
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-        ></span
-      ></label>
-      <select
-        class="usa-select"
+    <div class="usa-form-group--month usa-form-group--select">
+      <cf:select
         th:id="|${idPrefix}-month|"
         th:name="${monthName}"
-        aria-describedby="mdHint"
+        th:label="#{label.month}"
+        aria-required="true"
       >
         <option
           value=""
@@ -85,38 +80,28 @@
           th:selected='${monthValue == "12"}'
           th:text="#{option.memorableDate.December}"
         ></option>
-      </select>
+      </cf:select>
     </div>
-    <div class="usa-form-group usa-form-group--day">
-      <label class="usa-label" th:for="|${idPrefix}-day|"
-        >[[#{label.day}]]<span
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-        ></span
-      ></label>
-      <input
-        class="usa-input"
+    <div class="usa-form-group--day">
+      <cf:input
+        data-th-attr="inputmode=numeric"
         th:id="|${idPrefix}-day|"
         th:name="${dayName}"
-        aria-describedby="mdHint"
-        inputmode="numeric"
+        th:label="#{label.day}"
+        aria-required="true"
         maxlength="2"
         pattern="[0-9]*"
         th:value="${dayValue}"
       />
     </div>
-    <div class="usa-form-group usa-form-group--year">
-      <label class="usa-label" th:for="|${idPrefix}-year|"
-        >[[#{label.year}]]<span
-          th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(true)}"
-        ></span
-      ></label>
-      <input
-        class="usa-input"
+    <div class="usa-form-group--year">
+      <cf:input
+        data-th-attr="inputmode=numeric"
         th:id="|${idPrefix}-year|"
         th:name="${yearName}"
-        aria-describedby="mdHint"
+        th:label="#{label.year}"
+        aria-required="true"
         minlength="4"
-        inputmode="numeric"
         maxlength="4"
         pattern="[0-9]*"
         th:value="${yearValue}"

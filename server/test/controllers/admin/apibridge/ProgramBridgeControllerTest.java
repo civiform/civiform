@@ -66,6 +66,10 @@ public final class ProgramBridgeControllerTest extends WithMockedProfiles {
     var request = fakeRequestBuilder().build();
     var response = controller.edit(request, program.id).toCompletableFuture().join();
     assertThat(response.status()).isEqualTo(200);
+    assertThat(contentAsString(response))
+        .contains("hx-target=\"#output\"")
+        .contains(
+            "hx-post=\"" + routes.ProgramBridgeController.hxBridgeConfiguration(program.id).url());
   }
 
   @Test
@@ -145,7 +149,11 @@ public final class ProgramBridgeControllerTest extends WithMockedProfiles {
     var response =
         controller.hxBridgeConfiguration(request, program.id).toCompletableFuture().join();
     assertThat(response.status()).isEqualTo(200);
-    assertThat(contentAsString(response)).contains("Input Fields");
+    assertThat(contentAsString(response))
+        .contains("Input Fields", "data-scalar-target-id=\"scalar-id-")
+        .contains("name=\"inputFields[0].questionName\"", "name=\"inputFields[0].questionScalar\"")
+        .contains(
+            "name=\"outputFields[0].questionName\"", "name=\"outputFields[0].questionScalar\"");
   }
 
   @Test

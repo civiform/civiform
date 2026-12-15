@@ -59,7 +59,7 @@ test.describe('with program statuses', () => {
       testUserDisplayName(),
       'None',
     )
-    await page.locator('#selectAll').check()
+    await page.locator('label[for="selectAll"]').check()
     await page.locator('#bulk-status-selector').selectOption('Approved')
     await page.getByRole('button', {name: 'Status change'}).click()
     await waitForPageJsLoad(page)
@@ -82,7 +82,7 @@ test.describe('with program statuses', () => {
     await loginAsProgramAdmin(page)
     // Navigate to the applications list
     await adminPrograms.viewApplications(programName)
-    await page.locator('#selectAll').check()
+    await page.locator('label[for="selectAll"]').check()
     await page.locator('#bulk-status-selector').selectOption('Approved')
     await page.getByRole('button', {name: 'Status change'}).click()
     await waitForPageJsLoad(page)
@@ -139,10 +139,10 @@ test.describe('when email is configured for the status and applicant, a checkbox
     const emailsBefore = supportsEmailInspection()
       ? await extractEmailsForRecipient(page, testUserDisplayName())
       : []
-    await page.locator('#selectAll').check()
+    await page.locator('label[for="selectAll"]').check()
     await page.locator('#bulk-status-selector').selectOption(emailStatusName)
     // the notification checkbox is unchecked
-    await page.locator('#bulk-status-notification').uncheck()
+    await page.locator('label[for="bulk-status-notification"]').uncheck()
     await page.getByRole('button', {name: 'Status change'}).click()
     await waitForPageJsLoad(page)
 
@@ -168,9 +168,9 @@ test.describe('when email is configured for the status and applicant, a checkbox
       ? await extractEmailsForRecipient(page, testUserDisplayName())
       : []
 
-    await page.locator('#selectAll').check()
+    await page.locator('label[for="selectAll"]').check()
     await page.locator('#bulk-status-selector').selectOption(emailStatusName)
-    await page.locator('#bulk-status-notification').check()
+    await page.locator('label[for="bulk-status-notification"]').check()
     await page.getByRole('button', {name: 'Status change'}).click()
     await waitForPageJsLoad(page)
 

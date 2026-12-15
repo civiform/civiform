@@ -58,9 +58,11 @@ class AdminQuestionEdit {
         const tagSetNotUniversalAlert = subsection.querySelector(
           '.cf-pai-tag-set-not-universal-alert',
         )
-        const togglediv = assertNotNull(subsection.querySelector('.cf-toggle'))
+        const togglediv = assertNotNull(
+          subsection.querySelector('[data-pai-toggle]'),
+        )
         const input = assertNotNull(
-          togglediv.querySelector<HTMLInputElement>('.cf-toggle__input'),
+          togglediv.querySelector<HTMLInputElement>('input[type="checkbox"]'),
         )
         if (notUniversalAlert !== null) {
           // Tag is not already set on another question, so we are
@@ -212,17 +214,15 @@ class AdminQuestionEdit {
         '.map-tag-setting-container',
       ) as HTMLDivElement
       const displayNameInput = tagContainer.querySelector(
-        '.cf-tag-display-name-input',
+        '#tag-displayName',
       ) as HTMLInputElement
       const valueInput = tagContainer.querySelector(
-        '.cf-tag-value-input',
+        '#tag-value',
       ) as HTMLInputElement
       const textarea = tagContainer.querySelector(
-        '.cf-tag-textarea',
+        '#tag-alertText',
       ) as HTMLTextAreaElement
-      const select = tagContainer.querySelector(
-        '.cf-tag-key-select',
-      ) as HTMLSelectElement
+      const select = tagContainer.querySelector('#tag-key') as HTMLSelectElement
       displayNameInput.value = ''
       valueInput.value = ''
       textarea.value = ''
@@ -236,30 +236,28 @@ class AdminQuestionEdit {
     })
   }
 
-  /**
-   * Clears validation errors when a user selects a new key for map question settings.
-   * Removes error message and error classes from wrapper when a key is changed.
-   */
+  // Map controls can also arrive in an HTMX swap.
   addMapKeyErrorHandler() {
-    addEventListenerToElements(
-      '[data-key-select]',
-      'change',
-      (event: Event) => {
-        const target = event.target as HTMLElement
-        if (target.hasAttribute('data-key-select')) {
-          const dataKeyFieldContainer = target.closest('[data-key-field]')
+    document
+      .getElementById('question-settings')
+      ?.addEventListener('change', (event) => {
+        const select = event.target
+        if (
+          !(select instanceof HTMLSelectElement) ||
+          !select.hasAttribute('data-key-select')
+        )
+          return
 
-          const errorMessage =
-            dataKeyFieldContainer?.querySelector('[data-key-error]')
-          errorMessage?.remove()
+        const group = select.closest('.usa-form-group--error')
+        if (!group) return
 
-          dataKeyFieldContainer?.classList.remove(
-            'cf-question-field-with-error',
-            'padding-left-105',
-          )
-        }
-      },
-    )
+        group.classList.remove('usa-form-group--error')
+        group.querySelector('.usa-error-message')?.remove()
+        select.removeAttribute('aria-invalid')
+        const help = group.querySelector('.usa-hint')
+        if (help) select.setAttribute('aria-describedby', help.id)
+        else select.removeAttribute('aria-describedby')
+      })
   }
 }
 

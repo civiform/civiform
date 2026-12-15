@@ -1,7 +1,5 @@
 <!--/*
   Fragments of the trusted intermediary add client and edit client pages.
-  The form fields show validation errors, which the admin
-  LegacyFieldWithLabel fragments do not cover.
 */-->
 
 <!--/*
@@ -44,7 +42,7 @@
   <div class="display-flex flex-align-center">
     <label th:id="|${id}-label|" th:for="${id}" class="usa-label margin-top-0"
       >[[${label}]]<span
-        th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(${required})}"
+        th:replace="~{trustedintermediary/fragments/RequiredIndicator :: requiredIndicator(${required})}"
       ></span
     ></label>
     <th:block th:if="${tooltip != null}">
@@ -81,7 +79,7 @@
 <div th:fragment="textareaField(id, name, label, field)" class="usa-form-group">
   <label th:for="${id}" class="usa-label"
     >[[${label}]]<span
-      th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
+      th:replace="~{trustedintermediary/fragments/RequiredIndicator :: requiredIndicator(false)}"
     ></span
   ></label>
   <div class="display-flex flex-column">
@@ -112,7 +110,7 @@
 >
   <label for="name-suffix-select" class="usa-label"
     >[[#{label.nameSuffix}]]<span
-      th:replace="~{admin/shared/LegacyFieldWithLabel/RequiredIndicator :: requiredIndicator(false)}"
+      th:replace="~{trustedintermediary/fragments/RequiredIndicator :: requiredIndicator(false)}"
     ></span
   ></label>
   <div class="display-flex flex-column">

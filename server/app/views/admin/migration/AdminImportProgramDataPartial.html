@@ -10,7 +10,7 @@
     th:text="#{adminProgramImport.preview.heading}"
   ></h3>
   <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/SlimInfoAlert :: slimInfoAlert(#{adminProgramImport.preview.review}, false, '')}"
+    th:replace="~{admin/shared/SlimInfoAlert :: slimInfoAlert(#{adminProgramImport.preview.review}, false, '')}"
   ></div>
   <!--/* Slim alert with a per-request type (info, or warning when there are
        duplicate questions), so the type class is a model value. */-->
@@ -58,34 +58,41 @@
     th:action="${model.hxSaveProgramUrl}"
     class="spacing-2"
   >
-    <fieldset
+    <div
       th:if="${model.showToplevelDuplicateOptions}"
-      name="toplevelDuplicateQuestionHandling"
-      class="usa-fieldset"
+      id="toplevel-duplicate-handling"
       data-testid="toplevel-duplicate-handling"
     >
-      <legend
-        class="usa-legend text-semibold font-sans-xs"
-        th:text="#{adminProgramImport.duplicates.all.heading}"
-      ></legend>
-      <div
-        class="text-base-dark"
-        th:text="#{adminProgramImport.duplicates.all.description}"
-      ></div>
-      <div
-        th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption('toplevelDuplicateQuestionHandling', 'DECIDE_FOR_EACH', #{adminProgramImport.duplicates.all.decideForEach}, true)}"
-      ></div>
-      <div
-        th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption('toplevelDuplicateQuestionHandling', 'USE_EXISTING', #{adminProgramImport.duplicates.all.useExisting}, false)}"
-      ></div>
-      <div
-        th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption('toplevelDuplicateQuestionHandling', 'CREATE_DUPLICATE', #{adminProgramImport.duplicates.all.createDuplicates}, false)}"
-      ></div>
-      <div
-        th:replace="~{admin/migration/AdminImportProgramDataFragments :: importRadioOption('toplevelDuplicateQuestionHandling', 'OVERWRITE_EXISTING', #{adminProgramImport.duplicates.all.overwrite}, false)}"
-      ></div>
-    </fieldset>
-
+      <cf:radio
+        id="duplicate-handling"
+        name="toplevelDuplicateQuestionHandling"
+        th:label="#{adminProgramImport.duplicates.all.heading}"
+        th:help-text="#{adminProgramImport.duplicates.all.description}"
+        tiled="false"
+      >
+        <item
+          id="decide-for-each"
+          value="DECIDE_FOR_EACH"
+          th:label="#{adminProgramImport.duplicates.all.decideForEach}"
+          selected="true"
+        />
+        <item
+          id="use-existing"
+          value="USE_EXISTING"
+          th:label="#{adminProgramImport.duplicates.all.useExisting}"
+        />
+        <item
+          id="create-duplicate"
+          value="CREATE_DUPLICATE"
+          th:label="#{adminProgramImport.duplicates.all.createDuplicates}"
+        />
+        <item
+          id="overwrite-existing"
+          value="OVERWRITE_EXISTING"
+          th:label="#{adminProgramImport.duplicates.all.overwrite}"
+        />
+      </cf:radio>
+    </div>
     <th:block th:each="block : ${model.blocks}">
       <div class="border-top-1px border-base-lighter padding-top-2 spacing-1">
         <h5 class="font-sans-sm text-bold" th:text="${block.name}"></h5>
@@ -118,11 +125,6 @@
     </ul>
 
     <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
-    <textarea
-      maxlength="10000"
-      name="programJson"
-      class="display-none"
-      th:text="${model.programJson}"
-    ></textarea>
+    <input type="hidden" name="programJson" th:value="${model.programJson}" />
   </form>
 </div>

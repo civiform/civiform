@@ -99,10 +99,11 @@ class AdminApplicationView {
                 formEl,
                 AdminApplicationView.NEW_STATUS_INPUT_NAME,
               ),
-              sendEmail: this.extractCheckboxInputValueFromForm(
-                formEl,
-                AdminApplicationView.SEND_EMAIL_INPUT_NAME,
-              ),
+              // The notify checkbox is omitted when email is unavailable.
+              sendEmail:
+                formEl.querySelector<HTMLInputElement>(
+                  `input[name="${AdminApplicationView.SEND_EMAIL_INPUT_NAME}"]:checked`,
+                )?.value ?? '',
             },
           },
           window.location.origin,
@@ -201,17 +202,6 @@ class AdminApplicationView {
       formEl.querySelector<HTMLInputElement>(`[name=${inputName}]`),
       inputName,
     ).value
-  }
-
-  private extractCheckboxInputValueFromForm(
-    formEl: HTMLFormElement,
-    inputName: string,
-  ): string {
-    const checkbox = assertNotNull(
-      formEl.querySelector<HTMLInputElement>(`[name=${inputName}]`),
-      inputName,
-    )
-    return checkbox.checked ? checkbox.value : ''
   }
 
   private registerStatusSelectorEventListener() {

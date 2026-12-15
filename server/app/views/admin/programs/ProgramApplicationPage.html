@@ -56,14 +56,10 @@
             <div
               class="display-flex flex-align-center margin-right-2 cf-program-admin-status-selector"
             >
-              <label
-                class="usa-label margin-top-0 margin-right-1"
-                th:for="${model.statusSelectorId}"
-                th:text="#{adminApplication.status}"
-              ></label>
-              <select
+              <cf:select
                 th:id="${model.statusSelectorId}"
-                class="usa-select width-auto margin-top-0"
+                name="applicationStatus"
+                th:label="#{adminApplication.status}"
               >
                 <!--/* Placeholder, selected when no status is applied yet. */-->
                 <option
@@ -77,7 +73,7 @@
                   th:selected="${status.selected}"
                   th:text="${status.text}"
                 ></option>
-              </select>
+              </cf:select>
             </div>
             <!--/* Note modal trigger; modal.ts wires up "<id>-button". */-->
             <button
