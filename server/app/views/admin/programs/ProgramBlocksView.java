@@ -546,7 +546,7 @@ public final class ProgramBlocksView extends ProgramBaseView {
                   "border",
                   "border-white",
                   "max-w-md",
-                  StyleUtils.hover("border-gray-300"),
+                  StyleUtils.hover("border-base-lighter"),
                   selectedClasses);
       container.with(blockContainer.with(blockContent));
 
@@ -1167,7 +1167,7 @@ public final class ProgramBlocksView extends ProgramBaseView {
         div()
             .withClasses(
                 "border-top",
-                "border-gray-300",
+                "border-base-lighter",
                 "padding-top-3",
                 "margin-top-3",
                 "usa-button-group");
@@ -1510,7 +1510,7 @@ public final class ProgramBlocksView extends ProgramBaseView {
       boolean initialQuestionWasNewlyCreated) {
     InputTag csrfTag = makeCsrfTokenInputTag(request);
     return form(csrfTag)
-        .withClasses("usa-summary-box", "bg-white", "border-gray-300")
+        .withClasses("usa-summary-box", "bg-white", "border-base-lighter")
         .withId("new-enumerator-question-form")
         .attr("data-program-id", String.valueOf(programId))
         .attr("data-block-id", String.valueOf(blockId))
@@ -1622,7 +1622,7 @@ public final class ProgramBlocksView extends ProgramBaseView {
                             messages.at(MessageKey.BUTTON_REPEATED_SET_SUBMIT_NEW.getKeyName()))
                         .withId("create-repeated-set-button")
                         .withClasses("usa-button", "usa-button--primary", "margin-top-105"))
-                .withClasses("border-top", "border-gray-300", "padding-top-3", "margin-top-3"));
+                .withClasses("border-top", "border-base-lighter", "padding-top-3", "margin-top-3"));
   }
 
   private DivTag renderBlockPanelTopButtons(
@@ -2219,7 +2219,7 @@ public final class ProgramBlocksView extends ProgramBaseView {
     DivTag visibilityAccordion =
         div()
             .withId(questionDefinition.getName() + "-visibility-accordion")
-            .withClasses("bg-gray-100", "border-gray-300", "usa-accordion")
+            .withClasses("bg-gray-100", "border-base-lighter", "usa-accordion")
             .with(visibilityHeader, visibilityContent);
     return visibilityAccordion;
   }

@@ -3,11 +3,11 @@ package views.admin.apibridge.programbridge;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.TransitionalLayoutBaseView;
+import views.admin.AdminLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /** View object for rendering the program bridge edit page */
-public final class EditPageView extends TransitionalLayoutBaseView<EditPageViewModel> {
+public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   @Inject
   public EditPageView(LayoutDeps layoutDeps) {
     super(layoutDeps);
