@@ -116,10 +116,10 @@
         <div class="grid-container">
           <!--/* Optional small content above the H1, such as a lifecycle tag. */-->
           <th:block
-            th:with="eyebrow=~{${layoutParams.pageTemplate()} :: headingEyebrow}"
+            th:with="aboveHeading=~{${layoutParams.pageTemplate()} :: aboveHeading}"
           >
-            <div th:if="${eyebrow != null}" class="margin-bottom-1">
-              <th:block th:replace="${eyebrow}"></th:block>
+            <div th:if="${aboveHeading != null}" class="margin-bottom-1">
+              <th:block th:replace="${aboveHeading}"></th:block>
             </div>
           </th:block>
           <div

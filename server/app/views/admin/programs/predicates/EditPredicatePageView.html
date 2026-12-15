@@ -4,7 +4,7 @@
 <!--/* Program header, rendered by the admin layout around the program name
        H1: the lifecycle tag above it, then the description, details and edit
        button below it. */-->
-<th:block th:fragment="headingEyebrow">
+<th:block th:fragment="aboveHeading">
   <span
     th:replace="~{admin/shared/LifecycleTag :: lifecycleTag(${#strings.toLowerCase(model.programHeader().displayTypeName())}, ${model.programHeader().displayTypeName()})}"
   ></span>

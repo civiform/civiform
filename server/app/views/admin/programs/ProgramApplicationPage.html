@@ -4,20 +4,6 @@
 */-->
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramApplicationPageViewModel"*/-->
-<!--/* Back to the application list, below the H1. */-->
-<th:block th:fragment="callToAction">
-  <a
-    id="application-table-view-"
-    th:href="${model.backUrl}"
-    class="usa-link display-inline-flex flex-align-center"
-  >
-    <svg
-      th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-05')}"
-    ></svg>
-    <span th:text="#{adminApplication.back}"></span>
-  </a>
-</th:block>
-
 <th:block th:fragment="content">
   <!--/* Flash success toast, consumed by toast.ts. It is a hidden data div, so
          position does not matter. */-->
@@ -34,6 +20,19 @@
   ></div>
 
   <div id="application-view" class="padding-y-4 spacing-4">
+    <!--/* Back to the application list, at the top of the page content below
+           the heading group. */-->
+    <a
+      id="application-table-view-"
+      th:href="${model.backUrl}"
+      class="usa-link display-inline-flex flex-align-center"
+    >
+      <svg
+        th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-05')}"
+      ></svg>
+      <span th:text="#{adminApplication.back}"></span>
+    </a>
+
     <!--/* Applicant and application id, the actions, and the submit time. */-->
     <div class="spacing-1">
       <div

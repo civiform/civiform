@@ -15,7 +15,7 @@ item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
     .build()
 # ----------------------------------------------------------------------
 %INPUT
-<div th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: statusItem(${item})}"></div>
+<li th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: statusItem(${item}, false)}"></li>
 # ----------------------------------------------------------------------
 %INPUT[admin/shared/LegacySvgFragments]
 <svg th:fragment="iconEmail(classes, linkId)" th:text="|iconEmail(${classes})|"></svg>
@@ -24,8 +24,8 @@ item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
 <svg th:fragment="iconEdit(classes)" th:text="|iconEdit(${classes})|"></svg>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div
-  class="cf-admin-program-status-item border-1px border-base-lighter radius-md bg-white"
+<li
+  class="cf-admin-program-status-item border-top-1px border-base-lighter"
 >
   <div class="padding-2">
     <div class="grid-row grid-gap-2 flex-align-center">
@@ -62,4 +62,4 @@ item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
       </div>
     </div>
   </div>
-</div>
+</li>

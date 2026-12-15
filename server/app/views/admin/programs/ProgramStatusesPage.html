@@ -4,9 +4,9 @@
 */-->
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramStatusesPageViewModel"*/-->
-<!--/* Page actions, right of the H1. usa-button-group stacks the buttons
-       full width on mobile. */-->
-<th:block th:fragment="headingActions">
+<!--/* Page actions, below the H1 like the program dashboard's.
+       usa-button-group stacks the buttons full width on mobile. */-->
+<th:block th:fragment="callToAction">
   <ul class="usa-button-group">
     <!--/* Only rendered when there are translatable locales. main.ts follows
            data-redirect-to. */-->
@@ -71,11 +71,18 @@
         th:text="${count == 1} ? #{adminProgramStatuses.oneResult} : #{adminProgramStatuses.results(${#strings.toString(count)})}"
       ></p>
     </div>
-    <th:block th:each="item : ${model.statusItems}">
-      <div
-        th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: statusItem(${item})}"
-      ></div>
-    </th:block>
+    <!--/* One bordered list with a divider between rows, like the version
+           strips on the program dashboard cards. */-->
+    <ul
+      th:unless="${model.statusItems.isEmpty()}"
+      class="usa-list--unstyled border-1px border-base-lighter radius-md bg-white"
+    >
+      <th:block th:each="item, iter : ${model.statusItems}">
+        <li
+          th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: statusItem(${item}, ${iter.first})}"
+        ></li>
+      </th:block>
+    </ul>
     <p
       th:if="${model.statusItems.isEmpty()}"
       class="margin-0"

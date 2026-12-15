@@ -13,7 +13,7 @@ item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
     .build()
 # ----------------------------------------------------------------------
 %INPUT
-<div th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: statusItem(${item})}"></div>
+<li th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: statusItem(${item}, true)}"></li>
 # ----------------------------------------------------------------------
 # Icons are faked so this test stays about the row; each icon has its own
 # thtests under admin/shared/legacySvgFragments/.
@@ -27,8 +27,8 @@ item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
 # grid; only the template's indentation is left inside them once th:if drops
 # the <p>. The trigger button ids are the modal ids + "-button".
 %OUTPUT
-<div
-  class="cf-admin-program-status-item border-1px border-base-lighter radius-md bg-white"
+<li
+  class="cf-admin-program-status-item"
 >
   <div class="padding-2">
     <div class="grid-row grid-gap-2 flex-align-center">
@@ -57,4 +57,4 @@ item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
       </div>
     </div>
   </div>
-</div>
+</li>
