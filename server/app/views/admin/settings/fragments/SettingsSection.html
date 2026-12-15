@@ -1,3 +1,4 @@
+<!--/*@thymesVar id="featureFlags" type="views.shared.FeatureFlags"*/-->
 <!--/*
   A settings section and its contents. Top level sections get an h2 with the
   slugified section name as its id, which the side nav links to; subsections
@@ -7,11 +8,13 @@
 <div th:fragment="topSection(section)">
   <!--/* The admin layout's spacing-0 wrapper zeroes margin-bottom on headings,
          so the wrapper carries the gap below the rule. The side nav links here
-         as plain anchors. */-->
+         as plain anchors; under the legacy fixed header the jump stops short
+         of the header. */-->
   <div class="margin-bottom-1">
     <h2
       th:id="${section.slug}"
       class="font-sans-lg text-bold margin-top-2 line-height-sans-4 padding-top-2 border-bottom-2px border-base-lighter"
+      th:classappend="${featureFlags.isAdminUiMigrationUxRedesignScEnabled()} ? '' : 'cf-legacy-header-anchor'"
       th:text="${section.name}"
     ></h2>
   </div>
