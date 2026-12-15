@@ -92,8 +92,8 @@ public final class MessagesTest {
   @Parameters(method = "foreignLanguageFiles")
   public void messages_keysInForeignLanguageFileAreInPrimaryLanguageFile(String foreignLanguageFile)
       throws Exception {
-    Set<String> keysInPrimaryFile = keysInFile(PRIMARY_LANGUAGE_FILE_PATH);
-    Set<String> keysInForeignLangFile = keysInFile(foreignLanguageFile);
+    Set<String> keysInPrimaryFile = entriesInFile(PRIMARY_LANGUAGE_FILE_PATH).keySet();
+    Set<String> keysInForeignLangFile = entriesInFile(foreignLanguageFile).keySet();
 
     // Checks that the foreign language file is a subset of the primary language file.
     assertThat(keysInPrimaryFile)
@@ -187,10 +187,6 @@ public final class MessagesTest {
         }
       }
     }
-  }
-
-  private static Set<String> keysInFile(String filePath) {
-    return entriesInFile(filePath).keySet();
   }
 
   private static ImmutableSortedMap<String, String> entriesInFile(String filePath) {
