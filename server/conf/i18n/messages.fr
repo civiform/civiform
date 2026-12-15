@@ -2386,7 +2386,7 @@ adminReporting.noteBackLink.ariaLabel=Back to reference {0}
 # Heading for the program reporting page
 reportingProgram.heading={0} rapports
 # Info text about data delay
-reportingProgram.dataDelay=Les données peuvent présenter un retard pouvant aller jusqu'à une heure.
+reportingProgram.dataDelay=Les données peuvent présenter un retard pouvant aller jusqu''à une heure.
 # Caption for the table showing submissions by month for a program
 reportingProgram.caption.submissionsByMonth=Envois par mois
 # Column header for month
