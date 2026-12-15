@@ -1540,7 +1540,7 @@ banner.minute=1 minute
 # Header for data security banner alert
 label.immigrationStatusInfoBanner.heading=Les immigrés et les réfugiés sont les bienvenus ici
 # Aria-label for data security banner alert
-label.immigrationStatusInfoBanner.label=Avis d'information concernant le statut d'immigration
+label.immigrationStatusInfoBanner.label=Avis d''information concernant le statut d''immigration
 # Text in the data security banner explaining how user data is protected when no learn more link is configured
 banner.immigrationStatusInfoBanner.body=Nous ne vous poserons aucune question sur votre nationalité ou votre statut d'immigration.
 # Text in the data security banner explaining how user data is protected - the placeholder says 'here' and is a link to more information
