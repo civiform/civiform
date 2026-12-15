@@ -467,7 +467,7 @@ button.continueApplication=Poursuivre la candidature
 # Button text in the start application section and create account alert that takes users to log in before starting an application.
 button.loginToStartApplication=Se connecter pour lancer la candidature
 # Description text in the create account alert on the program overview page explaining how an account helps the user.
-alert.createAccountDescriptionOverview=Utilisez un compte pour vous reconnecter afin de vérifier l’état d’avancement de votre candidature et de gagner du temps lors de vos candidatures à d’autres programmes.
+alert.createAccountDescriptionOverview=Utilisez un compte pour vous reconnecter afin de vérifier l''état d''avancement de votre candidature et de gagner du temps lors de vos candidatures à d''autres programmes.
 # Top-level heading for the program overview page.  The {0} is the program name.
 heading.programOverview=S''inscrire au programme {0}
 # The text on the button that takes users to the account creation form.
