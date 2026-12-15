@@ -682,7 +682,7 @@ toast.adminProgramImage.imageAndDescriptionSaved=Image enregistrée avec la desc
 # Toast after saving alt text without uploading a new file.
 toast.adminProgramImage.descriptionSet=Description de l''image : {0}
 # Error when alt text cannot be cleared while an image remains.
-toast.adminProgramImage.descriptionNotRemovable=La description ne peut pas être supprimée en raison de la présence d''une image. Supprimez l''image avant de supprimer la description.
+toast.adminProgramImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
 # Toast after deleting a program image
 toast.adminProgramImage.imageRemoved=Image supprimée
 # Message when the program card preview cannot be rendered.
@@ -2419,7 +2419,7 @@ adminApiDocs.tabs.docs=Docs
 adminApiDocs.tabs.schema=Visionneuse de schéma
 
 # Intro paragraph as text before the external-docs link.
-adminApiDocs.intro.beforeLink=Cette page contient la documentation API spécifique aux programmes actifs et brouillons. Une documentation détaillée sur l''authentification, la pagination et les valeurs possibles de chaque champ est disponible à l''adresse :
+adminApiDocs.intro.beforeLink=This page includes program-specific API Documentation for Active and Draft programs. Detailed documentation about authentication, pagination, and every field''s possible values is located at
 # Visible text of the external-docs link in the intro paragraph.
 adminApiDocs.intro.linkText=docs.civiform.us/it-manual/api
 # Intro paragraph as text after the external-docs link.
@@ -2479,7 +2479,7 @@ adminSchemaViewer.selectStatus=Statut :
 # Label for the OpenAPI version selector on the schema viewer page.
 adminSchemaViewer.selectVersion=Version OpenAP :
 # Error generating OpenAPI YAML
-adminSchemaViewer.yamlError=Impossible de générer la version OpenAPI « {0} » pour le programme « {1} » à l'étape « {2} ».
+adminSchemaViewer.yamlError=Unable to generate OpenApi version ''{0}'' for program ''{1}'' at stage ''{2}''.
 
 #------------------------------------------------------------------------------#
 #  ADMIN API KEYS                                                              #
