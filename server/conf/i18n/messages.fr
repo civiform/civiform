@@ -1759,11 +1759,11 @@ description.repeatedSet.hintText=Saisissez une indication aidant les candidats �
 #An informative description below the option to create a new list set question
 description.repeatedSet.createNewQuestion=Créez une nouvelle question de type « ensemble énuméré » à partir de cet écran. Nous l’enregistrerons pour vous dans la banque de questions en vue d’une utilisation ultérieure.
 #An informative description below the option to choose an existing question
-description.repeatedSet.chooseExistingQuestion=Ajoutez une liste existante issue de la banque de questions.
+description.repeatedSet.chooseExistingQuestion=Ajoutez un ensemble énuméré existant issu de la banque de questions.
 # A button for admins to add a child screen (sub screen) to a program
 button.addRepeatedScreen=Ajouter un écran enfant
 # A button for admins to add a nested list set to a program
-button.addNestedRepeatedSet=Ajouter une liste imbriquée
+button.addNestedRepeatedSet=Ajouter un ensemble énuméré imbriqué
 # A button for admins to navigate from a parent screen to its first child screen (sub screen)
 button.continueToChildScreen=Passer à l'écran enfant
 # A button for admins to add a pre-existing enumerator question to a program
