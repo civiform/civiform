@@ -682,7 +682,7 @@ toast.adminProgramImage.imageAndDescriptionSaved=圖檔描述已儲存：{0}
 # Toast after saving alt text without uploading a new file.
 toast.adminProgramImage.descriptionSet=圖檔描述設為 {0}
 # Error when alt text cannot be cleared while an image remains.
-toast.adminProgramImage.descriptionNotRemovable=無法在圖檔仍存在時移除其圖檔描述。請先刪除圖檔，再刪除圖檔描述。
+toast.adminProgramImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
 # Toast after deleting a program image
 toast.adminProgramImage.imageRemoved=已刪除圖檔
 # Message when the program card preview cannot be rendered.
@@ -2419,7 +2419,7 @@ adminApiDocs.tabs.docs=文件
 adminApiDocs.tabs.schema=圖表檢視器
 
 # Intro paragraph as text before the external-docs link.
-adminApiDocs.intro.beforeLink=此頁面包含專供活躍的或尚為草稿之計畫使用的應用程式介面說明書。關於認證、頁碼標註及各欄位可能數值的詳細說明書，可於以下場所找到
+adminApiDocs.intro.beforeLink=This page includes program-specific API Documentation for Active and Draft programs. Detailed documentation about authentication, pagination, and every field''s possible values is located at
 # Visible text of the external-docs link in the intro paragraph.
 adminApiDocs.intro.linkText=docs.civiform.us/it-manual/api
 # Intro paragraph as text after the external-docs link.
@@ -2479,7 +2479,7 @@ adminSchemaViewer.selectStatus=狀態：
 # Label for the OpenAPI version selector on the schema viewer page.
 adminSchemaViewer.selectVersion=OpenApi 版本：
 # Error generating OpenAPI YAML
-adminSchemaViewer.yamlError=無法生成於階段 '{2}' 的 OpenApi 版本 '{0}' 供計畫 '{1}' 使用。
+adminSchemaViewer.yamlError=Unable to generate OpenApi version ''{0}'' for program ''{1}'' at stage ''{2}''.
 
 #------------------------------------------------------------------------------#
 #  ADMIN API KEYS                                                              #
