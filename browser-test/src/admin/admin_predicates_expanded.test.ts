@@ -581,6 +581,61 @@ test.describe('create and edit predicates', () => {
     })
   })
 
+  test('Visibility action dropdown restores saved show/hide selection', async ({
+    page,
+    adminQuestions,
+    adminPrograms,
+    adminPredicates,
+  }) => {
+    await loginAsAdmin(page)
+    const programName = 'Visibility action dropdown restores selection'
+    const questionName = 'visibility-action-q'
+
+    await test.step('Create program with predicate question', async () => {
+      await adminQuestions.addTextQuestion({questionName})
+      await adminPrograms.addProgram(programName)
+      await adminPrograms.editProgramBlockUsingSpec(programName, {
+        name: 'Screen 1',
+        description: 'first screen',
+        questions: [{name: questionName}],
+      })
+      await adminPrograms.addProgramBlockUsingSpec(programName, {
+        name: 'Screen 2',
+        description: 'second screen',
+        questions: [],
+      })
+    })
+
+    await test.step('Save shown-if visibility condition and reopen', async () => {
+      await adminPrograms.goToEditBlockVisibilityPredicatePage(
+        programName,
+        'Screen 2',
+      )
+      await adminPredicates.addPredicates({
+        questionName,
+        action: 'shown if',
+        scalar: 'text',
+        operator: 'is equal to',
+        value: 'hello',
+      })
+      await adminPrograms.goToEditBlockVisibilityPredicatePage(
+        programName,
+        'Screen 2',
+      )
+      await adminPredicates.expectVisibilityAction('SHOW_BLOCK')
+    })
+
+    await test.step('Save hidden-if visibility condition and reopen', async () => {
+      await adminPredicates.selectVisibilityAction('HIDE_BLOCK')
+      await adminPredicates.clickSaveAndExitButton()
+      await adminPrograms.goToEditBlockVisibilityPredicatePage(
+        programName,
+        'Screen 2',
+      )
+      await adminPredicates.expectVisibilityAction('HIDE_BLOCK')
+    })
+  })
+
   test('Populate predicate values across question types', async ({
     page,
     adminQuestions,
