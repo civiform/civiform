@@ -715,7 +715,7 @@ content.predicateEligibilityDescription.v2=Ajoutez des conditions d''admissibili
 # Text informing admins that ineligible applicants will be blocked from submitting an application. This text is followed by a link to edit the program, the full sentence reads "You can change this in the program settings."
 content.blockIneligibleApplicants=Les candidats qui ne remplissent pas les conditions minimales requises ne pourront pas envoyer leur candidature. Vous pouvez modifier cela dans le
 # Text informing admins that ineligible applicants will still be able to submit an application. This text is followed by a link to edit the program, the full sentence reads "You can change this in the program settings."
-content.allowIneligibleApplicants=Les candidats peuvent soumettre leur candidature même s'ils ne remplissent pas les conditions minimales requises. Vous pouvez modifier cela dans le
+content.allowIneligibleApplicants=Les candidats peuvent soumettre leur candidature même s''ils ne remplissent pas les conditions minimales requises. Vous pouvez modifier cela dans le
 # Link to edit the program. This text is appended to the long form description for eligibility conditions. The full sentence reads "You can change this in the program settings."
 link.programSettings=paramètres du programme
 
