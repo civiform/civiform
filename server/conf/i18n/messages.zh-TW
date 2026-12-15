@@ -1836,6 +1836,8 @@ adminProgramCard.adminNote=Admin note:
 adminProgramCard.visibilityState=Visibility state:
 # Label preceding the categories a program is tagged with.
 adminProgramCard.categories=Categories:
+# Button in the program header on the edit predicate page that opens the program details form.
+adminProgramHeader.editProgramDetails=Edit program details
 # Follows the number 1. The full text reads "1 screen, 5 questions".
 adminProgramCard.screen=screen,
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
@@ -1872,9 +1874,9 @@ adminProgramCard.applications=Applications
 # Heading above the date range that filters the list of applications.
 adminApplicationsList.filter.dateRange=Applications submitted
 # Label of the field for the start of the date range.
-adminApplicationsList.filter.from=from:
+adminApplicationsList.filter.from=From
 # Label of the field for the end of the date range.
-adminApplicationsList.filter.until=until:
+adminApplicationsList.filter.until=Until
 # Label of the search field that filters the list of applications.
 adminApplicationsList.filter.search=Search by name, email, phone number, or application ID
 # Label of the selector that filters applications by status.
@@ -2032,7 +2034,7 @@ adminProgramStatuses.delete.heading=Delete this status
 # Warning shown before deleting a status.
 adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
 # Label of the field for the name of a status.
-adminProgramStatuses.name=Status name (required)
+adminProgramStatuses.name=Status name
 # Label of the field for the email applicants get when they are given a status.
 adminProgramStatuses.emailBody=Email the applicant about the status change
 
@@ -2194,8 +2196,6 @@ adminProgramForm.close=Close
 adminProgramAdmins.back=Back
 # Heading of the page for managing who administers a program. {0} is the name of the program.
 adminProgramAdmins.heading=Manage admins for program: {0}
-# Heading above the form for adding an admin to the program.
-adminProgramAdmins.add.heading=Add new admin
 # Label of the field for the email address of an admin to add to the program.
 adminProgramAdmins.add.email=Admin email address (Email address is case-sensitive)
 # Button that adds an admin to the program.
