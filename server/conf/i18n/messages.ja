@@ -682,7 +682,7 @@ toast.adminProgramImage.imageAndDescriptionSaved=画像を説明と一緒に保�
 # Toast after saving alt text without uploading a new file.
 toast.adminProgramImage.descriptionSet=画像説明を{0}に設定しています
 # Error when alt text cannot be cleared while an image remains.
-toast.adminProgramImage.descriptionNotRemovable=画像が含まれているため説明を削除できません。説明の前に画像を削除してください。
+toast.adminProgramImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
 # Toast after deleting a program image
 toast.adminProgramImage.imageRemoved=画像を削除しました
 # Message when the program card preview cannot be rendered.
@@ -2419,7 +2419,7 @@ adminApiDocs.tabs.docs=ドキュメント
 adminApiDocs.tabs.schema=スキーマビューア
 
 # Intro paragraph as text before the external-docs link.
-adminApiDocs.intro.beforeLink=このページには、現行およびドラフト段階のプログラム向けにプログラム固有のAPIドキュメントが掲載されています。認証、ページネーション、各フィールドの有効な値に関する詳しいドキュメントは次に保管されています：
+adminApiDocs.intro.beforeLink=This page includes program-specific API Documentation for Active and Draft programs. Detailed documentation about authentication, pagination, and every field''s possible values is located at
 # Visible text of the external-docs link in the intro paragraph.
 adminApiDocs.intro.linkText=docs.civiform.us/it-manual/api
 # Intro paragraph as text after the external-docs link.
@@ -2479,7 +2479,7 @@ adminSchemaViewer.selectStatus=ステータス：
 # Label for the OpenAPI version selector on the schema viewer page.
 adminSchemaViewer.selectVersion=OpenAPIバージョン：
 # Error generating OpenAPI YAML
-adminSchemaViewer.yamlError=ステージ '{2}'ではプログラム'{1}'用のOpenAPIバージョン'{0}'を生成できません。
+adminSchemaViewer.yamlError=Unable to generate OpenApi version ''{0}'' for program ''{1}'' at stage ''{2}''.
 
 #------------------------------------------------------------------------------#
 #  ADMIN API KEYS                                                              #
