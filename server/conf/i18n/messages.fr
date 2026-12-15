@@ -1687,7 +1687,7 @@ label.repeatedSet.initialQuestionAdminId=Identifiant administrateur :
 # Description in the "Initial question" section of the enumerator question edit form, explaining what the initial question is
 description.repeatedSet.initialQuestionAdminId=Les candidats utilisent cette question pour ajouter chaque élément ou personne à la liste définie.
 # Warning shown on the list set screen after an admin picks an initial question for a list set that does not have one yet, before they save it
-alert.repeatedSet.backfillSaveWarning=Vous ne pourrez plus supprimer la question initiale une fois que vous l'aurez enregistrée.
+alert.repeatedSet.backfillSaveWarning=Vous ne pourrez plus supprimer la question initiale une fois que vous l''aurez enregistrée.
 # Shown before the save warning when exactly one other program also uses this list set. {0} is "1 program", shown in bold
 alert.repeatedSet.backfillSaveWarningOneProgram=Cela mettra également à jour {0} qui utilise cet ensemble énuméré.
 # Shown before the save warning when several other programs also use this list set. {0} is the number of programs with the word "programs", shown in bold
