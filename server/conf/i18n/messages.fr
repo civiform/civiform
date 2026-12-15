@@ -1755,7 +1755,7 @@ description.repeatedSet.adminId=Nous remplirons cet identifiant en fonction de v
 # An informative description above the question text input field to help admins understand what to enter in that field.
 description.repeatedSet.questionText=Saisissez le texte invitant les candidats à ajouter chaque élément ou personne.
 # An informative description above the hint text input field to help admins understand what to enter in that field.
-description.repeatedSet.hintText=Saisissez une indication aidant les candidats à déterminer ce qu’ils doivent ajouter. Par exemple : « Ne vous incluez pas vous-même. »
+description.repeatedSet.hintText=Saisissez une indication aidant les candidats à déterminer ce qu''ils doivent ajouter. Par exemple : « Ne vous incluez pas vous-même. »
 #An informative description below the option to create a new list set question
 description.repeatedSet.createNewQuestion=Créez une nouvelle question de type « ensemble énuméré » à partir de cet écran. Nous l’enregistrerons pour vous dans la banque de questions en vue d’une utilisation ultérieure.
 #An informative description below the option to choose an existing question
