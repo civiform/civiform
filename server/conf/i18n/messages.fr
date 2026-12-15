@@ -1765,7 +1765,7 @@ button.addRepeatedScreen=Ajouter un écran enfant
 # A button for admins to add a nested list set to a program
 button.addNestedRepeatedSet=Ajouter un ensemble énuméré imbriqué
 # A button for admins to navigate from a parent screen to its first child screen (sub screen)
-button.continueToChildScreen=Passer à l'écran enfant
+button.continueToChildScreen=Passer à l''écran enfant
 # A button for admins to add a pre-existing enumerator question to a program
 button.addQuestion=Ajouter une question
 # A button on a question card for admins to remove the question from the screen.
