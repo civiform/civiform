@@ -567,7 +567,7 @@ public final class ProgramIndexPageMapperTest {
     ModalModel publish = modal(mapper.map(params().build()), ModalModel.Type.PUBLISH_PROGRAM);
 
     assertThat(publish.getId()).isEqualTo("publish-modal-my-program");
-    assertThat(publish.getWidthClass()).isEqualTo("maxw-mobile-lg");
+    assertThat(publish.getWidthClass()).isEqualTo("maxw-tablet");
     assertThat(publish.getActionUrl()).isEqualTo("/admin/programs/5/publish");
     assertThat(publish.getTitle())
         .isEqualTo(
