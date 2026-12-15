@@ -1749,7 +1749,7 @@ heading.repeatedQuestions=Questions répétées
 # Heading above the questions section on a repeated screen, naming what the applicant lists on the parent list set screen. {0} is that item, and will be a singular noun,for example "household member".
 heading.repeatedQuestionsAboutEntity=Questions répétées concernant chaque {0}
 # Informative text above the listed entity input field to help admins understand what to enter in that field.
-description.repeatedSet.listedEntity=Saisissez les éléments ou les personnes qu’un candidat doit énumérer, tels que « membre du foyer » ou « source de revenus ».
+description.repeatedSet.listedEntity=Saisissez les éléments ou les personnes qu''un candidat doit énumérer, tels que « membre du foyer » ou « source de revenus ».
 # Informative text above the admin ID input field telling admins that an ID will be auto-generated based on the wording they entered in the preview field.
 description.repeatedSet.adminId=Nous remplirons cet identifiant en fonction de votre saisie ci-dessus. Veuillez le personnaliser si nécessaire.
 # An informative description above the question text input field to help admins understand what to enter in that field.
