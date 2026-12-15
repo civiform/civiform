@@ -682,7 +682,7 @@ toast.adminProgramImage.imageAndDescriptionSaved=Nai-save ang larawan gamit ang 
 # Toast after saving alt text without uploading a new file.
 toast.adminProgramImage.descriptionSet=Nai-set ang paglalarawan ng larawan sa {0}
 # Error when alt text cannot be cleared while an image remains.
-toast.adminProgramImage.descriptionNotRemovable=Ang paglalarawan ay hindi maaaring alisin dahil may larawan. Tanggalin ang larawan bago tanggalin ang paglalarawan.
+toast.adminProgramImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
 # Toast after deleting a program image
 toast.adminProgramImage.imageRemoved=Inalis ang larawan
 # Message when the program card preview cannot be rendered.
@@ -2419,7 +2419,7 @@ adminApiDocs.tabs.docs=Mga dokumento
 adminApiDocs.tabs.schema=Tagatingin ng schema
 
 # Intro paragraph as text before the external-docs link.
-adminApiDocs.intro.beforeLink=Kasama sa pahinang ito ang partikular sa programa na Dokumentasyon ng API para sa mga Aktibo at Draft na programa. Ang detalyadong dokumentasyon tungkol sa pagpapatunay, pahinasyon, at mga posibleng value ng bawat field ay nasa
+adminApiDocs.intro.beforeLink=This page includes program-specific API Documentation for Active and Draft programs. Detailed documentation about authentication, pagination, and every field''s possible values is located at
 # Visible text of the external-docs link in the intro paragraph.
 adminApiDocs.intro.linkText=docs.civiform.us/it-manual/api
 # Intro paragraph as text after the external-docs link.
@@ -2479,7 +2479,7 @@ adminSchemaViewer.selectStatus=Katayuan:
 # Label for the OpenAPI version selector on the schema viewer page.
 adminSchemaViewer.selectVersion=Bersyon ng OpenAPI:
 # Error generating OpenAPI YAML
-adminSchemaViewer.yamlError=Hindi mabuo ang bersyon ng OpenAPI na '{0}' para sa programang '{1}' sa yugtong '{2}'.
+adminSchemaViewer.yamlError=Unable to generate OpenApi version ''{0}'' for program ''{1}'' at stage ''{2}''.
 
 #------------------------------------------------------------------------------#
 #  ADMIN API KEYS                                                              #
