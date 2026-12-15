@@ -1655,7 +1655,7 @@ option.repeatedSet.chooseExisting=Choisir un ensemble existant
 # Label for the new list set form
 label.repeatedSet.newSetForm=Créer un nouvel ensemble ensemble énuméré
 # Label for the text input field asking what type of entity users will be listing (e.g., household members)
-input.repeatedSet.listedEntity=Qu'est-ce qui est énuméré?
+input.repeatedSet.listedEntity= Qu''est-ce qui est énuméré?
 # Label for the text input field asking for the admin identifier of the list set
 input.repeatedSet.adminId=Identifiant administrateur de l'ensemble énuméré
 # A text input field asking admins for the text that will prompt applicants to list out the entity
