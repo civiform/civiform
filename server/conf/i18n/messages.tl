@@ -2419,7 +2419,7 @@ adminApiDocs.tabs.docs=Mga dokumento
 adminApiDocs.tabs.schema=Tagatingin ng schema
 
 # Intro paragraph as text before the external-docs link.
-adminApiDocs.intro.beforeLink=This page includes program-specific API Documentation for Active and Draft programs. Detailed documentation about authentication, pagination, and every field''s possible values is located at
+adminApiDocs.intro.beforeLink=Kasama sa pahinang ito ang partikular sa programa na Dokumentasyon ng API para sa mga Aktibo at Draft na programa. Ang detalyadong dokumentasyon tungkol sa pagpapatunay, pahinasyon, at mga posibleng value ng bawat field ay nasa
 # Visible text of the external-docs link in the intro paragraph.
 adminApiDocs.intro.linkText=docs.civiform.us/it-manual/api
 # Intro paragraph as text after the external-docs link.
