@@ -2479,7 +2479,7 @@ adminSchemaViewer.selectStatus=Katayuan:
 # Label for the OpenAPI version selector on the schema viewer page.
 adminSchemaViewer.selectVersion=Bersyon ng OpenAPI:
 # Error generating OpenAPI YAML
-adminSchemaViewer.yamlError=Unable to generate OpenApi version ''{0}'' for program ''{1}'' at stage ''{2}''.
+adminSchemaViewer.yamlError=Hindi mabuo ang bersyon ng OpenAPI na '{0}' para sa programang '{1}' sa yugtong '{2}'.
 
 #------------------------------------------------------------------------------#
 #  ADMIN API KEYS                                                              #
