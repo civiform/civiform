@@ -6,6 +6,7 @@ import static java.util.concurrent.CompletableFuture.failedFuture;
 
 import actions.ApplicantAccessAction;
 import actions.FileUploadImprovementsEnabledAction;
+import actions.ProgramAccessAction;
 import auth.Authorizers;
 import auth.ProfileUtils;
 import com.google.common.collect.ImmutableList;
@@ -85,7 +86,7 @@ public final class FileUploadController extends CiviFormController {
   // writes the file to cloud storage. @Secure must stay first: the actions after it need the
   // signed in user.
   @Secure(authorizers = DefaultAuthorizers.IS_AUTHENTICATED)
-  @With(FileUploadImprovementsEnabledAction.class)
+  @With({FileUploadImprovementsEnabledAction.class, ProgramAccessAction.class})
   @BodyParser.Of(ApplicantStreamingMultipartBodyParser.class)
   public CompletionStage<Result> hxSelectFileForUpload(
       Request request, long programId, String blockId) {
@@ -98,7 +99,11 @@ public final class FileUploadController extends CiviFormController {
   }
 
   @Secure(authorizers = Authorizers.Labels.TI_OR_CIVIFORM_ADMIN)
-  @With({FileUploadImprovementsEnabledAction.class, ApplicantAccessAction.class})
+  @With({
+    FileUploadImprovementsEnabledAction.class,
+    ApplicantAccessAction.class,
+    ProgramAccessAction.class
+  })
   @BodyParser.Of(ApplicantStreamingMultipartBodyParser.class)
   public CompletionStage<Result> hxSelectFileForUploadWithApplicantId(
       Request request, long applicantId, long programId, String blockId) {
@@ -205,6 +210,7 @@ public final class FileUploadController extends CiviFormController {
    * list and related UI (validation errors, number of allowed uploads left).
    */
   @Secure(authorizers = DefaultAuthorizers.IS_AUTHENTICATED)
+  @With(ProgramAccessAction.class)
   public CompletionStage<Result> hxRemoveFile(Request request, long programId, String blockId) {
     if (!settingsManifest.getFileUploadQuestionImprovementsEnabled(request)) {
       return CompletableFuture.completedFuture(notFound());
@@ -219,6 +225,7 @@ public final class FileUploadController extends CiviFormController {
   }
 
   @Secure(authorizers = Authorizers.Labels.TI_OR_CIVIFORM_ADMIN)
+  @With(ProgramAccessAction.class)
   public CompletionStage<Result> hxRemoveFileWithApplicantId(
       Request request, long applicantId, long programId, String blockId) {
     if (!settingsManifest.getFileUploadQuestionImprovementsEnabled(request)) {

@@ -307,20 +307,14 @@ export class AdminQuestions {
   async expectQuestionProgramReferencesText({
     questionName,
     expectedProgramReferencesText,
-    version,
   }: {
     questionName: string
     expectedProgramReferencesText: string
-    version: 'draft' | 'active'
   }) {
     await this.gotoAdminQuestionsPage()
-    const programReferencesText = await this.page.innerText(
-      this.selectWithinQuestionTableRow(
-        questionName,
-        `:has-text("${version}")`,
-      ),
-    )
-    expect(programReferencesText).toContain(expectedProgramReferencesText)
+    await expect(
+      this.page.locator(this.selectProgramReferencesFromRow(questionName)),
+    ).toContainText(expectedProgramReferencesText, {useInnerText: true})
   }
 
   async clickOnProgramReferencesModal(

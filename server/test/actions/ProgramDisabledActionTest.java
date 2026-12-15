@@ -3,11 +3,14 @@ package actions;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static support.FakeRequestBuilder.createHandlerDef;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
+import auth.ProgramAccessChecks;
 import auth.ProgramAcls;
 import com.google.common.collect.ImmutableList;
 import controllers.FlashKey;
@@ -20,6 +23,7 @@ import models.LifecycleStage;
 import models.ProgramModel;
 import models.VersionModel;
 import org.junit.Test;
+import org.mockito.ArgumentCaptor;
 import play.mvc.Action;
 import play.mvc.Http.Request;
 import play.mvc.Result;
@@ -80,7 +84,7 @@ public final class ProgramDisabledActionTest extends ResetPostgres {
 
     // Set up a mock for the delegate action
     Action.Simple delegateMock = mock(Action.Simple.class);
-    when(delegateMock.call(request)).thenReturn(CompletableFuture.completedFuture(null));
+    when(delegateMock.call(any(Request.class))).thenReturn(CompletableFuture.completedFuture(null));
     action.delegate = delegateMock;
     Result result = action.call(request).toCompletableFuture().join();
 
@@ -101,7 +105,7 @@ public final class ProgramDisabledActionTest extends ResetPostgres {
 
     // Set up a mock for the delegate action
     Action.Simple delegateMock = mock(Action.Simple.class);
-    when(delegateMock.call(request)).thenReturn(CompletableFuture.completedFuture(null));
+    when(delegateMock.call(any(Request.class))).thenReturn(CompletableFuture.completedFuture(null));
     action.delegate = delegateMock;
     Result result = action.call(request).toCompletableFuture().join();
 
@@ -216,7 +220,7 @@ public final class ProgramDisabledActionTest extends ResetPostgres {
     ProgramDisabledAction action = instanceOf(ProgramDisabledAction.class);
 
     Action.Simple delegateMock = mock(Action.Simple.class);
-    when(delegateMock.call(request)).thenReturn(CompletableFuture.completedFuture(null));
+    when(delegateMock.call(any(Request.class))).thenReturn(CompletableFuture.completedFuture(null));
     action.delegate = delegateMock;
 
     Result result = action.call(request).toCompletableFuture().join();
@@ -242,7 +246,7 @@ public final class ProgramDisabledActionTest extends ResetPostgres {
     ProgramDisabledAction action = instanceOf(ProgramDisabledAction.class);
     AtomicReference<String> delegateThreadName = new AtomicReference<>();
     Action.Simple delegateMock = mock(Action.Simple.class);
-    when(delegateMock.call(request))
+    when(delegateMock.call(any(Request.class)))
         .thenAnswer(
             invocation -> {
               delegateThreadName.set(Thread.currentThread().getName());
@@ -273,7 +277,7 @@ public final class ProgramDisabledActionTest extends ResetPostgres {
     ProgramDisabledAction action = instanceOf(ProgramDisabledAction.class);
     AtomicReference<String> delegateThreadName = new AtomicReference<>();
     Action.Simple delegateMock = mock(Action.Simple.class);
-    when(delegateMock.call(request))
+    when(delegateMock.call(any(Request.class)))
         .thenAnswer(
             invocation -> {
               delegateThreadName.set(Thread.currentThread().getName());
@@ -306,7 +310,7 @@ public final class ProgramDisabledActionTest extends ResetPostgres {
     ProgramDisabledAction action = instanceOf(ProgramDisabledAction.class);
     AtomicReference<String> delegateThreadName = new AtomicReference<>();
     Action.Simple delegateMock = mock(Action.Simple.class);
-    when(delegateMock.call(request))
+    when(delegateMock.call(any(Request.class)))
         .thenAnswer(
             invocation -> {
               delegateThreadName.set(Thread.currentThread().getName());
@@ -318,5 +322,32 @@ public final class ProgramDisabledActionTest extends ResetPostgres {
 
     assertNull(result);
     assertThat(delegateThreadName.get()).isNotNull().doesNotContain("database.dispatcher");
+  }
+
+  @Test
+  public void testNonDisabledProgram_handsTheActiveProgramToTheDelegate() {
+    ProgramModel program = createProgram(DisplayMode.PUBLIC, LifecycleStage.ACTIVE);
+    Request request =
+        fakeRequestBuilder()
+            .flash(Map.of(FlashKey.REDIRECTED_FROM_PROGRAM_SLUG, program.getSlug()))
+            .build();
+    ProgramDisabledAction action = instanceOf(ProgramDisabledAction.class);
+    Action.Simple delegateMock = mock(Action.Simple.class);
+    when(delegateMock.call(any(Request.class))).thenReturn(CompletableFuture.completedFuture(null));
+    action.delegate = delegateMock;
+
+    action.call(request).toCompletableFuture().join();
+
+    ArgumentCaptor<Request> delegateRequest = ArgumentCaptor.forClass(Request.class);
+    verify(delegateMock).call(delegateRequest.capture());
+    assertThat(
+            delegateRequest
+                .getValue()
+                .attrs()
+                .getOptional(ProgramAccessChecks.ACTIVE_PROGRAM_DEFINITION))
+        .hasValueSatisfying(
+            programDefinition ->
+                assertThat(programDefinition.adminName())
+                    .isEqualTo(program.getProgramDefinition().adminName()));
   }
 }

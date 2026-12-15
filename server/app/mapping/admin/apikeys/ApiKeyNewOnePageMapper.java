@@ -28,6 +28,7 @@ public final class ApiKeyNewOnePageMapper {
         // always re-renders the form, as the legacy view did.
         .showForm(maybeForm.isPresent() || !programNames.isEmpty())
         .formActionUrl(controllers.admin.routes.AdminApiKeysController.create().url())
+        .cancelUrl(controllers.admin.routes.AdminApiKeysController.index().url())
         .keyNameValue(fieldValue(maybeForm, ApiKeyService.FORM_FIELD_NAME_KEY_NAME))
         .expirationValue(fieldValue(maybeForm, ApiKeyService.FORM_FIELD_NAME_EXPIRATION))
         .subnetValue(fieldValue(maybeForm, ApiKeyService.FORM_FIELD_NAME_SUBNET))

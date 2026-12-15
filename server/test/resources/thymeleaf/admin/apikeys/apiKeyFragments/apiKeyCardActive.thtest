@@ -1,9 +1,9 @@
 %NAME apiKeyCard - active key shows the retire form and its program grants
 %TEMPLATE_MODE HTML
 %MESSAGES
-adminApiKeys.card.id=ID: {0}
-adminApiKeys.card.allowedSubnets=Allowed subnets: {0}
-adminApiKeys.card.expiresOn=Expires on: {0}
+adminApiKeys.card.id=ID:
+adminApiKeys.card.allowedSubnets=Allowed subnets:
+adminApiKeys.card.expiresOn=Expires on:
 adminApiKeys.card.created=Created {0}
 adminApiKeys.card.createdBy=Created by {0}
 adminApiKeys.card.lastUsedBy=Last used by {0}
@@ -40,49 +40,58 @@ apiKey = @views.admin.apikeys.ApiKeyIndexPageViewModel$ApiKey@builder() \
 # ----------------------------------------------------------------------
 %OUTPUT
 <div
-  class="width-full margin-bottom-3 padding-2 bg-white border-1px border-base-lighter radius-md shadow-3"
+  class="width-full margin-bottom-4 bg-white border-1px border-base-lighter radius-md"
 >
-  <h2 class="margin-top-0 margin-bottom-1 cf-api-key-name">
-    Test API key<span class="text-base-dark font-sans-xs text-normal"> active</span>
-  </h2>
-  <div class="display-flex flex-justify flex-wrap">
-    <div>
-      <p class="margin-0 cf-bt-api-key-id">ID: key-id</p>
-      <p class="margin-0 text-base-dark font-sans-xs">Allowed subnets: 1.1.1.1/32</p>
-      <p class="margin-0 text-base-dark font-sans-xs cf-bt-date">Expires on: 2100-01-01</p>
-    </div>
-    <div class="font-sans-3xs">
-      <p class="margin-0 cf-bt-date">Created 2024/01/01 at 9:00 AM PST</p>
-      <p class="margin-0 cf-bt-api-key-created-by">Created by admin@example.com</p>
-      <p class="margin-0" id="test-api-key-last-call-ip">Last used by N/A</p>
-      <p class="margin-0" id="test-api-key-call-count">Call count: 0</p>
+  <div class="padding-2 font-sans-xs line-height-sans-5">
+    <div class="grid-row grid-gap-2">
+      <div class="grid-col-12 tablet:grid-col-8">
+        <h2 class="margin-0 font-sans-md cf-api-key-name">
+          Test API key<span class="text-base-dark font-sans-xs text-normal"> active</span>
+        </h2>
+        <p class="margin-0">
+          <strong>ID:</strong>
+          <span class="cf-bt-api-key-id">key-id</span>
+        </p>
+        <p class="margin-0">
+          <strong>Allowed subnets:</strong>
+          1.1.1.1/32
+        </p>
+        <p class="margin-0">
+          <strong>Expires on:</strong>
+          <span class="cf-bt-date">2100-01-01</span>
+        </p>
+      </div>
+      <div class="grid-col-12 tablet:grid-col-4 margin-top-2 tablet:margin-top-0">
+        <p class="margin-0 cf-bt-date">Created 2024/01/01 at 9:00 AM PST</p>
+        <p class="margin-0 cf-bt-api-key-created-by">Created by admin@example.com</p>
+        <p class="margin-0" id="test-api-key-last-call-ip">Last used by N/A</p>
+        <p class="margin-0" id="test-api-key-call-count">Call count: 0</p>
+      </div>
     </div>
   </div>
-  <div class="display-flex flex-align-end margin-top-2">
-    <div class="flex-fill margin-right-2">
-      <table class="width-full text-left">
-        <thead>
-          <tr>
-            <th scope="col" class="padding-y-05 padding-right-2">Program name</th>
-            <th scope="col" class="padding-y-05 padding-right-2">Program slug</th>
-            <th scope="col" class="padding-y-05">Permission</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="padding-y-05 padding-right-2">Utility Discount</td>
-            <td class="padding-y-05 padding-right-2">utility-discount</td>
-            <td class="padding-y-05">READ</td>
-          </tr>
-        </tbody>
-      </table>
+  <div
+    class="padding-2 bg-gray-2 border-top-1px border-base-lighter radius-bottom-md font-sans-2xs line-height-sans-6"
+  >
+    <div class="grid-row grid-gap-2">
+      <div class="grid-col-12 tablet:grid-col-4">
+        <span class="text-bold tablet:display-block">Program name<span class="tablet:display-none">:</span></span>
+        <span>Utility Discount</span>
+      </div>
+      <div class="grid-col-12 tablet:grid-col-4">
+        <span class="text-bold tablet:display-block">Program slug<span class="tablet:display-none">:</span></span>
+        <span>utility-discount</span>
+      </div>
+      <div class="grid-col-12 tablet:grid-col-4">
+        <span class="text-bold tablet:display-block">Permission<span class="tablet:display-none">:</span></span>
+        <span>READ</span>
+      </div>
     </div>
     <form
       action="/admin/apiKeys/7/retire"
       method="POST"
       id="retire-test-api-key"
       data-api-key-name="Test API key"
-      class="retire-key-form"
+      class="retire-key-form display-flex flex-justify-end margin-top-2"
     >
       <input hidden value="token" name="csrfToken" />
       <button

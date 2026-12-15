@@ -20,11 +20,6 @@ public final class AdminReportingProgramPageView
   }
 
   @Override
-  protected String pageHeading(AdminReportingProgramPageViewModel model, Messages messages) {
-    return messages.at("reportingProgram.heading", model.getEnUSLocalizedProgramName());
-  }
-
-  @Override
   protected Optional<String> pageIntro(
       AdminReportingProgramPageViewModel model, Messages messages) {
     return Optional.of(messages.at("reportingProgram.dataDelay"));

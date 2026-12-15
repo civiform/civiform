@@ -7,6 +7,7 @@ import actions.ProgramDisabledAction;
 import auth.Authorizers;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import auth.controllers.MissingOptionalException;
 import com.google.common.collect.ImmutableList;
 import controllers.CiviFormController;
@@ -51,6 +52,8 @@ public final class ApplicantAddressCorrectionController extends CiviFormControll
   private final AddressSuggestionJsonSerializer addressSuggestionJsonSerializer;
   private final MonitoringMetricCounters metricCounters;
 
+  private final ProgramAccessChecks programAccessChecks;
+
   @Inject
   public ApplicantAddressCorrectionController(
       ApplicantService applicantService,
@@ -61,7 +64,9 @@ public final class ApplicantAddressCorrectionController extends CiviFormControll
       VersionRepository versionRepository,
       ProgramSlugHandler programSlugHandler,
       AddressSuggestionJsonSerializer addressSuggestionJsonSerializer,
-      MonitoringMetricCounters metricCounters) {
+      MonitoringMetricCounters metricCounters,
+      ProgramAccessChecks programAccessChecks) {
+    this.programAccessChecks = checkNotNull(programAccessChecks);
     super(profileUtils, versionRepository);
     this.applicantService = checkNotNull(applicantService);
     this.messagesApi = checkNotNull(messagesApi);
@@ -150,6 +155,10 @@ public final class ApplicantAddressCorrectionController extends CiviFormControll
         .thenCompose(
             programId ->
                 checkApplicantAuthorization(request, applicantId)
+                    .thenCompose(
+                        v ->
+                            programAccessChecks.checkProgramAuthorization(
+                                request, applicantId, programId))
                     .thenCompose(
                         v ->
                             supplyAsync(
