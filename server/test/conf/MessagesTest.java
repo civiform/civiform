@@ -2,6 +2,8 @@ package conf;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.ImmutableSortedMap;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -20,6 +22,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import junitparams.JUnitParamsRunner;
 import junitparams.Parameters;
+import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -67,6 +70,23 @@ public final class MessagesTest {
           "Arkansas",
           "Charlotte",
           "North Carolina");
+
+  // Cached entries for all messages files, loaded once before tests run.
+  private static ImmutableMap<String, ImmutableSortedMap<String, String>> entriesByFile;
+
+  @BeforeClass
+  public static void loadMessageFiles() throws Exception {
+    ImmutableMap.Builder<String, ImmutableSortedMap<String, String>> builder =
+        ImmutableMap.builder();
+    builder.put(PRIMARY_LANGUAGE_FILE_PATH, readEntriesFromFile(PRIMARY_LANGUAGE_FILE_PATH));
+    builder.put(EN_US_LANGUAGE_FILE_PATH, readEntriesFromFile(EN_US_LANGUAGE_FILE_PATH));
+
+    for (String foreignLanguageFile : foreignLanguageFiles()) {
+      builder.put(foreignLanguageFile, readEntriesFromFile(foreignLanguageFile));
+    }
+
+    entriesByFile = builder.buildOrThrow();
+  }
 
   @Test
   @Parameters(method = "foreignLanguageFiles")
@@ -120,6 +140,25 @@ public final class MessagesTest {
   }
 
   @Test
+  public void messages_primaryFile_escapesApostrophes() {
+    Map<String, String> entriesInPrimaryLanguageFile = entriesInFile(PRIMARY_LANGUAGE_FILE_PATH);
+
+    Map<String, String> entriesWithUnescapedApostrophes =
+        entriesInPrimaryLanguageFile.entrySet().stream()
+            .filter(entry -> entry.getValue().replace("''", "").contains("'"))
+            .collect(
+                Collectors.toMap(
+                    Map.Entry::getKey, Map.Entry::getValue, (v1, v2) -> v1, TreeMap::new));
+
+    assertThat(entriesWithUnescapedApostrophes)
+        .withFailMessage(
+            "Found entries with unescaped apostrophes in %s. Escape apostrophes as '' (see"
+                + " server/conf/i18n/README.md): %s",
+            PRIMARY_LANGUAGE_FILE_PATH, entriesWithUnescapedApostrophes)
+        .isEmpty();
+  }
+
+  @Test
   @Parameters(method = "foreignLanguageFiles")
   public void messages_foreignLanguageFiles_containNoProhibitedCharacters(
       String foreignLanguageFile) throws Exception {
@@ -150,8 +189,16 @@ public final class MessagesTest {
     }
   }
 
-  private static Set<String> keysInFile(String filePath) throws Exception {
-    return new TreeSet<>(entriesInFile(filePath).keySet());
+  private static Set<String> keysInFile(String filePath) {
+    return entriesInFile(filePath).keySet();
+  }
+
+  private static ImmutableSortedMap<String, String> entriesInFile(String filePath) {
+    ImmutableSortedMap<String, String> entries = entriesByFile.get(filePath);
+    if (entries == null) {
+      throw new IllegalArgumentException("Message file was not loaded: " + filePath);
+    }
+    return entries;
   }
 
   /**
@@ -159,7 +206,8 @@ public final class MessagesTest {
    * sorted order, even though the {@link Properties} class reads them into a HashMap with no
    * ordering guarantees (regardless of the ordering of the language files themselves).
    */
-  private static Map<String, String> entriesInFile(String filePath) throws IOException {
+  private static ImmutableSortedMap<String, String> readEntriesFromFile(String filePath)
+      throws IOException {
     try (InputStream input = new FileInputStream(filePath);
         InputStreamReader reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
 
@@ -170,11 +218,11 @@ public final class MessagesTest {
           // Filter out categories, which won't be used like other static strings.
           .filter(entry -> !entry.getKey().toString().startsWith("category.tag."))
           .collect(
-              Collectors.toMap(
+              ImmutableSortedMap.toImmutableSortedMap(
+                  String::compareTo,
                   entry -> (String) entry.getKey(),
                   entry -> (String) entry.getValue(),
-                  (v1, v2) -> v1,
-                  TreeMap::new));
+                  (v1, v2) -> v1));
     }
   }
 
