@@ -2479,7 +2479,7 @@ adminSchemaViewer.selectStatus=Trạng thái:
 # Label for the OpenAPI version selector on the schema viewer page.
 adminSchemaViewer.selectVersion=Phiên bản OpenApi:
 # Error generating OpenAPI YAML
-adminSchemaViewer.yamlError=Không thể tạo phiên bản OpenApi '{0}' cho chương trình '{1}' ở giai đoạn '{2}'.
+adminSchemaViewer.yamlError=Không thể tạo phiên bản OpenApi ''{0}'' cho chương trình ''{1}'' ở giai đoạn ''{2}''.
 
 #------------------------------------------------------------------------------#
 #  ADMIN API KEYS                                                              #
