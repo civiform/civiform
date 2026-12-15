@@ -93,21 +93,19 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
     // files rather than the browser-native "No file selected" text.
     // The span is absent (not in DOM) with 0 files, present with singular text for 1 file,
     // and present with plural text for 2+ files.
-    test('screen reader status reflects file count', async ({
+    test('file count is shown and focused after each upload', async ({
       page,
       applicantQuestions,
     }) => {
       await applicantQuestions.applyProgram(programName)
 
-      // Note: usa-sr-only hides elements via CSS (position/clip), not display:none,
-      // so Playwright treats the span as visible even though it is visually hidden.
       const srStatus = page.locator('[id^="cf-fileupload-sr-status-"]')
 
-      await test.step('Before upload: SR span is absent so browser uses native "No file selected"', async () => {
+      await test.step('Before upload: the count is absent so browser uses native "No file selected"', async () => {
         await expect(srStatus).not.toBeAttached()
       })
 
-      await test.step('After 1 file: SR span shows singular count', async () => {
+      await test.step('After 1 file: the count is singular', async () => {
         await applicantQuestions.answerFileUploadQuestion(
           'some file',
           'file.pdf',
@@ -115,13 +113,13 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
         await waitForHtmxReady(page)
 
         await expect(srStatus).toBeVisible()
-        await expect(srStatus).toContainText('1 file already uploaded')
-        // Focus is on the status so screen readers read the file count.
+        await expect(srStatus).toContainText('1 file uploaded')
+        // Focus is on the count so screen readers read it.
         await expect(srStatus).toBeFocused()
         await validateAccessibility(page)
       })
 
-      await test.step('After 2 files: SR span shows plural count', async () => {
+      await test.step('After 2 files: the count is plural', async () => {
         await applicantQuestions.answerFileUploadQuestion(
           'another file',
           'file2.pdf',
@@ -129,7 +127,7 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
         await waitForHtmxReady(page)
 
         await expect(srStatus).toBeVisible()
-        await expect(srStatus).toContainText('2 files already uploaded')
+        await expect(srStatus).toContainText('2 files uploaded')
         await expect(srStatus).toBeFocused()
       })
     })

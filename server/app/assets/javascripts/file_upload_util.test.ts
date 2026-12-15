@@ -179,7 +179,7 @@ describe('focusFileStatusAfterSwap', () => {
       <div id="question">
         <button id="other">Other</button>
         <input type="file" />
-        ${withStatus ? '<span id="cf-fileupload-sr-status-1" tabindex="-1">1 file already uploaded.</span>' : ''}
+        ${withStatus ? '<span id="cf-fileupload-sr-status-1" tabindex="-1">1 file uploaded</span>' : ''}
       </div>`
     container = document.getElementById('question') as HTMLElement
     input = container.querySelector('input') as HTMLInputElement

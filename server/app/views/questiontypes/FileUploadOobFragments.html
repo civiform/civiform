@@ -23,12 +23,13 @@
   ></div>
 </div>
 
-<!--/* Visually-hidden status that screen readers use to describe the file input.
-     The span's id is referenced by aria-describedby on the input. It sits outside the file
-     list because a <ul> may only contain <li> elements. The server swaps this wrapper after
-     every upload/remove, so the text updates without any JavaScript. When no files are
-     uploaded the span is absent so the browser-native "No file selected" text is used. It has
-     tabindex="-1" so file_upload.ts can focus it, which makes screen readers read the count. */-->
+<!--/* Visible count of the uploaded files, shown above the file list. The span's id is
+     referenced by aria-describedby on the input. It sits outside the file list because a <ul>
+     may only contain <li> elements. The server swaps this wrapper after every upload/remove,
+     so the text updates without any JavaScript. When no files are uploaded the span is absent
+     so the browser-native "No file selected" text is used. It has tabindex="-1" so
+     file_upload.ts can focus it, which makes screen readers read the count and shows
+     sighted keyboard users where focus went. */-->
 <div
   th:fragment="file-status(fileUploadQuestion, oob)"
   th:hx-swap-oob="${oob} ? 'true'"
@@ -37,10 +38,10 @@
   <span
     th:if="${fileUploadQuestion.getFileKeyListValue().isPresent() and !fileUploadQuestion.getFileKeyListValue().get().isEmpty()}"
     th:id="'cf-fileupload-sr-status-' + ${fileUploadQuestion.getQuestionDefinition().getId()}"
-    class="usa-sr-only"
+    class="cf-file-upload-status display-block text-bold margin-top-6 margin-bottom-0"
     tabindex="-1"
     th:with="fileCount=${fileUploadQuestion.getFileKeyListValue().get().size()}"
-    th:text="${fileCount == 1} ? #{input.filesAlreadyUploadedAriaLabel.singular} : #{input.filesAlreadyUploadedAriaLabel.plural(${fileCount})}"
+    th:text="${fileCount == 1} ? #{input.filesUploaded.singular} : #{input.filesUploaded.plural(${fileCount})}"
   ></span>
 </div>
 

@@ -109,6 +109,13 @@ See the radio-option below as an example.
   color: #6b4b00;
 }
 
+// The file count above the uploaded files. file_upload.ts moves focus here after an upload or
+// removal, so it needs a visible focus outline like other focusable elements.
+.cf-file-upload-status:focus {
+  outline: 0.25rem solid #2491ff;
+  outline-offset: 0.25rem;
+}
+
 .cf-radio-option:focus-within {
   @include u-border('blue-40v');
 }

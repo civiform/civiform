@@ -16,7 +16,7 @@ const SERVER_ERRORS_SELECTOR = '[id^="cf-fileupload-validation-errors-"]'
 const SERVER_ERROR_MESSAGE_SELECTOR = `${SERVER_ERRORS_SELECTOR} .cf-question-error-message`
 // The error alerts that file_upload.ts shows and hides in the browser.
 const CLIENT_ERROR_SELECTOR = '[data-fileupload-error]'
-// The visually hidden text the server renders with the number of files uploaded.
+// The text the server renders above the file list with the number of files uploaded.
 const FILE_STATUS_SELECTOR = '[id^="cf-fileupload-sr-status-"]'
 // How long to wait before moving focus, so the page title that screen readers read when the file
 // dialog closes finishes first.
@@ -336,8 +336,8 @@ export const syncServerErrorState = (
 }
 
 /**
- * Moves focus to the file status text after an upload or removal so screen readers read how many
- * files are uploaded. With no files uploaded there is no status text, so focus goes to the file
+ * Moves focus to the file count after an upload or removal so screen readers read how many files
+ * are uploaded and sighted keyboard users see where focus went. With no files uploaded there is no status text, so focus goes to the file
  * input.
  *
  * Changes to a live region were not read reliably in Firefox with VoiceOver. Focusing the file
