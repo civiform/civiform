@@ -1,12 +1,58 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.predicates.EditPredicatePageViewModel"*/-->
 
-<th:block th:fragment="content">
-  <th:block
-    th:replace="~{admin/programs/ProgramHeaderFragment :: programHeader(${model.programHeader()})}"
-  ></th:block>
+<!--/* Program header, rendered by the admin layout around the program name
+       H1: the lifecycle tag above it, then the description, details and edit
+       button below it. */-->
+<th:block th:fragment="aboveHeading">
+  <span
+    th:replace="~{admin/shared/LifecycleTag :: lifecycleTag(${#strings.toLowerCase(model.programHeader().displayTypeName())}, ${model.programHeader().displayTypeName()})}"
+  ></span>
+</th:block>
 
-  <div class="padding-x-4 padding-y-3 usa-prose" id="edit-predicate">
+<th:block th:fragment="callToAction">
+  <!--/* The description is sanitized HTML from TextFormatter.
+         cf-no-margin-padding zeroes the margins on its <p> tags. */-->
+  <div
+    class="cf-no-margin-padding"
+    th:utext="${model.programHeader().programDescription()}"
+  ></div>
+  <!--/* The label spans hug their value spans so no whitespace text node
+         lands between them. */-->
+  <div class="margin-top-1 font-sans-2xs text-base-dark">
+    <div>
+      <span class="text-bold" th:text="|#{adminProgramCard.adminNote} |"></span
+      ><span th:text="${model.programHeader().adminNote()}"></span>
+    </div>
+    <div>
+      <span class="text-bold" th:text="|#{adminProgramCard.categories} |"></span
+      ><span th:text="${model.programHeader().categories()}"></span>
+    </div>
+  </div>
+  <!--/* usa-button-group stacks the buttons full width on mobile. main.ts
+         follows data-redirect-to. */-->
+  <ul class="usa-button-group margin-top-3">
+    <li class="usa-button-group__item">
+      <button
+        type="button"
+        id="header_edit_button"
+        class="usa-button usa-button--outline"
+        th:data-redirect-to="${model.programHeader().editProgramUrl()}"
+        th:text="#{adminProgramHeader.editProgramDetails}"
+      ></button>
+    </li>
+  </ul>
+</th:block>
+
+<th:block th:fragment="content">
+  <!--/* The font size, line height and spacing-2 stand in for the usa-prose
+         this page had on TransitionalLayout. AdminLayout flags usa-prose.
+         There is no side padding: the layout's grid-container lines the
+         content up with the H1. */-->
+  <div
+    class="padding-y-3 font-sans-sm line-height-sans-5 spacing-2"
+    id="edit-predicate"
+  >
     <a
       th:href="${model.blockEditUrl()}"
       th:text="#{link.backToEditProgramBlock(${model.blockName()})}"
@@ -144,7 +190,7 @@
           class="width-mobile-lg padding-top-1"
         >
           <div class="border-top border-base-lighter margin-y-2"></div>
-          <div class="usa-form-group padding-top-1">
+          <div class="usa-form-group spacing-override-3 padding-top-1">
             <label
               class="usa-label"
               th:for="eligibility-message-textarea"

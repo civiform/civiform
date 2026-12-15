@@ -349,7 +349,7 @@ body {
 }
 
 // The program description is rendered HTML, so its <p> tags can't take utility classes.
-.cf-legacy-program-header .cf-no-margin-padding p {
+.cf-no-margin-padding p {
   margin: 0;
   padding: 0;
 }

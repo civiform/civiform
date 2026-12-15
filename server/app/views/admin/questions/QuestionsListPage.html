@@ -25,7 +25,7 @@
              varies per question type. The values come from the mapper's
              fixed QuestionType switch, never from user input. */-->
         <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: __${option.iconFragment}__('width-3 height-3 flex-none margin-right-1', ${option.svgLinkId})}"
+          th:replace="~{admin/shared/LegacySvgFragments :: __${option.iconFragment}__('width-3 height-3 margin-right-1', ${option.svgLinkId})}"
         ></svg>
         <span th:text="${option.label}"></span>
       </a>
@@ -318,7 +318,7 @@
         <!--/* Preprocessed fragment name; values come from the mapper's
              fixed QuestionType switch, never from user input. */-->
         <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: __${row.iconFragment}__('width-3 height-3 flex-none margin-right-2 margin-top-05', null)}"
+          th:replace="~{admin/shared/LegacySvgFragments :: __${row.iconFragment}__('width-3 height-3 margin-right-2 margin-top-05', null)}"
         ></svg>
         <div class="spacing-05 line-height-sans-5">
           <div

@@ -13,7 +13,7 @@ item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
     .build()
 # ----------------------------------------------------------------------
 %INPUT
-<div th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: statusItem(${item})}"></div>
+<li th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: statusItem(${item}, true)}"></li>
 # ----------------------------------------------------------------------
 # Icons are faked so this test stays about the row; each icon has its own
 # thtests under admin/shared/legacySvgFragments/.
@@ -27,30 +27,34 @@ item = @views.admin.programs.ProgramStatusesPageViewModel$StatusItem@builder() \
 # grid; only the template's indentation is left inside them once th:if drops
 # the <p>. The trigger button ids are the modal ids + "-button".
 %OUTPUT
-<div
-  class="cf-admin-program-status-item padding-2 border-bottom-1px border-base-lighter"
+<li
+  class="cf-admin-program-status-item"
 >
-  <div class="grid-row grid-gap-2 flex-align-center">
-    <div class="tablet:grid-col-3 text-bold">Approved</div>
-    <div class="tablet:grid-col-3 font-sans-xs">
-    </div>
-    <div class="tablet:grid-col-3 font-sans-xs">
-    </div>
-    <div class="tablet:grid-col-3 display-flex flex-justify-end">
-      <button
-        id="uuid-delete-button"
-        type="button"
-        class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-2"
+  <div class="padding-2">
+    <div class="grid-row grid-gap-2 flex-align-center">
+      <div class="tablet:grid-col-3 text-bold">Approved</div>
+      <div class="tablet:grid-col-3 font-sans-2xs">
+      </div>
+      <div class="tablet:grid-col-3 font-sans-2xs">
+      </div>
+      <div
+        class="tablet:grid-col-3 display-flex flex-justify-start tablet:flex-justify-end"
       >
-        <svg>iconDelete(usa-icon margin-right-05)</svg><span>Delete</span>
-      </button>
-      <button
-        id="uuid-edit-button"
-        type="button"
-        class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-0"
-      >
-        <svg>iconEdit(usa-icon margin-right-05)</svg><span>Edit</span>
-      </button>
+        <button
+          id="uuid-delete-button"
+          type="button"
+          class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-2"
+        >
+          <svg>iconDelete(usa-icon margin-right-05)</svg><span>Delete</span>
+        </button>
+        <button
+          id="uuid-edit-button"
+          type="button"
+          class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-0"
+        >
+          <svg>iconEdit(usa-icon margin-right-05)</svg><span>Edit</span>
+        </button>
+      </div>
     </div>
   </div>
-</div>
+</li>

@@ -15,14 +15,14 @@ templateGlobals = @views.shared.TemplateGlobals@builder().csrfToken("token").bui
 # ----------------------------------------------------------------------
 %OUTPUT
 <tr>
-  <td class="text-bold">admin@example.com</td>
+  <th scope="row" class="text-bold">admin@example.com</th>
   <td class="text-right">
     <form method="POST" action="/admin/programs/7/admins/delete">
       <input hidden value="token" name="csrfToken" />
       <input type="hidden" value="admin@example.com" name="adminEmail" />
       <button
         type="submit"
-        class="usa-button usa-button--outline display-inline-flex flex-align-center margin-right-0"
+        class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-0"
       >
         <svg>iconDelete(usa-icon margin-right-05)</svg>
         <span>Delete</span>

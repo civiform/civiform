@@ -114,6 +114,14 @@
           class="cf-toast-container position-absolute display-none z-100"
         ></div>
         <div class="grid-container">
+          <!--/* Optional small content above the H1, such as a lifecycle tag. */-->
+          <th:block
+            th:with="aboveHeading=~{${layoutParams.pageTemplate()} :: aboveHeading}"
+          >
+            <div th:if="${aboveHeading != null}" class="margin-bottom-1">
+              <th:block th:replace="${aboveHeading}"></th:block>
+            </div>
+          </th:block>
           <div
             class="display-flex flex-column flex-align-start tablet:flex-row tablet:flex-justify"
           >
@@ -129,7 +137,7 @@
             >
               <div
                 th:if="${headingActions != null}"
-                class="margin-top-2 tablet:margin-top-0 tablet:margin-left-2 flex-none"
+                class="margin-top-2 tablet:margin-top-0 tablet:margin-left-2"
               >
                 <th:block th:replace="${headingActions}"></th:block>
               </div>
