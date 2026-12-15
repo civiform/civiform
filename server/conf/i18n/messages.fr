@@ -1544,7 +1544,7 @@ label.immigrationStatusInfoBanner.label=Avis d''information concernant le statut
 # Text in the data security banner explaining how user data is protected when no learn more link is configured
 banner.immigrationStatusInfoBanner.body=Nous ne vous poserons aucune question sur votre nationalité ou votre statut d''immigration.
 # Text in the data security banner explaining how user data is protected - the placeholder says 'here' and is a link to more information
-banner.immigrationStatusInfoBanner.bodyWithLink=Nous ne vous poserons aucune question concernant votre nationalité ou votre statut d'immigration. Vous pouvez en savoir plus {0}.
+banner.immigrationStatusInfoBanner.bodyWithLink=Nous ne vous poserons aucune question concernant votre nationalité ou votre statut d''immigration. Vous pouvez en savoir plus {0}.
 # Link for more info about the data security banner
 banner.immigrationStatusInfoBanner.linkText=ici
 
