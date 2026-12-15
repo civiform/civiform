@@ -1450,7 +1450,7 @@ adminValidation.multiOptionAdminError=Les noms d''administrateur ne peuvent cont
 staticQuestion.imageEnlargeText = Agrandir l''image
 
 # Label shown to indicate that an image will open in a new tab
-staticQuestion.enlargeImageScreenReaderText=s'ouvre dans un nouvel onglet
+staticQuestion.enlargeImageScreenReaderText=s''ouvre dans un nouvel onglet
 
 #----------------------------------#
 # ERRORS - various error messages  #
