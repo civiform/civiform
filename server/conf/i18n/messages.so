@@ -1755,7 +1755,7 @@ description.repeatedSet.adminId=Waxaan buuxin doonnaa aqoonsigan annagoo ku sala
 # An informative description above the question text input field to help admins understand what to enter in that field.
 description.repeatedSet.questionText=Geli qoraalka u tilmaama codsadayaasha inay ku daraan shay kasta ama qof.
 # An informative description above the hint text input field to help admins understand what to enter in that field.
-description.repeatedSet.hintText=Geli tilmaanta caawisa codsadayaasha inay go'aansadaan waxa lagu darao. Tusaale ahaan, "Naftaada haku darin."
+description.repeatedSet.hintText=Geli tilmaanta caawisa codsadayaasha inay go''aansadaan waxa lagu darao. Tusaale ahaan, "Naftaada haku darin."
 #An informative description below the option to create a new list set question
 description.repeatedSet.createNewQuestion=Ka samee shaashaddan su'aal cusub oo qaybta liiska ah. Waxaan kuugu kaydin doonnaa kaydka su'aalaha si mustaqbalka loo isticmaalo.
 #An informative description below the option to choose an existing question
