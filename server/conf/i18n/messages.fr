@@ -697,7 +697,7 @@ validation.adminQuestionImage.altTextRequired=La description de l''image est obl
 # Error when alt text cannot be cleared while an image remains.
 validation.adminQuestionImage.descriptionNotRemovable=La description ne peut pas être supprimée car une image est présente. Supprimez l''image avant de supprimer la description.
 # Label for the field where the admin enters alt text for the question image.
-label.adminQuestionImage.altText=Saisissez la description de l'image (texte alternatif)
+label.adminQuestionImage.altText=Saisissez la description de l''image (texte alternatif)
 
 #--------------------------------------------------------------------------------------------------------------#
 # ADMIN PREDICATE EDIT - admin-facing text for editing eligibility / visibility predicates in draft programs #
