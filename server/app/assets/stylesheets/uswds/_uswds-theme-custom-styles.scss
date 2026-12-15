@@ -284,14 +284,6 @@ body {
   }
 }
 
-// Anchor targets under the legacy fixed admin header. Jumping to one stops
-// short by the header's height so the header doesn't cover it. The redesigned
-// header scrolls with the page and needs no offset. USWDS has no
-// scroll-margin utility.
-.cf-legacy-header-anchor {
-  scroll-margin-top: units(9);
-}
-
 // The rest of the widescreen main styles are utility classes in TransitionalLayout.html.
 // USWDS has no 1500px breakpoint, so this one stays custom.
 @media (screen and min-width: 1500px) {
