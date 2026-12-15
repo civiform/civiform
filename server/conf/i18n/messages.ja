@@ -2479,7 +2479,7 @@ adminSchemaViewer.selectStatus=ステータス：
 # Label for the OpenAPI version selector on the schema viewer page.
 adminSchemaViewer.selectVersion=OpenAPIバージョン：
 # Error generating OpenAPI YAML
-adminSchemaViewer.yamlError=Unable to generate OpenApi version ''{0}'' for program ''{1}'' at stage ''{2}''.
+adminSchemaViewer.yamlError=ステージ ''{2}''ではプログラム''{1}''用のOpenAPIバージョン''{0}''を生成できません。
 
 #------------------------------------------------------------------------------#
 #  ADMIN API KEYS                                                              #
