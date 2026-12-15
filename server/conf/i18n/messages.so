@@ -2479,7 +2479,7 @@ adminSchemaViewer.selectStatus=Xaalada:
 # Label for the OpenAPI version selector on the schema viewer page.
 adminSchemaViewer.selectVersion=Nooca OpenApi:
 # Error generating OpenAPI YAML
-adminSchemaViewer.yamlError=Aan soo saari karin nuqulka OpenApi '{0}' ee barnaamijka '{1}' wakhtigan '{2}'.
+adminSchemaViewer.yamlError=Aan soo saari karin nuqulka OpenApi ''{0}'' ee barnaamijka ''{1}'' wakhtigan ''{2}''.
 
 #------------------------------------------------------------------------------#
 #  ADMIN API KEYS                                                              #
