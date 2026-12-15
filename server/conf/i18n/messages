@@ -410,6 +410,8 @@ adminTiGroupMembers.signedIn=OK
 adminTiGroupMembers.notSignedIn=Not yet signed in.
 # Button that removes a member from the group.
 adminTiGroupMembers.delete=Delete
+# Column header and stacked-table label for the member name and email column on the trusted intermediary group members page.
+adminTiGroupMembers.nameAndEmail=Name / Email
 
 #------------------------------------------------------------------------#
 # APPLICANT APPLICATION REVIEW PAGE - text when reviewing an application #
@@ -1777,8 +1779,10 @@ tooltip.removeEnumeratorQuestionDisabled=This question cannot be removed because
 #  ADMIN PROGRAMS LIST                                                         #
 #------------------------------------------------------------------------------#
 
-# Button that opens the demographic data dialog, and the button in it that downloads the data.
+# Button in the demographic data dialog that downloads the data.
 adminProgramsList.demographics.download=Download demographic data (CSV)
+# Button that opens the demographic data dialog.
+adminProgramsList.demographics.downloadButton=Download demographic data
 # Button that opens the form for creating a program.
 adminProgramsList.createProgram=Create new program
 # Button that opens a dialog for publishing every draft program.
@@ -1796,9 +1800,9 @@ adminProgramsList.demographics.description=This will download demographic data f
 # Heading above the date range that limits which applications are in the demographic data.
 adminProgramsList.demographics.dateRange=Applications submitted
 # Label of the field for the start of the date range.
-adminProgramsList.demographics.from=From:
+adminProgramsList.demographics.from=Start date
 # Label of the field for the end of the date range.
-adminProgramsList.demographics.until=Until:
+adminProgramsList.demographics.until=End date
 # Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
 adminProgramsList.publish.missingUniversalQuestions=Warning: This program does not use all recommended universal questions.
 # Advice shown below the warning about universal questions.
@@ -1832,6 +1836,8 @@ adminProgramCard.adminNote=Admin note:
 adminProgramCard.visibilityState=Visibility state:
 # Label preceding the categories a program is tagged with.
 adminProgramCard.categories=Categories:
+# Button in the program header on the edit predicate page that opens the program details form.
+adminProgramHeader.editProgramDetails=Edit program details
 # Follows the number 1. The full text reads "1 screen, 5 questions".
 adminProgramCard.screen=screen,
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
@@ -1868,9 +1874,9 @@ adminProgramCard.applications=Applications
 # Heading above the date range that filters the list of applications.
 adminApplicationsList.filter.dateRange=Applications submitted
 # Label of the field for the start of the date range.
-adminApplicationsList.filter.from=from:
+adminApplicationsList.filter.from=From
 # Label of the field for the end of the date range.
-adminApplicationsList.filter.until=until:
+adminApplicationsList.filter.until=Until
 # Label of the search field that filters the list of applications.
 adminApplicationsList.filter.search=Search by name, email, phone number, or application ID
 # Label of the selector that filters applications by status.
@@ -2028,7 +2034,7 @@ adminProgramStatuses.delete.heading=Delete this status
 # Warning shown before deleting a status.
 adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
 # Label of the field for the name of a status.
-adminProgramStatuses.name=Status name (required)
+adminProgramStatuses.name=Status name
 # Label of the field for the email applicants get when they are given a status.
 adminProgramStatuses.emailBody=Email the applicant about the status change
 
@@ -2084,7 +2090,7 @@ adminProgramTranslations.englishText=English text:
 #------------------------------------------------------------------------------#
 
 # Note at the top of the program form. {0} is a red asterisk.
-adminProgramForm.requiredFieldsNote=Fields marked with a {0} are required.
+adminProgramForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
 # Heading above the main settings of the program.
 adminProgramForm.setup.heading=Program setup
 # Label of the field for the name of the program.
@@ -2190,8 +2196,6 @@ adminProgramForm.close=Close
 adminProgramAdmins.back=Back
 # Heading of the page for managing who administers a program. {0} is the name of the program.
 adminProgramAdmins.heading=Manage admins for program: {0}
-# Heading above the form for adding an admin to the program.
-adminProgramAdmins.add.heading=Add new admin
 # Label of the field for the email address of an admin to add to the program.
 adminProgramAdmins.add.email=Admin email address (Email address is case-sensitive)
 # Button that adds an admin to the program.
@@ -2543,6 +2547,8 @@ adminApiKeys.new.programs.description=Select the programs this key grants read a
 adminApiKeys.new.programs.error=Error: You must select at least one program.
 # Button that submits the new API key form.
 adminApiKeys.new.save=Save
+# Cancel button on the new API key form, returns to the API keys list.
+adminApiKeys.new.cancel=Cancel
 # Heading on the page that shows the credentials of a newly created API key.
 adminApiKeys.credentials.heading=Credentials
 # Warning that the credentials of a newly created API key are only shown once.

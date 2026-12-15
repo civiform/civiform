@@ -1,7 +1,7 @@
 %NAME statusTextField - input carrying a validation error
 %TEMPLATE_MODE HTML
 %MESSAGES
-adminProgramStatuses.name=Status name (required)
+adminProgramStatuses.name=Status name
 %CONTEXT
 errors = @com.google.common.collect.ImmutableList@of("Error: This field is required.")
 # ----------------------------------------------------------------------
@@ -13,7 +13,7 @@ errors = @com.google.common.collect.ImmutableList@of("Error: This field is requi
 %OUTPUT
 <div class="usa-form-group usa-form-group--error">
   <label for="abcdefgh" class="usa-label usa-label--error"
-    >Status name (required)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+    >Status name<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
   >
   <div class="display-flex flex-column">
     <input
@@ -22,6 +22,7 @@ errors = @com.google.common.collect.ImmutableList@of("Error: This field is requi
       aria-describedby="abcdefgh-errors"
       aria-invalid="true"
       maxlength="10000"
+      aria-required="true"
       id="abcdefgh"
       name="statusText"
       class="usa-input maxw-full usa-input--error"

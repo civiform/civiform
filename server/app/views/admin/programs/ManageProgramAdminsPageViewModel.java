@@ -10,8 +10,8 @@ import views.BaseViewModel;
 @Builder
 public final class ManageProgramAdminsPageViewModel implements BaseViewModel {
 
-  // Admin name of the program whose admins are being managed; the template
-  // renders it after the "Manage admins for program: " heading prefix.
+  // Admin name of the program whose admins are being managed; the view puts
+  // it in the "Manage admins for program: " page title and heading.
   private final String programAdminName;
 
   // Target of the "Back" link (the programs index page)

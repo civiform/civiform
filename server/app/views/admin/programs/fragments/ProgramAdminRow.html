@@ -6,7 +6,7 @@
   deleteUrl:  the delete form target, shared by every row
 */-->
 <tr th:fragment="adminRow(adminEmail, deleteUrl)">
-  <td class="text-bold" th:text="${adminEmail}"></td>
+  <th scope="row" class="text-bold" th:text="${adminEmail}"></th>
   <td class="text-right">
     <form method="POST" th:action="${deleteUrl}">
       <input
@@ -17,7 +17,7 @@
       <input type="hidden" th:value="${adminEmail}" name="adminEmail" />
       <button
         type="submit"
-        class="usa-button usa-button--outline display-inline-flex flex-align-center margin-right-0"
+        class="usa-button usa-button--unstyled display-inline-flex flex-align-center width-auto margin-right-0"
       >
         <svg
           th:replace="~{admin/shared/LegacySvgFragments :: iconDelete('usa-icon margin-right-05')}"

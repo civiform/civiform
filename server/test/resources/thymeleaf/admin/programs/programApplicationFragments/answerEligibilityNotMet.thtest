@@ -21,7 +21,7 @@ answer = @views.admin.programs.ProgramApplicationPageViewModel$Answer@builder() 
   <div class="grid-col-12 tablet:grid-col-4 text-base-dark">income-q</div>
   <div class="grid-col-12 tablet:grid-col-fill">1000</div>
   <div
-    class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base"
+    class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base-dark"
   >
     <div class="cf-bt-date">Answered on 2024/01/01</div>
     <div>Doesn&#39;t meet eligibility</div>

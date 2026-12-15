@@ -3,12 +3,11 @@ package views.admin.programs;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.TransitionalLayoutBaseView;
+import views.admin.AdminLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /** Thymeleaf view for the new/edit program details page, rendering ProgramFormPage.html. */
-public final class ProgramFormPageView
-    extends TransitionalLayoutBaseView<ProgramFormPageViewModel> {
+public final class ProgramFormPageView extends AdminLayoutBaseView<ProgramFormPageViewModel> {
 
   @Inject
   public ProgramFormPageView(LayoutDeps layoutDeps) {

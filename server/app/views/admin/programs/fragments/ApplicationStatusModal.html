@@ -10,31 +10,31 @@
 <!--/*@thymesVar id="modal" type="views.admin.programs.ProgramApplicationPageViewModel.StatusModal"*/-->
 <form
   th:fragment="statusUpdateForm(programId, applicationId, programName, applicantNameWithApplicationId, modal)"
-  class="cf-program-admin-status-update-form"
+  class="cf-program-admin-status-update-form spacing-3"
 >
-  <input name="programId" th:value="${programId}" hidden />
-  <input name="applicationId" th:value="${applicationId}" hidden />
-  <!--/* Leading/trailing spaces around the messages let the span texts run
-         together into one sentence. */-->
-  <p>
-    <span th:text="|#{adminApplication.statusChange.label} |"></span
-    ><span class="text-bold" th:text="${modal.previousStatusDisplay}"></span
-    ><span class="text-bold" th:text="' -> '"></span
-    ><span class="text-bold" th:text="${modal.statusText}"></span
-    ><span th:text="| #{adminApplication.statusChange.visible}|"></span>
-  </p>
-  <p>
-    <span th:text="|#{adminApplication.statusChange.applicant} |"></span
-    ><span
-      class="text-bold cf-application-id"
-      th:text="${applicantNameWithApplicationId}"
-    ></span>
-  </p>
-  <p>
-    <span th:text="|#{adminApplication.statusChange.program} |"></span
-    ><span class="text-bold" th:text="${programName}"></span>
-  </p>
-  <div class="margin-top-2">
+  <div class="spacing-1">
+    <!--/* Leading/trailing spaces around the messages let the span texts run
+           together into one sentence. */-->
+    <p class="margin-0">
+      <span th:text="|#{adminApplication.statusChange.label} |"></span
+      ><span class="text-bold" th:text="${modal.previousStatusDisplay}"></span
+      ><span class="text-bold" th:text="' -> '"></span
+      ><span class="text-bold" th:text="${modal.statusText}"></span
+      ><span th:text="| #{adminApplication.statusChange.visible}|"></span>
+    </p>
+    <p class="margin-0">
+      <span th:text="|#{adminApplication.statusChange.applicant} |"></span
+      ><span
+        class="text-bold cf-application-id"
+        th:text="${applicantNameWithApplicationId}"
+      ></span>
+    </p>
+    <p class="margin-0">
+      <span th:text="|#{adminApplication.statusChange.program} |"></span
+      ><span class="text-bold" th:text="${programName}"></span>
+    </p>
+  </div>
+  <div>
     <!--/* The new status, and the status this UI was generated for so the
            server can detect a concurrent change. */-->
     <input hidden type="text" name="newStatus" th:value="${modal.statusText}" />
@@ -48,7 +48,7 @@
       <th:block th:case="'NO_EMAIL_CONTENT'">
         <div>
           <input type="checkbox" name="sendEmail" hidden />
-          <p>
+          <p class="margin-0">
             <span
               class="text-bold cf-application-id"
               th:text="${applicantNameWithApplicationId}"
@@ -62,7 +62,7 @@
       <th:block th:case="'NO_APPLICANT_EMAIL'">
         <div>
           <input type="checkbox" name="sendEmail" hidden />
-          <p>
+          <p class="margin-0">
             <span
               class="text-bold"
               th:text="${applicantNameWithApplicationId}"
@@ -100,17 +100,25 @@
       </th:block>
     </th:block>
   </div>
-  <div class="display-flex flex-justify-end margin-top-3">
-    <button
-      type="button"
-      class="cf-modal-close usa-button usa-button--outline"
-      th:text="#{adminApplication.cancel}"
-    ></button>
-    <button
-      type="submit"
-      class="usa-button margin-right-0"
-      th:text="#{adminApplication.statusChange.confirm}"
-    ></button>
-    <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
-  </div>
+  <ul class="usa-button-group flex-align-center">
+    <li class="usa-button-group__item">
+      <button
+        type="submit"
+        class="usa-button"
+        th:text="#{adminApplication.statusChange.confirm}"
+      ></button>
+    </li>
+    <li class="usa-button-group__item">
+      <button
+        type="button"
+        class="cf-modal-close usa-button usa-button--unstyled"
+        th:text="#{adminApplication.cancel}"
+      ></button>
+    </li>
+  </ul>
+  <!--/* Hidden inputs last, so the spacing-3 gaps fall between the visible
+         children. */-->
+  <input name="programId" th:value="${programId}" hidden />
+  <input name="applicationId" th:value="${applicationId}" hidden />
+  <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
 </form>

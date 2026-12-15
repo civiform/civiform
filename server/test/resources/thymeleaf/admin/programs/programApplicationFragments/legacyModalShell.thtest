@@ -1,4 +1,4 @@
-%NAME modal - shell renders the title header, the caller's content fragment, and the close button last
+%NAME modal - shell renders the title heading, the caller's content fragment, and the close button last
 %TEMPLATE_MODE HTML
 %MESSAGES
 adminApplication.close=Close
@@ -19,24 +19,22 @@ modal = @views.admin.programs.ProgramApplicationPageViewModel$NoteModal@builder(
 %OUTPUT
 <div
   id="uuid-modal"
-  aria-labelledby="uuid-modal-title"
   tabindex="0"
-  class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxw-desktop maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="uuid-modal-title"
+  class="cf-modal cf-modal--centered display-none maxw-tablet-lg maxh-viewport overflow-y-auto bg-white radius-md shadow-3 padding-y-6 padding-x-4 tablet:padding-x-10"
 >
-  <div
+  <h2
     id="uuid-modal-title"
-    class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
-  >
-    <div class="font-sans-lg text-base-dark">Edit note</div>
-  </div>
-  <div class="padding-x-3 padding-bottom-3">
-    <form>noteForm(5, 42, uuid-form)</form>
-  </div>
+    class="font-sans-xl text-bold margin-top-0 margin-bottom-3 padding-right-4"
+  >Edit note</h2>
+  <form>noteForm(5, 42, uuid-form)</form>
   <button
     type="button"
     aria-label="Close"
-    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
+    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto text-base-dark"
   >
-    <svg>iconClose(usa-icon usa-icon--size-3)</svg>
+    <svg>iconClose(usa-icon usa-icon--size-4)</svg>
   </button>
 </div>

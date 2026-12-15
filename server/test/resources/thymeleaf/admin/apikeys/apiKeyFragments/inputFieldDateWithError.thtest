@@ -7,7 +7,7 @@
 # modifiers, and the error message between the label and the input.
 %OUTPUT
 <div class="usa-form-group usa-form-group--error">
-  <label for="expiration" class="usa-label usa-label--error">Expiration date</label>
+  <label for="expiration" class="usa-label margin-bottom-1 usa-label--error">Expiration date</label>
   <span id="expiration-errors" class="usa-error-message">Error: Expiration cannot be blank.</span>
   <input
     type="date"
@@ -17,6 +17,6 @@
     maxlength="10000"
     id="expiration"
     name="expiration"
-    class="usa-input usa-input--error"
+    class="usa-input maxw-full usa-input--error"
   />
 </div>

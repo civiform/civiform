@@ -2,7 +2,7 @@
 <!--/*@thymesVar id="model" type="views.admin.apibridge.MessagePartialViewModel"*/-->
 
 <div
-  th:class="'width-tablet usa-alert usa-alert--slim usa-alert--' + ${model.alertType().name().toLowerCase()}"
+  th:class="'maxw-tablet usa-alert usa-alert--slim usa-alert--' + ${model.alertType().name().toLowerCase()}"
   role="alert"
   th:aria-label="${model.alertTypeName()}"
 >

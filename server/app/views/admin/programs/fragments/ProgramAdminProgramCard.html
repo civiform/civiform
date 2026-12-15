@@ -1,118 +1,137 @@
 <!--/*
-  A program card on the program admin's program list page. This page only
-  ever shows a card's active row: no draft row and no extra actions.
+  A program card on the program admin's program list page. Laid out like the
+  program dashboard card: program details on top, then a gray strip for the
+  active version. This page only ever shows the active strip: no draft strip,
+  no program image and no extra actions.
 */-->
 <!--/*@thymesVar id="card" type="views.admin.programs.ProgramAdminIndexPageViewModel.ProgramCard"*/-->
 <div
   th:fragment="programCard(card)"
-  class="cf-admin-program-card grid-row padding-left-3 bg-white border-1px border-base-lighter radius-md shadow-1"
+  class="cf-admin-program-card bg-white border-1px border-base-lighter radius-md"
 >
-  <div
-    class="grid-col-12 desktop:grid-col-3 padding-y-3 padding-right-2 spacing-1"
-  >
-    <div
-      class="cf-program-title font-sans-lg text-bold"
-      th:text="${card.title}"
-    ></div>
-    <div class="cf-program-description text-base-dark">
-      <span th:text="${card.shortDescription}"></span>
-    </div>
-
-    <!--/* Program type indicator. DEFAULT programs have none. Each icon is
-           nested inside its case so only the matching one is included. */-->
-    <th:block th:switch="${card.programType.name()}">
-      <div
-        th:case="'PRE_SCREENER_FORM'"
-        class="display-flex flex-align-center text-bold"
-      >
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconCheck('usa-icon margin-right-05')}"
-        ></svg>
-        <span th:text="#{adminProgramCard.preScreener}"></span>
+  <!--/* The padding sits on a wrapper because grid-gap pulls the grid-row
+         out by half a gutter on each side. */-->
+  <div class="padding-2">
+    <div class="grid-row grid-gap-2">
+      <div class="grid-col-12 tablet:grid-col-fill">
+        <div
+          class="cf-program-title font-sans-sm text-bold line-height-sans-3 margin-bottom-05"
+          th:text="${card.title}"
+        ></div>
+        <div class="cf-program-description font-sans-3xs line-height-sans-6">
+          <span th:text="${card.shortDescription}"></span>
+        </div>
       </div>
-      <div
-        th:case="'EXTERNAL'"
-        class="display-flex flex-align-center text-bold"
-      >
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconLabel('usa-icon margin-right-05')}"
-        ></svg>
-        <span th:text="#{adminProgramCard.externalProgram}"></span>
-      </div>
-    </th:block>
 
-    <!--/* The label spans hug their value spans so no whitespace text node
-           lands between them. The labels' trailing spaces (and the two after
-           "Categories:") are intentional, so they are outside the messages. */-->
-    <div th:if="${card.adminNote != null}">
-      <span class="text-bold" th:text="|#{adminProgramCard.adminNote} |"></span
-      ><span th:text="${card.adminNote}"></span>
-    </div>
-    <div>
-      <span
-        class="text-bold"
-        th:text="|#{adminProgramCard.visibilityState} |"
-      ></span
-      ><span th:text="${card.visibilityState}"></span>
-    </div>
-    <div>
-      <span
-        class="text-bold"
-        th:text="|#{adminProgramCard.categories}  |"
-      ></span
-      ><span th:text="${card.categoriesText}"></span>
+      <!--/* The label spans hug their value spans so no whitespace text node
+             lands between them. The labels' trailing spaces (and the two after
+             "Categories:") are intentional, so they are outside the messages. */-->
+      <div
+        class="grid-col-12 tablet:grid-col-4 font-sans-3xs line-height-sans-6 margin-top-2 tablet:margin-top-0"
+      >
+        <!--/* Program type indicator. DEFAULT programs have none. Each icon is
+               nested inside its case so only the matching one is included. */-->
+        <th:block th:switch="${card.programType.name()}">
+          <div
+            th:case="'PRE_SCREENER_FORM'"
+            class="display-flex flex-align-center text-bold margin-bottom-1"
+          >
+            <svg
+              th:replace="~{admin/shared/LegacySvgFragments :: iconCheck('usa-icon margin-right-1')}"
+            ></svg>
+            <span th:text="#{adminProgramCard.preScreener}"></span>
+          </div>
+          <div
+            th:case="'EXTERNAL'"
+            class="display-flex flex-align-center text-bold margin-bottom-1"
+          >
+            <svg
+              th:replace="~{admin/shared/LegacySvgFragments :: iconLabel('usa-icon margin-right-1')}"
+            ></svg>
+            <span th:text="#{adminProgramCard.externalProgram}"></span>
+          </div>
+        </th:block>
+        <div th:if="${card.adminNote != null}">
+          <span
+            class="text-bold"
+            th:text="|#{adminProgramCard.adminNote} |"
+          ></span
+          ><span th:text="${card.adminNote}"></span>
+        </div>
+        <div>
+          <span
+            class="text-bold"
+            th:text="|#{adminProgramCard.visibilityState} |"
+          ></span
+          ><span th:text="${card.visibilityState}"></span>
+        </div>
+        <div>
+          <span
+            class="text-bold"
+            th:text="|#{adminProgramCard.categories}  |"
+          ></span
+          ><span th:text="${card.categoriesText}"></span>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="grid-col-12 desktop:grid-col-fill">
-    <!--/* data-lifecycle-stage gives Playwright a unique handle on the row. */-->
-    <div
-      data-lifecycle-stage="active"
-      class="display-flex flex-align-center padding-y-3 padding-right-3 hover:bg-base-lightest"
-    >
-      <!--/* Active lifecycle badge. */-->
-      <span class="cf-lifecycle-pill cf-lifecycle-pill--active">
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconNoiseControlOff('usa-icon')}"
-        ></svg
-        ><span th:text="#{adminProgramCard.active}"></span>
-      </span>
-
-      <div class="flex-1 margin-left-2 spacing-05">
-        <!--/* Date and time on wide screens, date only on narrow ones. */-->
-        <div>
-          <span th:text="|#{adminProgramCard.publishedOn} |"></span
-          ><span
-            class="cf-bt-date text-bold display-none desktop:display-inline"
-            th:text="${card.publishedDateTime}"
-          ></span
-          ><span
-            class="cf-bt-date text-bold desktop:display-none"
-            th:text="${card.publishedDate}"
-          ></span>
-        </div>
-        <div>
-          <span class="text-bold" th:text="${card.blockCount}"></span
-          ><span
-            th:text="${card.blockCount == 1} ? | #{adminProgramCard.screen} | : | #{adminProgramCard.screens} |"
-          ></span
-          ><span class="text-bold" th:text="${card.questionCount}"></span
-          ><span
-            th:text="${card.questionCount == 1} ? | #{adminProgramCard.question}| : | #{adminProgramCard.questions}|"
-          ></span>
-        </div>
+  <!--/* Active version strip. data-lifecycle-stage gives Playwright a unique
+         handle on the row. The background and padding sit on a wrapper
+         because grid-gap pulls the grid-row out by half a gutter on each
+         side. */-->
+  <div
+    data-lifecycle-stage="active"
+    class="padding-2 bg-gray-2 border-top-1px border-base-lighter radius-bottom-md font-sans-3xs line-height-sans-6"
+  >
+    <div class="grid-row grid-gap-2">
+      <div
+        class="grid-col-12 tablet:grid-col-auto tablet:flex-align-self-center"
+      >
+        <span
+          th:replace="~{admin/shared/LifecycleTag :: lifecycleTag('active', #{adminProgramCard.active})}"
+        ></span>
       </div>
 
-      <!--/* Row actions; external programs have none. admin_programs.ts
-             copies data-copyable-program-link on click and main.ts follows
-             data-redirect-to. */-->
+      <!--/* Date only on tablet widths, where the column is narrow; date and
+             time otherwise. */-->
+      <div
+        class="grid-col-12 tablet:grid-col-4 margin-top-1 tablet:margin-top-0"
+      >
+        <span th:text="|#{adminProgramCard.publishedOn} |"></span
+        ><span
+          class="cf-bt-date text-bold tablet:display-none desktop:display-inline"
+          th:text="${card.publishedDateTime}"
+        ></span
+        ><span
+          class="cf-bt-date text-bold display-none tablet:display-inline desktop:display-none"
+          th:text="${card.publishedDate}"
+        ></span>
+      </div>
+
+      <div
+        class="grid-col-12 tablet:grid-col-fill margin-top-1 tablet:margin-top-0"
+      >
+        <span class="text-bold" th:text="${card.blockCount}"></span
+        ><span
+          th:text="${card.blockCount == 1} ? | #{adminProgramCard.screen} | : | #{adminProgramCard.screens} |"
+        ></span
+        ><span class="text-bold" th:text="${card.questionCount}"></span
+        ><span
+          th:text="${card.questionCount == 1} ? | #{adminProgramCard.question}| : | #{adminProgramCard.questions}|"
+        ></span>
+      </div>
+
+      <!--/* Row actions, separated by a vertical divider; external programs
+             have none. admin_programs.ts copies data-copyable-program-link on
+             click and main.ts follows data-redirect-to. */-->
       <div
         th:if="${card.programLink != null}"
-        class="display-flex flex-align-center flex-auto"
+        class="grid-col-12 tablet:grid-col-auto tablet:flex-align-self-center display-flex flex-align-center margin-top-1 tablet:margin-top-0"
       >
         <button
           type="button"
-          class="usa-button usa-button--unstyled display-flex flex-align-center width-auto margin-left-2"
+          class="usa-button usa-button--unstyled display-flex flex-align-center width-auto margin-left-0"
           th:data-copyable-program-link="${card.programLink}"
         >
           <svg
@@ -122,7 +141,7 @@
         </button>
         <button
           type="button"
-          class="usa-button usa-button--unstyled display-flex flex-align-center width-auto margin-left-2"
+          class="usa-button usa-button--unstyled display-flex flex-align-center width-auto margin-left-1 padding-left-1 border-left-1px border-primary"
           th:data-redirect-to="${card.applicationsUrl}"
         >
           <svg
