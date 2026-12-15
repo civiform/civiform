@@ -1447,7 +1447,7 @@ adminValidation.multiOptionAdminError=Les noms d''administrateur ne peuvent cont
 #---------------------------------------------------------------------#
 
 #Label shown to enlarge an image in the questions screen
-staticQuestion.imageEnlargeText = Agrandir l'image
+staticQuestion.imageEnlargeText = Agrandir l''image
 
 # Label shown to indicate that an image will open in a new tab
 staticQuestion.enlargeImageScreenReaderText=s'ouvre dans un nouvel onglet
