@@ -16,9 +16,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
-import java.util.TreeMap;
 import java.util.TreeSet;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import junitparams.JUnitParamsRunner;
 import junitparams.Parameters;
@@ -143,12 +141,10 @@ public final class MessagesTest {
   public void messages_primaryFile_escapesApostrophes() {
     Map<String, String> entriesInPrimaryLanguageFile = entriesInFile(PRIMARY_LANGUAGE_FILE_PATH);
 
-    Map<String, String> entriesWithUnescapedApostrophes =
+    ImmutableMap<String, String> entriesWithUnescapedApostrophes =
         entriesInPrimaryLanguageFile.entrySet().stream()
             .filter(entry -> entry.getValue().replace("''", "").contains("'"))
-            .collect(
-                Collectors.toMap(
-                    Map.Entry::getKey, Map.Entry::getValue, (v1, v2) -> v1, TreeMap::new));
+            .collect(ImmutableMap.toImmutableMap(Map.Entry::getKey, Map.Entry::getValue));
 
     assertThat(entriesWithUnescapedApostrophes)
         .withFailMessage(
