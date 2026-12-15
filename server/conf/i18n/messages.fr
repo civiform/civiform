@@ -1717,7 +1717,7 @@ button.repeatedSet.submitNew=Créer un ensemble énuméré
 # Button for admins to add a new list set
 button.repeatedSet.addNew=Écran d'ajout d'un ensemble énuméré
 # Button on the "Choose existing" option of the list set screen that opens the question bank so admins can pick an existing list set
-button.repeatedSet.chooseExisting=Ajouter un ensemble de listes
+button.repeatedSet.chooseExisting=Ajouter un ensemble énuméré
 # Button on the new list set form that opens the question bank so admins can add the initial question
 button.repeatedSet.initialQuestion.add=Ajouter une question initiale
 # Screen-reader-only aria-label for the Remove button on the initial question card. {0} is the question's admin identifier.
