@@ -1741,7 +1741,7 @@ label.repeatedQuestion.associatedListSet=Ensemble énuméré associé
 # Heading above the list set question in the program block editor
 heading.repeatedSet.question=Ensemble énuméré
 # Heading shown above repeated questions in the question bank that are already associated with this list set
-heading.repeatedSet.previouslyUsed=Précédemment utilisé pour cet ensemble de listes
+heading.repeatedSet.previouslyUsed=Précédemment utilisé pour cet ensemble énuméré
 # Heading for the question bank drawer when an admin adds an existing list set to a list set screen
 heading.repeatedSet.questionBank=Ajouter un ensemble de listes
 # Heading above the questions section on repeated screens in the admin program screen editor.
