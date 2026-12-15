@@ -105,7 +105,10 @@ public final class ProgramBlockValidation {
     if (version.getTombstonedQuestionNames().contains(question.getName())) {
       return AddQuestionResult.QUESTION_TOMBSTONED;
     }
-    if (program.hasQuestion(question)) {
+    // Questions that are copied when added can already be in the program: the copy is what gets
+    // added, not the question itself.
+    if (program.hasQuestion(question)
+        && !isCopiedWhenAdded(block, question, enumeratorImprovementsEnabled, isInitialQuestion)) {
       return AddQuestionResult.DUPLICATE;
     }
     if ((!enumeratorImprovementsEnabled && block.hasEnumeratorQuestion())
@@ -136,6 +139,23 @@ public final class ProgramBlockValidation {
           .QUESTION_NOT_IN_ACTIVE_OR_DRAFT_STATE;
     }
     return AddQuestionResult.ELIGIBLE;
+  }
+
+  /**
+   * Whether adding {@code question} to {@code block} saves a copy of it instead of the question
+   * itself. A top-level, non-enumerator question is copied under the enumerator when it is added to
+   * a repeated block or chosen as an initial question. Copies already have an enumeratorId, so they
+   * are never copied again.
+   */
+  public static boolean isCopiedWhenAdded(
+      BlockDefinition block,
+      QuestionDefinition question,
+      boolean enumeratorImprovementsEnabled,
+      boolean isInitialQuestion) {
+    return enumeratorImprovementsEnabled
+        && (isInitialQuestion || block.isRepeated())
+        && !question.isEnumerator()
+        && question.getEnumeratorId().isEmpty();
   }
 
   private boolean isSingleBlockQuestion(

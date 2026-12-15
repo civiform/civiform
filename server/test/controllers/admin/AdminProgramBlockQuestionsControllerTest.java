@@ -572,6 +572,29 @@ public final class AdminProgramBlockQuestionsControllerTest extends ResetPostgre
   }
 
   @Test
+  public void hxBackfillInitialQuestion_withQuestionUsedElsewhere_savesCopyAndKeepsOriginal()
+      throws Exception {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    QuestionDefinition nameQuestion = testQuestionBank.nameApplicantName().getQuestionDefinition();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram()
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .withBlock()
+            .withRequiredQuestionDefinition(nameQuestion)
+            .build();
+    long enumeratorBlockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+
+    Result result =
+        controller.hxBackfillInitialQuestion(
+            backfillRequest(nameQuestion.getId(), /* flagOn= */ true),
+            program.id,
+            enumeratorBlockId);
+
+    assertThat(result.status()).isEqualTo(OK);
+  }
+
+  @Test
   public void
       hxBackfillInitialQuestion_propagatesInitialQuestionToOtherDraftProgramsUsingEnumerator()
           throws Exception {

@@ -645,10 +645,17 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
 
       test('creates the enumerator and attaches a copy of the selected initial question when the form is submitted', async ({
         page,
+        adminPrograms,
         adminQuestions,
       }) => {
         const blockPanel = page.getByTestId('block-panel-edit')
         const initialQuestionSlot = blockPanel.locator('#initial-question-slot')
+
+        await test.step('Add the question to the first screen so it is already used in the program', async () => {
+          await adminPrograms.addQuestionFromQuestionBank(
+            'income-non-repeated-question',
+          )
+        })
 
         await addRepeatedSetBlocks(page)
 
@@ -1559,6 +1566,12 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         name: 'Add child screen',
       })
 
+      await test.step('Add a non-repeated question to the first screen so it is already used in the program', async () => {
+        await adminPrograms.addQuestionFromQuestionBank(
+          'income-non-repeated-question',
+        )
+      })
+
       await test.step('Add a new repeated set', async () => {
         await addRepeatedSetBlocks(page)
       })
@@ -1588,7 +1601,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
         await navigateToRepeatedScreen(page, /* screenNumber= */ 4)
       })
 
-      await test.step('Verify that the question bank has all non-repeated questions', async () => {
+      await test.step('Verify that the question bank has all non-repeated questions, including ones already used in the program', async () => {
         await page.getByRole('button', {name: 'Add question'}).click()
         await expect(
           page.getByText('Admin ID: income-non-repeated-question'),
