@@ -218,7 +218,7 @@ label.statusOn={1} 에 {0}
 # Title of the external program modal that opens when a user clicks on an external program card.
 title.externalProgramModal=다른 웹사이트가 열립니다.
 # Content of the external program modal that opens when a user clicks on an external program card.
-content.externalProgramModal=자세한 내용을 확인하고 신청할 수 있는 프로그램 웹사이트로 이동하려면 '계속'을 클릭하세요.
+content.externalProgramModal=자세한 내용을 확인하고 신청할 수 있는 프로그램 웹사이트로 이동하려면 ''계속''을 클릭하세요.
 
 #------------------------------------------------------------------------------------------------------#
 # TRUSTED INTERMEDIARY DASHBOARD PAGE - text when adding, editing, deleting, or searching for a client #
