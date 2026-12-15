@@ -1757,7 +1757,7 @@ description.repeatedSet.questionText=Saisissez le texte invitant les candidats �
 # An informative description above the hint text input field to help admins understand what to enter in that field.
 description.repeatedSet.hintText=Saisissez une indication aidant les candidats à déterminer ce qu''ils doivent ajouter. Par exemple : « Ne vous incluez pas vous-même. »
 #An informative description below the option to create a new list set question
-description.repeatedSet.createNewQuestion=Créez une nouvelle question de type « ensemble énuméré » à partir de cet écran. Nous l’enregistrerons pour vous dans la banque de questions en vue d’une utilisation ultérieure.
+description.repeatedSet.createNewQuestion=Créez une nouvelle question de type « ensemble énuméré » à partir de cet écran. Nous l''enregistrerons pour vous dans la banque de questions en vue d''une utilisation ultérieure.
 #An informative description below the option to choose an existing question
 description.repeatedSet.chooseExistingQuestion=Ajoutez un ensemble énuméré existant issu de la banque de questions.
 # A button for admins to add a child screen (sub screen) to a program
