@@ -1731,7 +1731,7 @@ text.repeatedSet.screenNameDescription=Les demandeurs verront apparaître, dans 
 #An additional description explaining what the add question button does
 text.repeatedSet.addQuestionDescription=Un ensemble énuméré demande aux demandeurs d''ajouter des éléments ou des personnes à une liste.
 # First paragraph of the information shown to admins when they are adding a question to a repeated screen.
-text.repeatedQuestions.description=Ajoutez les questions auxquelles vous souhaitez que les candidats répondent concernant chaque élément ou personne qu’ils mentionnent.
+text.repeatedQuestions.description=Ajoutez les questions auxquelles vous souhaitez que les candidats répondent concernant chaque élément ou personne qu''ils mentionnent.
 # Second paragraph of the information shown to admins when they are adding a question to a repeated screen, explaining that choosing an existing question saves a copy of it
 text.repeatedQuestions.copyDescription=Si vous choisissez une question existante dans la banque de questions, le système en enregistre une copie pour cet ensemble énuméré. L'original reste inchangé.
 # Information shown on the question create and edit form after an admin selects an initial question, explaining that the question will be repeated
