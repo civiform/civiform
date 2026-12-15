@@ -2419,7 +2419,7 @@ adminApiDocs.tabs.docs=ເອກະສານ
 adminApiDocs.tabs.schema=ໜ້າສະແດງໂຄງສ້າງຂໍ້ມູນ
 
 # Intro paragraph as text before the external-docs link.
-adminApiDocs.intro.beforeLink=This page includes program-specific API Documentation for Active and Draft programs. Detailed documentation about authentication, pagination, and every field''s possible values is located at
+adminApiDocs.intro.beforeLink=ໜ້ານີ້ລວມມີເອກະສານຄູ່ມື API ສໍາລັບການນໍາໃຊ້ ແລະຮ່າງໂປຣແກຣມ. ເອກະສານລາຍລະອຽດກ່ຽວກັບການຢືນຢັນຕົວຕົນ, ການແບ່ງໜ້າ ແລະ ຄ່າທີ່ເປັນໄປໄດ້ຂອງແຕ່ລະຂົງເຂດ ຢູ່ທີ່
 # Visible text of the external-docs link in the intro paragraph.
 adminApiDocs.intro.linkText=docs.civiform.us/it-manual/api
 # Intro paragraph as text after the external-docs link.
