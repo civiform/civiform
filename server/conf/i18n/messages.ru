@@ -410,6 +410,8 @@ adminTiGroupMembers.signedIn=OK
 adminTiGroupMembers.notSignedIn=Not yet signed in.
 # Button that removes a member from the group.
 adminTiGroupMembers.delete=Delete
+# Column header and stacked-table label for the member name and email column on the trusted intermediary group members page.
+adminTiGroupMembers.nameAndEmail=Name / Email
 
 #------------------------------------------------------------------------#
 # APPLICANT APPLICATION REVIEW PAGE - text when reviewing an application #
@@ -1777,8 +1779,10 @@ tooltip.removeEnumeratorQuestionDisabled=Этот вопрос нельзя уд
 #  ADMIN PROGRAMS LIST                                                         #
 #------------------------------------------------------------------------------#
 
-# Button that opens the demographic data dialog, and the button in it that downloads the data.
+# Button in the demographic data dialog that downloads the data.
 adminProgramsList.demographics.download=Download demographic data (CSV)
+# Button that opens the demographic data dialog.
+adminProgramsList.demographics.downloadButton=Download demographic data
 # Button that opens the form for creating a program.
 adminProgramsList.createProgram=Create new program
 # Button that opens a dialog for publishing every draft program.
@@ -1796,9 +1800,9 @@ adminProgramsList.demographics.description=This will download demographic data f
 # Heading above the date range that limits which applications are in the demographic data.
 adminProgramsList.demographics.dateRange=Applications submitted
 # Label of the field for the start of the date range.
-adminProgramsList.demographics.from=From:
+adminProgramsList.demographics.from=Start date
 # Label of the field for the end of the date range.
-adminProgramsList.demographics.until=Until:
+adminProgramsList.demographics.until=End date
 # Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
 adminProgramsList.publish.missingUniversalQuestions=Warning: This program does not use all recommended universal questions.
 # Advice shown below the warning about universal questions.
@@ -2084,7 +2088,7 @@ adminProgramTranslations.englishText=English text:
 #------------------------------------------------------------------------------#
 
 # Note at the top of the program form. {0} is a red asterisk.
-adminProgramForm.requiredFieldsNote=Fields marked with a {0} are required.
+adminProgramForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
 # Heading above the main settings of the program.
 adminProgramForm.setup.heading=Program setup
 # Label of the field for the name of the program.
@@ -2543,6 +2547,8 @@ adminApiKeys.new.programs.description=Select the programs this key grants read a
 adminApiKeys.new.programs.error=Error: You must select at least one program.
 # Button that submits the new API key form.
 adminApiKeys.new.save=Save
+# Cancel button on the new API key form, returns to the API keys list.
+adminApiKeys.new.cancel=Cancel
 # Heading on the page that shows the credentials of a newly created API key.
 adminApiKeys.credentials.heading=Credentials
 # Warning that the credentials of a newly created API key are only shown once.
