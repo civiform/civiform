@@ -1767,7 +1767,7 @@ button.addNestedRepeatedSet=Ku dar qaybta liiska qaybta kale la geliyay
 # A button for admins to navigate from a parent screen to its first child screen (sub screen)
 button.continueToChildScreen=U sii gudub shaashadda hoosaadka
 # A button for admins to add a pre-existing enumerator question to a program
-button.addQuestion=Ku dar su'aasha
+button.addQuestion=Ku dar su''aasha
 # A button on a question card for admins to remove the question from the screen.
 button.removeQuestion=Ka saar
 # A tooltip shown to admins when the delete screen button is disabled
