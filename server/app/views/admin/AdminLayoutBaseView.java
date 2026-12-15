@@ -5,9 +5,11 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
 import com.google.common.collect.ImmutableList;
+import controllers.LanguageUtils;
 import java.time.Clock;
 import java.util.Optional;
 import modules.ThymeleafModule;
+import play.i18n.Lang;
 import play.mvc.Http;
 import services.BundledAssetsFinder;
 import services.DeploymentType;
@@ -15,6 +17,7 @@ import views.BaseView;
 import views.BaseViewModel;
 import views.LayoutTemplate;
 import views.admin.shared.AdminCommonHeader;
+import views.admin.shared.AdminLanguageSelector;
 import views.admin.shared.Footer;
 import views.shared.DemoBanner;
 import views.shared.LayoutDeps;
@@ -31,6 +34,7 @@ public abstract class AdminLayoutBaseView<TModel extends BaseViewModel> extends 
   protected final ProfileUtils profileUtils;
   protected final DeploymentType deploymentType;
   protected final Clock clock;
+  protected final LanguageUtils languageUtils;
 
   public AdminLayoutBaseView(LayoutDeps layoutDeps) {
     checkNotNull(layoutDeps);
@@ -39,6 +43,7 @@ public abstract class AdminLayoutBaseView<TModel extends BaseViewModel> extends 
     this.profileUtils = layoutDeps.profileUtils();
     this.deploymentType = layoutDeps.deploymentType();
     this.clock = layoutDeps.clock();
+    this.languageUtils = layoutDeps.languageUtils();
   }
 
   /** Override to set the active page for top header navigation. */
@@ -72,6 +77,8 @@ public abstract class AdminLayoutBaseView<TModel extends BaseViewModel> extends 
             .isApiBridgeEnabled(settingsManifest.getApiBridgeEnabled(request))
             .build());
 
+    context.setVariable("adminLanguageSelector", buildLanguageSelector(request, profile));
+
     // Set values for the footer
     context.setVariable(
         "footer",
@@ -81,6 +88,47 @@ public abstract class AdminLayoutBaseView<TModel extends BaseViewModel> extends 
                     .getSupportEmailAddress(request)
                     .orElse("SUPPORT EMAIL ADDRESS MISSING"))
             .build());
+  }
+
+  /**
+   * Builds the header language selector. It posts to the same endpoint as the applicant selector,
+   * which saves the choice on the admin's own applicant and sets the language cookie.
+   */
+  private AdminLanguageSelector buildLanguageSelector(
+      Http.Request request, CiviFormProfile profile) {
+    Lang preferredLanguage = languageUtils.getPreferredLanguage(request);
+    long applicantId =
+        profileUtils.getApplicantId(request).orElseGet(() -> profile.getApplicant().join().id);
+
+    // Pages rendered from a POST, such as a form with validation errors, can't be returned to
+    // with a GET, so send the admin to their home page instead.
+    String redirectUrl =
+        request.method().equals("GET")
+            ? request.uri()
+            : controllers.routes.HomeController.index().url();
+
+    ImmutableList<AdminLanguageSelector.LanguageOption> languageOptions =
+        languageUtils.getApplicantEnabledLanguages().stream()
+            .map(
+                lang ->
+                    new AdminLanguageSelector.LanguageOption(
+                        lang.code(),
+                        languageUtils.getDisplayString(lang.toLocale()),
+                        lang.equals(preferredLanguage)
+                            ? Optional.empty()
+                            : Optional.of(
+                                lang.toLocale().getDisplayLanguage(preferredLanguage.toLocale()))))
+            .collect(ImmutableList.toImmutableList());
+
+    return AdminLanguageSelector.builder()
+        .updateLanguageUrl(
+            controllers.applicant.routes.ApplicantInformationController.setLangFromSwitcher(
+                    applicantId)
+                .url())
+        .redirectUrl(redirectUrl)
+        .preferredLanguageCode(preferredLanguage.code())
+        .languageOptions(languageOptions)
+        .build();
   }
 
   @Override

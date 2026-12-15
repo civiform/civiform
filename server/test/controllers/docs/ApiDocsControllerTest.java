@@ -137,6 +137,7 @@ public final class ApiDocsControllerTest extends ResetPostgres {
         injectedLayoutDeps.bundledAssetsFinder(),
         profileUtils,
         injectedLayoutDeps.deploymentType(),
-        injectedLayoutDeps.clock());
+        injectedLayoutDeps.clock(),
+        injectedLayoutDeps.languageUtils());
   }
 }

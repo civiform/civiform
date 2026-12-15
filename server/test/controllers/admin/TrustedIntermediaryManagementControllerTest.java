@@ -70,7 +70,8 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
             injectedLayoutDeps.bundledAssetsFinder(),
             profileUtils,
             injectedLayoutDeps.deploymentType(),
-            injectedLayoutDeps.clock());
+            injectedLayoutDeps.clock(),
+            injectedLayoutDeps.languageUtils());
 
     // Spies, so tests can verify which view the redesign flag selected; both pages render much of
     // the same text.

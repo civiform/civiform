@@ -11,6 +11,7 @@ import auth.CiviFormProfile;
 import auth.ProfileFactory;
 import auth.ProfileUtils;
 import com.google.common.collect.ImmutableList;
+import controllers.LanguageUtils;
 import controllers.WithMockedProfiles;
 import java.time.Clock;
 import java.util.Optional;
@@ -65,7 +66,8 @@ public final class UnauthenticatedLayoutBaseViewTest extends WithMockedProfiles 
         instanceOf(BundledAssetsFinder.class),
         profileUtils,
         new DeploymentType(/* isDev= */ isDev, /* isStaging= */ false),
-        instanceOf(Clock.class));
+        instanceOf(Clock.class),
+        instanceOf(LanguageUtils.class));
   }
 
   private SettingsManifest createDemoSettingsManifest() {

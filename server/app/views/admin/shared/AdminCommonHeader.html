@@ -76,6 +76,71 @@
             >
           </li>
         </ul>
+
+        <!--/* Language selector, with the same markup as the applicant one in
+             applicant/shared/NavigationFragment.html. USWDS toggles the menu,
+             and each language is a submit button that posts the form. It sits
+             outside usa-nav__primary, whose styles unstyle every button in it. */-->
+        <form
+          th:if="${adminLanguageSelector != null and adminLanguageSelector.show()}"
+          th:action="${adminLanguageSelector.updateLanguageUrl()}"
+          method="POST"
+          class="cf-admin-language-selector"
+        >
+          <input
+            hidden
+            th:value="${templateGlobals.csrfToken()}"
+            name="csrfToken"
+          />
+          <input
+            hidden
+            th:value="${adminLanguageSelector.redirectUrl()}"
+            name="redirectLink"
+          />
+
+          <ul class="usa-language__primary usa-accordion">
+            <li class="usa-language__primary-item">
+              <button
+                id="select-language-menu"
+                type="button"
+                class="usa-button usa-language__link"
+                role="button"
+                aria-expanded="false"
+                aria-controls="select-language"
+                th:text="#{button.languages}"
+              ></button>
+              <ul
+                th:aria-label="#{label.languageSr}"
+                id="select-language"
+                class="usa-language__submenu"
+                hidden="true"
+              >
+                <li
+                  th:each="languageOption : ${adminLanguageSelector.languageOptions()}"
+                  class="usa-language__submenu-item"
+                >
+                  <button
+                    th:id="|select-language-${languageOption.code()}|"
+                    name="locale"
+                    type="submit"
+                    th:value="${languageOption.code()}"
+                  >
+                    <span
+                      th:lang="${languageOption.code()}"
+                      th:text="${languageOption.label()}"
+                    ></span
+                    ><span
+                      th:lang="${adminLanguageSelector.preferredLanguageCode()}"
+                      class="usa-sr-only"
+                      th:if="${languageOption.labelInPreferredLanguage().isPresent()}"
+                      th:text="${languageOption.labelInPreferredLanguage().get()}"
+                    ></span>
+                  </button>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </form>
       </nav>
     </div>
   </header>

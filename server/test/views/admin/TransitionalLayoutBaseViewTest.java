@@ -6,6 +6,7 @@ import static org.mockito.Mockito.spy;
 import static support.FakeRequestBuilder.fakeRequest;
 
 import auth.ProfileUtils;
+import controllers.LanguageUtils;
 import controllers.WithMockedProfiles;
 import java.time.Clock;
 import modules.ThymeleafModule;
@@ -93,7 +94,8 @@ public final class TransitionalLayoutBaseViewTest extends WithMockedProfiles {
             instanceOf(BundledAssetsFinder.class),
             instanceOf(ProfileUtils.class),
             new DeploymentType(/* isDev= */ false, /* isStaging= */ false),
-            instanceOf(Clock.class));
+            instanceOf(Clock.class),
+            instanceOf(LanguageUtils.class));
 
     return new CustomView(layoutDeps).render(fakeRequest(), new CustomViewModel());
   }

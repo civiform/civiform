@@ -673,6 +673,7 @@ public final class AdminProgramStatusesControllerTest extends ResetPostgres {
             layoutDeps.bundledAssetsFinder(),
             profileUtils,
             layoutDeps.deploymentType(),
-            layoutDeps.clock()));
+            layoutDeps.clock(),
+            layoutDeps.languageUtils()));
   }
 }

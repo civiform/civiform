@@ -966,7 +966,8 @@ public final class AdminApplicationControllerTest extends ResetPostgres {
             defaultLayoutDeps.bundledAssetsFinder(),
             profileUtilsNoOpTester,
             defaultLayoutDeps.deploymentType(),
-            defaultLayoutDeps.clock());
+            defaultLayoutDeps.clock(),
+            defaultLayoutDeps.languageUtils());
 
     return new AdminApplicationController(
         instanceOf(ProgramRepository.class),

@@ -234,6 +234,7 @@ public final class OpenApiSchemaControllerTest extends ResetPostgres {
         injectedLayoutDeps.bundledAssetsFinder(),
         profileUtils,
         injectedLayoutDeps.deploymentType(),
-        injectedLayoutDeps.clock());
+        injectedLayoutDeps.clock(),
+        injectedLayoutDeps.languageUtils());
   }
 }

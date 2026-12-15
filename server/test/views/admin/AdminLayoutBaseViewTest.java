@@ -6,10 +6,13 @@ import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 import static support.FakeRequestBuilder.fakeRequest;
+import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import auth.CiviFormProfile;
 import auth.ProfileFactory;
 import auth.ProfileUtils;
+import com.google.common.collect.ImmutableList;
+import controllers.LanguageUtils;
 import controllers.WithMockedProfiles;
 import java.time.Clock;
 import java.util.Optional;
@@ -18,8 +21,11 @@ import org.junit.Before;
 import org.junit.Test;
 import org.thymeleaf.TemplateEngine;
 import play.Environment;
+import play.i18n.Langs;
 import play.i18n.Messages;
 import play.i18n.MessagesApi;
+import play.mvc.Http;
+import repository.AccountRepository;
 import services.BundledAssetsFinder;
 import services.DeploymentType;
 import services.settings.SettingsManifest;
@@ -67,7 +73,12 @@ public final class AdminLayoutBaseViewTest extends WithMockedProfiles {
         instanceOf(BundledAssetsFinder.class),
         profileUtils,
         new DeploymentType(/* isDev= */ isDev, /* isStaging= */ false),
-        instanceOf(Clock.class));
+        instanceOf(Clock.class),
+        new LanguageUtils(
+            instanceOf(AccountRepository.class),
+            instanceOf(Langs.class),
+            settingsManifest,
+            instanceOf(MessagesApi.class)));
   }
 
   private SettingsManifest createDemoSettingsManifest() {
@@ -188,5 +199,79 @@ public final class AdminLayoutBaseViewTest extends WithMockedProfiles {
         .containsPattern(
             "<div\\s+class=\"usa-button\"\\s+id=\"program-admin\"\\s*>\\s*<span>Program"
                 + " Admin</span\\s*><span\\s+class=\"usa-sr-only\">");
+  }
+
+  @Test
+  public void render_languageSelector_postsToTheAdminsApplicant() {
+    SettingsManifest mockSettingsManifest = spy(instanceOf(SettingsManifest.class));
+    doReturn(true).when(mockSettingsManifest).getAdminUiMigrationUxRedesignScEnabled(any());
+
+    LayoutDeps layoutDeps =
+        createLayoutDeps(mockSettingsManifest, instanceOf(ProfileUtils.class), false);
+    Http.Request request = fakeRequestBuilder().location("GET", "/admin/programs?q=1").build();
+    long applicantId =
+        instanceOf(ProfileUtils.class).currentUserProfile(request).getApplicant().join().id;
+
+    String result =
+        new CustomView(layoutDeps, "../../test/views/admin/testTemplateWithoutScriptBlock.html")
+            .render(request, new CustomViewModel());
+
+    assertThat(result).contains("id=\"select-language-menu\"");
+    assertThat(result).contains("action=\"/applicants/" + applicantId + "\"");
+    assertThat(result).contains("value=\"/admin/programs?q=1\" name=\"redirectLink\"");
+    assertThat(result).contains("id=\"select-language-en-US\"");
+    assertThat(result).contains("id=\"select-language-es-US\"");
+    assertThat(result).contains("<span lang=\"es-US\">Español</span>");
+    // Screen readers also hear each other language named in the current language.
+    assertThat(result).contains("<span lang=\"en-US\" class=\"usa-sr-only\">Spanish</span>");
+  }
+
+  @Test
+  public void render_languageSelector_redirectsHomeFromNonGetRequests() {
+    SettingsManifest mockSettingsManifest = spy(instanceOf(SettingsManifest.class));
+    doReturn(true).when(mockSettingsManifest).getAdminUiMigrationUxRedesignScEnabled(any());
+
+    LayoutDeps layoutDeps =
+        createLayoutDeps(mockSettingsManifest, instanceOf(ProfileUtils.class), false);
+    Http.Request request = fakeRequestBuilder().location("POST", "/admin/programs").build();
+
+    String result =
+        new CustomView(layoutDeps, "../../test/views/admin/testTemplateWithoutScriptBlock.html")
+            .render(request, new CustomViewModel());
+
+    assertThat(result).contains("value=\"/\" name=\"redirectLink\"");
+  }
+
+  @Test
+  public void render_languageSelector_hiddenWithOneEnabledLanguage() {
+    SettingsManifest mockSettingsManifest = spy(instanceOf(SettingsManifest.class));
+    doReturn(true).when(mockSettingsManifest).getAdminUiMigrationUxRedesignScEnabled(any());
+    doReturn(Optional.of(ImmutableList.of("en-US")))
+        .when(mockSettingsManifest)
+        .getCiviformApplicantEnabledLanguages();
+
+    LayoutDeps layoutDeps =
+        createLayoutDeps(mockSettingsManifest, instanceOf(ProfileUtils.class), false);
+
+    String result =
+        new CustomView(layoutDeps, "../../test/views/admin/testTemplateWithoutScriptBlock.html")
+            .render(fakeRequest(), new CustomViewModel());
+
+    assertThat(result).doesNotContain("select-language-menu");
+  }
+
+  @Test
+  public void render_languageSelector_hiddenWithoutRedesign() {
+    SettingsManifest mockSettingsManifest = spy(instanceOf(SettingsManifest.class));
+    doReturn(false).when(mockSettingsManifest).getAdminUiMigrationUxRedesignScEnabled(any());
+
+    LayoutDeps layoutDeps =
+        createLayoutDeps(mockSettingsManifest, instanceOf(ProfileUtils.class), false);
+
+    String result =
+        new CustomView(layoutDeps, "../../test/views/admin/testTemplateWithoutScriptBlock.html")
+            .render(fakeRequest(), new CustomViewModel());
+
+    assertThat(result).doesNotContain("select-language-menu");
   }
 }

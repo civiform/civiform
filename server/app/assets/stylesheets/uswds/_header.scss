@@ -27,3 +27,38 @@ This contains customizations for the ".usa-header"
     }
   }
 }
+
+// The language selector sits next to the primary navigation on desktop and
+// below it in the mobile menu.
+.cf-admin-language-selector {
+  @include u-margin-top(2);
+
+  @include at-media('desktop') {
+    @include u-margin-top(0);
+    @include u-margin-left(2);
+  }
+}
+
+// Same as the applicant styles: the usa-language component expects anchors, but
+// each language is a submit button so the choice can be saved.
+.usa-language__submenu-item {
+  &:focus {
+    outline-offset: units('neg-05');
+  }
+
+  &:hover {
+    color: color('white');
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  button {
+    all: unset;
+    color: color('white');
+    display: block;
+    line-height: line-height($theme-navigation-font-family, 3);
+    padding: units(1);
+    text-decoration: none;
+    width: 100%;
+  }
+}
