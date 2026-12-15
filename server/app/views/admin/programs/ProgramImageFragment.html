@@ -1,22 +1,27 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramImagePageViewModel"*/-->
+<!--/* Program image page. The layout renders the H1 from the view's page
+       heading. */-->
+<!--/* Back link, rendered in the heading group below the H1 like the other
+       admin pages' back links. */-->
+<th:block th:fragment="callToAction">
+  <a
+    class="usa-link display-inline-flex flex-align-center"
+    th:href="${model.backUrl}"
+  >
+    <cf:icon type="icon-navigate_before" />
+    <span th:text="#{link.adminProgramImage.back}"></span>
+  </a>
+</th:block>
+
 <th:block th:fragment="content">
-  <div class="grid-container margin-top-4">
+  <div class="padding-y-4">
     <div
       th:replace="~{components/ToastFragment :: success(${model.flashSuccess})}"
     ></div>
     <div
       th:replace="~{components/ToastFragment :: error(${model.flashError})}"
     ></div>
-
-    <a
-      class="display-flex flex-align-center font-sans-md text-no-underline margin-bottom-4"
-      th:href="${model.backUrl}"
-      ><cf:icon type="icon-navigate_before" />
-      <span th:text="#{link.adminProgramImage.back}" />
-    </a>
-
-    <h1 id="program-image-title" th:text="#{title.adminProgramImage}" />
 
     <div
       class="usa-error-message margin-bottom-2"
@@ -50,11 +55,11 @@
               th:text="#{content.adminProgramImage.hintCrop}"
             />
           </div>
-          <!--/* The input has no label of its own, so the page title names it, followed by USWDS's
+          <!--/* The input has no label of its own, so the layout's H1 names it, followed by USWDS's
             aria-label. See the comment on the file input in questiontypes/FileUploadQuestionFragment.html (#10438). */-->
           <input
             accept="image/png,image/jpeg"
-            aria-labelledby="program-image-title program-image-input"
+            aria-labelledby="sitePageHeading program-image-input"
             aria-describedby="program-image-file-input-hint"
             class="usa-file-input"
             id="program-image-input"
