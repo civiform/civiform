@@ -682,7 +682,7 @@ toast.adminProgramImage.imageAndDescriptionSaved=Image is saved with the descrip
 # Toast after saving alt text without uploading a new file.
 toast.adminProgramImage.descriptionSet=Image description set to {0}
 # Error when alt text cannot be cleared while an image remains.
-toast.adminProgramImage.descriptionNotRemovable=Description can't be removed because an image is present. Delete the image before deleting the description.
+toast.adminProgramImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
 # Toast after deleting a program image
 toast.adminProgramImage.imageRemoved=Image removed
 # Message when the program card preview cannot be rendered.
@@ -2419,7 +2419,7 @@ adminApiDocs.tabs.docs=Docs
 adminApiDocs.tabs.schema=Schema viewer
 
 # Intro paragraph as text before the external-docs link.
-adminApiDocs.intro.beforeLink=This page includes program-specific API Documentation for Active and Draft programs. Detailed documentation about authentication, pagination, and every field's possible values is located at
+adminApiDocs.intro.beforeLink=This page includes program-specific API Documentation for Active and Draft programs. Detailed documentation about authentication, pagination, and every field''s possible values is located at
 # Visible text of the external-docs link in the intro paragraph.
 adminApiDocs.intro.linkText=docs.civiform.us/it-manual/api
 # Intro paragraph as text after the external-docs link.
@@ -2479,7 +2479,7 @@ adminSchemaViewer.selectStatus=Status:
 # Label for the OpenAPI version selector on the schema viewer page.
 adminSchemaViewer.selectVersion=OpenApi Version:
 # Error generating OpenAPI YAML
-adminSchemaViewer.yamlError=Unable to generate OpenApi version '{0}' for program '{1}' at stage '{2}'.
+adminSchemaViewer.yamlError=Unable to generate OpenApi version ''{0}'' for program ''{1}'' at stage ''{2}''.
 
 #------------------------------------------------------------------------------#
 #  ADMIN API KEYS                                                              #
