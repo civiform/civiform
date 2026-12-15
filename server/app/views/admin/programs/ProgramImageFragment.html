@@ -2,18 +2,6 @@
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramImagePageViewModel"*/-->
 <!--/* Program image page. The layout renders the H1 from the view's page
        heading. */-->
-<!--/* Back link, rendered in the heading group below the H1 like the other
-       admin pages' back links. */-->
-<th:block th:fragment="callToAction">
-  <a
-    class="usa-link display-inline-flex flex-align-center"
-    th:href="${model.backUrl}"
-  >
-    <cf:icon type="icon-navigate_before" />
-    <span th:text="#{link.adminProgramImage.back}"></span>
-  </a>
-</th:block>
-
 <th:block th:fragment="content">
   <div class="padding-y-4">
     <div
@@ -22,6 +10,16 @@
     <div
       th:replace="~{components/ToastFragment :: error(${model.flashError})}"
     ></div>
+
+    <!--/* Back link, at the top of the page content below the heading's
+           divider. */-->
+    <a
+      class="usa-link display-inline-flex flex-align-center margin-bottom-4"
+      th:href="${model.backUrl}"
+    >
+      <cf:icon type="icon-navigate_before" />
+      <span th:text="#{link.adminProgramImage.back}"></span>
+    </a>
 
     <div
       class="usa-error-message margin-bottom-2"
