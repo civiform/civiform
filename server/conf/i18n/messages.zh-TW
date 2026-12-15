@@ -877,7 +877,7 @@ validation.monthRequired=請選擇月份。
 # Validation error shown when the day field was left blank.
 validation.dayRequired=請輸入日期。
 # Validation error shown when the day is outside 1-31 or is not a real day for the selected month.
-validation.dayInvalid=請輸入介於 1 至 31 的有效月份。
+validation.dayInvalid=請輸入介於 1 至 31 有效日期。
 # A month option when selecting a specific date from a dropdown menu.
 option.memorableDate.January=01 - 1 月
 # A month option when selecting a specific date from a dropdown menu.
