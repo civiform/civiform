@@ -2419,7 +2419,7 @@ adminApiDocs.tabs.docs=Документация
 adminApiDocs.tabs.schema=Просмотр схем
 
 # Intro paragraph as text before the external-docs link.
-adminApiDocs.intro.beforeLink=This page includes program-specific API Documentation for Active and Draft programs. Detailed documentation about authentication, pagination, and every field''s possible values is located at
+adminApiDocs.intro.beforeLink=На этой странице представлена документация по API для активных и черновых программ. Подробные сведения по аутентификации, разбивке на страницы и возможным значениям всех полей находятся по адресу
 # Visible text of the external-docs link in the intro paragraph.
 adminApiDocs.intro.linkText=docs.civiform.us/it-manual/api
 # Intro paragraph as text after the external-docs link.
