@@ -1727,7 +1727,7 @@ text.repeatedSet=Ensemble énuméré
 # Text letting admins know which block represents the group of screens for nested repeating questions
 text.nestedRepeatedSet=Ensemble énuméré imbriqué
 # Description shown beneath the screen name field in the screen editing modal, explaining that the applicant's listed entity appears in the screen name
-text.repeatedSet.screenNameDescription=Les demandeurs verront apparaître, dans le nom d'écran, l'entité qu'ils ont mentionnée en réponse à la question initiale. Vous pouvez ajouter du texte supplémentaire dans le premier champ ci-dessous afin de fournir davantage de contexte. Par exemple, si la question initiale porte sur les membres du foyer et que le demandeur a indiqué « Jennifer », le nom d'écran pourrait être : « Jennifer : informations générales ».
+text.repeatedSet.screenNameDescription=Les demandeurs verront apparaître, dans le nom d''écran, l''entité qu''ils ont mentionnée en réponse à la question initiale. Vous pouvez ajouter du texte supplémentaire dans le premier champ ci-dessous afin de fournir davantage de contexte. Par exemple, si la question initiale porte sur les membres du foyer et que le demandeur a indiqué « Jennifer », le nom d''écran pourrait être : « Jennifer : informations générales ».
 #An additional description explaining what the add question button does
 text.repeatedSet.addQuestionDescription=Une ensemble énuméré demande aux demandeurs d'ajouter des éléments ou des personnes à une liste.
 # First paragraph of the information shown to admins when they are adding a question to a repeated screen.
