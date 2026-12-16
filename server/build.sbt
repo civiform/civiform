@@ -103,8 +103,8 @@ lazy val root = (project in file("."))
       "software.amazon.awssdk" % "ses" % "2.60.1",
 
       // Microsoft Azure SDK
-      "com.azure" % "azure-identity" % "1.19.0",
-      "com.azure" % "azure-storage-blob" % "12.37.2",
+      "com.azure" % "azure-identity" % "1.19.1",
+      "com.azure" % "azure-storage-blob" % "12.37.3",
 
       // Graph API
       "com.microsoft.graph" % "microsoft-graph" % "6.75.0",
