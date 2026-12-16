@@ -4,8 +4,6 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.google.common.collect.ImmutableList;
 import io.ebean.Database;
-import io.ebean.Transaction;
-import io.ebean.TxScope;
 import jakarta.persistence.Table;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -48,15 +46,9 @@ public final class Models {
   /**
    * Truncate all Ebean model tables and relational join tables in a single SQL statement.
    *
-   * <p>Runs in its own committed transaction (matching {@link Database#truncate}) so ACCESS
-   * EXCLUSIVE locks are released immediately even when called inside an outer transaction that
-   * subsequently queries a truncated table on another thread/connection (e.g., {@code
-   * DevToolsController#truncateTables}).
+   * <p>Row ID sequences are not reset.
    */
   public static void truncate(Database database) {
-    try (Transaction transaction = database.beginTransaction(TxScope.requiresNew())) {
-      database.sqlUpdate(TRUNCATE_SQL).execute();
-      transaction.commit();
-    }
+    database.sqlUpdate(TRUNCATE_SQL).execute();
   }
 }
