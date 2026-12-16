@@ -95,9 +95,7 @@ public final class ProgramOverviewView extends ApplicantBaseView {
     boolean hasStartedOrSubmittedApplication =
         optionalProgramData
             .flatMap(ApplicantService.ApplicantProgramData::latestApplicationLifecycleStage)
-            .map(
-                stage ->
-                    stage.equals(LifecycleStage.DRAFT) || stage.equals(LifecycleStage.ACTIVE))
+            .map(stage -> stage.equals(LifecycleStage.DRAFT) || stage.equals(LifecycleStage.ACTIVE))
             .orElse(false);
     context.setVariable("hasStartedOrSubmittedApplication", hasStartedOrSubmittedApplication);
 

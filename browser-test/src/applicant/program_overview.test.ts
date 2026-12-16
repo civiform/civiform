@@ -115,7 +115,10 @@ test.describe('Applicant program overview', () => {
       ).toHaveCount(2)
 
       // Exercise test user path after submitting application
-      await page.getByRole('link', {name: 'Continue application'}).first().click()
+      await page
+        .getByRole('link', {name: 'Continue application'})
+        .first()
+        .click()
       await applicantQuestions.submitFromReviewPage()
       await page.goto(`/programs/${programName}`)
       await applicantProgramOverview.expectProgramOverviewPage(programName)
@@ -487,9 +490,7 @@ test.describe('Applicant program overview for login only program', () => {
     ).toBeHidden()
 
     await expect(
-      page
-        .getByRole('button', {name: 'Log in to start application'})
-        .first(),
+      page.getByRole('button', {name: 'Log in to start application'}).first(),
     ).toBeVisible()
 
     // login only create account message

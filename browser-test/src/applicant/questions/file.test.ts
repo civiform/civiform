@@ -1664,10 +1664,7 @@ test.describe('for login only program, guest cannot see file upload question (fe
     await test.step('logged in user navigates to file upload question', async () => {
       await loginAsTestUser(page)
       await page.goto(`/programs/${programName}`)
-      await page
-        .getByRole('link', {name: 'Start application'})
-        .first()
-        .click()
+      await page.getByRole('link', {name: 'Start application'}).first().click()
       // Logged in user answers the file upload question
       await applicantQuestions.answerFileUploadQuestion('test', 'new.pdf')
 
