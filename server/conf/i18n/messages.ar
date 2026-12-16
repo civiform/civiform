@@ -688,7 +688,7 @@ toast.adminProgramImage.imageAndDescriptionSaved=تم حفظ الصورة مع �
 # Toast after saving alt text without uploading a new file.
 toast.adminProgramImage.descriptionSet=تم تعيين وصف الصورة إلى {0}
 # Error when alt text cannot be cleared while an image remains.
-toast.adminProgramImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
+toast.adminProgramImage.descriptionNotRemovable=لا يمكن حذف الوصف لوجود صورة. احذف الصورة قبل حذف الوصف.
 # Toast after deleting a program image
 toast.adminProgramImage.imageRemoved=تمت إزالة الصورة 
 # Message when the program card preview cannot be rendered.
