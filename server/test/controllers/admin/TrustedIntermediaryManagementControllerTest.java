@@ -3,7 +3,6 @@ package controllers.admin;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -26,11 +25,9 @@ import play.data.FormFactory;
 import play.mvc.Http;
 import repository.AccountRepository;
 import repository.ResetPostgres;
-import services.settings.SettingsManifest;
 import views.admin.ti.EditTrustedIntermediaryGroupPageView;
 import views.admin.ti.EditTrustedIntermediaryGroupPageViewModel;
 import views.admin.ti.TrustedIntermediaryGroupIndexPageView;
-import views.admin.ti.TrustedIntermediaryGroupListPageView;
 import views.shared.LayoutDeps;
 
 public final class TrustedIntermediaryManagementControllerTest extends ResetPostgres {
@@ -52,7 +49,6 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
   private TrustedIntermediaryManagementController controller;
   private AccountRepository accountRepository;
   private EditTrustedIntermediaryGroupPageView editPageView;
-  private TrustedIntermediaryGroupListPageView redesignPageView;
   private TrustedIntermediaryGroupIndexPageView indexPageView;
 
   @Before
@@ -72,9 +68,7 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
             injectedLayoutDeps.deploymentType(),
             injectedLayoutDeps.clock());
 
-    // Spies, so tests can verify which view the redesign flag selected; both pages render much of
-    // the same text.
-    redesignPageView = spy(new TrustedIntermediaryGroupListPageView(layoutDeps));
+    // Spies, so tests can verify which view was rendered.
     indexPageView = spy(new TrustedIntermediaryGroupIndexPageView(layoutDeps));
     editPageView = spy(new EditTrustedIntermediaryGroupPageView(layoutDeps));
 
@@ -83,22 +77,7 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
             editPageView,
             accountRepository,
             instanceOf(FormFactory.class),
-            instanceOf(SettingsManifest.class),
-            redesignPageView,
             indexPageView);
-  }
-
-  @Test
-  public void index_redesignEnabled_rendersRedesignView() {
-    var result =
-        controller.index(
-            fakeRequestBuilder()
-                .addCiviFormSetting("ADMIN_UI_MIGRATION_UX_REDESIGN_SC_ENABLED", "true")
-                .build());
-
-    assertThat(result.status()).isEqualTo(OK);
-    verify(redesignPageView).render(any(), any());
-    verify(indexPageView, never()).render(any(), any());
   }
 
   @Test

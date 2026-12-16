@@ -18,15 +18,7 @@ public enum QuestionSortOption {
   NUM_PROGRAMS(
       /* dataAttribute= */ "numprograms",
       /* displayStringAscending= */ Optional.of("Fewest programs"),
-      /* displayStringDescending= */ Optional.of("Most programs")),
-  TI_NAME(
-      /* dataAttribute= */ "tiname",
-      /* displayStringAscending= */ Optional.of("Name A-Z"),
-      /* displayStringDescending= */ Optional.of("Name Z-A")),
-  TI_NUM_MEMBERS(
-      /* dataAttribute= */ "nummember",
-      /* displayStringAscending= */ Optional.of("Fewest members"),
-      /* displayStringDescending= */ Optional.of("Most members"));
+      /* displayStringDescending= */ Optional.of("Most programs"));
 
   // Suffix added to the sort option value to indicate if sorting should be in
   // ascending or descending order. The full value will be in the format
