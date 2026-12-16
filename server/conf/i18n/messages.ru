@@ -688,7 +688,7 @@ toast.adminProgramImage.imageAndDescriptionSaved=Изображение сохр
 # Toast after saving alt text without uploading a new file.
 toast.adminProgramImage.descriptionSet=Значение описания изображения: {0}
 # Error when alt text cannot be cleared while an image remains.
-toast.adminProgramImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
+toast.adminProgramImage.descriptionNotRemovable=Описание не может быть удалено, поскольку имеется связанное изображение. Сначала удалите изображение.
 # Toast after deleting a program image
 toast.adminProgramImage.imageRemoved=Изображение удалено
 # Message when the program card preview cannot be rendered.
