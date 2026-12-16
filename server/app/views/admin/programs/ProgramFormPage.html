@@ -14,9 +14,12 @@
 
 <th:block th:fragment="content">
   <div class="padding-y-4 spacing-2">
+    <!--/* novalidate: required only drives the label asterisk. The server
+         validates, and a blank external link is allowed. */-->
     <form
       method="POST"
       id="program-details-form"
+      novalidate
       class="maxw-mobile-lg spacing-4"
       th:data-default-confirmation-message="${model.defaultConfirmationMessage}"
       th:action="${model.formActionUrl}"
