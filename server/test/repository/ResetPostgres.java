@@ -2,6 +2,7 @@ package repository;
 
 import static play.test.Helpers.fakeApplication;
 
+import com.google.common.collect.ImmutableMap;
 import io.ebean.DB;
 import io.ebean.Database;
 import java.time.Clock;
@@ -9,6 +10,7 @@ import java.time.Instant;
 import java.time.ZoneId;
 import models.LifecycleStage;
 import models.Models;
+import models.SettingsGroupModel;
 import models.VersionModel;
 import org.apache.pekko.stream.Materializer;
 import org.junit.After;
@@ -36,6 +38,8 @@ public abstract class ResetPostgres {
   protected static ResourceCreator resourceCreator;
 
   protected static TestQuestionBank testQuestionBank = new TestQuestionBank(true);
+
+  private static ImmutableMap<String, String> cachedDefaultSettings;
 
   private final SqlStatementCounter sqlStatementCounter = new SqlStatementCounter();
 
@@ -87,7 +91,13 @@ public abstract class ResetPostgres {
     Models.truncate(database);
     VersionModel newActiveVersion = new VersionModel(LifecycleStage.ACTIVE);
     newActiveVersion.save();
-    instanceOf(SettingsService.class).migrateConfigValuesToSettingsGroup();
+    if (cachedDefaultSettings == null) {
+      cachedDefaultSettings =
+          instanceOf(SettingsService.class).migrateConfigValuesToSettingsGroup().getSettings();
+    } else {
+      new SettingsGroupModel(cachedDefaultSettings, "system").save();
+      instanceOf(SettingsGroupRepository.class).clearCurrentSettingsCache();
+    }
   }
 
   @Before

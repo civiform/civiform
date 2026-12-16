@@ -4,18 +4,28 @@
 # sbt jacoco - also runs sbt test command
 
 source bin/lib.sh
+set -o pipefail
 docker::set_project_name_unit_tests
 
+SBT_OUTPUT_FILE="$(mktemp)"
+readonly SBT_OUTPUT_FILE
+
+function cleanup() {
+  local exit_code=$?
+  docker::compose_unit_test down || true
+  rm -f "${SBT_OUTPUT_FILE}"
+  exit "${exit_code}"
+}
+trap cleanup EXIT
+
 docker::compose_unit_test up -d
-docker::compose_unit_test exec civiform sbt jacoco
-# Upon a successful test run (exit code zero), we also
-# assert that SBT actually ran the test suite by evaluating
-# whether a well-known test name exists in the set of
-# evaluated test targets. Note that moving / deleting
-# MessageKeyTest will cause this to fail. If that happens,
-# a new target can be used.
+# Run jacoco and verify Test/definedTestNames in a single sbt session to avoid
+# booting a second JVM. Upon a successful test run (exit code zero), we assert
+# that SBT actually evaluated the test suite by checking for a well-known test
+# name. Note that moving / deleting MessageKeyTest will cause this to fail; if
+# that happens, a new target can be used.
 # This serves as a regression test for
 # https://github.com/seattle-uat/civiform/pull/2459.
+docker::compose_unit_test exec civiform sbt jacoco "show Test/definedTestNames" | tee "${SBT_OUTPUT_FILE}"
 echo "[$(date)] Searching for MessageKeyTest in defined tests..."
-docker::compose_unit_test exec civiform sbt "show Test/definedTestNames" | grep -iq "services.MessageKeyTest"
-docker::compose_unit_test down
+grep -Eq 'Vector\(.*services\.MessageKeyTest[,)]' "${SBT_OUTPUT_FILE}"

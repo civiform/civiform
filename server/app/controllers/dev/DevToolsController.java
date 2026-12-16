@@ -33,7 +33,6 @@ import play.mvc.Http;
 import play.mvc.Http.Request;
 import play.mvc.Result;
 import play.mvc.With;
-import repository.TransactionManager;
 import services.DeploymentType;
 import services.question.types.QuestionDefinition;
 import services.settings.SettingsManifest;
@@ -60,7 +59,6 @@ public final class DevToolsController extends Controller {
   private final AsyncCacheApi apikeysCache;
   private final AsyncCacheApi reportingCache;
   private final Clock clock;
-  private final TransactionManager transactionManager = new TransactionManager();
   private final FormFactory formFactory;
   private final DevToolsPageView devToolsPageView;
 
@@ -319,17 +317,14 @@ public final class DevToolsController extends Controller {
   }
 
   /**
-   * Removes rows from all tables but otherwise doesn't modify them.
+   * Clears the tables and restores the active version and default settings.
    *
-   * <p>Row id sequence counters are not reset for instance.
+   * <p>Keep these operations in separate transactions. Settings migration reads civiform_settings
+   * on another connection and would block if the truncate still held its lock.
    */
   private void truncateTables() {
-    transactionManager.execute(
-        () -> {
-          Models.truncate(database);
-          VersionModel newActiveVersion = new VersionModel(LifecycleStage.ACTIVE);
-          newActiveVersion.save();
-          settingsService.migrateConfigValuesToSettingsGroup();
-        });
+    Models.truncate(database);
+    new VersionModel(LifecycleStage.ACTIVE).save();
+    settingsService.migrateConfigValuesToSettingsGroup();
   }
 }
