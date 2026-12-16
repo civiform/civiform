@@ -327,7 +327,7 @@
     class="usa-form-group margin-y-0"
     th:classappend="${!model.invalidInputIds.isEmpty()} ? 'usa-form-group--error'"
   >
-    <fieldset class="usa-fieldset usa-fieldset--no-legend">
+    <fieldset class="usa-fieldset">
       <legend
         class="usa-sr-only"
         th:text="${'Condition ' + model.conditionId + ' subcondition ' + model.subconditionId + ' values required'}"
