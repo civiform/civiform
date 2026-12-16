@@ -688,7 +688,7 @@ toast.adminProgramImage.imageAndDescriptionSaved=Ảnh được lưu với mô t
 # Toast after saving alt text without uploading a new file.
 toast.adminProgramImage.descriptionSet=Mô tả ảnh được đặt thành {0}
 # Error when alt text cannot be cleared while an image remains.
-toast.adminProgramImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
+toast.adminProgramImage.descriptionNotRemovable=Không thể xóa phần mô tả vì có ảnh kèm theo. Hãy xóa ảnh trước khi xóa phần mô tả.
 # Toast after deleting a program image
 toast.adminProgramImage.imageRemoved=Đã xóa ảnh
 # Message when the program card preview cannot be rendered.
