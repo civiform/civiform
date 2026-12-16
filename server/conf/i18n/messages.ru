@@ -991,7 +991,7 @@ validation.fileTooLarge=Слишком большой файл. Загрузит
 # Error shown when an applicant uploads more files than the maximum allowed.
 validation.fileLimitReached=Не удалось загрузить файл. Достигнуто максимальное количество файлов.
 # Shown when an HTMX file upload request fails (any non-success response).
-validation.fileUploadRequestFailed=We couldn''t upload your file. Please try again.
+validation.fileUploadRequestFailed=Мы не смогли загрузить ваш файл. Попробуйте еще раз.
 # Text shown on a tag while a file is uploading.
 label.uploading=Загрузка
 # Label applied to a list of uploaded files
