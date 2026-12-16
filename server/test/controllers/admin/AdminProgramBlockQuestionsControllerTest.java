@@ -584,6 +584,7 @@ public final class AdminProgramBlockQuestionsControllerTest extends ResetPostgre
             .withRequiredQuestionDefinition(nameQuestion)
             .build();
     long enumeratorBlockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+    long otherBlockId = program.getProgramDefinition().blockDefinitions().get(1).id();
 
     Result result =
         controller.hxBackfillInitialQuestion(
@@ -592,6 +593,22 @@ public final class AdminProgramBlockQuestionsControllerTest extends ResetPostgre
             enumeratorBlockId);
 
     assertThat(result.status()).isEqualTo(OK);
+    ProgramDefinition programAfter = programService.getFullProgramDefinition(program.id);
+    BlockDefinition enumeratorBlockAfter = programAfter.getBlockDefinition(enumeratorBlockId);
+    long initialQuestionId =
+        enumeratorBlockAfter
+            .getEnumeratorQuestionDefinition()
+            .getEnumeratorInitialQuestionId()
+            .orElseThrow();
+    QuestionDefinition initialQuestion =
+        enumeratorBlockAfter.getQuestionDefinitions().stream()
+            .filter(q -> q.getId() == initialQuestionId)
+            .findFirst()
+            .orElseThrow();
+    // The initial question is a copy, and the original stays on its own screen.
+    assertThat(initialQuestion.getName()).isNotEqualTo(nameQuestion.getName());
+    assertThat(programAfter.getBlockDefinition(otherBlockId).getQuestionDefinition(0).getId())
+        .isEqualTo(nameQuestion.getId());
   }
 
   @Test
