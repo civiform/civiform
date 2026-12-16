@@ -81,11 +81,15 @@ jobs:
         distribution: temurin
         java-version: '25'
 
-    - name: Set up sbt
+    - name: Install sbt
       if: matrix.language == 'java-kotlin'
-      uses: sbt/setup-sbt@95665340d6dfc3a033181b5434050fc8f64a0fa3 # v1.6.0
-      with:
-        disk-cache: false
+      shell: bash
+      run: |
+        set -euo pipefail
+        SBT_VERSION=$(sed -n 's/^sbt\.version=//p' server/project/build.properties)
+        curl -fsSL "https://github.com/sbt/sbt/releases/download/v${SBT_VERSION}/sbt-${SBT_VERSION}.tgz" \
+          | tar -xz -C "${RUNNER_TEMP}"
+        echo "${RUNNER_TEMP}/sbt/bin" >> "$GITHUB_PATH"
 
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
