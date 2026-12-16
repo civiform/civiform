@@ -7,7 +7,6 @@ import models.AccountModel;
 import models.TrustedIntermediaryGroupModel;
 import play.data.Form;
 import play.i18n.Messages;
-import services.DateConverter;
 import views.trustedintermediary.TrustedIntermediaryEditClientPageViewModel;
 
 /**
@@ -23,7 +22,6 @@ public final class TrustedIntermediaryEditClientPageMapper {
    * @param submittedForm the submitted form, empty when the page is first shown
    * @param showNameSuffix show the name suffix select
    * @param baseUrl the URL of the CiviForm deployment, prefixed to the client list links
-   * @param dateConverter formats the client's stored date of birth
    * @param messages localizes the validation errors
    */
   public TrustedIntermediaryEditClientPageViewModel map(
@@ -32,7 +30,6 @@ public final class TrustedIntermediaryEditClientPageMapper {
       Optional<Form<TiClientInfoForm>> submittedForm,
       boolean showNameSuffix,
       String baseUrl,
-      DateConverter dateConverter,
       Messages messages) {
     return TrustedIntermediaryEditClientPageViewModel.builder()
         .tiGroupName(tiGroup.getName())
@@ -47,7 +44,6 @@ public final class TrustedIntermediaryEditClientPageMapper {
                     Optional.of(account),
                     submittedForm,
                     showNameSuffix,
-                    dateConverter,
                     messages))
         .build();
   }
