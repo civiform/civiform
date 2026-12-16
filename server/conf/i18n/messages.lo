@@ -688,7 +688,7 @@ toast.adminProgramImage.imageAndDescriptionSaved=ຮູບພາບແລະຄ�
 # Toast after saving alt text without uploading a new file.
 toast.adminProgramImage.descriptionSet=ຕັ້ງຄ່າຄຳອະທິບາຍຮູບພາບເປັນ{0}
 # Error when alt text cannot be cleared while an image remains.
-toast.adminProgramImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
+toast.adminProgramImage.descriptionNotRemovable=ບໍ່ສາມາດລົບຄໍາອະທິບາຍເພາະຮູບພາບກໍາລັງສະແດງຢູ່. ລົບຮູບພາບກ່ອນຈື່ງລົບຄໍາອະທິບາຍ
 # Toast after deleting a program image
 toast.adminProgramImage.imageRemoved=ຮູບພາບຖືກລົບແລ້ວ
 # Message when the program card preview cannot be rendered.
