@@ -2,18 +2,17 @@ package controllers;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import controllers.api.ApiPaginationTokenPayload;
 import java.io.StringWriter;
 import java.util.Map;
 import org.junit.Test;
-import play.test.WithApplication;
+import services.ObjectMapperSingleton;
 
-public final class ApiPaginationTokenSerializationTest extends WithApplication {
+public final class ApiPaginationTokenSerializationTest {
 
   @Test
   public void serializingAndDeserializingAToken() throws Exception {
-    var mapper = instanceOf(ObjectMapper.class);
+    var mapper = ObjectMapperSingleton.instance();
     var pageSpec = new ApiPaginationTokenPayload.PageSpec("foo", 10);
     var requestSpec = Map.of("fromDate", "2022/01/01");
     var token = new ApiPaginationTokenPayload(pageSpec, requestSpec);
