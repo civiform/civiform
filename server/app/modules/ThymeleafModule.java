@@ -9,6 +9,7 @@ import com.google.inject.AbstractModule;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 import com.google.inject.Provides;
+import com.google.inject.Singleton;
 import controllers.AssetsFinder;
 import java.util.Arrays;
 import java.util.Locale;
@@ -43,6 +44,7 @@ import views.tags.CiviFormProcessorDialect;
 public final class ThymeleafModule extends AbstractModule {
 
   @Provides
+  @Singleton
   public TemplateEngine provideTemplateEngine(
       FileTemplateResolver fileTemplateResolver,
       MessagesApi messagesApi,
@@ -60,6 +62,7 @@ public final class ThymeleafModule extends AbstractModule {
   }
 
   @Provides
+  @Singleton
   public FileTemplateResolver provideFileTemplateResolver(
       Application application, Environment environment) {
     FileTemplateResolver fileTemplateResolver = new FileTemplateResolver();
