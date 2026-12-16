@@ -30,6 +30,12 @@ jobs:
         with:
           python-version: '3.13'
 
+      - name: Log in to Docker Hub
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKER_HUB_USER_NAME }}
+          password: ${{ secrets.DOCKER_HUB_PUBLIC_READONLY_TOKEN }}
+
       - name: Run tests
         run: bin/env-var-docs-run-tests
 
