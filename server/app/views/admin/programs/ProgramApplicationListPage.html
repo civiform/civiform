@@ -22,17 +22,35 @@
           th:text="#{adminApplicationsList.filter.dateRange}"
         ></legend>
         <div class="grid-row grid-gap-2">
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField(${model.randomFieldId()}, 'fromDate', #{adminApplicationsList.filter.from}, ${model.fromDate}, 'grid-col-12 tablet:grid-col-auto margin-top-0')}"
-          ></div>
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/DateField :: dateField(${model.randomFieldId()}, 'untilDate', #{adminApplicationsList.filter.until}, ${model.untilDate}, 'grid-col-12 tablet:grid-col-auto margin-top-0')}"
-          ></div>
+          <div class="grid-col-12 tablet:grid-col-auto">
+            <cf:input
+              th:id="${model.randomFieldId()}"
+              name="fromDate"
+              type="date"
+              th:label="#{adminApplicationsList.filter.from}"
+              th:value="${model.fromDate}"
+            />
+          </div>
+          <div class="grid-col-12 tablet:grid-col-auto">
+            <cf:input
+              th:id="${model.randomFieldId()}"
+              name="untilDate"
+              type="date"
+              th:label="#{adminApplicationsList.filter.until}"
+              th:value="${model.untilDate}"
+            />
+          </div>
         </div>
       </fieldset>
-      <div
-        th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(${model.randomFieldId()}, 'search', #{adminApplicationsList.filter.search}, ${model.search}, false, false, '10000', 'maxw-tablet')}"
-      ></div>
+      <div class="maxw-tablet">
+        <cf:input
+          th:id="${model.randomFieldId()}"
+          name="search"
+          th:label="#{adminApplicationsList.filter.search}"
+          th:value="${model.search}"
+          maxlength="10000"
+        />
+      </div>
       <!--/*
         Status filter. The hidden placeholder option and the "Any application
         status" option share the empty value, so both carry the selected

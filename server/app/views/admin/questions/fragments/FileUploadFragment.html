@@ -2,7 +2,12 @@
 <!--/* Type-specific question config for FILEUPLOAD questions: the max files
      field. */-->
 <th:block th:fragment="build(questionForm)" xmlns:th="http://www.thymeleaf.org">
-  <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'maxFiles', #{adminQuestionForm.fileUpload.maxFiles}, ${questionForm.getMaxFilesText()}, '1', 'margin-top-0')}"
-  ></div>
+  <cf:input
+    th:id="${model.randomFieldId()}"
+    name="maxFiles"
+    type="number"
+    th:label="#{adminQuestionForm.fileUpload.maxFiles}"
+    th:value="${questionForm.getMaxFilesText()}"
+    min="1"
+  />
 </th:block>

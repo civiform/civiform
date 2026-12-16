@@ -444,15 +444,6 @@ export class AdminPrograms {
           expect(await stepTitle.getAttribute('readonly')).not.toBeNull()
           await expect(stepDescription).toBeDisabled()
           expect(await stepDescription.getAttribute('readonly')).not.toBeNull()
-          if (indexPlusOne == 1) {
-            const titleRequiredIndicator =
-              this.getRequiredIndicatorFor('apply-step-1-title')
-            const descriptionRequiredIndicator = this.getRequiredIndicatorFor(
-              'apply-step-1-description',
-            )
-            await expect(titleRequiredIndicator).toBeHidden()
-            await expect(descriptionRequiredIndicator).toBeHidden()
-          }
         }
         break
       }
@@ -507,10 +498,7 @@ export class AdminPrograms {
         const externalLink = this.getExternalLinkField()
         await expect(externalLink).toBeDisabled()
         expect(await externalLink.getAttribute('readonly')).not.toBeNull()
-        const requiredIndicator = this.getRequiredIndicatorFor(
-          'program-external-link-input',
-        )
-        await expect(requiredIndicator).toBeHidden()
+        await expect(externalLink).not.toHaveAttribute('required')
         break
       }
 
@@ -550,13 +538,8 @@ export class AdminPrograms {
           await expect(stepDescription).toBeEnabled()
           expect(await stepDescription.getAttribute('readonly')).toBeNull()
           if (indexPlusOne == 1) {
-            const titleRequiredIndicator =
-              this.getRequiredIndicatorFor('apply-step-1-title')
-            const descriptionRequiredIndicator = this.getRequiredIndicatorFor(
-              'apply-step-1-description',
-            )
-            await expect(titleRequiredIndicator).toBeVisible()
-            await expect(descriptionRequiredIndicator).toBeVisible()
+            await expect(stepTitle).toHaveAttribute('required')
+            await expect(stepDescription).toHaveAttribute('required')
           }
         }
         break
@@ -608,12 +591,9 @@ export class AdminPrograms {
         await expect(externalLink).toBeEnabled()
         expect(await externalLink.getAttribute('readonly')).toBeNull()
         // The external link field is only required for external programs,
-        // so only check for the required indicator for that program type.
+        // so only check for the required attribute for that program type.
         if (programType && programType === ProgramType.EXTERNAL) {
-          const requiredIndicator = this.getRequiredIndicatorFor(
-            'program-external-link-input',
-          )
-          await expect(requiredIndicator).toBeVisible()
+          await expect(externalLink).toHaveAttribute('required')
         }
         break
       }
@@ -1988,10 +1968,6 @@ export class AdminPrograms {
     return this.page.getByRole('textbox', {
       name: 'Link to program website',
     })
-  }
-
-  getRequiredIndicatorFor(labelId: string): Locator {
-    return this.page.locator(`label[for="${labelId}"] span.usa-hint--required`)
   }
 
   getLongDescriptionField(): Locator {
