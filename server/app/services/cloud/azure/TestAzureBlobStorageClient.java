@@ -3,7 +3,7 @@ package services.cloud.azure;
 import java.util.Optional;
 
 /** Class to use for BlobStorage unit tests. */
-class TestAzureBlobStorageClient implements AzureBlobStorageClientInterface {
+final class TestAzureBlobStorageClient implements AzureBlobStorageClientInterface {
 
   TestAzureBlobStorageClient() {}
 
@@ -13,6 +13,14 @@ class TestAzureBlobStorageClient implements AzureBlobStorageClientInterface {
       return "sasTokenWithContentHeaders";
     }
     return "sasToken";
+  }
+
+  @Override
+  public String getDownloadSasToken(String fileName, Optional<String> originalFileName) {
+    if (originalFileName.isPresent()) {
+      return "downloadSasTokenWithContentHeaders";
+    }
+    return "downloadSasToken";
   }
 
   @Override

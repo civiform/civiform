@@ -876,7 +876,8 @@ public final class SettingsManifest extends AbstractSettingsManifest {
   /**
    * Specifies the allowed file types that can be uploaded. Uses any valid [file type
    * specifiers](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept#unique_file_type_specifiers).
-   * Multiple are separated by commas. Default: "image/*,.pdf"
+   * Multiple are separated by commas. Default:
+   * "image/jpeg,image/png,image/gif,image/webp,image/tiff,image/bmp,.pdf"
    */
   public Optional<String> getFileUploadAllowedFileTypeSpecifiers() {
     return getString("FILE_UPLOAD_ALLOWED_FILE_TYPE_SPECIFIERS");
@@ -1046,6 +1047,17 @@ public final class SettingsManifest extends AbstractSettingsManifest {
   }
 
   /**
+   * Allows an applicant login to match an existing account by email address when the applicant
+   * identity provider does not send the email_verified claim. Leave this off unless your identity
+   * provider omits the claim and trusted intermediaries or returning applicants can't log in. When
+   * it is off, a login without the claim can't take over an existing account that has no identity
+   * provider ID. A provider that sends email_verified as false is always refused.
+   */
+  public boolean getApplicantOidcAllowMissingEmailVerified() {
+    return getBool("APPLICANT_OIDC_ALLOW_MISSING_EMAIL_VERIFIED");
+  }
+
+  /**
    * Upsell: Add programs cards to the confirmation screen that an applicant sees after finishing an
    * application.
    */
@@ -1068,11 +1080,6 @@ public final class SettingsManifest extends AbstractSettingsManifest {
    */
   public Optional<String> getBannerType(RequestHeader request) {
     return getString("BANNER_TYPE", request);
-  }
-
-  /** Enables civiform admins to set up a customized eligibility message per screen. */
-  public boolean getCustomizedEligibilityMessageEnabled(RequestHeader request) {
-    return getBool("CUSTOMIZED_ELIGIBILITY_MESSAGE_ENABLED", request);
   }
 
   /** Enables suffix dropdown field in name question. */
@@ -1107,6 +1114,11 @@ public final class SettingsManifest extends AbstractSettingsManifest {
    */
   public boolean getAnswerOptionScoringEnabled(RequestHeader request) {
     return getBool("ANSWER_OPTION_SCORING_ENABLED", request);
+  }
+
+  /** Enables an image to be shown in a static question. */
+  public boolean getImagesInQuestionFeatureEnabled(RequestHeader request) {
+    return getBool("IMAGES_IN_QUESTION_FEATURE_ENABLED", request);
   }
 
   /** (NOT FOR PRODUCTION USE) Use program slugs instead of program IDs in URLs. */
@@ -1156,11 +1168,6 @@ public final class SettingsManifest extends AbstractSettingsManifest {
    */
   public boolean getNewApplicantGuestMergingStrategyDryRunEnabled() {
     return getBool("NEW_APPLICANT_GUEST_MERGING_STRATEGY_DRY_RUN_ENABLED");
-  }
-
-  /** (NOT FOR PRODUCTION USE) Enables an image to be shown in a static question. */
-  public boolean getImagesInQuestionFeatureEnabled(RequestHeader request) {
-    return getBool("IMAGES_IN_QUESTION_FEATURE_ENABLED", request);
   }
 
   private static final ImmutableMap<String, SettingsSection> GENERATED_SECTIONS =
@@ -2331,6 +2338,19 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                           SettingType.BOOLEAN,
                           SettingMode.ADMIN_READABLE),
                       SettingDescription.create(
+                          "APPLICANT_OIDC_ALLOW_MISSING_EMAIL_VERIFIED",
+                          "Allows an applicant login to match an existing account by email address"
+                              + " when the applicant identity provider does not send the"
+                              + " email_verified claim. Leave this off unless your identity"
+                              + " provider omits the claim and trusted intermediaries or returning"
+                              + " applicants can't log in. When it is off, a login without the"
+                              + " claim can't take over an existing account that has no identity"
+                              + " provider ID. A provider that sends email_verified as false is"
+                              + " always refused.",
+                          /* isRequired= */ false,
+                          SettingType.BOOLEAN,
+                          SettingMode.ADMIN_READABLE),
+                      SettingDescription.create(
                           "SUGGEST_PROGRAMS_ON_APPLICATION_CONFIRMATION_PAGE",
                           "Upsell: Add programs cards to the confirmation screen that an applicant"
                               + " sees after finishing an application.",
@@ -2355,13 +2375,6 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                           SettingType.ENUM,
                           SettingMode.ADMIN_WRITEABLE,
                           ImmutableList.of("none", "not_production", "demo")),
-                      SettingDescription.create(
-                          "CUSTOMIZED_ELIGIBILITY_MESSAGE_ENABLED",
-                          "Enables civiform admins to set up a customized eligibility message per"
-                              + " screen.",
-                          /* isRequired= */ false,
-                          SettingType.BOOLEAN,
-                          SettingMode.ADMIN_WRITEABLE),
                       SettingDescription.create(
                           "NAME_SUFFIX_DROPDOWN_ENABLED",
                           "Enables suffix dropdown field in name question.",
@@ -2399,6 +2412,12 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                               + " all scores on pdf downloads, csv exports, and JSON exports of"
                               + " submitted applications for admins and TIs on programs that opt"
                               + " in.",
+                          /* isRequired= */ false,
+                          SettingType.BOOLEAN,
+                          SettingMode.ADMIN_WRITEABLE),
+                      SettingDescription.create(
+                          "IMAGES_IN_QUESTION_FEATURE_ENABLED",
+                          "Enables an image to be shown in a static question.",
                           /* isRequired= */ false,
                           SettingType.BOOLEAN,
                           SettingMode.ADMIN_WRITEABLE))))
@@ -2466,14 +2485,7 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                               + " applicant-guest merging strategy.",
                           /* isRequired= */ false,
                           SettingType.BOOLEAN,
-                          SettingMode.ADMIN_READABLE),
-                      SettingDescription.create(
-                          "IMAGES_IN_QUESTION_FEATURE_ENABLED",
-                          "(NOT FOR PRODUCTION USE) Enables an image to be shown in a static"
-                              + " question.",
-                          /* isRequired= */ false,
-                          SettingType.BOOLEAN,
-                          SettingMode.ADMIN_WRITEABLE))))
+                          SettingMode.ADMIN_READABLE))))
           .put(
               "Miscellaneous",
               SettingsSection.create(
@@ -2581,7 +2593,8 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                           "Specifies the allowed file types that can be uploaded. Uses any valid"
                               + " [file type"
                               + " specifiers](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept#unique_file_type_specifiers)."
-                              + " Multiple are separated by commas. Default: \"image/*,.pdf\"",
+                              + " Multiple are separated by commas. Default:"
+                              + " \"image/jpeg,image/png,image/gif,image/webp,image/tiff,image/bmp,.pdf\"",
                           /* isRequired= */ false,
                           SettingType.STRING,
                           SettingMode.ADMIN_READABLE))))

@@ -22,7 +22,8 @@
         question=${question},
         questionRendererParams=${questionRendererParams},
         questionId=${questionId},
-        isInitialQuestion=false)}"
+        isInitialQuestion=false,
+        listErrorsId=null)}"
     ></div>
   </fieldset>
 </div>
@@ -32,7 +33,7 @@
      role="group" wrapper and the group label, so the title, help text, and standalone fieldset are
      omitted here. */-->
 <div
-  th:fragment="dateForInitialQuestion(question, questionRendererParams)"
+  th:fragment="dateForInitialQuestion(question, questionRendererParams, listErrorsId)"
   th:with="dateQuestion=${question.createDateQuestion()},
            hasErrors=${questionRendererParams.shouldShowErrors() && !dateQuestion.getValidationErrors().isEmpty()},
            questionId=${'id-' + #strings.randomAlphanumeric(8)}"
@@ -45,15 +46,19 @@
       question=${question},
       questionRendererParams=${questionRendererParams},
       questionId=${questionId},
-      isInitialQuestion=true)}"
+      isInitialQuestion=true,
+      listErrorsId=${listErrorsId})}"
   ></div>
 </div>
 
 <!--/* The date input fields (month, day, year), shared by the standalone and initial-question
      fragments. When isInitialQuestion is true there is no title/help text, so each
-     input's aria-describedby omits the "-description" reference. */-->
+     input's aria-describedby omits the "-description" reference. listErrorsId is the enumerator's
+     list-level errors id when this is the first entity row of a list with such an error (otherwise
+     null); the month input's aria-describedby starts with it, and month takes FIRST_FIELD
+     autofocus. */-->
 <th:block
-  th:fragment="dateFields(question, questionRendererParams, questionId, isInitialQuestion)"
+  th:fragment="dateFields(question, questionRendererParams, questionId, isInitialQuestion, listErrorsId)"
   th:with="dateQuestion=${question.createDateQuestion()},
            fieldErrors=${dateQuestion.getValidationErrors().get(dateQuestion.getDatePath())},
            questionErrors=${dateQuestion.getValidationErrors().get(question.getContextualizedPath())},
@@ -61,12 +66,16 @@
            monthHasError=${hasErrors && dateQuestion.hasMonthError()},
            dayHasError=${hasErrors && dateQuestion.hasDayError()},
            yearHasError=${hasErrors && dateQuestion.hasYearError()},
-           errorId=${questionId + '-error'},
+           errorId=|${questionId}-error|,
+           monthHintId=|${questionId}-month-hint|,
+           dayHintId=|${questionId}-day-hint|,
+           yearHintId=|${questionId}-year-hint|,
            descriptionId=${isInitialQuestion ? null : questionId + '-description'},
            describedByPrefix=${descriptionId != null ? descriptionId + ' ' : ''},
-           monthDescribedBy=${monthHasError ? describedByPrefix + errorId : descriptionId},
-           dayDescribedBy=${dayHasError ? describedByPrefix + errorId : descriptionId},
-           yearDescribedBy=${yearHasError ? describedByPrefix + errorId : descriptionId}"
+           monthOwnDescribedBy=|${describedByPrefix}${monthHintId}${monthHasError ? ' ' + errorId : ''}|,
+           monthDescribedBy=${listErrorsId == null ? monthOwnDescribedBy : listErrorsId + ' ' + monthOwnDescribedBy},
+           dayDescribedBy=|${describedByPrefix}${dayHintId}${dayHasError ? ' ' + errorId : ''}|,
+           yearDescribedBy=|${describedByPrefix}${yearHintId}${yearHasError ? ' ' + errorId : ''}|"
 >
   <!--/* Display errors */-->
   <th:block th:if="${fieldErrors == null || fieldErrors.isEmpty()}">
@@ -79,6 +88,11 @@
   <div
     th:replace="~{questiontypes/QuestionBaseFragment :: validationErrors(${fieldErrors}, ${questionRendererParams}, ${questionId})}"
   ></div>
+  <span
+    class="usa-hint"
+    aria-hidden="true"
+    th:text="#{hint.memorableDate}"
+  ></span>
 
   <div class="usa-memorable-date">
     <!--/* Month Input */-->
@@ -96,6 +110,11 @@
           *</span
         >
       </label>
+      <span
+        class="usa-hint usa-sr-only"
+        th:id="${monthHintId}"
+        th:text="#{hint.memorableDate.month}"
+      ></span>
       <select
         class="usa-select"
         th:classappend="${monthHasError ? 'usa-input--error' : ''}"
@@ -104,7 +123,7 @@
         th:name="${dateQuestion.getMonthPath()}"
         th:with="value=${dateQuestion.getMonthValue().orElse('')}"
         th:aria-describedby="${monthDescribedBy}"
-        th:autofocus="${questionRendererParams.autofocusFirstError() && monthHasError}"
+        th:autofocus="${(questionRendererParams.autofocusFirstError() && monthHasError) || questionRendererParams.autofocusFirstField()}"
         th:aria-required="${!question.isOptional()}"
       >
         <option value th:text="#{placeholder.memorableDate}"></option>
@@ -185,6 +204,11 @@
           *</span
         >
       </label>
+      <span
+        class="usa-hint usa-sr-only"
+        th:id="${dayHintId}"
+        th:text="#{hint.memorableDate.day}"
+      ></span>
       <input
         class="usa-input"
         th:classappend="${dayHasError ? 'usa-input--error' : ''}"
@@ -215,6 +239,11 @@
           *</span
         >
       </label>
+      <span
+        class="usa-hint usa-sr-only"
+        th:id="${yearHintId}"
+        th:text="#{hint.memorableDate.year}"
+      ></span>
       <input
         class="usa-input"
         th:classappend="${yearHasError ? 'usa-input--error' : ''}"

@@ -41,7 +41,7 @@ import play.inject.guice.GuiceApplicationBuilder;
 import play.inject.guice.GuiceApplicationLoader;
 import play.test.Helpers;
 
-public class SettingsCacheMaintainerTest {
+public final class SettingsCacheMaintainerTest {
   private static final String TEST_AUTHORITY_ID = "test-id";
   private static final String SETTING_KEY = "APPLICANT_PORTAL_NAME";
   private static final String SETTING_VALUE = "TestPortal";

@@ -17,7 +17,7 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionBuilder;
 import services.question.types.QuestionDefinitionConfig;
 
-public class ExportServiceRepositoryTest extends ResetPostgres {
+public final class ExportServiceRepositoryTest extends ResetPostgres {
   private ExportServiceRepository repo;
   private QuestionService questionService;
   private VersionRepository versionRepository;

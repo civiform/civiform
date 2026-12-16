@@ -1,0 +1,29 @@
+%NAME cf:select - complex bracketed name normalizes error message id
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'complex'
+name = 'user[profile][country]'
+label = 'Country'
+isValid = 'true'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:is-valid="${isValid}">
+  <option value="">Select country</option>
+  <option value="us">United States</option>
+  <option value="uk">United Kingdom</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="complex">Country</label
+  ><span id="error-message-user-profile-country" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select" id="complex" name="user[profile][country]">
+    <option value="">Select country</option>
+    <option value="us">United States</option>
+    <option value="uk">United Kingdom</option>
+  </select
+></div>

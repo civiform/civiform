@@ -20,7 +20,7 @@ import views.admin.programs.ProgramFormPageViewModel;
 /** Maps data to the ProgramFormPageViewModel for the new/edit program details page. */
 public final class ProgramFormPageMapper {
 
-  // The legacy form always rendered exactly five application steps.
+  // The form always renders exactly five application steps.
   private static final int APPLICATION_STEP_COUNT = 5;
 
   /** Maps data for creating a new program. */
@@ -60,8 +60,7 @@ public final class ProgramFormPageMapper {
       Optional<String> preScreenerFormDisplayName,
       Optional<String> errorMessage) {
     // Re-renders after a failed update bind the submitted form; the initial
-    // GET builds the form data from the stored program, exactly like the
-    // legacy view's two buildProgramForm overloads.
+    // GET builds the form data from the stored program.
     ProgramForm form = programForm.orElseGet(() -> toProgramForm(existingProgram));
 
     boolean slugEditable = programEditStatus == ProgramEditStatus.CREATION;
@@ -235,10 +234,7 @@ public final class ProgramFormPageMapper {
         .errorToastId(errorToastMessage.isPresent() ? UUID.randomUUID().toString() : null);
   }
 
-  /**
-   * Builds form data from a stored program definition, mirroring the legacy view's
-   * ProgramDefinition-based buildProgramForm overload.
-   */
+  /** Builds form data from a stored program definition. */
   private ProgramForm toProgramForm(ProgramDefinition program) {
     ProgramForm form = new ProgramForm();
 

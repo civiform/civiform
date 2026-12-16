@@ -18,7 +18,7 @@ import org.junit.Test;
 import services.reporting.ApplicationSubmissionsStat;
 import support.ProgramBuilder;
 
-public class ReportingRepositoryTest extends ResetPostgres {
+public final class ReportingRepositoryTest extends ResetPostgres {
 
   private ReportingRepository repo;
   private ApplicantModel applicant;

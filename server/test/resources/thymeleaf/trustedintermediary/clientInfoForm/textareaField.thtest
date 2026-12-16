@@ -1,0 +1,24 @@
+%NAME textareaField - optional textarea holding its value
+%TEMPLATE_MODE HTML
+%CONTEXT
+field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("Prefers <email>", @com.google.common.collect.ImmutableList@of())
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: textareaField('ti-note-input', 'tiNote', 'Notes (optional)', ${field})}"></div>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group">
+  <label for="ti-note-input" class="usa-label"
+    >Notes (optional)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+  >
+  <div class="display-flex flex-column">
+    <textarea
+      maxlength="10000"
+      id="ti-note-input"
+      name="tiNote"
+      class="usa-textarea"
+    >Prefers &lt;email&gt;</textarea>
+    <div id="ti-note-input-errors" class="usa-error-message display-none">
+    </div>
+  </div>
+</div>

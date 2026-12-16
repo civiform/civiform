@@ -1,0 +1,36 @@
+%NAME cf:radio - items with label descriptions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'tier'
+name = 'tier'
+label = 'Membership Tier'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <item id="bronze" value="bronze" label="Bronze" description="$5/month - Basic features"/>
+  <item id="silver" value="silver" label="Silver" description="$10/month - Enhanced features"/>
+  <item id="gold" value="gold" label="Gold" description="$20/month - All features"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Membership Tier</legend
+    ><span id="error-message-tier" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="bronze" name="tier" value="bronze"
+      /><label class="usa-radio__label" for="bronze">Bronze<span class="usa-radio__label-description">$5/month - Basic features</span></label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="silver" name="tier" value="silver"
+      /><label class="usa-radio__label" for="silver">Silver<span class="usa-radio__label-description">$10/month - Enhanced features</span></label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="gold" name="tier" value="gold"
+      /><label class="usa-radio__label" for="gold">Gold<span class="usa-radio__label-description">$20/month - All features</span></label
+    ></div
+  ></fieldset
+></div>

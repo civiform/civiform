@@ -12,10 +12,12 @@ import static support.FakeRequestBuilder.fakeRequest;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import controllers.WithMockedProfiles;
 import java.util.Optional;
 import junitparams.JUnitParamsRunner;
 import models.ApplicantModel;
+import models.DisplayMode;
 import models.ProgramModel;
 import org.junit.Before;
 import org.junit.Test;
@@ -27,13 +29,12 @@ import repository.VersionRepository;
 import services.LocalizedStrings;
 import services.applicant.ApplicantService;
 import services.monitoring.MonitoringMetricCounters;
-import services.program.ProgramService;
 import services.settings.SettingsManifest;
 import support.ProgramBuilder;
 import views.applicant.ineligible.ApplicantIneligibleView;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApplicantProgramIneligibleControllerTest extends WithMockedProfiles {
+public final class ApplicantProgramIneligibleControllerTest extends WithMockedProfiles {
 
   private ApplicantProgramIneligibleController subject;
   private ProgramModel program;
@@ -59,10 +60,10 @@ public class ApplicantProgramIneligibleControllerTest extends WithMockedProfiles
             instanceOf(ApplicantIneligibleView.class),
             instanceOf(ProfileUtils.class),
             settingsManifest,
-            instanceOf(ProgramService.class),
             instanceOf(VersionRepository.class),
             instanceOf(ProgramSlugHandler.class),
-            instanceOf(MonitoringMetricCounters.class));
+            instanceOf(MonitoringMetricCounters.class),
+            instanceOf(ProgramAccessChecks.class));
   }
 
   @Test
@@ -240,6 +241,24 @@ public class ApplicantProgramIneligibleControllerTest extends WithMockedProfiles
                 otherApplicant.id,
                 String.valueOf(program.id),
                 /* blockId= */ Optional.empty())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(FORBIDDEN);
+  }
+
+  @Test
+  public void ineligible_tiOnlyProgram_applicantWhoIsNotTi_isRejected() {
+    ProgramModel tiOnlyProgram =
+        ProgramBuilder.newActiveProgram("ti-only-program", DisplayMode.TI_ONLY)
+            .withBlock()
+            .withRequiredQuestion(testQuestionBank().nameApplicantName())
+            .build();
+
+    Result result =
+        subject
+            .ineligible(
+                fakeRequest(), String.valueOf(tiOnlyProgram.id), /* blockId= */ Optional.empty())
             .toCompletableFuture()
             .join();
 

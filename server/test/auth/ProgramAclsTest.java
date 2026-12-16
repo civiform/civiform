@@ -10,7 +10,7 @@ import models.TrustedIntermediaryGroupModel;
 import org.junit.Before;
 import org.junit.Test;
 
-public class ProgramAclsTest extends WithMockedProfiles {
+public final class ProgramAclsTest extends WithMockedProfiles {
 
   private CiviFormProfile tiProfileOne;
   private CiviFormProfile tiProfileTwo;

@@ -2,7 +2,7 @@
 <!--/*@thymesVar id="model" type="views.admin.ti.TrustedIntermediaryGroupListPageViewModel"*/-->
 <th:block th:fragment="content">
   <!-- Create new TI group form -->
-  <h2>Create new trusted intermediary</h2>
+  <h2 th:text="#{adminTiGroups.create.heading}"></h2>
   <form th:action="${model.newTiGroupUrl}" method="post" class="usa-form">
     <input
       type="hidden"
@@ -16,7 +16,7 @@
       th:value="${model.providedName}"
       maxlength="100"
       required="required"
-      label="Name"
+      th:label="#{adminTiGroups.create.name}"
     />
     <cf:input
       id="group-description-input"
@@ -25,29 +25,36 @@
       th:value="${model.providedDescription}"
       maxlength="255"
       required="required"
-      label="Description"
+      th:label="#{adminTiGroups.create.description}"
     />
-    <cf:button type="submit" class="usa-button usa-button--primary"
-      >Create</cf:button
-    >
+    <cf:button
+      type="submit"
+      class="usa-button usa-button--primary"
+      th:text="#{adminTiGroups.create.submit}"
+    ></cf:button>
   </form>
 
   <!-- Existing TI groups header and sort -->
-  <h2>Existing trusted intermediaries</h2>
+  <h2 th:text="#{adminTiGroups.list.heading}"></h2>
   <form
     method="get"
     class="usa-form"
     th:action="${model.tiGroupListUrl}"
     name="sortForm"
   >
-    <label for="cf-ti-list">Sort by:</label>
+    <label for="cf-ti-list" th:text="#{adminTiGroups.list.sortBy}"></label>
     <select
       id="cf-ti-list"
       name="sort"
       class="usa-select"
       onchange="this.form.submit()"
     >
-      <option value="" disabled hidden>-- Select sort --</option>
+      <option
+        value=""
+        disabled
+        hidden
+        th:text="#{adminTiGroups.list.selectSort}"
+      ></option>
       <th:block th:each="opt : ${model.sortOptions}">
         <th:block th:each="optionValue : ${opt.selectOptions}">
           <option
@@ -58,16 +65,20 @@
         </th:block>
       </th:block>
     </select>
-    <cf:button type="submit" class="usa-button"> Sort </cf:button>
+    <cf:button
+      type="submit"
+      class="usa-button"
+      th:text="#{adminTiGroups.list.sort}"
+    ></cf:button>
   </form>
 
   <!-- TI group list table -->
   <table class="usa-table">
     <thead>
       <tr>
-        <th>Name / Description</th>
-        <th>Size</th>
-        <th>Actions</th>
+        <th th:text="#{adminTiGroups.list.nameAndDescription}"></th>
+        <th th:text="#{adminTiGroups.list.size}"></th>
+        <th th:text="#{adminTiGroups.list.actions}"></th>
       </tr>
     </thead>
     <tbody>
@@ -78,11 +89,10 @@
         </td>
         <td>
           <div>
-            Members:
-            <span th:text="${#lists.size(group.trustedIntermediaries)}"></span>
+            [[#{adminTiGroups.list.members(${#strings.toString(#lists.size(group.trustedIntermediaries))})}]]
           </div>
           <div>
-            Clients: <span th:text="${group.managedAccountsCount}"></span>
+            [[#{adminTiGroups.list.clients(${#strings.toString(group.managedAccountsCount)})}]]
           </div>
         </td>
         <td>
@@ -91,9 +101,11 @@
             method="get"
             style="display: inline"
           >
-            <cf:button type="submit" class="usa-button">
-              Edit members
-            </cf:button>
+            <cf:button
+              type="submit"
+              class="usa-button"
+              th:text="#{adminTiGroups.list.editMembers}"
+            ></cf:button>
           </form>
           <form
             th:action="${model.deleteGroupUrls[group.id]}"
@@ -105,7 +117,11 @@
               name="csrfToken"
               th:value="${templateGlobals.csrfToken}"
             />
-            <cf:button type="submit" class="usa-button"> Delete </cf:button>
+            <cf:button
+              type="submit"
+              class="usa-button"
+              th:text="#{adminTiGroups.list.delete}"
+            ></cf:button>
           </form>
         </td>
       </tr>

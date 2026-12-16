@@ -14,7 +14,7 @@ import services.question.types.MultiOptionQuestionDefinition.MultiOptionQuestion
 import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
-public class MultiOptionQuestionTranslationFormTest {
+public final class MultiOptionQuestionTranslationFormTest {
 
   @Test
   public void buildsQuestion_newLocale_savesUpdates() throws Exception {

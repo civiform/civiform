@@ -13,7 +13,7 @@ import org.pac4j.play.PlayWebContext;
 import play.mvc.Http.Request;
 import services.settings.SettingsManifest;
 
-public class ClientIpResolverTest {
+public final class ClientIpResolverTest {
   private static final SettingsManifest MOCK_SETTINGS_MANIFEST =
       Mockito.mock(SettingsManifest.class);
 

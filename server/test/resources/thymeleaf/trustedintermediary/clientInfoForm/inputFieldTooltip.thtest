@@ -1,0 +1,40 @@
+%NAME inputField - tooltip button follows the label
+%TEMPLATE_MODE HTML
+%CONTEXT
+field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("ada@example.com", @com.google.common.collect.ImmutableList@of())
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: inputField('email', 'email-input', 'emailAddress', 'Email (optional)', false, ${field}, null, null, 'Add an email address.')}"></div>
+%INPUT[admin/shared/LegacySvgFragments]
+<svg th:fragment="iconInfo(classes)" th:text="|iconInfo(${classes})|"></svg>
+<svg th:fragment="iconArrowLeft(classes)" th:text="|iconArrowLeft(${classes})|"></svg>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group">
+  <div class="display-flex flex-align-center">
+    <label id="email-input-label" for="email-input" class="usa-label margin-top-0"
+      >Email (optional)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+    >
+    <button
+      type="button"
+      class="usa-button usa-button--unstyled usa-tooltip margin-left-05 width-auto text-ink"
+      data-position="right"
+      aria-labelledby="email-input-label"
+      title="Add an email address."
+    >
+      <svg>iconInfo(usa-icon)</svg>
+    </button>
+  </div>
+  <div class="display-flex flex-column">
+    <input
+      type="email"
+      value="ada@example.com"
+      maxlength="10000"
+      id="email-input"
+      name="emailAddress"
+      class="usa-input"
+    />
+    <div id="email-input-errors" class="usa-error-message display-none">
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+%NAME cf:textarea - mixed Thymeleaf and plain attributes
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'mixed'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  th:id="${id}"
+  name="mixedTextarea"
+  label="Mixed Textarea"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="mixed">Mixed Textarea</label
+  ><span id="error-message-mixedTextarea" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea" id="mixed" name="mixedTextarea"></textarea
+></div>

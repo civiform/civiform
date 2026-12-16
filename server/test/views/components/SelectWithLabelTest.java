@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.google.common.collect.ImmutableList;
 import org.junit.Test;
 
-public class SelectWithLabelTest {
+public final class SelectWithLabelTest {
 
   @Test
   public void createSelect_rendersSelect() {

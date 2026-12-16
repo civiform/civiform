@@ -21,7 +21,7 @@ import repository.ResetPostgres;
 import repository.StoredFileRepository;
 import support.CfTestHelpers;
 
-public class GenericApplicantProfileCreatorTest extends ResetPostgres {
+public final class GenericApplicantProfileCreatorTest extends ResetPostgres {
   private static final String ISSUER = "issuer";
   private static final String SUBJECT = "subject";
 

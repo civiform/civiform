@@ -1,24 +1,34 @@
 import {test} from '../support/civiform_fixtures'
 import {
   ApplicantQuestions,
+  enableFeatureFlag,
   loginAsAdmin,
   loginAsProgramAdmin,
   loginAsTestUser,
   logout,
   testUserDisplayName,
 } from '../support'
+import {SAMPLE_QUESTIONS} from '../support/seeding'
 
 test.describe('view an application in an older version', () => {
+  test.beforeEach(async ({page}) => {
+    await enableFeatureFlag(
+      page,
+      'ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED',
+    )
+  })
+
   test('create an application, and create a new version of the program, and view the application in the old version of the program', async ({
     page,
     adminQuestions,
     adminPrograms,
+    seeding,
   }) => {
+    await seeding.seedQuestions()
     await loginAsAdmin(page)
 
     // Create a program with one question
-    const questionName = 'text-to-be-obsolete-q'
-    await adminQuestions.addTextQuestion({questionName})
+    const questionName = SAMPLE_QUESTIONS.text
     const programName = 'Program with previous applications'
     await adminPrograms.addAndPublishProgramWithQuestions(
       [questionName],

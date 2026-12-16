@@ -30,7 +30,7 @@ import services.monitoring.MonitoringMetricCounters;
 import services.program.ProgramDefinition;
 import support.ProgramBuilder;
 
-public class MetricsControllerTest extends WithMockedProfiles {
+public final class MetricsControllerTest extends WithMockedProfiles {
   @Before
   public void setUp() {
     resetDatabase();

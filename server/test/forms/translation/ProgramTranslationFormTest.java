@@ -21,7 +21,7 @@ import services.program.ProgramDefinition;
 import services.statuses.StatusDefinitions;
 import support.ProgramBuilder;
 
-public class ProgramTranslationFormTest extends ResetPostgres {
+public final class ProgramTranslationFormTest extends ResetPostgres {
   private ApplicationStatusesRepository repo;
 
   @Before

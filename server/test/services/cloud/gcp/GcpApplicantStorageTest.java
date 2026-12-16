@@ -17,7 +17,7 @@ import services.cloud.aws.SignedS3UploadRequest;
 import software.amazon.awssdk.auth.credentials.AwsCredentials;
 import software.amazon.awssdk.auth.credentials.AwsSessionCredentials;
 
-public class GcpApplicantStorageTest extends ResetPostgres {
+public final class GcpApplicantStorageTest extends ResetPostgres {
   @Test
   public void getFileLimitMb_returnsSizeFromConfig() {
     GcpApplicantStorage gcpApplicantStorage = instanceOf(GcpApplicantStorage.class);

@@ -37,9 +37,6 @@ import views.components.Icons;
 import views.components.SessionTimeoutModals;
 import views.components.ToastMessage;
 import views.shared.FeatureFlags;
-import views.trustedintermediary.ApplicantLayout;
-
-// NON_ABSTRACT_CLASS_ALLOWS_SUBCLASSING BaseHtmlLayout
 
 /**
  * Base class for all layout classes.
@@ -48,6 +45,7 @@ import views.trustedintermediary.ApplicantLayout;
  * on an HtmlBundle and returns {@link Content} for rendered page using the {@link
  * #render(HtmlBundle)} method.
  */
+@SuppressWarnings("FinalOrAbstractClass")
 public class BaseHtmlLayout {
   private final String civiformImageTag;
 
@@ -56,7 +54,6 @@ public class BaseHtmlLayout {
       "Do not enter actual or personal data in this demo site";
   private final BundledAssetsFinder bundledAssetsFinder;
 
-  public final ViewUtils viewUtils;
   protected final SettingsManifest settingsManifest;
   private final Optional<String> measurementId;
   private final boolean isDevOrStaging;
@@ -64,11 +61,9 @@ public class BaseHtmlLayout {
 
   @Inject
   public BaseHtmlLayout(
-      ViewUtils viewUtils,
       SettingsManifest settingsManifest,
       DeploymentType deploymentType,
       BundledAssetsFinder bundledAssetsFinder) {
-    this.viewUtils = checkNotNull(viewUtils);
     this.settingsManifest = checkNotNull(settingsManifest);
     this.measurementId = settingsManifest.getMeasurementId();
 
@@ -93,8 +88,7 @@ public class BaseHtmlLayout {
    * The reason for two getBundle methods here is that order occasionally matters, but this method
    * should only be used if you know what you're doing.
    *
-   * <p>Most of the time you'll want to use {@link views.admin.AdminLayout} or {@link
-   * ApplicantLayout} instead.
+   * <p>Most of the time you'll want to use {@link views.admin.AdminLayout} instead.
    *
    * <pre>
    *  Example: If we want to add specific styles before the core tailwind styles we

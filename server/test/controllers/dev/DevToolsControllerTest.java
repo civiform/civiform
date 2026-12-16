@@ -20,7 +20,7 @@ import play.mvc.Result;
 import play.test.Helpers;
 import repository.VersionRepository;
 
-public class DevToolsControllerTest {
+public final class DevToolsControllerTest {
 
   private Optional<Application> maybeApp = Optional.empty();
   private DevToolsController controller;
@@ -38,7 +38,7 @@ public class DevToolsControllerTest {
   @Test
   public void seedAndClearDatabase_displaysCorrectInformation() {
     setupControllerInMode(Mode.DEV);
-    controller.clear();
+    clearDatabase();
     // Navigate to index before seeding - should not have the fake program.
     Result result = controller.index(fakeRequest());
     assertThat(result.status()).isEqualTo(OK);
@@ -53,9 +53,7 @@ public class DevToolsControllerTest {
     assertThat(contentAsString(result)).doesNotContain("comprehensive-sample-program");
 
     // Clear the data.
-    result = controller.clear();
-    assertThat(result.redirectLocation()).hasValue(routes.DevToolsController.index().url());
-    assertThat(result.flash().get(FlashKey.SUCCESS)).hasValue("The database has been cleared");
+    clearDatabase();
     result = controller.index(fakeRequest());
     assertThat(result.status()).isEqualTo(OK);
     assertThat(contentAsString(result)).doesNotContain("comprehensive-sample-program");
@@ -64,7 +62,7 @@ public class DevToolsControllerTest {
   @Test
   public void seedAndClearCache_clearsCache() {
     setupControllerInMode(Mode.DEV);
-    controller.clear();
+    clearDatabase();
     // Ensure the cache is clear at the beginning of the test
     assertThat(
             programsByVersionCache
@@ -96,12 +94,20 @@ public class DevToolsControllerTest {
     assertThat(programsByVersionCache.get(cacheKey).isPresent()).isFalse();
   }
 
+  private void clearDatabase() {
+    Result result = controller.clear();
+    assertThat(result.redirectLocation()).hasValue(routes.DevToolsController.index().url());
+    assertThat(result.flash().get(FlashKey.SUCCESS)).hasValue("The database has been cleared");
+  }
+
   private void setupControllerInMode(Mode mode) {
     maybeApp =
         Optional.of(
             new GuiceApplicationBuilder()
                 .in(mode)
                 .configure("version_cache_enabled", true)
+                // Fail the clear assertion instead of hanging if a settings read waits on TRUNCATE.
+                .configure("db.default.hikaricp.connectionInitSql", "SET lock_timeout = '5s'")
                 .build());
     controller = maybeApp.get().injector().instanceOf(DevToolsController.class);
     BindingKey<SyncCacheApi> versionProgramsKey =

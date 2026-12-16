@@ -22,6 +22,7 @@ import java.time.Instant;
 import java.util.Optional;
 import models.ApplicantModel;
 import models.ApplicationModel;
+import models.ProgramModel;
 import models.TrustedIntermediaryGroupModel;
 import org.junit.Before;
 import org.junit.Test;
@@ -36,13 +37,12 @@ import services.applications.PdfExporterService;
 import services.monitoring.MonitoringMetricCounters;
 import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
-import services.program.ProgramService;
 import services.settings.SettingsManifest;
 import support.ProgramBuilder;
 import views.applicant.upsell.ApplicantPreScreenerUpsellView;
 import views.applicant.upsell.ApplicantUpsellView;
 
-public class UpsellControllerTest extends WithMockedProfiles {
+public final class UpsellControllerTest extends WithMockedProfiles {
 
   public static final Instant FAKE_SUBMIT_TIME = Instant.parse("2024-01-01T01:00:00.00Z");
 
@@ -61,7 +61,6 @@ public class UpsellControllerTest extends WithMockedProfiles {
             instanceOf(ApplicantService.class),
             instanceOf(ApplicationService.class),
             instanceOf(ProfileUtils.class),
-            instanceOf(ProgramService.class),
             instanceOf(ApplicantUpsellView.class),
             instanceOf(ApplicantPreScreenerUpsellView.class),
             instanceOf(MessagesApi.class),
@@ -188,6 +187,56 @@ public class UpsellControllerTest extends WithMockedProfiles {
   }
 
   @Test
+  public void considerRegister_preScreenerMoreResourcesLinkWithMarkup_isEscaped() {
+    String body =
+        renderPreScreenerUpsell(
+            "https://x\"><base href=\"https://evil.example/\"><a x=\"",
+            "<img src=x onerror=alert(1)>");
+
+    assertThat(body).doesNotContain("<base ");
+    assertThat(body).doesNotContain("<img src=x");
+    assertThat(body).contains(">&lt;img src=x onerror=alert(1)&gt;</a");
+  }
+
+  @Test
+  public void considerRegister_preScreenerMoreResourcesLinkPlain_linksToUrl() {
+    String body = renderPreScreenerUpsell("https://example.com/help?a=1&b=2", "More help");
+
+    assertThat(body).contains("href=\"https://example.com/help?a=1&amp;b=2\"");
+    assertThat(body).contains(">More help</a");
+  }
+
+  private String renderPreScreenerUpsell(String linkHref, String linkText) {
+    ProgramDefinition programDefinition =
+        ProgramBuilder.newActivePreScreenerForm("test-program").buildDefinition();
+    ApplicantModel applicant = createApplicantWithMockedProfile();
+    ApplicationModel application =
+        resourceCreator.insertActiveApplication(applicant, programDefinition.toProgram());
+    application.setSubmitTimeForTest(FAKE_SUBMIT_TIME);
+    Request request =
+        fakeRequestBuilder()
+            .addCiviFormSetting("COMMON_INTAKE_MORE_RESOURCES_LINK_HREF", linkHref)
+            .addCiviFormSetting("COMMON_INTAKE_MORE_RESOURCES_LINK_TEXT", linkText)
+            .build();
+    when(settingsManifest.getProgramSlugUrlsEnabled(request)).thenReturn(true);
+
+    Result result =
+        subject
+            .considerRegister(
+                request,
+                Optional.of(applicant.id),
+                programDefinition.slug(),
+                application.id,
+                "someUrl",
+                application.getSubmitTime().toString())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(OK);
+    return contentAsString(result);
+  }
+
+  @Test
   // Test deprecation of Applicant ID
   public void considerRegister_ignoresProvidedApplicantId_usesApplicationApplicant() {
     ProgramDefinition programDefinition =
@@ -237,6 +286,82 @@ public class UpsellControllerTest extends WithMockedProfiles {
             .toCompletableFuture()
             .join();
     assertThat(result.status()).isEqualTo(UNAUTHORIZED);
+  }
+
+  @Test
+  public void considerRegister_programParamForAnotherProgram_returnsUnauthorized() {
+    ProgramDefinition appliedProgram =
+        ProgramBuilder.newActiveProgram("applied program", "desc").buildDefinition();
+    ProgramDefinition otherProgram =
+        ProgramBuilder.newDraftProgram("other program", "secret description").buildDefinition();
+    ApplicantModel applicant = createApplicantWithMockedProfile();
+    ApplicationModel application =
+        resourceCreator.insertActiveApplication(applicant, appliedProgram.toProgram());
+    application.setSubmitTimeForTest(FAKE_SUBMIT_TIME);
+
+    Result result =
+        subject
+            .considerRegister(
+                fakeRequestBuilder().build(),
+                Optional.of(applicant.id),
+                String.valueOf(otherProgram.id()),
+                application.id,
+                "someUrl",
+                application.getSubmitTime().toString())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(UNAUTHORIZED);
+    assertThat(contentAsString(result)).doesNotContain("secret description");
+  }
+
+  @Test
+  public void considerRegister_draftVersionOfTheApplicationsProgram_returnsUnauthorized() {
+    ProgramModel activeVersion = ProgramBuilder.newActiveProgram("drafted program").build();
+    ProgramModel draftVersion =
+        ProgramBuilder.newDraftProgram("drafted program", "unpublished description").build();
+    ApplicantModel applicant = createApplicantWithMockedProfile();
+    ApplicationModel application =
+        resourceCreator.insertActiveApplication(applicant, activeVersion);
+    application.setSubmitTimeForTest(FAKE_SUBMIT_TIME);
+
+    Result result =
+        subject
+            .considerRegister(
+                fakeRequestBuilder().build(),
+                Optional.of(applicant.id),
+                String.valueOf(draftVersion.id),
+                application.id,
+                "someUrl",
+                application.getSubmitTime().toString())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(UNAUTHORIZED);
+    assertThat(contentAsString(result)).doesNotContain("unpublished description");
+  }
+
+  @Test
+  public void considerRegister_newerVersionOfTheApplicationsProgram_isOk() {
+    ProgramModel olderVersion = ProgramBuilder.newObsoleteProgram("versioned program").build();
+    ProgramModel activeVersion = ProgramBuilder.newActiveProgram("versioned program").build();
+    ApplicantModel applicant = createApplicantWithMockedProfile();
+    ApplicationModel application = resourceCreator.insertActiveApplication(applicant, olderVersion);
+    application.setSubmitTimeForTest(FAKE_SUBMIT_TIME);
+
+    Result result =
+        subject
+            .considerRegister(
+                fakeRequestBuilder().build(),
+                Optional.of(applicant.id),
+                String.valueOf(activeVersion.id),
+                application.id,
+                "someUrl",
+                application.getSubmitTime().toString())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(OK);
   }
 
   @Test

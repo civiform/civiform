@@ -11,7 +11,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * test/resources/thymeleaf/admin/programs/programAdminFragments/}: it declares the fragment call,
  * the context it needs, and the markup the fragment is expected to produce.
  */
-public class ProgramAdminFragmentsTest {
+public final class ProgramAdminFragmentsTest {
 
   private static final String DIR = "admin/programs/programAdminFragments/";
 
@@ -37,5 +37,11 @@ public class ProgramAdminFragmentsTest {
   @Test
   public void programCard_adminNoteCategoriesAndSingularCounts() {
     ThymeleafFragmentTester.run(DIR + "programCardAdminNote.thtest");
+  }
+
+  /** Manage program admins page: existing admin row with its delete form. */
+  @Test
+  public void adminRow_existingAdmin() {
+    ThymeleafFragmentTester.run(DIR + "adminRow.thtest");
   }
 }

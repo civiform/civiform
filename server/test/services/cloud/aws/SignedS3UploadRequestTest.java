@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.Test;
 
-public class SignedS3UploadRequestTest {
+public final class SignedS3UploadRequestTest {
   @Test
   public void uploadPolicyBuilder_key_policyUsesStartWithAndDollarSign() {
     SignedS3UploadRequest.UploadPolicy.Builder uploadPolicyBuilder =

@@ -1,0 +1,34 @@
+<!--/*
+  Tab links under the group name on the trusted intermediary dashboard pages.
+  Every tab has a bottom border so that the text doesn't move on hover.
+
+  Parameters:
+    clientListUrl      - target of the "Client list" tab
+    accountSettingsUrl - target of the "Account settings" tab
+    currentTab         - 'CLIENT_LIST' or 'ACCOUNT_SETTINGS', the tab the page
+                         is on
+*/-->
+<nav
+  th:fragment="tabButtons(clientListUrl, accountSettingsUrl, currentTab)"
+  th:with="currentTabClasses='border-primary text-ink text-bold', otherTabClasses='border-transparent text-ink hover:border-primary hover:text-primary'"
+  class="display-flex padding-x-10"
+  th:aria-label="#{tiAccount.nav.ariaLabel}"
+  data-testid="ti-nav"
+>
+  <a
+    id="client-list-link"
+    th:href="${clientListUrl}"
+    class="margin-right-5 padding-y-2 border-bottom-05 text-no-underline"
+    th:classappend="${currentTab == 'CLIENT_LIST'} ? ${currentTabClasses} : ${otherTabClasses}"
+    th:attr="aria-current=${currentTab == 'CLIENT_LIST'} ? 'page'"
+    th:text="#{header.clientList}"
+  ></a>
+  <a
+    id="account-settings-link"
+    th:href="${accountSettingsUrl}"
+    class="padding-y-2 border-bottom-05 text-no-underline"
+    th:classappend="${currentTab == 'ACCOUNT_SETTINGS'} ? ${currentTabClasses} : ${otherTabClasses}"
+    th:attr="aria-current=${currentTab == 'ACCOUNT_SETTINGS'} ? 'page'"
+    th:text="#{header.acctSettings}"
+  ></a>
+</nav>

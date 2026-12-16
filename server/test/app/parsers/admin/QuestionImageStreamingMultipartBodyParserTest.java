@@ -14,7 +14,9 @@ import static play.test.Helpers.fakeRequest;
 
 import controllers.ErrorHandler;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.apache.pekko.stream.Materializer;
 import org.apache.pekko.stream.javadsl.Sink;
 import org.apache.pekko.stream.javadsl.Source;
@@ -29,9 +31,10 @@ import play.mvc.Http;
 import repository.ResetPostgres;
 import services.cloud.BucketType;
 import services.cloud.PublicFileNameFormatter;
+import services.cloud.PublicStorageClient;
 import services.cloud.StorageServiceName;
 
-public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres {
+public final class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres {
   private static final String MULTIPART_BOUNDARY = "boundary";
   private static final long QUESTION_ID = 7L;
 
@@ -97,14 +100,21 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
     0x31
   };
 
-  private QuestionImageStreamingMultipartBodyParser parser;
+  private static final String UPLOAD_URI =
+      String.format("/admin/questions/%d/hx/image/upload", QUESTION_ID);
+
+  private static final byte[] ONE_AND_A_HALF_MB_PNG =
+      java.util.Arrays.copyOf(PNG_HEADER, 3 * 512 * 1024);
+
+  private QuestionImageStreamingMultipartBodyParser parserWith1MbLimit;
   private Materializer materializer;
+  private ErrorHandler errorHandler;
   private MultipartUploadSinks sinks;
 
   @Before
   public void setUp() {
     materializer = instanceOf(Materializer.class);
-    ErrorHandler errorHandler = instanceOf(ErrorHandler.class);
+    errorHandler = instanceOf(ErrorHandler.class);
 
     sinks = mock(MultipartUploadSinks.class);
     when(sinks.getSinkForCloudProvider(any(BucketType.class), anyString(), any(), any(), anyInt()))
@@ -120,15 +130,50 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
                                         .setStorageServiceName(StorageServiceName.S3)
                                         .build())));
 
-    parser =
-        new QuestionImageStreamingMultipartBodyParser(
-            materializer, errorHandler, sinks, instanceOf(FileTypeValidation.class));
+    parserWith1MbLimit = newParser(/* fileLimitMb= */ 1);
+  }
+
+  private QuestionImageStreamingMultipartBodyParser newParser(int fileLimitMb) {
+    PublicStorageClient publicStorageClient = mock(PublicStorageClient.class);
+    when(publicStorageClient.getFileLimitMb()).thenReturn(fileLimitMb);
+    return new QuestionImageStreamingMultipartBodyParser(
+        materializer,
+        errorHandler,
+        sinks,
+        instanceOf(FileTypeValidation.class),
+        publicStorageClient);
   }
 
   @Test
-  public void maxFileSize_isOneMegabyte() {
-    assertThat(QuestionImageStreamingMultipartBodyParser.MAX_FILE_SIZE)
-        .isEqualTo(1L * 1024L * 1024L);
+  public void streamingUpload_fileUnderPublicStorageLimit_isAccepted() {
+    QuestionImageStreamingMultipartBodyParser parserWith2MbLimit = newParser(/* fileLimitMb= */ 2);
+
+    var result = upload(parserWith2MbLimit, ONE_AND_A_HALF_MB_PNG);
+
+    assertThat(result.right.isPresent()).isTrue();
+  }
+
+  @Test
+  public void streamingUpload_fileOverPublicStorageLimit_isRejected() {
+    var result = upload(parserWith1MbLimit, ONE_AND_A_HALF_MB_PNG);
+
+    assertThat(result.left.isPresent()).isTrue();
+    assertThat(result.left.get().status()).isEqualTo(Http.Status.REQUEST_ENTITY_TOO_LARGE);
+  }
+
+  private play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>> upload(
+      QuestionImageStreamingMultipartBodyParser uploadParser, byte[] content) {
+    Http.RequestHeader request =
+        fakeRequest()
+            .method("POST")
+            .uri(UPLOAD_URI)
+            .header("Content-Type", "multipart/form-data; boundary=" + MULTIPART_BOUNDARY)
+            .build();
+    return uploadParser
+        .apply(request)
+        .run(createMultipartRequestBody("big.png", "image/png", content), materializer)
+        .toCompletableFuture()
+        .join();
   }
 
   @Test
@@ -145,7 +190,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
     Source<ByteString, ?> source = createMultipartRequestBody("hello.png", "image/png", PNG_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
     Http.MultipartFormData<String> body = stage.toCompletableFuture().join().right.get();
 
     Http.MultipartFormData.FilePart<String> filePart = body.getFile("questionImage");
@@ -183,7 +228,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
         createMultipartRequestBody("sample.jpg", "image/jpeg", JPEG_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
     Http.MultipartFormData<String> body = stage.toCompletableFuture().join().right.get();
 
     Http.MultipartFormData.FilePart<String> filePart = body.getFile("questionImage");
@@ -220,7 +265,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
     Source<ByteString, ?> source = createMultipartRequestBody("test.png", "image/png", PNG_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
     Http.MultipartFormData<String> body = stage.toCompletableFuture().join().right.get();
 
     Http.MultipartFormData.FilePart<String> filePart = body.getFile("questionImage");
@@ -240,7 +285,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
             .build();
 
     IllegalStateException exception =
-        assertThrows(IllegalStateException.class, () -> parser.apply(request));
+        assertThrows(IllegalStateException.class, () -> parserWith1MbLimit.apply(request));
     assertThat(exception)
         .hasMessageContaining("Request path does not match expected question image upload pattern");
   }
@@ -258,11 +303,131 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
         createMultipartRequestBody("doc.pdf", "application/pdf", PDF_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
 
     assertThatThrownBy(() -> stage.toCompletableFuture().join())
         .hasCauseInstanceOf(FileUploadTypeException.class)
         .hasMessageContaining("not an allowed upload type");
+  }
+
+  @Test
+  public void streamingUpload_mismatchedContentWithFailureWrappingSink_failsWithTypeException() {
+    // Mimic AwsS3MultipartUploadSinkProvider / GcpMultipartUploadSinkProvider, which catch stream
+    // failures in .exceptionally(...) and return a completed StreamingMultipartUploadResult with
+    // Status.FAILURE.
+    AtomicInteger bytesSentToStorage = new AtomicInteger(0);
+    when(sinks.getSinkForCloudProvider(any(BucketType.class), anyString(), any(), any(), anyInt()))
+        .thenAnswer(
+            invocation ->
+                Sink.<ByteString, ByteString>fold(
+                        ByteString.emptyByteString(),
+                        (acc, chunk) -> {
+                          bytesSentToStorage.addAndGet(chunk.size());
+                          return acc.concat(chunk);
+                        })
+                    .mapMaterializedValue(
+                        stage ->
+                            stage
+                                .thenApply(
+                                    bytes ->
+                                        StreamingMultipartUploadResult.builder()
+                                            .setStatus(
+                                                StreamingMultipartUploadResult.Status.SUCCESS)
+                                            .setStorageServiceName(StorageServiceName.AWS_S3)
+                                            .build())
+                                .exceptionally(
+                                    throwable ->
+                                        StreamingMultipartUploadResult.builder()
+                                            .setStatus(
+                                                StreamingMultipartUploadResult.Status.FAILURE)
+                                            .setStorageServiceName(StorageServiceName.AWS_S3)
+                                            .setErrorMessage(
+                                                Optional.ofNullable(throwable.getMessage()))
+                                            .setCause(Optional.of(throwable))
+                                            .build())));
+
+    Http.RequestHeader request =
+        fakeRequest()
+            .method("POST")
+            .uri(String.format("/admin/questions/%d/hx/image/upload", QUESTION_ID))
+            .header("Content-Type", "multipart/form-data; boundary=" + MULTIPART_BOUNDARY)
+            .build();
+
+    Source<ByteString, ?> source =
+        createMultipartRequestBody("pdf-renamed.png", "image/png", PDF_HEADER);
+
+    CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
+        parserWith1MbLimit.apply(request).run(source, materializer);
+
+    assertThatThrownBy(() -> stage.toCompletableFuture().join())
+        .hasCauseInstanceOf(FileUploadTypeException.class)
+        .hasMessageContaining("Content bytes do not match extension .png");
+    assertThat(bytesSentToStorage.get()).isZero();
+  }
+
+  @Test
+  public void streamingUpload_cloudStorageFailureResult_failsParser() {
+    RuntimeException s3Failure = new RuntimeException("Access denied to S3 bucket");
+    when(sinks.getSinkForCloudProvider(any(BucketType.class), anyString(), any(), any(), anyInt()))
+        .thenAnswer(
+            invocation ->
+                Sink.<ByteString>ignore()
+                    .mapMaterializedValue(
+                        done ->
+                            CompletableFuture.completedFuture(
+                                StreamingMultipartUploadResult.builder()
+                                    .setStatus(StreamingMultipartUploadResult.Status.FAILURE)
+                                    .setStorageServiceName(StorageServiceName.AWS_S3)
+                                    .setErrorMessage(Optional.of(s3Failure.getMessage()))
+                                    .setCause(Optional.of(s3Failure))
+                                    .build())));
+
+    Http.RequestHeader request =
+        fakeRequest()
+            .method("POST")
+            .uri(String.format("/admin/questions/%d/hx/image/upload", QUESTION_ID))
+            .header("Content-Type", "multipart/form-data; boundary=" + MULTIPART_BOUNDARY)
+            .build();
+
+    Source<ByteString, ?> source = createMultipartRequestBody("hello.png", "image/png", PNG_HEADER);
+
+    CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
+        parserWith1MbLimit.apply(request).run(source, materializer);
+
+    assertThatThrownBy(() -> stage.toCompletableFuture().join())
+        .hasMessageContaining("Access denied to S3 bucket");
+  }
+
+  @Test
+  public void streamingUpload_notImplementedStorageResult_failsParser() {
+    when(sinks.getSinkForCloudProvider(any(BucketType.class), anyString(), any(), any(), anyInt()))
+        .thenAnswer(
+            invocation ->
+                Sink.<ByteString>ignore()
+                    .mapMaterializedValue(
+                        done ->
+                            done.thenApply(
+                                ignored ->
+                                    StreamingMultipartUploadResult.builder()
+                                        .setStatus(
+                                            StreamingMultipartUploadResult.Status.NOT_IMPLEMENTED)
+                                        .setStorageServiceName(StorageServiceName.AZURE_BLOB)
+                                        .build())));
+
+    Http.RequestHeader request =
+        fakeRequest()
+            .method("POST")
+            .uri(String.format("/admin/questions/%d/hx/image/upload", QUESTION_ID))
+            .header("Content-Type", "multipart/form-data; boundary=" + MULTIPART_BOUNDARY)
+            .build();
+
+    Source<ByteString, ?> source = createMultipartRequestBody("hello.png", "image/png", PNG_HEADER);
+
+    CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
+        parserWith1MbLimit.apply(request).run(source, materializer);
+
+    assertThatThrownBy(() -> stage.toCompletableFuture().join())
+        .hasMessageContaining("NOT_IMPLEMENTED");
   }
 
   @Test
@@ -280,7 +445,7 @@ public class QuestionImageStreamingMultipartBodyParserTest extends ResetPostgres
         createMultipartRequestBody("photo.png", "text/plain", PNG_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
     Http.MultipartFormData<String> body = stage.toCompletableFuture().join().right.get();
 
     Http.MultipartFormData.FilePart<String> filePart = body.getFile("questionImage");

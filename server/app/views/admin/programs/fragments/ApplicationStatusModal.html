@@ -1,0 +1,124 @@
+<!--/*
+  Body of the "Change the status of this application?" confirmation modal, one
+  per program status.
+
+  The form has no action: admin_application_view.ts intercepts the submit,
+  reads the inputs and posts them to the main frame, which builds the real
+  update-status request.
+*/-->
+<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
+<!--/*@thymesVar id="modal" type="views.admin.programs.ProgramApplicationPageViewModel.StatusModal"*/-->
+<form
+  th:fragment="statusUpdateForm(programId, applicationId, programName, applicantNameWithApplicationId, modal)"
+  class="cf-program-admin-status-update-form spacing-3"
+>
+  <div class="spacing-1">
+    <!--/* Leading/trailing spaces around the messages let the span texts run
+           together into one sentence. */-->
+    <p class="margin-0">
+      <span th:text="|#{adminApplication.statusChange.label} |"></span
+      ><span class="text-bold" th:text="${modal.previousStatusDisplay}"></span
+      ><span class="text-bold" th:text="' -> '"></span
+      ><span class="text-bold" th:text="${modal.statusText}"></span
+      ><span th:text="| #{adminApplication.statusChange.visible}|"></span>
+    </p>
+    <p class="margin-0">
+      <span th:text="|#{adminApplication.statusChange.applicant} |"></span
+      ><span
+        class="text-bold cf-application-id"
+        th:text="${applicantNameWithApplicationId}"
+      ></span>
+    </p>
+    <p class="margin-0">
+      <span th:text="|#{adminApplication.statusChange.program} |"></span
+      ><span class="text-bold" th:text="${programName}"></span>
+    </p>
+  </div>
+  <div>
+    <!--/* The new status, and the status this UI was generated for so the
+           server can detect a concurrent change. */-->
+    <input hidden type="text" name="newStatus" th:value="${modal.statusText}" />
+    <input
+      hidden
+      type="text"
+      name="currentStatus"
+      th:value="${modal.previousStatusData}"
+    />
+    <th:block th:switch="${modal.emailMode.name()}">
+      <th:block th:case="'NO_EMAIL_CONTENT'">
+        <div>
+          <input type="checkbox" name="sendEmail" hidden />
+          <p class="margin-0">
+            <span
+              class="text-bold cf-application-id"
+              th:text="${applicantNameWithApplicationId}"
+            ></span
+            ><span
+              th:text="| #{adminApplication.statusChange.noEmailContent}|"
+            ></span>
+          </p>
+        </div>
+      </th:block>
+      <th:block th:case="'NO_APPLICANT_EMAIL'">
+        <div>
+          <input type="checkbox" name="sendEmail" hidden />
+          <p class="margin-0">
+            <span
+              class="text-bold"
+              th:text="${applicantNameWithApplicationId}"
+            ></span
+            ><span
+              th:text="| #{adminApplication.statusChange.noApplicantEmail}|"
+            ></span>
+          </p>
+        </div>
+      </th:block>
+      <th:block th:case="'NOTIFY'">
+        <!--/* Checked by default when visible. A native checkbox rather than
+               usa-checkbox, whose input is moved off screen. */-->
+        <label class="display-flex flex-align-start">
+          <input
+            type="checkbox"
+            name="sendEmail"
+            class="margin-right-1 margin-top-05"
+            checked
+          />
+          <span
+            ><span
+              th:text="|#{adminApplication.statusChange.notify.beforeName} |"
+            ></span
+            ><span
+              class="text-bold cf-application-id"
+              th:text="${applicantNameWithApplicationId}"
+            ></span
+            ><span
+              th:text="| #{adminApplication.statusChange.notify.beforeEmail} |"
+            ></span
+            ><span class="text-bold" th:text="${modal.emailAddresses}"></span
+          ></span>
+        </label>
+      </th:block>
+    </th:block>
+  </div>
+  <ul class="usa-button-group flex-align-center">
+    <li class="usa-button-group__item">
+      <button
+        type="submit"
+        class="usa-button"
+        th:text="#{adminApplication.statusChange.confirm}"
+      ></button>
+    </li>
+    <li class="usa-button-group__item">
+      <button
+        type="button"
+        class="cf-modal-close usa-button usa-button--unstyled"
+        th:text="#{adminApplication.cancel}"
+      ></button>
+    </li>
+  </ul>
+  <!--/* Hidden inputs last, so the spacing-3 gaps fall between the visible
+         children. */-->
+  <input name="programId" th:value="${programId}" hidden />
+  <input name="applicationId" th:value="${applicationId}" hidden />
+  <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
+</form>

@@ -1,0 +1,22 @@
+%NAME cf:input - small input size
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'zipcode'
+name = 'zipcode'
+label = 'ZIP Code'
+size = 'small'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:size="${size}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="zipcode">ZIP Code</label
+  ><span id="error-message-zipcode" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input usa-input--small" id="zipcode" name="zipcode"
+/></div>

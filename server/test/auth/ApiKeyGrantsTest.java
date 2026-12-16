@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.Before;
 import org.junit.Test;
 
-public class ApiKeyGrantsTest {
+public final class ApiKeyGrantsTest {
 
   private static final String PROGRAM_1_SLUG = "program-1";
   private static final String PROGRAM_2_SLUG = "program-2";

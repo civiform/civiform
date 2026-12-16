@@ -1,3 +1,4 @@
+import {Buffer} from 'buffer'
 import {test, expect} from '../support/civiform_fixtures'
 import {
   enableFeatureFlag,
@@ -30,6 +31,12 @@ test.describe('Admin can manage question image', () => {
     await test.step('Verify initial state: alt text empty and dropzone disabled', async () => {
       await adminQuestionImage.expectDescription('')
       await adminQuestionImage.expectDropzoneDisabled()
+      // USWDS sets its aria-label even while the input is disabled, so the label is not doubled.
+      await expect(
+        adminQuestionImage.getImageUploadInput(),
+      ).toHaveAccessibleName(
+        /^Image upload.*Drag file here or choose from folder$/,
+      )
       await adminQuestionImage.expectDeleteButtonHidden()
       await adminQuestionImage.expectNoExistingImageAlert()
     })
@@ -39,6 +46,14 @@ test.describe('Admin can manage question image', () => {
       await adminQuestionImage.expectDropzoneEnabled()
     })
 
+    await test.step('File input is named by its label and keeps the USWDS instructions', async () => {
+      await expect(
+        adminQuestionImage.getImageUploadInput(),
+      ).toHaveAccessibleName(
+        /^Image upload.*Drag file here or choose from folder$/,
+      )
+    })
+
     await test.step('Clear alt text and verify dropzone becomes disabled', async () => {
       await adminQuestionImage.clearImageDescription()
       await adminQuestionImage.expectDropzoneDisabled()
@@ -46,6 +61,7 @@ test.describe('Admin can manage question image', () => {
   })
 
   test('upload-then-save preserves the image', async ({
+    page,
     adminQuestions,
     adminQuestionImage,
   }) => {
@@ -73,6 +89,26 @@ test.describe('Admin can manage question image', () => {
     await test.step('Save question edits', async () => {
       await adminQuestionImage.submitUpdate()
       await adminQuestions.expectAdminQuestionsPageWithUpdateSuccessToast()
+
+      const questionCard = page.getByTestId(
+        `question-admin-name-${questionName}`,
+      )
+      const imageContainer = questionCard.getByTestId(
+        'question-image-container',
+      )
+      await expect(imageContainer).toBeVisible()
+      const img = imageContainer.getByRole('img', {name: altText})
+      await expect(img).toBeVisible()
+      await expect(img).toHaveAttribute('alt', altText)
+      await expect(img).toHaveAttribute(
+        'src',
+        /.*program-summary-image-wide\.png.*/,
+      )
+      await validateScreenshot(questionCard, 'question-card-with-image')
+      await validateAccessibility(
+        page,
+        '[data-testid="question-image-container"]',
+      )
     })
 
     await test.step('Re-visit edit page and verify image and alt text are preserved', async () => {
@@ -89,6 +125,7 @@ test.describe('Admin can manage question image', () => {
   })
 
   test('delete clears the alt text and resets the dropzone', async ({
+    page,
     adminQuestions,
     adminQuestionImage,
   }) => {
@@ -126,6 +163,13 @@ test.describe('Admin can manage question image', () => {
     await test.step('Save update and verify deletion persists across reloads', async () => {
       await adminQuestionImage.submitUpdate()
       await adminQuestions.expectAdminQuestionsPageWithUpdateSuccessToast()
+
+      const questionCard = page.getByTestId(
+        `question-admin-name-${questionName}`,
+      )
+      await expect(
+        questionCard.getByTestId('question-image-container'),
+      ).toHaveCount(0)
 
       await adminQuestions.gotoQuestionEditPage(questionName)
       await adminQuestionImage.expectDescription('')
@@ -463,10 +507,12 @@ test.describe('Admin can manage question image', () => {
       await adminQuestions.gotoQuestionEditPage(questionName)
     })
 
-    await test.step('Upload 1.5MB image and verify error alert is displayed', async () => {
+    await test.step('Select 1.5MB image and verify error alert is displayed', async () => {
       await adminQuestionImage.setImageDescription(altText)
-      await adminQuestionImage.uploadImageFileWithMbSize(1.5)
-      await adminQuestionImage.expectUploadError('Request entity too large')
+      await adminQuestionImage.selectImageFileWithMbSize(1.5)
+      await adminQuestionImage.expectUploadError(
+        'Your file is too large. Please choose a file less than 1 MB.',
+      )
       await adminQuestionImage.expectDeleteButtonHidden()
       await adminQuestionImage.expectNoPreviewImage()
     })
@@ -478,6 +524,48 @@ test.describe('Admin can manage question image', () => {
         {fullPage: false},
       )
       await validateAccessibility(page)
+    })
+  })
+
+  test('uploading mismatched file content displays error', async ({
+    adminQuestions,
+    adminQuestionImage,
+  }) => {
+    const questionName = 'mismatched-content-image-question'
+    const altText = 'Valid question image alt text'
+
+    await test.step('Create question with an existing valid image', async () => {
+      await adminQuestions.addStaticQuestion({questionName})
+      await adminQuestions.gotoQuestionEditPage(questionName)
+      await adminQuestionImage.setImageDescription(altText)
+      await adminQuestionImage.uploadImageFile(
+        'src/assets/program-summary-image-wide.png',
+      )
+      await adminQuestionImage.submitUpdate()
+      await adminQuestions.expectAdminQuestionsPageWithUpdateSuccessToast()
+    })
+
+    await test.step('Re-open edit page and upload a PDF renamed to .png', async () => {
+      await adminQuestions.gotoQuestionEditPage(questionName)
+      await adminQuestionImage.expectHasExistingImageAlert()
+      await adminQuestionImage.expectExistingImageFileName(
+        'program-summary-image-wide.png',
+      )
+
+      const pdfBytes = Buffer.from(
+        '%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\n%%EOF\n',
+        'ascii',
+      )
+      const response = await adminQuestionImage.uploadImageBuffer({
+        name: 'pdf-renamed.png',
+        mimeType: 'image/png',
+        buffer: pdfBytes,
+      })
+
+      expect(response.status()).toBe(400)
+      await adminQuestionImage.expectUploadError(
+        'Content bytes do not match extension .png (detected application/pdf).',
+      )
     })
   })
 
@@ -519,6 +607,39 @@ test.describe('Admin can manage question image', () => {
       await adminTranslations.expectQuestionImageDescriptionTranslation(
         spanishAltText,
       )
+    })
+  })
+
+  test('alt text with double quotes survives reload and subsequent save', async ({
+    adminQuestions,
+    adminQuestionImage,
+  }) => {
+    const questionName = 'quoted-alt-text-question'
+    const altText = 'Bill with "Account number" circled'
+
+    await test.step('Create question, upload image with quoted alt text, and save', async () => {
+      await adminQuestions.addStaticQuestion({questionName})
+      await adminQuestions.gotoQuestionEditPage(questionName)
+      await adminQuestionImage.setImageDescription(altText)
+      await adminQuestionImage.uploadImageFile(
+        'src/assets/program-summary-image-wide.png',
+      )
+      await adminQuestionImage.submitUpdate()
+      await adminQuestions.expectAdminQuestionsPageWithUpdateSuccessToast()
+    })
+
+    await test.step('Re-open edit page, verify full alt text loads, and save again without editing', async () => {
+      await adminQuestions.gotoQuestionEditPage(questionName)
+      await adminQuestionImage.expectDescription(altText)
+      await adminQuestionImage.expectPreviewImageWithAltText(altText)
+      await adminQuestionImage.submitUpdate()
+      await adminQuestions.expectAdminQuestionsPageWithUpdateSuccessToast()
+    })
+
+    await test.step('Re-open edit page again and verify alt text is still intact', async () => {
+      await adminQuestions.gotoQuestionEditPage(questionName)
+      await adminQuestionImage.expectDescription(altText)
+      await adminQuestionImage.expectPreviewImageWithAltText(altText)
     })
   })
 })

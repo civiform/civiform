@@ -43,7 +43,7 @@ import services.program.predicate.PredicateExpressionNode;
 import services.program.predicate.PredicateValue;
 
 @RunWith(JUnitParamsRunner.class)
-public class EligibilityAlertSettingsCalculatorTest {
+public final class EligibilityAlertSettingsCalculatorTest {
 
   static String QUESTION_TEXT = "Question text";
 
@@ -255,7 +255,7 @@ public class EligibilityAlertSettingsCalculatorTest {
 
     MessagesApi messagesApiMock = getMessagesApiMock();
     ProgramService programServiceMock = mock(ProgramService.class);
-    when(programServiceMock.getFullProgramDefinition(any(Long.class)))
+    when(programServiceMock.getShallowProgramDefinition(any(Long.class)))
         .thenReturn(createProgramDefinition(isEligibilityEnabled));
 
     EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator =
@@ -286,7 +286,7 @@ public class EligibilityAlertSettingsCalculatorTest {
 
     MessagesApi messagesApiMock = getMessagesApiMock();
     ProgramService programServiceMock = mock(ProgramService.class);
-    when(programServiceMock.getFullProgramDefinition(any(Long.class)))
+    when(programServiceMock.getShallowProgramDefinition(any(Long.class)))
         .thenReturn(createProgramDefinition(isEligibilityEnabled));
 
     EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator =
@@ -317,7 +317,7 @@ public class EligibilityAlertSettingsCalculatorTest {
 
     MessagesApi messagesApiMock = getMessagesApiMock();
     ProgramService programServiceMock = mock(ProgramService.class);
-    when(programServiceMock.getFullProgramDefinition(any(Long.class)))
+    when(programServiceMock.getShallowProgramDefinition(any(Long.class)))
         .thenReturn(createProgramDefinition(isEligibilityEnabled));
 
     EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator =
@@ -349,7 +349,7 @@ public class EligibilityAlertSettingsCalculatorTest {
 
     MessagesApi messagesApiMock = getMessagesApiMock();
     ProgramService programServiceMock = mock(ProgramService.class);
-    when(programServiceMock.getFullProgramDefinition(any(Long.class)))
+    when(programServiceMock.getShallowProgramDefinition(any(Long.class)))
         .thenReturn(createProgramDefinition(isEligibilityEnabled));
 
     EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator =
@@ -389,7 +389,7 @@ public class EligibilityAlertSettingsCalculatorTest {
 
     MessagesApi messagesApiMock = getMessagesApiMock();
     ProgramService programServiceMock = mock(ProgramService.class);
-    when(programServiceMock.getFullProgramDefinition(any(Long.class)))
+    when(programServiceMock.getShallowProgramDefinition(any(Long.class)))
         .thenReturn(preScreenerProgram);
 
     EligibilityAlertSettingsCalculator eligibilityAlertSettingsCalculator =

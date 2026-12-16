@@ -8,7 +8,7 @@ import java.net.URI;
 import java.util.Optional;
 import org.junit.Test;
 
-public class CustomOidcLogoutRequestTest {
+public final class CustomOidcLogoutRequestTest {
 
   @Test
   public void toUri_simple() throws Exception {

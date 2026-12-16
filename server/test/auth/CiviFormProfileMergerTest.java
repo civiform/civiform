@@ -20,7 +20,7 @@ import services.program.ProgramDefinition;
 import support.ProgramBuilder;
 
 @RunWith(JUnitParamsRunner.class)
-public class CiviFormProfileMergerTest extends ResetPostgres {
+public final class CiviFormProfileMergerTest extends ResetPostgres {
 
   private static final String EMAIL_ATTR = "user_emailid";
   private static final String EMAIL = "bar@foo.com";

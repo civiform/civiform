@@ -14,7 +14,7 @@ import services.applicant.ApplicantData;
 import services.question.types.MapQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
-public class MapQuestionTest extends ResetPostgres {
+public final class MapQuestionTest extends ResetPostgres {
   private static final MapQuestionDefinition mapQuestionDefinition =
       new MapQuestionDefinition(
           QuestionDefinitionConfig.builder()

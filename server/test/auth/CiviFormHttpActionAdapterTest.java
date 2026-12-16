@@ -9,7 +9,7 @@ import org.pac4j.core.exception.http.StatusAction;
 import org.pac4j.play.PlayWebContext;
 import play.mvc.Result;
 
-public class CiviFormHttpActionAdapterTest {
+public final class CiviFormHttpActionAdapterTest {
 
   // An UNAUTHORIZED response to an API route should remain UNAUTHORIZED.
   @Test

@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.Test;
 import repository.ResetPostgres;
 
-public class TrustedIntermediaryGroupModelTest extends ResetPostgres {
+public final class TrustedIntermediaryGroupModelTest extends ResetPostgres {
   @Test
   public void testTIOrg() {
     AccountModel ti = new AccountModel();

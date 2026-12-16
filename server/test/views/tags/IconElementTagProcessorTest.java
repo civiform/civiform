@@ -18,7 +18,7 @@ import play.Environment;
 import play.Mode;
 import repository.ResetPostgres;
 
-public class IconElementTagProcessorTest extends ResetPostgres {
+public final class IconElementTagProcessorTest extends ResetPostgres {
   @Mock private ITemplateContext mockContext;
   @Mock private IProcessableElementTag mockTag;
   @Mock private IElementTagStructureHandler mockStructureHandler;

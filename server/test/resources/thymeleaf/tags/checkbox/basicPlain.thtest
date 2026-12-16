@@ -1,0 +1,29 @@
+%NAME cf:checkbox - basic checkbox via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:checkbox
+  id="notifications"
+  name="notifications"
+  label="Notifications">
+  <item id="email" value="email" label="Email notifications"/>
+  <item id="sms" value="sms" label="SMS notifications"/>
+</cf:checkbox>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Notifications</legend
+    ><span id="error-message-notifications" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="checkbox-group"
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="email" name="notifications" value="email"
+        /><label class="usa-checkbox__label" for="email">Email notifications</label
+      ></div
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="sms" name="notifications" value="sms"
+        /><label class="usa-checkbox__label" for="sms">SMS notifications</label
+      ></div
+    ></div
+  ></fieldset
+></div>

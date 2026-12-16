@@ -1,0 +1,22 @@
+%NAME cf:textarea - databound validation extracts Play Constraints annotations
+%TEMPLATE_MODE HTML
+%CONTEXT
+model = new views.tags.TextAreaElementTagModelProcessorTest$ConstraintModel('person description')
+%MESSAGES
+error.required=This field is required
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  id="description"
+  name="description"
+  label="Description"
+  th:validation-class="${model.getClassName()}"
+  validation-field="description"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="description">Description</label
+  ><span id="error-message-description" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea" id="description" name="description" data-required-message="This field is required" required="required"></textarea
+></div>

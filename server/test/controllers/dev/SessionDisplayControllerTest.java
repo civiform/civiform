@@ -11,7 +11,7 @@ import org.junit.Test;
 import play.mvc.Http;
 import play.mvc.Result;
 
-public class SessionDisplayControllerTest extends WithMockedProfiles {
+public final class SessionDisplayControllerTest extends WithMockedProfiles {
   private SessionDisplayController controller;
 
   @Before

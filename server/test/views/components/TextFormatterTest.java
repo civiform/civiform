@@ -15,7 +15,7 @@ import org.slf4j.LoggerFactory;
 import repository.ResetPostgres;
 
 @RunWith(JUnitParamsRunner.class)
-public class TextFormatterTest extends ResetPostgres {
+public final class TextFormatterTest extends ResetPostgres {
 
   @Test
   public void urlsRenderCorrectly() {

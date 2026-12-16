@@ -26,7 +26,7 @@ import repository.ResetPostgres;
 import support.WSClientWithHttpHeader;
 
 @RunWith(MockitoJUnitRunner.class)
-public class RetryingWSClientTest extends ResetPostgres {
+public final class RetryingWSClientTest extends ResetPostgres {
   private static final String GET_URL = "http://mock-web-services:8000/api-bridge/health-check";
   private static final String POST_URL = "http://mock-web-services:8000/api-bridge/bridge/success";
   private static final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);

@@ -1,10 +1,10 @@
 <!--/*
-  Required-field indicator (*), legacy FieldWithLabel-parity markup for migrated admin pages.
+  Required-field indicator (*), USWDS markup for migrated admin pages.
 */-->
 <span
   th:fragment="requiredIndicator(visible)"
   class="usa-hint--required"
-  th:classappend="${visible} ? '' : 'hidden'"
+  th:classappend="${visible} ? '' : 'display-none'"
   aria-hidden="true"
   >&nbsp;*</span
 >

@@ -1,4 +1,4 @@
-%NAME iconLabel - program type indicator sizing (legacy ProgramCardFactory.getProgramTypeIndicator)
+%NAME iconLabel - program type indicator sizing on the admin program card
 %TEMPLATE_MODE HTML
 # ----------------------------------------------------------------------
 %INPUT

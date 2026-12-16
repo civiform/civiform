@@ -1,0 +1,12 @@
+%NAME cf:input - blank name throws IllegalStateException
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  id="test"
+  name=""
+  label="Test Label"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException
+%EXCEPTION_MESSAGE_PATTERN (?s).*Attribute 'name' is blank\..*

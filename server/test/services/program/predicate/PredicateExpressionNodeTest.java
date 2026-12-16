@@ -10,7 +10,7 @@ import services.applicant.question.Scalar;
 import services.question.types.QuestionDefinition;
 import support.TestQuestionBank;
 
-public class PredicateExpressionNodeTest {
+public final class PredicateExpressionNodeTest {
 
   private final TestQuestionBank testQuestionBank = new TestQuestionBank(false);
 

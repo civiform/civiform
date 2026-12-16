@@ -313,7 +313,7 @@ public final class ProgramMigrationServiceTest extends ResetPostgres {
         service.maybeOverwriteQuestionName(questionsTwo);
 
     // "id-test" should have been updated by the method
-    assertThat(updatedQuestions.get("id-test").getName()).isEqualTo("id-test -_- a");
+    assertThat(updatedQuestions.get("id-test").getName()).isEqualTo("id-test - copy");
     // "new text test" should have not have been changed
     assertThat(updatedQuestions.get("new text test").getName()).isEqualTo("new text test");
   }
@@ -733,13 +733,11 @@ public final class ProgramMigrationServiceTest extends ResetPostgres {
             .getBlockDefinitionByIndex(0)
             .get()
             .programQuestionDefinitions();
-    QuestionModel savedQuestion1 =
-        questionRepository.lookupQuestion(savedQs.get(0).id()).toCompletableFuture().join().get();
+    QuestionModel savedQuestion1 = questionRepository.lookupQuestion(savedQs.get(0).id()).get();
     savedQuestion1.loadQuestionDefinition();
     assertThat(savedQuestion1.getQuestionDefinition().getName())
-        .isEqualTo(QUESTION_1_NAME + " -_- a");
-    QuestionModel savedQuestion2 =
-        questionRepository.lookupQuestion(savedQs.get(1).id()).toCompletableFuture().join().get();
+        .isEqualTo(QUESTION_1_NAME + " - copy");
+    QuestionModel savedQuestion2 = questionRepository.lookupQuestion(savedQs.get(1).id()).get();
     savedQuestion2.loadQuestionDefinition();
     assertThat(savedQuestion2.getQuestionDefinition().getName()).isEqualTo(QUESTION_2_NAME);
   }
@@ -749,7 +747,7 @@ public final class ProgramMigrationServiceTest extends ResetPostgres {
       throws Exception {
     // Q3 has the same name as Q1 would have after adding a deduping suffix
     QuestionDefinition question3 =
-        createQuestionDefinition(QUESTION_1_NAME + " -_- a", 3L, QuestionType.ADDRESS);
+        createQuestionDefinition(QUESTION_1_NAME + " - copy", 3L, QuestionType.ADDRESS);
     ProgramDefinition programDefinition =
         ProgramBuilder.newProgram("program1", PROGRAM_ID_1)
             .withBlock("Block A")
@@ -772,19 +770,17 @@ public final class ProgramMigrationServiceTest extends ResetPostgres {
             .getBlockDefinitionByIndex(0)
             .get()
             .programQuestionDefinitions();
-    QuestionModel savedQuestion1 =
-        questionRepository.lookupQuestion(savedQs.get(0).id()).toCompletableFuture().join().get();
+    QuestionModel savedQuestion1 = questionRepository.lookupQuestion(savedQs.get(0).id()).get();
     savedQuestion1.loadQuestionDefinition();
-    // Q1 was renamed with `-_- b` since Q3 had already "reserved" `-_- a`
+    // Q1 was renamed with `- copy two` since Q3 had already "reserved" `- copy`
     assertThat(savedQuestion1.getQuestionDefinition().getName())
-        .isEqualTo(QUESTION_1_NAME + " -_- b");
+        .isEqualTo(QUESTION_1_NAME + " - copy two");
     assertThat(savedQuestion1.getQuestionDefinition().getQuestionType())
         .isEqualTo(QuestionType.TEXT);
-    QuestionModel savedQuestion2 =
-        questionRepository.lookupQuestion(savedQs.get(1).id()).toCompletableFuture().join().get();
+    QuestionModel savedQuestion2 = questionRepository.lookupQuestion(savedQs.get(1).id()).get();
     savedQuestion2.loadQuestionDefinition();
     assertThat(savedQuestion2.getQuestionDefinition().getName())
-        .isEqualTo(QUESTION_1_NAME + " -_- a");
+        .isEqualTo(QUESTION_1_NAME + " - copy");
     assertThat(savedQuestion2.getQuestionDefinition().getQuestionType())
         .isEqualTo(QuestionType.ADDRESS);
   }
@@ -1258,5 +1254,190 @@ public final class ProgramMigrationServiceTest extends ResetPostgres {
 
     assertThat(result.isError()).isFalse();
     assertThat(result.hasResult()).isTrue();
+  }
+
+  @Test
+  public void getExistingQuestionNamesWithImages_returnsOnlyQuestionsWithImages() throws Exception {
+    QuestionDefinition questionWithImage =
+        new QuestionDefinitionBuilder()
+            .setName("static-with-image")
+            .setDescription("static question with image")
+            .setQuestionText(LocalizedStrings.withDefaultValue("Static text"))
+            .setQuestionType(QuestionType.STATIC)
+            .setImageFileKey(Optional.of("question-image/question-1/photo.png"))
+            .setLocalizedImageDescription(
+                Optional.of(LocalizedStrings.withDefaultValue("Photo description")))
+            .build();
+    QuestionDefinition questionWithoutImage =
+        new QuestionDefinitionBuilder()
+            .setName("static-without-image")
+            .setDescription("static question without image")
+            .setQuestionText(LocalizedStrings.withDefaultValue("Static text"))
+            .setQuestionType(QuestionType.STATIC)
+            .build();
+    new QuestionModel(questionWithImage).addVersion(versionRepository.getActiveVersion()).save();
+    new QuestionModel(questionWithoutImage).addVersion(versionRepository.getActiveVersion()).save();
+
+    assertThat(service.getExistingQuestionNamesWithImages(ImmutableList.of())).isEmpty();
+    assertThat(
+            service.getExistingQuestionNamesWithImages(
+                ImmutableList.of("static-with-image", "static-without-image", "missing")))
+        .containsExactly("static-with-image");
+  }
+
+  @Test
+  public void saveImportedProgram_overwriteExisting_preservesImageAndUsesImportedAltText()
+      throws Exception {
+    String existingFileKey = "question-image/question-1/cat.png";
+    LocalizedStrings existingAltText =
+        LocalizedStrings.of(Locale.US, "Old alt text", Locale.FRANCE, "Ancien texte alternatif");
+    QuestionDefinition existingStaticQuestion =
+        new QuestionDefinitionBuilder()
+            .setName("static-image-q")
+            .setDescription("static question")
+            .setQuestionText(LocalizedStrings.withDefaultValue("Original text"))
+            .setQuestionType(QuestionType.STATIC)
+            .setImageFileKey(Optional.of(existingFileKey))
+            .setLocalizedImageDescription(Optional.of(existingAltText))
+            .build();
+    QuestionModel existingModel = new QuestionModel(existingStaticQuestion);
+    existingModel.addVersion(versionRepository.getActiveVersion()).save();
+
+    LocalizedStrings importedAltText =
+        LocalizedStrings.of(Locale.US, "New alt text", Locale.FRANCE, "Nouveau texte alternatif");
+    QuestionDefinition importedStaticQuestion =
+        new QuestionDefinitionBuilder()
+            .setId(existingModel.id)
+            .setName("static-image-q")
+            .setDescription("static question")
+            .setQuestionText(LocalizedStrings.withDefaultValue("Updated text"))
+            .setQuestionType(QuestionType.STATIC)
+            .setLocalizedImageDescription(Optional.of(importedAltText))
+            .build();
+    ProgramDefinition programDefinition =
+        ProgramBuilder.newProgram("program1", PROGRAM_ID_1)
+            .withBlock("Block A")
+            .withRequiredQuestionDefinition(importedStaticQuestion)
+            .buildDefinition();
+
+    ErrorAnd<ProgramModel, String> result =
+        service.saveImportedProgram(
+            programDefinition,
+            ImmutableList.of(importedStaticQuestion),
+            ImmutableMap.of(
+                "static-image-q",
+                ProgramMigrationWrapper.DuplicateQuestionHandlingOption.OVERWRITE_EXISTING));
+
+    assertThat(result.isError()).isFalse();
+    QuestionDefinition savedDraft =
+        questionRepository
+            .getExistingQuestions(ImmutableSet.of("static-image-q"))
+            .get("static-image-q");
+    assertThat(savedDraft.getQuestionText().getDefault()).isEqualTo("Updated text");
+    assertThat(savedDraft.getImageFileKey()).contains(existingFileKey);
+    assertThat(savedDraft.getLocalizedImageDescription()).contains(importedAltText);
+  }
+
+  @Test
+  public void saveImportedProgram_overwriteExisting_keepsExistingAltTextWhenImportOmitsAltText()
+      throws Exception {
+    String existingFileKey = "question-image/question-1/cat.png";
+    LocalizedStrings existingAltText =
+        LocalizedStrings.of(Locale.US, "Existing alt text", Locale.FRANCE, "Texte existant");
+    QuestionDefinition existingStaticQuestion =
+        new QuestionDefinitionBuilder()
+            .setName("static-image-q")
+            .setDescription("static question")
+            .setQuestionText(LocalizedStrings.withDefaultValue("Original text"))
+            .setQuestionType(QuestionType.STATIC)
+            .setImageFileKey(Optional.of(existingFileKey))
+            .setLocalizedImageDescription(Optional.of(existingAltText))
+            .build();
+    QuestionModel existingModel = new QuestionModel(existingStaticQuestion);
+    existingModel.addVersion(versionRepository.getActiveVersion()).save();
+
+    QuestionDefinition importedStaticQuestion =
+        new QuestionDefinitionBuilder()
+            .setId(existingModel.id)
+            .setName("static-image-q")
+            .setDescription("static question")
+            .setQuestionText(LocalizedStrings.withDefaultValue("Updated text"))
+            .setQuestionType(QuestionType.STATIC)
+            .build();
+    ProgramDefinition programDefinition =
+        ProgramBuilder.newProgram("program1", PROGRAM_ID_1)
+            .withBlock("Block A")
+            .withRequiredQuestionDefinition(importedStaticQuestion)
+            .buildDefinition();
+
+    ErrorAnd<ProgramModel, String> result =
+        service.saveImportedProgram(
+            programDefinition,
+            ImmutableList.of(importedStaticQuestion),
+            ImmutableMap.of(
+                "static-image-q",
+                ProgramMigrationWrapper.DuplicateQuestionHandlingOption.OVERWRITE_EXISTING));
+
+    assertThat(result.isError()).isFalse();
+    QuestionDefinition savedDraft =
+        questionRepository
+            .getExistingQuestions(ImmutableSet.of("static-image-q"))
+            .get("static-image-q");
+    assertThat(savedDraft.getQuestionText().getDefault()).isEqualTo("Updated text");
+    assertThat(savedDraft.getImageFileKey()).contains(existingFileKey);
+    assertThat(savedDraft.getLocalizedImageDescription()).contains(existingAltText);
+  }
+
+  @Test
+  public void saveImportedProgram_createDuplicate_keepsImportedAltTextWithoutImage()
+      throws Exception {
+    String existingFileKey = "question-image/question-1/cat.png";
+    LocalizedStrings altText =
+        LocalizedStrings.of(Locale.US, "Cat alt text", Locale.FRANCE, "Texte chat");
+    QuestionDefinition existingStaticQuestion =
+        new QuestionDefinitionBuilder()
+            .setName("static-image-q")
+            .setDescription("static question")
+            .setQuestionText(LocalizedStrings.withDefaultValue("Original text"))
+            .setQuestionType(QuestionType.STATIC)
+            .setImageFileKey(Optional.of(existingFileKey))
+            .setLocalizedImageDescription(Optional.of(altText))
+            .build();
+    QuestionModel existingModel = new QuestionModel(existingStaticQuestion);
+    existingModel.addVersion(versionRepository.getActiveVersion()).save();
+
+    QuestionDefinition importedStaticQuestion =
+        new QuestionDefinitionBuilder()
+            .setId(existingModel.id)
+            .setName("static-image-q")
+            .setDescription("static question")
+            .setQuestionText(LocalizedStrings.withDefaultValue("Duplicated text"))
+            .setQuestionType(QuestionType.STATIC)
+            .setLocalizedImageDescription(Optional.of(altText))
+            .build();
+    ProgramDefinition programDefinition =
+        ProgramBuilder.newProgram("program1", PROGRAM_ID_1)
+            .withBlock("Block A")
+            .withRequiredQuestionDefinition(importedStaticQuestion)
+            .buildDefinition();
+
+    ErrorAnd<ProgramModel, String> result =
+        service.saveImportedProgram(
+            programDefinition,
+            ImmutableList.of(importedStaticQuestion),
+            ImmutableMap.of(
+                "static-image-q",
+                ProgramMigrationWrapper.DuplicateQuestionHandlingOption.CREATE_DUPLICATE));
+
+    assertThat(result.isError()).isFalse();
+    ImmutableMap<String, QuestionDefinition> savedQuestions =
+        questionRepository.getExistingQuestions(
+            ImmutableSet.of("static-image-q", "static-image-q - copy"));
+    assertThat(savedQuestions.get("static-image-q").getImageFileKey()).contains(existingFileKey);
+    assertThat(savedQuestions.get("static-image-q").getLocalizedImageDescription())
+        .contains(altText);
+    assertThat(savedQuestions.get("static-image-q - copy").getImageFileKey()).isEmpty();
+    assertThat(savedQuestions.get("static-image-q - copy").getLocalizedImageDescription())
+        .contains(altText);
   }
 }

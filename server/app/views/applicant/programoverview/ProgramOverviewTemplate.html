@@ -69,7 +69,7 @@
             ></a>
 
             <!--*/ Application steps */-->
-            <div class="usa-prose section" data-testId="steps-and-alerts">
+            <div class="usa-prose margin-y-3" data-testId="steps-and-alerts">
               <h2 th:text="#{heading.applicationSteps}"></h2>
               <ol class="usa-process-list">
                 <li
@@ -100,12 +100,12 @@
                   ></div>
                 </div>
               </div>
-              <div th:if="${isGuest}" class="section-internal">
+              <div th:if="${isGuest}" class="margin-top-3">
                 <div
                   th:replace="~{applicant/shared/CreateAccountAlertFragment :: programOverviewCreateAccount(${createAccountLink}, ${actionUrl}, #{button.loginToStartApplication}, #{link.startAsGuest})}"
                 ></div>
               </div>
-              <div th:if="${!isGuest}" class="section-internal">
+              <div th:if="${!isGuest}" class="margin-top-3">
                 <a
                   th:href="${actionUrl}"
                   class="usa-button"

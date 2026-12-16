@@ -1,0 +1,104 @@
+<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
+<!--/*@thymesVar id="model" type="views.admin.programs.ManageProgramAdminsPageViewModel"*/-->
+<!--/*
+  Manage program admins page. The layout renders the H1 from the view's page
+  heading.
+*/-->
+<!--/* Back link and add admin form, rendered in the heading group below the
+       H1, like the add member form on the TI group page. Inline on desktop,
+       stacked on mobile. */-->
+<th:block th:fragment="callToAction">
+  <a
+    th:href="${model.backUrl}"
+    class="usa-link display-inline-flex flex-align-center"
+  >
+    <svg
+      th:replace="~{admin/shared/LegacySvgFragments :: iconArrowLeft('usa-icon margin-right-05')}"
+    ></svg>
+    <span th:text="#{adminProgramAdmins.back}"></span>
+  </a>
+  <form method="POST" th:action="${model.addAdminUrl}" class="margin-top-3">
+    <input
+      type="hidden"
+      th:value="${templateGlobals.csrfToken()}"
+      name="csrfToken"
+    />
+    <div class="grid-row grid-gap-1 flex-align-end">
+      <div class="grid-col-12 tablet:grid-col-6">
+        <label
+          class="usa-label margin-top-0 margin-bottom-1"
+          for="admin-email-input"
+          th:text="#{adminProgramAdmins.add.email}"
+        ></label>
+        <input
+          type="email"
+          id="admin-email-input"
+          name="adminEmail"
+          class="usa-input maxw-full"
+          maxlength="10000"
+        />
+      </div>
+      <div
+        class="grid-col-12 tablet:grid-col-auto margin-top-3 tablet:margin-top-0"
+      >
+        <button
+          type="submit"
+          id="add-admin-button"
+          class="usa-button usa-button--outline width-full tablet:width-auto margin-right-0"
+          th:text="#{adminProgramAdmins.add.submit}"
+        ></button>
+      </div>
+    </div>
+  </form>
+</th:block>
+
+<th:block th:fragment="content">
+  <!--/* Error toast of a failed add, consumed by toast.ts. It is a hidden
+         data div, so position does not matter. Error toasts are not dismissible (ToastMessage sets
+         canDismiss=false for ERROR); this one auto-hides after 6s. */-->
+  <div
+    th:if="${model.errorMessage != null}"
+    class="display-none cf-toast-data"
+    th:id="${model.errorToastId}"
+    canDismiss="false"
+    canIgnore="false"
+    toastDuration="6000"
+    condOnStorageKey
+    toastType="ERROR"
+    th:text="${model.errorMessage}"
+  ></div>
+
+  <!--/* The section carries the spacing: the admin layout's spacing-0 wrapper
+         zeroes margins on headings. */-->
+  <div>
+    <section class="padding-y-4" aria-labelledby="existing-admins-heading">
+      <h2
+        id="existing-admins-heading"
+        class="font-sans-xl text-bold"
+        th:text="#{adminProgramAdmins.existing.heading}"
+      ></h2>
+      <table
+        class="usa-table width-full margin-top-3 margin-bottom-0"
+        aria-labelledby="existing-admins-heading"
+      >
+        <thead>
+          <tr>
+            <th scope="col" th:text="#{adminProgramAdmins.existing.email}"></th>
+            <th
+              scope="col"
+              class="text-right"
+              th:text="#{adminProgramAdmins.existing.actions}"
+            ></th>
+          </tr>
+        </thead>
+        <tbody>
+          <th:block th:each="adminEmail : ${model.existingAdminEmails}">
+            <tr
+              th:replace="~{admin/programs/fragments/ProgramAdminRow :: adminRow(${adminEmail}, ${model.deleteAdminUrl})}"
+            ></tr>
+          </th:block>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</th:block>

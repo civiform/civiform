@@ -7,7 +7,6 @@ import static services.geo.esri.EsriClient.LOOKUP_LABEL_NO_SUGGESTIONS;
 import static services.geo.esri.EsriClient.LOOKUP_LABEL_PARSE_FAILURE;
 import static services.geo.esri.EsriClient.LOOKUP_LABEL_PARTIAL_ADDRESS;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.ImmutableList;
 import java.io.IOException;
 import java.util.Map;
@@ -15,8 +14,8 @@ import java.util.Optional;
 import java.util.concurrent.CompletionStage;
 import org.junit.After;
 import org.junit.Test;
-import play.test.WithApplication;
 import services.Address;
+import services.ObjectMapperSingleton;
 import services.geo.AddressSuggestion;
 import services.geo.AddressSuggestionGroup;
 import services.geo.ServiceAreaInclusion;
@@ -24,7 +23,7 @@ import services.geo.ServiceAreaState;
 import services.geo.esri.EsriTestHelper.TestType;
 import services.geo.esri.models.Attributes;
 
-public class EsriClientTest extends WithApplication {
+public final class EsriClientTest {
   public static final Address ADDRESS =
       Address.builder()
           .setStreet("380 New York St")
@@ -44,7 +43,7 @@ public class EsriClientTest extends WithApplication {
 
   @Test
   public void getServiceAreaInclusionGroup() throws Exception {
-    helper = new EsriTestHelper(TestType.SERVICE_AREA_VALIDATION, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.SERVICE_AREA_VALIDATION, ObjectMapperSingleton.instance());
     ImmutableList<ServiceAreaInclusion> inclusionList =
         helper
             .getClient()
@@ -63,7 +62,7 @@ public class EsriClientTest extends WithApplication {
   public void getServiceAreaInclusionGroupAreaNotIncluded() throws Exception {
     helper =
         new EsriTestHelper(
-            TestType.SERVICE_AREA_VALIDATION_NOT_INCLUDED, instanceOf(ObjectMapper.class));
+            TestType.SERVICE_AREA_VALIDATION_NOT_INCLUDED, ObjectMapperSingleton.instance());
     ImmutableList<ServiceAreaInclusion> inclusionList =
         helper
             .getClient()
@@ -82,7 +81,7 @@ public class EsriClientTest extends WithApplication {
   public void getServiceAreaInclusionGroupNoFeatures() throws Exception {
     helper =
         new EsriTestHelper(
-            TestType.SERVICE_AREA_VALIDATION_NO_FEATURES, instanceOf(ObjectMapper.class));
+            TestType.SERVICE_AREA_VALIDATION_NO_FEATURES, ObjectMapperSingleton.instance());
     ImmutableList<ServiceAreaInclusion> inclusionList =
         helper
             .getClient()
@@ -100,7 +99,8 @@ public class EsriClientTest extends WithApplication {
   @Test
   public void getServiceAreaInclusionGroupError() throws Exception {
     helper =
-        new EsriTestHelper(TestType.SERVICE_AREA_VALIDATION_ERROR, instanceOf(ObjectMapper.class));
+        new EsriTestHelper(
+            TestType.SERVICE_AREA_VALIDATION_ERROR, ObjectMapperSingleton.instance());
     ImmutableList<ServiceAreaInclusion> inclusionList =
         helper
             .getClient()
@@ -117,7 +117,7 @@ public class EsriClientTest extends WithApplication {
 
   @Test
   public void getAddressSuggestions() throws Exception {
-    helper = new EsriTestHelper(TestType.STANDARD, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.STANDARD, ObjectMapperSingleton.instance());
     LookupMetricCounts metricsBefore = LookupMetricCounts.snapshot();
 
     CompletionStage<AddressSuggestionGroup> group =
@@ -138,7 +138,7 @@ public class EsriClientTest extends WithApplication {
 
   @Test
   public void getAddressSuggestionsIncludesOriginalAddress() throws Exception {
-    helper = new EsriTestHelper(TestType.STANDARD, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.STANDARD, ObjectMapperSingleton.instance());
     LookupMetricCounts metricsBefore = LookupMetricCounts.snapshot();
 
     CompletionStage<AddressSuggestionGroup> group =
@@ -157,7 +157,7 @@ public class EsriClientTest extends WithApplication {
 
   @Test
   public void getAddressSuggestionsWithNoCandidates() throws Exception {
-    helper = new EsriTestHelper(TestType.NO_CANDIDATES, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.NO_CANDIDATES, ObjectMapperSingleton.instance());
     LookupMetricCounts metricsBefore = LookupMetricCounts.snapshot();
 
     AddressSuggestionGroup group =
@@ -171,7 +171,7 @@ public class EsriClientTest extends WithApplication {
 
   @Test
   public void getAddressSuggestionsWithEmptyResponse() throws Exception {
-    helper = new EsriTestHelper(TestType.EMPTY_RESPONSE, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.EMPTY_RESPONSE, ObjectMapperSingleton.instance());
     LookupMetricCounts metricsBefore = LookupMetricCounts.snapshot();
 
     AddressSuggestionGroup group =
@@ -186,7 +186,7 @@ public class EsriClientTest extends WithApplication {
 
   @Test
   public void getAddressSuggestionsWithEsriErrorResponse() {
-    helper = new EsriTestHelper(TestType.ESRI_ERROR_RESPONSE, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.ESRI_ERROR_RESPONSE, ObjectMapperSingleton.instance());
     LookupMetricCounts metricsBefore = LookupMetricCounts.snapshot();
 
     AddressSuggestionGroup group =
@@ -201,7 +201,7 @@ public class EsriClientTest extends WithApplication {
 
   @Test
   public void getAddressSuggestionsWithParseFailure() {
-    helper = new EsriTestHelper(TestType.PARSE_FAILURE, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.PARSE_FAILURE, ObjectMapperSingleton.instance());
     LookupMetricCounts metricsBefore = LookupMetricCounts.snapshot();
 
     AddressSuggestionGroup group =
@@ -216,7 +216,7 @@ public class EsriClientTest extends WithApplication {
 
   @Test
   public void getAddressSuggestionsWithError() throws Exception {
-    helper = new EsriTestHelper(TestType.ERROR, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.ERROR, ObjectMapperSingleton.instance());
     LookupMetricCounts metricsBefore = LookupMetricCounts.snapshot();
 
     AddressSuggestionGroup group =

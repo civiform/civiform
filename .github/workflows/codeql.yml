@@ -46,8 +46,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
+        # Use manual build mode because CodeQL's build-mode: none does not
+        # recognize sbt and falls back to hundreds of uncached Maven Central
+        # requests. Compiling with sbt is much faster (even uncached) and gives
+        # CodeQL full type information including AutoValue/Lombok output.
         - language: java-kotlin
-          build-mode: none # This mode only analyzes Java. Set this to 'autobuild' or 'manual' to analyze Kotlin too.
+          build-mode: manual
         - language: javascript-typescript
           build-mode: none
         - language: python
@@ -70,9 +74,29 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+    - name: Set up JDK 25
+      if: matrix.language == 'java-kotlin'
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: '25'
+
+    - name: Read sbt version
+      id: sbt-version
+      if: matrix.language == 'java-kotlin'
+      shell: bash
+      run: echo "version=$(sed -n 's/^sbt\.version=//p' server/project/build.properties)" >> "$GITHUB_OUTPUT"
+
+    - name: Set up sbt
+      if: matrix.language == 'java-kotlin'
+      uses: sbt/setup-sbt@95665340d6dfc3a033181b5434050fc8f64a0fa3 # v1.6.0
+      with:
+        sbt-runner-version: ${{ steps.sbt-version.outputs.version }}
+        disk-cache: false
+
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
-      uses: github/codeql-action/init@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4.39.0
+      uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
       with:
         languages: ${{ matrix.language }}
         build-mode: ${{ matrix.build-mode }}
@@ -83,23 +107,18 @@ jobs:
         # For more details on CodeQL's query packs, refer to: https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning#using-queries-in-ql-packs
         # queries: security-extended,security-and-quality
 
-    # If the analyze step fails for one of the languages you are analyzing with
-    # "We were unable to automatically build your code", modify the matrix above
-    # to set the build mode to "manual" for that language. Then modify this step
-    # to build your code.
-    # ℹ️ Command-line programs to run using the OS shell.
-    # 📚 See https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsrun
-    - if: matrix.build-mode == 'manual'
+    - name: Build Java server
+      if: matrix.language == 'java-kotlin' && matrix.build-mode == 'manual'
+      working-directory: server
       shell: bash
-      run: |
-        echo 'If you are using a "manual" build mode for one or more of the' \
-          'languages you are analyzing, replace this with the commands to build' \
-          'your code, for example:'
-        echo '  make bootstrap'
-        echo '  make release'
-        exit 1
+      env:
+        # ErrorProne is already enforced in unit/build workflows; disabling it
+        # here avoids compiler plugin overhead and -Werror conflicts during
+        # CodeQL tracing.
+        DISABLE_ERRORPRONE: 'true'
+      run: sbt --batch Compile/compile
 
     - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4.39.0
+      uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
       with:
         category: "/language:${{matrix.language}}"

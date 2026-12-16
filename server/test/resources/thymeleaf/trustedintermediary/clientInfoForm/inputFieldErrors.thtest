@@ -1,0 +1,36 @@
+%NAME inputField - field errors outline the input and fill the errors div
+%TEMPLATE_MODE HTML
+%CONTEXT
+field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("", \
+    @com.google.common.collect.ImmutableList@of("First name required", "Second error"))
+%MESSAGES
+toast.errorMessageOutline=Error: {0}
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: inputField('text', 'first-name-input', 'firstName', 'First name', true, ${field}, null, null, null)}"></div>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group">
+  <div class="display-flex flex-align-center">
+    <label id="first-name-input-label" for="first-name-input" class="usa-label margin-top-0"
+      >First name<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
+    >
+  </div>
+  <div class="display-flex flex-column">
+    <input
+      type="text"
+      value=""
+      aria-describedby="first-name-input-errors"
+      aria-invalid="true"
+      maxlength="10000"
+      required="required"
+      id="first-name-input"
+      name="firstName"
+      class="usa-input usa-input--error"
+    />
+    <div id="first-name-input-errors" class="usa-error-message">
+      <div>Error: First name required</div>
+      <div>Error: Second error</div>
+    </div>
+  </div>
+</div>

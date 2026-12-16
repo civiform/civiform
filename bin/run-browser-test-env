@@ -18,6 +18,9 @@ truth::declare_var_false both_emulators
 # with other concurrently running stacks.
 truth::declare_var_false local
 
+# Default to attaching to the server container when stdin is a terminal.
+truth::declare_var_false detach
+
 # Default to using Localstack emulator.
 emulators::set_localstack_emulator_vars
 
@@ -27,6 +30,7 @@ emulators::set_localstack_emulator_vars
 #   continuous_integration
 #   already_set_cloud_provider
 #   cloud_provider
+#   detach
 #   emulator
 #   emulator_url
 #   STORAGE_SERVICE_NAME
@@ -46,17 +50,20 @@ Run a local civiform environment for the browser tests to exercise.
 
 Options:
 
---ci    Run the environment in CI mode. Removes caching for SBT builds and
-        redirects log statements to a .dockerlogs file. Defaults to off.
+--ci     Run the environment in CI mode. Removes caching for SBT builds and
+         redirects log statements to a .dockerlogs file. Defaults to off.
 
---aws   Use the AWS emulator (Localstack) for simulating cloud services,
-        cannot be used with --azure flag. This is the default.
+--aws    Use the AWS emulator (Localstack) for simulating cloud services,
+         cannot be used with --azure flag. This is the default.
 
---azure Use the Azure emulator (Azurite) for simulating cloud storage for file
-        upload and download. Also use localstack, since we need that for SES.
+--azure  Use the Azure emulator (Azurite) for simulating cloud storage for file
+         upload and download. Also use localstack, since we need that for SES.
 
---local Set BASE_URL to http://localhost:9999 to enable running
-        bin/run-browser-tests-local
+--local  Set BASE_URL to http://localhost:9999 to enable running
+         bin/run-browser-tests-local
+
+--detach Start the environment in the background without attaching to the
+         server container. Enabled automatically when stdin is not a terminal.
 EOF
         exit 0
         ;;
@@ -83,6 +90,10 @@ EOF
       "--local")
         export BASE_URL="http://localhost:9999"
         truth::enable local
+        ;;
+
+      "--detach")
+        truth::enable detach
         ;;
     esac
 
@@ -172,8 +183,14 @@ for i in {1..60}; do
   if curl --output /dev/null --silent --fail http://localhost:9999; then
     break
   fi
-done &
+done </dev/null >/dev/null 2>&1 &
 
 if truth::is_disabled continuous_integration; then
-  docker attach "${COMPOSE_PROJECT_NAME}-civiform-1"
+  if truth::is_disabled detach && [[ -t 0 ]]; then
+    docker attach "${COMPOSE_PROJECT_NAME}-civiform-1"
+  else
+    echo "Browser test environment started in the background."
+    echo "Follow server logs with: docker logs -f ${COMPOSE_PROJECT_NAME}-civiform-1"
+    echo "Stop the environment with: bin/remove-browser-test-env"
+  fi
 fi

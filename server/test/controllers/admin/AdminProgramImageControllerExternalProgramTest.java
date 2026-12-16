@@ -14,7 +14,7 @@ import services.program.ProgramType;
 import support.ProgramBuilder;
 import views.admin.programs.ProgramEditStatus;
 
-public class AdminProgramImageControllerExternalProgramTest extends WithMockedProfiles {
+public final class AdminProgramImageControllerExternalProgramTest extends WithMockedProfiles {
   private AdminProgramImageController controller;
 
   @Before

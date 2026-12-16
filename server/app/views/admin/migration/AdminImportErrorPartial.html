@@ -1,12 +1,12 @@
 <!--/*@thymesVar id="model" type="views.admin.migration.AdminImportErrorPartialViewModel"*/-->
-<div id="program-data">
+<div id="program-data" class="spacing-3">
   <div class="usa-alert usa-alert--error" aria-live="polite" role="alert">
     <div class="usa-alert__body">
-      <h4
+      <h3
         th:if="${model.title != null}"
         class="usa-alert__heading"
         th:text="${model.title}"
-      ></h4>
+      ></h3>
       <p
         th:each="line : ${model.errorLines}"
         class="usa-alert__text"
@@ -17,8 +17,7 @@
   <button
     type="button"
     th:attr="data-redirect-to=${model.tryAgainUrl}"
-    class="my-5 usa-button usa-button--outline"
-  >
-    Try again
-  </button>
+    class="usa-button usa-button--outline"
+    th:text="#{adminProgramImport.tryAgain}"
+  ></button>
 </div>

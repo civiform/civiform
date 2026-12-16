@@ -26,7 +26,7 @@ import services.program.predicate.PredicateExpressionNode;
 import services.question.types.QuestionDefinition;
 import support.TestQuestionBank;
 
-public class ServiceAreaUpdateResolverTest extends ResetPostgres {
+public final class ServiceAreaUpdateResolverTest extends ResetPostgres {
   private ServiceAreaUpdateResolver serviceAreaUpdateResolver;
   private ApplicantData applicantData;
   private long programId = 5L;
@@ -75,7 +75,8 @@ public class ServiceAreaUpdateResolverTest extends ResetPostgres {
             blockDefinition,
             new ApplicantModel(),
             applicantData,
-            /* repeatedEntity= */ Optional.empty());
+            /* repeatedEntity= */ Optional.empty(),
+            /* enumeratorImprovementsEnabled= */ false);
   }
 
   @Test
@@ -171,7 +172,8 @@ public class ServiceAreaUpdateResolverTest extends ResetPostgres {
             blockDefinition,
             new ApplicantModel(),
             applicantData,
-            /* repeatedEntity= */ Optional.empty());
+            /* repeatedEntity= */ Optional.empty(),
+            /* enumeratorImprovementsEnabled= */ false);
     ImmutableMap<String, String> updates =
         ImmutableMap.<String, String>builder()
             .put(
@@ -225,7 +227,8 @@ public class ServiceAreaUpdateResolverTest extends ResetPostgres {
             blockDefinition,
             new ApplicantModel(),
             applicantData,
-            /* repeatedEntity= */ Optional.empty());
+            /* repeatedEntity= */ Optional.empty(),
+            /* enumeratorImprovementsEnabled= */ false);
     ImmutableMap<String, String> updates =
         ImmutableMap.<String, String>builder()
             .put(

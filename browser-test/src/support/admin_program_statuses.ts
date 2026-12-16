@@ -97,12 +97,12 @@ export class AdminProgramStatuses {
     const modal = await waitForAnyModalLocator(this.page)
     await expect(modal).toContainText('Create a new status')
 
-    const statusFieldHandle = modal.locator('text="Status name (required)"')
+    const statusFieldHandle = modal.getByRole('textbox', {name: 'Status name'})
     await statusFieldHandle.fill(statusName)
 
-    const defaultCheckboxHandle = modal.locator(
-      'input[name="defaultStatusCheckbox"]',
-    )
+    const defaultCheckboxHandle = modal.locator('label', {
+      hasText: 'Set as default status',
+    })
     await defaultCheckboxHandle.check()
 
     return modal.locator('button:has-text("Confirm")')
@@ -149,9 +149,9 @@ export class AdminProgramStatuses {
     const modal = await waitForAnyModalLocator(this.page)
     await expect(modal).toContainText('Edit this status')
 
-    const defaultCheckboxHandle = modal.locator(
-      'input[name="defaultStatusCheckbox"]',
-    )
+    const defaultCheckboxHandle = modal.locator('label', {
+      hasText: 'Set as default status',
+    })
 
     if (defaultChecked) {
       await defaultCheckboxHandle.check()
@@ -263,9 +263,15 @@ export class AdminProgramStatuses {
   }
 
   async expectProgramManageStatusesPage(programName: string) {
-    expect(await this.page.innerText('h1')).toContain(
-      `Manage application statuses for ${programName}`,
-    )
+    await expect(
+      this.page.getByRole('heading', {
+        level: 1,
+        name: 'Manage application status',
+      }),
+    ).toBeVisible()
+    await expect(
+      this.page.getByRole('heading', {level: 2, name: programName}),
+    ).toBeVisible()
   }
 
   private async fillStatusUpdateModalValuesAndSubmit(
@@ -280,7 +286,7 @@ export class AdminProgramStatuses {
   ) {
     // We perform selectors within the modal since using the typical
     // page.fill with a selector will match multiple modals on the page.
-    const statusFieldHandle = modal.locator('text="Status name (required)"')
+    const statusFieldHandle = modal.getByRole('textbox', {name: 'Status name'})
     await statusFieldHandle.fill(statusName)
 
     const emailFieldHandle = modal.locator(

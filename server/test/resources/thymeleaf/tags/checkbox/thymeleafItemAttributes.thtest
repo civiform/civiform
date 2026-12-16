@@ -1,0 +1,28 @@
+%NAME cf:checkbox - item attributes via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'items'
+name = 'items'
+label = 'Items'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:checkbox
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <item th:id="${id}" th:value="${id}" th:label="${label}"/>
+</cf:checkbox>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Items</legend
+    ><span id="error-message-items" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="checkbox-group"
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="items" name="items" value="items"
+        /><label class="usa-checkbox__label" for="items">Items</label
+      ></div
+    ></div
+  ></fieldset
+></div>

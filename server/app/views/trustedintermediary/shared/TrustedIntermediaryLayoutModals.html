@@ -1,0 +1,81 @@
+<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
+<!--/*@thymesVar id="tiLayout" type="views.trustedintermediary.TrustedIntermediaryLayoutParams"*/-->
+<!--/*
+  Modals owned by trustedintermediary/TrustedIntermediaryLayout.html.
+*/-->
+
+<!--/*
+  DevTools modal, opened by the "debug-content-modal-button" button in the
+  navigation bar. The
+  buttons are not links: main.ts navigates on click via data-redirect-to.
+*/-->
+<div
+  th:fragment="devToolsModal"
+  th:if="${tiLayout.showDevTools()}"
+  id="debug-content-modal"
+  aria-labelledby="debug-content-modal-title"
+  tabindex="0"
+  class="cf-modal cf-modal--centered display-none maxw-mobile-lg maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
+>
+  <div
+    id="debug-content-modal-title"
+    class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
+  >
+    <div class="font-sans-lg text-base-dark">Dev tools</div>
+  </div>
+  <div class="padding-x-3 padding-bottom-3">
+    <div class="display-flex flex-column spacing-1">
+      <p class="margin-bottom-0">Log in as:</p>
+      <button
+        type="button"
+        class="usa-button margin-right-0"
+        th:data-redirect-to="${tiLayout.fakeCiviformAdminUrl()}"
+        id="admin"
+      >
+        CiviForm Admin
+      </button>
+      <button
+        type="button"
+        class="usa-button margin-right-0"
+        th:data-redirect-to="${tiLayout.fakeProgramAdminUrl()}"
+        id="program-admin"
+      >
+        Program Admin
+      </button>
+      <button
+        type="button"
+        class="usa-button margin-right-0"
+        th:data-redirect-to="${tiLayout.fakeDualAdminUrl()}"
+        id="dual-admin"
+      >
+        Program and Civiform Admin
+      </button>
+      <button
+        type="button"
+        class="usa-button margin-right-0"
+        th:data-redirect-to="${tiLayout.fakeTrustedIntermediaryUrl()}"
+        id="trusted-intermediary"
+      >
+        Trusted Intermediary
+      </button>
+      <p class="margin-bottom-0">Other:</p>
+      <button
+        type="button"
+        class="usa-button margin-right-0"
+        th:data-redirect-to="${tiLayout.additionalToolsUrl()}"
+        id="additional-tools"
+      >
+        Additional tools
+      </button>
+    </div>
+  </div>
+  <button
+    type="button"
+    aria-label="Close"
+    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
+  >
+    <svg
+      th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-3')}"
+    ></svg>
+  </button>
+</div>

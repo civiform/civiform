@@ -10,7 +10,7 @@ import org.junit.Test;
 import repository.ResetPostgres;
 import services.settings.SettingsService;
 
-public class FeatureFlagOverrideControllerTest extends ResetPostgres {
+public final class FeatureFlagOverrideControllerTest extends ResetPostgres {
 
   private static final String FLAG_NAME = "ALLOW_CIVIFORM_ADMIN_ACCESS_PROGRAMS";
   private FeatureFlagOverrideController controller;

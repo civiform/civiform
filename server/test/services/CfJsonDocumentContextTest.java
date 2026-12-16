@@ -22,7 +22,7 @@ import services.CfJsonDocumentContext.MergeQaResult;
 import services.applicant.predicate.JsonPathPredicate;
 
 @RunWith(JUnitParamsRunner.class)
-public class CfJsonDocumentContextTest {
+public final class CfJsonDocumentContextTest {
 
   private static final ZoneId BEHIND_UTC_ZONE = ZoneId.of("America/New_York");
 

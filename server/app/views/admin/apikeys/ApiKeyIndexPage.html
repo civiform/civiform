@@ -1,48 +1,47 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.apikeys.ApiKeyIndexPageViewModel"*/-->
+
+<!--/* "New API key" button below the H1. data-redirect-to is picked up by
+       main.ts, as BaseHtmlView.asRedirectElement intended. */-->
+<th:block th:fragment="callToAction">
+  <button
+    id="new-api-key-button"
+    type="button"
+    class="usa-button display-flex flex-align-center flex-justify-center width-full mobile-lg:width-auto margin-right-0"
+    th:data-redirect-to="${model.newKeyUrl}"
+  >
+    <svg
+      th:replace="~{admin/shared/LegacySvgFragments :: iconPlus('usa-icon margin-right-1')}"
+    ></svg>
+    <span th:text="#{adminApiKeys.index.newKey}"></span>
+  </button>
+</th:block>
+
 <th:block th:fragment="content">
-  <!--/* The layout's <main> supplies the legacy centered wrapper, so this div is
-         the direct child of <main> in the legacy j2html DOM. */-->
-  <div class="px-20">
-    <div class="flex items-center place-content-between my-8">
-      <h1 th:text="${model.title}"></h1>
-      <!--/* data-redirect-to is picked up by main.ts, as
-             BaseHtmlView.asRedirectElement intended. */-->
-      <button
-        id="new-api-key-button"
-        class="block py-2 text-center rounded-full border bg-civiform-blue border-transparent text-white rounded-full font-semibold hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-base space-x-2"
-        th:data-redirect-to="${model.newKeyUrl}"
-      >
-        <!--/* No whitespace between the svg and the span: this button is `block`,
-               not `flex`, so a text node here would render as a ~4px space that
-               the legacy j2html markup does not have. */-->
-        <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconPlus('inline-block h-4.5 w-4.5')}"
-        ></svg
-        ><span class="text-left">New API key</span>
-      </button>
-    </div>
+  <!--/* Status filters in h2-sized sans type. The current filter is ink with
+         a primary underline bar and is marked with aria-current="page". */-->
+  <nav
+    th:aria-label="#{adminApiKeys.index.statusNav.ariaLabel}"
+    class="font-sans-xl text-bold margin-top-5 margin-bottom-3"
+  >
+    <th:block th:each="link, iter : ${model.filterLinks}">
+      <span th:unless="${iter.first}" aria-hidden="true"> / </span>
+      <a
+        th:href="${link.href}"
+        th:class="${link.selected} ? 'display-inline-block text-ink text-no-underline border-bottom-05 border-primary padding-bottom-05' : 'usa-link text-no-underline'"
+        th:attr="aria-current=${link.selected} ? 'page' : null"
+        th:text="${link.text}"
+      ></a>
+    </th:block>
+  </nav>
 
-    <!--/* Status filters. The selected one is underlined. */-->
-    <a
-      th:each="link : ${model.filterLinks}"
-      th:href="${link.href}"
-      class="text-blue-600 hover:text-blue-500 inline-flex items-center m-2"
-      th:classappend="${link.selected} ? 'border-blue-400 border-b-2'"
-      th:text="${link.text}"
-    ></a>
-
-    <div>
-      <p
-        th:unless="${model.hasApiKeys}"
-        class="p-4"
-        th:text="|No ${model.selectedStatusLowercase} API keys found.|"
-      ></p>
-      <th:block th:each="apiKey : ${model.apiKeys}">
-        <div
-          th:replace="~{admin/apikeys/fragments/ApiKeyCard :: apiKeyCard(${apiKey})}"
-        ></div>
-      </th:block>
-    </div>
-  </div>
+  <p
+    th:unless="${model.hasApiKeys}"
+    th:text="#{adminApiKeys.index.noKeysFound(${model.selectedStatusLowercase})}"
+  ></p>
+  <th:block th:each="apiKey : ${model.apiKeys}">
+    <div
+      th:replace="~{admin/apikeys/fragments/ApiKeyCard :: apiKeyCard(${apiKey})}"
+    ></div>
+  </th:block>
 </th:block>

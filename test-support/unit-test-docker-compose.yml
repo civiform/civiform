@@ -1,13 +1,18 @@
 # Use postgres/example user/password credentials
 services:
   db:
-    image: postgres:16.15@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97
+    image: postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     restart: always
     expose:
       - '5432'
     environment:
       POSTGRES_PASSWORD: example
+    # Unit test data is ephemeral; disable durability and keep PGDATA in RAM for fast resets.
+    command: -c 'config_file=/etc/postgresql/postgresql.conf'
+    tmpfs:
+      - /var/lib/postgresql/data
     volumes:
+      - ./custom-postgres.conf:/etc/postgresql/postgresql.conf
       - ../init_postgres.sql:/docker-entrypoint-initdb.d/init_postgres.sql
 
   dev-oidc:
@@ -24,6 +29,7 @@ services:
   civiform:
     image: civiform-dev
     restart: always
+    stop_signal: SIGKILL
     volumes:
       - ../server/code-coverage:/usr/src/server/code-coverage
       # Read-only, so MetricsControllerTest can check the dashboard against /metrics.
@@ -31,9 +37,11 @@ services:
     entrypoint: /bin/bash
     tty: true # keep the container running
     stdin_open: true
-    ports: # For debugging
-      - 9100:9000
-      - 8459:8459
+    # For debugging. Override the host ports to run more than one test
+    # environment at once (e.g. from separate worktrees); 0 picks a free port.
+    ports:
+      - ${CIVIFORM_TEST_HTTP_HOST_PORT:-9100}:9000
+      - ${CIVIFORM_TEST_DEBUG_HOST_PORT:-8459}:8459
     environment:
       - AWS_ACCESS_KEY_ID=testAccessKey
       - AWS_SECRET_ACCESS_KEY=testSecretKey

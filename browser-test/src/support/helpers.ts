@@ -99,7 +99,7 @@ export const normalizeElements = async (page: Frame | Page) => {
           .replace(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/, 'January 1, 2030'),
       '.cf-application-id': (text) => text.replace(/\d+/, '1234'),
       '.cf-bt-email': () => 'fake-email@example.com',
-      '.cf-bt-api-key-id': (text) => text.replace(/ID: .*/, 'ID: ####'),
+      '.cf-bt-api-key-id': () => '####',
       '.cf-bt-api-key-created-by': (text) =>
         text.replace(/Created by .*/, 'Created by fake-admin-12345'),
     }
@@ -127,8 +127,7 @@ export const validateToastMessage = async (page: Page, value: string) => {
   await test.step(
     'Validate toast message',
     async () => {
-      const toastMessages = await page.innerText('#toast-container')
-      expect(toastMessages).toContain(value)
+      await expect(page.locator('#toast-container')).toContainText(value)
     },
     {box: true},
   )

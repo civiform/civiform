@@ -20,7 +20,7 @@ import services.question.types.QuestionDefinitionBuilder;
 import services.question.types.QuestionType;
 import support.ProgramBuilder;
 
-public class ProgramBlockValidationTest extends ResetPostgres {
+public final class ProgramBlockValidationTest extends ResetPostgres {
 
   private ProgramBlockValidation programBlockValidation;
   private VersionRepository versionRepository;
@@ -544,5 +544,191 @@ public class ProgramBlockValidationTest extends ResetPostgres {
                 /* fileUploadQuestionImprovementsEnabled= */ false,
                 /* isInitialQuestion= */ true))
         .isEqualTo(AddQuestionResult.ELIGIBLE);
+  }
+
+  @Test
+  public void canAddQuestion_withInitialQuestionUsedElsewhere_OnNewEnumerator_eligible()
+      throws Exception {
+    ProgramDefinition program =
+        ProgramBuilder.newDraftProgram("program1")
+            .withEnumeratorBlock()
+            .withBlock()
+            .withRequiredQuestionDefinition(questionForEligible.getQuestionDefinition())
+            .buildDefinition();
+
+    assertThat(
+            programBlockValidation.canAddQuestion(
+                program,
+                program.getBlockDefinitionByIndex(0).get(),
+                questionForEligible.getQuestionDefinition(),
+                /* enumeratorImprovementsEnabled= */ true,
+                /* fileUploadQuestionImprovementsEnabled= */ false,
+                /* isInitialQuestion= */ true))
+        .isEqualTo(AddQuestionResult.ELIGIBLE);
+  }
+
+  @Test
+  public void canAddQuestion_withInitialQuestionCopyAlreadyInProgram_duplicate() throws Exception {
+    QuestionDefinition linkedEnumerator =
+        new QuestionDefinitionBuilder(householdMemberQuestion.getQuestionDefinition())
+            .setEnumeratorInitialQuestionId(Optional.of(repeatedHouseholdMemberNameQuestion.id))
+            .build();
+    ProgramDefinition program =
+        ProgramBuilder.newDraftProgram("program1")
+            .withEnumeratorBlock()
+            .withRequiredQuestionDefinition(linkedEnumerator)
+            .withRequiredQuestionDefinition(
+                repeatedHouseholdMemberNameQuestion.getQuestionDefinition())
+            .buildDefinition();
+
+    assertThat(
+            programBlockValidation.canAddQuestion(
+                program,
+                program.getLastBlockDefinition(),
+                repeatedHouseholdMemberNameQuestion.getQuestionDefinition(),
+                /* enumeratorImprovementsEnabled= */ true,
+                /* fileUploadQuestionImprovementsEnabled= */ false,
+                /* isInitialQuestion= */ true))
+        .isEqualTo(AddQuestionResult.DUPLICATE);
+  }
+
+  @Test
+  public void canAddQuestion_withQuestionUsedElsewhere_OnRepeatedBlock_eligible() throws Exception {
+    ProgramDefinition program = programWithUsedQuestionAndRepeatedBlock();
+
+    assertThat(
+            programBlockValidation.canAddQuestion(
+                program,
+                program.getLastBlockDefinition(),
+                questionForEligible.getQuestionDefinition(),
+                /* enumeratorImprovementsEnabled= */ true,
+                /* fileUploadQuestionImprovementsEnabled= */ false,
+                /* isInitialQuestion= */ false))
+        .isEqualTo(AddQuestionResult.ELIGIBLE);
+  }
+
+  @Test
+  public void
+      canAddQuestion_withQuestionUsedElsewhere_OnRepeatedBlockAndEnumeratorImprovementsDisabled_duplicate()
+          throws Exception {
+    ProgramDefinition program = programWithUsedQuestionAndRepeatedBlock();
+
+    assertThat(
+            programBlockValidation.canAddQuestion(
+                program,
+                program.getLastBlockDefinition(),
+                questionForEligible.getQuestionDefinition(),
+                /* enumeratorImprovementsEnabled= */ false,
+                /* fileUploadQuestionImprovementsEnabled= */ false,
+                /* isInitialQuestion= */ false))
+        .isEqualTo(AddQuestionResult.DUPLICATE);
+  }
+
+  @Test
+  public void canAddQuestion_withQuestionUsedElsewhere_OnRegularBlock_duplicate() throws Exception {
+    ProgramDefinition program =
+        ProgramBuilder.newDraftProgram("program1")
+            .withBlock()
+            .withRequiredQuestionDefinition(questionForEligible.getQuestionDefinition())
+            .withBlock()
+            .buildDefinition();
+
+    assertThat(
+            programBlockValidation.canAddQuestion(
+                program,
+                program.getLastBlockDefinition(),
+                questionForEligible.getQuestionDefinition(),
+                /* enumeratorImprovementsEnabled= */ true,
+                /* fileUploadQuestionImprovementsEnabled= */ false,
+                /* isInitialQuestion= */ false))
+        .isEqualTo(AddQuestionResult.DUPLICATE);
+  }
+
+  @Test
+  public void canAddQuestion_withRepeatedQuestionUsedUnderSameEnumerator_duplicate()
+      throws Exception {
+    ProgramDefinition program =
+        ProgramBuilder.newDraftProgram("program1")
+            .withBlock()
+            .withRequiredQuestionDefinition(householdMemberQuestion.getQuestionDefinition())
+            .withRepeatedBlock()
+            .withRequiredQuestionDefinition(
+                repeatedHouseholdMemberNameQuestion.getQuestionDefinition())
+            .withAnotherRepeatedBlock()
+            .buildDefinition();
+
+    assertThat(
+            programBlockValidation.canAddQuestion(
+                program,
+                program.getLastBlockDefinition(),
+                repeatedHouseholdMemberNameQuestion.getQuestionDefinition(),
+                /* enumeratorImprovementsEnabled= */ true,
+                /* fileUploadQuestionImprovementsEnabled= */ false,
+                /* isInitialQuestion= */ false))
+        .isEqualTo(AddQuestionResult.DUPLICATE);
+  }
+
+  @Test
+  public void canAddQuestion_withEnumeratorUsedElsewhere_OnRepeatedBlock_duplicate()
+      throws Exception {
+    ProgramDefinition program =
+        ProgramBuilder.newDraftProgram("program1")
+            .withBlock()
+            .withRequiredQuestionDefinition(otherTopLevelEnumerator.getQuestionDefinition())
+            .withBlock()
+            .withRequiredQuestionDefinition(householdMemberQuestion.getQuestionDefinition())
+            .withRepeatedBlock()
+            .buildDefinition();
+
+    assertThat(
+            programBlockValidation.canAddQuestion(
+                program,
+                program.getLastBlockDefinition(),
+                otherTopLevelEnumerator.getQuestionDefinition(),
+                /* enumeratorImprovementsEnabled= */ true,
+                /* fileUploadQuestionImprovementsEnabled= */ false,
+                /* isInitialQuestion= */ false))
+        .isEqualTo(AddQuestionResult.DUPLICATE);
+  }
+
+  @Test
+  public void
+      canAddQuestion_withQuestionUsedElsewhere_OnNestedEnumeratorBlock_notEnumeratorOrInitial()
+          throws Exception {
+    ProgramDefinition program = programWithUsedQuestionAndRepeatedBlock();
+    BlockDefinition nestedEnumeratorBlock =
+        program.getLastBlockDefinition().toBuilder().setIsEnumerator(Optional.of(true)).build();
+    program =
+        program.toBuilder()
+            .setBlockDefinitions(
+                ImmutableList.of(
+                    program.blockDefinitions().get(0),
+                    program.blockDefinitions().get(1),
+                    nestedEnumeratorBlock))
+            .build();
+
+    assertThat(
+            programBlockValidation.canAddQuestion(
+                program,
+                program.getLastBlockDefinition(),
+                questionForEligible.getQuestionDefinition(),
+                /* enumeratorImprovementsEnabled= */ true,
+                /* fileUploadQuestionImprovementsEnabled= */ false,
+                /* isInitialQuestion= */ false))
+        .isEqualTo(AddQuestionResult.NOT_ENUMERATOR_OR_INITIAL_ON_ENUMERATOR_BLOCK);
+  }
+
+  /**
+   * A program with {@code questionForEligible} on its first block, then a householdMember
+   * enumerator block, then an empty repeated block under it.
+   */
+  private ProgramDefinition programWithUsedQuestionAndRepeatedBlock() throws Exception {
+    return ProgramBuilder.newDraftProgram("program1")
+        .withBlock()
+        .withRequiredQuestionDefinition(questionForEligible.getQuestionDefinition())
+        .withBlock()
+        .withRequiredQuestionDefinition(householdMemberQuestion.getQuestionDefinition())
+        .withRepeatedBlock()
+        .buildDefinition();
   }
 }

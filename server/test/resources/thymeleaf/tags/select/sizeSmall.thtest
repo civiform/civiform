@@ -1,0 +1,25 @@
+%NAME cf:select - small size
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'state'
+name = 'state'
+label = 'State'
+size = 'small'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:size="${size}">
+  <option value="">Select state</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="state">State</label
+  ><span id="error-message-state" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select usa-input--small" id="state" name="state">
+    <option value="">Select state</option>
+  </select
+></div>

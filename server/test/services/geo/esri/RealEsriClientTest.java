@@ -5,7 +5,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
@@ -22,14 +21,14 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import play.libs.Json;
 import play.libs.ws.WSClient;
-import play.test.WithApplication;
+import services.ObjectMapperSingleton;
 import services.geo.esri.EsriTestHelper.TestType;
 import services.geo.esri.models.Candidate;
 import services.geo.esri.models.FindAddressCandidatesResponse;
 import services.settings.SettingsManifest;
 
 @RunWith(JUnitParamsRunner.class)
-public class RealEsriClientTest extends WithApplication {
+public final class RealEsriClientTest {
   private EsriTestHelper helper;
 
   @After
@@ -41,7 +40,7 @@ public class RealEsriClientTest extends WithApplication {
 
   @Test
   public void fetchAddressSuggestions() throws Exception {
-    helper = new EsriTestHelper(TestType.STANDARD, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.STANDARD, ObjectMapperSingleton.instance());
     ObjectNode addressJson = Json.newObject();
     addressJson.put("street", "380 New York St");
     Optional<FindAddressCandidatesResponse> optionalResponse =
@@ -58,7 +57,7 @@ public class RealEsriClientTest extends WithApplication {
     // Can do away after the removal of the old config setting.
     helper =
         new EsriTestHelper(
-            TestType.LEGACY_SINGLE_URL_CONFIG_SETTING, instanceOf(ObjectMapper.class));
+            TestType.LEGACY_SINGLE_URL_CONFIG_SETTING, ObjectMapperSingleton.instance());
     ObjectNode addressJson = Json.newObject();
     addressJson.put("street", "380 New York St");
     Optional<FindAddressCandidatesResponse> optionalResponse =
@@ -70,7 +69,7 @@ public class RealEsriClientTest extends WithApplication {
 
   @Test
   public void fetchAddressSuggestionsHavingLine2Populated() throws Exception {
-    helper = new EsriTestHelper(TestType.STANDARD_WITH_LINE_2, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.STANDARD_WITH_LINE_2, ObjectMapperSingleton.instance());
     ObjectNode addressJson = Json.newObject();
     addressJson.put("street", "380 New York St");
     addressJson.put("line2", "Apt 123");
@@ -84,7 +83,7 @@ public class RealEsriClientTest extends WithApplication {
 
   @Test
   public void fetchAddressSuggestionsWithNoCandidates() throws Exception {
-    helper = new EsriTestHelper(TestType.NO_CANDIDATES, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.NO_CANDIDATES, ObjectMapperSingleton.instance());
     ObjectNode addressJson = Json.newObject();
     addressJson.put("street", "380 New York St");
     Optional<FindAddressCandidatesResponse> optionalResponse =
@@ -95,7 +94,7 @@ public class RealEsriClientTest extends WithApplication {
 
   @Test
   public void fetchAddressSuggestionsWithError() throws Exception {
-    helper = new EsriTestHelper(TestType.ERROR, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.ERROR, ObjectMapperSingleton.instance());
     ObjectNode addressJson = Json.newObject();
     addressJson.put("street", "380 New York St");
     Optional<FindAddressCandidatesResponse> optionalResponse =
@@ -107,7 +106,7 @@ public class RealEsriClientTest extends WithApplication {
   public void fetchAddressSuggestionsMultipleUrls() throws Exception {
     // TestType.MULTIPLE_ENDPOINTS configures the test web server with multi endpoints
     // that each return different numbers of results
-    helper = new EsriTestHelper(TestType.MULTIPLE_ENDPOINTS, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.MULTIPLE_ENDPOINTS, ObjectMapperSingleton.instance());
     ObjectNode addressJson = Json.newObject();
     addressJson.put("street", "380 New York St");
     Optional<FindAddressCandidatesResponse> optionalResponse =
@@ -123,7 +122,7 @@ public class RealEsriClientTest extends WithApplication {
 
   @Test
   public void fetchServiceAreaFeatures() throws Exception {
-    helper = new EsriTestHelper(TestType.SERVICE_AREA_VALIDATION, instanceOf(ObjectMapper.class));
+    helper = new EsriTestHelper(TestType.SERVICE_AREA_VALIDATION, ObjectMapperSingleton.instance());
     Optional<JsonNode> optionalResponse =
         helper
             .getClient()
@@ -141,7 +140,8 @@ public class RealEsriClientTest extends WithApplication {
   @Test
   public void fetchServiceAreaFeaturesWithError() throws Exception {
     helper =
-        new EsriTestHelper(TestType.SERVICE_AREA_VALIDATION_ERROR, instanceOf(ObjectMapper.class));
+        new EsriTestHelper(
+            TestType.SERVICE_AREA_VALIDATION_ERROR, ObjectMapperSingleton.instance());
     Optional<JsonNode> maybeResp =
         helper
             .getClient()
@@ -173,7 +173,7 @@ public class RealEsriClientTest extends WithApplication {
             mockClock,
             mockEsriServiceAreaValidationConfig,
             mockWsClient,
-            instanceOf(ObjectMapper.class));
+            ObjectMapperSingleton.instance());
 
     assertThat(client.ESRI_FIND_ADDRESS_CANDIDATES_URLS.size())
         .isEqualTo(testData.expectedUrlCount());

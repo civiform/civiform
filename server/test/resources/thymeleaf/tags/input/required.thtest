@@ -1,0 +1,22 @@
+%NAME cf:input - required via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'password'
+name = 'password'
+label = 'Password'
+required = 'true'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:required="${required}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="password">Password</label
+  ><span id="error-message-password" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input" id="password" name="password" required="required"
+/></div>

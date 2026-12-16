@@ -2,19 +2,17 @@
 %TEMPLATE_MODE HTML
 # ----------------------------------------------------------------------
 %INPUT
-<label th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption('date-custom', 'dateValidationOption', 'Custom date', 'CUSTOM', false)}"></label>
+<div th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption('date-custom', 'dateValidationOption', 'Custom date', 'CUSTOM', false)}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<label
-  class="px-3 bg-white text-black text-lg py-2 block outline-none box-border m-auto border border-gray-500 rounded-lg w-full focus:border-civiform-blue align-middle flex flex-row mb-2 cf-radio-option"
-  for="date-custom"
-  ><input
+<div class="usa-radio">
+  <input
     type="radio"
-    value="CUSTOM"
-    maxlength="10000"
-    aria-required="true"
+    class="usa-radio__input usa-radio__input--tile"
     id="date-custom"
     name="dateValidationOption"
-    class="h-4 w-4 mr-4 align-middle self-center flex-none"
-  />Custom date</label
->
+    value="CUSTOM"
+    aria-required="true"
+  />
+  <label class="usa-radio__label" for="date-custom">Custom date</label>
+</div>

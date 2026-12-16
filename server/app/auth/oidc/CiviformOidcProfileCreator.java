@@ -11,7 +11,9 @@ import auth.Role;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableSet;
+import io.ebean.DuplicateKeyException;
 import java.util.Optional;
+import java.util.concurrent.CompletionException;
 import java.util.function.Function;
 import javax.inject.Provider;
 import models.AccountModel;
@@ -120,6 +122,19 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
   /** Merge the two provided profiles into a new CiviFormProfileData. */
   protected CiviFormProfileData mergeCiviFormProfile(
       CiviFormProfile civiformProfile, OidcProfile oidcProfile) {
+    String emailAddress =
+        getEmail(oidcProfile)
+            .orElseThrow(
+                () -> new InvalidOidcProfileException("Unable to get email from profile."));
+    String authorityId =
+        getAuthorityId(oidcProfile)
+            .orElseThrow(
+                () -> new InvalidOidcProfileException("Unable to get authority ID from profile."));
+
+    // These throw if the account already belongs to a different email or identity, so they run
+    // before anything else on the account changes.
+    civiformProfile.setEmailAddress(emailAddress).join();
+    civiformProfile.setAuthorityId(authorityId).join();
 
     // Meaning: whatever you signed in with most recently is the role you have.
     ImmutableSet<Role> roles = roles(civiformProfile, oidcProfile);
@@ -127,32 +142,6 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
         .map(Role::toString)
         .forEach(role -> civiformProfile.getProfileData().addRole(role));
     adaptForRole(civiformProfile, roles);
-
-    String emailAddress =
-        getEmail(oidcProfile)
-            .orElseThrow(
-                () -> new InvalidOidcProfileException("Unable to get email from profile."));
-
-    // If the civiformProfile is a trusted intermediary, bypass remaining merging because
-    // we don't want to actually merge the guest profile into theirs.
-    if (isTrustedIntermediary(civiformProfile)) {
-      if (enhancedLogoutEnabled()) {
-        handleEnhancedLogout(civiformProfile, oidcProfile, roles);
-      }
-      // Setting the email here ensures the canonical email field is populated
-      // regardless of what the identity provider uses. See comment on
-      // CiviFormProfileData.setEmail() for more info.
-      return civiformProfile.getProfileData().setEmail(emailAddress);
-    }
-
-    civiformProfile.setEmailAddress(emailAddress).join();
-
-    String authorityId =
-        getAuthorityId(oidcProfile)
-            .orElseThrow(
-                () -> new InvalidOidcProfileException("Unable to get authority ID from profile."));
-
-    civiformProfile.setAuthorityId(authorityId).join();
 
     civiformProfile.getProfileData().addAttribute(CommonProfileDefinition.EMAIL, emailAddress);
 
@@ -239,8 +228,19 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
         newMergeStage = NewGuestMergeLaunchStage.ENABLED;
       }
     }
-    return civiFormProfileMerger.mergeProfiles(
-        existingApplicant, guestProfile, mergeFunction, newMergeStage);
+    try {
+      return civiFormProfileMerger.mergeProfiles(
+          existingApplicant, guestProfile, mergeFunction, newMergeStage);
+    } catch (DuplicateKeyException | CompletionException e) {
+      if (e instanceof CompletionException && !(e.getCause() instanceof DuplicateKeyException)) {
+        throw e;
+      }
+      // The email is already on an account this login was not allowed to claim, because the
+      // identity provider marked the email unverified. The transaction rolled back, so no account
+      // was created or changed.
+      logger.warn("Rejecting OIDC login: the email belongs to an account it can't be linked to.");
+      return Optional.empty();
+    }
   }
 
   /**
@@ -260,8 +260,7 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
 
     if (isTi || isProgramAdmin || isCiviFormAdmin) {
       // Log if the TI/Admin is using guest accounts to apply.
-      boolean guestHasApplications =
-          !guestProfile.getApplicant().join().getApplications().isEmpty();
+      boolean guestHasApplications = !guestProfile.getApplicantSync().getApplications().isEmpty();
       if (guestHasApplications) {
         String accountDescriptor = "";
         if (isTi) {
@@ -278,7 +277,7 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
                 + "in. This is typically undesired. The Guest account will not be merged.",
             accountDescriptor,
             accountId,
-            guestProfile.getAccount().join().id);
+            guestProfile.getAccountSync().id);
       }
       return true;
     }
@@ -298,25 +297,51 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
                 () -> new InvalidOidcProfileException("Unable to get authority ID from profile."));
 
     Optional<ApplicantModel> applicantOpt =
-        accountRepositoryProvider
-            .get()
-            .lookupApplicantByAuthorityId(authorityId)
-            .toCompletableFuture()
-            .join();
+        accountRepositoryProvider.get().lookupApplicantByAuthorityId(authorityId);
     if (applicantOpt.isPresent()) {
       logger.debug("Found user using authority ID: {}", authorityId);
       return applicantOpt;
     }
 
     // For pre-existing deployments before April 2022, users will exist without an
-    // authority ID and will be keyed on their email.
+    // authority ID and will be keyed on their email. Trusted intermediaries added by email also
+    // have no authority ID until their first login. Anyone who can register an address at the
+    // identity provider could claim such an account, so only match on an email the provider hasn't
+    // marked unverified. Applicant providers must also send email_verified, unless the deployment
+    // allows a missing claim.
+    Optional<Boolean> emailVerified = getEmailVerifiedClaim(profile);
+    if (emailVerified.isPresent() && !emailVerified.get()) {
+      logger.debug("Not looking up user by email because the email is marked unverified.");
+      return Optional.empty();
+    }
+    if (emailVerified.isEmpty()
+        && identityProviderType() == IdentityProviderType.APPLICANT_IDENTITY_PROVIDER
+        && !settingsManifest.getApplicantOidcAllowMissingEmailVerified()) {
+      logger.info(
+          "Not looking up user by email because the identity provider did not send"
+              + " email_verified. Set APPLICANT_OIDC_ALLOW_MISSING_EMAIL_VERIFIED to allow it.");
+      return Optional.empty();
+    }
     String userEmail = profile.getAttribute(emailAttributeName(), String.class);
     logger.debug("Looking up user using email {}", userEmail);
-    return accountRepositoryProvider
-        .get()
-        .lookupApplicantByEmail(userEmail)
-        .toCompletableFuture()
-        .join();
+    return accountRepositoryProvider.get().lookupApplicantByEmail(userEmail);
+  }
+
+  /** Returns the {@code email_verified} claim, or empty if it is missing or not true or false. */
+  private static Optional<Boolean> getEmailVerifiedClaim(OidcProfile profile) {
+    Object claim = profile.getAttribute("email_verified");
+    if (claim instanceof Boolean verified) {
+      return Optional.of(verified);
+    }
+    if (claim instanceof String text) {
+      if (text.equalsIgnoreCase("true")) {
+        return Optional.of(true);
+      }
+      if (text.equalsIgnoreCase("false")) {
+        return Optional.of(false);
+      }
+    }
+    return Optional.empty();
   }
 
   protected final boolean isTrustedIntermediary(CiviFormProfile profile) {

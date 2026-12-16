@@ -11,12 +11,14 @@ import static support.FakeRequestBuilder.fakeRequest;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import com.google.common.collect.ImmutableMap;
 import com.typesafe.config.Config;
 import controllers.WithMockedProfiles;
 import controllers.geo.AddressSuggestionJsonSerializer;
 import junitparams.JUnitParamsRunner;
 import models.ApplicantModel;
+import models.DisplayMode;
 import models.ProgramModel;
 import models.QuestionModel;
 import org.junit.Before;
@@ -34,14 +36,13 @@ import services.applicant.ApplicantService;
 import services.applicant.question.Scalar;
 import services.cloud.ApplicantStorageClient;
 import services.monitoring.MonitoringMetricCounters;
-import services.program.ProgramService;
 import services.settings.SettingsManifest;
 import support.ProgramBuilder;
 import views.applicant.addresscorrection.AddressCorrectionBlockView;
 import views.applicant.blocks.ApplicantProgramBlockEditView;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApplicantAddressCorrectionControllerTest extends WithMockedProfiles {
+public final class ApplicantAddressCorrectionControllerTest extends WithMockedProfiles {
 
   private ApplicantAddressCorrectionController subject;
   private ProgramModel program;
@@ -76,12 +77,12 @@ public class ApplicantAddressCorrectionControllerTest extends WithMockedProfiles
             instanceOf(Config.class),
             settingsManifest,
             instanceOf(AddressSuggestionJsonSerializer.class),
-            instanceOf(ProgramService.class),
             instanceOf(VersionRepository.class),
             instanceOf(ProgramSlugHandler.class),
             instanceOf(ApplicantRoutes.class),
             instanceOf(EligibilityAlertSettingsCalculator.class),
-            instanceOf(MonitoringMetricCounters.class));
+            instanceOf(MonitoringMetricCounters.class),
+            instanceOf(ProgramAccessChecks.class));
 
     subject =
         new ApplicantAddressCorrectionController(
@@ -93,7 +94,8 @@ public class ApplicantAddressCorrectionControllerTest extends WithMockedProfiles
             instanceOf(VersionRepository.class),
             instanceOf(ProgramSlugHandler.class),
             instanceOf(AddressSuggestionJsonSerializer.class),
-            instanceOf(MonitoringMetricCounters.class));
+            instanceOf(MonitoringMetricCounters.class),
+            instanceOf(ProgramAccessChecks.class));
   }
 
   @Test
@@ -311,5 +313,27 @@ public class ApplicantAddressCorrectionControllerTest extends WithMockedProfiles
             new ApplicantRequestedActionWrapper())
         .toCompletableFuture()
         .join();
+  }
+
+  @Test
+  public void addressCorrection_tiOnlyProgram_applicantWhoIsNotTi_isRejected() {
+    ProgramModel tiOnlyProgram =
+        ProgramBuilder.newActiveProgram("ti-only-program", DisplayMode.TI_ONLY)
+            .withBlock()
+            .withRequiredCorrectedAddressQuestion(testQuestionBank().addressApplicantAddress())
+            .build();
+
+    Result result =
+        subject
+            .addressCorrection(
+                fakeRequest(),
+                String.valueOf(tiOnlyProgram.id),
+                /* blockId= */ "1",
+                /* inReview= */ false,
+                new ApplicantRequestedActionWrapper())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(FORBIDDEN);
   }
 }

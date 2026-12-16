@@ -1,0 +1,13 @@
+%NAME cf:select - invalid size throws IllegalStateException
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  id="test"
+  name="test"
+  label="Test"
+  size="invalid-size">
+  <option value="">Select</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

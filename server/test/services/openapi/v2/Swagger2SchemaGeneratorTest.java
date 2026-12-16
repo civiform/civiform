@@ -28,7 +28,7 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionType;
 
 @RunWith(JUnitParamsRunner.class)
-public class Swagger2SchemaGeneratorTest {
+public final class Swagger2SchemaGeneratorTest {
   private static final Stream<QuestionDefinition> ALL_SAMPLE_QUESTION_DEFINITIONS_WITH_IDS_STREAM =
       SampleQuestionDefinitions.ALL_SAMPLE_QUESTION_DEFINITIONS.stream()
           .map(QuestionDefinition::withPopulatedTestId);

@@ -45,6 +45,7 @@ import play.mvc.Result;
 import repository.AccountRepository;
 import repository.ApplicationStatusesRepository;
 import repository.DatabaseExecutionContext;
+import repository.ProgramRepository;
 import repository.ResetPostgres;
 import repository.VersionRepository;
 import services.DateConverter;
@@ -64,10 +65,11 @@ import services.statuses.StatusDefinitions.Status;
 import services.statuses.StatusNotFoundException;
 import services.statuses.StatusService;
 import support.ProgramBuilder;
-import views.admin.programs.ProgramApplicationTableView;
-import views.admin.programs.ProgramApplicationView;
+import views.admin.programs.ProgramApplicationListPageView;
+import views.admin.programs.ProgramApplicationPageView;
+import views.shared.LayoutDeps;
 
-public class AdminApplicationControllerTest extends ResetPostgres {
+public final class AdminApplicationControllerTest extends ResetPostgres {
   private static final String UNSET_STATUS_TEXT = "";
   private static final StatusDefinitions.Status APPROVED_STATUS =
       StatusDefinitions.Status.builder()
@@ -158,6 +160,121 @@ public class AdminApplicationControllerTest extends ResetPostgres {
             /* showDownloadModal= */ Optional.empty(),
             /* message= */ Optional.empty());
     assertThat(result.status()).isEqualTo(OK);
+  }
+
+  @Test
+  public void index_olderProgramVersion_redirectsToActiveVersion() throws Exception {
+    controller = makeNoOpProfileController(/* adminAccount= */ Optional.empty());
+    ProgramModel olderVersion = ProgramBuilder.newObsoleteProgram("same program").build();
+    ProgramModel activeVersion = ProgramBuilder.newActiveProgram("same program").build();
+
+    Result result =
+        controller.index(
+            fakeRequest(),
+            olderVersion.id,
+            /* search= */ Optional.empty(),
+            /* page= */ Optional.of(1), // Needed to skip the page redirect.
+            /* fromDate= */ Optional.empty(),
+            /* untilDate= */ Optional.empty(),
+            /* applicationStatus= */ Optional.empty(),
+            /* selectedApplicationUri= */ Optional.empty(),
+            /* showDownloadModal= */ Optional.empty(),
+            /* message= */ Optional.empty());
+
+    assertThat(result.status()).isEqualTo(SEE_OTHER);
+    assertThat(result.redirectLocation().orElseThrow())
+        .startsWith(
+            routes.AdminApplicationController.index(
+                    activeVersion.id,
+                    /* search= */ Optional.empty(),
+                    /* page= */ Optional.of(1),
+                    /* fromDate= */ Optional.empty(),
+                    /* untilDate= */ Optional.empty(),
+                    /* applicationStatus= */ Optional.empty(),
+                    /* selectedApplicationUri= */ Optional.empty(),
+                    /* showDownloadModal= */ Optional.empty(),
+                    /* message= */ Optional.empty())
+                .url());
+  }
+
+  @Test
+  public void index_draftOnlyProgram_showsDraft() throws Exception {
+    controller = makeNoOpProfileController(/* adminAccount= */ Optional.empty());
+    ProgramModel draftProgram = ProgramBuilder.newDraftProgram("draft only").build();
+
+    Result result =
+        controller.index(
+            fakeRequest(),
+            draftProgram.id,
+            /* search= */ Optional.empty(),
+            /* page= */ Optional.of(1), // Needed to skip the page redirect.
+            /* fromDate= */ Optional.empty(),
+            /* untilDate= */ Optional.empty(),
+            /* applicationStatus= */ Optional.empty(),
+            /* selectedApplicationUri= */ Optional.empty(),
+            /* showDownloadModal= */ Optional.empty(),
+            /* message= */ Optional.empty());
+
+    assertThat(result.status()).isEqualTo(OK);
+  }
+
+  @Test
+  public void index_olderProgramVersion_keepsFiltersInRedirect() throws Exception {
+    controller = makeNoOpProfileController(/* adminAccount= */ Optional.empty());
+    ProgramModel olderVersion = ProgramBuilder.newObsoleteProgram("filtered program").build();
+    ProgramModel activeVersion = ProgramBuilder.newActiveProgram("filtered program").build();
+
+    Result result =
+        controller.index(
+            fakeRequest(),
+            olderVersion.id,
+            /* search= */ Optional.of("jane"),
+            /* page= */ Optional.of(2),
+            /* fromDate= */ Optional.of("2026-01-01"),
+            /* untilDate= */ Optional.of("2026-02-01"),
+            /* applicationStatus= */ Optional.of("Approved"),
+            /* selectedApplicationUri= */ Optional.empty(),
+            /* showDownloadModal= */ Optional.of(true),
+            /* message= */ Optional.empty());
+
+    assertThat(result.status()).isEqualTo(SEE_OTHER);
+    assertThat(result.redirectLocation().orElseThrow())
+        .isEqualTo(
+            routes.AdminApplicationController.index(
+                    activeVersion.id,
+                    /* search= */ Optional.of("jane"),
+                    /* page= */ Optional.of(2),
+                    /* fromDate= */ Optional.of("2026-01-01"),
+                    /* untilDate= */ Optional.of("2026-02-01"),
+                    /* applicationStatus= */ Optional.of("Approved"),
+                    /* selectedApplicationUri= */ Optional.empty(),
+                    /* showDownloadModal= */ Optional.of(true),
+                    /* message= */ Optional.empty())
+                .url());
+  }
+
+  @Test
+  public void index_draftVersionOfActiveProgram_redirectsToActiveVersion() throws Exception {
+    controller = makeNoOpProfileController(/* adminAccount= */ Optional.empty());
+    ProgramModel activeVersion = ProgramBuilder.newActiveProgram("program with draft").build();
+    ProgramModel draftVersion = ProgramBuilder.newDraftProgram("program with draft").build();
+
+    Result result =
+        controller.index(
+            fakeRequest(),
+            draftVersion.id,
+            /* search= */ Optional.empty(),
+            /* page= */ Optional.of(1), // Needed to skip the page redirect.
+            /* fromDate= */ Optional.empty(),
+            /* untilDate= */ Optional.empty(),
+            /* applicationStatus= */ Optional.empty(),
+            /* selectedApplicationUri= */ Optional.empty(),
+            /* showDownloadModal= */ Optional.empty(),
+            /* message= */ Optional.empty());
+
+    assertThat(result.status()).isEqualTo(SEE_OTHER);
+    assertThat(result.redirectLocation().orElseThrow())
+        .contains("/admin/programs/" + activeVersion.id + "/applications");
   }
 
   @Test
@@ -839,14 +956,27 @@ public class AdminApplicationControllerTest extends ResetPostgres {
             instanceOf(AccountRepository.class));
     ProfileUtils profileUtilsNoOpTester =
         new ProfileUtilsNoOpTester(instanceOf(SessionStore.class), profileFactory, profileTester);
+
+    // The page views read the current profile for the admin header, so they need the no-op
+    // ProfileUtils too.
+    LayoutDeps defaultLayoutDeps = instanceOf(LayoutDeps.class);
+    LayoutDeps layoutDeps =
+        new LayoutDeps(
+            defaultLayoutDeps.baseViewDeps(),
+            defaultLayoutDeps.bundledAssetsFinder(),
+            profileUtilsNoOpTester,
+            defaultLayoutDeps.deploymentType(),
+            defaultLayoutDeps.clock());
+
     return new AdminApplicationController(
+        instanceOf(ProgramRepository.class),
         instanceOf(ProgramService.class),
         instanceOf(ApplicantService.class),
         instanceOf(CsvExporterService.class),
         instanceOf(FormFactory.class),
         instanceOf(JsonExporterService.class),
         instanceOf(PdfExporterService.class),
-        instanceOf(ProgramApplicationView.class),
+        new ProgramApplicationPageView(layoutDeps),
         instanceOf(ProgramAdminApplicationService.class),
         profileUtilsNoOpTester,
         instanceOf(MessagesApi.class),
@@ -854,7 +984,7 @@ public class AdminApplicationControllerTest extends ResetPostgres {
         Providers.of(LocalDateTime.now(ZoneId.systemDefault())),
         instanceOf(VersionRepository.class),
         instanceOf(StatusService.class),
-        instanceOf(ProgramApplicationTableView.class),
+        new ProgramApplicationListPageView(layoutDeps),
         instanceOf(SettingsManifest.class));
   }
 
@@ -889,7 +1019,7 @@ public class AdminApplicationControllerTest extends ResetPostgres {
 
   // A test version of ProfileUtils that disable functionality that is hard
   // to otherwise test around.
-  static class ProfileUtilsNoOpTester extends ProfileUtils {
+  static final class ProfileUtilsNoOpTester extends ProfileUtils {
     private final ProfileTester profileTester;
 
     public ProfileUtilsNoOpTester(
@@ -911,7 +1041,7 @@ public class AdminApplicationControllerTest extends ResetPostgres {
 
     // A test version of CiviFormProfile that disable functionality that is hard
     // to otherwise test around.
-    public static class ProfileTester extends CiviFormProfile {
+    public static final class ProfileTester extends CiviFormProfile {
       Optional<AccountModel> adminAccount;
 
       public ProfileTester(

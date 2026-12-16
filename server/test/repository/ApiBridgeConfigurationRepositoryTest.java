@@ -13,7 +13,7 @@ import org.junit.Before;
 import org.junit.Test;
 import services.applicant.question.Scalar;
 
-public class ApiBridgeConfigurationRepositoryTest extends ResetPostgres {
+public final class ApiBridgeConfigurationRepositoryTest extends ResetPostgres {
 
   private ApiBridgeConfigurationRepository repo;
 

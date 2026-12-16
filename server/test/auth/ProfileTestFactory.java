@@ -3,7 +3,7 @@ package auth;
 import javax.inject.Inject;
 import models.AccountModel;
 
-public class ProfileTestFactory {
+public final class ProfileTestFactory {
   ProfileFactory profileFactory;
 
   @Inject

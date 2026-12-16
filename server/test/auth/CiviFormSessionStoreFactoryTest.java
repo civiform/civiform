@@ -24,7 +24,7 @@ import org.pac4j.play.store.JdkAesDataEncrypter;
 import org.pac4j.play.store.PlayCookieSessionStore;
 import play.mvc.Http.Request;
 
-public class CiviFormSessionStoreFactoryTest {
+public final class CiviFormSessionStoreFactoryTest {
 
   private static final String SECRET1 = "secret-one";
   private static final String SECRET2 = "secret-two";

@@ -16,7 +16,7 @@ import services.program.ProgramDefinition;
 import support.ProgramBuilder;
 
 @RunWith(JUnitParamsRunner.class)
-public class StoredFileAclsTest extends ResetPostgres {
+public final class StoredFileAclsTest extends ResetPostgres {
   private static final String ACLD_PROGRAM_NAME1 = "program-one";
   private static final long ACLD_APPLICANT_ID = 100;
 

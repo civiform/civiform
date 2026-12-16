@@ -1,0 +1,30 @@
+%NAME inputField - optional input with inputmode and placeholder
+%TEMPLATE_MODE HTML
+%CONTEXT
+field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field("", @com.google.common.collect.ImmutableList@of())
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: inputField('text', 'phone-number-input', 'phoneNumber', 'Phone number (optional)', false, ${field}, 'tel', '(xxx) xxx-xxxx', null)}"></div>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group">
+  <div class="display-flex flex-align-center">
+    <label id="phone-number-input-label" for="phone-number-input" class="usa-label margin-top-0"
+      >Phone number (optional)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+    >
+  </div>
+  <div class="display-flex flex-column">
+    <input
+      type="text"
+      inputmode="tel"
+      value=""
+      maxlength="10000"
+      id="phone-number-input"
+      name="phoneNumber"
+      placeholder="(xxx) xxx-xxxx"
+      class="usa-input"
+    />
+    <div id="phone-number-input-errors" class="usa-error-message display-none">
+    </div>
+  </div>
+</div>

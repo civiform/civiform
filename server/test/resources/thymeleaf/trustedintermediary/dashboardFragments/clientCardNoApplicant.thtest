@@ -1,0 +1,41 @@
+%NAME clientCard - account without an applicant keeps the notes column in place
+%TEMPLATE_MODE HTML
+%CONTEXT
+client = @views.trustedintermediary.TrustedIntermediaryClientListPageViewModel$Client@builder() \
+    .displayName("<Unnamed User>") \
+    .editUrl("/admin/tiDash/editClientForm/7") \
+    .hasApplicant(false) \
+    .notes("") \
+    .build()
+%MESSAGES
+link.edit=Edit
+button.viewApplications=View applications
+label.contactInfo=Contact Information
+content.oneAppSubmitted=1 application submitted
+content.numberOfAppSubmitted={0} applications submitted
+label.notes=Notes
+# ----------------------------------------------------------------------
+%INPUT
+<li th:replace="~{trustedintermediary/fragments/ClientCard :: clientCard(${client})}"></li>
+# ----------------------------------------------------------------------
+%OUTPUT
+<li class="usa-card grid-col-12">
+  <div class="usa-card__container">
+    <div class="usa-card__header display-flex flex-justify">
+      <div>
+        <div class="display-flex flex-align-center">
+          <h2 class="usa-card__heading">&lt;Unnamed User&gt;</h2>
+          <a id="edit-client" href="/admin/tiDash/editClientForm/7" class="usa-link margin-left-1">Edit</a>
+        </div>
+      </div>
+    </div>
+    <div class="usa-card__body display-flex">
+      <div class="flex-2"></div>
+      <div class="flex-2 margin-left-5"></div>
+      <div class="flex-3 margin-left-5">
+        <label for="card_notes">Notes</label>
+        <p class="margin-0 font-sans-3xs" id="card_notes"></p>
+      </div>
+    </div>
+  </div>
+</li>

@@ -1,10 +1,6 @@
 package controllers.admin;
 
 import static com.google.common.base.Preconditions.checkNotNull;
-import static views.admin.programs.ProgramApplicationView.CURRENT_STATUS;
-import static views.admin.programs.ProgramApplicationView.NEW_STATUS;
-import static views.admin.programs.ProgramApplicationView.NOTE;
-import static views.admin.programs.ProgramApplicationView.SEND_EMAIL;
 
 import annotations.BindingAnnotations.Now;
 import auth.Authorizers;
@@ -25,15 +21,20 @@ import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.concurrent.CompletionException;
 import javax.inject.Inject;
+import mapping.admin.programs.ProgramApplicationListPageMapper;
+import mapping.admin.programs.ProgramApplicationListPageMapper.RenderFilterParams;
+import mapping.admin.programs.ProgramApplicationPageMapper;
 import models.ApplicationModel;
 import models.LifecycleStage;
 import org.pac4j.play.java.Secure;
 import play.data.Form;
 import play.data.FormFactory;
+import play.i18n.Lang;
 import play.i18n.Messages;
 import play.i18n.MessagesApi;
 import play.mvc.Http;
 import play.mvc.Result;
+import repository.ProgramRepository;
 import repository.SubmittedApplicationFilter;
 import repository.TimeFilter;
 import repository.VersionRepository;
@@ -62,20 +63,26 @@ import services.statuses.StatusDefinitions;
 import services.statuses.StatusNotFoundException;
 import services.statuses.StatusService;
 import views.ApplicantUtils;
-import views.admin.programs.ProgramApplicationTableView;
-import views.admin.programs.ProgramApplicationTableView.RenderFilterParams;
-import views.admin.programs.ProgramApplicationView;
+import views.admin.programs.ProgramApplicationListPageView;
+import views.admin.programs.ProgramApplicationListPageViewModel;
+import views.admin.programs.ProgramApplicationPageView;
+import views.admin.programs.ProgramApplicationPageViewModel;
 
 /** Controller for admins viewing applications to programs. */
 public final class AdminApplicationController extends CiviFormController {
   private static final int PAGE_SIZE_BULK_STATUS = 100;
 
   private static final String REDIRECT_URI_KEY = "redirectUri";
+  private static final String SEND_EMAIL = "sendEmail";
+  private static final String CURRENT_STATUS = "currentStatus";
+  private static final String NEW_STATUS = "newStatus";
+  private static final String NOTE = "note";
 
   private final ApplicantService applicantService;
   private final PdfExporterService pdfExporterService;
   private final ProgramAdminApplicationService programAdminApplicationService;
-  private final ProgramApplicationView applicationView;
+  private final ProgramApplicationPageView applicationPageView;
+  private final ProgramRepository programRepository;
   private final ProgramService programService;
   private final CsvExporterService exporterService;
   private final FormFactory formFactory;
@@ -84,7 +91,7 @@ public final class AdminApplicationController extends CiviFormController {
   private final MessagesApi messagesApi;
   private final DateConverter dateConverter;
   private final StatusService statusService;
-  private final ProgramApplicationTableView tableView;
+  private final ProgramApplicationListPageView applicationListPageView;
   private final SettingsManifest settingsManifest;
 
   public enum RelativeTimeOfDay {
@@ -97,13 +104,14 @@ public final class AdminApplicationController extends CiviFormController {
 
   @Inject
   public AdminApplicationController(
+      ProgramRepository programRepository,
       ProgramService programService,
       ApplicantService applicantService,
       CsvExporterService csvExporterService,
       FormFactory formFactory,
       JsonExporterService jsonExporterService,
       PdfExporterService pdfExporterService,
-      ProgramApplicationView applicationView,
+      ProgramApplicationPageView applicationPageView,
       ProgramAdminApplicationService programAdminApplicationService,
       ProfileUtils profileUtils,
       MessagesApi messagesApi,
@@ -111,12 +119,13 @@ public final class AdminApplicationController extends CiviFormController {
       @Now Provider<LocalDateTime> nowProvider,
       VersionRepository versionRepository,
       StatusService statusService,
-      ProgramApplicationTableView tableView,
+      ProgramApplicationListPageView applicationListPageView,
       SettingsManifest settingsManifest) {
     super(profileUtils, versionRepository);
+    this.programRepository = checkNotNull(programRepository);
     this.programService = checkNotNull(programService);
     this.applicantService = checkNotNull(applicantService);
-    this.applicationView = checkNotNull(applicationView);
+    this.applicationPageView = checkNotNull(applicationPageView);
     this.programAdminApplicationService = checkNotNull(programAdminApplicationService);
     this.nowProvider = checkNotNull(nowProvider);
     this.exporterService = checkNotNull(csvExporterService);
@@ -126,7 +135,7 @@ public final class AdminApplicationController extends CiviFormController {
     this.messagesApi = checkNotNull(messagesApi);
     this.dateConverter = checkNotNull(dateConverter);
     this.statusService = checkNotNull(statusService);
-    this.tableView = checkNotNull(tableView);
+    this.applicationListPageView = checkNotNull(applicationListPageView);
     this.settingsManifest = checkNotNull(settingsManifest);
   }
 
@@ -347,33 +356,41 @@ public final class AdminApplicationController extends CiviFormController {
                 application.getApplicant().getApplicantDisplayName(), messages),
             application.id);
 
+    // The enumerator improvements flag only changes block completion and validation checks. The
+    // admin application view only reads the blocks and their answers, so the value doesn't matter.
     ReadOnlyApplicantProgramService roApplicantService =
         applicantService
-            .getReadOnlyApplicantProgramService(application)
+            .getReadOnlyApplicantProgramService(
+                application, /* enumeratorImprovementsEnabled= */ false)
             .toCompletableFuture()
             .join();
     ImmutableList<Block> blocks = roApplicantService.getAllActiveBlocks();
     ImmutableList<AnswerData> answers = roApplicantService.getSummaryDataOnlyActiveForAdmin();
     Optional<String> noteMaybe = programAdminApplicationService.getNote(application);
 
-    return ok(
-        applicationView.render(
-            programId,
-            programName,
-            application,
-            applicantNameWithApplicationId,
-            blocks,
-            answers,
-            statusService.lookupActiveStatusDefinitions(programName),
-            noteMaybe,
-            program.hasEligibilityEnabled(),
-            profileUtils.currentUserProfile(request),
-            request,
-            search,
-            fromDate,
-            toDate,
-            page,
-            selectedApplicationStatus));
+    CiviFormProfile profile = profileUtils.currentUserProfile(request);
+    boolean showDownloadButton =
+        !(settingsManifest.getRemoveDownloadForProgramAdminsEnabled(request)
+            && profile.isOnlyProgramAdmin());
+
+    ProgramApplicationPageViewModel model =
+        new ProgramApplicationPageMapper()
+            .map(
+                programId,
+                programName,
+                application,
+                applicantNameWithApplicationId,
+                blocks,
+                answers,
+                statusService.lookupActiveStatusDefinitions(programName),
+                noteMaybe,
+                program.hasEligibilityEnabled(),
+                showDownloadButton,
+                new ProgramApplicationPageMapper.ListFilters(
+                    search, fromDate, toDate, page, selectedApplicationStatus),
+                request.flash().get(FlashKey.SUCCESS),
+                dateConverter);
+    return ok(applicationPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
   /**
@@ -532,6 +549,23 @@ public final class AdminApplicationController extends CiviFormController {
       return unauthorized();
     }
 
+    // Applications link to the program version they were submitted under, so this page can be
+    // reached with an older version's id. Show the active version so downloads follow its settings.
+    Optional<Long> activeProgramId = programRepository.getMostRecentActiveProgramId(program.id());
+    if (activeProgramId.isPresent() && activeProgramId.get() != program.id()) {
+      return redirect(
+          routes.AdminApplicationController.index(
+              activeProgramId.get(),
+              search,
+              page,
+              fromDate,
+              untilDate,
+              applicationStatus,
+              selectedApplicationUri,
+              showDownloadModal,
+              message));
+    }
+
     StatusDefinitions activeStatusDefinitions =
         statusService.lookupActiveStatusDefinitions(program.adminName());
 
@@ -544,23 +578,35 @@ public final class AdminApplicationController extends CiviFormController {
     PaginationResult<ApplicationModel> applications =
         programService.getSubmittedProgramApplicationsAllVersions(
             programId, paginationSpec, filters);
-    return ok(
-        tableView.render(
-            request,
-            profile,
-            program,
-            activeStatusDefinitions,
-            getAllApplicationStatusesForProgram(program.id()),
-            paginationSpec,
-            applications,
-            RenderFilterParams.builder()
-                .setSearch(search)
-                .setFromDate(fromDate)
-                .setUntilDate(untilDate)
-                .setSelectedApplicationStatus(applicationStatus)
-                .build(),
-            showDownloadModal,
-            message));
+    RenderFilterParams filterParams =
+        RenderFilterParams.builder()
+            .setSearch(search)
+            .setFromDate(fromDate)
+            .setUntilDate(untilDate)
+            .setSelectedApplicationStatus(applicationStatus)
+            .build();
+
+    boolean showDownloadButton =
+        !(settingsManifest.getRemoveDownloadForProgramAdminsEnabled(request)
+            && profile.isOnlyProgramAdmin());
+    Messages enUsMessages = messagesApi.preferred(ImmutableList.of(Lang.forCode("en-US")));
+
+    ProgramApplicationListPageViewModel model =
+        new ProgramApplicationListPageMapper()
+            .map(
+                program,
+                activeStatusDefinitions,
+                getAllApplicationStatusesForProgram(program.id()),
+                paginationSpec,
+                applications,
+                filterParams,
+                showDownloadButton,
+                showDownloadModal.orElse(false),
+                message,
+                applicantService,
+                dateConverter,
+                enUsMessages);
+    return ok(applicationListPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
   /**

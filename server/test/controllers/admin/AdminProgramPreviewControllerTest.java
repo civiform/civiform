@@ -15,7 +15,7 @@ import play.mvc.Http.Request;
 import play.mvc.Result;
 import services.program.ProgramNotFoundException;
 
-public class AdminProgramPreviewControllerTest extends WithMockedProfiles {
+public final class AdminProgramPreviewControllerTest extends WithMockedProfiles {
 
   private AdminProgramPreviewController controller;
 

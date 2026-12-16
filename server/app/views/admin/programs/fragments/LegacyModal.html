@@ -1,0 +1,36 @@
+<!--/*
+  Shell of the modals on the admin application view, shown by modal.ts: the
+  title, the caller's content, and the close button last so screen readers
+  do not land on it first. Same markup as the admin layout's other modals.
+
+  Parameters:
+    id      - the modal's element id; the title is "<id>-title" and the
+              trigger button, rendered by the caller, is "<id>-button"
+    title   - the title text
+    content - a fragment expression rendering the modal body
+*/-->
+<div
+  th:fragment="modal(id, title, content)"
+  th:id="${id}"
+  tabindex="0"
+  role="dialog"
+  aria-modal="true"
+  th:attr="aria-labelledby=|${id}-title|"
+  class="cf-modal cf-modal--centered display-none maxw-tablet-lg maxh-viewport overflow-y-auto bg-white radius-md shadow-3 padding-y-6 padding-x-4 tablet:padding-x-10"
+>
+  <h2
+    th:id="|${id}-title|"
+    class="font-sans-xl text-bold margin-top-0 margin-bottom-3 padding-right-4"
+    th:text="${title}"
+  ></h2>
+  <th:block th:replace="${content}"></th:block>
+  <button
+    type="button"
+    th:aria-label="#{adminApplication.close}"
+    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto text-base-dark"
+  >
+    <svg
+      th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-4')}"
+    ></svg>
+  </button>
+</div>

@@ -1,0 +1,30 @@
+%NAME emailBodyField - textarea carrying a validation error keeps its value
+%TEMPLATE_MODE HTML
+%MESSAGES
+adminProgramStatuses.emailBody=Email the applicant about the status change
+%CONTEXT
+errors = @com.google.common.collect.ImmutableList@of("Error: Too long")
+# ----------------------------------------------------------------------
+%INPUT
+<div th:replace="~{admin/programs/fragments/ProgramStatusesFragments :: emailBodyField('ijklmnop', 'An email', ${errors})}"></div>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group usa-form-group--error">
+  <label for="ijklmnop" class="usa-label usa-label--error"
+    >Email the applicant about the status change<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+  >
+  <div class="display-flex flex-column">
+    <textarea
+      rows="5"
+      aria-describedby="ijklmnop-errors"
+      aria-invalid="true"
+      maxlength="10000"
+      id="ijklmnop"
+      name="emailBody"
+      class="usa-textarea maxw-full usa-input--error"
+    >An email</textarea>
+    <div id="ijklmnop-errors" class="usa-error-message">
+      <div>Error: Too long</div>
+    </div>
+  </div>
+</div>

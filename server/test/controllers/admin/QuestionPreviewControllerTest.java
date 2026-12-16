@@ -24,7 +24,7 @@ import services.cloud.PublicFileNameFormatter;
 import services.question.QuestionService;
 import services.question.types.QuestionDefinition;
 
-public class QuestionPreviewControllerTest extends WithMockedProfiles {
+public final class QuestionPreviewControllerTest extends WithMockedProfiles {
   private QuestionPreviewController controller;
   private QuestionService questionService;
   private VersionRepository versionRepository;
@@ -146,9 +146,28 @@ public class QuestionPreviewControllerTest extends WithMockedProfiles {
   }
 
   @Test
+  public void sampleQuestion_fileUploadWithImprovementsEnabled_showsTheAcceptedFileTypes()
+      throws Exception {
+    QuestionModel fileUpload = testQuestionBank().fileUploadApplicantFile();
+    Request request =
+        fakeRequestBuilder()
+            .addCiviFormSetting("FILE_UPLOAD_QUESTION_IMPROVEMENTS_ENABLED", "true")
+            .call(
+                routes.QuestionPreviewController.sampleQuestion(
+                    "File Upload", Optional.of(fileUpload.id)))
+            .build();
+
+    Result result = controller.sampleQuestion(request, "File Upload", Optional.of(fileUpload.id));
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result))
+        .contains("This question accepts JPEG, PNG, GIF, WebP, TIFF, BMP, and PDF file types.");
+  }
+
+  @Test
   public void hxAddEnumeratorEntity_withFlagOff_isNotFound() throws Exception {
     QuestionModel enumerator =
-        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdMembers();
 
     Result result =
         controller.hxAddEnumeratorEntity(
@@ -174,7 +193,7 @@ public class QuestionPreviewControllerTest extends WithMockedProfiles {
   public void hxAddEnumeratorEntity_withUnexpectedEnumeratorQuestionId_doesNotEchoIt()
       throws Exception {
     QuestionModel enumerator =
-        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdMembers();
 
     Result result =
         controller.hxAddEnumeratorEntity(
@@ -192,7 +211,7 @@ public class QuestionPreviewControllerTest extends WithMockedProfiles {
   public void hxAddEnumeratorEntity_applicantProfile_rejected() {
     createApplicantWithMockedProfile();
     QuestionModel enumerator =
-        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdMembers();
 
     Http.RequestBuilder request =
         fakeRequestBuilder()

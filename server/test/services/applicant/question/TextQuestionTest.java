@@ -22,7 +22,7 @@ import services.question.types.QuestionDefinitionConfig;
 import services.question.types.TextQuestionDefinition;
 
 @RunWith(JUnitParamsRunner.class)
-public class TextQuestionTest extends ResetPostgres {
+public final class TextQuestionTest extends ResetPostgres {
   private static final TextQuestionDefinition textQuestionDefinition =
       new TextQuestionDefinition(
           QuestionDefinitionConfig.builder()

@@ -12,7 +12,7 @@ import play.mvc.Http.Request;
 import views.html.helper.CSPNonce;
 import views.html.helper.CSRF;
 
-public class FakeRequestBuilderTest {
+public final class FakeRequestBuilderTest {
   @Test
   public void addXForwardedFor_collectsMultipleHeaders() {
     Request fakeRequest =

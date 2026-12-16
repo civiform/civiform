@@ -4,10 +4,15 @@ import {
   showError,
   canUploadMoreFiles,
   maybeHideFileLimitError,
+  hasUploadInProgress,
+  markUploadFinished,
+  markUploadStarted,
   maybeShowFileLimitError,
+  resetUswdsFileInput,
+  syncServerErrorState,
 } from '@/file_upload_util'
-import {default as uswdsFileInput} from '@uswds/uswds/js/usa-file-input'
 import {HtmxAfterRequestEvent} from '@/types/htmx'
+import htmx from 'htmx.org'
 
 // Shows the question's "Uploading…" badge on the question container during upload
 const CF_FILE_UPLOADING_CLASS = 'cf-file-uploading'
@@ -18,6 +23,10 @@ const FILE_UPLOAD_HTMX_FAILURE = '[data-fileupload-error="request-failed"]'
 const FILE_LIMIT_REACHED_ERROR_SELECTOR =
   '[data-fileupload-error="file-limit-reached"]'
 const FILE_INPUT_SELECTOR = 'input[type=file]'
+// How long an upload can go without sending a byte or getting a response before we give up on it.
+// htmx has no request timeout by default and a plain timeout would also cut off a slow but working
+// upload of a large file, so this is a limit on silence, not on the total time.
+export const UPLOAD_STALL_TIMEOUT_MS = 60_000
 
 // Track the number of file uploads in progress to prevent navigating away
 let fileUploadsInProgress = 0
@@ -32,6 +41,23 @@ export const init = () => {
       e.preventDefault()
       // Deprecated in favor of preventDefault() but included for legacy browser support
       e.returnValue = true
+    }
+  })
+
+  // htmx adds every field of the enclosing form to a non-GET request, so with more than one
+  // file upload question on a screen each request would carry every question's file and the
+  // server would handle the first one. Send only the file chosen in the question that triggered
+  // the request.
+  document.body.addEventListener('htmx:configRequest', (event) => {
+    const fileInput = event.detail.elt
+    if (!isCfFileUploadInput(fileInput)) {
+      return
+    }
+
+    const formData = event.detail.formData
+    formData.delete(fileInput.name)
+    for (const file of Array.from(fileInput.files ?? [])) {
+      formData.append(fileInput.name, file)
     }
   })
 
@@ -53,6 +79,7 @@ export const init = () => {
         fileUploadContainer?.querySelector<HTMLElement>(
           FILE_LIMIT_REACHED_ERROR_SELECTOR,
         ) as HTMLElement,
+        replacementInputProcessor(fileUploadContainer as HTMLElement),
       )
       event.preventDefault()
       return
@@ -68,6 +95,10 @@ export const init = () => {
       fileUploadContainer.classList.add(CF_FILE_UPLOADING_CLASS)
     }
 
+    watchForStalledUpload(event.detail.xhr)
+    if (fileUploadContainer) {
+      markUploadStarted(fileUploadContainer as HTMLElement)
+    }
     fileUploadsInProgress++
     document.body.classList.add(CF_FILE_UPLOAD_IN_PROGRESS_CLASS)
     toggleDisabledState()
@@ -82,6 +113,9 @@ export const init = () => {
       CF_FILE_UPLOAD_CONTAINER_SELECTOR,
     )
 
+    if (fileUploadContainer) {
+      markUploadFinished(fileUploadContainer as HTMLElement)
+    }
     fileUploadsInProgress--
     if (fileUploadsInProgress <= 0) {
       fileUploadsInProgress = 0
@@ -131,6 +165,7 @@ export const init = () => {
         fileInput,
         fileLimitReachedErrorContainer,
       )
+      syncServerErrorState(fileUploadContainer, fileInput)
     }
   })
 
@@ -191,6 +226,23 @@ const validateFileUploadQuestion = (fileInput: HTMLInputElement): boolean => {
   return isValid
 }
 
+/**
+ * Starts watching an upload, and aborts it later if nothing moves for UPLOAD_STALL_TIMEOUT_MS.
+ * Nothing is aborted when this is called. The abort ends the htmx request with a failure, so the
+ * "couldn't upload your file" error shows and the screen's buttons come back, the same as for any
+ * other failed upload.
+ */
+const watchForStalledUpload = (xhr: XMLHttpRequest) => {
+  let timer: ReturnType<typeof setTimeout>
+  const restartTimer = () => {
+    clearTimeout(timer)
+    timer = setTimeout(() => xhr.abort(), UPLOAD_STALL_TIMEOUT_MS)
+  }
+  restartTimer()
+  xhr.upload.addEventListener('progress', restartTimer)
+  xhr.addEventListener('loadend', () => clearTimeout(timer))
+}
+
 const isCfFileUploadInput = (
   elt: EventTarget | null,
 ): elt is HTMLInputElement =>
@@ -215,12 +267,18 @@ const resetFileInput = (event: HtmxAfterRequestEvent) => {
   ) as HTMLElement
   if (!fileUploadContainer) return
 
-  const fileInput = fileUploadContainer.querySelector<HTMLInputElement>(
-    FILE_INPUT_SELECTOR,
-  ) as HTMLInputElement
-  if (fileInput) {
-    fileInput.value = ''
-  }
-  uswdsFileInput.off(fileUploadContainer)
-  uswdsFileInput.on(fileUploadContainer)
+  resetUswdsFileInput(
+    fileUploadContainer,
+    replacementInputProcessor(fileUploadContainer),
+  )
 }
+
+/**
+ * What to do with an input that replaces the file input, or nothing while an upload from this
+ * question may still be running. Uploads in other questions don't matter, because they don't use
+ * this input. See resetUswdsFileInput.
+ */
+const replacementInputProcessor = (fileUploadContainer: HTMLElement) =>
+  hasUploadInProgress(fileUploadContainer)
+    ? undefined
+    : (input: HTMLInputElement) => htmx.process(input)

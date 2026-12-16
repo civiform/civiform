@@ -18,7 +18,7 @@ import repository.AccountRepository;
 import services.LocalizedStrings;
 import services.settings.SettingsManifest;
 
-public class LanguageUtilsTest extends WithMockedProfiles {
+public final class LanguageUtilsTest extends WithMockedProfiles {
   @Test
   public void testMultipleLanguages() {
     ApplicantModel applicant = createApplicantWithMockedProfile();

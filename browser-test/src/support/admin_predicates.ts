@@ -202,15 +202,17 @@ export class AdminPredicates {
   }
 
   async expectRootLogicalOperatorValues(logicalOperatorValue: 'AND' | 'OR') {
-    const conditionLogicSeparatorsText = this.page.locator(
-      '.cf-predicate-condition-separator span',
+    const conditionLogicSeparators = this.page.locator(
+      '.cf-predicate-condition-separator',
     )
 
-    expect(conditionLogicSeparatorsText.count()).not.toEqual(0)
+    await expect(conditionLogicSeparators).not.toHaveCount(0)
 
-    for (const separatorText of await conditionLogicSeparatorsText.all()) {
-      await expect(separatorText).toHaveText(logicalOperatorValue.toLowerCase())
-      await expect(separatorText).toBeVisible()
+    for (const separator of await conditionLogicSeparators.all()) {
+      await expect(separator).toHaveText(logicalOperatorValue, {
+        ignoreCase: true,
+      })
+      await expect(separator).toBeVisible()
     }
   }
 
@@ -270,15 +272,17 @@ export class AdminPredicates {
     conditionId: number,
     logicalOperatorValue: 'AND' | 'OR',
   ) {
-    const subconditionLogicSeparatorsText = this.page.locator(
-      `#condition-${conditionId} .cf-predicate-subcondition-separator span`,
+    const subconditionLogicSeparators = this.page.locator(
+      `#condition-${conditionId} .cf-predicate-subcondition-separator`,
     )
 
-    expect(subconditionLogicSeparatorsText.count()).not.toEqual(0)
+    await expect(subconditionLogicSeparators).not.toHaveCount(0)
 
-    for (const separatorText of await subconditionLogicSeparatorsText.all()) {
-      await expect(separatorText).toHaveText(logicalOperatorValue.toLowerCase())
-      await expect(separatorText).toBeVisible()
+    for (const separator of await subconditionLogicSeparators.all()) {
+      await expect(separator).toHaveText(logicalOperatorValue, {
+        ignoreCase: true,
+      })
+      await expect(separator).toBeVisible()
     }
 
     await this.expectConditionLogicalOperatorLabel(
@@ -330,8 +334,9 @@ export class AdminPredicates {
   }
 
   async expectPredicateErrorToast(type: string) {
-    const toastMessages = await this.page.innerText('#toast-container')
-    expect(toastMessages).toContain(`One or more ${type} is missing`)
+    await expect(this.page.locator('#toast-container')).toContainText(
+      `One or more ${type} is missing`,
+    )
   }
 
   // Gets the displayed question text for a given question name if it's present in the subcondition dropdown options.
@@ -349,6 +354,25 @@ export class AdminPredicates {
     expect(questionText).not.toBeNull()
 
     return questionText
+  }
+
+  /**
+   * Expects the subcondition's question dropdown to offer exactly the questions with the given
+   * admin names, in any order.
+   */
+  async expectAvailableQuestions(
+    conditionId: number,
+    subconditionId: number,
+    questionNames: string[],
+  ) {
+    const questionOptions = this.page.locator(
+      `#condition-${conditionId}-subcondition-${subconditionId}-question option[data-question-name]`,
+    )
+    const availableQuestionNames = await questionOptions.evaluateAll(
+      (options) =>
+        options.map((option) => option.getAttribute('data-question-name')),
+    )
+    expect(availableQuestionNames.sort()).toEqual([...questionNames].sort())
   }
 
   /**

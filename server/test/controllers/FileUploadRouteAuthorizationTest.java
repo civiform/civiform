@@ -36,7 +36,7 @@ import services.cloud.StorageServiceName;
  * applied by the server and skipped by {@code Helpers.route}. Each request must be turned away
  * without the upload sink ever being created.
  */
-public class FileUploadRouteAuthorizationTest {
+public final class FileUploadRouteAuthorizationTest {
 
   // A small PNG header, long enough to pass the parser's file type sniffing.
   private static final byte[] PNG_BYTES = pngBytes();

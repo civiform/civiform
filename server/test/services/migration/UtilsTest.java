@@ -23,7 +23,7 @@ import services.question.types.QuestionDefinitionBuilder;
 import services.question.types.QuestionType;
 import support.ProgramBuilder;
 
-public class UtilsTest {
+public final class UtilsTest {
   private static final Long PROGRAM_ID_1 = 1000L;
   private QuestionDefinition OLD_QUESTION_1;
   private QuestionDefinition OLD_QUESTION_2;

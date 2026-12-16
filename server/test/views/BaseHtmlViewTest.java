@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import j2html.tags.specialized.ButtonTag;
 import org.junit.Test;
 
-public class BaseHtmlViewTest {
+public final class BaseHtmlViewTest {
 
   @Test
   public void submitButton_rendersAFormSubmitButton() {

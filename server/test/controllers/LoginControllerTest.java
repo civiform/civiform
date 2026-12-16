@@ -23,7 +23,7 @@ import org.pac4j.core.exception.http.RedirectionAction;
 import play.mvc.Http;
 import play.mvc.Result;
 
-public class LoginControllerTest {
+public final class LoginControllerTest {
 
   private IndirectClient mockApplicantClient;
   private IndirectClient mockAdminClient;

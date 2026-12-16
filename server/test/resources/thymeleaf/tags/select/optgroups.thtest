@@ -1,0 +1,39 @@
+%NAME cf:select - preserves nested optgroup elements
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'vehicle'
+name = 'vehicle'
+label = 'Vehicle Type'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <option value="">Select vehicle</option>
+  <optgroup label="Cars">
+    <option value="sedan">Sedan</option>
+    <option value="suv">SUV</option>
+  </optgroup>
+  <optgroup label="Trucks">
+    <option value="pickup">Pickup</option>
+    <option value="van">Van</option>
+  </optgroup>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="vehicle">Vehicle Type</label
+  ><span id="error-message-vehicle" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select" id="vehicle" name="vehicle">
+    <option value="">Select vehicle</option>
+    <optgroup label="Cars">
+      <option value="sedan">Sedan</option>
+      <option value="suv">SUV</option>
+    </optgroup>
+    <optgroup label="Trucks">
+      <option value="pickup">Pickup</option>
+      <option value="van">Van</option>
+    </optgroup>
+  </select
+></div>

@@ -26,9 +26,7 @@ export class AdminQuestionImage {
   }
 
   getExistingAlert() {
-    return this.page
-      .getByRole('alert')
-      .filter({hasText: 'A file is currently uploaded for this question'})
+    return this.page.getByTestId('existing-image-alert')
   }
 
   getUpdateButton() {
@@ -36,15 +34,16 @@ export class AdminQuestionImage {
   }
 
   getImageUploadError() {
-    return this.page.getByRole('alert', {name: 'Image upload error'})
+    return this.page.getByTestId('question-image-upload-error')
   }
 
   async expectNoUploadError() {
-    await expect(this.getImageUploadError()).toBeHidden()
+    await expect(this.getImageUploadError()).toBeEmpty()
   }
 
   async expectUploadError(errorMessage: string) {
     await expect(this.getImageUploadError()).toBeVisible()
+    await expect(this.getImageUploadError()).toHaveAttribute('role', 'alert')
     await expect(this.getImageUploadError()).toContainText(errorMessage)
   }
 
@@ -54,7 +53,10 @@ export class AdminQuestionImage {
 
   async expectChangeFileVisible() {
     await expect(this.getChangeFileText()).toBeVisible()
-    await expect(this.page.getByLabel('Change file')).toBeAttached()
+    // The label stays first in the name after USWDS switches its aria-label to "Change file".
+    await expect(this.getImageUploadInput()).toHaveAccessibleName(
+      /^Image upload.*Change file$/,
+    )
   }
 
   async setImageDescription(description: string) {
@@ -79,7 +81,21 @@ export class AdminQuestionImage {
     await this.expectDeleteButtonVisible()
   }
 
-  async uploadImageFileWithMbSize(mbSize: number) {
+  async uploadImageBuffer(file: {
+    name: string
+    mimeType: string
+    buffer: Buffer
+  }) {
+    const uploadResponse = this.page.waitForResponse(
+      (response) =>
+        response.request().method() === 'POST' &&
+        response.url().includes('/image/upload'),
+    )
+    await this.getImageUploadInput().setInputFiles(file)
+    return await uploadResponse
+  }
+
+  async selectImageFileWithMbSize(mbSize: number) {
     const filePath = `image-size-${mbSize}-mb.png`
     const baseImage = readFileSync('src/assets/program-summary-image-wide.png')
     const targetSize = Math.floor(mbSize * 1024 * 1024)

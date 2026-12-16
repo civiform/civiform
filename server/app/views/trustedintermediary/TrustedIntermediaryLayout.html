@@ -1,0 +1,173 @@
+<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
+<!--/*@thymesVar id="layoutParams" type="views.shared.LayoutParams"*/-->
+<!--/*@thymesVar id="tiLayout" type="views.trustedintermediary.TrustedIntermediaryLayoutParams"*/-->
+<!--/*
+  Transitional layout for trusted intermediary pages. It has its own header and
+  footer and loads the applicant JS bundle, and is otherwise modeled on
+  admin/TransitionalLayout.html.
+*/-->
+<!doctype html>
+<html th:lang="${tiLayout.language()}" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <!--/* The legacy applicant layout joined the title and suffix with an em dash. */-->
+    <title
+      th:text="${#strings.isEmpty(templateGlobals.pageTitle()) ? 'CiviForm' : templateGlobals.pageTitle() + ' — CiviForm'}"
+    >
+    </title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="civiform-build-tag"
+      th:content="${layoutParams.civiformImageTag()}"
+    />
+    <meta
+      th:if="${layoutParams.addNoIndexMetaTag()}"
+      name="robots"
+      content="noindex"
+    />
+    <meta
+      name="htmx-config"
+      th:content='|{"inlineStyleNonce":"${templateGlobals.cspNonce()}"}|'
+    />
+
+    <!--/* Applicant-side pages show the deployment's own favicon (FAVICON_URL),
+           in the three link flavors the legacy layout emitted, rather than
+           the built-in one the admin layouts use. */-->
+    <th:block th:unless="${#strings.isEmpty(tiLayout.faviconUrl())}">
+      <link rel="icon" th:href="${tiLayout.faviconUrl()}" />
+      <link rel="apple-touch-icon" th:href="${tiLayout.faviconUrl()}" />
+      <link
+        rel="apple-touch-icon-precomposed.png"
+        th:href="${tiLayout.faviconUrl()}"
+      />
+    </th:block>
+
+    <!--/* Stylesheets to be added */-->
+    <link
+      th:each="stylesheet: ${layoutParams.stylesheets()}"
+      th:nonce="${templateGlobals.cspNonce()}"
+      th:href="${stylesheet}"
+      type="text/css"
+      rel="stylesheet"
+    />
+
+    <!--/* Add feature flag json blob */-->
+    <th:block th:insert="~{shared/FeatureFlags}" />
+
+    <!--/* Scripts to be added before body content. Keep these to a minimum  */-->
+    <script
+      th:each="script: ${layoutParams.headScripts()}"
+      th:nonce="${templateGlobals.cspNonce()}"
+      th:src="${script.src()}"
+      th:type="${script.type()}"
+      th:async="${script.async()}"
+      th:defer="${script.defer()}"
+      th:integrity="${script.integrity()}"
+      th:id="${script.id()}"
+      th:crossorigin="${#strings.equals(script.type(), 'text/javascript') ? 'anonymous' : null}"
+    ></script>
+  </head>
+
+  <!--/* Body sets HTMX header so the CSRF token is always there */-->
+  <body
+    class="display-flex flex-column minh-viewport bg-gray-3"
+    th:hx-headers='|{"CSRF-TOKEN":"${templateGlobals.csrfToken()}"}|'
+  >
+    <!--/* Not-production banner, the first child of the body when enabled */-->
+    <th:block
+      th:replace="~{trustedintermediary/shared/TrustedIntermediaryCommonHeader :: notProductionBanner}"
+    ></th:block>
+
+    <header>
+      <!--/* Toast shown on all pages in dev and staging environments to warn
+             against entering real user data, consumed by toast.ts. */-->
+      <div
+        th:if="${tiLayout.isDevOrStaging()}"
+        id="warning-message"
+        class="display-none cf-toast-data"
+        canDismiss="true"
+        canIgnore="true"
+        toastDuration="0"
+        condOnStorageKey
+        toastType="WARNING"
+        th:text="'Do not enter actual or personal data in this demo site'"
+      ></div>
+
+      <!--/* Optional page specific toasts. The legacy layout rendered every
+             toast at the top of the header. */-->
+      <th:block
+        th:insert="~{${layoutParams.pageTemplate()} :: toasts} ?: ~{}"
+      ></th:block>
+
+      <!--/* Header navigation */-->
+      <th:block
+        th:replace="~{trustedintermediary/shared/TrustedIntermediaryCommonHeader :: navBar}"
+      ></th:block>
+    </header>
+
+    <!--/* Main */-->
+    <main class="bg-white">
+      <th:block
+        th:insert="~{${layoutParams.pageTemplate()} :: content}"
+      ></th:block>
+    </main>
+
+    <!--/* Legacy modals (modal.ts) */-->
+    <div
+      id="modal-container"
+      class="display-none position-fixed top-0 left-0 width-full height-viewport z-500"
+    >
+      <div
+        id="modal-glass-pane"
+        class="position-fixed top-0 left-0 width-full height-viewport bg-base opacity-70"
+      ></div>
+      <th:block
+        th:replace="~{trustedintermediary/shared/TrustedIntermediaryLayoutModals :: devToolsModal}"
+      ></th:block>
+      <th:block
+        th:insert="~{${layoutParams.pageTemplate()} :: modals} ?: ~{}"
+      ></th:block>
+    </div>
+
+    <th:block
+      th:replace="~{shared/SessionTimeoutModals :: sessionTimeoutModals(${tiLayout.showSessionTimeoutModals()}, ${tiLayout.extendSessionUrl()})}"
+    ></th:block>
+
+    <!--/* Google Tag Manager */-->
+    <th:block
+      th:insert="~{components/GoogleTagManagerFragment :: tagManager(${layoutParams.measurementId()}, ${templateGlobals.cspNonce()})}"
+    ></th:block>
+
+    <!--/* Support contact, then the scripts to be added at the end, inside the
+           footer as the legacy layout did */-->
+    <footer class="padding-y-5 text-center">
+      <span
+        class="text-base-darker"
+        th:text="#{footer.supportLinkDescription}"
+      ></span>
+      <a
+        th:href="|mailto:${tiLayout.supportEmail()}|"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="usa-link"
+        th:text="${tiLayout.supportEmail()}"
+      ></a>
+
+      <script
+        th:each="script: ${layoutParams.bodyScripts()}"
+        th:nonce="${templateGlobals.cspNonce()}"
+        th:src="${script.src()}"
+        th:type="${script.type()}"
+        th:async="${script.async()}"
+        th:defer="${script.defer()}"
+        th:integrity="${script.integrity()}"
+        th:id="${script.id()}"
+      ></script>
+    </footer>
+
+    <!--/* Optional page specific scripts. These should be load last. */-->
+    <th:block
+      th:insert="~{${layoutParams.pageTemplate()} :: scripts} ?: ~{}"
+    ></th:block>
+  </body>
+</html>

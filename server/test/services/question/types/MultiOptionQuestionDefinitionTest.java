@@ -22,7 +22,7 @@ import services.question.types.MultiOptionQuestionDefinition.MultiOptionQuestion
 import services.question.types.MultiOptionQuestionDefinition.MultiOptionValidationPredicates;
 
 @RunWith(JUnitParamsRunner.class)
-public class MultiOptionQuestionDefinitionTest {
+public final class MultiOptionQuestionDefinitionTest {
 
   @Test
   public void buildMultiSelectQuestion() throws UnsupportedQuestionTypeException {

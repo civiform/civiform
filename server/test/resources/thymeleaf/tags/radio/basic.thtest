@@ -1,0 +1,31 @@
+%NAME cf:radio - basic radio via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'contact'
+name = 'contact'
+label = 'Contact Method'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <item id="email" value="email" label="Email"/>
+  <item id="phone" value="phone" label="Phone"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Contact Method</legend
+    ><span id="error-message-contact" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="email" name="contact" value="email"
+      /><label class="usa-radio__label" for="email">Email</label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile" id="phone" name="contact" value="phone"
+      /><label class="usa-radio__label" for="phone">Phone</label
+    ></div
+  ></fieldset
+></div>

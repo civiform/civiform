@@ -15,10 +15,12 @@ import static play.mvc.Http.Status.SEE_OTHER;
 import static play.mvc.Http.Status.UNAUTHORIZED;
 import static play.test.Helpers.contentAsString;
 import static play.test.Helpers.stubMessagesApi;
+import static support.FakeRequestBuilder.createHandlerDef;
 import static support.FakeRequestBuilder.fakeRequest;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.typesafe.config.Config;
@@ -46,6 +48,7 @@ import play.libs.concurrent.ClassLoaderExecutionContext;
 import play.mvc.Http.Request;
 import play.mvc.Http.RequestBuilder;
 import play.mvc.Result;
+import play.routing.Router;
 import repository.QuestionRepository;
 import repository.StoredFileRepository;
 import repository.VersionRepository;
@@ -60,7 +63,6 @@ import services.cloud.ApplicantStorageClient;
 import services.geo.AddressLocation;
 import services.geo.AddressSuggestion;
 import services.monitoring.MonitoringMetricCounters;
-import services.program.ProgramService;
 import services.question.QuestionAnswerer;
 import services.question.types.FileUploadQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
@@ -70,7 +72,7 @@ import views.applicant.addresscorrection.AddressCorrectionBlockView;
 import views.applicant.blocks.ApplicantProgramBlockEditView;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
+public final class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
   private static final String SUGGESTED_ADDRESS = "456 Suggested Ave, Seattle, Washington, 99999";
   private static final String SUGGESTED_ADDRESS_STREET = "456 Suggested Ave";
 
@@ -110,12 +112,12 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
             instanceOf(Config.class),
             settingsManifest,
             addressSuggestionJsonSerializer,
-            instanceOf(ProgramService.class),
             instanceOf(VersionRepository.class),
             instanceOf(ProgramSlugHandler.class),
             instanceOf(ApplicantRoutes.class),
             instanceOf(EligibilityAlertSettingsCalculator.class),
-            instanceOf(MonitoringMetricCounters.class));
+            instanceOf(MonitoringMetricCounters.class),
+            instanceOf(ProgramAccessChecks.class));
   }
 
   @Test
@@ -376,15 +378,11 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
    */
   private ProgramModel programWithEnumeratorInitialQuestion() {
     QuestionModel enumeratorQuestion =
-        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdPlantNames();
+        testQuestionBank().enumeratorWithInitialQuestionApplicantHouseholdMembers();
     long initialQuestionId =
         enumeratorQuestion.getQuestionDefinition().getEnumeratorInitialQuestionId().orElseThrow();
     QuestionModel initialQuestion =
-        instanceOf(QuestionRepository.class)
-            .lookupQuestion(initialQuestionId)
-            .toCompletableFuture()
-            .join()
-            .orElseThrow();
+        instanceOf(QuestionRepository.class).lookupQuestion(initialQuestionId).orElseThrow();
     return ProgramBuilder.newActiveProgram()
         .withBlock()
         .withRequiredQuestions(enumeratorQuestion, initialQuestion)
@@ -1083,6 +1081,58 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
     assertThat(result.status()).isEqualTo(OK);
     assertThat(contentAsString(result)).contains("FirstName");
     assertThat(contentAsString(result)).contains("Please enter your last name.");
+  }
+
+  @Test
+  public void
+      updateWithApplicantId_withProgramSlugUrlsEnabledAndValidationErrors_rendersLanguageRedirectToBlockEdit() {
+    program =
+        ProgramBuilder.newActiveProgram("test-program")
+            .withBlock("block 1")
+            .withRequiredQuestion(testQuestionBank().nameApplicantName())
+            .build();
+    String programSlug = program.getSlug();
+    String routePattern =
+        "/applicants/$applicantId<[^/]+>/programs/$programParam<[^/]+>/blocks/$blockId<[^/]+>"
+            + "/$inReview<[^/]+>/$applicantRequestedActionWrapper<[^/]+>";
+    String path =
+        String.format(
+            "/applicants/%d/programs/%s/blocks/1/false/NEXT_BLOCK", applicant.id, programSlug);
+    Request request =
+        fakeRequestBuilder()
+            .location("POST", path)
+            .bodyForm(
+                ImmutableMap.of(
+                    Path.create("applicant.applicant_name").join(Scalar.FIRST_NAME).toString(),
+                    "FirstName",
+                    Path.create("applicant.applicant_name").join(Scalar.LAST_NAME).toString(),
+                    ""))
+            .build()
+            .addAttr(
+                Router.Attrs.HANDLER_DEF,
+                createHandlerDef(getClass().getClassLoader(), routePattern));
+    when(settingsManifest.getProgramSlugUrlsEnabled(request)).thenReturn(true);
+
+    Result result =
+        subject
+            .updateWithApplicantId(
+                request,
+                applicant.id,
+                programSlug,
+                /* blockId= */ "1",
+                /* inReview= */ false,
+                new ApplicantRequestedActionWrapper(NEXT_BLOCK))
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).contains("Please enter your last name.");
+    String expectedRedirect =
+        routes.ApplicantProgramBlocksController.edit(
+                programSlug, /* blockId= */ "1", /* questionName= */ Optional.empty())
+            .url();
+    assertThat(contentAsString(result))
+        .contains(String.format("value=\"%s\" name=\"redirectLink\"", expectedRedirect));
   }
 
   // The question has 4 options 1-4, Options are 1 based so 0 is not valid.

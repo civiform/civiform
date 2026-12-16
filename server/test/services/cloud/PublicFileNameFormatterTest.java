@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.Test;
 
-public class PublicFileNameFormatterTest {
+public final class PublicFileNameFormatterTest {
   @Test
   public void formatPublicProgramImageFilename_isCorrectlyFormatted() {
     String filename = PublicFileNameFormatter.formatPublicProgramImageFileKey(156);

@@ -29,7 +29,7 @@ import services.cloud.ApplicantFileNameFormatter;
 import services.settings.SettingsManifest;
 
 @RunWith(JUnitParamsRunner.class)
-public class CiviFormAccountMergerTest extends ResetPostgres {
+public final class CiviFormAccountMergerTest extends ResetPostgres {
   private CiviFormAccountMerger merger;
   private AccountRepository acctRepo;
   private ApplicationRepository applRepo;

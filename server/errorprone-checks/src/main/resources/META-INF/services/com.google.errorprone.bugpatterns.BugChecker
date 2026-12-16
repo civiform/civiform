@@ -1,0 +1,4 @@
+civiform.errorprone.FinalOrAbstractClass
+civiform.errorprone.FilterInjectsProviders
+civiform.errorprone.SecureRequiresAuthorizers
+civiform.errorprone.SecureRunsFirst
