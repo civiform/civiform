@@ -7,7 +7,12 @@ services:
       - '5432'
     environment:
       POSTGRES_PASSWORD: example
+    # Unit test data is ephemeral; disable durability and keep PGDATA in RAM for fast resets.
+    command: -c 'config_file=/etc/postgresql/postgresql.conf'
+    tmpfs:
+      - /var/lib/postgresql/data
     volumes:
+      - ./custom-postgres.conf:/etc/postgresql/postgresql.conf
       - ../init_postgres.sql:/docker-entrypoint-initdb.d/init_postgres.sql
 
   dev-oidc:

@@ -1,12 +1,22 @@
 package models;
 
+import static com.google.common.base.Preconditions.checkNotNull;
+
 import com.google.common.collect.ImmutableList;
 import io.ebean.Database;
+import io.ebean.Transaction;
+import io.ebean.TxScope;
+import jakarta.persistence.Table;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * This is just a global constant of the list of models we have so we can truncate them in tests.
  */
 public final class Models {
+  private static final ImmutableList<String> RELATIONAL_TABLES =
+      ImmutableList.of("programs_categories", "versions_programs", "versions_questions");
+
   private static final ImmutableList<Class<? extends BaseModel>> MODELS =
       ImmutableList.of(
           AccountModel.class,
@@ -26,11 +36,27 @@ public final class Models {
           ApplicationStatusesModel.class,
           GeoJsonDataModel.class);
 
-  /** Get the complete list of ebean models to truncate. */
+  private static final String TRUNCATE_SQL =
+      "TRUNCATE TABLE "
+          + Stream.concat(
+                  RELATIONAL_TABLES.stream(),
+                  MODELS.stream()
+                      .map(model -> checkNotNull(model.getAnnotation(Table.class)).name()))
+              .collect(Collectors.joining(", "))
+          + " CASCADE";
+
+  /**
+   * Truncate all Ebean model tables and relational join tables in a single SQL statement.
+   *
+   * <p>Runs in its own committed transaction (matching {@link Database#truncate}) so ACCESS
+   * EXCLUSIVE locks are released immediately even when called inside an outer transaction that
+   * subsequently queries a truncated table on another thread/connection (e.g., {@code
+   * DevToolsController#truncateTables}).
+   */
   public static void truncate(Database database) {
-    // Truncate the relational tables we don't want to have models for.
-    // Do them first just in case something slips in before the second truncate.
-    database.truncate("programs_categories", "versions_programs", "versions_questions");
-    database.truncate(MODELS.toArray(new Class[0]));
+    try (Transaction transaction = database.beginTransaction(TxScope.requiresNew())) {
+      database.sqlUpdate(TRUNCATE_SQL).execute();
+      transaction.commit();
+    }
   }
 }

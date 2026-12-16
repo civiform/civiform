@@ -4,7 +4,7 @@ services:
   # Not for use in a production environment
   db:
     volumes:
-      - ./browser-test/custom-postgres.conf:/etc/postgresql/postgresql.conf
+      - ./test-support/custom-postgres.conf:/etc/postgresql/postgresql.conf
     command: -c 'config_file=/etc/postgresql/postgresql.conf'
 
   localstack:
