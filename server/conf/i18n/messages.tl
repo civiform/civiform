@@ -688,7 +688,7 @@ toast.adminProgramImage.imageAndDescriptionSaved=Nai-save ang larawan gamit ang 
 # Toast after saving alt text without uploading a new file.
 toast.adminProgramImage.descriptionSet=Nai-set ang paglalarawan ng larawan sa {0}
 # Error when alt text cannot be cleared while an image remains.
-toast.adminProgramImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
+toast.adminProgramImage.descriptionNotRemovable=Ang paglalarawan ay hindi maaaring alisin dahil may larawan. Tanggalin ang larawan bago tanggalin ang paglalarawan.
 # Toast after deleting a program image
 toast.adminProgramImage.imageRemoved=Inalis ang larawan
 # Message when the program card preview cannot be rendered.
