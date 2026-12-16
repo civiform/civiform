@@ -74,10 +74,7 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
 
     controller =
         new TrustedIntermediaryManagementController(
-            editPageView,
-            accountRepository,
-            instanceOf(FormFactory.class),
-            indexPageView);
+            editPageView, accountRepository, instanceOf(FormFactory.class), indexPageView);
   }
 
   @Test
