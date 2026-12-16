@@ -24,7 +24,7 @@
                 >
                   [[${#strings.substringBefore(description, '%LINK%')}]]<a
                     class="usa-link"
-                    th:href="|mailto:${supportEmail}?body=[CiviForm Error ID: ${exceptionId}]|"
+                    th:href="|mailto:${supportEmail}?body=[CiviForm Error ID: ${#uris.escapeQueryParam(exceptionId)}]|"
                     th:text="${supportEmail}"
                   ></a
                   >[[${beforeId}]][[${exceptionId}]][[${afterId}]]
