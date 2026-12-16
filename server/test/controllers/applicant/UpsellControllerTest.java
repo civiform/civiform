@@ -22,6 +22,7 @@ import java.time.Instant;
 import java.util.Optional;
 import models.ApplicantModel;
 import models.ApplicationModel;
+import models.ProgramModel;
 import models.TrustedIntermediaryGroupModel;
 import org.junit.Before;
 import org.junit.Test;
@@ -285,6 +286,82 @@ public final class UpsellControllerTest extends WithMockedProfiles {
             .toCompletableFuture()
             .join();
     assertThat(result.status()).isEqualTo(UNAUTHORIZED);
+  }
+
+  @Test
+  public void considerRegister_programParamForAnotherProgram_returnsUnauthorized() {
+    ProgramDefinition appliedProgram =
+        ProgramBuilder.newActiveProgram("applied program", "desc").buildDefinition();
+    ProgramDefinition otherProgram =
+        ProgramBuilder.newDraftProgram("other program", "secret description").buildDefinition();
+    ApplicantModel applicant = createApplicantWithMockedProfile();
+    ApplicationModel application =
+        resourceCreator.insertActiveApplication(applicant, appliedProgram.toProgram());
+    application.setSubmitTimeForTest(FAKE_SUBMIT_TIME);
+
+    Result result =
+        subject
+            .considerRegister(
+                fakeRequestBuilder().build(),
+                Optional.of(applicant.id),
+                String.valueOf(otherProgram.id()),
+                application.id,
+                "someUrl",
+                application.getSubmitTime().toString())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(UNAUTHORIZED);
+    assertThat(contentAsString(result)).doesNotContain("secret description");
+  }
+
+  @Test
+  public void considerRegister_draftVersionOfTheApplicationsProgram_returnsUnauthorized() {
+    ProgramModel activeVersion = ProgramBuilder.newActiveProgram("drafted program").build();
+    ProgramModel draftVersion =
+        ProgramBuilder.newDraftProgram("drafted program", "unpublished description").build();
+    ApplicantModel applicant = createApplicantWithMockedProfile();
+    ApplicationModel application =
+        resourceCreator.insertActiveApplication(applicant, activeVersion);
+    application.setSubmitTimeForTest(FAKE_SUBMIT_TIME);
+
+    Result result =
+        subject
+            .considerRegister(
+                fakeRequestBuilder().build(),
+                Optional.of(applicant.id),
+                String.valueOf(draftVersion.id),
+                application.id,
+                "someUrl",
+                application.getSubmitTime().toString())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(UNAUTHORIZED);
+    assertThat(contentAsString(result)).doesNotContain("unpublished description");
+  }
+
+  @Test
+  public void considerRegister_newerVersionOfTheApplicationsProgram_isOk() {
+    ProgramModel olderVersion = ProgramBuilder.newObsoleteProgram("versioned program").build();
+    ProgramModel activeVersion = ProgramBuilder.newActiveProgram("versioned program").build();
+    ApplicantModel applicant = createApplicantWithMockedProfile();
+    ApplicationModel application = resourceCreator.insertActiveApplication(applicant, olderVersion);
+    application.setSubmitTimeForTest(FAKE_SUBMIT_TIME);
+
+    Result result =
+        subject
+            .considerRegister(
+                fakeRequestBuilder().build(),
+                Optional.of(applicant.id),
+                String.valueOf(activeVersion.id),
+                application.id,
+                "someUrl",
+                application.getSubmitTime().toString())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(result.status()).isEqualTo(OK);
   }
 
   @Test
