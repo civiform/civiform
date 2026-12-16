@@ -284,6 +284,14 @@ body {
   }
 }
 
+// Anchor targets under the legacy fixed admin header. Jumping to one stops
+// short by the header's height so the header doesn't cover it. The redesigned
+// header scrolls with the page and needs no offset. USWDS has no
+// scroll-margin utility.
+.cf-legacy-header-anchor {
+  scroll-margin-top: units(9);
+}
+
 // The rest of the widescreen main styles are utility classes in TransitionalLayout.html.
 // USWDS has no 1500px breakpoint, so this one stays custom.
 @media (screen and min-width: 1500px) {
@@ -349,7 +357,7 @@ body {
 }
 
 // The program description is rendered HTML, so its <p> tags can't take utility classes.
-.cf-legacy-program-header .cf-no-margin-padding p {
+.cf-no-margin-padding p {
   margin: 0;
   padding: 0;
 }
@@ -428,10 +436,17 @@ fieldset .usa-error-message {
   display: none;
 }
 
-// Add asterisk for required fields
-.usa-label:has(~ input.usa-input[required]:enabled)::after,
-.usa-label:has(~ textarea.usa-textarea[required]:enabled)::after,
-.usa-label:has(~ select.usa-select[required]:enabled)::after,
+// Add asterisk for required fields (skip memorable-date part labels;
+// group-level marker stays on the caller, e.g. Date of birth *)
+.usa-label:not(:where(.usa-memorable-date .usa-label)):has(
+    ~ input.usa-input[required]:enabled
+  )::after,
+.usa-label:not(:where(.usa-memorable-date .usa-label)):has(
+    ~ textarea.usa-textarea[required]:enabled
+  )::after,
+.usa-label:not(:where(.usa-memorable-date .usa-label)):has(
+    ~ select.usa-select[required]:enabled
+  )::after,
 .usa-legend:has(
     ~ .checkbox-group
       .usa-checkbox

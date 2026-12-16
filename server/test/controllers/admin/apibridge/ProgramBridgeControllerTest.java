@@ -13,6 +13,7 @@ import controllers.WithMockedProfiles;
 import models.ApiBridgeConfigurationModel;
 import models.ProgramModel;
 import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.Test;
 import repository.ApiBridgeConfigurationRepository;
 import services.apibridge.ApiBridgeServiceDto;
@@ -20,20 +21,25 @@ import services.applicant.question.Scalar;
 import support.ProgramBuilder;
 
 public final class ProgramBridgeControllerTest extends WithMockedProfiles {
-  private ProgramBridgeController controller;
-  private ApiBridgeConfigurationRepository bridgeConfigurationRepository;
-  private Config config =
+  private static final Config CONFIG =
       ConfigFactory.parseMap(
               ImmutableMap.<String, String>builder()
                   .put("api_bridge_enabled", "true")
                   .buildKeepingLast())
           .withFallback(ConfigFactory.load());
 
+  private ProgramBridgeController controller;
+  private ApiBridgeConfigurationRepository bridgeConfigurationRepository;
+
+  @BeforeClass
+  public static void setupClass() {
+    setupInjectorWithExtraBinding(bind(Config.class).toInstance(CONFIG));
+  }
+
   @Before
   public void setup() {
     resetDatabase();
     createGlobalAdminWithMockedProfile();
-    setupInjectorWithExtraBinding(bind(Config.class).toInstance(config));
     controller = instanceOf(ProgramBridgeController.class);
     bridgeConfigurationRepository = instanceOf(ApiBridgeConfigurationRepository.class);
   }

@@ -107,6 +107,12 @@ input.singleFileUploadHint=Select a file
 input.multipleFileUploadHint=Select one or more files (maximum of {0})
 # Hint placed above file inputs which accept any number of files.
 input.unlimitedFileUploadHint=Select one or more files
+# Hint placed above a file input, after the hint about how many files can be selected, giving the largest size each
+# file can be. {0} contains a number representing the maximum file size in megabytes, for example 100.
+input.fileUploadMaxSizeHint=Each file must be less than {0} MB.
+# Hint placed above a file input, after the hint about the largest file size, listing the file types that can be
+# uploaded. {0} contains a comma-separated list of file type names, for example "JPEG, PNG, PDF".
+input.fileUploadAcceptedTypesHint=This question accepts {0} file types.
 # Screen reader text for the file input when exactly 1 file has already been uploaded.
 # Screen readers announce this when focusing the input, instead of the browser-native "No file selected" text.
 input.filesAlreadyUploadedAriaLabel.singular=1 file already uploaded. Select a file to upload more.
@@ -301,6 +307,8 @@ label.errorLastName=Last name required
 label.errorEmailInUseForClientCreate=Email address already in use. Cannot create applicant if an account already exists.
 # Validation error message below email input when the TI tries to edit a client with an email that is already in use.
 label.errorEmailInUseForClientEdit=Email address already in use. Cannot update applicant if an account already exists.
+# Validation error shown when a TI enters an email that is not a valid email address format.
+validation.invalidEmailAddress=Please enter a valid email address
 # The label above the dropdown select field for the month of the client birth date.
 label.month=Month
 # Label above the "Name" column of the community-based organization members table. Each entry will be listed as "Last name, First name".
@@ -682,7 +690,7 @@ toast.adminProgramImage.imageAndDescriptionSaved=Image is saved with the descrip
 # Toast after saving alt text without uploading a new file.
 toast.adminProgramImage.descriptionSet=Image description set to {0}
 # Error when alt text cannot be cleared while an image remains.
-toast.adminProgramImage.descriptionNotRemovable=Description can't be removed because an image is present. Delete the image before deleting the description.
+toast.adminProgramImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
 # Toast after deleting a program image
 toast.adminProgramImage.imageRemoved=Image removed
 # Message when the program card preview cannot be rendered.
@@ -855,6 +863,8 @@ validation.phoneMustBeLocalToCountry=The phone you have provided does not belong
 #----------------------------------------------------------------------------------------------------------#
 
 validation.invalidDateFormat=Please enter a date in the correct format
+# Validation error when month, day, or year is missing from a memorable date (without the "Error: " prefix; fieldErrors adds that).
+validation.incompleteDate=Please enter month, day and year.
 # Date cannot be over specified years in past.
 validation.dateBeyondAllowablePast=Please enter a date in the last {0} years
 # Date cannot be over specified years in future.
@@ -1836,6 +1846,8 @@ adminProgramCard.adminNote=Admin note:
 adminProgramCard.visibilityState=Visibility state:
 # Label preceding the categories a program is tagged with.
 adminProgramCard.categories=Categories:
+# Button in the program header on the edit predicate page that opens the program details form.
+adminProgramHeader.editProgramDetails=Edit program details
 # Follows the number 1. The full text reads "1 screen, 5 questions".
 adminProgramCard.screen=screen,
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
@@ -1872,9 +1884,9 @@ adminProgramCard.applications=Applications
 # Heading above the date range that filters the list of applications.
 adminApplicationsList.filter.dateRange=Applications submitted
 # Label of the field for the start of the date range.
-adminApplicationsList.filter.from=from:
+adminApplicationsList.filter.from=From
 # Label of the field for the end of the date range.
-adminApplicationsList.filter.until=until:
+adminApplicationsList.filter.until=Until
 # Label of the search field that filters the list of applications.
 adminApplicationsList.filter.search=Search by name, email, phone number, or application ID
 # Label of the selector that filters applications by status.
@@ -2032,7 +2044,7 @@ adminProgramStatuses.delete.heading=Delete this status
 # Warning shown before deleting a status.
 adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
 # Label of the field for the name of a status.
-adminProgramStatuses.name=Status name (required)
+adminProgramStatuses.name=Status name
 # Label of the field for the email applicants get when they are given a status.
 adminProgramStatuses.emailBody=Email the applicant about the status change
 
@@ -2194,8 +2206,6 @@ adminProgramForm.close=Close
 adminProgramAdmins.back=Back
 # Heading of the page for managing who administers a program. {0} is the name of the program.
 adminProgramAdmins.heading=Manage admins for program: {0}
-# Heading above the form for adding an admin to the program.
-adminProgramAdmins.add.heading=Add new admin
 # Label of the field for the email address of an admin to add to the program.
 adminProgramAdmins.add.email=Admin email address (Email address is case-sensitive)
 # Button that adds an admin to the program.
@@ -2419,7 +2429,7 @@ adminApiDocs.tabs.docs=Docs
 adminApiDocs.tabs.schema=Schema viewer
 
 # Intro paragraph as text before the external-docs link.
-adminApiDocs.intro.beforeLink=This page includes program-specific API Documentation for Active and Draft programs. Detailed documentation about authentication, pagination, and every field's possible values is located at
+adminApiDocs.intro.beforeLink=This page includes program-specific API Documentation for Active and Draft programs. Detailed documentation about authentication, pagination, and every field''s possible values is located at
 # Visible text of the external-docs link in the intro paragraph.
 adminApiDocs.intro.linkText=docs.civiform.us/it-manual/api
 # Intro paragraph as text after the external-docs link.
@@ -2479,7 +2489,7 @@ adminSchemaViewer.selectStatus=Status:
 # Label for the OpenAPI version selector on the schema viewer page.
 adminSchemaViewer.selectVersion=OpenApi Version:
 # Error generating OpenAPI YAML
-adminSchemaViewer.yamlError=Unable to generate OpenApi version '{0}' for program '{1}' at stage '{2}'.
+adminSchemaViewer.yamlError=Unable to generate OpenApi version ''{0}'' for program ''{1}'' at stage ''{2}''.
 
 #------------------------------------------------------------------------------#
 #  ADMIN API KEYS                                                              #

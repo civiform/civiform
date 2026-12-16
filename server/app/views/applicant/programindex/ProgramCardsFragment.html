@@ -87,7 +87,7 @@
         <th:block th:each="category : ${card.categories()}">
           <div
             th:text="${category}"
-            class="usa-tag usa-prose border border-base-light radius-sm bg-white text-ink text-no-uppercase"
+            class="usa-tag line-height-sans-5 border border-base-light radius-sm bg-white text-ink text-no-uppercase"
           ></div>
         </th:block>
       </div>
@@ -173,17 +173,20 @@
 </div>
 
 <!-- Standard Card title -->
-<div th:fragment="cardTitle(card)" class="usa-card__header usa-prose">
+<div th:fragment="cardTitle(card)" class="usa-card__header">
   <h3
-    class="usa-card__heading cf-application-card-title cf-prose-h4"
+    class="usa-card__heading cf-application-card-title text-bold"
     th:text="${card.title()}"
     th:data-program-id="${card.programId()}"
   ></h3>
 </div>
 
 <!-- Standard Card Program description/-->
-<div th:fragment="cardProgramDescription(card)" class="usa-prose">
-  <p th:text="${card.body()}" class="cf-wrap-anywhere margin-0"></p>
+<div th:fragment="cardProgramDescription(card)">
+  <p
+    th:text="${card.body()}"
+    class="font-family-sans font-sans-sm line-height-sans-5 measure-6 cf-wrap-anywhere margin-0"
+  ></p>
 </div>
 
 <!-- Standard Card In progress tag -->
