@@ -15,23 +15,44 @@ jobs:
     steps:
       - name: check out ${{ env.GITHUB_REF }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-
-      - name: Build test container
+      - name: Prepare test containers
         env:
           DOCKER_BUILDKIT: 1
-        run: bin/build-dev
+        run: |
+          set -euo pipefail
 
-      - name: Build dev-oidc
-        env:
-          DOCKER_BUILDKIT: 1
-        run: bin/build-dev-oidc
+          log_dir="$(mktemp -d)"
+          trap 'rm -rf "${log_dir}"' EXIT
 
-      - name: Build mock-web-services
-        env:
-          DOCKER_BUILDKIT: 1
-        run: bin/build-mock-web-services
+          pids=()
+          names=()
+
+          run_bg() {
+            local name="$1"
+            shift
+            "$@" >"${log_dir}/${name}.log" 2>&1 &
+            pids+=("$!")
+            names+=("${name}")
+          }
+
+          run_bg dev-oidc bin/build-dev-oidc
+          run_bg mock-web-services bin/build-mock-web-services
+
+          status=0
+          bin/build-dev || status=$?
+
+          for i in "${!pids[@]}"; do
+            name="${names[$i]}"
+            if ! wait "${pids[$i]}"; then
+              echo "::error::Failed preparing ${name}"
+              status=1
+            fi
+            echo "::group::${name}"
+            cat "${log_dir}/${name}.log"
+            echo "::endgroup::"
+          done
+
+          exit "${status}"
 
       - name: Run tests
         run: bin/run-test-ci
@@ -52,9 +73,6 @@ jobs:
     steps:
       - name: check out ${{ env.GITHUB_REF }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-
       - name: Build test container
         env:
           DOCKER_BUILDKIT: 1
@@ -73,8 +91,76 @@ jobs:
       # Number of shards per cloud. Not strategy.job-total, which counts every job in the matrix
       # (20 when both clouds run), so half the shards would never run.
       shard_total: ${{ steps.build-matrix.outputs.shard_total }}
+      rebuild_browser_tests: ${{ steps.detect-image-changes.outputs.rebuild_browser_tests }}
+      rebuild_dev_oidc: ${{ steps.detect-image-changes.outputs.rebuild_dev_oidc }}
+      rebuild_mock_web_services: ${{ steps.detect-image-changes.outputs.rebuild_mock_web_services }}
 
     steps:
+      - name: Checkout shallow history for change detection
+        if: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            README.md
+          sparse-checkout-cone-mode: false
+
+      - id: detect-image-changes
+        name: Detect dependency image changes
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+
+          # Default to rebuilding when we cannot compute a reliable diff (e.g.
+          # workflow_dispatch, initial branch push, or multi-commit push older
+          # than fetch-depth: 2).
+          rebuild_browser_tests=true
+          rebuild_dev_oidc=true
+          rebuild_mock_web_services=true
+
+          changed_files=""
+          have_diff=false
+          if [[ "${EVENT_NAME}" == "pull_request" ]] && git rev-parse --verify HEAD^1 >/dev/null 2>&1; then
+            changed_files="$(git diff --name-only HEAD^1 HEAD)"
+            have_diff=true
+          elif [[ "${EVENT_NAME}" == "push" ]] && [[ -n "${PUSH_BEFORE}" ]] && git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+            changed_files="$(git diff --name-only "${PUSH_BEFORE}" HEAD)"
+            have_diff=true
+          fi
+
+          if [[ "${have_diff}" == "true" ]]; then
+            # browser-test/ is bind-mounted at runtime, so only changes that
+            # affect the Docker image itself require rebuilding it.
+            if grep -Eq '^(browser-test/(playwright\.Dockerfile(\.dockerignore)?|package(-lock)?\.json|fonts\.conf|\.npmrc)|bin/build-browser-tests|bin/lib\.sh)$' <<<"${changed_files}"; then
+              rebuild_browser_tests=true
+            else
+              rebuild_browser_tests=false
+            fi
+
+            if grep -Eq '^(test-support/(oidc\.Dockerfile|test_oidc_provider\.js|package(-lock)?\.json)|bin/build-dev-oidc|bin/lib\.sh)$' <<<"${changed_files}"; then
+              rebuild_dev_oidc=true
+            else
+              rebuild_dev_oidc=false
+            fi
+
+            if grep -Eq '^(mock-web-services/|server/test/resources/(esri|geojson)/|bin/build-mock-web-services$|bin/lib\.sh$)' <<<"${changed_files}"; then
+              rebuild_mock_web_services=true
+            else
+              rebuild_mock_web_services=false
+            fi
+          fi
+
+          echo "rebuild_browser_tests=${rebuild_browser_tests}"
+          echo "rebuild_dev_oidc=${rebuild_dev_oidc}"
+          echo "rebuild_mock_web_services=${rebuild_mock_web_services}"
+          {
+            echo "rebuild_browser_tests=${rebuild_browser_tests}"
+            echo "rebuild_dev_oidc=${rebuild_dev_oidc}"
+            echo "rebuild_mock_web_services=${rebuild_mock_web_services}"
+          } >> "${GITHUB_OUTPUT}"
+
       - id: build-matrix
         env:
           # To get the branch name that we want we have to consider the event type. A PR will
@@ -107,34 +193,64 @@ jobs:
       - name: check out ${{ env.GITHUB_REF }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-
-      - name: Build test app container
+      - name: Prepare test containers
         env:
           DOCKER_BUILDKIT: 1
-        run: bin/build-dev
+          REBUILD_BROWSER_TESTS: ${{ needs.setup-browser-test-matrix.outputs.rebuild_browser_tests }}
+          REBUILD_DEV_OIDC: ${{ needs.setup-browser-test-matrix.outputs.rebuild_dev_oidc }}
+          REBUILD_MOCK_WEB_SERVICES: ${{ needs.setup-browser-test-matrix.outputs.rebuild_mock_web_services }}
+        run: |
+          set -euo pipefail
 
-      - name: Build browser testing container
-        env:
-          DOCKER_BUILDKIT: 1
-          DOCKER_HUB_ACCESS_TOKEN: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
-          DOCKER_HUB_USERNAME: ${{ secrets.DOCKER_HUB_USER_NAME }}
-        run: bin/build-browser-tests
+          log_dir="$(mktemp -d)"
+          trap 'rm -rf "${log_dir}"' EXIT
 
-      - name: Build dev-oidc
-        env:
-          DOCKER_BUILDKIT: 1
-          DOCKER_HUB_ACCESS_TOKEN: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
-          DOCKER_HUB_USERNAME: ${{ secrets.DOCKER_HUB_USER_NAME }}
-        run: bin/build-dev-oidc
+          pids=()
+          names=()
 
-      - name: Build mock-web-services
-        env:
-          DOCKER_BUILDKIT: 1
-          DOCKER_HUB_ACCESS_TOKEN: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
-          DOCKER_HUB_USERNAME: civiform
-        run: bin/build-mock-web-services
+          run_bg() {
+            local name="$1"
+            shift
+            "$@" >"${log_dir}/${name}.log" 2>&1 &
+            pids+=("$!")
+            names+=("${name}")
+          }
+
+          if [[ "${REBUILD_BROWSER_TESTS}" == "true" ]]; then
+            run_bg browser-tests bin/build-browser-tests
+          else
+            run_bg browser-tests bash -c 'docker pull civiform/civiform-browser-test:latest && docker tag civiform/civiform-browser-test:latest civiform-browser-test:latest'
+          fi
+
+          if [[ "${REBUILD_DEV_OIDC}" == "true" ]]; then
+            run_bg dev-oidc bin/build-dev-oidc
+          else
+            run_bg dev-oidc bash -c 'docker pull civiform/oidc-provider:latest && docker tag civiform/oidc-provider:latest civiform-oidc-provider:latest'
+          fi
+
+          if [[ "${REBUILD_MOCK_WEB_SERVICES}" == "true" ]]; then
+            run_bg mock-web-services bin/build-mock-web-services
+          else
+            run_bg mock-web-services bash -c 'docker pull civiform/mock-web-services:latest && docker tag civiform/mock-web-services:latest civiform-mock-web-services:latest'
+          fi
+
+          # Run civiform-dev in the foreground so its output streams live while
+          # the dependency images pull or build in parallel.
+          status=0
+          bin/build-dev || status=$?
+
+          for i in "${!pids[@]}"; do
+            name="${names[$i]}"
+            if ! wait "${pids[$i]}"; then
+              echo "::error::Failed preparing ${name}"
+              status=1
+            fi
+            echo "::group::${name}"
+            cat "${log_dir}/${name}.log"
+            echo "::endgroup::"
+          done
+
+          exit "${status}"
 
       - name: Bring up test env with ${{ matrix.cloud }}
         env:
@@ -215,9 +331,6 @@ jobs:
     steps:
       - name: check out ${{ env.GITHUB_REF }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-
       - name: Build prod container
         env:
           DOCKER_BUILDKIT: 1

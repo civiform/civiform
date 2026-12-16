@@ -67,8 +67,11 @@ COPY "${PROJECT_NAME}" "${PROJECT_LOC}"
 # Build front end css/js files
 RUN npm run build
 
-# We need to save the build assets to a seperate directory (pushRemoteCache)
-RUN sbt update compile pushRemoteCache -Dconfig.file=conf/application.dev.conf
+# Save main build assets to a separate directory (Compile/pushRemoteCache).
+# Scope pushRemoteCache to Compile so we don't compile JUnit tests into the dev
+# image (which isn't needed for browser tests, TS tests, or local dev).
+# Dependencies are already resolved by `sbt update` above.
+RUN sbt compile "Compile/pushRemoteCache" -Dconfig.file=conf/application.dev.conf
 
 ########################################################
 ### Get the volumes and startup commands set up       ###

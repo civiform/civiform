@@ -45,13 +45,18 @@ fi
 # --- Default path: unchanged behaviour for local dev and prod. ---
 BUILD_ARGS=(--tag "${NAMESPACE}/${IMAGE}:latest" "${COMMON_ARGS[@]}")
 
-# Build the multi-platform image
-echo "start ${IMAGE} build"
-docker buildx build "${PLATFORM_ARG[@]}" "${BUILD_ARGS[@]}"
+if [[ "${PLATFORM}" == *,* ]]; then
+  # Multi-platform builds cannot be loaded directly into the local docker daemon,
+  # so build into the buildx cache first, then load the host platform.
+  echo "start ${IMAGE} build"
+  docker buildx build "${PLATFORM_ARG[@]}" "${BUILD_ARGS[@]}"
 
-# Load the image from the cache
-echo "load ${IMAGE} build"
-docker buildx build --load "${BUILD_ARGS[@]}"
+  echo "load ${IMAGE} build"
+  docker buildx build --load "${BUILD_ARGS[@]}"
+else
+  echo "start ${IMAGE} build"
+  docker buildx build --load "${PLATFORM_ARG[@]}" "${BUILD_ARGS[@]}"
+fi
 
 if [[ "${PUSH_IMAGE}" ]]; then
   docker::do_dockerhub_login

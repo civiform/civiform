@@ -142,7 +142,7 @@ jobs:
           - version: mock-web-services
             image: 'civiform/mock-web-services:latest'
             script: 'bin/build-mock-web-services'
-            file_pattern: 'esri-mock-service/'
+            file_pattern: 'mock-web-services/'
             platform: 'linux/amd64,linux/arm64' # build for m1 mac, too
     concurrency:
       group: build_dependancies-${{ matrix.version }}-${{ github.workflow }}-${{ github.ref }}
@@ -164,6 +164,10 @@ jobs:
         if: >
           ${{ (github.event_name == 'workflow_dispatch') ||
             contains(toJSON(steps.file_changes.outputs.all_changed_files), matrix.file_pattern) ||
+            (matrix.version == 'mock-web-services' && (
+              contains(toJSON(steps.file_changes.outputs.all_changed_files), 'server/test/resources/esri/') ||
+              contains(toJSON(steps.file_changes.outputs.all_changed_files), 'server/test/resources/geojson/')
+            )) ||
             contains(toJSON(steps.file_changes.outputs.all_changed_files), matrix.script) ||
             contains(toJSON(steps.file_changes.outputs.all_changed_files), '.github') }}
         run: echo "Build & push ${{ matrix.image }} due to event ${{github.event_name}}" && echo "build=build" >> $GITHUB_OUTPUT
