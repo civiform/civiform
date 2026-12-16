@@ -17,6 +17,9 @@ concurrency:
 
 permissions: read-all
 
+env:
+  HAS_DOCKER_HUB_CREDENTIALS: ${{ secrets.DOCKER_HUB_USER_NAME != '' && secrets.DOCKER_HUB_PUBLIC_READONLY_TOKEN != '' }}
+
 jobs:
   formatting:
     runs-on: ubuntu-latest
@@ -39,6 +42,7 @@ jobs:
           json: 'true'
 
       - name: Log in to Docker Hub
+        if: env.HAS_DOCKER_HUB_CREDENTIALS == 'true'
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: ${{ secrets.DOCKER_HUB_USER_NAME }}
