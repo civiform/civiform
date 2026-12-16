@@ -688,7 +688,7 @@ toast.adminProgramImage.imageAndDescriptionSaved=画像を説明と一緒に保�
 # Toast after saving alt text without uploading a new file.
 toast.adminProgramImage.descriptionSet=画像説明を{0}に設定しています
 # Error when alt text cannot be cleared while an image remains.
-toast.adminProgramImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
+toast.adminProgramImage.descriptionNotRemovable=画像が含まれているため説明を削除できません。説明の前に画像を削除してください。
 # Toast after deleting a program image
 toast.adminProgramImage.imageRemoved=画像を削除しました
 # Message when the program card preview cannot be rendered.
