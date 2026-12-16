@@ -494,7 +494,7 @@ test.describe('Admin can manage program translations', () => {
         'Spanish name',
         /* showProgramOverviewPage= */ true,
         /* translatedOverviewTitle= */ 'Descripción general del programa',
-        /* translatedLinkText= */ 'Comenzar una solicitud',
+        /* translatedLinkText= */ 'Comenzar solicitud',
       )
       await applicantQuestions.answerTextQuestion('ineligible')
       await page.click('text="Continuar"')
