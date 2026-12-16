@@ -411,7 +411,9 @@ test.describe('Applicant program overview', () => {
   }) => {
     await page.goto(`/programs/${programName}`)
 
-    await expect(page.getByRole('button', {name: 'Log in'})).toBeVisible()
+    await expect(
+      page.getByRole('button', {name: 'Log in', exact: true}),
+    ).toBeVisible()
 
     await test.step('verify the start application card and create account alert are visible', async () => {
       await expect(
