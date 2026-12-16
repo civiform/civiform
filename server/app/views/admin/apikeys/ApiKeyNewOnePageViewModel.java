@@ -20,6 +20,9 @@ public final class ApiKeyNewOnePageViewModel implements BaseViewModel {
 
   private final String formActionUrl;
 
+  // Target of the Cancel button, the API keys index page
+  private final String cancelUrl;
+
   // Submitted field values, empty when creation has not failed validation.
   private final String keyNameValue;
   private final String expirationValue;

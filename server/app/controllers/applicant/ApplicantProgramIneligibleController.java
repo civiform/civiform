@@ -7,6 +7,7 @@ import actions.ProgramDisabledAction;
 import auth.Authorizers;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import auth.controllers.MissingOptionalException;
 import controllers.CiviFormController;
 import java.util.NoSuchElementException;
@@ -47,6 +48,8 @@ public final class ApplicantProgramIneligibleController extends CiviFormControll
   private final ProgramSlugHandler programSlugHandler;
   private final MonitoringMetricCounters metricCounters;
 
+  private final ProgramAccessChecks programAccessChecks;
+
   @Inject
   public ApplicantProgramIneligibleController(
       ApplicantService applicantService,
@@ -56,7 +59,9 @@ public final class ApplicantProgramIneligibleController extends CiviFormControll
       SettingsManifest settingsManifest,
       VersionRepository versionRepository,
       ProgramSlugHandler programSlugHandler,
-      MonitoringMetricCounters metricCounters) {
+      MonitoringMetricCounters metricCounters,
+      ProgramAccessChecks programAccessChecks) {
+    this.programAccessChecks = checkNotNull(programAccessChecks);
     super(profileUtils, versionRepository);
     this.applicantService = checkNotNull(applicantService);
     this.messagesApi = checkNotNull(messagesApi);
@@ -122,6 +127,10 @@ public final class ApplicantProgramIneligibleController extends CiviFormControll
         .thenCompose(
             programId ->
                 checkApplicantAuthorization(request, applicantId)
+                    .thenCompose(
+                        v ->
+                            programAccessChecks.checkProgramAuthorization(
+                                request, applicantId, programId))
                     .thenCompose(
                         v ->
                             supplyAsync(

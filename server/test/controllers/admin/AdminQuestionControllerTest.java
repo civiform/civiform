@@ -224,6 +224,31 @@ public final class AdminQuestionControllerTest extends WithMockedProfiles {
   }
 
   @Test
+  public void create_fileUploadMaxFilesNotAWholeNumber_rendersErrorAndKeepsTheTextWithoutSaving() {
+    ImmutableMap<String, String> formData =
+        ImmutableMap.<String, String>builder()
+            .put("questionName", "file upload max")
+            .put("questionDescription", "desc")
+            .put("questionType", "FILEUPLOAD")
+            .put("questionText", "Upload")
+            .put("questionHelpText", "help")
+            .put("maxFiles", "1.2")
+            .build();
+    Request request = fakeRequestBuilder().addCSRFToken().bodyForm(formData).build();
+
+    ImmutableSet<Long> questionIdsBefore = retrieveAllQuestionIds();
+    Result result = controller.create(request, "fileupload");
+
+    assertThat(result.status()).isEqualTo(OK);
+    String body = StringEscapeUtils.unescapeHtml4(contentAsString(result));
+    assertThat(body)
+        .contains("Maximum number of file uploads must be a whole number from 1 to 1000");
+    assertThat(body).contains("value=\"1.2\"");
+    assertThat(body).doesNotContain("2147483647");
+    assertThat(retrieveAllQuestionIds()).isEqualTo(questionIdsBefore);
+  }
+
+  @Test
   public void create_selectedExportValue_redirectsOnSuccess() {
     ImmutableMap.Builder<String, String> formData = ImmutableMap.builder();
     formData

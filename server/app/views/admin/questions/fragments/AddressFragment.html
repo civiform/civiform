@@ -1,18 +1,19 @@
 <!--/*@thymesVar id="questionForm" type="forms.questions.AddressQuestionForm"*/-->
+<!--/*
+  Type-specific question config for ADDRESS questions. The form field is
+  disallowPoBox, so "Yes" (allow) posts false and "No" posts true.
+*/-->
 <th:block th:fragment="build(questionForm)" xmlns:th="http://www.thymeleaf.org">
-  <div class="usa-checkbox" th:with="fieldId=${model.randomFieldId()}">
-    <input
-      type="checkbox"
-      class="usa-checkbox__input usa-checkbox__input--tile"
-      value="true"
-      th:id="${fieldId}"
-      name="disallowPoBox"
-      th:checked="${questionForm.getDisallowPoBox()}"
-    />
-    <label
-      class="usa-checkbox__label"
-      th:for="${fieldId}"
-      th:text="#{adminQuestionForm.address.disallowPoBox}"
-    ></label>
-  </div>
+  <fieldset class="usa-fieldset">
+    <legend
+      class="usa-legend margin-top-0"
+      th:text="#{adminQuestionForm.address.allowPoBox}"
+    ></legend>
+    <div
+      th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'disallowPoBox', #{option.yes}, 'false', ${!questionForm.getDisallowPoBox()})}"
+    ></div>
+    <div
+      th:replace="~{admin/shared/LegacyFieldWithLabel/RadioOption :: radioOption(${model.randomFieldId()}, 'disallowPoBox', #{option.no}, 'true', ${questionForm.getDisallowPoBox()})}"
+    ></div>
+  </fieldset>
 </th:block>

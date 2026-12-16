@@ -4,9 +4,11 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import static controllers.CallbackController.REDIRECT_TO_SESSION_KEY;
 import static java.util.concurrent.CompletableFuture.supplyAsync;
 
+import actions.ProgramDisabledAction;
 import auth.Authorizers;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import com.google.common.collect.ImmutableList;
 import controllers.CiviFormController;
 import java.util.List;
@@ -26,6 +28,7 @@ import play.mvc.Http;
 import play.mvc.Http.Request;
 import play.mvc.Result;
 import play.mvc.Results;
+import play.mvc.With;
 import repository.VersionRepository;
 import services.applicant.ApplicantPersonalInfo;
 import services.applicant.ApplicantService;
@@ -57,6 +60,8 @@ public final class ApplicantProgramsController extends CiviFormController {
   private final FilteredProgramsViewPartial filteredProgramsViewPartial;
   private final MonitoringMetricCounters metricCounters;
 
+  private final ProgramAccessChecks programAccessChecks;
+
   @Inject
   public ApplicantProgramsController(
       ClassLoaderExecutionContext classLoaderExecutionContext,
@@ -70,7 +75,9 @@ public final class ApplicantProgramsController extends CiviFormController {
       SettingsManifest settingsManifest,
       ProgramIndexView programIndexView,
       FilteredProgramsViewPartial filteredProgramsViewPartial,
-      MonitoringMetricCounters metricCounters) {
+      MonitoringMetricCounters metricCounters,
+      ProgramAccessChecks programAccessChecks) {
+    this.programAccessChecks = checkNotNull(programAccessChecks);
     super(profileUtils, versionRepository);
     this.classLoaderExecutionContext = checkNotNull(classLoaderExecutionContext);
     this.applicantService = checkNotNull(applicantService);
@@ -233,6 +240,7 @@ public final class ApplicantProgramsController extends CiviFormController {
    * admins previewing programs.
    */
   @Secure(authorizers = Authorizers.Labels.TI_OR_CIVIFORM_ADMIN)
+  @With(ProgramDisabledAction.class)
   public CompletionStage<Result> editWithApplicantId(
       Request request, long applicantId, String programParam) {
     // Redirect home when the program param is the program id (numeric) but it should be the program
@@ -259,7 +267,10 @@ public final class ApplicantProgramsController extends CiviFormController {
 
               // Determine first incomplete block, then redirect to other edit.
               return checkApplicantAuthorization(request, applicantId)
-                  .thenComposeAsync(v -> checkProgramAuthorization(request, programId))
+                  .thenComposeAsync(
+                      v ->
+                          programAccessChecks.checkProgramAuthorization(
+                              request, applicantId, programId))
                   .thenComposeAsync(
                       v ->
                           applicantService.getReadOnlyApplicantProgramService(
@@ -334,6 +345,7 @@ public final class ApplicantProgramsController extends CiviFormController {
   }
 
   @Secure(authorizers = Authorizers.Labels.APPLICANT)
+  @With(ProgramDisabledAction.class)
   public CompletionStage<Result> edit(Request request, String programParam) {
     // Redirect home when the program param is the program id (numeric) but it should be the program
     // slug because the program slug URL is enabled

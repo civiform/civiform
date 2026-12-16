@@ -17,6 +17,7 @@ import static support.FakeRequestBuilder.fakeRequestBuilder;
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
 import com.google.common.collect.ImmutableMap;
+import java.util.Locale;
 import models.AccountModel;
 import org.junit.Before;
 import org.junit.Test;
@@ -123,9 +124,12 @@ public final class TrustedIntermediaryManagementControllerTest extends ResetPost
     verify(indexPageView).render(any(), any());
     assertThat(content).contains(GROUP_1_NAME, GROUP_1_DESCRIPTION);
     assertThat(content).contains(GROUP_2_NAME, GROUP_2_DESCRIPTION);
-    // The ids, classes and data attributes admin_trusted_intermediary_list.ts sorts by.
-    assertThat(content).contains("id=\"cf-ti-list\"", "cf-ti-sublist", "cf-ti-element");
-    assertThat(content).contains("data-tiname=\"" + GROUP_1_NAME + "\"", "data-nummember=\"0\"");
+    // The USWDS sortable table markup that sorts the rows client side.
+    assertThat(content).contains("usa-table--sortable", "data-sortable", "cf-ti-row");
+    assertThat(content)
+        .contains(
+            "data-sort-value=\"" + GROUP_1_NAME.toLowerCase(Locale.ROOT) + "\"",
+            "data-sort-value=\"0\"");
   }
 
   @Test

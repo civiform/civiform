@@ -5,99 +5,102 @@
 <!--/*@thymesVar id="apiKey" type="views.admin.apikeys.ApiKeyIndexPageViewModel.ApiKey"*/-->
 <div
   th:fragment="apiKeyCard(apiKey)"
-  class="width-full margin-bottom-3 padding-2 bg-white border-1px border-base-lighter radius-md shadow-3"
+  class="width-full margin-bottom-4 bg-white border-1px border-base-lighter radius-md"
 >
-  <!--/* Name and status have to stay in one text run: browser tests assert on
-         "<name> active" / "<name> retired". The leading space inside the
-         substitution reproduces the legacy " active" span text. */-->
-  <h2 class="margin-top-0 margin-bottom-1 cf-api-key-name">
-    [[${apiKey.name}]]<span
-      class="text-base-dark font-sans-xs text-normal"
-      th:text="| ${apiKey.status}|"
-    ></span>
-  </h2>
-
-  <div class="display-flex flex-justify flex-wrap">
-    <div>
-      <p
-        class="margin-0 cf-bt-api-key-id"
-        th:text="#{adminApiKeys.card.id(${apiKey.keyId})}"
-      ></p>
-      <p
-        class="margin-0 text-base-dark font-sans-xs"
-        th:text="#{adminApiKeys.card.allowedSubnets(${apiKey.subnets})}"
-      ></p>
-      <p
-        class="margin-0 text-base-dark font-sans-xs cf-bt-date"
-        th:text="#{adminApiKeys.card.expiresOn(${apiKey.expirationDate})}"
-      ></p>
-    </div>
-    <div class="font-sans-3xs">
-      <p
-        class="margin-0 cf-bt-date"
-        th:text="#{adminApiKeys.card.created(${apiKey.createdDate})}"
-      ></p>
-      <p
-        class="margin-0 cf-bt-api-key-created-by"
-        th:text="#{adminApiKeys.card.createdBy(${apiKey.createdBy})}"
-      ></p>
-      <p
-        class="margin-0"
-        th:id="|${apiKey.nameSlug}-last-call-ip|"
-        th:text="#{adminApiKeys.card.lastUsedBy(${apiKey.lastCallIp})}"
-      ></p>
-      <!--/* Passed as a string so MessageFormat does not add digit grouping. */-->
-      <p
-        class="margin-0"
-        th:id="|${apiKey.nameSlug}-call-count|"
-        th:text="#{adminApiKeys.card.callCount(${#strings.toString(apiKey.callCount)})}"
-      ></p>
-      <p
-        class="margin-0"
-        th:if="${apiKey.retired}"
-        th:text="#{adminApiKeys.card.retired(${apiKey.retiredDate})}"
-      ></p>
+  <!--/* The padding sits on a wrapper so the grid-gap row's negative margins
+         stay inside the card. */-->
+  <div class="padding-2 font-sans-xs line-height-sans-5">
+    <div class="grid-row grid-gap-2">
+      <div class="grid-col-12 tablet:grid-col-8">
+        <!--/* Name and status have to stay in one text run: browser tests assert
+               on "<name> active" / "<name> retired". The leading space inside
+               the substitution reproduces the legacy " active" span text. */-->
+        <h2 class="margin-0 font-sans-md cf-api-key-name">
+          [[${apiKey.name}]]<span
+            class="text-base-dark font-sans-xs text-normal"
+            th:text="| ${apiKey.status}|"
+          ></span>
+        </h2>
+        <!--/* The cf-bt-* classes sit on spans around only the value: the
+               browser test helpers replace the whole text of those elements. */-->
+        <p class="margin-0">
+          <strong th:text="#{adminApiKeys.card.id}"></strong>
+          <span class="cf-bt-api-key-id" th:text="${apiKey.keyId}"></span>
+        </p>
+        <p class="margin-0">
+          <strong th:text="#{adminApiKeys.card.allowedSubnets}"></strong>
+          [[${apiKey.subnets}]]
+        </p>
+        <p class="margin-0">
+          <strong th:text="#{adminApiKeys.card.expiresOn}"></strong>
+          <span class="cf-bt-date" th:text="${apiKey.expirationDate}"></span>
+        </p>
+      </div>
+      <div
+        class="grid-col-12 tablet:grid-col-4 margin-top-2 tablet:margin-top-0"
+      >
+        <p
+          class="margin-0 cf-bt-date"
+          th:text="#{adminApiKeys.card.created(${apiKey.createdDate})}"
+        ></p>
+        <p
+          class="margin-0 cf-bt-api-key-created-by"
+          th:text="#{adminApiKeys.card.createdBy(${apiKey.createdBy})}"
+        ></p>
+        <p
+          class="margin-0"
+          th:id="|${apiKey.nameSlug}-last-call-ip|"
+          th:text="#{adminApiKeys.card.lastUsedBy(${apiKey.lastCallIp})}"
+        ></p>
+        <!--/* Passed as a string so MessageFormat does not add digit grouping. */-->
+        <p
+          class="margin-0"
+          th:id="|${apiKey.nameSlug}-call-count|"
+          th:text="#{adminApiKeys.card.callCount(${#strings.toString(apiKey.callCount)})}"
+        ></p>
+        <p
+          class="margin-0"
+          th:if="${apiKey.retired}"
+          th:text="#{adminApiKeys.card.retired(${apiKey.retiredDate})}"
+        ></p>
+      </div>
     </div>
   </div>
 
-  <!--/* Plain table rather than usa-table: usa-table's th/td border rules
-         outrank USWDS border utilities, so the borders can't be removed. */-->
-  <div class="display-flex flex-align-end margin-top-2">
-    <div class="flex-fill margin-right-2">
-      <table class="width-full text-left">
-        <thead>
-          <tr>
-            <th
-              scope="col"
-              class="padding-y-05 padding-right-2"
-              th:text="#{adminApiKeys.card.programName}"
-            ></th>
-            <th
-              scope="col"
-              class="padding-y-05 padding-right-2"
-              th:text="#{adminApiKeys.card.programSlug}"
-            ></th>
-            <th
-              scope="col"
-              class="padding-y-05"
-              th:text="#{adminApiKeys.card.permission}"
-            ></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr th:each="grant : ${apiKey.grants}">
-            <td
-              class="padding-y-05 padding-right-2"
-              th:text="${grant.programName}"
-            ></td>
-            <td
-              class="padding-y-05 padding-right-2"
-              th:text="${grant.programSlug}"
-            ></td>
-            <td class="padding-y-05" th:text="${grant.permission}"></td>
-          </tr>
-        </tbody>
-      </table>
+  <!--/* Program grants. Each value has its label above it on tablet and up,
+         and inline as "Label: value" on mobile. */-->
+  <div
+    class="padding-2 bg-gray-2 border-top-1px border-base-lighter radius-bottom-md font-sans-2xs line-height-sans-6"
+  >
+    <div
+      th:each="grant, iter : ${apiKey.grants}"
+      class="grid-row grid-gap-2"
+      th:classappend="${iter.first} ? null : 'margin-top-2'"
+    >
+      <div class="grid-col-12 tablet:grid-col-4">
+        <span class="text-bold tablet:display-block"
+          >[[#{adminApiKeys.card.programName}]]<span class="tablet:display-none"
+            >:</span
+          ></span
+        >
+        <span th:text="${grant.programName}"></span>
+      </div>
+      <div class="grid-col-12 tablet:grid-col-4">
+        <span class="text-bold tablet:display-block"
+          >[[#{adminApiKeys.card.programSlug}]]<span class="tablet:display-none"
+            >:</span
+          ></span
+        >
+        <span th:text="${grant.programSlug}"></span>
+      </div>
+      <div class="grid-col-12 tablet:grid-col-4">
+        <span class="text-bold tablet:display-block"
+          >[[#{adminApiKeys.card.permission}]]<span class="tablet:display-none"
+            >:</span
+          ></span
+        >
+        <span th:text="${grant.permission}"></span>
+      </div>
     </div>
 
     <!--/* Retired keys cannot be retired again. admin_api_keys.ts hooks the
@@ -108,7 +111,7 @@
       method="POST"
       th:id="|retire-${apiKey.nameSlug}|"
       th:data-api-key-name="${apiKey.name}"
-      class="retire-key-form"
+      class="retire-key-form display-flex flex-justify-end margin-top-2"
     >
       <input
         hidden

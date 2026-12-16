@@ -9,6 +9,7 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.OptionalLong;
+import java.util.stream.IntStream;
 import junitparams.JUnitParamsRunner;
 import models.ApplicantModel;
 import org.junit.Before;
@@ -232,6 +233,48 @@ public final class FileUploadQuestionTest extends ResetPostgres {
   }
 
   @Test
+  public void canUploadFile_noMaxSet_stopsAtTheLimitOnFilesPerQuestion() {
+    ApplicantQuestion applicantQuestion =
+        new ApplicantQuestion(
+            fileUploadQuestionDefinition, applicant, applicantData, Optional.empty());
+    FileUploadQuestion fileUploadQuestion = new FileUploadQuestion(applicantQuestion);
+
+    QuestionAnswerer.answerFileQuestionWithMultipleUpload(
+        applicantData, applicantQuestion.getContextualizedPath(), fileKeys(999));
+    assertThat(fileUploadQuestion.canUploadFile()).isTrue();
+
+    QuestionAnswerer.answerFileQuestionWithMultipleUpload(
+        applicantData, applicantQuestion.getContextualizedPath(), fileKeys(1000));
+    assertThat(fileUploadQuestion.canUploadFile()).isFalse();
+  }
+
+  @Test
+  public void canUploadFile_savedMaxOverTheLimit_stopsAtTheLimit() {
+    FileUploadQuestionDefinition definitionWithHighMax =
+        new FileUploadQuestionDefinition(
+            QuestionDefinitionConfig.builder()
+                .setName("question name")
+                .setDescription("description")
+                .setQuestionText(LocalizedStrings.of(Locale.US, "question?"))
+                .setQuestionHelpText(LocalizedStrings.of(Locale.US, "help text"))
+                .setId(OptionalLong.of(1))
+                .setValidationPredicates(
+                    FileUploadQuestionDefinition.FileUploadValidationPredicates.builder()
+                        .setMaxFiles(OptionalInt.of(5000))
+                        .build())
+                .setLastModifiedTime(Optional.empty())
+                .build());
+    ApplicantQuestion applicantQuestion =
+        new ApplicantQuestion(definitionWithHighMax, applicant, applicantData, Optional.empty());
+    FileUploadQuestion fileUploadQuestion = new FileUploadQuestion(applicantQuestion);
+
+    QuestionAnswerer.answerFileQuestionWithMultipleUpload(
+        applicantData, applicantQuestion.getContextualizedPath(), fileKeys(1000));
+
+    assertThat(fileUploadQuestion.canUploadFile()).isFalse();
+  }
+
+  @Test
   public void getUniqueName_nullName_throws() {
     assertThrows(
         IllegalArgumentException.class,
@@ -319,5 +362,11 @@ public final class FileUploadQuestionTest extends ResetPostgres {
             FileUploadQuestion.getUniqueName(
                 ".gitignore", ImmutableList.of(".gitignore", ".gitignore-2")))
         .isEqualTo(".gitignore-3");
+  }
+
+  private static ImmutableList<String> fileKeys(int count) {
+    return IntStream.rangeClosed(1, count)
+        .mapToObj(i -> "filekey" + i)
+        .collect(ImmutableList.toImmutableList());
   }
 }

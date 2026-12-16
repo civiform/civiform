@@ -49,9 +49,10 @@ public final class AdminReportingPageViewsTest extends WithMockedProfiles {
     String result = instanceOf(AdminReportingPageView.class).render(fakeRequest(), model);
 
     assertThat(result).contains("Data may be up to an hour delayed.");
-    assertThat(result).contains("Submissions by program");
-    assertThat(result).contains("Submissions by month");
+    assertThat(result).contains("Completion time by program (all time)");
+    assertThat(result).contains("Completion time by month");
     assertThat(result).doesNotContain("(all programs)");
+    assertThat(result).contains("Download CSV", "usa-table--sortable", "data-sortable");
     assertThat(result).contains("Sample Program");
     assertThat(result).contains("11/2026");
     assertThat(result).contains("00:00:33");
@@ -59,6 +60,7 @@ public final class AdminReportingPageViewsTest extends WithMockedProfiles {
     assertThat(result).contains("id=\"by-program-note-4\"");
     assertThat(result).contains("href=\"#by-month-note-1\"");
     assertThat(result).contains("id=\"by-month-note-4\"");
+    assertThat(result).contains("href=\"#by-month-note-ref-1\"");
     assertThat(result)
         .contains("The fastest 25 percent of applicants finished in this time or less.");
     assertThat(result).doesNotContain("usa-prose");
@@ -76,9 +78,9 @@ public final class AdminReportingPageViewsTest extends WithMockedProfiles {
 
     String result = instanceOf(AdminReportingProgramPageView.class).render(fakeRequest(), model);
 
-    assertThat(result).contains("Sample Program reporting");
+    assertThat(result).contains("Sample Program");
     assertThat(result).contains("Data may be up to an hour delayed.");
-    assertThat(result).contains("Submissions by month");
+    assertThat(result).contains("Completion time by month");
     assertThat(result).contains("11/2026");
     assertThat(result).contains("00:00:17");
     assertThat(result).contains("href=\"#by-month-note-1\"");

@@ -12,7 +12,6 @@ import org.junit.Before;
 import org.junit.Test;
 import views.admin.ti.TrustedIntermediaryGroupIndexPageViewModel;
 import views.admin.ti.TrustedIntermediaryGroupIndexPageViewModel.Group;
-import views.admin.ti.TrustedIntermediaryGroupIndexPageViewModel.SortOption;
 
 public final class TrustedIntermediaryGroupIndexPageMapperTest {
 
@@ -93,27 +92,6 @@ public final class TrustedIntermediaryGroupIndexPageMapperTest {
   }
 
   @Test
-  public void map_setsSortOptionsInOrder() {
-    TrustedIntermediaryGroupIndexPageViewModel result = map(ImmutableList.of());
-
-    assertThat(result.getSortOptions())
-        .extracting(SortOption::getValue)
-        .containsExactly("tiname-asc", "tiname-desc", "nummember-asc", "nummember-desc");
-    assertThat(result.getSortOptions())
-        .extracting(SortOption::getLabel)
-        .containsExactly("Name A-Z", "Name Z-A", "Fewest members", "Most members");
-  }
-
-  @Test
-  public void map_selectsOnlyNameAscendingSortOption() {
-    TrustedIntermediaryGroupIndexPageViewModel result = map(ImmutableList.of());
-
-    assertThat(result.getSortOptions())
-        .extracting(SortOption::isSelected)
-        .containsExactly(true, false, false, false);
-  }
-
-  @Test
   public void map_noGroups_setsEmptyGroups() {
     TrustedIntermediaryGroupIndexPageViewModel result = map(ImmutableList.of());
 
@@ -148,14 +126,16 @@ public final class TrustedIntermediaryGroupIndexPageMapperTest {
   }
 
   @Test
-  public void map_keepsGroupOrder() {
+  public void map_sortsGroupsByNameIgnoringCase() {
     TrustedIntermediaryGroupModel foodBank = tiGroup(5L, "Food Bank", "Food", 3, 7);
-    TrustedIntermediaryGroupModel clinic = tiGroup(6L, "Clinic", "Health", 0, 0);
+    TrustedIntermediaryGroupModel clinic = tiGroup(6L, "clinic", "Health", 0, 0);
+    TrustedIntermediaryGroupModel library = tiGroup(7L, "Library", "Books", 0, 0);
 
-    TrustedIntermediaryGroupIndexPageViewModel result = map(ImmutableList.of(foodBank, clinic));
+    TrustedIntermediaryGroupIndexPageViewModel result =
+        map(ImmutableList.of(foodBank, library, clinic));
 
     assertThat(result.getGroups())
         .extracting(Group::getName)
-        .containsExactly("Food Bank", "Clinic");
+        .containsExactly("clinic", "Food Bank", "Library");
   }
 }

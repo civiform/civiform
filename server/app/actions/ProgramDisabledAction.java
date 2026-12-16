@@ -2,6 +2,7 @@ package actions;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 
+import auth.ProgramAccessChecks;
 import controllers.FlashKey;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -15,12 +16,15 @@ import play.mvc.Action;
 import play.mvc.Http.Request;
 import play.mvc.Result;
 import play.routing.Router;
+import services.program.ProgramDefinition;
 import services.program.ProgramService;
 
 /**
  * Action that ensures the program the user is trying to access is not disabled.
  *
- * <p>The action will redirect the request to the home page if the program is disabled.
+ * <p>The action will redirect the request to the program's disabled info page if the program is
+ * disabled. Otherwise it hands the active program on to {@link ProgramAccessChecks} so the access
+ * check doesn't load it again.
  */
 public final class ProgramDisabledAction extends Action.Simple {
   private final ProgramService programService;
@@ -39,40 +43,43 @@ public final class ProgramDisabledAction extends Action.Simple {
     // getActiveShallowProgramDefinitionAsync and delegate.call) never capture or run on
     // database.dispatcher, including when a lookup fails on a database.dispatcher thread.
     Executor executor = classLoaderExecutionContext.current();
-    return getDisabledProgramSlug(req, executor)
+    return getActiveProgram(req, executor)
         .thenComposeAsync(
-            disabledProgramSlug -> {
-              if (disabledProgramSlug.isPresent()) {
+            optionalActiveProgram -> {
+              if (optionalActiveProgram.isPresent()
+                  && optionalActiveProgram.get().displayMode() == DisplayMode.DISABLED) {
                 return CompletableFuture.completedFuture(
                     redirect(
                         controllers.applicant.routes.ApplicantProgramsController
-                            .showInfoDisabledProgram(disabledProgramSlug.get())));
+                            .showInfoDisabledProgram(optionalActiveProgram.get().slug())));
               }
 
               // Program is not disabled or not found - continue with normal processing
-              return delegate.call(req);
+              return delegate.call(
+                  optionalActiveProgram
+                      .map(
+                          activeProgram ->
+                              req.addAttr(
+                                  ProgramAccessChecks.ACTIVE_PROGRAM_DEFINITION, activeProgram))
+                      .orElse(req));
             },
             executor);
   }
 
   /**
-   * Returns the program slug if the request targets a disabled program, or empty otherwise. Hopping
-   * onto {@code executor} after {@code getProgramSlug} ensures {@code programIsDisabled} runs on
-   * the request's class loader executor rather than {@code database.dispatcher}.
+   * Returns the active version of the program the request targets, or empty if there is none.
+   * Hopping onto {@code executor} after {@code getProgramSlug} ensures {@code findActiveProgram}
+   * runs on the request's class loader executor rather than {@code database.dispatcher}.
    */
-  private CompletionStage<Optional<String>> getDisabledProgramSlug(
+  private CompletionStage<Optional<ProgramDefinition>> getActiveProgram(
       Request request, Executor executor) {
     return getProgramSlug(request)
         .thenComposeAsync(
             programSlugOptional -> {
               if (programSlugOptional.isEmpty()) {
-                return CompletableFuture.completedStage(Optional.<String>empty());
+                return CompletableFuture.completedStage(Optional.<ProgramDefinition>empty());
               }
-
-              String programSlug = programSlugOptional.get();
-              return programIsDisabled(programSlug)
-                  .thenApply(
-                      isDisabled -> isDisabled ? Optional.of(programSlug) : Optional.empty());
+              return findActiveProgram(programSlugOptional.get());
             },
             executor);
   }
@@ -141,16 +148,16 @@ public final class ProgramDisabledAction extends Action.Simple {
     }
   }
 
-  /** Returns whether the program is disabled. */
-  private CompletionStage<Boolean> programIsDisabled(String programSlug) {
+  /** Returns the active version of the program with this slug. */
+  private CompletionStage<Optional<ProgramDefinition>> findActiveProgram(String programSlug) {
     return programService
         .getActiveShallowProgramDefinitionAsync(programSlug)
-        .thenApply(programDefinition -> programDefinition.displayMode() == DisplayMode.DISABLED)
+        .thenApply(Optional::of)
         .exceptionally(
             e ->
-                // No active program was found. Return false here on error and
+                // No active program was found. Return empty here on error and
                 // let the rest of the application take over to handle programs
                 // that are missing or only have a draft version
-                false);
+                Optional.empty());
   }
 }

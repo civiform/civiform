@@ -48,7 +48,13 @@ docker_compose \
   --wait \
   -d
 
+no_tty_flag=""
+if [[ ! -t 0 ]]; then
+  no_tty_flag="-T"
+fi
+
 docker_compose exec \
+  ${no_tty_flag} \
   -e "PGPASSWORD=example" \
   db \
   /usr/bin/psql \

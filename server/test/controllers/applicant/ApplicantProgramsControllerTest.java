@@ -18,6 +18,7 @@ import static support.FakeRequestBuilder.fakeRequest;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import com.google.common.collect.ImmutableList;
 import controllers.WithMockedProfiles;
 import java.util.HashMap;
@@ -80,7 +81,8 @@ public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
             settingsManifest,
             instanceOf(ProgramIndexView.class),
             instanceOf(FilteredProgramsViewPartial.class),
-            instanceOf(MonitoringMetricCounters.class));
+            instanceOf(MonitoringMetricCounters.class),
+            instanceOf(ProgramAccessChecks.class));
   }
 
   /**
