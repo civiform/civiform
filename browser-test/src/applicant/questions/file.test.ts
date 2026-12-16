@@ -162,6 +162,18 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
     }) => {
       await applicantQuestions.applyProgram(programName)
 
+      await test.step('Shows the maximum file size in the hint', async () => {
+        await expect(
+          page.getByText('Each file must be less than 100 MB.'),
+        ).toBeVisible()
+      })
+
+      await test.step('Shows the accepted file types in the hint', async () => {
+        await expect(
+          page.getByText(/This question accepts .*PDF file types\./),
+        ).toBeVisible()
+      })
+
       await test.step('Shows error when file size is too large', async () => {
         await applicantQuestions.answerFileUploadQuestionWithMbSize(101)
 
@@ -318,7 +330,9 @@ test.describe('file upload applicant flow (feature flag enabled)', () => {
       await expect(fileInput).toHaveAccessibleName(
         /^Upload anything from your computer.*Drag file here or choose from folder$/,
       )
-      await expect(fileInput).toHaveAccessibleDescription(/^help text/)
+      await expect(fileInput).toHaveAccessibleDescription(
+        /^help text.*Each file must be less than 100 MB\. This question accepts .*PDF file types\./,
+      )
     })
 
     test('re-answering question shows continue button but no delete button', async ({
