@@ -31,7 +31,7 @@
                 th:text="#{heading.startApplication}"
               ></h2>
               <div
-                class="cf-start-application-card"
+                class="cf-start-application-card border-1px border-base-lighter radius-lg padding-3"
                 data-testid="start-application-card"
               >
                 <p
@@ -40,14 +40,12 @@
                 ></p>
                 <div class="cf-start-application-actions">
                   <a
-                    class="usa-button margin-left-0"
-                    role="button"
-                    th:href="${createAccountLink}"
+                    class="usa-button"
+                    th:href="${loginLink}"
                     th:text="#{button.loginToStartApplication}"
                   ></a>
                   <a
                     class="usa-link"
-                    role="button"
                     th:href="${actionUrl}"
                     th:text="#{link.startAsGuest}"
                   ></a>
@@ -102,7 +100,7 @@
               </div>
               <div th:if="${isGuest}" class="margin-top-3">
                 <div
-                  th:replace="~{applicant/shared/CreateAccountAlertFragment :: programOverviewCreateAccount(${createAccountLink}, ${actionUrl}, #{button.loginToStartApplication}, #{link.startAsGuest})}"
+                  th:replace="~{applicant/shared/CreateAccountAlertFragment :: programOverviewCreateAccount(${loginLink}, ${actionUrl}, #{button.loginToStartApplication}, #{link.startAsGuest})}"
                 ></div>
               </div>
               <div th:if="${!isGuest}" class="margin-top-3">

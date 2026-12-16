@@ -975,9 +975,6 @@ main#main-content {
 // Program overview start application card and responsive actions
 .cf-start-application-card {
   background-color: #f0f9ff;
-  @include u-border('1px', 'base-lighter');
-  @include u-radius('lg');
-  @include u-padding(3);
 }
 
 .cf-start-application-actions {

@@ -369,7 +369,7 @@ test.describe('Applicant program overview', () => {
   }) => {
     await page.goto(`/programs/${programName}`)
     await page
-      .getByRole('button', {name: 'Start application as a guest'})
+      .getByRole('link', {name: 'Start application as a guest'})
       .first()
       .click()
     await applicantProgramOverview.expectFirstPageOfApplication()
@@ -422,9 +422,18 @@ test.describe('Applicant program overview', () => {
       await expect(
         page.getByText('Ready to apply? Log in to save your progress.'),
       ).toBeVisible()
-      await expect(
-        page.getByRole('button', {name: 'Log in to start application'}),
-      ).toHaveCount(2)
+      const loginButtons = page.getByRole('link', {
+        name: 'Log in to start application',
+      })
+      await expect(loginButtons).toHaveCount(2)
+      await expect(loginButtons.first()).toHaveAttribute(
+        'href',
+        `/applicantLogin?redirectTo=%2Fprograms%2F${programName}`,
+      )
+      await expect(loginButtons.nth(1)).toHaveAttribute(
+        'href',
+        `/applicantLogin?redirectTo=%2Fprograms%2F${programName}`,
+      )
       await expect(
         page.getByRole('heading', {
           name: 'To access your application later, create an account',
@@ -439,7 +448,7 @@ test.describe('Applicant program overview', () => {
 
     await test.step('click "Start application as a guest" and verify that it goes to the application', async () => {
       await page
-        .getByRole('button', {name: 'Start application as a guest'})
+        .getByRole('link', {name: 'Start application as a guest'})
         .first()
         .click()
       await applicantProgramOverview.expectFirstPageOfApplication()
@@ -488,11 +497,11 @@ test.describe('Applicant program overview for login only program', () => {
     ).toBeVisible()
 
     await expect(
-      page.getByRole('button', {name: 'Start application as a guest'}),
+      page.getByRole('link', {name: 'Start application as a guest'}),
     ).toBeHidden()
 
     await expect(
-      page.getByRole('button', {name: 'Log in to start application'}).first(),
+      page.getByRole('link', {name: 'Log in to start application'}).first(),
     ).toBeVisible()
 
     // login only create account message
