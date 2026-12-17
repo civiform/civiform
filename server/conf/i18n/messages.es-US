@@ -1219,7 +1219,7 @@ adminQuestionsList.modal.close=Cerrar
 # Warning shown above the list of programs that use a question the admin tried to archive.
 adminQuestionsList.programs.cannotArchive=Esta pregunta no se puede archivar, ya que aún hay programas que la usan. Elimina todos los usos en los programas que aparecen a continuación antes de intentar archivarla.
 # Text preceding a list of programs that use a question.
-adminQuestionsList.programs.used=This question is used in:
+adminQuestionsList.programs.used=Esta pregunta se usa en:
 # Text preceding a list of programs whose draft adds a question.
 adminQuestionsList.programs.added=This question is added to:
 # Text preceding a list of programs whose draft removes a question.
