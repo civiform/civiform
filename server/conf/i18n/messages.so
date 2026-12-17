@@ -380,7 +380,7 @@ adminTiGroups.list.nameAndDescription=Magaca/Qeexitaanka
 # Column header for the number of members and clients a trusted intermediary group has.
 adminTiGroups.list.size=Cabirka
 # Column header for the buttons that edit or delete a trusted intermediary group.
-adminTiGroups.list.actions=Actions
+adminTiGroups.list.actions=Tallaabooyin
 # Button that opens the members of a trusted intermediary group.
 adminTiGroups.list.editMembers=Edit members
 # Button that deletes a trusted intermediary group.
