@@ -2154,9 +2154,9 @@ adminProgramForm.visibility.selectedTi=ለተመረጡ የመካከለኛ አካ
 # Option that turns off the program.
 adminProgramForm.visibility.disabled=ተሰናክሏል
 # Label of the field for the URL of a program hosted on another website.
-adminProgramForm.externalLink=Link to program website
+adminProgramForm.externalLink=ከፕሮግራም ድረገጽ ጋር ያገናኙ
 # Heading above the email notification setting.
-adminProgramForm.notifications.heading=Email notifications
+adminProgramForm.notifications.heading=የኢሜይል ማሳወቂያዎች
 # Label of the checkbox that emails program admins about new applications.
 adminProgramForm.notifications.allSubmissions=Send Program Admins an email notification every time an application is submitted
 # Heading above the setting that requires applicants to log in.
