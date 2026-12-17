@@ -2061,7 +2061,7 @@ adminProgramTranslations.details.heading=ለአመልካች የሚታዩ የፕ�
 # Link to edit the original English text.
 adminProgramTranslations.editDefault=(ነባሪ ያርትዑ)
 # Label of the field for the translated name of the program.
-adminProgramTranslations.details.name=Program name
+adminProgramTranslations.details.name=የፕሮግራም ስም
 # Label of the field for the translated description of the program.
 adminProgramTranslations.details.description=Program description
 # Label of the field for the translated message shown after applying to the program.
