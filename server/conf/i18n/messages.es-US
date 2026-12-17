@@ -1324,7 +1324,7 @@ adminQuestionForm.primaryApplicantInfo.heading=Primary applicant information
 # Shown when the primary applicant information settings are unavailable.
 adminQuestionForm.primaryApplicantInfo.notUniversal=You cannot make this question a Primary applicant information question because the question is not a Universal question.
 # Heading above the settings that control whether answers are in the demographic export.
-adminQuestionForm.demographic.heading=Demographic data privacy settings
+adminQuestionForm.demographic.heading=Ajustes de privacidad de los datos demográficos
 # Explanation of the demographic export settings.
 adminQuestionForm.demographic.description=The setting below only controls what is exported in the demographic export. Answers are always exported via the API.
 # Option that leaves answers out of the demographic export.
