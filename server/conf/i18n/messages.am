@@ -1900,11 +1900,11 @@ adminApplicationsList.filter.status.none=ያለ ሁኔታ ያሉ ማመልከቻ
 # Heading above the specific statuses.
 adminApplicationsList.filter.status.specific=የማመልከቻ ሁኔታዎች
 # Button that applies the filters.
-adminApplicationsList.filter.apply=Filter
+adminApplicationsList.filter.apply=አጣራ
 # Link that removes the filters.
-adminApplicationsList.filter.clear=Clear
+adminApplicationsList.filter.clear=አጽዳ
 # Button that opens the dialog for downloading applications.
-adminApplicationsList.download.open=Download
+adminApplicationsList.download.open=አውርድ
 # Screen reader label of the selector for the status to give the selected applications.
 adminApplicationsList.bulkStatus.label=New status
 # Label of the checkbox that emails applicants about their new status.
