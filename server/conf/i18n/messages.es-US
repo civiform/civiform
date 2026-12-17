@@ -2213,7 +2213,7 @@ adminProgramAdmins.add.submit=Agregar
 # Heading above the list of admins of the program.
 adminProgramAdmins.existing.heading=Administradores existentes
 # Column header for the email address of an admin.
-adminProgramAdmins.existing.email=Admin email
+adminProgramAdmins.existing.email=Correo electrónicodel administrador
 # Column header for the button that removes an admin.
 adminProgramAdmins.existing.actions=Actions
 # Button that removes an admin from the program.
