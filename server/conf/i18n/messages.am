@@ -1912,7 +1912,7 @@ adminApplicationsList.bulkStatus.sendNotification=ማሳወቂያ ላክ
 # Button that changes the status of the selected applications.
 adminApplicationsList.bulkStatus.submit=የሁነታ ለውጥ
 # Heading of the message shown after changing the status of the selected applications.
-adminApplicationsList.bulkStatus.result=Status Update
+adminApplicationsList.bulkStatus.result=የሁነታ ዝመና
 # Screen reader label of the checkbox that selects every application.
 adminApplicationsList.table.selectAll=Select all applications
 # Column header for the name of the applicant.
