@@ -2366,9 +2366,9 @@ content.reportingNoteP25=El 25 % de los solicitantes más rápidos terminó en 
 # Note explaining the median time to complete column in a reporting table
 content.reportingNoteMedian=La mitad de todos los solicitantes terminó en este tiempo o menos.
 # Note explaining the 75th percentile time to complete column in a reporting table
-content.reportingNoteP75=La mayoría de los solicitantes (75 %) terminó en este tiempo o menos.
+content.reportingNoteP75=La mayoría de los solicitantes (el 75 %) terminó en este tiempo o menos.
 # Note explaining the 99th percentile time to complete column in a reporting table
-content.reportingNoteP99=Almost all applicants (99 percent) finished in this time or less.
+content.reportingNoteP99=Casi todos los solicitantes (el 99 %) terminó en este tiempo o menos.
 
 # Heading for the reporting table of completion times for each program.
 adminReporting.byProgram.heading=Completion time by program (all time)
