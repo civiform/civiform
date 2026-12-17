@@ -1993,7 +1993,7 @@ adminApplication.statusChange.program=ፕሮግራም፦
 # Follows the name of the applicant.
 adminApplication.statusChange.noEmailContent=ኢሜይል አይቀበልም ምክንያቱም ለዚህ ሁኔታ የተቀመጠ ምንም የኢሜይል ይዘት የለም። ኢሜይል ወደዚህ ሁኔታ ለማከል ከእርስዎ CiviForm አስተዳዳሪ ጋር ያገናኙ።
 # Follows the name of the applicant.
-adminApplication.statusChange.noApplicantEmail=will not receive an email for this change since they have not provided an email address.
+adminApplication.statusChange.noApplicantEmail=ለዚህ ለውጥ ኢሜይል አይቀበሉም ምክንያቱም የኢሜይል አድራሻ አላቀረቡም።
 # Label of a checkbox, as text before the name of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
 adminApplication.statusChange.notify.beforeName=Notify
 # Label of a checkbox, as text between the name and email address of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
