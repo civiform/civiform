@@ -292,7 +292,7 @@ hint.memorableDate=Selecciona un mes. Introduce un día entre el 1 y el 31. Escr
 # Screen-reader-only format instruction for the Month dropdown of a memorable date.
 hint.memorableDate.month=Selecciona un mes en el menú desplegable.
 # Screen-reader-only format instruction for the Day text input of a memorable date.
-hint.memorableDate.day=Enter 1-31.
+hint.memorableDate.day=Introduce un día entre el 1 y el 31.
 # Screen-reader-only format instruction for the Year text input of a memorable date.
 hint.memorableDate.year=Enter a 4 digit year e.g. 1996.
 # Label above the "Email" column of the community-based organization members table.
