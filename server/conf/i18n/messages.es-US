@@ -368,11 +368,11 @@ tiAccount.notSignedIn=Aún no inició sesión.
 # Heading above the form for creating a trusted intermediary group, an organization that applies on behalf of clients.
 adminTiGroups.create.heading=Crea un nuevo intermediario de confianza
 # Label of the field for the name of a trusted intermediary group.
-adminTiGroups.create.name=Name
+adminTiGroups.create.name=Nombre
 # Label of the field for the description of a trusted intermediary group.
-adminTiGroups.create.description=Description
+adminTiGroups.create.description=Descripción
 # Button that creates a trusted intermediary group.
-adminTiGroups.create.submit=Create
+adminTiGroups.create.submit=Crear
 # Heading above the list of trusted intermediary groups.
 adminTiGroups.list.heading=Existing trusted intermediaries
 # Column header for the name and description of a trusted intermediary group.
