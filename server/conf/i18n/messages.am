@@ -2259,7 +2259,7 @@ adminProgramImport.steps.paste.heading=የJSON ኮድን ከታች ባለው መ
 # Description of a step for importing a program.
 adminProgramImport.steps.paste.description=በእርስዎ አሳሽ ውስጥ ወይም በአካባቢዎ መሳሪያ ላይ የJSON ኮድን ያግኙ። ኮዱን ወደታችኛው መስክ ይቅዱ እና ይለጥፉ።
 # Title of a step for importing a program.
-adminProgramImport.steps.preview.heading=Preview program before saving
+adminProgramImport.steps.preview.heading=ከማስቀመጥዎ በፊት የፕሮግራሙን ቅድመ እይታ ይመልከቱ
 # Description of a step for importing a program.
 adminProgramImport.steps.preview.description=Review your program information, name and questions, for any errors. If something looks out of place, you can delete and start the process over.
 # Title of a step for importing a program.
