@@ -1318,7 +1318,7 @@ adminQuestionForm.universal.heading=ዓለም አቀፍ ጥያቄ
 # Explanation of universal questions.
 adminQuestionForm.universal.description=ዓለም አቀፍ ጥያቄዎች በሁሉም ፕሮግራሞች ውስጥ የሚታከሉ እንደ ደረጃውን የጠበቀ ጥያቄ ተደርገው ይመከራሉ።
 # Label of the toggle that makes the question a universal question.
-adminQuestionForm.universal.toggle=Set as a universal question
+adminQuestionForm.universal.toggle=እንደ ዓለም አቀፍ ጥያቄ ያስቀምጡ
 # Heading above settings that mark the question as asking for information about the applicant, such as their name or email.
 adminQuestionForm.primaryApplicantInfo.heading=Primary applicant information
 # Shown when the primary applicant information settings are unavailable.
