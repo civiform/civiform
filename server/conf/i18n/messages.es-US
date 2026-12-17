@@ -1386,7 +1386,7 @@ adminQuestionForm.checkbox.maxChoices=Maximum number of choices allowed
 # Heading above the settings that limit which dates applicants can enter.
 adminQuestionForm.date.heading=Validation parameters
 # Explanation of the settings that limit which dates applicants can enter.
-adminQuestionForm.date.description=Set the parameters for allowable values for this date question below.
+adminQuestionForm.date.description=Configura a continuación los parámetros para los valores permitidos en esta pregunta de fecha.
 # Label of the selector for the earliest date applicants can enter.
 adminQuestionForm.date.start=Start date
 # Option that sets no limit on the earliest date.
@@ -1435,7 +1435,7 @@ adminQuestionTranslations.yesNoNote=Yes/No question options are pre-translated.
 # Heading above the answer options that can be translated.
 adminQuestionTranslations.answerOptions.heading=Answer options
 # Heading above the map question settings that can be translated.
-adminQuestionTranslations.settings.heading=Settings
+adminQuestionTranslations.settings.heading=Ajustes
 # Text before the "see how it works" link. Markdown is a format for styling text.
 adminQuestionTranslations.markdown.beforeLink=Markdown is supported,
 # Visible text of the link to an explanation of markdown.
