@@ -2676,7 +2676,7 @@ devtools.debug.logBlankLines=Registrar líneas en blanco en la consola
 #------------------------------------------------------------------------------#
 
 # Link from the address tools page back to the dev tools page.
-devtools.addressChecker.back=Back to dev tools
+devtools.addressChecker.back=Volver a las herramientas de desarrollo
 # Heading for the summary of the current address settings.
 devtools.addressChecker.settings.heading=Ajustes de dirección actuales
 # Label preceding whether address correction is enabled.
