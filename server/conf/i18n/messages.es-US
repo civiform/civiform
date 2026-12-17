@@ -2132,9 +2132,9 @@ adminProgramForm.type.preScreener.description=La tarjeta informativa de este pro
 # Heading above the options for whether applicants who are not eligible can apply.
 adminProgramForm.eligibility.heading=Control de elegibilidad para el programa
 # Option that stops applicants who are not eligible from applying.
-adminProgramForm.eligibility.gating=Permite que los residentes envíen solicitudes solo si cumplen con todos los requisitos de elegibilidad
+adminProgramForm.eligibility.gating=Permitir que los residentes envíen solicitudes solo si cumplen con todos los requisitos de elegibilidad
 # Option that lets applicants who are not eligible apply.
-adminProgramForm.eligibility.notGating=Permite que los residentes envíen solicitudes incluso si no cumplen con los requisitos de elegibilidad
+adminProgramForm.eligibility.notGating=Permitir que los residentes envíen solicitudes incluso si no cumplen con los requisitos de elegibilidad
 # Heading above the setting that scores applications based on their answers.
 adminProgramForm.scoring.heading=Puntuación de solicitudes: aplica las puntuaciones de las opciones de respuesta a las solicitudes enviadas
 # Label of the checkbox that scores applications based on their answers.
