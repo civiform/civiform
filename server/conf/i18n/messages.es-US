@@ -2120,11 +2120,11 @@ adminProgramForm.type.heading=Tipo de programa
 # Option for a program applicants apply to in CiviForm.
 adminProgramForm.type.default=Programa de CiviForm
 # Explanation of the CiviForm program option.
-adminProgramForm.type.default.description=This program''s informational card will open program details on the CiviForm website.
+adminProgramForm.type.default.description=La tarjeta informativa de este programa abrirá los detalles del programa en el sitio web de CiviForm.
 # Option for a program that is hosted on another website.
 adminProgramForm.type.external=External program
 # Explanation of the external program option.
-adminProgramForm.type.external.description=This program''s informational card will open program details on an external website.
+adminProgramForm.type.external.description=La tarjeta informativa de este programa abrirá los detalles del programa en un sitio web externo.
 # Option for the program that helps applicants find other programs.
 adminProgramForm.type.preScreener=Evaluación previa de elegibilidad
 # Explanation of the pre-screener option.
