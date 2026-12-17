@@ -401,7 +401,7 @@ adminTiGroups.list.sort=ይደርድሩ
 #------------------------------------------------------------------------------#
 
 # Link back to the list of trusted intermediary groups.
-adminTiGroupMembers.back=Back to all intermediaries
+adminTiGroupMembers.back=ወደ መካከለኛ አካላት ይመለሱ
 # Label of the field for the email address of a member to add to the group.
 adminTiGroupMembers.emailAddress=Member email address
 # Button that adds a member to the group.
