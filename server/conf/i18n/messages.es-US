@@ -2042,11 +2042,11 @@ adminProgramStatuses.close=Cerrar
 # Heading of the dialog that confirms deleting a status.
 adminProgramStatuses.delete.heading=Elimina este estado
 # Warning shown before deleting a status.
-adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
+adminProgramStatuses.delete.warning=Advertencia: Esto también eliminará cualquier contenido traducido correspondiente al estado y al cuerpo del correo electrónico.
 # Label of the field for the name of a status.
-adminProgramStatuses.name=Status name
+adminProgramStatuses.name=Nombre del estado
 # Label of the field for the email applicants get when they are given a status.
-adminProgramStatuses.emailBody=Email the applicant about the status change
+adminProgramStatuses.emailBody=Enviar un correo electrónico al solicitante sobre el cambio de estado
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM TRANSLATIONS                                                  #
