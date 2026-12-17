@@ -1364,7 +1364,7 @@ adminQuestionForm.close=ዝጋ
 # Label of the field for the unique name of an answer option.
 adminQuestionForm.option.adminId=የአስተዳዳሪ መታወቂያ፦
 # Label of the field for the text of an answer option.
-adminQuestionForm.option.text=Option Text
+adminQuestionForm.option.text=አማራጭ ጽሁፍ
 # Text before a "see how it works" link. Markdown is a format for styling text.
 adminQuestionForm.option.markdown=Some markdown is supported,
 # Label of the field for the number of points an answer option is worth.
