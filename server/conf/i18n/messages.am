@@ -2297,9 +2297,9 @@ adminProgramImport.duplicates.all.useExisting=ነባር ጥያቄዎችን ይ�
 # Option to create copies of the questions that already exist.
 adminProgramImport.duplicates.all.createDuplicates=አዲሱን የድግግሞሽ ጥያቄዎች ይፍጠሩ
 # Option to replace the questions that already exist.
-adminProgramImport.duplicates.all.overwrite=Overwrite all instances of the existing questions
+adminProgramImport.duplicates.all.overwrite=የነባር ጥያቄዎች ሁሉንም ቅጽበቶች በላዩ ላይ ይጻፉ
 # Button that saves the imported program.
-adminProgramImport.preview.save=Save
+adminProgramImport.preview.save=አስቀምጥ
 # Button that discards the preview and restarts importing a program.
 adminProgramImport.preview.startOver=Delete and start over
 # Marks a question that already exists in this environment.
