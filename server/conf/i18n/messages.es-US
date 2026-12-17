@@ -2118,7 +2118,7 @@ adminProgramForm.adminNote=Nota del programa (solo para uso administrativo)
 # Heading above the types a program can have.
 adminProgramForm.type.heading=Tipo de programa
 # Option for a program applicants apply to in CiviForm.
-adminProgramForm.type.default=CiviForm program
+adminProgramForm.type.default=Programa de CiviForm
 # Explanation of the CiviForm program option.
 adminProgramForm.type.default.description=This program''s informational card will open program details on the CiviForm website.
 # Option for a program that is hosted on another website.
