@@ -378,7 +378,7 @@ adminTiGroups.list.heading=ነባር ታማኝ መካከለኛ አካል
 # Column header for the name and description of a trusted intermediary group.
 adminTiGroups.list.nameAndDescription=ስም / መግለጫ
 # Column header for the number of members and clients a trusted intermediary group has.
-adminTiGroups.list.size=Size
+adminTiGroups.list.size=መጠን
 # Column header for the buttons that edit or delete a trusted intermediary group.
 adminTiGroups.list.actions=Actions
 # Button that opens the members of a trusted intermediary group.
