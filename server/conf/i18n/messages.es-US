@@ -2180,9 +2180,9 @@ adminProgramForm.confirmation.preview=Vista previa del mensaje de confirmación 
 # Label of the field for the confirmation message.
 adminProgramForm.confirmation.message=Un mensaje personalizado que se mostrará en la página de confirmación tras el envío de una solicitud. Puedes usar este mensaje para explicar los siguientes pasos del proceso de solicitud o destacar otros programas a los que es posible postularse.
 # Button that saves a new program and goes to the next step of creating it.
-adminProgramForm.saveAndContinue=Save and continue to next step
+adminProgramForm.saveAndContinue=Guardar y continuar con el siguiente paso
 # Button that saves changes to the program.
-adminProgramForm.save=Save
+adminProgramForm.save=Guardar
 # Link to the questions in the program. It is followed by an arrow.
 adminProgramForm.manageQuestions=Manage questions
 # Heading of the dialog shown when another program is already the pre-screener.
