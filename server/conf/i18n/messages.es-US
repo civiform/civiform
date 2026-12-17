@@ -2512,7 +2512,7 @@ adminApiKeys.card.created=Creada el {0}
 # Who created an API key. {0} identifies the admin who created it.
 adminApiKeys.card.createdBy=Creada por {0}
 # The IP address that last used an API key. {0} is an IP address, or "N/A" if the key has not been used.
-adminApiKeys.card.lastUsedBy=Last used by {0}
+adminApiKeys.card.lastUsedBy=Usada por última vez por {0}
 # How many times an API key has been used. {0} is a number.
 adminApiKeys.card.callCount=Call count: {0}
 # When an API key was retired. {0} is a date.
