@@ -1816,9 +1816,9 @@ adminProgramsList.demographics.until=የማብቂያ ቀን
 # Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
 adminProgramsList.publish.missingUniversalQuestions=ማስጠንቀቂያ፦ ይህ ፕሮግራም ሁሉንም የሚመከሩ ዓለም አቀፍ ጥያቄዎች አይጠቀምም።
 # Advice shown below the warning about universal questions.
-adminProgramsList.publish.universalQuestionsAdvice=We recommend using all universal questions when possible to create consistent reuse of data and question formatting.
+adminProgramsList.publish.universalQuestionsAdvice=ወጥ የሆነ የውሂብ ዳግም አጠቃቀምን ለመፍጠር እና ቅርጸትን ለመጠየቅ፣ ከተቻለ ሁሉንም ዓለም አቀፍ ጥያቄዎች እንዲጠቀሙ ይመከራል።
 # Button that publishes one program.
-adminProgramsList.publish.confirm=Publish program
+adminProgramsList.publish.confirm=ፕሮግራም ያትሙ
 # Heading of the warning shown before publishing every draft program.
 adminProgramsList.publishAll.warning.heading=All draft questions in programs will be published.
 # Explanation in the warning shown before publishing every draft program.
