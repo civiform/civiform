@@ -2287,9 +2287,9 @@ adminProgramImport.preview.review=እባክዎ ስሙን እና ዝርዝሮች�
 # Unique name of the program to import. {0} is the name.
 adminProgramImport.preview.adminName=የአስተዳዳሪ ስም፡ {0}
 # Heading above options for all questions that already exist in this environment.
-adminProgramImport.duplicates.all.heading=How do you want to handle all duplicate questions?
+adminProgramImport.duplicates.all.heading=ሁሉንም የተደጋገሙ ጥያቄዎች እንዴት ለመፍታት ይፈልጋሉ?
 # Explanation of the options for all questions that already exist in this environment.
-adminProgramImport.duplicates.all.description=Selecting an option for any individual question will override this selection
+adminProgramImport.duplicates.all.description=ለማንኛውም ግላዊ ጥያቄ አማራጭን መምረጥ ይህንን ምርጫ ይሽራል
 # Option to choose what to do with each question that already exists.
 adminProgramImport.duplicates.all.decideForEach=Decide for each duplicate question individually
 # Option to use the questions that already exist.
