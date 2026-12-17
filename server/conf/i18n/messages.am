@@ -1951,7 +1951,7 @@ adminApplicationsList.close=ዝጋ
 #------------------------------------------------------------------------------#
 
 # Link back to the list of applications.
-adminApplication.back=Back
+adminApplication.back=ተመለስ
 # Heading with the program the application is for. {0} is the name of the program.
 adminApplication.program=Program: {0}
 # Label of the selector for the status of the application.
