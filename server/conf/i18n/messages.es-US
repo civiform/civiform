@@ -2321,9 +2321,9 @@ adminProgramImport.duplicates.one.useExisting.beforeLink=Usar la
 # Option to create a copy of a question that already exists.
 adminProgramImport.duplicates.one.createDuplicate=Crear una nueva pregunta duplicada
 # Option as text before the "existing question" link.
-adminProgramImport.duplicates.one.overwrite.beforeLink=Overwrite all instances of the
+adminProgramImport.duplicates.one.overwrite.beforeLink=Anular todas las instancias de la
 # Visible text of the link to a question that already exists.
-adminProgramImport.duplicates.one.linkText=existing question
+adminProgramImport.duplicates.one.linkText=pregunta existente
 # Heading shown after a program is imported.
 adminProgramImport.saved.heading=Your program has been successfully imported
 # Message shown after a program is imported. {0} is the name of the program.
