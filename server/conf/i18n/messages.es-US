@@ -2667,7 +2667,7 @@ devtools.session.play=
 # Heading for the debug tools section of the dev tools page.
 devtools.debug.title=Herramientas de depuración
 # Description for the debug tools section of the dev tools page.
-devtools.debug.description=Debugging aids
+devtools.debug.description=Ayudas para la depuración
 # Button text to log blank lines to the server console.
 devtools.debug.logBlankLines=Log blank lines to console
 
