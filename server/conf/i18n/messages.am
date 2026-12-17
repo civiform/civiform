@@ -1268,9 +1268,9 @@ adminQuestionForm.repeated.description=ዘርዛሪን በመምረጥ፣ የተ
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part before "$this".
 adminQuestionForm.repeated.reference.beforeThis=በጥያቄው ጽሁፍ ውስጥ እና እንደ አማራጭ የእገዛ ጽሁፉን በመጠቀም ጥያቄውን የሚመልሱበት የተደጋገመ አካል ውቅድን ለአመልካቹ ለመስጠት
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "$this" and "question's text".
-adminQuestionForm.repeated.reference.beforeQuestionText=in the
+adminQuestionForm.repeated.reference.beforeQuestionText=እባክዎ
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the first field.
-adminQuestionForm.repeated.reference.questionText=question''s text
+adminQuestionForm.repeated.reference.questionText=በአመልካቹ
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "question's text" and "help text."
 adminQuestionForm.repeated.reference.beforeHelpText=and optionally the
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the second field.
