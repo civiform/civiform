@@ -2283,9 +2283,9 @@ adminProgramImport.tryAgain=እንደገና ይሞክሩ
 # Heading above the preview of the program to import.
 adminProgramImport.preview.heading=የፕሮግራም ቅድመ እይታ
 # Instructions above the preview of the program to import.
-adminProgramImport.preview.review=Please review the program name and details before saving.
+adminProgramImport.preview.review=እባክዎ ስሙን እና ዝርዝሮችን ከማስቀመጥዎ በፊት ይገምግሙ።
 # Unique name of the program to import. {0} is the name.
-adminProgramImport.preview.adminName=Admin name: {0}
+adminProgramImport.preview.adminName=የአስተዳዳሪ ስም፡ {0}
 # Heading above options for all questions that already exist in this environment.
 adminProgramImport.duplicates.all.heading=How do you want to handle all duplicate questions?
 # Explanation of the options for all questions that already exist in this environment.
