@@ -1867,9 +1867,9 @@ adminProgramCard.editedOn=Fecha de edición
 # Shown when a program has been translated into all supported languages.
 adminProgramCard.translationComplete=Traducción completada
 # Shown when a program is missing translations.
-adminProgramCard.translationIncomplete=Translation incomplete
+adminProgramCard.translationIncomplete=Traducción no completada
 # Screen reader label of the button that opens a menu of actions for a program.
-adminProgramCard.moreActions=More actions
+adminProgramCard.moreActions=Más acciones
 # Button that copies the link to a program.
 adminProgramCard.shareLink=Share link
 # Button that opens the forms submitted to the pre-screener.
