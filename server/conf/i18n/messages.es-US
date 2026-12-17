@@ -1812,7 +1812,7 @@ adminProgramsList.demographics.dateRange=Solicitudes enviadas
 # Label of the field for the start of the date range.
 adminProgramsList.demographics.from=Fecha de inicio
 # Label of the field for the end of the date range.
-adminProgramsList.demographics.until=End date
+adminProgramsList.demographics.until=Fecha de finalización
 # Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
 adminProgramsList.publish.missingUniversalQuestions=Warning: This program does not use all recommended universal questions.
 # Advice shown below the warning about universal questions.
