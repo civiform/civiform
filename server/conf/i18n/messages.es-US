@@ -2228,7 +2228,7 @@ adminProgramExport.back=Volver a todos los programas
 # Heading of the page for exporting a program to another CiviForm environment.
 adminProgramExport.heading=Exporta un programa
 # Instructions for exporting a program.
-adminProgramExport.description=To export a program, either copy the JSON file content or download the JSON file to your local device.
+adminProgramExport.description=Para exportar un programa, copia el contenido del archivo JSON o descarga el archivo JSON en tu dispositivo local.
 # Heading above the exported program. {0} is the name of the program.
 adminProgramExport.json.heading=JSON export for {0}
 # Button that copies the exported program.
