@@ -1429,7 +1429,7 @@ adminQuestionTranslations.languageNav.ariaLabel=የትርጉም ቋንቋ
 # Heading above the question text that can be translated.
 adminQuestionTranslations.details.heading=ለአመልካች የሚታዩ የጥያቄ ዝርዝሮች
 # Link to edit the original English text of the question.
-adminQuestionTranslations.details.editDefault=(edit default)
+adminQuestionTranslations.details.editDefault=(ነባሪ ያርትዑ)
 # Shown instead of answer options for yes/no questions, which are already translated.
 adminQuestionTranslations.yesNoNote=Yes/No question options are pre-translated.
 # Heading above the answer options that can be translated.
