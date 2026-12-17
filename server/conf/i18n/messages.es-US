@@ -2128,7 +2128,7 @@ adminProgramForm.type.external.description=This program''s informational card wi
 # Option for the program that helps applicants find other programs.
 adminProgramForm.type.preScreener=Proceso de evaluación
 # Explanation of the pre-screener option.
-adminProgramForm.type.preScreener.description=This program informational card will always appear at the top of the Programs and Services page. Only one program can be a screener.
+adminProgramForm.type.preScreener.description=Esta tarjeta informativa del programa aparecerá siempre en la parte superior de la página de Programas y Servicios. Solo un programa puede actuar como evaluación de elegibilidad.
 # Heading above the options for whether applicants who are not eligible can apply.
 adminProgramForm.eligibility.heading=Program eligibility gating
 # Option that stops applicants who are not eligible from applying.
