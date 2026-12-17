@@ -2136,7 +2136,7 @@ adminProgramForm.eligibility.gating=ነዋሪዎች ሁሉንም የብቁነት
 # Option that lets applicants who are not eligible apply.
 adminProgramForm.eligibility.notGating=ነዋሪዎች ሁሉንም የብቁነት መስፈርቶች ባያሟሉም እንኳን ማመልከቻዎች እንዲያስገቡ ይፍቀዱላቸው።
 # Heading above the setting that scores applications based on their answers.
-adminProgramForm.scoring.heading=Application scoring - apply answer option scores to submitted applications
+adminProgramForm.scoring.heading=የማመልከቻ ነጥብ አሰጣጥ - ለሚገቡ ማመልከቻዎች የመልስ ምርጫ ነጥቦችን ይተግብሩ
 # Label of the checkbox that scores applications based on their answers.
 adminProgramForm.scoring.enable=Enable application scoring
 # Heading above the categories a program can be tagged with.
