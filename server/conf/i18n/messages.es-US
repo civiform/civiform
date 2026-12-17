@@ -1288,7 +1288,7 @@ adminQuestionForm.image.upload=Imagen por cargar
 # Text before the name of the image already uploaded for the question.
 adminQuestionForm.image.existing.beforeFileName=Actualmente hay un archivo cargado para esta pregunta:
 # Text after the name of the image already uploaded for the question.
-adminQuestionForm.image.existing.afterFileName=. Selecting a new file will replace it.
+adminQuestionForm.image.existing.afterFileName=. Se reemplazará el archivo si seleccionas uno nuevo.
 # Hint for the image upload field. {0} is a number of megabytes.
 adminQuestionForm.image.maxSize=The maximum size for image upload is {0}MB.
 # Button that deletes the image uploaded for the question.
