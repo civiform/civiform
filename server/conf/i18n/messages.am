@@ -1406,7 +1406,7 @@ adminQuestionForm.fileUpload.maxFiles=ከፍተኛ የፋይል ሰቀላዎች 
 # Label of the field for the fewest characters an answer can have.
 adminQuestionForm.text.minLength=አነስተኛ ርዝመት
 # Label of the field for the most characters an answer can have.
-adminQuestionForm.text.maxLength=Maximum length
+adminQuestionForm.text.maxLength=ከፍተኛ ርዝመት
 # Label of the field for the smallest number applicants can enter.
 adminQuestionForm.number.min=Minimum value
 # Label of the field for the largest number applicants can enter.
