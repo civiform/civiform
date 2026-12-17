@@ -2104,7 +2104,7 @@ adminProgramForm.requiredFieldsNote=Nota: Los campos marcados con un {0} son obl
 # Heading above the main settings of the program.
 adminProgramForm.setup.heading=Configuración del programa
 # Label of the field for the name of the program.
-adminProgramForm.name=Program name
+adminProgramForm.name=Nombre del programa
 # Label of the field for the short description of the program.
 adminProgramForm.shortDescription=Short description of this program for the public. Maximum 100 characters.
 # Label of the field for the unique identifier of a new program.
