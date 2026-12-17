@@ -2704,7 +2704,7 @@ devtools.addressChecker.likelyReasons=Posibles motivos:
 # Reason an address tool is unavailable. {0} is the name of a server setting.
 devtools.addressChecker.noEndpoints={0} no tiene endpoints
 # Reason an address tool is unavailable. {0} is the name of a server setting.
-devtools.addressChecker.notEnabled={0} is not enabled
+devtools.addressChecker.notEnabled={0} no se activó
 # Label for the latitude of a location.
 devtools.addressChecker.latitude=Latitude/Y
 # Label for the longitude of a location.
