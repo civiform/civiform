@@ -1386,7 +1386,7 @@ adminQuestionForm.checkbox.maxChoices=የተጠየቀ ከፍተኛ የምርጫ�
 # Heading above the settings that limit which dates applicants can enter.
 adminQuestionForm.date.heading=የማረጋገጫ መለኪያዎች
 # Explanation of the settings that limit which dates applicants can enter.
-adminQuestionForm.date.description=Set the parameters for allowable values for this date question below.
+adminQuestionForm.date.description=ለዚህ ቀን ጥያቄ ከታች ለሚፈቀዱ እሴቶች መለኪያዎችን ያስቀምጡ።
 # Label of the selector for the earliest date applicants can enter.
 adminQuestionForm.date.start=Start date
 # Option that sets no limit on the earliest date.
