@@ -2283,7 +2283,7 @@ adminProgramImport.tryAgain=Volver a intentarlo
 # Heading above the preview of the program to import.
 adminProgramImport.preview.heading=Vista previa del programa
 # Instructions above the preview of the program to import.
-adminProgramImport.preview.review=Please review the program name and details before saving.
+adminProgramImport.preview.review=Revisa el nombre y los detalles del programa antes de guardar.
 # Unique name of the program to import. {0} is the name.
 adminProgramImport.preview.adminName=Admin name: {0}
 # Heading above options for all questions that already exist in this environment.
