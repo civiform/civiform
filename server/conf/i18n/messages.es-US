@@ -1282,7 +1282,7 @@ adminQuestionForm.repeated.parents.afterExamples=, etc.
 # Label of the field for the question applicants are asked.
 adminQuestionForm.questionText=Texto de la pregunta que se muestra al solicitante
 # Label of the field for text that helps applicants answer the question.
-adminQuestionForm.helpText=Question help text displayed to the applicant
+adminQuestionForm.helpText=Texto de ayuda de la pregunta que se muestra al solicitante
 # Label of the field for uploading an image shown with the question.
 adminQuestionForm.image.upload=Image upload
 # Text before the name of the image already uploaded for the question.
