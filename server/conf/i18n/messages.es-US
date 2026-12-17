@@ -1792,11 +1792,11 @@ tooltip.removeEnumeratorQuestionDisabled=Esta pregunta no se puede eliminar porq
 # Button in the demographic data dialog that downloads the data.
 adminProgramsList.demographics.download=Descargar datos demográficos (CSV)
 # Button that opens the demographic data dialog.
-adminProgramsList.demographics.downloadButton=Download demographic data
+adminProgramsList.demographics.downloadButton=Descargar datos demográficos
 # Button that opens the form for creating a program.
-adminProgramsList.createProgram=Create new program
+adminProgramsList.createProgram=Crear un nuevo programa
 # Button that opens a dialog for publishing every draft program.
-adminProgramsList.publishAllDrafts=Publish all drafts
+adminProgramsList.publishAllDrafts=Publicar todos los borradores
 # Link to the page for importing a program from another CiviForm environment.
 adminProgramsList.importProgram=Import existing program
 # Describes the order of the programs in the list.
