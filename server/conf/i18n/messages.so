@@ -109,7 +109,7 @@ input.multipleFileUploadHint=Dooro hal ama faylal badan (ugu badnaan {0})
 input.unlimitedFileUploadHint=Dooro hal ama faylal badan
 # Hint placed above a file input, after the hint about how many files can be selected, giving the largest size each
 # file can be. {0} contains a number representing the maximum file size in megabytes, for example 100.
-input.fileUploadMaxSizeHint=Each file must be less than {0} MB.
+input.fileUploadMaxSizeHint=Fayl kasta waa iney ka yartahay {0} MB.
 # Hint placed above a file input, after the hint about the largest file size, listing the file types that can be
 # uploaded. {0} contains a comma-separated list of file type names, for example "JPEG, PNG, PDF".
 input.fileUploadAcceptedTypesHint=This question accepts {0} file types.
