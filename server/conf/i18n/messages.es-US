@@ -2142,7 +2142,7 @@ adminProgramForm.scoring.enable=Activar puntuación de solicitudes
 # Heading above the categories a program can be tagged with.
 adminProgramForm.categories.heading=Etiqueta este programa con una o más categorías para facilitar su búsqueda
 # Heading above the options for who can see the program.
-adminProgramForm.visibility.heading=Program visibility
+adminProgramForm.visibility.heading=Visibilidad del programa
 # Option that shows the program to everyone.
 adminProgramForm.visibility.public=Publicly visible
 # Option that leaves the program out of the list applicants see.
