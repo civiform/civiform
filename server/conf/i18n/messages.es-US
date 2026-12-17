@@ -2536,7 +2536,7 @@ adminApiKeys.new.name.label=Nombre de la clave de API
 # Heading for the expiration section of the new API key form.
 adminApiKeys.new.expiration.heading=Fecha de caducidad
 # Description of the expiration section of the new API key form.
-adminApiKeys.new.expiration.description=Specify a date when this API key will no longer be valid. The expiration date may be edited after the API key is created. It is strongly recommended to allow API keys to expire and create new ones to ensure that if a key has been stolen, malicious users will eventually lose access. For highly sensitive data, expiring keys once a week or once a month is recommended. Once a year is acceptable in most situations.
+adminApiKeys.new.expiration.description=Indica una fecha a partir de la cual esta clave de API dejará de ser válida. La fecha de caducidad se puede modificar una vez creada la clave de API. Se recomienda encarecidamente establecer una fecha de caducidad para las claves de API y crear otras nuevas. De este modo, si una clave ha sido sustraída, los usuarios malintencionados terminarán perdiendo el acceso. En el caso de los datos altamente confidenciales, se aconseja que las claves caduquen una vez a la semana o al mes. En la mayoría de los casos, una caducidad anual es suficiente.
 # Label for the expiration date field on the new API key form.
 adminApiKeys.new.expiration.label=Expiration date
 # Heading for the allowed IP addresses section of the new API key form.
