@@ -2387,7 +2387,7 @@ adminReporting.column.p75=Percentil 75
 # Reporting table column header for the 99th percentile time to complete an application.
 adminReporting.column.p99=Percentil 99
 # Screen reader label for the link from a reporting note back to its column header. {0} is the note number.
-adminReporting.noteBackLink.ariaLabel=Back to reference {0}
+adminReporting.noteBackLink.ariaLabel=Volver a la referencia {0}
 
 #------------------------------------------------------------------------------#
 #  ADMIN REPORTING PROGRAM                                                     #
