@@ -1404,7 +1404,7 @@ adminQuestionForm.enumerator.entityType=የተደገመ የአካል አይነ�
 # Label of the field for the most files applicants can upload.
 adminQuestionForm.fileUpload.maxFiles=ከፍተኛ የፋይል ሰቀላዎች ቁጥር
 # Label of the field for the fewest characters an answer can have.
-adminQuestionForm.text.minLength=Minimum length
+adminQuestionForm.text.minLength=አነስተኛ ርዝመት
 # Label of the field for the most characters an answer can have.
 adminQuestionForm.text.maxLength=Maximum length
 # Label of the field for the smallest number applicants can enter.
