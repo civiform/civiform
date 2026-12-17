@@ -1828,9 +1828,9 @@ adminProgramsList.publishAll.none=ምንም
 # Link to edit a draft program or draft question that is about to be published.
 adminProgramsList.publishAll.edit=አርትዕ
 # Button that publishes every draft program and question.
-adminProgramsList.publishAll.confirm=Publish all draft programs and questions
+adminProgramsList.publishAll.confirm=ሁሉንም የረቂቅ ፕሮግራሞች እና ጥያቄዎችን ያትሙ
 # Button that closes a dialog without publishing.
-adminProgramsList.cancel=Cancel
+adminProgramsList.cancel=ይቅር
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM CARD - text for a program in the program lists                #
