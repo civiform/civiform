@@ -672,7 +672,7 @@ link.adminProgramImage.back=Volver
 # Hint under the file input about maximum upload size for a program summary image.
 content.adminProgramImage.hintMaxSize=La imagen por cargar debe tener un tamaño máximo de 1 MB.
 # Hint under the file input about maximum upload size for a program summary image. {0} is the maximum size in megabytes.
-content.adminProgramImage.hintMaxSize.v2=The maximum size for image upload is {0}MB.
+content.adminProgramImage.hintMaxSize.v2=La imagen por cargar debe tener un tamaño máximo de {0} MB.
 # Hint explaining automatic 16x9 cropping and that the preview reflects saved images.
 content.adminProgramImage.hintCrop=La imagen se recortará automáticamente a una dimensión de 16x9. La imagen guardada se mostrará en la vista previa de la tarjeta del programa.
 # Label for the field where the admin enters alt text for the program summary image.
@@ -864,7 +864,7 @@ validation.phoneMustBeLocalToCountry=El teléfono que proporcionaste no es de es
 
 validation.invalidDateFormat=Ingresa una fecha en el formato correcto.
 # Validation error when month, day, or year is missing from a memorable date (without the "Error: " prefix; fieldErrors adds that).
-validation.incompleteDate=Please enter month, day and year.
+validation.incompleteDate=Introduce el mes, el día y el año.
 # Date cannot be over specified years in past.
 validation.dateBeyondAllowablePast=Ingresa una fecha dentro de los últimos {0} años
 # Date cannot be over specified years in future.
