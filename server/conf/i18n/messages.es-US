@@ -2059,11 +2059,11 @@ adminProgramTranslations.languageNav.ariaLabel=Idioma de traducción
 # Heading above the program text that can be translated.
 adminProgramTranslations.details.heading=Detalles del programa visibles para el solicitante
 # Link to edit the original English text.
-adminProgramTranslations.editDefault=(edit default)
+adminProgramTranslations.editDefault=(editar predeterminado)
 # Label of the field for the translated name of the program.
-adminProgramTranslations.details.name=Program name
+adminProgramTranslations.details.name=Nombre del programa
 # Label of the field for the translated description of the program.
-adminProgramTranslations.details.description=Program description
+adminProgramTranslations.details.description=Descripción del programa
 # Label of the field for the translated message shown after applying to the program.
 adminProgramTranslations.details.confirmationMessage=Mensaje personalizado en la pantalla de confirmación
 # Label of the field for the translated description of the program image.
