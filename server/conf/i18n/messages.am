@@ -1251,7 +1251,7 @@ adminQuestionsList.card.manageTranslations=ትርጉሞችን ያስተዳድሩ
 # Menu item that discards the draft of a question.
 adminQuestionsList.card.discardDraft=ረቂቆችን ያስወግዱ
 # Menu item that archives a question.
-adminQuestionsList.card.archive=Archive
+adminQuestionsList.card.archive=ወደ ማህደር ያስገቡ
 # Menu item that restores an archived question.
 adminQuestionsList.card.restore=Restore archived
 
