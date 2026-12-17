@@ -2375,9 +2375,9 @@ adminReporting.byProgram.heading=የማጠናቀቂያ ጊዜ በፕሮግራም
 # Heading for the reporting table of completion times for each month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
 adminReporting.byMonth.heading=የማጠናቀቂያ ጊዜ በወር
 # Subheading below the program name on a single program's reporting page.
-adminReporting.program.subheading=Completion time by month
+adminReporting.program.subheading=የማጠናቀቂያ ጊዜ በወር
 # Reporting table column header for the number of submitted applications.
-adminReporting.column.totalSubmissions=Total submissions
+adminReporting.column.totalSubmissions=ጠቅላላ ማስገባቶች
 # Reporting table column header for the 25th percentile time to complete an application.
 adminReporting.column.p25=25th percentile
 # Reporting table column header for the 50th percentile (median) time to complete an application.
