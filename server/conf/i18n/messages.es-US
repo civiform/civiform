@@ -2010,7 +2010,7 @@ adminProgramStatuses.heading=Gestiona el estado de solicitud
 # Button that opens the translations of the program.
 adminProgramStatuses.manageTranslations=Gestionar traducciones
 # Button that opens the dialog for creating a status, and the heading of that dialog.
-adminProgramStatuses.create=Create a new status
+adminProgramStatuses.create=Crear un nuevo estado
 # Number of statuses when there is exactly one.
 adminProgramStatuses.oneResult=1 result
 # Number of statuses when there is not exactly one. {0} is a number.
