@@ -2148,7 +2148,7 @@ adminProgramForm.visibility.public=በይፋ የሚታይ
 # Option that leaves the program out of the list applicants see.
 adminProgramForm.visibility.hidden=ከአመልካቾች ይደብቁ። ልዩ የፕሮግራም አገናኝ ያላቸው ግለሰቦች ብቻ ይህንን ፕሮግራም መዳረስ ይችላሉ።
 # Option that shows the program only to trusted intermediaries, who apply on behalf of clients.
-adminProgramForm.visibility.tiOnly=Trusted intermediaries only
+adminProgramForm.visibility.tiOnly=ታማኝ የመካከለኛ አካላት ብቻ
 # Option that shows the program only to trusted intermediaries the admin selects.
 adminProgramForm.visibility.selectedTi=Visible to selected trusted intermediaries only
 # Option that turns off the program.
