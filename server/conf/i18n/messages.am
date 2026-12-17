@@ -951,7 +951,7 @@ validation.streetRequired.listItem=ለ {0} #{1} የጎዳና ስምዎን ያስ
 # Error shown when the city is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
 validation.cityRequired.listItem=ለ {0} #{1} ከተማዎን ያስገቡ።
 # Error shown when the state is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.stateRequired.listItem=ለ {0} #{1} ስቴትዎን ያስገቡ።
+validation.stateRequired.listItem=ለ{0} #{1} ስቴትዎን ያስገቡ።
 # Error shown when the ZIP code is not a valid 5-digit ZIP code. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
 validation.invalidZipcode.listItem=ለ{0} #{1} ትክክለኛ ባለ 5 አሃዝ ኮድ ያስገቡ።
 # Error shown when the address is a PO Box, which is not accepted. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
