@@ -1310,7 +1310,7 @@ adminQuestionForm.enumerator=የጥያቄ ዝርዝር
 # Label of the field for the URL that provides the locations of a map question.
 adminQuestionForm.geoJson.url=GeoJSON የመጨረሻ ነጥብ URL
 # Hint for the field for the URL that provides the locations of a map question.
-adminQuestionForm.geoJson.hint=URL must be entered in order to configure question settings below.
+adminQuestionForm.geoJson.hint=ከታች ያሉትን የጥያቄ ቅንብሮች ለማዋቀር URL መግባት አለበት።
 # Heading above the settings of the question.
 adminQuestionForm.settings.heading=Question settings
 # Heading above the setting that makes the question a universal question.
