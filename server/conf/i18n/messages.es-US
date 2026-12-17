@@ -2289,7 +2289,7 @@ adminProgramImport.preview.adminName=Nombre del administrador: {0}
 # Heading above options for all questions that already exist in this environment.
 adminProgramImport.duplicates.all.heading=¿Cómo quieres gestionar todas las preguntas duplicadas?
 # Explanation of the options for all questions that already exist in this environment.
-adminProgramImport.duplicates.all.description=Selecting an option for any individual question will override this selection
+adminProgramImport.duplicates.all.description=Se anulará esta selección si se selecciona una opción para cualquier pregunta individual
 # Option to choose what to do with each question that already exists.
 adminProgramImport.duplicates.all.decideForEach=Decide for each duplicate question individually
 # Option to use the questions that already exist.
