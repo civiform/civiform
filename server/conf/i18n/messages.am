@@ -2261,7 +2261,7 @@ adminProgramImport.steps.paste.description=በእርስዎ አሳሽ ውስጥ �
 # Title of a step for importing a program.
 adminProgramImport.steps.preview.heading=ከማስቀመጥዎ በፊት የፕሮግራሙን ቅድመ እይታ ይመልከቱ
 # Description of a step for importing a program.
-adminProgramImport.steps.preview.description=Review your program information, name and questions, for any errors. If something looks out of place, you can delete and start the process over.
+adminProgramImport.steps.preview.description=የእርስዎን የፕሮግራም መረጃ፣ ስም እና ጥያቄዎች ለማናቸውም ስህተቶች ይገምግሙ። የሆነ ነገር ከቦታው የተዛባ ከመሰለ፣ መሰረዝ እና ሂደቱን እንደገና መጀመር ይችላሉ።
 # Title of a step for importing a program.
 adminProgramImport.steps.save.heading=Save your program
 # Description of a step for importing a program.
