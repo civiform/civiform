@@ -1981,9 +1981,9 @@ adminApplication.cancel=Cancelar
 # Button that saves the note about the application.
 adminApplication.note.save=Guardar
 # Screen reader label of the button that closes a dialog.
-adminApplication.close=Close
+adminApplication.close=Cerrar
 # Label preceding the old and new status of the application.
-adminApplication.statusChange.label=Status Change:
+adminApplication.statusChange.label=Cambio de estado:
 # Follows the new status of the application.
 adminApplication.statusChange.visible=(visible to applicant)
 # Label preceding the name of the applicant.
