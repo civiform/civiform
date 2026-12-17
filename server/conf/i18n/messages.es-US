@@ -2572,7 +2572,7 @@ adminApiKeys.credentials.usage.afterLink=para conocer los detalles.
 # Label preceding the secret token of a newly created API key.
 adminApiKeys.credentials.secretToken=Token secreto de la API:
 # Label preceding the username of a newly created API key.
-adminApiKeys.credentials.username=API username:
+adminApiKeys.credentials.username=Nombre de usuario de la API:
 # Label preceding the password of a newly created API key.
 adminApiKeys.credentials.password=API password:
 
