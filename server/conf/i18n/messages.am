@@ -1207,7 +1207,7 @@ adminQuestionsList.searchButton=ፍለጋ
 # Heading above the universal questions, which are standardized questions recommended for all programs.
 adminQuestionsList.universal.heading=ዓለም አቀፍ ጥያቄዎች
 # Advice shown above the list of universal questions.
-adminQuestionsList.universal.recommendation=We recommend using Universal questions in your program for all personal and contact information questions.
+adminQuestionsList.universal.recommendation=ለእርስዎ ሁሉም ግላዊ እና የእውቂያ መረጃ ጥያቄዎች ዓለም አቀፍ ጥያቄዎችን በፕሮግራምዎ ውስጥ እንዲጠቀሙ እንመክራለን።
 # Heading above the questions that are not universal questions.
 adminQuestionsList.other.heading=All other questions
 # Heading above the questions that will be archived the next time programs are published.
