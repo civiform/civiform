@@ -357,7 +357,7 @@ tiAccount.nav.ariaLabel=የታመነ መካከለኛ
 # Shown instead of the email address of an organization member who does not have one.
 tiAccount.noEmailAddress=(ምንም የኢሜይል አድራሻ የለም)
 # Status of an organization member who has signed in.
-tiAccount.signedIn=OK
+tiAccount.signedIn=እሺ
 # Status of an organization member who has never signed in.
 tiAccount.notSignedIn=Not yet signed in.
 
