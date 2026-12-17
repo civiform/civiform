@@ -2554,9 +2554,9 @@ adminApiKeys.new.programs.heading=Programas permitidos
 # Description of the allowed programs section of the new API key form.
 adminApiKeys.new.programs.description=Selecciona los programas a los que esta clave otorga acceso de lectura.
 # Error shown when the new API key form is submitted with no programs selected.
-adminApiKeys.new.programs.error=Error: You must select at least one program.
+adminApiKeys.new.programs.error=Error: Debes seleccionar al menos un programa.
 # Button that submits the new API key form.
-adminApiKeys.new.save=Save
+adminApiKeys.new.save=Guardar
 # Cancel button on the new API key form, returns to the API keys list.
 adminApiKeys.new.cancel=Cancel
 # Heading on the page that shows the credentials of a newly created API key.
