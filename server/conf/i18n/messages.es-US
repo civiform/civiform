@@ -2168,7 +2168,7 @@ adminProgramForm.overview.heading=Descripción general del programa
 # Label of the field for the long description of the program.
 adminProgramForm.overview.description=Descripción extensa del programa
 # Heading above the steps that tell applicants how to apply.
-adminProgramForm.steps.heading=How to apply
+adminProgramForm.steps.heading=Cómo enviar una solicitud
 # Label of the field for the title of a step. {0} is the number of the step.
 adminProgramForm.steps.title=Step {0} title
 # Label of the field for the description of a step. {0} is the number of the step.
