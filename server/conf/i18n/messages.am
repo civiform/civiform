@@ -2536,7 +2536,7 @@ adminApiKeys.new.name.label=API የቁልፍ ስም
 # Heading for the expiration section of the new API key form.
 adminApiKeys.new.expiration.heading=የአገልግሎት ማብቂያ ቀን
 # Description of the expiration section of the new API key form.
-adminApiKeys.new.expiration.description=Specify a date when this API key will no longer be valid. The expiration date may be edited after the API key is created. It is strongly recommended to allow API keys to expire and create new ones to ensure that if a key has been stolen, malicious users will eventually lose access. For highly sensitive data, expiring keys once a week or once a month is recommended. Once a year is acceptable in most situations.
+adminApiKeys.new.expiration.description=ይህ የAPI ቁልፍ ከዚህ በኋላ አገልግሎት የማይሰጥበትን ቀን ይግለጹ። የአገልግሎት ማብቂያ ቀኑ API ቁልፉ ከተፈጠረ በኋላ አርትዕ ሊደረግ ይችላል። የAPI ቁልፎች የአገልግሎት ጊዜያቸውን እንዲጨርሱ መፍቀድ እና አዳዲሶችን መፍጠር፣ አንድ ቁልፍ ቢሰረቅ፣ ጊጂ ተጠቃሚዎች መዳረሻ እንዳጡ ለማረጋገጥ ያስችላል። ከፍተኛ ጥንቃቄ ለሚያስፈልገው ውሂብ፣ በሳምንት አንዴ ወይም በወር አንዴ የአገልግሎት ጊዜ የሚያበቃባቸው ቁልፎች እንዲሆኑ ይመከራል። በአብዛኞቹ ጊዜያት በአመት አንዴ ተቀባይነት አለው።
 # Label for the expiration date field on the new API key form.
 adminApiKeys.new.expiration.label=Expiration date
 # Heading for the allowed IP addresses section of the new API key form.
