@@ -292,7 +292,7 @@ hint.memorableDate=Dooro bil. Geli 1-31 ee qeybta maalinta iyo sannad 4 xaraf ah
 # Screen-reader-only format instruction for the Month dropdown of a memorable date.
 hint.memorableDate.month=Ka dooro bil waxa hoos-u-dhaca.
 # Screen-reader-only format instruction for the Day text input of a memorable date.
-hint.memorableDate.day=Enter 1-31.
+hint.memorableDate.day=Geli 1-31.
 # Screen-reader-only format instruction for the Year text input of a memorable date.
 hint.memorableDate.year=Enter a 4 digit year e.g. 1996.
 # Label above the "Email" column of the community-based organization members table.
