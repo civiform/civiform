@@ -1262,7 +1262,7 @@ adminQuestionsList.card.restore=ወደነበረበት መመለስ ማህደር 
 # Note at the top of the question form. {0} is a red asterisk.
 adminQuestionForm.requiredFieldsNote=ማስታወሻ፦ በ {0} ምልክት የተደረገባቸው መስኮች አስፈላጊ ናቸው።
 # Heading above the fields applicants can see.
-adminQuestionForm.applicantSection.heading=Visible to applicants
+adminQuestionForm.applicantSection.heading=ለአመልካቾች ይታያል
 # Explanation shown when a question belongs to an enumerator, a question that asks applicants to list entities such as household members.
 adminQuestionForm.repeated.description=By selecting an enumerator, you are creating a repeated question - a question that is asked for each repeated entity enumerated by the applicant.
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part before "$this".
