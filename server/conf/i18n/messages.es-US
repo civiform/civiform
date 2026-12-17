@@ -1816,28 +1816,28 @@ adminProgramsList.demographics.until=Fecha de finalización
 # Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
 adminProgramsList.publish.missingUniversalQuestions=Advertencia: Este programa no usa todas las preguntas universales recomendadas.
 # Advice shown below the warning about universal questions.
-adminProgramsList.publish.universalQuestionsAdvice=We recommend using all universal questions when possible to create consistent reuse of data and question formatting.
+adminProgramsList.publish.universalQuestionsAdvice=Recomendamos usar todas las preguntas universales siempre que sea posible a fin de lograr una reutilización coherente de los datos y del formato de las preguntas.
 # Button that publishes one program.
-adminProgramsList.publish.confirm=Publish program
+adminProgramsList.publish.confirm=Publicar programa
 # Heading of the warning shown before publishing every draft program.
-adminProgramsList.publishAll.warning.heading=All draft questions in programs will be published.
+adminProgramsList.publishAll.warning.heading=Se publicarán todas las preguntas en borrador de los programas.
 # Explanation in the warning shown before publishing every draft program.
-adminProgramsList.publishAll.warning.description=Due to the nature of shared questions and versioning, all questions and programs will need to be published together.
+adminProgramsList.publishAll.warning.description=Debido a la naturaleza de las preguntas compartidas y al control de versiones, todas las preguntas y programas se deberán publicar de forma conjunta.
 # Shown when there are no draft programs or no draft questions to publish.
-adminProgramsList.publishAll.none=None
+adminProgramsList.publishAll.none=Ninguno
 # Link to edit a draft program or draft question that is about to be published.
-adminProgramsList.publishAll.edit=Edit
+adminProgramsList.publishAll.edit=Editar
 # Button that publishes every draft program and question.
-adminProgramsList.publishAll.confirm=Publish all draft programs and questions
+adminProgramsList.publishAll.confirm=Publicar todos los borradores de programas y preguntas
 # Button that closes a dialog without publishing.
-adminProgramsList.cancel=Cancel
+adminProgramsList.cancel=Cancelar
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM CARD - text for a program in the program lists                #
 #------------------------------------------------------------------------------#
 
 # Marks the program that helps applicants find other programs.
-adminProgramCard.preScreener=Pre-Screener
+adminProgramCard.preScreener=Proceso de evaluación
 # Marks a program that is hosted on another website.
 adminProgramCard.externalProgram=External program
 # Label preceding the note admins wrote about a program.
@@ -2126,7 +2126,7 @@ adminProgramForm.type.external=External program
 # Explanation of the external program option.
 adminProgramForm.type.external.description=This program''s informational card will open program details on an external website.
 # Option for the program that helps applicants find other programs.
-adminProgramForm.type.preScreener=Pre-screener
+adminProgramForm.type.preScreener=Proceso de evaluación
 # Explanation of the pre-screener option.
 adminProgramForm.type.preScreener.description=This program informational card will always appear at the top of the Programs and Services page. Only one program can be a screener.
 # Heading above the options for whether applicants who are not eligible can apply.
@@ -2186,9 +2186,9 @@ adminProgramForm.save=Save
 # Link to the questions in the program. It is followed by an arrow.
 adminProgramForm.manageQuestions=Manage questions
 # Heading of the dialog shown when another program is already the pre-screener.
-adminProgramForm.preScreenerChange.heading=Confirm pre-screener change?
+adminProgramForm.preScreenerChange.heading=¿Confirmas el cambio de proceso de evaluación?
 # Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
-adminProgramForm.preScreenerChange.beforeName=The pre-screener will be updated from
+adminProgramForm.preScreenerChange.beforeName=El proceso de evaluación se cambiará de
 # Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
 adminProgramForm.preScreenerChange.afterName=to the current program.
 # Question asked before changing which program is the pre-screener.
