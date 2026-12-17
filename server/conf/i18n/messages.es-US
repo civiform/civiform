@@ -2203,9 +2203,9 @@ adminProgramForm.close=Cerrar
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramAdmins.back=Back
+adminProgramAdmins.back=Volver
 # Heading of the page for managing who administers a program. {0} is the name of the program.
-adminProgramAdmins.heading=Manage admins for program: {0}
+adminProgramAdmins.heading=Gestionar administradores del programa: {0}
 # Label of the field for the email address of an admin to add to the program.
 adminProgramAdmins.add.email=Admin email address (Email address is case-sensitive)
 # Button that adds an admin to the program.
