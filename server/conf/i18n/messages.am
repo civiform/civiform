@@ -2168,9 +2168,9 @@ adminProgramForm.overview.heading=የፕሮግራም ጠቅላላ እይታ
 # Label of the field for the long description of the program.
 adminProgramForm.overview.description=የረጅም ፕሮግራም መግለጫ
 # Heading above the steps that tell applicants how to apply.
-adminProgramForm.steps.heading=How to apply
+adminProgramForm.steps.heading=እንዴት እንደሚያመለክቱ
 # Label of the field for the title of a step. {0} is the number of the step.
-adminProgramForm.steps.title=Step {0} title
+adminProgramForm.steps.title=ደረጃ {0} ርዕስ
 # Label of the field for the description of a step. {0} is the number of the step.
 adminProgramForm.steps.description=Step {0} description
 # Heading above the message shown after an application is submitted.
