@@ -1408,7 +1408,7 @@ adminQuestionForm.text.minLength=አነስተኛ ርዝመት
 # Label of the field for the most characters an answer can have.
 adminQuestionForm.text.maxLength=ከፍተኛ ርዝመት
 # Label of the field for the smallest number applicants can enter.
-adminQuestionForm.number.min=Minimum value
+adminQuestionForm.number.min=አነስተኛ እሴት
 # Label of the field for the largest number applicants can enter.
 adminQuestionForm.number.max=Maximum value
 # Explanation of which phone numbers a phone question accepts.
