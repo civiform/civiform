@@ -1959,9 +1959,9 @@ adminApplication.status=ሁኔታ፦
 # Placeholder of the selector for the status of the application.
 adminApplication.status.placeholder=አንድ አማራጭ ይምረጡ፡-
 # Button that opens the note about the application, and the heading of the dialog it opens.
-adminApplication.note.edit=Edit note
+adminApplication.note.edit=ማስታወሻ ያርትዑ
 # Button that opens a dialog for writing a note about the application.
-adminApplication.note.add=Add note
+adminApplication.note.add=ማስታወሻ ያክሉ
 # Button that downloads the application as a PDF file.
 adminApplication.exportPdf=Export to PDF
 # Shown instead of the date the application was submitted when the date is unknown.
