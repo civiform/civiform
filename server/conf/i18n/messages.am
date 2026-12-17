@@ -1360,9 +1360,9 @@ adminQuestionForm.removeUniversal.description=ይህ ጥያቄ እንደሚመ�
 # Button that confirms a question should stop being a universal question.
 adminQuestionForm.removeUniversal.confirm=ከዓለም አቀፍ ጥያቄዎች ያስወግዱ
 # Screen reader label of the button that closes a dialog.
-adminQuestionForm.close=Close
+adminQuestionForm.close=ዝጋ
 # Label of the field for the unique name of an answer option.
-adminQuestionForm.option.adminId=Admin ID
+adminQuestionForm.option.adminId=የአስተዳዳሪ መታወቂያ፦
 # Label of the field for the text of an answer option.
 adminQuestionForm.option.text=Option Text
 # Text before a "see how it works" link. Markdown is a format for styling text.
