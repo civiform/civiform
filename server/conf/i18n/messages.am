@@ -2207,9 +2207,9 @@ adminProgramAdmins.back=ተመለስ
 # Heading of the page for managing who administers a program. {0} is the name of the program.
 adminProgramAdmins.heading=ለፕሮግራም አስተዳዳሪዎችን ያስተዳድሩ፦ {0}
 # Label of the field for the email address of an admin to add to the program.
-adminProgramAdmins.add.email=Admin email address (Email address is case-sensitive)
+adminProgramAdmins.add.email=የአስተዳዳሪ ኢሜይል አድራሻ (የኢሜይል አድራሻ  በአብይ እና በንኡስ ፊደላት ልዩነቶች ስሱ ነው)
 # Button that adds an admin to the program.
-adminProgramAdmins.add.submit=Add
+adminProgramAdmins.add.submit=አክል
 # Heading above the list of admins of the program.
 adminProgramAdmins.existing.heading=Existing admins
 # Column header for the email address of an admin.
