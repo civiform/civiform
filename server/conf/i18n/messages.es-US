@@ -2085,7 +2085,7 @@ adminProgramTranslations.status.email=Email content
 # Heading above one screen of the application. {0} is the number of the screen.
 adminProgramTranslations.screen.heading=Pantalla {0}
 # Label of the field for the translated name of a screen.
-adminProgramTranslations.screen.name=Screen name
+adminProgramTranslations.screen.name=Nombre de la pantalla
 # Label of the field for the translated description of a screen.
 adminProgramTranslations.screen.description=Screen description
 # Label of the field for the translated message shown to applicants who are not eligible because of their answers on a screen.
