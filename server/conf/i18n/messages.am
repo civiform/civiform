@@ -2120,7 +2120,7 @@ adminProgramForm.type.heading=የፕሮግራም አይነት
 # Option for a program applicants apply to in CiviForm.
 adminProgramForm.type.default=CiviForm ፕሮግራም
 # Explanation of the CiviForm program option.
-adminProgramForm.type.default.description=This program''s informational card will open program details on the CiviForm website.
+adminProgramForm.type.default.description=የዚህ ፕሮግራም የመረጃ ካርድ በCiviForm ገጽ እይታ ላይ ያሉ የፕሮግራም ዝርዝሮችን ይከፍታል።
 # Option for a program that is hosted on another website.
 adminProgramForm.type.external=External program
 # Explanation of the external program option.
