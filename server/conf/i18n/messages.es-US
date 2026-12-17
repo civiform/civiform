@@ -1800,7 +1800,7 @@ adminProgramsList.publishAllDrafts=Publicar todos los borradores
 # Link to the page for importing a program from another CiviForm environment.
 adminProgramsList.importProgram=Importar programa existente
 # Describes the order of the programs in the list.
-adminProgramsList.sortOrder=Sorting by most recently updated
+adminProgramsList.sortOrder=Ordenar por fecha de última actualización
 # Screen reader label of the links that switch between programs in use and disabled programs.
 adminProgramsList.statusNav.ariaLabel=Program status
 # Screen reader label of the button that closes a dialog.
