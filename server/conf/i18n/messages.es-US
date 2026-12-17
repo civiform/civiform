@@ -2364,7 +2364,7 @@ link.ariaLabel.reportingNote=Nota {0}
 # Note explaining the 25th percentile time to complete column in a reporting table
 content.reportingNoteP25=El 25 % de los solicitantes más rápidos terminó en este tiempo o menos.
 # Note explaining the median time to complete column in a reporting table
-content.reportingNoteMedian=Half of all applicants finished in this time or less.
+content.reportingNoteMedian=La mitad de todos los solicitantes terminó en este tiempo o menos.
 # Note explaining the 75th percentile time to complete column in a reporting table
 content.reportingNoteP75=Most applicants (75 percent) finished in this time or less.
 # Note explaining the 99th percentile time to complete column in a reporting table
