@@ -359,7 +359,7 @@ tiAccount.noEmailAddress=(ምንም የኢሜይል አድራሻ የለም)
 # Status of an organization member who has signed in.
 tiAccount.signedIn=እሺ
 # Status of an organization member who has never signed in.
-tiAccount.notSignedIn=Not yet signed in.
+tiAccount.notSignedIn=እስካሁን በመለያ አልገቡም።
 
 #------------------------------------------------------------------------------#
 #  ADMIN TRUSTED INTERMEDIARY GROUPS                                           #
