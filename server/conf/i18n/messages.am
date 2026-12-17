@@ -1820,7 +1820,7 @@ adminProgramsList.publish.universalQuestionsAdvice=ወጥ የሆነ የውሂብ
 # Button that publishes one program.
 adminProgramsList.publish.confirm=ፕሮግራም ያትሙ
 # Heading of the warning shown before publishing every draft program.
-adminProgramsList.publishAll.warning.heading=በፕሮግራሞች ውስጥ ያሉ ሁሉም ረቂቅ ጥያቄዎችይታተማሉ።
+adminProgramsList.publishAll.warning.heading=በፕሮግራሞች ውስጥ ያሉ ሁሉም ረቂቅ ጥያቄዎች ይታተማሉ።
 # Explanation in the warning shown before publishing every draft program.
 adminProgramsList.publishAll.warning.description=Due to the nature of shared questions and versioning, all questions and programs will need to be published together.
 # Shown when there are no draft programs or no draft questions to publish.
