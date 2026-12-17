@@ -2368,7 +2368,7 @@ content.reportingNoteMedian=በዚህ ጊዜ ወይም ወይም ከዚህ ባ�
 # Note explaining the 75th percentile time to complete column in a reporting table
 content.reportingNoteP75=ኣብዛኞቹ አመልካቾች (75 በመቶ) በዚህ ሰዓት ወይም ከዚህ በታች አጠናቅቀዋል።
 # Note explaining the 99th percentile time to complete column in a reporting table
-content.reportingNoteP99=Almost all applicants (99 percent) finished in this time or less.
+content.reportingNoteP99=ሁሉም አመልካቾች ማለት ይቻላል (99 በመቶ) በዚህ ሰዓት ወይም ከዚህ በታች አጠናቅቀዋል።
 
 # Heading for the reporting table of completion times for each program.
 adminReporting.byProgram.heading=Completion time by program (all time)
