@@ -2364,7 +2364,7 @@ link.ariaLabel.reportingNote=ማስታወሻ {0}
 # Note explaining the 25th percentile time to complete column in a reporting table
 content.reportingNoteP25=በዚህ ጊዜ ውስጥ ወይም ከዚህ ባነሰ ያጠናቀቁ ፈጣኖቹ 25 በመቶ አመልካቾች።
 # Note explaining the median time to complete column in a reporting table
-content.reportingNoteMedian=በዚህ ጊዜ ወይም ወይም ከዚህ ባነሰ ያጠናቀኡ ከሁሉም አመልካቾች ግማሽ የሆኑት።
+content.reportingNoteMedian=በዚህ ጊዜ ወይም ወይም ከዚህ ባነሰ ያጠናቀቁ ከሁሉም አመልካቾች ግማሽ የሆኑት።
 # Note explaining the 75th percentile time to complete column in a reporting table
 content.reportingNoteP75=ኣብዛኞቹ አመልካቾች (75 በመቶ) በዚህ ሰዓት ወይም ከዚህ በታች አጠናቅቀዋል።
 # Note explaining the 99th percentile time to complete column in a reporting table
