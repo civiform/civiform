@@ -1810,7 +1810,7 @@ adminProgramsList.demographics.description=Esto descargará los datos demográfi
 # Heading above the date range that limits which applications are in the demographic data.
 adminProgramsList.demographics.dateRange=Solicitudes enviadas
 # Label of the field for the start of the date range.
-adminProgramsList.demographics.from=Start date
+adminProgramsList.demographics.from=Fecha de inicio
 # Label of the field for the end of the date range.
 adminProgramsList.demographics.until=End date
 # Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
