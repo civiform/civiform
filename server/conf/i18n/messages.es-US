@@ -2259,7 +2259,7 @@ adminProgramImport.steps.paste.heading=Pega el código JSON en el campo que apar
 # Description of a step for importing a program.
 adminProgramImport.steps.paste.description=Localiza el código JSON en tu navegador o en tu dispositivo local. Copia el código y pégalo en el campo que aparece a continuación.
 # Title of a step for importing a program.
-adminProgramImport.steps.preview.heading=Preview program before saving
+adminProgramImport.steps.preview.heading=Obtén una vista previa del programa antes de guardar
 # Description of a step for importing a program.
 adminProgramImport.steps.preview.description=Review your program information, name and questions, for any errors. If something looks out of place, you can delete and start the process over.
 # Title of a step for importing a program.
