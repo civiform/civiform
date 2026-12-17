@@ -1928,9 +1928,9 @@ adminApplicationsList.table.submittedBy=Enviada por
 # Screen reader label of the checkbox that selects one application. {0} is the name of the applicant and the application ID.
 adminApplicationsList.table.select=Seleccionar {0}
 # Shown when the applicant meets the eligibility requirements.
-adminApplicationsList.table.eligible=Meets eligibility
+adminApplicationsList.table.eligible=Cumple los requisitos de elegibilidad
 # Shown when the applicant does not meet the eligibility requirements.
-adminApplicationsList.table.notEligible=Doesn''t meet eligibility
+adminApplicationsList.table.notEligible=No cumple los requisitos de elegibilidad
 # Heading of the dialog for downloading applications.
 adminApplicationsList.download.heading=Download application data
 # Screen reader heading above the options for which applications to download.
