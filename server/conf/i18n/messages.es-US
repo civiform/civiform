@@ -2008,7 +2008,7 @@ adminApplication.statusChange.confirm=Confirmar
 # Heading of the page for managing the statuses applications to a program can have.
 adminProgramStatuses.heading=Gestiona el estado de solicitud
 # Button that opens the translations of the program.
-adminProgramStatuses.manageTranslations=Manage translations
+adminProgramStatuses.manageTranslations=Gestionar traducciones
 # Button that opens the dialog for creating a status, and the heading of that dialog.
 adminProgramStatuses.create=Create a new status
 # Number of statuses when there is exactly one.
