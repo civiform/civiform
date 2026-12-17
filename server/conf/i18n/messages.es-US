@@ -2516,9 +2516,9 @@ adminApiKeys.card.lastUsedBy=Usada por última vez por {0}
 # How many times an API key has been used. {0} is a number.
 adminApiKeys.card.callCount=Recuento de llamadas: {0}
 # When an API key was retired. {0} is a date.
-adminApiKeys.card.retired=Retired {0}
+adminApiKeys.card.retired=Se retiró el {0}
 # Column header for the name of a program an API key can access.
-adminApiKeys.card.programName=Program name
+adminApiKeys.card.programName=Nombre del programa
 # Column header for the URL-friendly identifier of a program an API key can access.
 adminApiKeys.card.programSlug=Identificador del programa
 # Column header for the type of access an API key has to a program.
