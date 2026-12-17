@@ -405,9 +405,9 @@ adminTiGroupMembers.back=Volver a todos los intermediarios
 # Label of the field for the email address of a member to add to the group.
 adminTiGroupMembers.emailAddress=Dirección de correo electrónico del miembro
 # Button that adds a member to the group.
-adminTiGroupMembers.add=Add
+adminTiGroupMembers.add=Agregar
 # Column header for the name and email address of a group member.
-adminTiGroupMembers.members=Members
+adminTiGroupMembers.members=Miembros
 # Column header for whether a group member has signed in.
 adminTiGroupMembers.status=Status
 # Column header for the button that removes a group member.
