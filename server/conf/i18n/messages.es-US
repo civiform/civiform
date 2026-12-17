@@ -1890,7 +1890,7 @@ adminApplicationsList.filter.until=Hasta
 # Label of the search field that filters the list of applications.
 adminApplicationsList.filter.search=Buscar por nombre, correo electrónico, número de teléfono o ID de solicitud
 # Label of the selector that filters applications by status.
-adminApplicationsList.filter.status=Application status
+adminApplicationsList.filter.status=Estado de la solicitud
 # Heading above the options that are not a specific status.
 adminApplicationsList.filter.status.general=General
 # Option that shows applications with any status.
