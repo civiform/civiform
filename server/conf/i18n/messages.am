@@ -1260,7 +1260,7 @@ adminQuestionsList.card.restore=ወደነበረበት መመለስ ማህደር 
 #------------------------------------------------------------------------------#
 
 # Note at the top of the question form. {0} is a red asterisk.
-adminQuestionForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
+adminQuestionForm.requiredFieldsNote=ማስታወሻ፦ በ {0} ምልክት የተደረገባቸው መስኮች አስፈላጊ ናቸው።
 # Heading above the fields applicants can see.
 adminQuestionForm.applicantSection.heading=Visible to applicants
 # Explanation shown when a question belongs to an enumerator, a question that asks applicants to list entities such as household members.
