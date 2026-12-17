@@ -41,10 +41,20 @@
       ></div>
     </div>
   </div>
-  <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'minEntities', ${model.enumeratorImprovementsEnabled} ? #{input.repeatedSet.minListCount} : #{input.repeatedSet.minEntities}, ${questionForm.getMinEntities().isPresent() ? questionForm.getMinEntities().getAsInt() : null}, '0', '')}"
-  ></div>
-  <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'maxEntities', ${model.enumeratorImprovementsEnabled} ? #{input.repeatedSet.maxListCount} : #{input.repeatedSet.maxEntities}, ${questionForm.getMaxEntities().isPresent() ? questionForm.getMaxEntities().getAsInt() : null}, '1', '')}"
-  ></div>
+  <cf:input
+    th:id="${model.randomFieldId()}"
+    name="minEntities"
+    type="number"
+    th:label="${model.enumeratorImprovementsEnabled} ? #{input.repeatedSet.minListCount} : #{input.repeatedSet.minEntities}"
+    th:value="${questionForm.getMinEntities().isPresent() ? questionForm.getMinEntities().getAsInt() : null}"
+    min="0"
+  />
+  <cf:input
+    th:id="${model.randomFieldId()}"
+    name="maxEntities"
+    type="number"
+    th:label="${model.enumeratorImprovementsEnabled} ? #{input.repeatedSet.maxListCount} : #{input.repeatedSet.maxEntities}"
+    th:value="${questionForm.getMaxEntities().isPresent() ? questionForm.getMaxEntities().getAsInt() : null}"
+    min="1"
+  />
 </th:block>

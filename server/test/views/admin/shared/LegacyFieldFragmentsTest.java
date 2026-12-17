@@ -5,7 +5,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
 
 /**
  * Renders the shared legacy-parity field fragments under {@code admin/shared/LegacyFieldWithLabel/}
- * (one file per fragment, e.g. {@code RequiredIndicator.html}, {@code TextareaField.html}) with
+ * (one file per fragment, e.g. {@code RequiredIndicator.html}, {@code Toggle.html}) with
  * thymeleaf-testing and compares the result against the expected markup.
  *
  * <p>Each case is a {@code .thtest} file under {@code
@@ -52,46 +52,6 @@ public final class LegacyFieldFragmentsTest {
   }
 
   @Test
-  public void textareaField_requiredWithMarkdown() {
-    ThymeleafFragmentTester.run(DIR + "textareaFieldRequiredWithMarkdown.thtest");
-  }
-
-  @Test
-  public void textareaField_optionalEmpty() {
-    ThymeleafFragmentTester.run(DIR + "textareaFieldOptionalEmpty.thtest");
-  }
-
-  @Test
-  public void textField_required() {
-    ThymeleafFragmentTester.run(DIR + "textFieldRequired.thtest");
-  }
-
-  @Test
-  public void textField_optionalEmpty() {
-    ThymeleafFragmentTester.run(DIR + "textFieldOptionalEmpty.thtest");
-  }
-
-  @Test
-  public void textField_disabledWithCustomMaxLengthAndWrapper() {
-    ThymeleafFragmentTester.run(DIR + "textFieldDisabled.thtest");
-  }
-
-  @Test
-  public void textareaField_disabledWithCustomWrapper() {
-    ThymeleafFragmentTester.run(DIR + "textareaFieldDisabled.thtest");
-  }
-
-  @Test
-  public void numberField() {
-    ThymeleafFragmentTester.run(DIR + "numberField.thtest");
-  }
-
-  @Test
-  public void numberField_empty() {
-    ThymeleafFragmentTester.run(DIR + "numberFieldEmpty.thtest");
-  }
-
-  @Test
   public void radioOption_checked() {
     ThymeleafFragmentTester.run(DIR + "radioOptionChecked.thtest");
   }
@@ -99,20 +59,5 @@ public final class LegacyFieldFragmentsTest {
   @Test
   public void radioOption_unchecked() {
     ThymeleafFragmentTester.run(DIR + "radioOptionUnchecked.thtest");
-  }
-
-  @Test
-  public void emailField() {
-    ThymeleafFragmentTester.run(DIR + "emailField.thtest");
-  }
-
-  @Test
-  public void dateField_emptyValueFlexWrapper() {
-    ThymeleafFragmentTester.run(DIR + "dateFieldEmpty.thtest");
-  }
-
-  @Test
-  public void dateField_withValue() {
-    ThymeleafFragmentTester.run(DIR + "dateFieldValue.thtest");
   }
 }

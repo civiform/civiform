@@ -118,10 +118,8 @@ class AdminPrograms {
       /* fieldElement= */ externalLink,
       /* shouldDisable= */ disableExternalLink,
     )
-    this.updateRequiredIndicatorState(
-      /* fieldSelector= */ 'label[for="program-external-link-input"]',
-      /* shouldHide= */ programType !== ProgramType.EXTERNAL,
-    )
+    // The required attribute also drives the label's CSS asterisk.
+    externalLink.required = programType === ProgramType.EXTERNAL
 
     // Notification preferences
     const disableNotificationPreferences = programType === ProgramType.EXTERNAL
@@ -157,14 +155,6 @@ class AdminPrograms {
     this.updateTextFieldSelectorsDisabledState(
       /* fieldSelectors= */ 'textarea[id^="apply-step"]',
       /* shouldDisable= */ disableApplicationSteps,
-    )
-    this.updateRequiredIndicatorState(
-      /* fieldSelector= */ 'label[for="apply-step-1-title"]',
-      /* shouldHide= */ disableApplicationSteps,
-    )
-    this.updateRequiredIndicatorState(
-      /* fieldSelector= */ 'label[for="apply-step-1-description"]',
-      /* shouldHide= */ disableApplicationSteps,
     )
 
     // Confirmation message

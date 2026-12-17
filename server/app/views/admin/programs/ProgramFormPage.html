@@ -14,9 +14,12 @@
 
 <th:block th:fragment="content">
   <div class="padding-y-4 spacing-2">
+    <!--/* novalidate: required only drives the label asterisk. The server
+         validates, and a blank external link is allowed. */-->
     <form
       method="POST"
       id="program-details-form"
+      novalidate
       class="maxw-mobile-lg spacing-4"
       th:data-default-confirmation-message="${model.defaultConfirmationMessage}"
       th:action="${model.formActionUrl}"
@@ -28,21 +31,36 @@
         ></h2>
 
         <!--/* Program name */-->
-        <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField('program-display-name-input', 'localizedDisplayName', #{adminProgramForm.name}, ${model.displayName}, true, false, '10000', '')}"
-        ></div>
+        <cf:input
+          id="program-display-name-input"
+          name="localizedDisplayName"
+          th:label="#{adminProgramForm.name}"
+          th:value="${model.displayName}"
+          maxlength="10000"
+          required="true"
+        />
 
         <!--/* Short description */-->
-        <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField('program-display-short-description-input', 'localizedShortDescription', #{adminProgramForm.shortDescription}, ${model.shortDescription}, true, false, '100', '')}"
-        ></div>
+        <cf:input
+          id="program-display-short-description-input"
+          name="localizedShortDescription"
+          th:label="#{adminProgramForm.shortDescription}"
+          th:value="${model.shortDescription}"
+          maxlength="100"
+          required="true"
+        />
 
         <!--/* Program slug: editable only at first creation. The editable
                label has a leading space. */-->
         <th:block th:if="${model.slugEditable}">
-          <div
-            th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField('program-slug', 'adminName', | #{adminProgramForm.slug.new}|, ${model.adminName}, true, false, '10000', '')}"
-          ></div>
+          <cf:input
+            id="program-slug"
+            name="adminName"
+            th:label="| #{adminProgramForm.slug.new}|"
+            th:value="${model.adminName}"
+            maxlength="10000"
+            required="true"
+          />
         </th:block>
         <div th:unless="${model.slugEditable}" class="spacing-05">
           <p
@@ -59,9 +77,13 @@
         </div>
 
         <!--/* Admin description */-->
-        <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('program-description-textarea', 'adminDescription', #{adminProgramForm.adminNote}, ${model.adminDescription}, false, false, false, false, '')}"
-        ></div>
+        <cf:textarea
+          id="program-description-textarea"
+          name="adminDescription"
+          th:label="#{adminProgramForm.adminNote}"
+          th:value="${model.adminDescription}"
+          maxlength="10000"
+        />
 
         <!--/* Program type */-->
         <fieldset id="program-type" class="usa-fieldset">
@@ -196,10 +218,19 @@
           ></div>
         </fieldset>
 
-        <!--/* Program external link */-->
-        <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField('program-external-link-input', 'externalLink', #{adminProgramForm.externalLink}, ${model.externalLink}, ${model.externalProgram}, ${model.disableExternalLink}, '10000', '')}"
-        ></div>
+        <!--/* Program external link. Required only for external programs;
+             admin_programs.ts toggles required and disabled when the
+             program type changes. */-->
+        <cf:input
+          id="program-external-link-input"
+          name="externalLink"
+          th:label="#{adminProgramForm.externalLink}"
+          th:value="${model.externalLink}"
+          maxlength="10000"
+          th:required="${model.externalProgram}"
+          th:disabled="${model.disableExternalLink}"
+          th:readonly="${model.disableExternalLink}"
+        />
 
         <!--/* Email notifications */-->
         <fieldset class="usa-fieldset">
@@ -232,9 +263,20 @@
         ></h2>
 
         <!--/* Program long description */-->
-        <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('program-display-description-textarea', 'localizedDisplayDescription', #{adminProgramForm.overview.description}, ${model.displayDescription}, false, ${model.disableLongDescription}, true, false, '')}"
-        ></div>
+        <div>
+          <cf:textarea
+            id="program-display-description-textarea"
+            name="localizedDisplayDescription"
+            th:label="#{adminProgramForm.overview.description}"
+            th:value="${model.displayDescription}"
+            maxlength="10000"
+            th:disabled="${model.disableLongDescription}"
+            th:readonly="${model.disableLongDescription}"
+          />
+          <span
+            th:replace="~{admin/shared/LegacyFieldWithLabel/MarkdownIndicator :: markdownIndicatorNoLink('Markdown is supported')}"
+          ></span>
+        </div>
       </section>
 
       <!--/* Application steps. step.index is zero-based: field names use
@@ -252,12 +294,31 @@
             th:with="stepNumber=${step.index + 1}"
             th:id="|apply-step-${stepNumber}-div|"
           >
-            <div
-              th:replace="~{admin/shared/LegacyFieldWithLabel/TextField :: textField(|apply-step-${stepNumber}-title|, |applicationSteps[${step.index}][title]|, #{adminProgramForm.steps.title(${#strings.toString(stepNumber)})}, ${step.title}, ${step.required}, ${model.disableApplicationSteps}, '10000', '')}"
-            ></div>
-            <div
-              th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField(|apply-step-${stepNumber}-description|, |applicationSteps[${step.index}][description]|, #{adminProgramForm.steps.description(${#strings.toString(stepNumber)})}, ${step.description}, ${step.required}, ${model.disableApplicationSteps}, true, false, '')}"
-            ></div>
+            <cf:input
+              th:id="|apply-step-${stepNumber}-title|"
+              th:name="|applicationSteps[${step.index}][title]|"
+              th:label="#{adminProgramForm.steps.title(${#strings.toString(stepNumber)})}"
+              th:value="${step.title}"
+              maxlength="10000"
+              th:required="${step.required}"
+              th:disabled="${model.disableApplicationSteps}"
+              th:readonly="${model.disableApplicationSteps}"
+            />
+            <div>
+              <cf:textarea
+                th:id="|apply-step-${stepNumber}-description|"
+                th:name="|applicationSteps[${step.index}][description]|"
+                th:label="#{adminProgramForm.steps.description(${#strings.toString(stepNumber)})}"
+                th:value="${step.description}"
+                maxlength="10000"
+                th:required="${step.required}"
+                th:disabled="${model.disableApplicationSteps}"
+                th:readonly="${model.disableApplicationSteps}"
+              />
+              <span
+                th:replace="~{admin/shared/LegacyFieldWithLabel/MarkdownIndicator :: markdownIndicatorNoLink('Markdown is supported')}"
+              ></span>
+            </div>
           </div>
         </th:block>
       </section>
@@ -287,9 +348,20 @@
           </div>
         </div>
 
-        <div
-          th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('program-confirmation-message-textarea', 'localizedConfirmationMessage', #{adminProgramForm.confirmation.message}, ${model.confirmationMessage}, false, ${model.disableConfirmationMessage}, true, false, '')}"
-        ></div>
+        <div>
+          <cf:textarea
+            id="program-confirmation-message-textarea"
+            name="localizedConfirmationMessage"
+            th:label="#{adminProgramForm.confirmation.message}"
+            th:value="${model.confirmationMessage}"
+            maxlength="10000"
+            th:disabled="${model.disableConfirmationMessage}"
+            th:readonly="${model.disableConfirmationMessage}"
+          />
+          <span
+            th:replace="~{admin/shared/LegacyFieldWithLabel/MarkdownIndicator :: markdownIndicatorNoLink('Markdown is supported')}"
+          ></span>
+        </div>
       </section>
 
       <div class="display-flex flex-align-center flex-justify">

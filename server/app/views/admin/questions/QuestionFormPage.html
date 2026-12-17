@@ -71,13 +71,32 @@
               </div>
             </div>
 
-            <div
-              th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('question-text-textarea', 'questionText', #{adminQuestionForm.questionText}, ${model.questionText}, true, false, true, true, '')}"
-            ></div>
+            <div>
+              <cf:textarea
+                id="question-text-textarea"
+                name="questionText"
+                th:label="#{adminQuestionForm.questionText}"
+                th:value="${model.questionText}"
+                maxlength="10000"
+                required="true"
+              />
+              <span
+                th:replace="~{admin/shared/LegacyFieldWithLabel/MarkdownIndicator :: markdownIndicator('Markdown is supported, ')}"
+              ></span>
+            </div>
             <th:block th:if="${model.showHelpText}">
-              <div
-                th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField('question-help-text-textarea', 'questionHelpText', #{adminQuestionForm.helpText}, ${model.questionHelpText}, false, false, true, true, '')}"
-              ></div>
+              <div>
+                <cf:textarea
+                  id="question-help-text-textarea"
+                  name="questionHelpText"
+                  th:label="#{adminQuestionForm.helpText}"
+                  th:value="${model.questionHelpText}"
+                  maxlength="10000"
+                />
+                <span
+                  th:replace="~{admin/shared/LegacyFieldWithLabel/MarkdownIndicator :: markdownIndicator('Markdown is supported, ')}"
+                ></span>
+              </div>
             </th:block>
 
             <div
@@ -238,9 +257,13 @@
               </div>
             </th:block>
 
-            <div
-              th:replace="~{admin/shared/LegacyFieldWithLabel/TextareaField :: textareaField(${model.randomFieldId()}, 'questionDescription', #{adminQuestionForm.adminNote}, ${model.questionDescription}, false, false, false, false, '')}"
-            ></div>
+            <cf:textarea
+              th:id="${model.randomFieldId()}"
+              name="questionDescription"
+              th:label="#{adminQuestionForm.adminNote}"
+              th:value="${model.questionDescription}"
+              maxlength="10000"
+            />
 
             <!--/* The enumerator select is disabled when editing, or when the admin may not
                  choose an enumerator (creating a repeated question under a fixed enumerator).
