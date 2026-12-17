@@ -1298,7 +1298,7 @@ adminQuestionForm.adminSection.heading=ለአስተዳዳሪዎች ብቻ ይታ
 # Label of the field for the unique name of a new question.
 adminQuestionForm.adminId.new=አስተዳደራዊ ለዪ። ይህ እሴት በኋላ ላይ ሊቀየር አይችልም
 # Hint for the field for the unique name of a new question.
-adminQuestionForm.adminId.hint=This will be used to identify questions in the API and CSV export. It will be formatted so that white spaces are replaced with underscores, uppercase letters are converted to lowercase and all non-alphabetic characters are stripped.
+adminQuestionForm.adminId.hint=ይህ በAPI እና CSV ወደውጪ ማውጣት ውስጥ ጥያቄዎችን ለመለየት ጥቅም ላይ ይውላል። ነጭ ባዶ ቦታዎች በታችኛው ሰረዝ እንዲተኩ፣ አቢይ ፊደላት ወደ ንኡስ ፊደላት እንዲቀየሩ እና ሁሉም ፊደላዊ ያልሆኑ ቁምፊዎች እንዲወጡ ቅርጸት ይደረግበታል።
 # Text preceding a preview of how the unique name of the question appears in the API.
 adminQuestionForm.adminId.apiPreview=Visible in the API as:
 # Label of the unique name of an existing question.
