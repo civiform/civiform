@@ -112,7 +112,7 @@ input.unlimitedFileUploadHint=Dooro hal ama faylal badan
 input.fileUploadMaxSizeHint=Fayl kasta waa iney ka yartahay {0} MB.
 # Hint placed above a file input, after the hint about the largest file size, listing the file types that can be
 # uploaded. {0} contains a comma-separated list of file type names, for example "JPEG, PNG, PDF".
-input.fileUploadAcceptedTypesHint=This question accepts {0} file types.
+input.fileUploadAcceptedTypesHint=Su'aashan waxey aqbalaysaa noocyada (0) ee faylal.
 # Screen reader text for the file input when exactly 1 file has already been uploaded.
 # Screen readers announce this when focusing the input, instead of the browser-native "No file selected" text.
 input.filesAlreadyUploadedAriaLabel.singular=1 fayl ayaa horay loo soo galiyay. Dooro fayl si aad wax badan usoo geliso.
