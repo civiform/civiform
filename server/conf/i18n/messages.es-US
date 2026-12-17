@@ -1326,7 +1326,7 @@ adminQuestionForm.primaryApplicantInfo.notUniversal=You cannot make this questio
 # Heading above the settings that control whether answers are in the demographic export.
 adminQuestionForm.demographic.heading=Ajustes de privacidad de los datos demográficos
 # Explanation of the demographic export settings.
-adminQuestionForm.demographic.description=The setting below only controls what is exported in the demographic export. Answers are always exported via the API.
+adminQuestionForm.demographic.description=El ajuste que aparece a continuación solo controla lo que se incluye en la exportación de datos demográficos. Las respuestas siempre se exportan a través de la API.
 # Option that leaves answers out of the demographic export.
 adminQuestionForm.demographic.exclude=Don''t include in demographic export
 # Option that includes answers in the demographic export.
