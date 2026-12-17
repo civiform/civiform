@@ -1425,7 +1425,7 @@ adminQuestionForm.yesNo.optionText=አማራጭ ጽሁፍ
 #------------------------------------------------------------------------------#
 
 # Screen reader label of the links that switch which language is being translated.
-adminQuestionTranslations.languageNav.ariaLabel=Translation language
+adminQuestionTranslations.languageNav.ariaLabel=የትርጉም ቋንቋ
 # Heading above the question text that can be translated.
 adminQuestionTranslations.details.heading=Applicant-visible question details
 # Link to edit the original English text of the question.
