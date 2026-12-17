@@ -2742,7 +2742,7 @@ devtools.addressChecker.serviceArea.form.ariaLabel=Buscar área de servicio
 # Heading of the alert shown when the service area form is unavailable.
 devtools.addressChecker.serviceArea.unavailable=No se puede mostrar la herramienta de validación de área
 # Heading preceding the result of a service area check.
-devtools.addressChecker.serviceArea.results.heading=Validation Result:
+devtools.addressChecker.serviceArea.results.heading=Resultado de la validación:
 # Heading for the table of service area results.
 devtools.addressChecker.serviceArea.results.details=Result Details
 # Column header for the ID of a service area.
