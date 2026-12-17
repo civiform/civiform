@@ -2293,7 +2293,7 @@ adminProgramImport.duplicates.all.description=ለማንኛውም ግላዊ ጥ�
 # Option to choose what to do with each question that already exists.
 adminProgramImport.duplicates.all.decideForEach=ለእያንዳንዱ የድግግሞሽ ጥያቄ በግል ይወስኑ
 # Option to use the questions that already exist.
-adminProgramImport.duplicates.all.useExisting=Use the existing questions
+adminProgramImport.duplicates.all.useExisting=ነባር ጥያቄዎችን ይጠቀሙ
 # Option to create copies of the questions that already exist.
 adminProgramImport.duplicates.all.createDuplicates=Create new duplicate questions
 # Option to replace the questions that already exist.
