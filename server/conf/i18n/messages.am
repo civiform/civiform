@@ -1227,9 +1227,9 @@ adminQuestionsList.programs.removed=ይህ ጥያቄ ከሚከተለው ተወ�
 # Note shown below the list of programs that use a question.
 adminQuestionsList.programs.refreshNote=ማስታወሻ፦ ይህ ዝርዝር በራስ ሰር አይታደስም። በተናጠል ትር ውስጥ ባለ ፕሮግራም ላይ ማስተካከያዎች ከተደረጉ፣ ገጹ እስኪታደስ ድረስ አይንጸባረቁም።
 # Question asked before a draft of a question is discarded.
-adminQuestionsList.discard.confirm=Are you sure you want to discard this draft?
+adminQuestionsList.discard.confirm=ይህንን ረቂቅ ለማስወገድ እንደሚፈልጉ እርግጠኛ ነዎት?
 # Button that confirms discarding a draft of a question.
-adminQuestionsList.discard.button=Discard
+adminQuestionsList.discard.button=አስወግድ
 # Button that shows which programs use a question.
 adminQuestionsList.card.seeList=See list
 # Label preceding the administrative identifier of a question.
