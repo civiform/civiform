@@ -2275,7 +2275,7 @@ adminProgramImport.json.sizeNote=ማስታወሻ፦ ከ256,000 ቁምፊዎች �
 # Screen reader label of the field for the program to import.
 adminProgramImport.json.label=ፕሮግራም JSON
 # Placeholder of the field for the program to import.
-adminProgramImport.json.placeholder=Paste the JSON file contents into this box.
+adminProgramImport.json.placeholder=የJSON ፋይል ይዘቶችን ወደዚህ ሳጥን ይለጥፉ።
 # Button that shows a preview of the program to import.
 adminProgramImport.json.preview=Preview program
 # Button that restarts importing a program after an error.
