@@ -1324,7 +1324,7 @@ adminQuestionForm.primaryApplicantInfo.heading=የዋና አመልካች መረ�
 # Shown when the primary applicant information settings are unavailable.
 adminQuestionForm.primaryApplicantInfo.notUniversal=ይህንን ጥያቄ ዋና የአመልካች መረጃ ጥያቄ ማድረግ አይችሉም ምክንያቱም ጥያቄው ዓለማ አቀፍ ጥያቄ አይደለም።
 # Heading above the settings that control whether answers are in the demographic export.
-adminQuestionForm.demographic.heading=Demographic data privacy settings
+adminQuestionForm.demographic.heading=የስነ ሕዝብ አወቃቀር ውሂብ የግላዊነት ቅንብሮች
 # Explanation of the demographic export settings.
 adminQuestionForm.demographic.description=The setting below only controls what is exported in the demographic export. Answers are always exported via the API.
 # Option that leaves answers out of the demographic export.
