@@ -1410,7 +1410,7 @@ adminQuestionForm.text.maxLength=ከፍተኛ ርዝመት
 # Label of the field for the smallest number applicants can enter.
 adminQuestionForm.number.min=አነስተኛ እሴት
 # Label of the field for the largest number applicants can enter.
-adminQuestionForm.number.max=Maximum value
+adminQuestionForm.number.max=ከፍተኛ እሴት
 # Explanation of which phone numbers a phone question accepts.
 adminQuestionForm.phone.description=This supports only US and CA phone numbers. If you need other international numbers, please use a Text question.
 # Label above the answer options a yes/no question can show.
