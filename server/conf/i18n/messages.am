@@ -2126,7 +2126,7 @@ adminProgramForm.type.external=ውጫዊ ፕሮግራም
 # Explanation of the external program option.
 adminProgramForm.type.external.description=የዚህ ፕሮግራም የመረጃ ካርድ በውጫዊ ድር ጣቢያ ላይ የፕሮግራም ዝርዝሮችን ይከፍታል።
 # Option for the program that helps applicants find other programs.
-adminProgramForm.type.preScreener=Pre-screener
+adminProgramForm.type.preScreener=ቅድመ-ልየታ አድራጊ
 # Explanation of the pre-screener option.
 adminProgramForm.type.preScreener.description=This program informational card will always appear at the top of the Programs and Services page. Only one program can be a screener.
 # Heading above the options for whether applicants who are not eligible can apply.
