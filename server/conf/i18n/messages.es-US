@@ -1195,7 +1195,7 @@ map.mapPreviewText=El mapa se mostrará aquí
 #------------------------------------------------------------------------------#
 
 # Heading of the page that lists all questions.
-adminQuestionsList.heading=All questions
+adminQuestionsList.heading=Todas las preguntas
 # Button that opens a menu of question types to create.
 adminQuestionsList.createQuestion=Create new question
 # Label and placeholder of the field that filters the list of questions.
