@@ -1292,7 +1292,7 @@ adminQuestionForm.image.existing.afterFileName=። አዲስ ፋይል መምረ
 # Hint for the image upload field. {0} is a number of megabytes.
 adminQuestionForm.image.maxSize=ለሚሰቀለው ምስል ከፍተኛው መጠን {0} ሜባ ነው።
 # Button that deletes the image uploaded for the question.
-adminQuestionForm.image.delete=Delete image
+adminQuestionForm.image.delete=ምስልን ሰርዝ
 # Heading above the fields applicants cannot see.
 adminQuestionForm.adminSection.heading=Visible to administrators only
 # Label of the field for the unique name of a new question.
