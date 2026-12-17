@@ -2188,7 +2188,7 @@ adminProgramForm.manageQuestions=Manage questions
 # Heading of the dialog shown when another program is already the pre-screener.
 adminProgramForm.preScreenerChange.heading=¿Confirmas el cambio de evaluación previa de elegibilidad?
 # Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
-adminProgramForm.preScreenerChange.beforeName=El proceso de evaluación se cambiará de
+adminProgramForm.preScreenerChange.beforeName=La evaluación previa de elegibilidad cambiará de
 # Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
 adminProgramForm.preScreenerChange.afterName=to the current program.
 # Question asked before changing which program is the pre-screener.
