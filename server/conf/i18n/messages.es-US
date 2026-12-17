@@ -1300,7 +1300,7 @@ adminQuestionForm.adminId.new=Identificador administrativo. Este valor no se pue
 # Hint for the field for the unique name of a new question.
 adminQuestionForm.adminId.hint=Esto se usará para identificar preguntas en la API y en la exportación a CSV. Se aplicará un formato en el que los espacios en blanco se sustituirán por guiones bajos, las letras mayúsculas se convertirán en minúsculas y todos los caracteres no alfabéticos se descartarán.
 # Text preceding a preview of how the unique name of the question appears in the API.
-adminQuestionForm.adminId.apiPreview=Visible in the API as:
+adminQuestionForm.adminId.apiPreview=Visible en la API como:
 # Label of the unique name of an existing question.
 adminQuestionForm.adminId.existing=Administrative identifier. This value can''t be changed
 # Label of the field for a note about the question that only admins see.
