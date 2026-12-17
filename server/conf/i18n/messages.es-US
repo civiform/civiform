@@ -2122,13 +2122,13 @@ adminProgramForm.type.default=Programa de CiviForm
 # Explanation of the CiviForm program option.
 adminProgramForm.type.default.description=La tarjeta informativa de este programa abrirá los detalles del programa en el sitio web de CiviForm.
 # Option for a program that is hosted on another website.
-adminProgramForm.type.external=External program
+adminProgramForm.type.external=Programa externo
 # Explanation of the external program option.
 adminProgramForm.type.external.description=La tarjeta informativa de este programa abrirá los detalles del programa en un sitio web externo.
 # Option for the program that helps applicants find other programs.
 adminProgramForm.type.preScreener=Evaluación previa de elegibilidad
 # Explanation of the pre-screener option.
-adminProgramForm.type.preScreener.description=Esta tarjeta informativa del programa aparecerá siempre en la parte superior de la página de Programas y Servicios. Solo un programa puede actuar como evaluación de elegibilidad.
+adminProgramForm.type.preScreener.description=La tarjeta informativa de este programa aparecerá siempre en la parte superior de la página de Programas y Servicios. Solo un programa puede actuar como evaluación de elegibilidad.
 # Heading above the options for whether applicants who are not eligible can apply.
 adminProgramForm.eligibility.heading=Program eligibility gating
 # Option that stops applicants who are not eligible from applying.
