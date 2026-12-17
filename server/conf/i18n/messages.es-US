@@ -2706,9 +2706,9 @@ devtools.addressChecker.noEndpoints={0} no tiene endpoints
 # Reason an address tool is unavailable. {0} is the name of a server setting.
 devtools.addressChecker.notEnabled={0} no se activó
 # Label for the latitude of a location.
-devtools.addressChecker.latitude=Latitude/Y
+devtools.addressChecker.latitude=Latitud/Y
 # Label for the longitude of a location.
-devtools.addressChecker.longitude=Longitude/X
+devtools.addressChecker.longitude=Longitud/X
 # Label for the field for the well-known ID, a number identifying the coordinate system of a location.
 devtools.addressChecker.wellKnownId=Well Known ID
 # Label for the selector of the service area to check.
