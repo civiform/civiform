@@ -2226,7 +2226,7 @@ adminProgramAdmins.existing.delete=ሰርዝ
 # Link back to the list of programs.
 adminProgramExport.back=ወደ ሁሉም ፕሮግራሞች ይመለሱ
 # Heading of the page for exporting a program to another CiviForm environment.
-adminProgramExport.heading=Export a program
+adminProgramExport.heading=ፕሮግራም ወደውጪ ላክ
 # Instructions for exporting a program.
 adminProgramExport.description=To export a program, either copy the JSON file content or download the JSON file to your local device.
 # Heading above the exported program. {0} is the name of the program.
