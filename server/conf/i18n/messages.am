@@ -2059,7 +2059,7 @@ adminProgramTranslations.languageNav.ariaLabel=የትርጉም ቋንቋ
 # Heading above the program text that can be translated.
 adminProgramTranslations.details.heading=ለአመልካች የሚታዩ የፕሮግራም ዝርዝሮች
 # Link to edit the original English text.
-adminProgramTranslations.editDefault=(edit default)
+adminProgramTranslations.editDefault=(ነባሪ ያርትዑ)
 # Label of the field for the translated name of the program.
 adminProgramTranslations.details.name=Program name
 # Label of the field for the translated description of the program.
