@@ -1374,7 +1374,7 @@ adminQuestionForm.option.moveUp=mover hacia arriba
 # Screen reader label of the button that deletes an answer option.
 adminQuestionForm.option.delete=eliminar
 # Screen reader label of the button that moves an answer option down in the list.
-adminQuestionForm.option.moveDown=move down
+adminQuestionForm.option.moveDown=mover hacia abajo
 # Button that adds an answer option to the question.
 adminQuestionForm.option.add=Add answer option
 # Question for the Yes/No setting that controls whether applicants can enter post office box addresses.
