@@ -2732,9 +2732,9 @@ devtools.addressChecker.correction.unavailable=No se puede mostrar la herramient
 # Heading for the results of an address correction lookup.
 devtools.addressChecker.correction.results.heading=Resultados de la corrección de dirección
 # Message shown when an address correction lookup has no results.
-devtools.addressChecker.correction.results.none=No results found
+devtools.addressChecker.correction.results.none=No se encontraron resultados
 # Row header for the well-known ID of an address correction result.
-devtools.addressChecker.correction.results.wellKnownId=WellKnownId
+devtools.addressChecker.correction.results.wellKnownId=ID bien conocido
 # Row header for how closely an address correction result matches the address entered.
 devtools.addressChecker.correction.results.score=Score
 # Screen reader label for the service area form.
