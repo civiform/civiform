@@ -1431,9 +1431,9 @@ adminQuestionTranslations.details.heading=Detalles de la pregunta visibles para 
 # Link to edit the original English text of the question.
 adminQuestionTranslations.details.editDefault=(editar predeterminado)
 # Shown instead of answer options for yes/no questions, which are already translated.
-adminQuestionTranslations.yesNoNote=Yes/No question options are pre-translated.
+adminQuestionTranslations.yesNoNote=Las opciones de las preguntas de sí/no están previamente traducidas.
 # Heading above the answer options that can be translated.
-adminQuestionTranslations.answerOptions.heading=Answer options
+adminQuestionTranslations.answerOptions.heading=Opciones de respuesta
 # Heading above the map question settings that can be translated.
 adminQuestionTranslations.settings.heading=Ajustes
 # Text before the "see how it works" link. Markdown is a format for styling text.
