@@ -9,7 +9,7 @@
     "@typescript-eslint/parser": "8.75.0",
     "eslint": "10.17.0",
     "eslint-config-google": "0.14.0",
-    "eslint-config-prettier": "10.1.9",
+    "eslint-config-prettier": "10.2.0",
     "eslint-plugin-no-unsanitized": "4.1.5",
     "eslint-plugin-playwright": "2.12.2",
     "prettier": "3.10.3",
