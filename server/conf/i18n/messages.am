@@ -1264,7 +1264,7 @@ adminQuestionForm.requiredFieldsNote=ማስታወሻ፦ በ {0} ምልክት የ
 # Heading above the fields applicants can see.
 adminQuestionForm.applicantSection.heading=ለአመልካቾች ይታያል
 # Explanation shown when a question belongs to an enumerator, a question that asks applicants to list entities such as household members.
-adminQuestionForm.repeated.description=By selecting an enumerator, you are creating a repeated question - a question that is asked for each repeated entity enumerated by the applicant.
+adminQuestionForm.repeated.description=ዘርዛሪን በመምረጥ፣ የተደገመ ጥያቄ እየፈጠሩ ነው፤ ይህም በአመልካቹ የተዘረዘረ ለእያንዳንዱ የተደገመ አካል የሚጠየቅ ጥያቄ።
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part before "$this".
 adminQuestionForm.repeated.reference.beforeThis=Please reference the applicant-defined repeated entity name to give the applicant context on which repeated entity they are answering the question for by using
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "$this" and "question's text".
