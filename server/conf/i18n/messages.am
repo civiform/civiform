@@ -2063,7 +2063,7 @@ adminProgramTranslations.editDefault=(ነባሪ ያርትዑ)
 # Label of the field for the translated name of the program.
 adminProgramTranslations.details.name=የፕሮግራም ስም
 # Label of the field for the translated description of the program.
-adminProgramTranslations.details.description=Program description
+adminProgramTranslations.details.description=የፕሮግራም መግለጫ
 # Label of the field for the translated message shown after applying to the program.
 adminProgramTranslations.details.confirmationMessage=Custom confirmation screen message
 # Label of the field for the translated description of the program image.
