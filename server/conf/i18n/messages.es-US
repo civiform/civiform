@@ -2520,7 +2520,7 @@ adminApiKeys.card.retired=Retired {0}
 # Column header for the name of a program an API key can access.
 adminApiKeys.card.programName=Program name
 # Column header for the URL-friendly identifier of a program an API key can access.
-adminApiKeys.card.programSlug=Program slug
+adminApiKeys.card.programSlug=Identificador del programa
 # Column header for the type of access an API key has to a program.
 adminApiKeys.card.permission=Permission
 # Button that permanently disables an API key.
