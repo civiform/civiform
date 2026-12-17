@@ -2502,7 +2502,7 @@ adminApiKeys.index.statusNav.ariaLabel=API የቁልፍ ሁኔታ
 # Message shown when the API keys list is empty. {0} is the lowercase status being viewed, such as "active".
 adminApiKeys.index.noKeysFound=ምንም {0} API ቁልፎች አልተገኙም።
 # Label shown before the ID of an API key.
-adminApiKeys.card.id=ID:
+adminApiKeys.card.id=መለያ፦
 # Label shown before the IP subnets allowed to use an API key.
 adminApiKeys.card.allowedSubnets=Allowed subnets:
 # Label shown before the date an API key expires.
