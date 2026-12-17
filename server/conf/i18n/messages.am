@@ -1890,9 +1890,9 @@ adminApplicationsList.filter.until=እስከ
 # Label of the search field that filters the list of applications.
 adminApplicationsList.filter.search=በስም፣ በኢሜይል፣ በስልክ ቁጥር ወይም በማመልከቻ መታወቂያ ይፈልጉ
 # Label of the selector that filters applications by status.
-adminApplicationsList.filter.status=Application status
+adminApplicationsList.filter.status=የማመልከቻ ሁኔታ
 # Heading above the options that are not a specific status.
-adminApplicationsList.filter.status.general=General
+adminApplicationsList.filter.status.general=ጠቅላላ
 # Option that shows applications with any status.
 adminApplicationsList.filter.status.any=Any application status
 # Option that shows applications that have no status.
