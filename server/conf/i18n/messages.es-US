@@ -1957,9 +1957,9 @@ adminApplication.program=Programa: {0}
 # Label of the selector for the status of the application.
 adminApplication.status=Estado:
 # Placeholder of the selector for the status of the application.
-adminApplication.status.placeholder=Choose an option:
+adminApplication.status.placeholder=Elige una opción:
 # Button that opens the note about the application, and the heading of the dialog it opens.
-adminApplication.note.edit=Edit note
+adminApplication.note.edit=Editar nota
 # Button that opens a dialog for writing a note about the application.
 adminApplication.note.add=Add note
 # Button that downloads the application as a PDF file.
