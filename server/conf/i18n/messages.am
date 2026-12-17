@@ -2265,11 +2265,11 @@ adminProgramImport.steps.preview.description=የእርስዎን የፕሮግራ�
 # Title of a step for importing a program.
 adminProgramImport.steps.save.heading=ፕሮግራምዎን ያስቀምጡ
 # Description of a step for importing a program.
-adminProgramImport.steps.save.description=Click Save to save the program to this environment. You should now be able to view the program in your program list.
+adminProgramImport.steps.save.description=ፕሮግራሙን ወደ እዚህ አካባቢ ለማስቀመጥ አስቀምጥ የሚለውን ጠቅ ያድርጉ። እርስዎ አሁን በፕሮግራም ዝርዝርዎ ውስጥ መመልከት ይገባዎታል።
 # Heading above the form for importing a program.
-adminProgramImport.json.heading=Program import
+adminProgramImport.json.heading=የፕሮግራም ማስገባት
 # Instructions above the form for importing a program.
-adminProgramImport.json.instructions=To import a program, copy the JSON file content and paste into the box below.
+adminProgramImport.json.instructions=ፕሮግራም ለማስገባት፣ የJSON ፋይል ይዘትን ይቅዱ እና ከታች ባለው ሳጥን ውስጥ ይለጥፉ።
 # Note about the largest program that can be imported.
 adminProgramImport.json.sizeNote=Note: Programs larger than 256,000 characters will cause an error. If you need to import a larger program, please contact the engineering team.
 # Screen reader label of the field for the program to import.
