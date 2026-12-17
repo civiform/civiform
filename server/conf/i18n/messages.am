@@ -1851,7 +1851,7 @@ adminProgramHeader.editProgramDetails=የፕሮግራም ዝርዝሮችን ያ�
 # Follows the number 1. The full text reads "1 screen, 5 questions".
 adminProgramCard.screen=ማያ ገጽ፣
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
-adminProgramCard.screens=screens,
+adminProgramCard.screens=ማያ ገጾች፣
 # Follows the number 1. The full text reads "3 screens, 1 question".
 adminProgramCard.question=question
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
