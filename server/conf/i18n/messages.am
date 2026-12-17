@@ -2152,7 +2152,7 @@ adminProgramForm.visibility.tiOnly=ታማኝ የመካከለኛ አካላት ብ
 # Option that shows the program only to trusted intermediaries the admin selects.
 adminProgramForm.visibility.selectedTi=ለተመረጡ የመካከለኛ አካላት ብቻ የሚታይ
 # Option that turns off the program.
-adminProgramForm.visibility.disabled=Disabled
+adminProgramForm.visibility.disabled=ተሰናክሏል
 # Label of the field for the URL of a program hosted on another website.
 adminProgramForm.externalLink=Link to program website
 # Heading above the email notification setting.
