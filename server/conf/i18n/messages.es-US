@@ -1286,7 +1286,7 @@ adminQuestionForm.helpText=Texto de ayuda de la pregunta que se muestra al solic
 # Label of the field for uploading an image shown with the question.
 adminQuestionForm.image.upload=Imagen por cargar
 # Text before the name of the image already uploaded for the question.
-adminQuestionForm.image.existing.beforeFileName=A file is currently uploaded for this question:
+adminQuestionForm.image.existing.beforeFileName=Actualmente hay un archivo cargado para esta pregunta:
 # Text after the name of the image already uploaded for the question.
 adminQuestionForm.image.existing.afterFileName=. Selecting a new file will replace it.
 # Hint for the image upload field. {0} is a number of megabytes.
