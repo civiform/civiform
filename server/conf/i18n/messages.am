@@ -2130,7 +2130,7 @@ adminProgramForm.type.preScreener=ቅድመ-ልየታ አድራጊ
 # Explanation of the pre-screener option.
 adminProgramForm.type.preScreener.description=የዚህ ፕሮግራም የመረጃ ካርድ  በፕሮግራሞች እና አገልግሎቶች ገጽ ላይ ሁልጊዜ ይታያል። አንድ ፕሮግራም ብቻ ለዪ አካል ሊሆን ይችላል።
 # Heading above the options for whether applicants who are not eligible can apply.
-adminProgramForm.eligibility.heading=Program eligibility gating
+adminProgramForm.eligibility.heading=የፕሮግራም ብቁነት በር
 # Option that stops applicants who are not eligible from applying.
 adminProgramForm.eligibility.gating=Only allow residents to submit applications if they meet all eligibility requirements
 # Option that lets applicants who are not eligible apply.
