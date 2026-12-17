@@ -308,7 +308,7 @@ label.errorEmailInUseForClientCreate=Esta dirección de correo electrónico ya e
 # Validation error message below email input when the TI tries to edit a client with an email that is already in use.
 label.errorEmailInUseForClientEdit=Esta dirección de correo electrónico ya está en uso. No se puede actualizar un solicitante si ya existe una cuenta.
 # Validation error shown when a TI enters an email that is not a valid email address format.
-validation.invalidEmailAddress=Please enter a valid email address
+validation.invalidEmailAddress=Introduce una dirección de correo electrónico válida
 # The label above the dropdown select field for the month of the client birth date.
 label.month=Mes
 # Label above the "Name" column of the community-based organization members table. Each entry will be listed as "Last name, First name".
