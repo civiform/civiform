@@ -1882,7 +1882,7 @@ adminProgramCard.applications=Solicitudes
 #------------------------------------------------------------------------------#
 
 # Heading above the date range that filters the list of applications.
-adminApplicationsList.filter.dateRange=Applications submitted
+adminApplicationsList.filter.dateRange=Solicitudes enviadas
 # Label of the field for the start of the date range.
 adminApplicationsList.filter.from=From
 # Label of the field for the end of the date range.
