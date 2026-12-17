@@ -2112,7 +2112,7 @@ adminProgramForm.slug.new=Crea un identificador para el programa. Este identific
 # Label of the unique identifier of a program hosted on another website.
 adminProgramForm.slug.external=El ID del programa. Este ID no se puede modificar.
 # Label of the URL of the program.
-adminProgramForm.slug.url=The URL for this program. This URL can''t be changed
+adminProgramForm.slug.url=La URL para este programa. Esta URL no se puede modificar.
 # Label of the field for a note about the program that only admins see.
 adminProgramForm.adminNote=Program note for administrative use only
 # Heading above the types a program can have.
