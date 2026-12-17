@@ -1199,7 +1199,7 @@ adminQuestionsList.heading=ሁሉም ጥያቄዎች
 # Button that opens a menu of question types to create.
 adminQuestionsList.createQuestion=አዲስ ጥያቄ ይፍጠሩ
 # Label and placeholder of the field that filters the list of questions.
-adminQuestionsList.search=Search questions
+adminQuestionsList.search=ጥያቄዎችን ይፈልጉ
 # Label of the selector that changes the order of the questions.
 adminQuestionsList.sortBy=Sort by
 # Button next to the field that filters the list of questions.
