@@ -2291,7 +2291,7 @@ adminProgramImport.duplicates.all.heading=ሁሉንም የተደጋገሙ ጥያ
 # Explanation of the options for all questions that already exist in this environment.
 adminProgramImport.duplicates.all.description=ለማንኛውም ግላዊ ጥያቄ አማራጭን መምረጥ ይህንን ምርጫ ይሽራል
 # Option to choose what to do with each question that already exists.
-adminProgramImport.duplicates.all.decideForEach=Decide for each duplicate question individually
+adminProgramImport.duplicates.all.decideForEach=ለእያንዳንዱ የድግግሞሽ ጥያዌ በግል ይወስኑ
 # Option to use the questions that already exist.
 adminProgramImport.duplicates.all.useExisting=Use the existing questions
 # Option to create copies of the questions that already exist.
