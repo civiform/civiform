@@ -13,7 +13,7 @@
       class="border-left-05 border-base-lighter padding-left-3"
       th:with="questionDropdownId=${'condition-' + conditionId + '-subcondition-' + subconditionId + '-question'}, scalarDropDownId=${'condition-' + conditionId + '-subcondition-' + subconditionId + '-scalar'},operatorDropdownId=${'condition-' + conditionId + '-subcondition-' + subconditionId + '-operator'}"
     >
-      <fieldset class="usa-fieldset usa-fieldset--no-legend">
+      <fieldset class="usa-fieldset">
         <legend
           class="usa-sr-only"
           th:text="${'Condition ' + conditionId + ' subcondition ' + subconditionId}"
