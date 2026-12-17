@@ -1314,7 +1314,7 @@ adminQuestionForm.geoJson.hint=Se debe introducir una URL para configurar los aj
 # Heading above the settings of the question.
 adminQuestionForm.settings.heading=Ajustes de la pregunta
 # Heading above the setting that makes the question a universal question.
-adminQuestionForm.universal.heading=Universal question
+adminQuestionForm.universal.heading=Pregunta universal
 # Explanation of universal questions.
 adminQuestionForm.universal.description=Universal questions will be recommended as a standardized type of question to be added to all programs.
 # Label of the toggle that makes the question a universal question.
