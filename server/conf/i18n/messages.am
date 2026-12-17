@@ -353,7 +353,7 @@ title.tiAccountSettings=የታመነ አገናኝ - የመለያ ቅንብሮች
 #------------------------------------------------------------------------------#
 
 # Screen reader label of the client list and account settings links on the trusted intermediary dashboard.
-tiAccount.nav.ariaLabel=Trusted Intermediary
+tiAccount.nav.ariaLabel=የታመነ መካከለኛ
 # Shown instead of the email address of an organization member who does not have one.
 tiAccount.noEmailAddress=(no email address)
 # Status of an organization member who has signed in.
