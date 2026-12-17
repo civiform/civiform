@@ -2116,7 +2116,7 @@ adminProgramForm.slug.url=La URL para este programa. Esta URL no se puede modifi
 # Label of the field for a note about the program that only admins see.
 adminProgramForm.adminNote=Nota del programa (solo para uso administrativo)
 # Heading above the types a program can have.
-adminProgramForm.type.heading=Program type
+adminProgramForm.type.heading=Tipo de programa
 # Option for a program applicants apply to in CiviForm.
 adminProgramForm.type.default=CiviForm program
 # Explanation of the CiviForm program option.
