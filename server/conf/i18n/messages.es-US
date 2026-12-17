@@ -1857,7 +1857,7 @@ adminProgramCard.question=pregunta
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
 adminProgramCard.questions=preguntas
 # Marks the published version of a program.
-adminProgramCard.active=Active
+adminProgramCard.active=Activo
 # Text preceding the date a program was published.
 adminProgramCard.publishedOn=Published on
 # Marks the unpublished version of a program.
