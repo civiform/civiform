@@ -2281,7 +2281,7 @@ adminProgramImport.json.preview=የፕሮግራም ቅድመ እይታን ይመ
 # Button that restarts importing a program after an error.
 adminProgramImport.tryAgain=እንደገና ይሞክሩ
 # Heading above the preview of the program to import.
-adminProgramImport.preview.heading=Program preview
+adminProgramImport.preview.heading=የፕሮግራም ቅድመ እይታ
 # Instructions above the preview of the program to import.
 adminProgramImport.preview.review=Please review the program name and details before saving.
 # Unique name of the program to import. {0} is the name.
