@@ -2184,7 +2184,7 @@ adminProgramForm.saveAndContinue=Guardar y continuar al siguiente paso
 # Button that saves changes to the program.
 adminProgramForm.save=Guardar
 # Link to the questions in the program. It is followed by an arrow.
-adminProgramForm.manageQuestions=Manage questions
+adminProgramForm.manageQuestions=Gestionar preguntas
 # Heading of the dialog shown when another program is already the pre-screener.
 adminProgramForm.preScreenerChange.heading=¿Confirmas el cambio de evaluación previa de elegibilidad?
 # Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
