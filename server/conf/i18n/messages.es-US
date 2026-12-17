@@ -1865,7 +1865,7 @@ adminProgramCard.draft=Borrador
 # Text preceding the date a draft program was last edited.
 adminProgramCard.editedOn=Fecha de edición
 # Shown when a program has been translated into all supported languages.
-adminProgramCard.translationComplete=Traducción completada
+adminProgramCard.translationComplete=Traducción completa
 # Shown when a program is missing translations.
 adminProgramCard.translationIncomplete=Traducción no completada
 # Screen reader label of the button that opens a menu of actions for a program.
