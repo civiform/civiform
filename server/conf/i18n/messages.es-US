@@ -1368,7 +1368,7 @@ adminQuestionForm.option.text=Texto de la opción
 # Text before a "see how it works" link. Markdown is a format for styling text.
 adminQuestionForm.option.markdown=Se admite algo de Markdown,
 # Label of the field for the number of points an answer option is worth.
-adminQuestionForm.option.score=Score
+adminQuestionForm.option.score=Puntuación
 # Screen reader label of the button that moves an answer option up in the list.
 adminQuestionForm.option.moveUp=move up
 # Screen reader label of the button that deletes an answer option.
