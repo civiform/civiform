@@ -2046,7 +2046,7 @@ adminProgramStatuses.delete.warning=Advertencia: Esto también eliminará cualqu
 # Label of the field for the name of a status.
 adminProgramStatuses.name=Nombre del estado
 # Label of the field for the email applicants get when they are given a status.
-adminProgramStatuses.emailBody=Enviar un correo electrónico al solicitante sobre el cambio de estado
+adminProgramStatuses.emailBody=Enviar al solicitante un correo electrónico sobre el cambio de estado
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM TRANSLATIONS                                                  #
