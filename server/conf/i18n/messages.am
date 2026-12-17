@@ -2138,7 +2138,7 @@ adminProgramForm.eligibility.notGating=ነዋሪዎች ሁሉንም የብቁነ
 # Heading above the setting that scores applications based on their answers.
 adminProgramForm.scoring.heading=የማመልከቻ ነጥብ አሰጣጥ - ለሚገቡ ማመልከቻዎች የመልስ ምርጫ ነጥቦችን ይተግብሩ
 # Label of the checkbox that scores applications based on their answers.
-adminProgramForm.scoring.enable=Enable application scoring
+adminProgramForm.scoring.enable=የማመልከቻ ነጥብ አሰጣጥን ያንቁ
 # Heading above the categories a program can be tagged with.
 adminProgramForm.categories.heading=Tag this program with 1 or more categories to make it easier to find
 # Heading above the options for who can see the program.
