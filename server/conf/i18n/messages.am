@@ -2196,14 +2196,14 @@ adminProgramForm.preScreenerChange.question=ለውጡን ለማረጋገጥ ይ�
 # Button that confirms changing which program is the pre-screener.
 adminProgramForm.preScreenerChange.confirm=አረጋግጥ
 # Screen reader label of the button that closes a dialog.
-adminProgramForm.close=Close
+adminProgramForm.close=ዝጋ
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM ADMINS - text for managing who administers a program          #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramAdmins.back=Back
+adminProgramAdmins.back=ተመለስ
 # Heading of the page for managing who administers a program. {0} is the name of the program.
 adminProgramAdmins.heading=Manage admins for program: {0}
 # Label of the field for the email address of an admin to add to the program.
