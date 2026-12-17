@@ -2540,9 +2540,9 @@ adminApiKeys.new.expiration.description=ይህ የAPI ቁልፍ ከዚህ በኋ
 # Label for the expiration date field on the new API key form.
 adminApiKeys.new.expiration.label=የአገልግሎት ጊዜ ማብቂያ ቀን
 # Heading for the allowed IP addresses section of the new API key form.
-adminApiKeys.new.subnet.heading=Allowed IP addresses
+adminApiKeys.new.subnet.heading=የተፈቀዱ የአይፒ አድራሻዎች
 # Description of the allowed IP addresses section as text before the CIDR notation link.
-adminApiKeys.new.subnet.description.beforeLink=Specify one or more comma-separated subnets using
+adminApiKeys.new.subnet.description.beforeLink=ተከታዩን በመጠቀም አንድ ወይም ከዚያ በላይ በነጠላ ሰረዝ የተለዩ subnet ይግለጹ
 # Visible text of the link to an explanation of CIDR notation, a format for writing IP address ranges.
 adminApiKeys.new.subnet.description.linkText=CIDR notation
 # Description of the allowed IP addresses section as text after the CIDR notation link.
