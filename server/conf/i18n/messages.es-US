@@ -2724,13 +2724,13 @@ devtools.addressChecker.correction.address2=Dirección 2
 # Label for the city of an address.
 devtools.addressChecker.correction.city=Ciudad
 # Label for the state of an address.
-devtools.addressChecker.correction.state=State
+devtools.addressChecker.correction.state=Estado
 # Label for the zip code of an address.
 devtools.addressChecker.correction.zip=Código postal
 # Heading of the alert shown when the address correction form is unavailable.
 devtools.addressChecker.correction.unavailable=No se puede mostrar la herramienta de corrección de direcciones
 # Heading for the results of an address correction lookup.
-devtools.addressChecker.correction.results.heading=Address Correction Results
+devtools.addressChecker.correction.results.heading=Resultados de la corrección de dirección
 # Message shown when an address correction lookup has no results.
 devtools.addressChecker.correction.results.none=No results found
 # Row header for the well-known ID of an address correction result.
