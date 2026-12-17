@@ -2134,7 +2134,7 @@ adminProgramForm.eligibility.heading=Control de elegibilidad para el programa
 # Option that stops applicants who are not eligible from applying.
 adminProgramForm.eligibility.gating=Permite que los residentes envíen solicitudes solo si cumplen con todos los requisitos de elegibilidad
 # Option that lets applicants who are not eligible apply.
-adminProgramForm.eligibility.notGating=Allow residents to submit applications even if they don''t meet eligibility requirements
+adminProgramForm.eligibility.notGating=Permite que los residentes envíen solicitudes incluso si no cumplen con los requisitos de elegibilidad
 # Heading above the setting that scores applications based on their answers.
 adminProgramForm.scoring.heading=Application scoring - apply answer option scores to submitted applications
 # Label of the checkbox that scores applications based on their answers.
