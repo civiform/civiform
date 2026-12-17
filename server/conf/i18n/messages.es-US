@@ -2291,7 +2291,7 @@ adminProgramImport.duplicates.all.heading=¿Cómo quieres gestionar todas las pr
 # Explanation of the options for all questions that already exist in this environment.
 adminProgramImport.duplicates.all.description=Se anulará esta selección si se selecciona una opción para cualquier pregunta individual
 # Option to choose what to do with each question that already exists.
-adminProgramImport.duplicates.all.decideForEach=Decide for each duplicate question individually
+adminProgramImport.duplicates.all.decideForEach=Decidir sobre cada pregunta duplicada de forma individual
 # Option to use the questions that already exist.
 adminProgramImport.duplicates.all.useExisting=Use the existing questions
 # Option to create copies of the questions that already exist.
