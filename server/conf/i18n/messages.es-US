@@ -2236,14 +2236,14 @@ adminProgramExport.json.copy=Copiar JSON
 # Button that downloads the exported program.
 adminProgramExport.json.download=Descargar JSON
 # Screen reader label of the field that contains the exported program.
-adminProgramExport.json.label=Program JSON
+adminProgramExport.json.label=JSON del programa
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM IMPORT                                                        #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramImport.back=Back to all programs
+adminProgramImport.back=Volver a todos los programas
 # Heading of the page for importing a program from another CiviForm environment.
 adminProgramImport.heading=Import an existing program
 # Explanation of importing a program.
