@@ -1973,7 +1973,7 @@ adminApplication.answeredOn=Respondida el {0}
 # Shown when an answer meets the eligibility requirements.
 adminApplication.eligible=Cumple los requisitos de elegibilidad
 # Shown when an answer does not meet the eligibility requirements.
-adminApplication.notEligible=Doesn''t meet eligibility
+adminApplication.notEligible=No cumple los requisitos de elegibilidad
 # Screen reader label of the field for the note about the application.
 adminApplication.note.label=Note
 # Button that closes a dialog without saving.
