@@ -2085,15 +2085,15 @@ adminProgramTranslations.status.email=የኢሜይል ይዘት
 # Heading above one screen of the application. {0} is the number of the screen.
 adminProgramTranslations.screen.heading=ገጽ እይታ {0}
 # Label of the field for the translated name of a screen.
-adminProgramTranslations.screen.name=Screen name
+adminProgramTranslations.screen.name=የገጽ እይታ ስም
 # Label of the field for the translated description of a screen.
-adminProgramTranslations.screen.description=Screen description
+adminProgramTranslations.screen.description=የገጽ እይታ መግለጫ
 # Label of the field for the translated message shown to applicants who are not eligible because of their answers on a screen.
-adminProgramTranslations.screen.eligibilityMessage=Screen eligibility message
+adminProgramTranslations.screen.eligibilityMessage=የገጽ እይታ ብቁነት መልእክት
 # Button that saves the translations. {0} is the name of a language.
-adminProgramTranslations.save=Save {0} updates
+adminProgramTranslations.save=የ{0} ዝመናዎችን ያስቀምጡ
 # Label above the original English text of a field being translated.
-adminProgramTranslations.englishText=English text:
+adminProgramTranslations.englishText=የእንግሊዝኛ ጽሑፍ፦
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM FORM - text for creating and editing programs                 #
