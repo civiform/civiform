@@ -1418,7 +1418,7 @@ adminQuestionForm.yesNo.selectOptions=የጥያቄ አማራጮችን ይምረ�
 # Label preceding the unique name of an answer option.
 adminQuestionForm.yesNo.adminId=የአስተዳዳሪ መታወቂያ፦
 # Label preceding the text of an answer option.
-adminQuestionForm.yesNo.optionText=Option text:
+adminQuestionForm.yesNo.optionText=አማራጭ ጽሁፍ
 
 #------------------------------------------------------------------------------#
 #  ADMIN QUESTION TRANSLATIONS                                                 #
