@@ -1822,11 +1822,11 @@ adminProgramsList.publish.confirm=ፕሮግራም ያትሙ
 # Heading of the warning shown before publishing every draft program.
 adminProgramsList.publishAll.warning.heading=በፕሮግራሞች ውስጥ ያሉ ሁሉም ረቂቅ ጥያቄዎች ይታተማሉ።
 # Explanation in the warning shown before publishing every draft program.
-adminProgramsList.publishAll.warning.description=Due to the nature of shared questions and versioning, all questions and programs will need to be published together.
+adminProgramsList.publishAll.warning.description=በተጋሩ ጥያዌዎች እና ስሪቶች ተፈጥሮ ምክንያት፣ ሁሉም ጥያቄዎች እና ፕሮግራሞች በጋራ መታተም ያስፈልጋቸዋል።
 # Shown when there are no draft programs or no draft questions to publish.
-adminProgramsList.publishAll.none=None
+adminProgramsList.publishAll.none=ምንም
 # Link to edit a draft program or draft question that is about to be published.
-adminProgramsList.publishAll.edit=Edit
+adminProgramsList.publishAll.edit=አርትዕ
 # Button that publishes every draft program and question.
 adminProgramsList.publishAll.confirm=Publish all draft programs and questions
 # Button that closes a dialog without publishing.
