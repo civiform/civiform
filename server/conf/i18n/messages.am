@@ -1808,7 +1808,7 @@ adminProgramsList.close=ዝጋ
 # Explanation shown in the demographic data dialog.
 adminProgramsList.demographics.description=ይህ በሁሉም ፕሮግራሞች ላሉ የሁሉም ማመልከቻዎች የስነ ሕዝብ አወቃቀር ውሂብን ያወርዳል። ወደውጪ ለሚላክ ውሂብ የቀን ክልልን ለመምረጥ ከታች ያሉትን ማጣሪያዎች ይጠቀሙ። ትልቅ የውሂብ ክልልን ከመረጡ ወይም ባዶ አድርገው ከተው፣ ውሂቡ ወደውጪ ለመላክ ቀስ ሊል ይችላል።
 # Heading above the date range that limits which applications are in the demographic data.
-adminProgramsList.demographics.dateRange=Applications submitted
+adminProgramsList.demographics.dateRange=የገቡ ማመልከቻዎች
 # Label of the field for the start of the date range.
 adminProgramsList.demographics.from=Start date
 # Label of the field for the end of the date range.
