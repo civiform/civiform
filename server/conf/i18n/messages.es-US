@@ -1209,7 +1209,7 @@ adminQuestionsList.universal.heading=Preguntas universales
 # Advice shown above the list of universal questions.
 adminQuestionsList.universal.recommendation=Recomendamos usar preguntas universales en tu programa para todas las cuestiones relacionadas con información personal y de contacto.
 # Heading above the questions that are not universal questions.
-adminQuestionsList.other.heading=All other questions
+adminQuestionsList.other.heading=Todas las demás preguntas
 # Heading above the questions that will be archived the next time programs are published.
 adminQuestionsList.archived.heading=Marked for archival
 # Number of questions in the list. {0} is a number.
