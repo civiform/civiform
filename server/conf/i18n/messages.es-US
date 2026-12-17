@@ -1239,7 +1239,7 @@ adminQuestionsList.card.adminNote=Nota de administrador:
 # Text preceding the date a question was last edited.
 adminQuestionsList.card.editedOn=Fecha de edición
 # Shown when a question has been translated into all supported languages.
-adminQuestionsList.card.translationComplete=Traducción completada
+adminQuestionsList.card.translationComplete=Traducción completa
 # Shown when a question is missing translations.
 adminQuestionsList.card.translationIncomplete=Translation incomplete
 # Button that opens the form for editing a question.
