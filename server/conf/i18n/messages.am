@@ -1934,7 +1934,7 @@ adminApplicationsList.table.notEligible=ብቁነትን አያሟላም
 # Heading of the dialog for downloading applications.
 adminApplicationsList.download.heading=የማመልከቻ ውሂብን ያውርዱ
 # Screen reader heading above the options for which applications to download.
-adminApplicationsList.download.choose=Applications to download
+adminApplicationsList.download.choose=የማውረድ ማመልከቻዎች
 # Option that downloads only the applications that match the filters.
 adminApplicationsList.download.currentResults=Current results
 # Option that downloads every application.
