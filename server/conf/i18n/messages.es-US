@@ -1900,9 +1900,9 @@ adminApplicationsList.filter.status.none=Solo solicitudes sin estado
 # Heading above the specific statuses.
 adminApplicationsList.filter.status.specific=Estados de solicitud
 # Button that applies the filters.
-adminApplicationsList.filter.apply=Filter
+adminApplicationsList.filter.apply=Filtrar
 # Link that removes the filters.
-adminApplicationsList.filter.clear=Clear
+adminApplicationsList.filter.clear=Borrar
 # Button that opens the dialog for downloading applications.
 adminApplicationsList.download.open=Download
 # Screen reader label of the selector for the status to give the selected applications.
