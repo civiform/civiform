@@ -2255,9 +2255,9 @@ adminProgramImport.steps.export.heading=Exporta tu programa desde tu otro entorn
 # Description of a step for importing a program.
 adminProgramImport.steps.export.description=Busca tu programa y selecciona la opción "Exportar programa" en el menú desplegable. Luego, copia o descarga el código JSON.
 # Title of a step for importing a program.
-adminProgramImport.steps.paste.heading=Pega el código JSON en el campo de abajo
+adminProgramImport.steps.paste.heading=Pega el código JSON en el campo que aparece a continuación
 # Description of a step for importing a program.
-adminProgramImport.steps.paste.description=Locate the JSON code in your browser or on your local device. Copy and paste the code into the field below.
+adminProgramImport.steps.paste.description=Localiza el código JSON en tu navegador o en tu dispositivo local. Copia el código y pégalo en el campo que aparece a continuación.
 # Title of a step for importing a program.
 adminProgramImport.steps.preview.heading=Preview program before saving
 # Description of a step for importing a program.
