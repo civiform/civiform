@@ -2249,7 +2249,7 @@ adminProgramImport.heading=ነባር ፕሮግራም ያስመጡ
 # Explanation of importing a program.
 adminProgramImport.description=በሌላ አካባቢ የሚገኝ ፕሮግራምን ወደዚህ አካባቢ ያስገቡ።
 # Heading above the steps for importing a program.
-adminProgramImport.steps.heading=How to import a program
+adminProgramImport.steps.heading=አንድን ፕሮግራም እንዴት ማስገባት እንደሚቻል
 # Title of a step for importing a program.
 adminProgramImport.steps.export.heading=Export your program from your other environment
 # Description of a step for importing a program.
