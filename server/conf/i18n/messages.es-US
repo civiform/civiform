@@ -1918,9 +1918,9 @@ adminApplicationsList.table.selectAll=Seleccionar todas las solicitudes
 # Column header for the name of the applicant.
 adminApplicationsList.table.name=Nombre
 # Column header for whether the applicant is eligible.
-adminApplicationsList.table.eligibility=Eligibility
+adminApplicationsList.table.eligibility=Elegibilidad
 # Column header for the status of the application.
-adminApplicationsList.table.status=Status
+adminApplicationsList.table.status=Estado
 # Column header for the date the application was submitted.
 adminApplicationsList.table.submissionDate=Submission date
 # Column header for the email address of whoever submitted the application.
