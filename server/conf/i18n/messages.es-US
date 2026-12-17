@@ -1938,7 +1938,7 @@ adminApplicationsList.download.choose=Solicitudes por descargar
 # Option that downloads only the applications that match the filters.
 adminApplicationsList.download.currentResults=Resultados actuales
 # Option that downloads every application.
-adminApplicationsList.download.all=All data
+adminApplicationsList.download.all=Todos los datos
 # Button that downloads applications as a CSV file.
 adminApplicationsList.download.csv=Download CSV
 # Button that downloads applications as a JSON file.
