@@ -1894,7 +1894,7 @@ adminApplicationsList.filter.status=የማመልከቻ ሁኔታ
 # Heading above the options that are not a specific status.
 adminApplicationsList.filter.status.general=ጠቅላላ
 # Option that shows applications with any status.
-adminApplicationsList.filter.status.any=Any application status
+adminApplicationsList.filter.status.any=ማንኛውም የማመልከቻ ሁኔታ
 # Option that shows applications that have no status.
 adminApplicationsList.filter.status.none=Only applications without a status
 # Heading above the specific statuses.
