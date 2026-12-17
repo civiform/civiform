@@ -1334,7 +1334,7 @@ adminQuestionForm.demographic.include=በስነ ሕዝብ አወቃቀር ወደ
 # Option that includes answers in the demographic export in a form that hides their original value.
 adminQuestionForm.demographic.obfuscate=በስነ ሕዝብ አወቃቀር ውስጥ መላክ ውስጥ አደናግር እና አካትት
 # Text before the documentation link below the demographic export settings.
-adminQuestionForm.demographic.learnMore.beforeLink=Learn more about each of the demographic data export settings in the
+adminQuestionForm.demographic.learnMore.beforeLink=በሰነዱ ውስጥ ስለ እያንዳንዱ የስነ ሕዝብ ውሂብ ወደ ውጭ የመላክ ቅንብሮች
 # Visible text of the documentation link below the demographic export settings.
 adminQuestionForm.demographic.learnMore.linkText=documentation
 # Text after the documentation link below the demographic export settings.
