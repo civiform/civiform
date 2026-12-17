@@ -2371,9 +2371,9 @@ content.reportingNoteP75=ኣብዛኞቹ አመልካቾች (75 በመቶ) በ�
 content.reportingNoteP99=ሁሉም አመልካቾች ማለት ይቻላል (99 በመቶ) በዚህ ሰዓት ወይም ከዚህ በታች አጠናቅቀዋል።
 
 # Heading for the reporting table of completion times for each program.
-adminReporting.byProgram.heading=Completion time by program (all time)
+adminReporting.byProgram.heading=የማጠናቀቂያ ጊዜ በፕሮግራም (የሁሉም ጊዜ)
 # Heading for the reporting table of completion times for each month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
-adminReporting.byMonth.heading=Completion time by month
+adminReporting.byMonth.heading=የማጠናቀቂያ ጊዜ በወር
 # Subheading below the program name on a single program's reporting page.
 adminReporting.program.subheading=Completion time by month
 # Reporting table column header for the number of submitted applications.
