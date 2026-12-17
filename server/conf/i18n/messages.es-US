@@ -2295,7 +2295,7 @@ adminProgramImport.duplicates.all.decideForEach=Decidir sobre cada pregunta dupl
 # Option to use the questions that already exist.
 adminProgramImport.duplicates.all.useExisting=Usar las preguntas existentes
 # Option to create copies of the questions that already exist.
-adminProgramImport.duplicates.all.createDuplicates=Create new duplicate questions
+adminProgramImport.duplicates.all.createDuplicates=Crear nuevas preguntas duplicadas
 # Option to replace the questions that already exist.
 adminProgramImport.duplicates.all.overwrite=Overwrite all instances of the existing questions
 # Button that saves the imported program.
