@@ -2686,7 +2686,7 @@ devtools.addressChecker.settings.validation=Validación de dirección:
 # Shown when an address setting is turned on.
 devtools.addressChecker.settings.enabled=Activado
 # Shown when an address setting is turned off.
-devtools.addressChecker.settings.disabled=Disabled
+devtools.addressChecker.settings.disabled=Desactivado
 # Heading for the list of URLs used to look up address candidates.
 devtools.addressChecker.settings.findCandidatesUrls=Find Address Candidates Url(s)
 # Heading for the list of URLs used to validate service areas.
