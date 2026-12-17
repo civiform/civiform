@@ -2067,11 +2067,11 @@ adminProgramTranslations.details.description=የፕሮግራም መግለጫ
 # Label of the field for the translated message shown after applying to the program.
 adminProgramTranslations.details.confirmationMessage=ብጁ የማረጋገጫ ገጽ እይታ መልእክት
 # Label of the field for the translated description of the program image.
-adminProgramTranslations.details.imageDescription=Program image description
+adminProgramTranslations.details.imageDescription=የፕሮግራም ምስል መግለጫ
 # Label of the field for the translated short description of the program.
-adminProgramTranslations.details.shortDescription=Short program description
+adminProgramTranslations.details.shortDescription=አጭር የፕሮግራም መግለጫ
 # Heading above one step of how to apply. {0} is the number of the step.
-adminProgramTranslations.step.heading=Application step {0}
+adminProgramTranslations.step.heading=የማመልከቻ ደረጃ {0}
 # Label of the field for the translated title of a step.
 adminProgramTranslations.step.title=Title
 # Label of the field for the translated description of a step.
