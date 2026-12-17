@@ -2327,7 +2327,7 @@ adminProgramImport.duplicates.one.linkText=ሁሉንም ቅጽበቶች በላ�
 # Heading shown after a program is imported.
 adminProgramImport.saved.heading=የእርስዎ ፕሮግራም በስኬት ገብቷል
 # Message shown after a program is imported. {0} is the name of the program.
-adminProgramImport.saved.description={0} and its questions have been imported to your program dashboard. To view it, visit the program dashboard.
+adminProgramImport.saved.description={0} እና ጥያቄዎቹ ወደ እርስዎ የፕሮግራም ዳሽቦርድ ገብቷል። ለመመልከት፣ የፕሮግራም ዳሽቦርዱን ይጎብኙ።
 # Button that opens the imported program.
 adminProgramImport.saved.viewProgram=View program
 # Button that restarts the import page for another program.
