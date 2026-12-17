@@ -2285,7 +2285,7 @@ adminProgramImport.preview.heading=Vista previa del programa
 # Instructions above the preview of the program to import.
 adminProgramImport.preview.review=Revisa el nombre y los detalles del programa antes de guardar.
 # Unique name of the program to import. {0} is the name.
-adminProgramImport.preview.adminName=Admin name: {0}
+adminProgramImport.preview.adminName=Nombre del administrador: {0}
 # Heading above options for all questions that already exist in this environment.
 adminProgramImport.duplicates.all.heading=How do you want to handle all duplicate questions?
 # Explanation of the options for all questions that already exist in this environment.
