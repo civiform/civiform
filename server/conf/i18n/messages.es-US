@@ -359,7 +359,7 @@ tiAccount.noEmailAddress=(no se proporcionó una dirección de correo electróni
 # Status of an organization member who has signed in.
 tiAccount.signedIn=Bien
 # Status of an organization member who has never signed in.
-tiAccount.notSignedIn=Not yet signed in.
+tiAccount.notSignedIn=Aún no inició sesión.
 
 #------------------------------------------------------------------------------#
 #  ADMIN TRUSTED INTERMEDIARY GROUPS                                           #
