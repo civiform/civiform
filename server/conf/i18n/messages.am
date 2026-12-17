@@ -1241,9 +1241,9 @@ adminQuestionsList.card.editedOn=አርትዖት የተደረገው በ
 # Shown when a question has been translated into all supported languages.
 adminQuestionsList.card.translationComplete=ትርጉም ተጠናቅቋል
 # Shown when a question is missing translations.
-adminQuestionsList.card.translationIncomplete=Translation incomplete
+adminQuestionsList.card.translationIncomplete=ትርጉም አልተጠናቀቀም
 # Button that opens the form for editing a question.
-adminQuestionsList.card.edit=Edit
+adminQuestionsList.card.edit=አርትዕ
 # Screen reader label of the button that opens a menu of actions for a question.
 adminQuestionsList.card.moreActions=More actions
 # Menu item that opens the translations of a question.
