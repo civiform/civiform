@@ -1865,15 +1865,15 @@ adminProgramCard.draft=ረቂቅ
 # Text preceding the date a draft program was last edited.
 adminProgramCard.editedOn=አርትዖት የተደረገው በ
 # Shown when a program has been translated into all supported languages.
-adminProgramCard.translationComplete=Translation complete
+adminProgramCard.translationComplete=ትርጉም ተጠናቅቋል
 # Shown when a program is missing translations.
-adminProgramCard.translationIncomplete=Translation incomplete
+adminProgramCard.translationIncomplete=ትርጉም አልተጠናቀቀም
 # Screen reader label of the button that opens a menu of actions for a program.
-adminProgramCard.moreActions=More actions
+adminProgramCard.moreActions=ተጨማሪ እርምጃዎች
 # Button that copies the link to a program.
-adminProgramCard.shareLink=Share link
+adminProgramCard.shareLink=አገናኝ ያጋሩ
 # Button that opens the forms submitted to the pre-screener.
-adminProgramCard.forms=Forms
+adminProgramCard.forms=ቅጾች
 # Button that opens the applications submitted to a program.
 adminProgramCard.applications=Applications
 
