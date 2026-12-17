@@ -1918,7 +1918,7 @@ adminApplicationsList.table.selectAll=ሁሉንም ማመልከቻዎች ይም�
 # Column header for the name of the applicant.
 adminApplicationsList.table.name=ስም
 # Column header for whether the applicant is eligible.
-adminApplicationsList.table.eligibility=Eligibility
+adminApplicationsList.table.eligibility=ብቁነት
 # Column header for the status of the application.
 adminApplicationsList.table.status=Status
 # Column header for the date the application was submitted.
