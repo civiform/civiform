@@ -2211,7 +2211,7 @@ adminProgramAdmins.add.email=Dirección de correo electrónico del administrador
 # Button that adds an admin to the program.
 adminProgramAdmins.add.submit=Agregar
 # Heading above the list of admins of the program.
-adminProgramAdmins.existing.heading=Existing admins
+adminProgramAdmins.existing.heading=Administradores existentes
 # Column header for the email address of an admin.
 adminProgramAdmins.existing.email=Admin email
 # Column header for the button that removes an admin.
