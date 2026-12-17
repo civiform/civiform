@@ -2313,7 +2313,7 @@ adminProgramImport.question.score=(Score: {0})
 # Heading above options for one question that already exists in this environment.
 adminProgramImport.duplicates.one.heading=How do you want to handle this duplicate question?
 # Note shown for an enumerator, a question that asks applicants to list entities such as household members.
-adminProgramImport.duplicates.one.repeatedAlsoDuplicated=Las preguntas repetidas duplicadas de este enumerador también se configurarán como "Crear una nueva pregunta duplicada".
+adminProgramImport.duplicates.one.repeatedAlsoDuplicated=Las preguntas repetidas duplicadas de este enumerador también se configurarán con el ajuste "Crear una nueva pregunta duplicada".
 # Note shown for a question that is repeated for each entity listed in an enumerator.
 adminProgramImport.duplicates.one.optionsDisabled=Algunas opciones están desactivadas porque el enumerador asociado se configuró con el ajuste "Crear una nueva pregunta duplicada".
 # Option as text before the "existing question" link.
