@@ -2251,7 +2251,7 @@ adminProgramImport.description=በሌላ አካባቢ የሚገኝ ፕሮግራ�
 # Heading above the steps for importing a program.
 adminProgramImport.steps.heading=አንድን ፕሮግራም እንዴት ማስገባት እንደሚቻል
 # Title of a step for importing a program.
-adminProgramImport.steps.export.heading=Export your program from your other environment
+adminProgramImport.steps.export.heading=ከእርስዎ ሌላ አካባቢ የእርስዎን ፕሮግራም ያስወጡ
 # Description of a step for importing a program.
 adminProgramImport.steps.export.description=Find your program and choose the "Export program" option from the overflow menu. Then either copy or download the JSON code.
 # Title of a step for importing a program.
