@@ -128,6 +128,7 @@
                     th:each="action : ${model.visibilityActions()}"
                     th:text="${action.toDisplayString()}"
                     th:value="${action.name()}"
+                    th:selected="${action.equals(model.selectedVisibilityAction())}"
                   ></option>
                 </select>
               </th:block>
