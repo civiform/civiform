@@ -1266,7 +1266,7 @@ adminQuestionForm.applicantSection.heading=ለአመልካቾች ይታያል
 # Explanation shown when a question belongs to an enumerator, a question that asks applicants to list entities such as household members.
 adminQuestionForm.repeated.description=ዘርዛሪን በመምረጥ፣ የተደገመ ጥያቄ እየፈጠሩ ነው፤ ይህም በአመልካቹ የተዘረዘረ ለእያንዳንዱ የተደገመ አካል የሚጠየቅ ጥያቄ።
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part before "$this".
-adminQuestionForm.repeated.reference.beforeThis=Please reference the applicant-defined repeated entity name to give the applicant context on which repeated entity they are answering the question for by using
+adminQuestionForm.repeated.reference.beforeThis=በጥያቄው ጽሁፍ ውስጥ እና እንደ አማራጭ የእገዛ ጽሁፉን በመጠቀም ጥያቄውን የሚመልሱበት የተደጋገመ አካል ውቅድን ለአመልካቹ ለመስጠት
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "$this" and "question's text".
 adminQuestionForm.repeated.reference.beforeQuestionText=in the
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the first field.
