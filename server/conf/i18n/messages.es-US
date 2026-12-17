@@ -1376,7 +1376,7 @@ adminQuestionForm.option.delete=eliminar
 # Screen reader label of the button that moves an answer option down in the list.
 adminQuestionForm.option.moveDown=mover hacia abajo
 # Button that adds an answer option to the question.
-adminQuestionForm.option.add=Add answer option
+adminQuestionForm.option.add=Agregar opción de respuesta
 # Question for the Yes/No setting that controls whether applicants can enter post office box addresses.
 adminQuestionForm.address.allowPoBox=Allow post office boxes?
 # Label of the field for the fewest options applicants must select.
