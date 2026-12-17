@@ -355,7 +355,7 @@ title.tiAccountSettings=Dhexdhexaadiye la aamini karo - Eeg goobaha Koontada - C
 # Screen reader label of the client list and account settings links on the trusted intermediary dashboard.
 tiAccount.nav.ariaLabel=Dhexdhexaadiye la-aaminsanyahay
 # Shown instead of the email address of an organization member who does not have one.
-tiAccount.noEmailAddress=(no email address)
+tiAccount.noEmailAddress=(ma jiro cinwaan iimeyl ah)
 # Status of an organization member who has signed in.
 tiAccount.signedIn=OK
 # Status of an organization member who has never signed in.
