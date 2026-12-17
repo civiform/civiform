@@ -1158,7 +1158,7 @@ map.addTagSubtitle=የተመረጠ ቁልፍ ከአንድ እሴት ጋር ተ�
 # Title for tag section
 map.addTagTitle=ታግ
 # Screen reader label of the button that deletes a filter
-map.deleteFilterAriaLabel=Delete filter
+map.deleteFilterAriaLabel=ማጣሪያ ይሰርዙ
 # Screen reader label of the button that deletes a tag
 map.deleteTagAriaLabel=Delete tag
 # Label for display name field
