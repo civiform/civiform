@@ -2114,7 +2114,7 @@ adminProgramForm.slug.external=የፕሮግራም መታወቂያ። ይህ መ�
 # Label of the URL of the program.
 adminProgramForm.slug.url=የዚህ ፕሮግራም URL። ይህ URL ሊለወጥ አይችልም
 # Label of the field for a note about the program that only admins see.
-adminProgramForm.adminNote=Program note for administrative use only
+adminProgramForm.adminNote=ለአስተዳደራዊ አጠቃቀም ብቻ ያለ የፕሮግራም ማስታወሻ
 # Heading above the types a program can have.
 adminProgramForm.type.heading=Program type
 # Option for a program applicants apply to in CiviForm.
