@@ -372,7 +372,7 @@ adminTiGroups.create.name=ስም
 # Label of the field for the description of a trusted intermediary group.
 adminTiGroups.create.description=መግለጫ
 # Button that creates a trusted intermediary group.
-adminTiGroups.create.submit=Create
+adminTiGroups.create.submit=ይፍጠሩ
 # Heading above the list of trusted intermediary groups.
 adminTiGroups.list.heading=Existing trusted intermediaries
 # Column header for the name and description of a trusted intermediary group.
