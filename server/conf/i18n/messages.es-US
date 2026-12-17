@@ -2160,7 +2160,7 @@ adminProgramForm.notifications.heading=Envía notificaciones por correo electró
 # Label of the checkbox that emails program admins about new applications.
 adminProgramForm.notifications.allSubmissions=Envía una notificación por correo electrónico a los administradores del programa cada vez que se envíe una solicitud
 # Heading above the setting that requires applicants to log in.
-adminProgramForm.loginOnly.heading=Login only applications
+adminProgramForm.loginOnly.heading=Solicitudes que requieren inicio de sesión
 # Label of the checkbox that requires applicants to log in.
 adminProgramForm.loginOnly.require=Require applicants to log in to apply to this program
 # Heading above the long description of the program.
