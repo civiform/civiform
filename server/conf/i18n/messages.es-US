@@ -1396,7 +1396,7 @@ adminQuestionForm.date.end=End date
 # Option that sets no limit on the latest date.
 adminQuestionForm.date.anyFuture=Any future date
 # Option that limits dates to the day the applicant applies.
-adminQuestionForm.date.applicationDate=Current date of application
+adminQuestionForm.date.applicationDate=Fecha actual de la solicitud
 # Option that limits dates to one the admin enters.
 adminQuestionForm.date.custom=Custom date
 # Label of the field for what applicants are asked to list, such as household members.
@@ -2696,7 +2696,7 @@ devtools.addressChecker.correctAddress=Correct Address
 # Heading and submit button of the form that checks whether a location is in a service area.
 devtools.addressChecker.checkServiceArea=Check Service Area
 # Button that clears a form on the address tools page.
-devtools.addressChecker.reset=Reset
+devtools.addressChecker.reset=Restablecer
 # Tooltip on the asterisk that marks a required field.
 devtools.addressChecker.required=required
 # Text preceding the list of reasons an address tool is unavailable.
