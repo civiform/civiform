@@ -1910,9 +1910,9 @@ adminApplicationsList.bulkStatus.label=Nuevo estado
 # Label of the checkbox that emails applicants about their new status.
 adminApplicationsList.bulkStatus.sendNotification=Enviar notificación
 # Button that changes the status of the selected applications.
-adminApplicationsList.bulkStatus.submit=Status change
+adminApplicationsList.bulkStatus.submit=Cambio de estado
 # Heading of the message shown after changing the status of the selected applications.
-adminApplicationsList.bulkStatus.result=Status Update
+adminApplicationsList.bulkStatus.result=Actualización de estado
 # Screen reader label of the checkbox that selects every application.
 adminApplicationsList.table.selectAll=Select all applications
 # Column header for the name of the applicant.
