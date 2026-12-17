@@ -1328,9 +1328,9 @@ adminQuestionForm.demographic.heading=Ajustes de privacidad de los datos demogr�
 # Explanation of the demographic export settings.
 adminQuestionForm.demographic.description=El ajuste que aparece a continuación solo controla lo que se incluye en la exportación de datos demográficos. Las respuestas siempre se exportan a través de la API.
 # Option that leaves answers out of the demographic export.
-adminQuestionForm.demographic.exclude=Don''t include in demographic export
+adminQuestionForm.demographic.exclude=No incluir en la exportación de datos demográficos
 # Option that includes answers in the demographic export.
-adminQuestionForm.demographic.include=Include in demographic export
+adminQuestionForm.demographic.include=Incluir en la exportación de datos demográficos
 # Option that includes answers in the demographic export in a form that hides their original value.
 adminQuestionForm.demographic.obfuscate=Obfuscate and include in demographic export
 # Text before the documentation link below the demographic export settings.
