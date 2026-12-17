@@ -2053,7 +2053,7 @@ adminProgramStatuses.emailBody=Enviar un correo electrónico al solicitante sobr
 #------------------------------------------------------------------------------#
 
 # Instructions at the top of the program translations page.
-adminProgramTranslations.instructions=Enter text in the language(s) you want to translate to
+adminProgramTranslations.instructions=Introduce el texto en los idiomas a los que deseas traducirlo
 # Screen reader label of the links that switch which language is being translated.
 adminProgramTranslations.languageNav.ariaLabel=Translation language
 # Heading above the program text that can be translated.
