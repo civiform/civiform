@@ -1997,9 +1997,9 @@ adminApplication.statusChange.noApplicantEmail=ለዚህ ለውጥ ኢሜይል 
 # Label of a checkbox, as text before the name of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
 adminApplication.statusChange.notify.beforeName=ይህንን ለውጥ
 # Label of a checkbox, as text between the name and email address of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
-adminApplication.statusChange.notify.beforeEmail=of this change at
+adminApplication.statusChange.notify.beforeEmail=በሚከተለው ያሳውቁ
 # Button that confirms a status change.
-adminApplication.statusChange.confirm=Confirm
+adminApplication.statusChange.confirm=አረጋግጥ
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM STATUSES                                                      #
