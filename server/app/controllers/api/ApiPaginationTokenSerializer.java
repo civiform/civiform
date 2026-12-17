@@ -63,8 +63,13 @@ public final class ApiPaginationTokenSerializer {
    * deserialization fails or the token's signature is invalid.
    */
   public ApiPaginationTokenPayload deserialize(String serializedPageToken) {
-    String tokenJson =
-        new String(Base64.getDecoder().decode(serializedPageToken), StandardCharsets.UTF_8);
+    String tokenJson;
+    try {
+      tokenJson =
+          new String(Base64.getDecoder().decode(serializedPageToken), StandardCharsets.UTF_8);
+    } catch (IllegalArgumentException e) {
+      throw new BadApiRequestException("Page token is not valid");
+    }
     ApiPaginationToken token = deserializeJson(tokenJson, ApiPaginationToken.class);
 
     var computedPayloadSignature =
@@ -81,7 +86,7 @@ public final class ApiPaginationTokenSerializer {
     try {
       return mapper.readValue(json, clazz);
     } catch (JsonProcessingException e) {
-      throw new BadApiRequestException("Error deserializing " + clazz.toString());
+      throw new BadApiRequestException("Page token is not valid");
     }
   }
 
