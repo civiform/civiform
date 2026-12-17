@@ -1239,7 +1239,7 @@ adminQuestionsList.card.adminNote=የአስተዳዳሪ መታወቂያ፦
 # Text preceding the date a question was last edited.
 adminQuestionsList.card.editedOn=አርትዖት የተደረገው በ
 # Shown when a question has been translated into all supported languages.
-adminQuestionsList.card.translationComplete=Translation complete
+adminQuestionsList.card.translationComplete=ትርጉም ተጠናቅቋል
 # Shown when a question is missing translations.
 adminQuestionsList.card.translationIncomplete=Translation incomplete
 # Button that opens the form for editing a question.
