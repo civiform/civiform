@@ -1328,7 +1328,7 @@ adminQuestionForm.demographic.heading=የስነ ሕዝብ አወቃቀር ውሂ
 # Explanation of the demographic export settings.
 adminQuestionForm.demographic.description=ከታች ያለው ቅንብር በስነ ሕዝብ አወቃቀር ወደውጪ መላክ ውስጥ የተላኩ መቆጣጠሪያዎችን ብቻ ይቆጣጠራል።
 # Option that leaves answers out of the demographic export.
-adminQuestionForm.demographic.exclude=Don''t include in demographic export
+adminQuestionForm.demographic.exclude=በስነ ሕዝብ አወቃቀር ወደውጪ መላክ ውስጥ አታካትት
 # Option that includes answers in the demographic export.
 adminQuestionForm.demographic.include=Include in demographic export
 # Option that includes answers in the demographic export in a form that hides their original value.
