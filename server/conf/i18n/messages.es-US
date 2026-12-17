@@ -2728,7 +2728,7 @@ devtools.addressChecker.correction.state=State
 # Label for the zip code of an address.
 devtools.addressChecker.correction.zip=Código postal
 # Heading of the alert shown when the address correction form is unavailable.
-devtools.addressChecker.correction.unavailable=Cannot show address correction tool
+devtools.addressChecker.correction.unavailable=No se puede mostrar la herramienta de corrección de direcciones
 # Heading for the results of an address correction lookup.
 devtools.addressChecker.correction.results.heading=Address Correction Results
 # Message shown when an address correction lookup has no results.
