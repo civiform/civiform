@@ -947,7 +947,7 @@ validation.firstNameRequired.listItem=ለ {0} #{1} የመጀመሪያ ስምዎ�
 # Error shown when the last name is left blank. In a list of people with one person on each row, {0} is who the list is collecting, as a singular noun such as "household member", and {1} is the row number, so "household member #1" names the first row.
 validation.lastNameRequired.listItem=ለ {0} #{1} የአያት ስምዎን ያስገቡ።
 # Error shown when the street address is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.streetRequired.listItem=Enter the street name and number for {0} #{1}.
+validation.streetRequired.listItem=ለ {0} #{1} የጎዳና ስምዎን ያስገቡ።
 # Error shown when the city is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
 validation.cityRequired.listItem=Enter the city for {0} #{1}.
 # Error shown when the state is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
