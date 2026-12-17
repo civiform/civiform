@@ -2150,13 +2150,13 @@ adminProgramForm.visibility.hidden=Ocultar a los solicitantes. Solo las personas
 # Option that shows the program only to trusted intermediaries, who apply on behalf of clients.
 adminProgramForm.visibility.tiOnly=Solo intermediarios de confianza
 # Option that shows the program only to trusted intermediaries the admin selects.
-adminProgramForm.visibility.selectedTi=Visible to selected trusted intermediaries only
+adminProgramForm.visibility.selectedTi=Visible solo para intermediarios de confianza seleccionados
 # Option that turns off the program.
-adminProgramForm.visibility.disabled=Disabled
+adminProgramForm.visibility.disabled=Desactivado
 # Label of the field for the URL of a program hosted on another website.
-adminProgramForm.externalLink=Link to program website
+adminProgramForm.externalLink=Enlace al sitio web del programa
 # Heading above the email notification setting.
-adminProgramForm.notifications.heading=Email notifications
+adminProgramForm.notifications.heading=Envía notificaciones por correo electrónico
 # Label of the checkbox that emails program admins about new applications.
 adminProgramForm.notifications.allSubmissions=Send Program Admins an email notification every time an application is submitted
 # Heading above the setting that requires applicants to log in.
