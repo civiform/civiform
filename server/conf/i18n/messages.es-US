@@ -2164,7 +2164,7 @@ adminProgramForm.loginOnly.heading=Solicitudes que requieren inicio de sesión
 # Label of the checkbox that requires applicants to log in.
 adminProgramForm.loginOnly.require=Exige que los solicitantes inicien sesión para enviar una solicitud a este programa
 # Heading above the long description of the program.
-adminProgramForm.overview.heading=Program overview
+adminProgramForm.overview.heading=Descripción general del programa
 # Label of the field for the long description of the program.
 adminProgramForm.overview.description=Long program description
 # Heading above the steps that tell applicants how to apply.
