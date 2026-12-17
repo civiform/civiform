@@ -2230,7 +2230,7 @@ adminProgramExport.heading=ፕሮግራም ወደውጪ ላክ
 # Instructions for exporting a program.
 adminProgramExport.description=ፕሮግራም ወደ ውጪ ለመላክ፣ ወይም የJSON ፋይል ይዘትን ይቅዱ ወይም የJSON ፋይልን ወደ አካባቢዎ መሳሪያ ያውርዱ።
 # Heading above the exported program. {0} is the name of the program.
-adminProgramExport.json.heading=JSON export for {0}
+adminProgramExport.json.heading=JSON ወደውጪ መላክ ለ{0}
 # Button that copies the exported program.
 adminProgramExport.json.copy=Copy JSON
 # Button that downloads the exported program.
