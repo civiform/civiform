@@ -2329,9 +2329,9 @@ adminProgramImport.saved.heading=Tu programa se ha importado correctamente
 # Message shown after a program is imported. {0} is the name of the program.
 adminProgramImport.saved.description={0} y sus preguntas se han importado al panel de control de tu programa. Para verlo, visita el panel de control del programa.
 # Button that opens the imported program.
-adminProgramImport.saved.viewProgram=View program
+adminProgramImport.saved.viewProgram=Ver programa
 # Button that restarts the import page for another program.
-adminProgramImport.saved.importAnother=Import another program
+adminProgramImport.saved.importAnother=Importar otro programa
 
 #------------------------------------------------------------------------------#
 #  ADMIN REPORTING                                                             #
