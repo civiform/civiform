@@ -409,7 +409,7 @@ adminTiGroupMembers.add=Agregar
 # Column header for the name and email address of a group member.
 adminTiGroupMembers.members=Miembros
 # Column header for whether a group member has signed in.
-adminTiGroupMembers.status=Status
+adminTiGroupMembers.status=Estado
 # Column header for the button that removes a group member.
 adminTiGroupMembers.actions=Actions
 # Status of a group member who has signed in.
