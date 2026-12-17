@@ -2146,7 +2146,7 @@ adminProgramForm.visibility.heading=Visibilidad del programa
 # Option that shows the program to everyone.
 adminProgramForm.visibility.public=Visible públicamente
 # Option that leaves the program out of the list applicants see.
-adminProgramForm.visibility.hidden=Hide from applicants. Only individuals with the unique program link can access this program
+adminProgramForm.visibility.hidden=Ocultar a los solicitantes. Solo las personas que cuenten con el enlace único del programa podrán acceder a él.
 # Option that shows the program only to trusted intermediaries, who apply on behalf of clients.
 adminProgramForm.visibility.tiOnly=Trusted intermediaries only
 # Option that shows the program only to trusted intermediaries the admin selects.
