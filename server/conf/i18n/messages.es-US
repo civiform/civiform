@@ -2558,9 +2558,9 @@ adminApiKeys.new.programs.error=Error: Debes seleccionar al menos un programa.
 # Button that submits the new API key form.
 adminApiKeys.new.save=Guardar
 # Cancel button on the new API key form, returns to the API keys list.
-adminApiKeys.new.cancel=Cancel
+adminApiKeys.new.cancel=Cancelar
 # Heading on the page that shows the credentials of a newly created API key.
-adminApiKeys.credentials.heading=Credentials
+adminApiKeys.credentials.heading=Credenciales
 # Warning that the credentials of a newly created API key are only shown once.
 adminApiKeys.credentials.copyWarning=Please copy your API credentials and store them somewhere secure. This is your only opportunity to copy the secret from CiviForm, if you refresh the page or navigate away you will not be able to recover the secret value and will need to create a new key instead.
 # Explanation of the credential formats as text before the API documentation link.
