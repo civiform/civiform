@@ -2383,11 +2383,11 @@ adminReporting.column.p25=25ኛ ፐርሰንታይል
 # Reporting table column header for the 50th percentile (median) time to complete an application.
 adminReporting.column.p50=50ኛ ፐርሰንታይል (መካከለኛ)
 # Reporting table column header for the 75th percentile time to complete an application.
-adminReporting.column.p75=75th percentile
+adminReporting.column.p75=75ኛ ፐርሰንታይል
 # Reporting table column header for the 99th percentile time to complete an application.
-adminReporting.column.p99=99th percentile
+adminReporting.column.p99=99ኛ ፐርሰንታይል
 # Screen reader label for the link from a reporting note back to its column header. {0} is the note number.
-adminReporting.noteBackLink.ariaLabel=Back to reference {0}
+adminReporting.noteBackLink.ariaLabel=ወደ {0} ማጣቀሻ ይመለሱ
 
 #------------------------------------------------------------------------------#
 #  ADMIN REPORTING PROGRAM                                                     #
@@ -2496,7 +2496,7 @@ adminSchemaViewer.yamlError=በ''{2}'' ደረጃ ላይ ለ''{1}'' ፕሮግራ�
 #------------------------------------------------------------------------------#
 
 # Button on the API keys list page that opens the form for creating an API key.
-adminApiKeys.index.newKey=New API key
+adminApiKeys.index.newKey=አዲስ API ቁልፍ
 # Screen reader label for the links that filter the API keys list by active, retired, or expired.
 adminApiKeys.index.statusNav.ariaLabel=API key status
 # Message shown when the API keys list is empty. {0} is the lowercase status being viewed, such as "active".
