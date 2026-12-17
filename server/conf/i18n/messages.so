@@ -359,7 +359,7 @@ tiAccount.noEmailAddress=(ma jiro cinwaan iimeyl ah)
 # Status of an organization member who has signed in.
 tiAccount.signedIn=WAAYAHAY
 # Status of an organization member who has never signed in.
-tiAccount.notSignedIn=Not yet signed in.
+tiAccount.notSignedIn=Wali lama galin.
 
 #------------------------------------------------------------------------------#
 #  ADMIN TRUSTED INTERMEDIARY GROUPS                                           #
