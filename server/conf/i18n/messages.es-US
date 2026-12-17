@@ -1237,7 +1237,7 @@ adminQuestionsList.card.adminId=ID de administrador:
 # Label preceding the note admins wrote about a question.
 adminQuestionsList.card.adminNote=Nota de administrador:
 # Text preceding the date a question was last edited.
-adminQuestionsList.card.editedOn=Edited on
+adminQuestionsList.card.editedOn=Fecha de edición
 # Shown when a question has been translated into all supported languages.
 adminQuestionsList.card.translationComplete=Translation complete
 # Shown when a question is missing translations.
