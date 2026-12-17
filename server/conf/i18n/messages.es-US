@@ -2574,7 +2574,7 @@ adminApiKeys.credentials.secretToken=Token secreto de la API:
 # Label preceding the username of a newly created API key.
 adminApiKeys.credentials.username=Nombre de usuario de la API:
 # Label preceding the password of a newly created API key.
-adminApiKeys.credentials.password=API password:
+adminApiKeys.credentials.password=Contraseña de la API:
 
 #------------------------------------------------------------------------------#
 #  ADMIN SETTINGS                                                              #
@@ -2585,7 +2585,7 @@ adminSettings.heading=Ajustes
 # Screen reader label for the side navigation that links to each section of the admin settings page.
 adminSettings.sectionsNav.ariaLabel=Secciones de ajustes
 # Button that saves the admin settings form.
-adminSettings.saveChanges=Save changes
+adminSettings.saveChanges=Guardar cambios
 # Error shown when the admin settings form could not be saved because of invalid values.
 adminSettings.saveError=That update didn''t look quite right. Please fix the errors in the form and try saving again.
 # Placeholder shown in a setting field that has no value.
