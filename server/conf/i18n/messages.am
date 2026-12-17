@@ -1394,13 +1394,13 @@ adminQuestionForm.date.anyPast=ማንኛውም ያለፈ ቀን
 # Label of the selector for the latest date applicants can enter.
 adminQuestionForm.date.end=የማብቂያ ቀን
 # Option that sets no limit on the latest date.
-adminQuestionForm.date.anyFuture=Any future date
+adminQuestionForm.date.anyFuture=ማንኛውም የወደፊት ቀን
 # Option that limits dates to the day the applicant applies.
-adminQuestionForm.date.applicationDate=Current date of application
+adminQuestionForm.date.applicationDate=አሁናዊ የማመልከቻ ቀን
 # Option that limits dates to one the admin enters.
-adminQuestionForm.date.custom=Custom date
+adminQuestionForm.date.custom=ብጁ ቀን
 # Label of the field for what applicants are asked to list, such as household members.
-adminQuestionForm.enumerator.entityType=Repeated entity type (What are we enumerating?)
+adminQuestionForm.enumerator.entityType=የተደገመ የአካል አይነት (ምን እየዘረዘርን ነው?)
 # Label of the field for the most files applicants can upload.
 adminQuestionForm.fileUpload.maxFiles=Maximum number of file uploads
 # Label of the field for the fewest characters an answer can have.
