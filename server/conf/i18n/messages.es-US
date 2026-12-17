@@ -1394,7 +1394,7 @@ adminQuestionForm.date.anyPast=Cualquier fecha pasada
 # Label of the selector for the latest date applicants can enter.
 adminQuestionForm.date.end=Fecha de finalización
 # Option that sets no limit on the latest date.
-adminQuestionForm.date.anyFuture=Any future date
+adminQuestionForm.date.anyFuture=Cualquier fecha futura
 # Option that limits dates to the day the applicant applies.
 adminQuestionForm.date.applicationDate=Fecha actual de la solicitud
 # Option that limits dates to one the admin enters.
