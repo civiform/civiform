@@ -1412,7 +1412,7 @@ adminQuestionForm.number.min=Valor mínimo
 # Label of the field for the largest number applicants can enter.
 adminQuestionForm.number.max=Valor máximo
 # Explanation of which phone numbers a phone question accepts.
-adminQuestionForm.phone.description=This supports only US and CA phone numbers. If you need other international numbers, please use a Text question.
+adminQuestionForm.phone.description=Solo se admiten números de teléfono de Estados Unidos y Canadá. Si necesitas otros números internacionales, usa una pregunta de tipo texto.
 # Label above the answer options a yes/no question can show.
 adminQuestionForm.yesNo.selectOptions=Select answer options
 # Label preceding the unique name of an answer option.
