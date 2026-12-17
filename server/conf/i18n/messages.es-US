@@ -2162,7 +2162,7 @@ adminProgramForm.notifications.allSubmissions=Envía una notificación por corre
 # Heading above the setting that requires applicants to log in.
 adminProgramForm.loginOnly.heading=Solicitudes que requieren inicio de sesión
 # Label of the checkbox that requires applicants to log in.
-adminProgramForm.loginOnly.require=Require applicants to log in to apply to this program
+adminProgramForm.loginOnly.require=Exige que los solicitantes inicien sesión para enviar una solicitud a este programa
 # Heading above the long description of the program.
 adminProgramForm.overview.heading=Program overview
 # Label of the field for the long description of the program.
