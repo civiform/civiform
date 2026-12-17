@@ -1839,9 +1839,9 @@ adminProgramsList.cancel=Cancelar
 # Marks the program that helps applicants find other programs.
 adminProgramCard.preScreener=Evaluación previa de elegibilidad
 # Marks a program that is hosted on another website.
-adminProgramCard.externalProgram=External program
+adminProgramCard.externalProgram=Programa externo
 # Label preceding the note admins wrote about a program.
-adminProgramCard.adminNote=Admin note:
+adminProgramCard.adminNote=Nota de administrador:
 # Label preceding who can see a program.
 adminProgramCard.visibilityState=Visibility state:
 # Label preceding the categories a program is tagged with.
