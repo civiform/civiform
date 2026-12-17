@@ -2182,9 +2182,9 @@ adminProgramForm.confirmation.message=ማመልከቻ ከገባ በኋላ በማ
 # Button that saves a new program and goes to the next step of creating it.
 adminProgramForm.saveAndContinue=ወደሚቀጥለው እርምጃ ለመቀጠል ያስቀምጡ እና ይቀጥሉ
 # Button that saves changes to the program.
-adminProgramForm.save=Save
+adminProgramForm.save=ያስቀምጡ
 # Link to the questions in the program. It is followed by an arrow.
-adminProgramForm.manageQuestions=Manage questions
+adminProgramForm.manageQuestions=ጥያቄዎችን ያስተዳድሩ
 # Heading of the dialog shown when another program is already the pre-screener.
 adminProgramForm.preScreenerChange.heading=Confirm pre-screener change?
 # Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
