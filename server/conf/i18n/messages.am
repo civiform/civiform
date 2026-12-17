@@ -2172,7 +2172,7 @@ adminProgramForm.steps.heading=እንዴት እንደሚያመለክቱ
 # Label of the field for the title of a step. {0} is the number of the step.
 adminProgramForm.steps.title=ደረጃ {0} ርዕስ
 # Label of the field for the description of a step. {0} is the number of the step.
-adminProgramForm.steps.description=Step {0} description
+adminProgramForm.steps.description=ደረጃ {0} መግለጫ
 # Heading above the message shown after an application is submitted.
 adminProgramForm.confirmation.heading=Confirmation message
 # Heading above a preview of the confirmation message.
