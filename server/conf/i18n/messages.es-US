@@ -1987,9 +1987,9 @@ adminApplication.statusChange.label=Cambio de estado:
 # Follows the new status of the application.
 adminApplication.statusChange.visible=(visible para el solicitante)
 # Label preceding the name of the applicant.
-adminApplication.statusChange.applicant=Applicant:
+adminApplication.statusChange.applicant=Solicitante:
 # Label preceding the name of the program.
-adminApplication.statusChange.program=Program:
+adminApplication.statusChange.program=Programa:
 # Follows the name of the applicant.
 adminApplication.statusChange.noEmailContent=will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.
 # Follows the name of the applicant.
