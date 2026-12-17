@@ -2587,9 +2587,9 @@ adminSettings.sectionsNav.ariaLabel=Secciones de ajustes
 # Button that saves the admin settings form.
 adminSettings.saveChanges=Guardar cambios
 # Error shown when the admin settings form could not be saved because of invalid values.
-adminSettings.saveError=That update didn''t look quite right. Please fix the errors in the form and try saving again.
+adminSettings.saveError=Esa actualización no parecía estar del todo bien. Corrige los errores en el formulario e intenta guardar de nuevo.
 # Placeholder shown in a setting field that has no value.
-adminSettings.emptyPlaceholder=empty
+adminSettings.emptyPlaceholder=vacío
 # Option that turns a setting on.
 adminSettings.true=True
 # Option that turns a setting off.
