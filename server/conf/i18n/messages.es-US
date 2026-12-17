@@ -1253,7 +1253,7 @@ adminQuestionsList.card.discardDraft=Descartar borrador
 # Menu item that archives a question.
 adminQuestionsList.card.archive=Archivar
 # Menu item that restores an archived question.
-adminQuestionsList.card.restore=Restore archived
+adminQuestionsList.card.restore=Restaurar archivo
 
 #------------------------------------------------------------------------------#
 #  ADMIN QUESTION FORM - text for creating and editing questions               #
