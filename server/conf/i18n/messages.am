@@ -1796,7 +1796,7 @@ adminProgramsList.demographics.downloadButton=የስነ ሕዝብ አወቃቀ�
 # Button that opens the form for creating a program.
 adminProgramsList.createProgram=አዲስ ፕሮግራም ይፍጠሩ
 # Button that opens a dialog for publishing every draft program.
-adminProgramsList.publishAllDrafts=Publish all drafts
+adminProgramsList.publishAllDrafts=ሁሉንም ረቂቆች ያትሙ
 # Link to the page for importing a program from another CiviForm environment.
 adminProgramsList.importProgram=Import existing program
 # Describes the order of the programs in the list.
