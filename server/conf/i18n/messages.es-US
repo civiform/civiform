@@ -2136,7 +2136,7 @@ adminProgramForm.eligibility.gating=Permitir que los residentes envíen solicitu
 # Option that lets applicants who are not eligible apply.
 adminProgramForm.eligibility.notGating=Permitir que los residentes envíen solicitudes incluso si no cumplen con los requisitos de elegibilidad
 # Heading above the setting that scores applications based on their answers.
-adminProgramForm.scoring.heading=Puntuación de solicitudes: aplica las puntuaciones de las opciones de respuesta a las solicitudes enviadas
+adminProgramForm.scoring.heading=Puntuación de solicitudes: aplicar las puntuaciones de las opciones de respuesta a las solicitudes enviadas
 # Label of the checkbox that scores applications based on their answers.
 adminProgramForm.scoring.enable=Activar puntuación de solicitudes
 # Heading above the categories a program can be tagged with.
