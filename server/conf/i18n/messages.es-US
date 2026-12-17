@@ -2534,7 +2534,7 @@ adminApiKeys.new.name.description=Un nombre legible por humanos para identificar
 # Label for the name field on the new API key form.
 adminApiKeys.new.name.label=Nombre de la clave de API
 # Heading for the expiration section of the new API key form.
-adminApiKeys.new.expiration.heading=Expiration date
+adminApiKeys.new.expiration.heading=Fecha de caducidad
 # Description of the expiration section of the new API key form.
 adminApiKeys.new.expiration.description=Specify a date when this API key will no longer be valid. The expiration date may be edited after the API key is created. It is strongly recommended to allow API keys to expire and create new ones to ensure that if a key has been stolen, malicious users will eventually lose access. For highly sensitive data, expiring keys once a week or once a month is recommended. Once a year is acceptable in most situations.
 # Label for the expiration date field on the new API key form.
