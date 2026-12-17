@@ -1837,7 +1837,7 @@ adminProgramsList.cancel=Cancelar
 #------------------------------------------------------------------------------#
 
 # Marks the program that helps applicants find other programs.
-adminProgramCard.preScreener=Proceso de evaluación
+adminProgramCard.preScreener=Evaluación previa de elegibilidad
 # Marks a program that is hosted on another website.
 adminProgramCard.externalProgram=External program
 # Label preceding the note admins wrote about a program.
@@ -2126,7 +2126,7 @@ adminProgramForm.type.external=External program
 # Explanation of the external program option.
 adminProgramForm.type.external.description=This program''s informational card will open program details on an external website.
 # Option for the program that helps applicants find other programs.
-adminProgramForm.type.preScreener=Proceso de evaluación
+adminProgramForm.type.preScreener=Evaluación previa de elegibilidad
 # Explanation of the pre-screener option.
 adminProgramForm.type.preScreener.description=Esta tarjeta informativa del programa aparecerá siempre en la parte superior de la página de Programas y Servicios. Solo un programa puede actuar como evaluación de elegibilidad.
 # Heading above the options for whether applicants who are not eligible can apply.
@@ -2186,7 +2186,7 @@ adminProgramForm.save=Save
 # Link to the questions in the program. It is followed by an arrow.
 adminProgramForm.manageQuestions=Manage questions
 # Heading of the dialog shown when another program is already the pre-screener.
-adminProgramForm.preScreenerChange.heading=¿Confirmas el cambio de proceso de evaluación?
+adminProgramForm.preScreenerChange.heading=¿Confirmas el cambio de evaluación previa de elegibilidad?
 # Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
 adminProgramForm.preScreenerChange.beforeName=El proceso de evaluación se cambiará de
 # Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
