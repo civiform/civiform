@@ -1853,7 +1853,7 @@ adminProgramCard.screen=ማያ ገጽ፣
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
 adminProgramCard.screens=ማያ ገጾች፣
 # Follows the number 1. The full text reads "3 screens, 1 question".
-adminProgramCard.question=question
+adminProgramCard.question=ጥያቄ
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
 adminProgramCard.questions=questions
 # Marks the published version of a program.
