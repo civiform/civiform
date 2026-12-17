@@ -1310,9 +1310,9 @@ adminQuestionForm.enumerator=Enumerador de la pregunta
 # Label of the field for the URL that provides the locations of a map question.
 adminQuestionForm.geoJson.url=GeoJSON Endpoint URL
 # Hint for the field for the URL that provides the locations of a map question.
-adminQuestionForm.geoJson.hint=URL must be entered in order to configure question settings below.
+adminQuestionForm.geoJson.hint=Se debe introducir una URL para configurar los ajustes de la pregunta que aparecen a continuación.
 # Heading above the settings of the question.
-adminQuestionForm.settings.heading=Question settings
+adminQuestionForm.settings.heading=Ajustes de la pregunta
 # Heading above the setting that makes the question a universal question.
 adminQuestionForm.universal.heading=Universal question
 # Explanation of universal questions.
