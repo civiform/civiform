@@ -2150,7 +2150,7 @@ adminProgramForm.visibility.hidden=ከአመልካቾች ይደብቁ። ልዩ 
 # Option that shows the program only to trusted intermediaries, who apply on behalf of clients.
 adminProgramForm.visibility.tiOnly=ታማኝ የመካከለኛ አካላት ብቻ
 # Option that shows the program only to trusted intermediaries the admin selects.
-adminProgramForm.visibility.selectedTi=Visible to selected trusted intermediaries only
+adminProgramForm.visibility.selectedTi=ለተመረጡ የመካከለኛ አካላት ብቻ የሚታይ
 # Option that turns off the program.
 adminProgramForm.visibility.disabled=Disabled
 # Label of the field for the URL of a program hosted on another website.
