@@ -1898,7 +1898,7 @@ adminApplicationsList.filter.status.any=Cualquier estado de solicitud
 # Option that shows applications that have no status.
 adminApplicationsList.filter.status.none=Solo solicitudes sin estado
 # Heading above the specific statuses.
-adminApplicationsList.filter.status.specific=Application statuses
+adminApplicationsList.filter.status.specific=Estados de solicitud
 # Button that applies the filters.
 adminApplicationsList.filter.apply=Filter
 # Link that removes the filters.
