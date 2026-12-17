@@ -2114,7 +2114,7 @@ adminProgramForm.slug.external=El ID del programa. Este ID no se puede modificar
 # Label of the URL of the program.
 adminProgramForm.slug.url=La URL para este programa. Esta URL no se puede modificar.
 # Label of the field for a note about the program that only admins see.
-adminProgramForm.adminNote=Program note for administrative use only
+adminProgramForm.adminNote=Nota del programa solo para uso administrativo
 # Heading above the types a program can have.
 adminProgramForm.type.heading=Program type
 # Option for a program applicants apply to in CiviForm.
