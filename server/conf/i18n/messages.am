@@ -1977,11 +1977,11 @@ adminApplication.notEligible=ብቁነትን አያሟላም
 # Screen reader label of the field for the note about the application.
 adminApplication.note.label=ማስታወሻ
 # Button that closes a dialog without saving.
-adminApplication.cancel=Cancel
+adminApplication.cancel=ተወው
 # Button that saves the note about the application.
-adminApplication.note.save=Save
+adminApplication.note.save=አስቀምጥ
 # Screen reader label of the button that closes a dialog.
-adminApplication.close=Close
+adminApplication.close=ዝጋ
 # Label preceding the old and new status of the application.
 adminApplication.statusChange.label=Status Change:
 # Follows the new status of the application.
