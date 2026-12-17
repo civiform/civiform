@@ -357,7 +357,7 @@ tiAccount.nav.ariaLabel=Dhexdhexaadiye la-aaminsanyahay
 # Shown instead of the email address of an organization member who does not have one.
 tiAccount.noEmailAddress=(ma jiro cinwaan iimeyl ah)
 # Status of an organization member who has signed in.
-tiAccount.signedIn=OK
+tiAccount.signedIn=WAAYAHAY
 # Status of an organization member who has never signed in.
 tiAccount.notSignedIn=Not yet signed in.
 
