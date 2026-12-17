@@ -355,7 +355,7 @@ title.tiAccountSettings=Intermediario de confianza - Ver la configuración de la
 # Screen reader label of the client list and account settings links on the trusted intermediary dashboard.
 tiAccount.nav.ariaLabel=Intermediario de confianza
 # Shown instead of the email address of an organization member who does not have one.
-tiAccount.noEmailAddress=(no email address)
+tiAccount.noEmailAddress=(no se proporcionó una dirección de correo electrónico)
 # Status of an organization member who has signed in.
 tiAccount.signedIn=OK
 # Status of an organization member who has never signed in.
