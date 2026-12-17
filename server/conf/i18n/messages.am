@@ -2255,7 +2255,7 @@ adminProgramImport.steps.export.heading=ከእርስዎ ሌላ አካባቢ የ�
 # Description of a step for importing a program.
 adminProgramImport.steps.export.description=ፕሮግራምዎን ይፈልጉ እና ከተጨማሪ ፍሰት ምናሌ ውስጥ "ፕሮግራም ወደውጪ ላክ" የሚለውን ይምረጡ። ከዚያም የJSON ኮዱን ይቅዱ ወይም ያውርዱ።
 # Title of a step for importing a program.
-adminProgramImport.steps.paste.heading=Paste the JSON code in the field below
+adminProgramImport.steps.paste.heading=የJSON ኮድን ከታች ባለው መስክ ላይ ይለጥፉ
 # Description of a step for importing a program.
 adminProgramImport.steps.paste.description=Locate the JSON code in your browser or on your local device. Copy and paste the code into the field below.
 # Title of a step for importing a program.
