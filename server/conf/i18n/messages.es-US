@@ -1888,7 +1888,7 @@ adminApplicationsList.filter.from=Desde
 # Label of the field for the end of the date range.
 adminApplicationsList.filter.until=Hasta
 # Label of the search field that filters the list of applications.
-adminApplicationsList.filter.search=Search by name, email, phone number, or application ID
+adminApplicationsList.filter.search=Buscar por nombre, correo electrónico, número de teléfono o ID de solicitud
 # Label of the selector that filters applications by status.
 adminApplicationsList.filter.status=Application status
 # Heading above the options that are not a specific status.
