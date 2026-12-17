@@ -1875,7 +1875,7 @@ adminProgramCard.shareLink=አገናኝ ያጋሩ
 # Button that opens the forms submitted to the pre-screener.
 adminProgramCard.forms=ቅጾች
 # Button that opens the applications submitted to a program.
-adminProgramCard.applications=Applications
+adminProgramCard.applications=ማመልከቻዎች
 
 #------------------------------------------------------------------------------#
 #  ADMIN APPLICATIONS LIST                                                     #
