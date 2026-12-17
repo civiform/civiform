@@ -2091,7 +2091,7 @@ adminProgramTranslations.screen.description=Descripción de la pantalla
 # Label of the field for the translated message shown to applicants who are not eligible because of their answers on a screen.
 adminProgramTranslations.screen.eligibilityMessage=Screen eligibility message
 # Button that saves the translations. {0} is the name of a language.
-adminProgramTranslations.save=Save {0} updates
+adminProgramTranslations.save=Guardar actualizaciones en {0}
 # Label above the original English text of a field being translated.
 adminProgramTranslations.englishText=English text:
 
