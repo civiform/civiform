@@ -2595,7 +2595,7 @@ adminSettings.true=Verdadero
 # Option that turns a setting off.
 adminSettings.false=Falso
 # Note shown under a setting that cannot be edited.
-adminSettings.readOnly=Read-only
+adminSettings.readOnly=Solo lectura
 
 #------------------------------------------------------------------------------#
 #  DEV TOOLS - text for the developer tools page                               #
@@ -2665,7 +2665,7 @@ devtools.session.pac4j=
 devtools.session.play=
 
 # Heading for the debug tools section of the dev tools page.
-devtools.debug.title=Debug Tools
+devtools.debug.title=Herramientas de depuración
 # Description for the debug tools section of the dev tools page.
 devtools.debug.description=Debugging aids
 # Button text to log blank lines to the server console.
