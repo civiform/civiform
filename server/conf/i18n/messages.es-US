@@ -1318,7 +1318,7 @@ adminQuestionForm.universal.heading=Universal question
 # Explanation of universal questions.
 adminQuestionForm.universal.description=Universal questions will be recommended as a standardized type of question to be added to all programs.
 # Label of the toggle that makes the question a universal question.
-adminQuestionForm.universal.toggle=Set as a universal question
+adminQuestionForm.universal.toggle=Configurar como pregunta universal
 # Heading above settings that mark the question as asking for information about the applicant, such as their name or email.
 adminQuestionForm.primaryApplicantInfo.heading=Primary applicant information
 # Shown when the primary applicant information settings are unavailable.
