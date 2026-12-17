@@ -2243,7 +2243,7 @@ adminProgramExport.json.label=የፕሮግራም JSON
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramImport.back=Back to all programs
+adminProgramImport.back=ወደ ሁሉም ፕሮግራሞች ይመለሱ
 # Heading of the page for importing a program from another CiviForm environment.
 adminProgramImport.heading=Import an existing program
 # Explanation of importing a program.
