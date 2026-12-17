@@ -2142,7 +2142,7 @@ adminProgramForm.scoring.enable=የማመልከቻ ነጥብ አሰጣጥን ያ
 # Heading above the categories a program can be tagged with.
 adminProgramForm.categories.heading=ለማግኘት ቀላል ለማድረግ ይህንን ፕሮግራም በ1 ወይም ከዚያ በላይ ምድቦች መለያ ይስጡ
 # Heading above the options for who can see the program.
-adminProgramForm.visibility.heading=Program visibility
+adminProgramForm.visibility.heading=የፕሮግራም እይታ
 # Option that shows the program to everyone.
 adminProgramForm.visibility.public=Publicly visible
 # Option that leaves the program out of the list applicants see.
