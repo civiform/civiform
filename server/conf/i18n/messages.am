@@ -1304,7 +1304,7 @@ adminQuestionForm.adminId.apiPreview=በAPI ውስጥ እንደሚከተለው �
 # Label of the unique name of an existing question.
 adminQuestionForm.adminId.existing=አስተዳደራዊ ለዪ። ይህ እሴት ሊቀየር አይችልም
 # Label of the field for a note about the question that only admins see.
-adminQuestionForm.adminNote=Question note for administrative use only
+adminQuestionForm.adminNote=ለአስተዳዳሪ ጥቅም ብቻ የሚቀርብ የጥያቄ ማስታወሻ
 # Label of the selector for the enumerator the question belongs to.
 adminQuestionForm.enumerator=Question enumerator
 # Label of the field for the URL that provides the locations of a map question.
