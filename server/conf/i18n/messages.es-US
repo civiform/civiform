@@ -1384,7 +1384,7 @@ adminQuestionForm.checkbox.minChoices=Número mínimo de opciones requeridas
 # Label of the field for the most options applicants can select.
 adminQuestionForm.checkbox.maxChoices=Número máximo de opciones permitidas
 # Heading above the settings that limit which dates applicants can enter.
-adminQuestionForm.date.heading=Validation parameters
+adminQuestionForm.date.heading=Parámetros de validación
 # Explanation of the settings that limit which dates applicants can enter.
 adminQuestionForm.date.description=Configura a continuación los parámetros para los valores permitidos en esta pregunta de fecha.
 # Label of the selector for the earliest date applicants can enter.
