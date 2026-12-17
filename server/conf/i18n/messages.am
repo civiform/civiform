@@ -1211,7 +1211,7 @@ adminQuestionsList.universal.recommendation=ለእርስዎ ሁሉም ግላዊ 
 # Heading above the questions that are not universal questions.
 adminQuestionsList.other.heading=ሌሎች ሁሉም ጥያቄዎች
 # Heading above the questions that will be archived the next time programs are published.
-adminQuestionsList.archived.heading=Marked for archival
+adminQuestionsList.archived.heading=ማህደር ውስጥ እንዲቀመጡ ምልክት ተደርጎባቸዋል
 # Number of questions in the list. {0} is a number.
 adminQuestionsList.total=Total questions: {0}
 # Screen reader label of the button that closes a dialog.
