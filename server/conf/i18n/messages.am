@@ -1332,7 +1332,7 @@ adminQuestionForm.demographic.exclude=በስነ ሕዝብ አወቃቀር ወደ
 # Option that includes answers in the demographic export.
 adminQuestionForm.demographic.include=በስነ ሕዝብ አወቃቀር ወደውጪ መላክ ውስጥ አካትት
 # Option that includes answers in the demographic export in a form that hides their original value.
-adminQuestionForm.demographic.obfuscate=Obfuscate and include in demographic export
+adminQuestionForm.demographic.obfuscate=በስነ ሕዝብ አወቃቀር ውስጥ መላክ ውስጥ አደናግር እና አካትት
 # Text before the documentation link below the demographic export settings.
 adminQuestionForm.demographic.learnMore.beforeLink=Learn more about each of the demographic data export settings in the
 # Visible text of the documentation link below the demographic export settings.
