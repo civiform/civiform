@@ -2144,7 +2144,7 @@ adminProgramForm.categories.heading=ለማግኘት ቀላል ለማድረግ �
 # Heading above the options for who can see the program.
 adminProgramForm.visibility.heading=የፕሮግራም እይታ
 # Option that shows the program to everyone.
-adminProgramForm.visibility.public=Publicly visible
+adminProgramForm.visibility.public=በይፋ የሚታይ
 # Option that leaves the program out of the list applicants see.
 adminProgramForm.visibility.hidden=Hide from applicants. Only individuals with the unique program link can access this program
 # Option that shows the program only to trusted intermediaries, who apply on behalf of clients.
