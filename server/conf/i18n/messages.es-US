@@ -2093,14 +2093,14 @@ adminProgramTranslations.screen.eligibilityMessage=Screen eligibility message
 # Button that saves the translations. {0} is the name of a language.
 adminProgramTranslations.save=Guardar actualizaciones en {0}
 # Label above the original English text of a field being translated.
-adminProgramTranslations.englishText=English text:
+adminProgramTranslations.englishText=Texto en inglés:
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM FORM - text for creating and editing programs                 #
 #------------------------------------------------------------------------------#
 
 # Note at the top of the program form. {0} is a red asterisk.
-adminProgramForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
+adminProgramForm.requiredFieldsNote=Nota: Los campos marcados con un {0} son obligatorios.
 # Heading above the main settings of the program.
 adminProgramForm.setup.heading=Configuración del programa
 # Label of the field for the name of the program.
