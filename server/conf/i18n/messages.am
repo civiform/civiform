@@ -1320,7 +1320,7 @@ adminQuestionForm.universal.description=ዓለም አቀፍ ጥያቄዎች በ�
 # Label of the toggle that makes the question a universal question.
 adminQuestionForm.universal.toggle=እንደ ዓለም አቀፍ ጥያቄ ያስቀምጡ
 # Heading above settings that mark the question as asking for information about the applicant, such as their name or email.
-adminQuestionForm.primaryApplicantInfo.heading=Primary applicant information
+adminQuestionForm.primaryApplicantInfo.heading=የዋና አመልካች መረጃ
 # Shown when the primary applicant information settings are unavailable.
 adminQuestionForm.primaryApplicantInfo.notUniversal=You cannot make this question a Primary applicant information question because the question is not a Universal question.
 # Heading above the settings that control whether answers are in the demographic export.
