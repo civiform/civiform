@@ -2263,7 +2263,7 @@ adminProgramImport.steps.preview.heading=ከማስቀመጥዎ በፊት የፕ�
 # Description of a step for importing a program.
 adminProgramImport.steps.preview.description=የእርስዎን የፕሮግራም መረጃ፣ ስም እና ጥያቄዎች ለማናቸውም ስህተቶች ይገምግሙ። የሆነ ነገር ከቦታው የተዛባ ከመሰለ፣ መሰረዝ እና ሂደቱን እንደገና መጀመር ይችላሉ።
 # Title of a step for importing a program.
-adminProgramImport.steps.save.heading=Save your program
+adminProgramImport.steps.save.heading=ፕሮግራምዎን ያስቀምጡ
 # Description of a step for importing a program.
 adminProgramImport.steps.save.description=Click Save to save the program to this environment. You should now be able to view the program in your program list.
 # Heading above the form for importing a program.
