@@ -112,7 +112,7 @@ input.unlimitedFileUploadHint=አንድ ወይም ተጨማሪ ፋይሎችን �
 input.fileUploadMaxSizeHint=እያንዳንዱ ፋይል ከ{0} ሜባ ማነስ አለበት።
 # Hint placed above a file input, after the hint about the largest file size, listing the file types that can be
 # uploaded. {0} contains a comma-separated list of file type names, for example "JPEG, PNG, PDF".
-input.fileUploadAcceptedTypesHint=This question accepts {0} file types.
+input.fileUploadAcceptedTypesHint=ይህ ጥያቄ {0} የፋይል አይነቶችን ይቀበላል።
 # Screen reader text for the file input when exactly 1 file has already been uploaded.
 # Screen readers announce this when focusing the input, instead of the browser-native "No file selected" text.
 input.filesAlreadyUploadedAriaLabel.singular=1 ፋይል አስቀድሞ ተሰቅሏል። ተጨማሪ ለመስቀል አንድ ፋይል ይምረጡ።
