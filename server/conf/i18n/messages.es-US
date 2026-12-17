@@ -1201,9 +1201,9 @@ adminQuestionsList.createQuestion=Crear una nueva pregunta
 # Label and placeholder of the field that filters the list of questions.
 adminQuestionsList.search=Buscar preguntas
 # Label of the selector that changes the order of the questions.
-adminQuestionsList.sortBy=Sort by
+adminQuestionsList.sortBy=Ordenar por
 # Button next to the field that filters the list of questions.
-adminQuestionsList.searchButton=Search
+adminQuestionsList.searchButton=Buscar
 # Heading above the universal questions, which are standardized questions recommended for all programs.
 adminQuestionsList.universal.heading=Universal questions
 # Advice shown above the list of universal questions.
