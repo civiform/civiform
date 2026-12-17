@@ -2536,9 +2536,9 @@ adminApiKeys.new.name.label=API የቁልፍ ስም
 # Heading for the expiration section of the new API key form.
 adminApiKeys.new.expiration.heading=የአገልግሎት ማብቂያ ቀን
 # Description of the expiration section of the new API key form.
-adminApiKeys.new.expiration.description=ይህ የAPI ቁልፍ ከዚህ በኋላ አገልግሎት የማይሰጥበትን ቀን ይግለጹ። የአገልግሎት ማብቂያ ቀኑ API ቁልፉ ከተፈጠረ በኋላ አርትዕ ሊደረግ ይችላል። የAPI ቁልፎች የአገልግሎት ጊዜያቸውን እንዲጨርሱ መፍቀድ እና አዳዲሶችን መፍጠር፣ አንድ ቁልፍ ቢሰረቅ፣ ጊጂ ተጠቃሚዎች መዳረሻ እንዳጡ ለማረጋገጥ ያስችላል። ከፍተኛ ጥንቃቄ ለሚያስፈልገው ውሂብ፣ በሳምንት አንዴ ወይም በወር አንዴ የአገልግሎት ጊዜ የሚያበቃባቸው ቁልፎች እንዲሆኑ ይመከራል። በአብዛኞቹ ጊዜያት በአመት አንዴ ተቀባይነት አለው።
+adminApiKeys.new.expiration.description=ይህ የAPI ቁልፍ ከዚህ በኋላ አገልግሎት የማይሰጥበትን ቀን ይግለጹ። የአገልግሎት ማብቂያ ቀኑ API ቁልፉ ከተፈጠረ በኋላ አርትዕ ሊደረግ ይችላል። የAPI ቁልፎች የአገልግሎት ጊዜያቸውን እንዲጨርሱ መፍቀድ እና አዳዲሶችን መፍጠር፣ አንድ ቁልፍ ቢሰረቅ፣ ጊጂ ተጠቃሚዎች መዳረሻ እንዳጡ ለማረጋገጥ ያስችላል። ከፍተኛ ጥንቃቄ ለሚያስፈልገው ውሂብ፣ በሳምንት አንዴ ወይም በወር አንዴ የአገልግሎት ጊዜ የሚያበቃባቸው ቁልፎች እንዲሆኑ ይመከራል። በአብዛኞቹ ጊዜያት በአመት አንዲሆን ተቀባይነት አለው።
 # Label for the expiration date field on the new API key form.
-adminApiKeys.new.expiration.label=Expiration date
+adminApiKeys.new.expiration.label=የአገልግሎት ጊዜ ማብቂያ ቀን
 # Heading for the allowed IP addresses section of the new API key form.
 adminApiKeys.new.subnet.heading=Allowed IP addresses
 # Description of the allowed IP addresses section as text before the CIDR notation link.
