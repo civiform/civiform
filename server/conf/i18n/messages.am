@@ -1412,9 +1412,9 @@ adminQuestionForm.number.min=አነስተኛ እሴት
 # Label of the field for the largest number applicants can enter.
 adminQuestionForm.number.max=ከፍተኛ እሴት
 # Explanation of which phone numbers a phone question accepts.
-adminQuestionForm.phone.description=This supports only US and CA phone numbers. If you need other international numbers, please use a Text question.
+adminQuestionForm.phone.description=ይህ የዩኤስ እና የካናዳ ስልክ ቁጥሮችን ብቻ ይደግፋል። ሌሎች ዓለም አቀፋዊ ቁጥሮች ከፈለጉ፣ እባክዎ የጽሑፍ ጥያቄን ይጠቀሙ።
 # Label above the answer options a yes/no question can show.
-adminQuestionForm.yesNo.selectOptions=Select answer options
+adminQuestionForm.yesNo.selectOptions=የጥያቄ አማራጮችን ይምረጡ
 # Label preceding the unique name of an answer option.
 adminQuestionForm.yesNo.adminId=Admin ID:
 # Label preceding the text of an answer option.
