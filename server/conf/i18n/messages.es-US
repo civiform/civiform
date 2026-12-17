@@ -2140,7 +2140,7 @@ adminProgramForm.scoring.heading=Puntuación de solicitudes: aplicar las puntuac
 # Label of the checkbox that scores applications based on their answers.
 adminProgramForm.scoring.enable=Activar puntuación de solicitudes
 # Heading above the categories a program can be tagged with.
-adminProgramForm.categories.heading=Tag this program with 1 or more categories to make it easier to find
+adminProgramForm.categories.heading=Etiqueta este programa con una o más categorías para facilitar su búsqueda
 # Heading above the options for who can see the program.
 adminProgramForm.visibility.heading=Program visibility
 # Option that shows the program to everyone.
