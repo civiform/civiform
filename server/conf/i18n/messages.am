@@ -1342,7 +1342,7 @@ adminQuestionForm.demographic.learnMore.afterLink=።
 # Heading above the settings that control whether applicants see the question.
 adminQuestionForm.displayMode.heading=የማሳያ ሁነታ
 # Explanation of the display mode settings.
-adminQuestionForm.displayMode.description=This controls whether or not the question is visible to Applicants.
+adminQuestionForm.displayMode.description=ይህ ጥያቄው ለአማልካቾቹ ይታይ እንደሆነ ወይም እንዳልሆነ ይቆጣጠራል።
 # Option that shows the question to applicants.
 adminQuestionForm.displayMode.visible=Visible - Shown to Applicants
 # Option that hides the question from applicants.
