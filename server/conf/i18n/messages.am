@@ -2271,9 +2271,9 @@ adminProgramImport.json.heading=የፕሮግራም ማስገባት
 # Instructions above the form for importing a program.
 adminProgramImport.json.instructions=ፕሮግራም ለማስገባት፣ የJSON ፋይል ይዘትን ይቅዱ እና ከታች ባለው ሳጥን ውስጥ ይለጥፉ።
 # Note about the largest program that can be imported.
-adminProgramImport.json.sizeNote=Note: Programs larger than 256,000 characters will cause an error. If you need to import a larger program, please contact the engineering team.
+adminProgramImport.json.sizeNote=ማስታወሻ፦ ከ256,000 ቁምፊዎች በላይ የሆኑ ፕሮግራሞች ስህተት ያመጣሉ። ትልቅ ፕሮግራምን ማስገባት ከፈለጉ፣ እባክዎ የምህንድስና ቡድንን ያነጋግሩ።
 # Screen reader label of the field for the program to import.
-adminProgramImport.json.label=Program JSON
+adminProgramImport.json.label=ፕሮግራም JSON
 # Placeholder of the field for the program to import.
 adminProgramImport.json.placeholder=Paste the JSON file contents into this box.
 # Button that shows a preview of the program to import.
