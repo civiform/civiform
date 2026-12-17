@@ -1223,7 +1223,7 @@ adminQuestionsList.programs.used=ይህ ጥያቄ በሚከተለው ውስጥ �
 # Text preceding a list of programs whose draft adds a question.
 adminQuestionsList.programs.added=ይህ ጥያቄ በሚከተለው ውስጥ ጥቅም ውስጥ ታክሏል፦
 # Text preceding a list of programs whose draft removes a question.
-adminQuestionsList.programs.removed=This question is removed from:
+adminQuestionsList.programs.removed=ይህ ጥያቄ ከሚከተለው ተወግዷል፦
 # Note shown below the list of programs that use a question.
 adminQuestionsList.programs.refreshNote=Note: This list does not automatically refresh. If edits are made to a program in a separate tab, they won''t be reflected until the page has been refreshed.
 # Question asked before a draft of a question is discarded.
