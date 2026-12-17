@@ -2315,9 +2315,9 @@ adminProgramImport.duplicates.one.heading=ይህንን የድግግሞሽ ጥያ
 # Note shown for an enumerator, a question that asks applicants to list entities such as household members.
 adminProgramImport.duplicates.one.repeatedAlsoDuplicated=በዚህ ቆጣሪ የሚቀርቡ ተደጋጋሚ ጥያቄዎች እንዲሁ እንደ «አዲስ የተደጋገመ ጥያቄ ፍጠር» ተደርገው ይዋቀራሉ።
 # Note shown for a question that is repeated for each entity listed in an enumerator.
-adminProgramImport.duplicates.one.optionsDisabled=Some options are disabled because the associated enumerator is set to ''Create a new duplicate question.''
+adminProgramImport.duplicates.one.optionsDisabled=አንዳንድ አማራጮች ተሰናክለዋል ምክንያቱም የተሳሰረው ቆጣሪ "አዲስ የተደገመ ጥያቄ ፍጠር" በሚለው ተቀናብሯል።
 # Option as text before the "existing question" link.
-adminProgramImport.duplicates.one.useExisting.beforeLink=Use the
+adminProgramImport.duplicates.one.useExisting.beforeLink=የሚከተለውን ይጠቀሙ
 # Option to create a copy of a question that already exists.
 adminProgramImport.duplicates.one.createDuplicate=Create a new duplicate question
 # Option as text before the "existing question" link.
