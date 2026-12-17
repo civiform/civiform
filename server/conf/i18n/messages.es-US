@@ -1247,7 +1247,7 @@ adminQuestionsList.card.edit=Editar
 # Screen reader label of the button that opens a menu of actions for a question.
 adminQuestionsList.card.moreActions=Más acciones
 # Menu item that opens the translations of a question.
-adminQuestionsList.card.manageTranslations=Manage translations
+adminQuestionsList.card.manageTranslations=Gestionar traducciones
 # Menu item that discards the draft of a question.
 adminQuestionsList.card.discardDraft=Discard Draft
 # Menu item that archives a question.
