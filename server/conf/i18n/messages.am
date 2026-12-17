@@ -1957,7 +1957,7 @@ adminApplication.program=ፕሮግራም፦ {0}
 # Label of the selector for the status of the application.
 adminApplication.status=ሁኔታ፦
 # Placeholder of the selector for the status of the application.
-adminApplication.status.placeholder=Choose an option:
+adminApplication.status.placeholder=አንድ አማራጭ ይምረጡ፡-
 # Button that opens the note about the application, and the heading of the dialog it opens.
 adminApplication.note.edit=Edit note
 # Button that opens a dialog for writing a note about the application.
