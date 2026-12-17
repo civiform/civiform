@@ -1388,7 +1388,7 @@ adminQuestionForm.date.heading=የማረጋገጫ መለኪያዎች
 # Explanation of the settings that limit which dates applicants can enter.
 adminQuestionForm.date.description=ለዚህ ቀን ጥያቄ ከታች ለሚፈቀዱ እሴቶች መለኪያዎችን ያስቀምጡ።
 # Label of the selector for the earliest date applicants can enter.
-adminQuestionForm.date.start=Start date
+adminQuestionForm.date.start=የጅማሬ ቀን
 # Option that sets no limit on the earliest date.
 adminQuestionForm.date.anyPast=Any past date
 # Label of the selector for the latest date applicants can enter.
