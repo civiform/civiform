@@ -2100,9 +2100,9 @@ adminProgramTranslations.englishText=የእንግሊዝኛ ጽሑፍ፦
 #------------------------------------------------------------------------------#
 
 # Note at the top of the program form. {0} is a red asterisk.
-adminProgramForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
+adminProgramForm.requiredFieldsNote=ማስታወሻ፦ {0} የተደረጉ መስኮች ያስፈልጋሉ።
 # Heading above the main settings of the program.
-adminProgramForm.setup.heading=Program setup
+adminProgramForm.setup.heading=የፕሮግራም ቅንብር
 # Label of the field for the name of the program.
 adminProgramForm.name=Program name
 # Label of the field for the short description of the program.
