@@ -308,7 +308,7 @@ label.errorEmailInUseForClientCreate=Ciwaanka iimaylka hore ayaa loogu furtay. L
 # Validation error message below email input when the TI tries to edit a client with an email that is already in use.
 label.errorEmailInUseForClientEdit=Ciwaanka iimaylka hore ayaa loogu furtay. Lama cusboonaysiin karo bogga aqoonsiga codsadaha haddi akoonka uu horey u jiray.
 # Validation error shown when a TI enters an email that is not a valid email address format.
-validation.invalidEmailAddress=Geli cinwaan iimeyl ah oo sax ah.
+validation.invalidEmailAddress=Geli cinwaan iimeyl ah oo sax ah
 # The label above the dropdown select field for the month of the client birth date.
 label.month=Bisha
 # Label above the "Name" column of the community-based organization members table. Each entry will be listed as "Last name, First name".
