@@ -2736,11 +2736,11 @@ devtools.addressChecker.correction.results.none=No se encontraron resultados
 # Row header for the well-known ID of an address correction result.
 devtools.addressChecker.correction.results.wellKnownId=ID bien conocido
 # Row header for how closely an address correction result matches the address entered.
-devtools.addressChecker.correction.results.score=Score
+devtools.addressChecker.correction.results.score=Puntuación
 # Screen reader label for the service area form.
-devtools.addressChecker.serviceArea.form.ariaLabel=Search Service Area
+devtools.addressChecker.serviceArea.form.ariaLabel=Buscar área de servicio
 # Heading of the alert shown when the service area form is unavailable.
-devtools.addressChecker.serviceArea.unavailable=Cannot show service area validation tool
+devtools.addressChecker.serviceArea.unavailable=No se puede mostrar la herramienta de validación de área
 # Heading preceding the result of a service area check.
 devtools.addressChecker.serviceArea.results.heading=Validation Result:
 # Heading for the table of service area results.
