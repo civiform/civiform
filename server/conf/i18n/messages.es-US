@@ -1985,7 +1985,7 @@ adminApplication.close=Cerrar
 # Label preceding the old and new status of the application.
 adminApplication.statusChange.label=Cambio de estado:
 # Follows the new status of the application.
-adminApplication.statusChange.visible=(visible to applicant)
+adminApplication.statusChange.visible=(visible para el solicitante)
 # Label preceding the name of the applicant.
 adminApplication.statusChange.applicant=Applicant:
 # Label preceding the name of the program.
