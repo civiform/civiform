@@ -1965,7 +1965,7 @@ adminApplication.note.add=Agregar nota
 # Button that downloads the application as a PDF file.
 adminApplication.exportPdf=Exportar en PDF
 # Shown instead of the date the application was submitted when the date is unknown.
-adminApplication.noSubmitTime=Solicitud enviada sin indicación de la hora de envío.
+adminApplication.noSubmitTime=La solicitud se envió sin indicación de la hora de envío.
 # Heading of the dialog that confirms a status change.
 adminApplication.statusChange.heading=¿Deseas cambiar el estado de esta solicitud?
 # When the applicant answered a question. {0} is a date.
