@@ -2700,9 +2700,9 @@ devtools.addressChecker.reset=Restablecer
 # Tooltip on the asterisk that marks a required field.
 devtools.addressChecker.required=obligatorio
 # Text preceding the list of reasons an address tool is unavailable.
-devtools.addressChecker.likelyReasons=Likely reasons:
+devtools.addressChecker.likelyReasons=Posibles motivos:
 # Reason an address tool is unavailable. {0} is the name of a server setting.
-devtools.addressChecker.noEndpoints={0} has no endpoints
+devtools.addressChecker.noEndpoints={0} no tiene endpoints
 # Reason an address tool is unavailable. {0} is the name of a server setting.
 devtools.addressChecker.notEnabled={0} is not enabled
 # Label for the latitude of a location.
