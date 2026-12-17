@@ -1894,7 +1894,7 @@ adminApplicationsList.filter.status=Estado de la solicitud
 # Heading above the options that are not a specific status.
 adminApplicationsList.filter.status.general=General
 # Option that shows applications with any status.
-adminApplicationsList.filter.status.any=Any application status
+adminApplicationsList.filter.status.any=Cualquier estado de solicitud
 # Option that shows applications that have no status.
 adminApplicationsList.filter.status.none=Only applications without a status
 # Heading above the specific statuses.
