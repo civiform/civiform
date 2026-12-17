@@ -2188,7 +2188,7 @@ adminProgramForm.manageQuestions=ጥያቄዎችን ያስተዳድሩ
 # Heading of the dialog shown when another program is already the pre-screener.
 adminProgramForm.preScreenerChange.heading=የቅድመ ለዪ ለውጥን ያረጋግጡ?
 # Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
-adminProgramForm.preScreenerChange.beforeName=The pre-screener will be updated from
+adminProgramForm.preScreenerChange.beforeName=የቅድመ ለዪ ወደ አሁናዊ
 # Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
 adminProgramForm.preScreenerChange.afterName=to the current program.
 # Question asked before changing which program is the pre-screener.
