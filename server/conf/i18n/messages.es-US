@@ -2130,7 +2130,7 @@ adminProgramForm.type.preScreener=Evaluación previa de elegibilidad
 # Explanation of the pre-screener option.
 adminProgramForm.type.preScreener.description=La tarjeta informativa de este programa aparecerá siempre en la parte superior de la página de Programas y Servicios. Solo un programa puede actuar como evaluación de elegibilidad.
 # Heading above the options for whether applicants who are not eligible can apply.
-adminProgramForm.eligibility.heading=Control de elegibilidad para el programa
+adminProgramForm.eligibility.heading=Control de elegibilidad del programa
 # Option that stops applicants who are not eligible from applying.
 adminProgramForm.eligibility.gating=Permitir que los residentes envíen solicitudes solo si cumplen con todos los requisitos de elegibilidad
 # Option that lets applicants who are not eligible apply.
