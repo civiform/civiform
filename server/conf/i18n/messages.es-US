@@ -2564,7 +2564,7 @@ adminApiKeys.credentials.heading=Credenciales
 # Warning that the credentials of a newly created API key are only shown once.
 adminApiKeys.credentials.copyWarning=Copia tus credenciales de API y guárdalas en un lugar seguro. Esta es tu única oportunidad de copiar el secreto de CiviForm. Si actualizas la página o la abandonas, no podrás recuperar el valor secreto y, en su lugar, tendrás que crear una clave nueva.
 # Explanation of the credential formats as text before the API documentation link.
-adminApiKeys.credentials.usage.beforeLink=The API credentials are available as both a single token (the "API Secret Token") or a username/password combination, depending on the needs of your API client. See the
+adminApiKeys.credentials.usage.beforeLink=Las credenciales de la API están disponibles, ya sea como un único token (el "token secreto de la API") o como una combinación de nombre de usuario y contraseña, según las necesidades de tu cliente de API. Consulta la
 # Visible text of the API documentation link on the credentials page.
 adminApiKeys.credentials.usage.linkText=API documentation
 # Explanation of the credential formats as text after the API documentation link.
