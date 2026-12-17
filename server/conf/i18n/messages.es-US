@@ -1388,7 +1388,7 @@ adminQuestionForm.date.heading=Parámetros de validación
 # Explanation of the settings that limit which dates applicants can enter.
 adminQuestionForm.date.description=Define a continuación los parámetros para los valores permitidos en esta pregunta de fecha.
 # Label of the selector for the earliest date applicants can enter.
-adminQuestionForm.date.start=Start date
+adminQuestionForm.date.start=Fecha de inicio
 # Option that sets no limit on the earliest date.
 adminQuestionForm.date.anyPast=Cualquier fecha pasada
 # Label of the selector for the latest date applicants can enter.
