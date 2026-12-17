@@ -969,7 +969,7 @@ validation.invalidDateFormat.listItem=Introduce una fecha en el formato correcto
 # Error shown when the date must be today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.currentDateRequired.listItem=Introduce la fecha de hoy para {0} #{1}.
 # Error shown when the date is too far in the past. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
-validation.dateBeyondAllowablePast.listItem=Enter a date in the last {2} years for {0} #{1}.
+validation.dateBeyondAllowablePast.listItem=Introduce una fecha de los últimos {2} años para {0} #{1}.
 # Error shown when the date is too far in the future. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
 validation.dateBeyondAllowableFuture.listItem=Enter a date less than {2} years in the future for {0} #{1}.
 # Error shown when the date must be after today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
