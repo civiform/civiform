@@ -1207,7 +1207,7 @@ adminQuestionsList.searchButton=Buscar
 # Heading above the universal questions, which are standardized questions recommended for all programs.
 adminQuestionsList.universal.heading=Preguntas universales
 # Advice shown above the list of universal questions.
-adminQuestionsList.universal.recommendation=We recommend using Universal questions in your program for all personal and contact information questions.
+adminQuestionsList.universal.recommendation=Recomendamos usar preguntas universales en tu programa para todas las cuestiones relacionadas con información personal y de contacto.
 # Heading above the questions that are not universal questions.
 adminQuestionsList.other.heading=All other questions
 # Heading above the questions that will be archived the next time programs are published.
