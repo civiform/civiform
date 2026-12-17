@@ -1944,14 +1944,14 @@ adminApplicationsList.download.csv=Descargar CSV
 # Button that downloads applications as a JSON file.
 adminApplicationsList.download.json=Descargar JSON
 # Screen reader label of the button that closes a dialog.
-adminApplicationsList.close=Close
+adminApplicationsList.close=Cerrar
 
 #------------------------------------------------------------------------------#
 #  ADMIN APPLICATION - text for viewing one submitted application              #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of applications.
-adminApplication.back=Back
+adminApplication.back=Volver
 # Heading with the program the application is for. {0} is the name of the program.
 adminApplication.program=Program: {0}
 # Label of the selector for the status of the application.
