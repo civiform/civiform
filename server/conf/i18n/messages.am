@@ -1806,7 +1806,7 @@ adminProgramsList.statusNav.ariaLabel=የፕሮግራም ሁነታ
 # Screen reader label of the button that closes a dialog.
 adminProgramsList.close=ዝጋ
 # Explanation shown in the demographic data dialog.
-adminProgramsList.demographics.description=This will download demographic data for all applications for all programs. Use the filters below to select a date range for the exported data. If you select a large date range or leave it blank, the data could be slow to export.
+adminProgramsList.demographics.description=ይህ በሁሉም ፕሮግራሞች ላሉ የሁሉም ማመልከቻዎች የስነ ሕዝብ አወቃቀር ውሂብን ያወርዳል። ወደውጪ ለሚላክ ውሂብ የቀን ክልልን ለመምረጥ ከታች ያሉትን ማጣሪያዎች ይጠቀሙ። ትልቅ የውሂብ ክልልን ከመረጡ ወይም ባዶ አድርገው ከተው፣ ውሂቡ ወደውጪ ለመላክ ቀስ ሊል ይችላል።
 # Heading above the date range that limits which applications are in the demographic data.
 adminProgramsList.demographics.dateRange=Applications submitted
 # Label of the field for the start of the date range.
