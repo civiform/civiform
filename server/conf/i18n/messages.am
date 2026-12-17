@@ -1837,7 +1837,7 @@ adminProgramsList.cancel=ይቅር
 #------------------------------------------------------------------------------#
 
 # Marks the program that helps applicants find other programs.
-adminProgramCard.preScreener=Pre-Screener
+adminProgramCard.preScreener=ቅድመ-ልየታ
 # Marks a program that is hosted on another website.
 adminProgramCard.externalProgram=External program
 # Label preceding the note admins wrote about a program.
