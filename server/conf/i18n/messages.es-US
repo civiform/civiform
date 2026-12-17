@@ -2680,7 +2680,7 @@ devtools.addressChecker.back=Volver a las herramientas de desarrollo
 # Heading for the summary of the current address settings.
 devtools.addressChecker.settings.heading=Ajustes de dirección actuales
 # Label preceding whether address correction is enabled.
-devtools.addressChecker.settings.correction=Address Correction:
+devtools.addressChecker.settings.correction=Corrección de dirección:
 # Label preceding whether address validation is enabled.
 devtools.addressChecker.settings.validation=Address Validation:
 # Shown when an address setting is turned on.
