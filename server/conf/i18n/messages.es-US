@@ -2275,7 +2275,7 @@ adminProgramImport.json.sizeNote=Nota: Los programas de más de 256 000 caracte
 # Screen reader label of the field for the program to import.
 adminProgramImport.json.label=JSON del programa
 # Placeholder of the field for the program to import.
-adminProgramImport.json.placeholder=Paste the JSON file contents into this box.
+adminProgramImport.json.placeholder=Pega el contenido del archivo JSON en esta casilla.
 # Button that shows a preview of the program to import.
 adminProgramImport.json.preview=Preview program
 # Button that restarts importing a program after an error.
