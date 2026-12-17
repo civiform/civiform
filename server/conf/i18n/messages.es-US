@@ -1404,9 +1404,9 @@ adminQuestionForm.enumerator.entityType=Tipo de entidad repetida (lo que enumera
 # Label of the field for the most files applicants can upload.
 adminQuestionForm.fileUpload.maxFiles=Número máximo de archivos por cargar
 # Label of the field for the fewest characters an answer can have.
-adminQuestionForm.text.minLength=Minimum length
+adminQuestionForm.text.minLength=Longitud mínima
 # Label of the field for the most characters an answer can have.
-adminQuestionForm.text.maxLength=Maximum length
+adminQuestionForm.text.maxLength=Longitud máxima
 # Label of the field for the smallest number applicants can enter.
 adminQuestionForm.number.min=Minimum value
 # Label of the field for the largest number applicants can enter.
