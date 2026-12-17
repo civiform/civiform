@@ -2138,7 +2138,7 @@ adminProgramForm.eligibility.notGating=Permite que los residentes envíen solici
 # Heading above the setting that scores applications based on their answers.
 adminProgramForm.scoring.heading=Puntuación de solicitudes: aplica las puntuaciones de las opciones de respuesta a las solicitudes enviadas
 # Label of the checkbox that scores applications based on their answers.
-adminProgramForm.scoring.enable=Enable application scoring
+adminProgramForm.scoring.enable=Activar puntuación de solicitudes
 # Heading above the categories a program can be tagged with.
 adminProgramForm.categories.heading=Tag this program with 1 or more categories to make it easier to find
 # Heading above the options for who can see the program.
