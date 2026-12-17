@@ -1820,7 +1820,7 @@ adminProgramsList.publish.universalQuestionsAdvice=Recomendamos usar todas las p
 # Button that publishes one program.
 adminProgramsList.publish.confirm=Publicar programa
 # Heading of the warning shown before publishing every draft program.
-adminProgramsList.publishAll.warning.heading=Se publicarán todas las preguntas en borrador de los programas.
+adminProgramsList.publishAll.warning.heading=Se publicarán todos los borradores de preguntas de los programas.
 # Explanation in the warning shown before publishing every draft program.
 adminProgramsList.publishAll.warning.description=Debido a la naturaleza de las preguntas compartidas y al control de versiones, todas las preguntas y programas se deberán publicar de forma conjunta.
 # Shown when there are no draft programs or no draft questions to publish.
