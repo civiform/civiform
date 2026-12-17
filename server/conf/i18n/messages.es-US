@@ -1217,7 +1217,7 @@ adminQuestionsList.total=Preguntas totales: {0}
 # Screen reader label of the button that closes a dialog.
 adminQuestionsList.modal.close=Cerrar
 # Warning shown above the list of programs that use a question the admin tried to archive.
-adminQuestionsList.programs.cannotArchive=This question cannot be archived since there are still programs using it. Please remove all usages from the below programs before attempting to archive.
+adminQuestionsList.programs.cannotArchive=Esta pregunta no se puede archivar, ya que aún hay programas que la usan. Elimina todos los usos en los programas que aparecen a continuación antes de intentar archivarla.
 # Text preceding a list of programs that use a question.
 adminQuestionsList.programs.used=This question is used in:
 # Text preceding a list of programs whose draft adds a question.
