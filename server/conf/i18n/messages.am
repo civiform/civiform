@@ -288,7 +288,7 @@ label.dob=የልደት ቀን
 # Example above the 3 birth date input fields (Month, Day, Year).
 label.dobExample=ለምሳሌ፦ ጃንዋሪ 28፣ 1986
 # Visible format instructions above applicant memorable date Month/Day/Year fields. Hidden from screen readers; each field has its own screen-reader-only hint.
-hint.memorableDate=አንድ ወር ይምረጡ። ለቀኑ ከ1-31 እና ባለ 4 አሃዝ ዓመት ለምሳሌ፦ 1995 ያስገቡ።
+hint.memorableDate=አንድ ወር ይምረጡ። ለቀኑ ከ1-31 እና ባለ 4 አሃዝ ዓመት ለምሳሌ፦ 1996 ያስገቡ።
 # Screen-reader-only format instruction for the Month dropdown of a memorable date.
 hint.memorableDate.month=Select a month from the dropdown.
 # Screen-reader-only format instruction for the Day text input of a memorable date.
