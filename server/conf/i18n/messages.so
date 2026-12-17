@@ -288,7 +288,7 @@ label.dob=Taariikhda dhalashada
 # Example above the 3 birth date input fields (Month, Day, Year).
 label.dobExample=Tusaale Janaayo 28 1986
 # Visible format instructions above applicant memorable date Month/Day/Year fields. Hidden from screen readers; each field has its own screen-reader-only hint.
-hint.memorableDate=Select a month. Enter 1-31 for the day and a 4 digit year e.g. 1996.
+hint.memorableDate=Dooro bil. Geli 1-31 ee qeybta maalinta iyo sannad 4 xaraf ah sida, 1996
 # Screen-reader-only format instruction for the Month dropdown of a memorable date.
 hint.memorableDate.month=Select a month from the dropdown.
 # Screen-reader-only format instruction for the Day text input of a memorable date.
