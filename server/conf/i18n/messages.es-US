@@ -1808,7 +1808,7 @@ adminProgramsList.close=Cerrar
 # Explanation shown in the demographic data dialog.
 adminProgramsList.demographics.description=Esto descargará los datos demográficos de todas las solicitudes para todos los programas. Usa los filtros que aparecen a continuación para seleccionar un intervalo de fechas en cuanto a los datos por exportar. Si seleccionas un intervalo de fechas amplio o no lo especificas, es posible que la exportación de los datos sea lenta.
 # Heading above the date range that limits which applications are in the demographic data.
-adminProgramsList.demographics.dateRange=Applications submitted
+adminProgramsList.demographics.dateRange=Solicitudes enviadas
 # Label of the field for the start of the date range.
 adminProgramsList.demographics.from=Start date
 # Label of the field for the end of the date range.
