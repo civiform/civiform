@@ -1372,7 +1372,7 @@ adminQuestionForm.option.score=ነጥብ
 # Screen reader label of the button that moves an answer option up in the list.
 adminQuestionForm.option.moveUp=ወደላይ ይንቀሳቀሱ
 # Screen reader label of the button that deletes an answer option.
-adminQuestionForm.option.delete=delete
+adminQuestionForm.option.delete=ሰርዝ
 # Screen reader label of the button that moves an answer option down in the list.
 adminQuestionForm.option.moveDown=move down
 # Button that adds an answer option to the question.
