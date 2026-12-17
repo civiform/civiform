@@ -1914,9 +1914,9 @@ adminApplicationsList.bulkStatus.submit=የሁነታ ለውጥ
 # Heading of the message shown after changing the status of the selected applications.
 adminApplicationsList.bulkStatus.result=የሁነታ ዝመና
 # Screen reader label of the checkbox that selects every application.
-adminApplicationsList.table.selectAll=Select all applications
+adminApplicationsList.table.selectAll=ሁሉንም ማመልከቻዎች ይምረጡ
 # Column header for the name of the applicant.
-adminApplicationsList.table.name=Name
+adminApplicationsList.table.name=ስም
 # Column header for whether the applicant is eligible.
 adminApplicationsList.table.eligibility=Eligibility
 # Column header for the status of the application.
