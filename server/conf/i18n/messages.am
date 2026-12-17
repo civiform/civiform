@@ -2215,16 +2215,16 @@ adminProgramAdmins.existing.heading=ነባር አስተዳዳሪዎች
 # Column header for the email address of an admin.
 adminProgramAdmins.existing.email=የአስተዳዳሪ ኢሜይል
 # Column header for the button that removes an admin.
-adminProgramAdmins.existing.actions=Actions
+adminProgramAdmins.existing.actions=እርምጃዎች
 # Button that removes an admin from the program.
-adminProgramAdmins.existing.delete=Delete
+adminProgramAdmins.existing.delete=ሰርዝ
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM EXPORT                                                        #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramExport.back=Back to all programs
+adminProgramExport.back=ወደ ሁሉም ፕሮግራሞች ይመለሱ
 # Heading of the page for exporting a program to another CiviForm environment.
 adminProgramExport.heading=Export a program
 # Instructions for exporting a program.
