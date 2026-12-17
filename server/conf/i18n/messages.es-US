@@ -2530,7 +2530,7 @@ adminApiKeys.new.noPrograms=Debes crear un programa y publicarlo antes de crear 
 # Heading for the name section of the new API key form.
 adminApiKeys.new.name.heading=Nombre
 # Description of the name section of the new API key form.
-adminApiKeys.new.name.description=A human-readable name for identifying this API key in the UI.
+adminApiKeys.new.name.description=Un nombre legible por humanos para identificar esta clave de API en la interfaz de usuario.
 # Label for the name field on the new API key form.
 adminApiKeys.new.name.label=API key name
 # Heading for the expiration section of the new API key form.
