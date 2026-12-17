@@ -1370,9 +1370,9 @@ adminQuestionForm.option.markdown=Se admite algo de Markdown,
 # Label of the field for the number of points an answer option is worth.
 adminQuestionForm.option.score=Puntuación
 # Screen reader label of the button that moves an answer option up in the list.
-adminQuestionForm.option.moveUp=move up
+adminQuestionForm.option.moveUp=mover hacia arriba
 # Screen reader label of the button that deletes an answer option.
-adminQuestionForm.option.delete=delete
+adminQuestionForm.option.delete=eliminar
 # Screen reader label of the button that moves an answer option down in the list.
 adminQuestionForm.option.moveDown=move down
 # Button that adds an answer option to the question.
