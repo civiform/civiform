@@ -2178,7 +2178,7 @@ adminProgramForm.confirmation.heading=የማረጋገጫ መልእክት
 # Heading above a preview of the confirmation message.
 adminProgramForm.confirmation.preview=አሁናዊ የማረጋገጫ መልእክት ቅድመ እይታ፦
 # Label of the field for the confirmation message.
-adminProgramForm.confirmation.message=A custom message that will be shown on the confirmation page after an application has been submitted. You can use this message to explain next steps of the application process and/or highlight other programs to apply for.
+adminProgramForm.confirmation.message=ማመልከቻ ከገባ በኋላ በማረጋገጫ ገጽ ላይ የሚታይ ብጁ መልእክት። የማመልከቻ ሂደቱን ቀጣይ እርምጃዎች ለማስረዳት እና/ወይም ለማመልከት ሌሎች ፕሮግራሞችን ለማጉላት ይህንን መልእክት መጠቀም ይችላሉ።
 # Button that saves a new program and goes to the next step of creating it.
 adminProgramForm.saveAndContinue=Save and continue to next step
 # Button that saves changes to the program.
