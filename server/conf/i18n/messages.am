@@ -1219,7 +1219,7 @@ adminQuestionsList.modal.close=ዝጋ
 # Warning shown above the list of programs that use a question the admin tried to archive.
 adminQuestionsList.programs.cannotArchive=ጥያቄው በማህደር ውስጥ ሊቀመጥ አይችልም ምክንያቱም አሁንም እየተጠቀሙበት የሚገኙ ፕሮግራሞች አሉ። በማህደር ለማስቀመጥ ከመሞከር በፊት እባክዎ ሁሉንም አጠቃቀሞች ከታች ካሉት ፕሮግራሞች ውስጥ ያስወግዱ።
 # Text preceding a list of programs that use a question.
-adminQuestionsList.programs.used=This question is used in:
+adminQuestionsList.programs.used=ይህ ጥያቄ በሚከተለው ውስጥ ጥቅም ላይ ውሏል፦
 # Text preceding a list of programs whose draft adds a question.
 adminQuestionsList.programs.added=This question is added to:
 # Text preceding a list of programs whose draft removes a question.
