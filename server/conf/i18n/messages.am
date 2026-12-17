@@ -2190,9 +2190,9 @@ adminProgramForm.preScreenerChange.heading=የቅድመ ለዪ ለውጥን ያ�
 # Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
 adminProgramForm.preScreenerChange.beforeName=የቅድመ ለዪ ወደ አሁናዊ
 # Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
-adminProgramForm.preScreenerChange.afterName=to the current program.
+adminProgramForm.preScreenerChange.afterName=ፕሮግራም ይዘምናል።
 # Question asked before changing which program is the pre-screener.
-adminProgramForm.preScreenerChange.question=Would you like to confirm the change?
+adminProgramForm.preScreenerChange.question=ለውጡን ለማረጋገጥ ይፈልጋሉ?
 # Button that confirms changing which program is the pre-screener.
 adminProgramForm.preScreenerChange.confirm=Confirm
 # Screen reader label of the button that closes a dialog.
