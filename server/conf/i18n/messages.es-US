@@ -1953,7 +1953,7 @@ adminApplicationsList.close=Cerrar
 # Link back to the list of applications.
 adminApplication.back=Volver
 # Heading with the program the application is for. {0} is the name of the program.
-adminApplication.program=Program: {0}
+adminApplication.program=Programa: {0}
 # Label of the selector for the status of the application.
 adminApplication.status=Status:
 # Placeholder of the selector for the status of the application.
