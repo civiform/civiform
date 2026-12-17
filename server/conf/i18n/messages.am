@@ -1182,7 +1182,7 @@ map.locationNameLabel=የስም ቁልፍ
 # Label for maximum number of locations field
 map.maxLocationSelectionsLabel=ከፍተኛው የቦታ መረጣዎች
 # Tooltip on the asterisk that marks a required field.
-map.requiredTooltip=required
+map.requiredTooltip=ያስፈልጋል
 # Label for setting text field
 map.settingTextLabel=የማንቂያ ጽሁፍ
 # Label for value field
@@ -1195,7 +1195,7 @@ map.mapPreviewText=ካርታ እዚህ ይታያል
 #------------------------------------------------------------------------------#
 
 # Heading of the page that lists all questions.
-adminQuestionsList.heading=All questions
+adminQuestionsList.heading=ሁሉም ጥያቄዎች
 # Button that opens a menu of question types to create.
 adminQuestionsList.createQuestion=Create new question
 # Label and placeholder of the field that filters the list of questions.
