@@ -2311,7 +2311,7 @@ adminProgramImport.question.adminId=የአስተዳዳሪ መለያ፦ {0}
 # Follows an answer option. {0} is the number of points the option is worth.
 adminProgramImport.question.score=(ነጥብ፦ {0})
 # Heading above options for one question that already exists in this environment.
-adminProgramImport.duplicates.one.heading=How do you want to handle this duplicate question?
+adminProgramImport.duplicates.one.heading=ይህንን የድግግሞሽ ጥያቄ እንዴት ለመፍታት ይፈልጋሉ?
 # Note shown for an enumerator, a question that asks applicants to list entities such as household members.
 adminProgramImport.duplicates.one.repeatedAlsoDuplicated=Duplicate repeated questions of this enumerator will also be set to ''Create a new duplicate question.''
 # Note shown for a question that is repeated for each entity listed in an enumerator.
