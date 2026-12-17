@@ -1955,7 +1955,7 @@ adminApplication.back=ተመለስ
 # Heading with the program the application is for. {0} is the name of the program.
 adminApplication.program=ፕሮግራም፦ {0}
 # Label of the selector for the status of the application.
-adminApplication.status=Status:
+adminApplication.status=ሁኔታ፦
 # Placeholder of the selector for the status of the application.
 adminApplication.status.placeholder=Choose an option:
 # Button that opens the note about the application, and the heading of the dialog it opens.
