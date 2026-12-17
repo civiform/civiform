@@ -2006,7 +2006,7 @@ adminApplication.statusChange.confirm=አረጋግጥ
 #------------------------------------------------------------------------------#
 
 # Heading of the page for managing the statuses applications to a program can have.
-adminProgramStatuses.heading=Manage application status
+adminProgramStatuses.heading=የማመልከቻ ሁኔታን ያስተዳድሩ
 # Button that opens the translations of the program.
 adminProgramStatuses.manageTranslations=Manage translations
 # Button that opens the dialog for creating a status, and the heading of that dialog.
