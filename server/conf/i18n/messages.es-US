@@ -415,7 +415,7 @@ adminTiGroupMembers.actions=Acciones
 # Status of a group member who has signed in.
 adminTiGroupMembers.signedIn=Bien
 # Status of a group member who has never signed in.
-adminTiGroupMembers.notSignedIn=Not yet signed in.
+adminTiGroupMembers.notSignedIn=Aún no inició sesión.
 # Button that removes a member from the group.
 adminTiGroupMembers.delete=Delete
 # Column header and stacked-table label for the member name and email column on the trusted intermediary group members page.
