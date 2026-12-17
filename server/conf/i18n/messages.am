@@ -292,7 +292,7 @@ hint.memorableDate=አንድ ወር ይምረጡ። ለቀኑ ከ1-31 እና ባ
 # Screen-reader-only format instruction for the Month dropdown of a memorable date.
 hint.memorableDate.month=ከተቆልቋዩ ውስጥ አንድ ወር ይምረጡ።
 # Screen-reader-only format instruction for the Day text input of a memorable date.
-hint.memorableDate.day=Enter 1-31.
+hint.memorableDate.day=ከ1-31 ያስገቡ።
 # Screen-reader-only format instruction for the Year text input of a memorable date.
 hint.memorableDate.year=Enter a 4 digit year e.g. 1996.
 # Label above the "Email" column of the community-based organization members table.
