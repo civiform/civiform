@@ -2315,7 +2315,7 @@ adminProgramImport.duplicates.one.heading=How do you want to handle this duplica
 # Note shown for an enumerator, a question that asks applicants to list entities such as household members.
 adminProgramImport.duplicates.one.repeatedAlsoDuplicated=Las preguntas repetidas duplicadas de este enumerador también se configurarán como "Crear una nueva pregunta duplicada".
 # Note shown for a question that is repeated for each entity listed in an enumerator.
-adminProgramImport.duplicates.one.optionsDisabled=Some options are disabled because the associated enumerator is set to ''Create a new duplicate question.''
+adminProgramImport.duplicates.one.optionsDisabled=Algunas opciones están desactivadas porque el enumerador asociado se configuró con el ajuste "Crear una nueva pregunta duplicada".
 # Option as text before the "existing question" link.
 adminProgramImport.duplicates.one.useExisting.beforeLink=Use the
 # Option to create a copy of a question that already exists.
