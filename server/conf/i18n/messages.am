@@ -1859,7 +1859,7 @@ adminProgramCard.questions=ጥያቄዎች
 # Marks the published version of a program.
 adminProgramCard.active=ንቁ
 # Text preceding the date a program was published.
-adminProgramCard.publishedOn=Published on
+adminProgramCard.publishedOn=የታተመው በ
 # Marks the unpublished version of a program.
 adminProgramCard.draft=Draft
 # Text preceding the date a draft program was last edited.
