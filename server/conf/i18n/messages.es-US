@@ -2071,11 +2071,11 @@ adminProgramTranslations.details.imageDescription=Descripción de la imagen del 
 # Label of the field for the translated short description of the program.
 adminProgramTranslations.details.shortDescription=Descripción breve del programa
 # Heading above one step of how to apply. {0} is the number of the step.
-adminProgramTranslations.step.heading=Application step {0}
+adminProgramTranslations.step.heading=Paso {0} de la solicitud
 # Label of the field for the translated title of a step.
-adminProgramTranslations.step.title=Title
+adminProgramTranslations.step.title=Título
 # Label of the field for the translated description of a step.
-adminProgramTranslations.step.description=Description
+adminProgramTranslations.step.description=Descripción
 # Heading above one application status. {0} is the name of the status.
 adminProgramTranslations.status.heading=Application status: {0}
 # Label of the field for the translated name of a status.
