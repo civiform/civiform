@@ -2108,7 +2108,7 @@ adminProgramForm.name=Nombre del programa
 # Label of the field for the short description of the program.
 adminProgramForm.shortDescription=Descripción breve del programa para el público. Máximo: 100 caracteres.
 # Label of the field for the unique identifier of a new program.
-adminProgramForm.slug.new=Create a program slug. This slug can only contain lowercase letters, numbers, and dashes. It will be used in the program''s applicant-facing URL (except for external programs), and it can''t be changed later.
+adminProgramForm.slug.new=Crea un identificador para el programa. Este identificador solo puede contener letras minúsculas, números y guiones. Se usará en la URL del programa que verán los candidatos (a excepción de los programas externos) y no se podrá modificar posteriormente. 
 # Label of the unique identifier of a program hosted on another website.
 adminProgramForm.slug.external=The program ID. This ID can''t be changed.
 # Label of the URL of the program.
