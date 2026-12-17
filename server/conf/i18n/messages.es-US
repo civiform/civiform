@@ -2548,11 +2548,11 @@ adminApiKeys.new.subnet.description.linkText=notación CIDR
 # Description of the allowed IP addresses section as text after the CIDR notation link.
 adminApiKeys.new.subnet.description.afterLink=que tienen permitido llamar a la API. La subred no se puede editar una vez creada la clave de API. Se puede especificar una única dirección IP con una máscara de /32. Por ejemplo, "8.8.8.8/32" permite que solo la IP 8.8.8.8 use la clave de API. Es posible permitir todas las direcciones IP, pero esto se desaconseja encarecidamente por motivos de seguridad, ya que permitiría que cualquier equipo conectado a Internet utilizara la clave si llegara a obtenerla. Se pueden permitir todas las direcciones IP mediante el valor 0.0.0.0/0, aunque esto no es recomendable.
 # Label for the allowed subnets field on the new API key form.
-adminApiKeys.new.subnet.label=API key subnet
+adminApiKeys.new.subnet.label=Subred de clave de API
 # Heading for the allowed programs section of the new API key form.
-adminApiKeys.new.programs.heading=Allowed programs
+adminApiKeys.new.programs.heading=Programas permitidos
 # Description of the allowed programs section of the new API key form.
-adminApiKeys.new.programs.description=Select the programs this key grants read access to.
+adminApiKeys.new.programs.description=Selecciona los programas a los que esta clave otorga acceso de lectura.
 # Error shown when the new API key form is submitted with no programs selected.
 adminApiKeys.new.programs.error=Error: You must select at least one program.
 # Button that submits the new API key form.
