@@ -1416,7 +1416,7 @@ adminQuestionForm.phone.description=ይህ የዩኤስ እና የካናዳ ስ�
 # Label above the answer options a yes/no question can show.
 adminQuestionForm.yesNo.selectOptions=የጥያቄ አማራጮችን ይምረጡ
 # Label preceding the unique name of an answer option.
-adminQuestionForm.yesNo.adminId=Admin ID:
+adminQuestionForm.yesNo.adminId=የአስተዳዳሪ መታወቂያ፦
 # Label preceding the text of an answer option.
 adminQuestionForm.yesNo.optionText=Option text:
 
