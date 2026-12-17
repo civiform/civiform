@@ -2192,9 +2192,9 @@ adminProgramForm.preScreenerChange.beforeName=La evaluación previa de elegibili
 # Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
 adminProgramForm.preScreenerChange.afterName=al programa actual.
 # Question asked before changing which program is the pre-screener.
-adminProgramForm.preScreenerChange.question=Would you like to confirm the change?
+adminProgramForm.preScreenerChange.question=¿Deseas confirmar el cambio?
 # Button that confirms changing which program is the pre-screener.
-adminProgramForm.preScreenerChange.confirm=Confirm
+adminProgramForm.preScreenerChange.confirm=Confirmar
 # Screen reader label of the button that closes a dialog.
 adminProgramForm.close=Close
 
