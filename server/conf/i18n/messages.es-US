@@ -1223,7 +1223,7 @@ adminQuestionsList.programs.used=Esta pregunta se usa en:
 # Text preceding a list of programs whose draft adds a question.
 adminQuestionsList.programs.added=Esta pregunta se agrega a:
 # Text preceding a list of programs whose draft removes a question.
-adminQuestionsList.programs.removed=This question is removed from:
+adminQuestionsList.programs.removed=Esta pregunta se elimina de:
 # Note shown below the list of programs that use a question.
 adminQuestionsList.programs.refreshNote=Note: This list does not automatically refresh. If edits are made to a program in a separate tab, they won''t be reflected until the page has been refreshed.
 # Question asked before a draft of a question is discarded.
