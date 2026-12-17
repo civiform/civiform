@@ -941,7 +941,7 @@ validation.tooFewEntities=እባክዎ ቢያንስ {0} እሴቶችን ያስ�
 # Error shown in a list where the applicant types each entry, when they enter something that matches another row.
 validation.duplicateListEntry=አንድ አይነት ግቤት አስቀድሞ ይገኛል። እባክዎ ልዩ ግቤት ያስገቡ።
 # Error shown in a list where the applicant picks an option on each row, when they pick an option already picked on another row.
-validation.duplicateListOption=This option has already been selected. Please choose a different option.
+validation.duplicateListOption=ይህ አማራጭ አስቀድሞ ተመርጧል። እባክዎ የተለየ አማራጭ ይምረጡ።
 # Error shown when the first name is left blank. In a list of people with one person on each row, {0} is who the list is collecting, as a singular noun such as "household member", and {1} is the row number, so "household member #1" names the first row.
 validation.firstNameRequired.listItem=Enter the first name for {0} #{1}.
 # Error shown when the last name is left blank. In a list of people with one person on each row, {0} is who the list is collecting, as a singular noun such as "household member", and {1} is the row number, so "household member #1" names the first row.
