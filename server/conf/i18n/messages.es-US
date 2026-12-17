@@ -2016,7 +2016,7 @@ adminProgramStatuses.oneResult=1 resultado
 # Number of statuses when there is not exactly one. {0} is a number.
 adminProgramStatuses.results={0} resultados
 # Shown when the program has no statuses.
-adminProgramStatuses.none=No statuses have been created yet
+adminProgramStatuses.none=Aún no se ha creado ningún estado
 # Marks a status that emails applicants when they are given it.
 adminProgramStatuses.emailAdded=Applicant notification email added
 # Marks the status new applications are given.
