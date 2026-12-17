@@ -1435,7 +1435,7 @@ adminQuestionTranslations.yesNoNote=አዎ/አይ የጥያቄ አማራጮች �
 # Heading above the answer options that can be translated.
 adminQuestionTranslations.answerOptions.heading=የመልስ ጥያቄዎች
 # Heading above the map question settings that can be translated.
-adminQuestionTranslations.settings.heading=Settings
+adminQuestionTranslations.settings.heading=ቅንብሮች
 # Text before the "see how it works" link. Markdown is a format for styling text.
 adminQuestionTranslations.markdown.beforeLink=Markdown is supported,
 # Visible text of the link to an explanation of markdown.
