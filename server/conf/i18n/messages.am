@@ -2498,7 +2498,7 @@ adminSchemaViewer.yamlError=በ''{2}'' ደረጃ ላይ ለ''{1}'' ፕሮግራ�
 # Button on the API keys list page that opens the form for creating an API key.
 adminApiKeys.index.newKey=አዲስ API ቁልፍ
 # Screen reader label for the links that filter the API keys list by active, retired, or expired.
-adminApiKeys.index.statusNav.ariaLabel=API key status
+adminApiKeys.index.statusNav.ariaLabel=API የቁልፍ ሁኔታ
 # Message shown when the API keys list is empty. {0} is the lowercase status being viewed, such as "active".
 adminApiKeys.index.noKeysFound=No {0} API keys found.
 # Label shown before the ID of an API key.
