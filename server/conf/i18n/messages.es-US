@@ -2036,11 +2036,11 @@ adminProgramStatuses.emailDeletionWarning=Ten en cuenta que se borrarán todas l
 # Label of the checkbox that gives new applications this status.
 adminProgramStatuses.setDefault=Configurar como estado predeterminado
 # Button that saves a status.
-adminProgramStatuses.confirm=Confirm
+adminProgramStatuses.confirm=Confirmar
 # Screen reader label of the button that closes a dialog.
-adminProgramStatuses.close=Close
+adminProgramStatuses.close=Cerrar
 # Heading of the dialog that confirms deleting a status.
-adminProgramStatuses.delete.heading=Delete this status
+adminProgramStatuses.delete.heading=Elimina este estado
 # Warning shown before deleting a status.
 adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
 # Label of the field for the name of a status.
