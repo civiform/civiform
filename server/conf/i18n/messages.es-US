@@ -1400,7 +1400,7 @@ adminQuestionForm.date.applicationDate=Fecha actual de la solicitud
 # Option that limits dates to one the admin enters.
 adminQuestionForm.date.custom=Fecha personalizada
 # Label of the field for what applicants are asked to list, such as household members.
-adminQuestionForm.enumerator.entityType=Repeated entity type (What are we enumerating?)
+adminQuestionForm.enumerator.entityType=Tipo de entidad repetida (lo que enumeramos)
 # Label of the field for the most files applicants can upload.
 adminQuestionForm.fileUpload.maxFiles=Maximum number of file uploads
 # Label of the field for the fewest characters an answer can have.
