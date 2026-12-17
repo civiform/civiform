@@ -1390,7 +1390,7 @@ adminQuestionForm.date.description=ለዚህ ቀን ጥያቄ ከታች ለሚ�
 # Label of the selector for the earliest date applicants can enter.
 adminQuestionForm.date.start=የጅማሬ ቀን
 # Option that sets no limit on the earliest date.
-adminQuestionForm.date.anyPast=Any past date
+adminQuestionForm.date.anyPast=ማንኛውም ያለፈ ቀን
 # Label of the selector for the latest date applicants can enter.
 adminQuestionForm.date.end=End date
 # Option that sets no limit on the latest date.
