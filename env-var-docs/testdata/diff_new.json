@@ -1,0 +1,37 @@
+{
+  "Group one": {
+    "group_description": "The first group.",
+    "members": {
+      "KEPT_VAR": {
+        "description": "A variable in both files.",
+        "type": "string",
+        "mode": "HIDDEN"
+      },
+      "ANOTHER_ADDED_VAR": {
+        "description": "A variable only in the new file, listed before ADDED_VAR to check sorting.",
+        "type": "string",
+        "mode": "HIDDEN"
+      }
+    }
+  },
+  "Group two": {
+    "group_description": "A group only in the new file.",
+    "members": {
+      "MOVED_VAR": {
+        "description": "A variable that moved here from the first group.",
+        "type": "bool",
+        "mode": "ADMIN_WRITEABLE"
+      },
+      "ADDED_VAR": {
+        "description": "A variable only in the new file.",
+        "type": "int",
+        "mode": "HIDDEN"
+      }
+    }
+  },
+  "TOP_LEVEL_VAR": {
+    "description": "A variable outside any group, in both files.",
+    "type": "string",
+    "mode": "ADMIN_READABLE"
+  }
+}
