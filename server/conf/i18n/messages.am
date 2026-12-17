@@ -2158,7 +2158,7 @@ adminProgramForm.externalLink=ከፕሮግራም ድረገጽ ጋር ያገና�
 # Heading above the email notification setting.
 adminProgramForm.notifications.heading=የኢሜይል ማሳወቂያዎች
 # Label of the checkbox that emails program admins about new applications.
-adminProgramForm.notifications.allSubmissions=Send Program Admins an email notification every time an application is submitted
+adminProgramForm.notifications.allSubmissions=አንድ ማመልከቻ በገባ በእያንዳንዱ ጊዜ ለፕሮግራም አስተዳዳሪዎች የኢሜይል ማሳወቂያ ይላኩ
 # Heading above the setting that requires applicants to log in.
 adminProgramForm.loginOnly.heading=Login only applications
 # Label of the checkbox that requires applicants to log in.
