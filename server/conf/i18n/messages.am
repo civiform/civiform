@@ -388,7 +388,7 @@ adminTiGroups.list.delete=ሰርዝ
 # Label of the selector that changes the order of the trusted intermediary groups.
 adminTiGroups.list.sortBy=ደርድር በ፦
 # Number of members in a trusted intermediary group. {0} is a number.
-adminTiGroups.list.members=Members: {0}
+adminTiGroups.list.members=አባላት፦ {0}
 # Number of clients a trusted intermediary group has. {0} is a number.
 adminTiGroups.list.clients=Clients: {0}
 # Placeholder of the selector that changes the order of the trusted intermediary groups.
