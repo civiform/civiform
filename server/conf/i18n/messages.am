@@ -2516,7 +2516,7 @@ adminApiKeys.card.lastUsedBy=ለመጨረሻ ጊዜ ጥቅም ላይ የዋለ�
 # How many times an API key has been used. {0} is a number.
 adminApiKeys.card.callCount=የጥሪ ቁጥር፦ {0}
 # When an API key was retired. {0} is a date.
-adminApiKeys.card.retired=ከአገልግሎት የወጣው {0}
+adminApiKeys.card.retired=ጡረታ የወጣው {0}
 # Column header for the name of a program an API key can access.
 adminApiKeys.card.programName=የፕሮግራም ስም
 # Column header for the URL-friendly identifier of a program an API key can access.
@@ -2524,7 +2524,7 @@ adminApiKeys.card.programSlug=የፕሮግራም slug
 # Column header for the type of access an API key has to a program.
 adminApiKeys.card.permission=ፈቃድ
 # Button that permanently disables an API key.
-adminApiKeys.card.retireKey=Retire key
+adminApiKeys.card.retireKey=የጡረታ ቁልፍ
 # Message shown instead of the new API key form when there are no published programs.
 adminApiKeys.new.noPrograms=You must create and publish a program before creating an API Key.
 # Heading for the name section of the new API key form.
