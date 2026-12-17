@@ -1358,7 +1358,7 @@ adminQuestionForm.removeUniversal.heading=¿Confirmas que quieres eliminar esta 
 # Explains what happens when a question stops being a universal question. {0} is the type of question, such as "Text".
 adminQuestionForm.removeUniversal.description=Esta pregunta ya no se configurará como una pregunta de {0} recomendada.
 # Button that confirms a question should stop being a universal question.
-adminQuestionForm.removeUniversal.confirm=Remove from universal questions
+adminQuestionForm.removeUniversal.confirm=Eliminar de las preguntas universales
 # Screen reader label of the button that closes a dialog.
 adminQuestionForm.close=Close
 # Label of the field for the unique name of an answer option.
