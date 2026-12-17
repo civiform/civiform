@@ -455,6 +455,45 @@ test.describe('Applicant program overview', () => {
     })
   })
 
+  test('clicking "Log in to start application" redirects guest to login and back to program overview', async ({
+    page,
+    applicantProgramOverview,
+  }) => {
+    await test.step('click "Log in to start application" in start application card', async () => {
+      await page.goto(`/programs/${programName}`)
+      await loginAsTestUser(
+        page,
+        page
+          .getByTestId('start-application-card')
+          .getByRole('link', {name: 'Log in to start application'}),
+      )
+      await expect(page).toHaveURL(new RegExp(`/programs/${programName}$`))
+      await applicantProgramOverview.expectProgramOverviewPage(programName)
+      await expect(page.getByTestId('start-application-card')).toBeHidden()
+      await expect(
+        page.getByRole('link', {name: 'Start application'}),
+      ).toHaveCount(2)
+    })
+
+    await logout(page)
+
+    await test.step('click "Log in to start application" in bottom create account alert', async () => {
+      await page.goto(`/programs/${programName}`)
+      await loginAsTestUser(
+        page,
+        page
+          .getByTestId('steps-and-alerts')
+          .getByRole('link', {name: 'Log in to start application'}),
+      )
+      await expect(page).toHaveURL(new RegExp(`/programs/${programName}$`))
+      await applicantProgramOverview.expectProgramOverviewPage(programName)
+      await expect(page.getByTestId('start-application-card')).toBeHidden()
+      await expect(
+        page.getByRole('link', {name: 'Start application'}),
+      ).toHaveCount(2)
+    })
+  })
+
   test('renders right to left', async ({page}) => {
     await page.goto(`/programs/${programName}`)
     await selectApplicantLanguage(page, 'ar')
