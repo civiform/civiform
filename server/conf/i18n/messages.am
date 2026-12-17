@@ -417,7 +417,7 @@ adminTiGroupMembers.signedIn=እሺ
 # Status of a group member who has never signed in.
 adminTiGroupMembers.notSignedIn=እስካሁን በመለያ አልገቡም።
 # Button that removes a member from the group.
-adminTiGroupMembers.delete=Delete
+adminTiGroupMembers.delete=ይሰርዙ
 # Column header and stacked-table label for the member name and email column on the trusted intermediary group members page.
 adminTiGroupMembers.nameAndEmail=Name / Email
 
