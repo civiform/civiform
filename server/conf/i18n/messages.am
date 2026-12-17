@@ -1983,7 +1983,7 @@ adminApplication.note.save=አስቀምጥ
 # Screen reader label of the button that closes a dialog.
 adminApplication.close=ዝጋ
 # Label preceding the old and new status of the application.
-adminApplication.statusChange.label=Status Change:
+adminApplication.statusChange.label=የሁኔታ ለውጥ፦
 # Follows the new status of the application.
 adminApplication.statusChange.visible=(visible to applicant)
 # Label preceding the name of the applicant.
