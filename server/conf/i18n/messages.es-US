@@ -2026,7 +2026,7 @@ adminProgramStatuses.delete=Eliminar
 # Button that opens the dialog for editing a status.
 adminProgramStatuses.edit=Editar
 # Heading of the dialog for editing a status.
-adminProgramStatuses.edit.heading=Edit this status
+adminProgramStatuses.edit.heading=Edita este estado
 # Part of a sentence asking to confirm a change of the default status. It is followed by the new default status. {0} is the old default status.
 adminProgramStatuses.defaultChange.from=from {0} to
 # Part of a sentence asking to confirm the default status when there was none before. It is followed by the new default status.
