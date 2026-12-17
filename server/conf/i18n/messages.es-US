@@ -1268,7 +1268,7 @@ adminQuestionForm.repeated.description=Al seleccionar un enumerador, creas una p
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part before "$this".
 adminQuestionForm.repeated.reference.beforeThis=Please reference the applicant-defined repeated entity name to give the applicant context on which repeated entity they are answering the question for by using
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "$this" and "question's text".
-adminQuestionForm.repeated.reference.beforeQuestionText=in the
+adminQuestionForm.repeated.reference.beforeQuestionText=en el
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the first field.
 adminQuestionForm.repeated.reference.questionText=question''s text
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "question's text" and "help text."
