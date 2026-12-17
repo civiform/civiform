@@ -1859,9 +1859,9 @@ adminProgramCard.questions=preguntas
 # Marks the published version of a program.
 adminProgramCard.active=Activo
 # Text preceding the date a program was published.
-adminProgramCard.publishedOn=Published on
+adminProgramCard.publishedOn=Fecha de publicación
 # Marks the unpublished version of a program.
-adminProgramCard.draft=Draft
+adminProgramCard.draft=Borrador
 # Text preceding the date a draft program was last edited.
 adminProgramCard.editedOn=Edited on
 # Shown when a program has been translated into all supported languages.
