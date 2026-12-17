@@ -2325,7 +2325,7 @@ adminProgramImport.duplicates.one.overwrite.beforeLink=Anular todas las instanci
 # Visible text of the link to a question that already exists.
 adminProgramImport.duplicates.one.linkText=pregunta existente
 # Heading shown after a program is imported.
-adminProgramImport.saved.heading=Your program has been successfully imported
+adminProgramImport.saved.heading=Tu programa se ha importado correctamente
 # Message shown after a program is imported. {0} is the name of the program.
 adminProgramImport.saved.description={0} and its questions have been imported to your program dashboard. To view it, visit the program dashboard.
 # Button that opens the imported program.
