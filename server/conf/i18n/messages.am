@@ -405,7 +405,7 @@ adminTiGroupMembers.back=ወደ መካከለኛ አካላት ይመለሱ
 # Label of the field for the email address of a member to add to the group.
 adminTiGroupMembers.emailAddress=የአባል ኢሜይል አድራሻ
 # Button that adds a member to the group.
-adminTiGroupMembers.add=Add
+adminTiGroupMembers.add=ያክሉ
 # Column header for the name and email address of a group member.
 adminTiGroupMembers.members=Members
 # Column header for whether a group member has signed in.
