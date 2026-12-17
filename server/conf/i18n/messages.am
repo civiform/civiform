@@ -1967,7 +1967,7 @@ adminApplication.exportPdf=ወደ PDF ያውጡ
 # Shown instead of the date the application was submitted when the date is unknown.
 adminApplication.noSubmitTime=ያለ ማስረከብ የገባ ማመልከቻ  ጊዜው ምልክት ተደርጎበታል።
 # Heading of the dialog that confirms a status change.
-adminApplication.statusChange.heading=Change the status of this application?
+adminApplication.statusChange.heading=የዚህን ማመልከቻ ሁኔታ ይለውጡ?
 # When the applicant answered a question. {0} is a date.
 adminApplication.answeredOn=Answered on {0}
 # Shown when an answer meets the eligibility requirements.
