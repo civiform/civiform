@@ -1280,7 +1280,7 @@ adminQuestionForm.repeated.parents.beforeExamples=ይህንን የያዙትን �
 # Text after the examples "$this.parent" and "$this.parent.parent".
 adminQuestionForm.repeated.parents.afterExamples=ወዘተ.
 # Label of the field for the question applicants are asked.
-adminQuestionForm.questionText=Question text displayed to the applicant
+adminQuestionForm.questionText=ለአመልካቹ የሚታይ የጥያቄ ጽሁፍ
 # Label of the field for text that helps applicants answer the question.
 adminQuestionForm.helpText=Question help text displayed to the applicant
 # Label of the field for uploading an image shown with the question.
