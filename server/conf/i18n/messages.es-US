@@ -2263,7 +2263,7 @@ adminProgramImport.steps.preview.heading=Obtén una vista previa del programa an
 # Description of a step for importing a program.
 adminProgramImport.steps.preview.description=A fin de detectar posibles errores, revisa la información, el nombre y las preguntas de tu programa. Puedes eliminarlo y volver a empezar el proceso si ves algo incorrecto.
 # Title of a step for importing a program.
-adminProgramImport.steps.save.heading=Save your program
+adminProgramImport.steps.save.heading=Guarda tu programa
 # Description of a step for importing a program.
 adminProgramImport.steps.save.description=Click Save to save the program to this environment. You should now be able to view the program in your program list.
 # Heading above the form for importing a program.
