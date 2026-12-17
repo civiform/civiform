@@ -2178,7 +2178,7 @@ adminProgramForm.confirmation.heading=Mensaje de confirmación
 # Heading above a preview of the confirmation message.
 adminProgramForm.confirmation.preview=Vista previa del mensaje de confirmación actual:
 # Label of the field for the confirmation message.
-adminProgramForm.confirmation.message=A custom message that will be shown on the confirmation page after an application has been submitted. You can use this message to explain next steps of the application process and/or highlight other programs to apply for.
+adminProgramForm.confirmation.message=Un mensaje personalizado que se mostrará en la página de confirmación tras el envío de una solicitud. Puedes usar este mensaje para explicar los siguientes pasos del proceso de solicitud o destacar otros programas a los que es posible postularse.
 # Button that saves a new program and goes to the next step of creating it.
 adminProgramForm.saveAndContinue=Save and continue to next step
 # Button that saves changes to the program.
