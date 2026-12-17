@@ -1158,7 +1158,7 @@ map.addTagSubtitle=Agrega una etiqueta para que se muestre en ciertas ubicacione
 # Title for tag section
 map.addTagTitle=Etiqueta
 # Screen reader label of the button that deletes a filter
-map.deleteFilterAriaLabel=Delete filter
+map.deleteFilterAriaLabel=Eliminar filtro
 # Screen reader label of the button that deletes a tag
 map.deleteTagAriaLabel=Delete tag
 # Label for display name field
