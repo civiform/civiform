@@ -411,7 +411,7 @@ adminTiGroupMembers.members=Miembros
 # Column header for whether a group member has signed in.
 adminTiGroupMembers.status=Estado
 # Column header for the button that removes a group member.
-adminTiGroupMembers.actions=Actions
+adminTiGroupMembers.actions=Acciones
 # Status of a group member who has signed in.
 adminTiGroupMembers.signedIn=Bien
 # Status of a group member who has never signed in.
