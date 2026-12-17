@@ -1975,11 +1975,11 @@ adminApplication.eligible=Cumple los requisitos de elegibilidad
 # Shown when an answer does not meet the eligibility requirements.
 adminApplication.notEligible=No cumple los requisitos de elegibilidad
 # Screen reader label of the field for the note about the application.
-adminApplication.note.label=Note
+adminApplication.note.label=Nota
 # Button that closes a dialog without saving.
-adminApplication.cancel=Cancel
+adminApplication.cancel=Cancelar
 # Button that saves the note about the application.
-adminApplication.note.save=Save
+adminApplication.note.save=Guardar
 # Screen reader label of the button that closes a dialog.
 adminApplication.close=Close
 # Label preceding the old and new status of the application.
