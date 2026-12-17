@@ -1969,9 +1969,9 @@ adminApplication.noSubmitTime=Solicitud enviada sin indicación de la hora de en
 # Heading of the dialog that confirms a status change.
 adminApplication.statusChange.heading=¿Deseas cambiar el estado de esta solicitud?
 # When the applicant answered a question. {0} is a date.
-adminApplication.answeredOn=Answered on {0}
+adminApplication.answeredOn=Respondida el {0}
 # Shown when an answer meets the eligibility requirements.
-adminApplication.eligible=Meets eligibility
+adminApplication.eligible=Cumple los requisitos de elegibilidad
 # Shown when an answer does not meet the eligibility requirements.
 adminApplication.notEligible=Doesn''t meet eligibility
 # Screen reader label of the field for the note about the application.
