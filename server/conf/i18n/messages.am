@@ -1441,7 +1441,7 @@ adminQuestionTranslations.markdown.beforeLink=Markdown ይደገፋል፣
 # Visible text of the link to an explanation of markdown.
 adminQuestionTranslations.markdown.linkText=እንዴት እንደሚሰራ ይመልከቱ
 # Label above the original English text of a field being translated.
-adminQuestionTranslations.englishText=English text:
+adminQuestionTranslations.englishText=የእንግሊዝኛ ጽሑፍ፦
 
 #---------------------------------------------------------------------#
 # MULTI OPTION QUESTION ADMIN EDIT - text specific when creating/editing a multi option question. #
