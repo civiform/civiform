@@ -1304,7 +1304,7 @@ adminQuestionForm.adminId.apiPreview=Visible en la API como:
 # Label of the unique name of an existing question.
 adminQuestionForm.adminId.existing=Identificador administrativo. Este valor no se puede modificar
 # Label of the field for a note about the question that only admins see.
-adminQuestionForm.adminNote=Nota sobre la pregunta solo para uso administrativo
+adminQuestionForm.adminNote=Nota sobre la pregunta (solo para uso administrativo)
 # Label of the selector for the enumerator the question belongs to.
 adminQuestionForm.enumerator=Enumerador de la pregunta
 # Label of the field for the URL that provides the locations of a map question.
