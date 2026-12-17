@@ -1439,7 +1439,7 @@ adminQuestionTranslations.settings.heading=ቅንብሮች
 # Text before the "see how it works" link. Markdown is a format for styling text.
 adminQuestionTranslations.markdown.beforeLink=Markdown ይደገፋል፣
 # Visible text of the link to an explanation of markdown.
-adminQuestionTranslations.markdown.linkText=see how it works
+adminQuestionTranslations.markdown.linkText=እንዴት እንደሚሰራ ይመልከቱ
 # Label above the original English text of a field being translated.
 adminQuestionTranslations.englishText=English text:
 
