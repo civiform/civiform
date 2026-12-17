@@ -1221,7 +1221,7 @@ adminQuestionsList.programs.cannotArchive=ጥያቄው በማህደር ውስጥ
 # Text preceding a list of programs that use a question.
 adminQuestionsList.programs.used=ይህ ጥያቄ በሚከተለው ውስጥ ጥቅም ላይ ውሏል፦
 # Text preceding a list of programs whose draft adds a question.
-adminQuestionsList.programs.added=This question is added to:
+adminQuestionsList.programs.added=ይህ ጥያቄ በሚከተለው ውስጥ ጥቅም ውስጥ ታክሏል፦
 # Text preceding a list of programs whose draft removes a question.
 adminQuestionsList.programs.removed=This question is removed from:
 # Note shown below the list of programs that use a question.
