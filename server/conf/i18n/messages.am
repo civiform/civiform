@@ -2008,56 +2008,56 @@ adminApplication.statusChange.confirm=አረጋግጥ
 # Heading of the page for managing the statuses applications to a program can have.
 adminProgramStatuses.heading=የማመልከቻ ሁኔታን ያስተዳድሩ
 # Button that opens the translations of the program.
-adminProgramStatuses.manageTranslations=Manage translations
+adminProgramStatuses.manageTranslations=ትርጉሞችን ያስተዳድሩ
 # Button that opens the dialog for creating a status, and the heading of that dialog.
-adminProgramStatuses.create=Create a new status
+adminProgramStatuses.create=አዲስ ሁኔታ ይፍጠሩ
 # Number of statuses when there is exactly one.
-adminProgramStatuses.oneResult=1 result
+adminProgramStatuses.oneResult=1 ውጤት
 # Number of statuses when there is not exactly one. {0} is a number.
-adminProgramStatuses.results={0} results
+adminProgramStatuses.results={0} ውጤቶች
 # Shown when the program has no statuses.
-adminProgramStatuses.none=No statuses have been created yet
+adminProgramStatuses.none=ምንም ሁኔታዎች እስካሁን አልተፈጠሩም
 # Marks a status that emails applicants when they are given it.
-adminProgramStatuses.emailAdded=Applicant notification email added
+adminProgramStatuses.emailAdded=የማመልከቻ ማሳወቂያ ኢሜይል ታክሏል
 # Marks the status new applications are given.
-adminProgramStatuses.defaultStatus=Default status
+adminProgramStatuses.defaultStatus=ነባሪ ሁኔታ
 # Button that deletes a status.
-adminProgramStatuses.delete=Delete
+adminProgramStatuses.delete=ሰርዝ
 # Button that opens the dialog for editing a status.
-adminProgramStatuses.edit=Edit
+adminProgramStatuses.edit=አርትዕ
 # Heading of the dialog for editing a status.
-adminProgramStatuses.edit.heading=Edit this status
+adminProgramStatuses.edit.heading=ይህንን ሁኔታ አርትዕ
 # Part of a sentence asking to confirm a change of the default status. It is followed by the new default status. {0} is the old default status.
-adminProgramStatuses.defaultChange.from=from {0} to
+adminProgramStatuses.defaultChange.from=ከ{0} ወደ
 # Part of a sentence asking to confirm the default status when there was none before. It is followed by the new default status.
-adminProgramStatuses.defaultChange.to=to
+adminProgramStatuses.defaultChange.to=ወደ
 # Warning shown when editing a status that emails applicants.
-adminProgramStatuses.emailDeletionWarning=Please be aware that clearing the email body will also clear any associated translations
+adminProgramStatuses.emailDeletionWarning=የኢሜይል ዋና መልእክትን ማጽዳት ማናቸውንም የተሳሰሩ ትርጉሞች እንዲሁ እንደሚያጸዳ እባክዎ ልብ ይበሉ
 # Label of the checkbox that gives new applications this status.
-adminProgramStatuses.setDefault=Set as default status
+adminProgramStatuses.setDefault=እንደ ነባሪ ሁኔታ ያስቀምጡ
 # Button that saves a status.
-adminProgramStatuses.confirm=Confirm
+adminProgramStatuses.confirm=አረጋግጥ
 # Screen reader label of the button that closes a dialog.
-adminProgramStatuses.close=Close
+adminProgramStatuses.close=ዝጋ
 # Heading of the dialog that confirms deleting a status.
-adminProgramStatuses.delete.heading=Delete this status
+adminProgramStatuses.delete.heading=ይህንን ሁኔታ ሰርዝ
 # Warning shown before deleting a status.
-adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
+adminProgramStatuses.delete.warning=ማስጠንቀቂያ፦ ይህ ለሁኔታ እና ለኢሜይል አካል ማንኛውንም የተተረጎመ ይዘት እንዲሁ ያስወግዳል።
 # Label of the field for the name of a status.
-adminProgramStatuses.name=Status name
+adminProgramStatuses.name=የሁኔታ ስም
 # Label of the field for the email applicants get when they are given a status.
-adminProgramStatuses.emailBody=Email the applicant about the status change
+adminProgramStatuses.emailBody=ስለ ሁኔታው ለውጥ ለአመልካቹ ኢሜይል ያድርጉ
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM TRANSLATIONS                                                  #
 #------------------------------------------------------------------------------#
 
 # Instructions at the top of the program translations page.
-adminProgramTranslations.instructions=Enter text in the language(s) you want to translate to
+adminProgramTranslations.instructions=መተርጎም ወደሚፈልጉት ቋንቋ(ዎች) ጽሑፍ ያስገቡ
 # Screen reader label of the links that switch which language is being translated.
-adminProgramTranslations.languageNav.ariaLabel=Translation language
+adminProgramTranslations.languageNav.ariaLabel=የትርጉም ቋንቋ
 # Heading above the program text that can be translated.
-adminProgramTranslations.details.heading=Applicant-visible program details
+adminProgramTranslations.details.heading=ለአመልካች የሚታዩ የፕሮግራም ዝርዝሮች
 # Link to edit the original English text.
 adminProgramTranslations.editDefault=(edit default)
 # Label of the field for the translated name of the program.
