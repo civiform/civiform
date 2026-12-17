@@ -2018,7 +2018,7 @@ adminProgramStatuses.results={0} resultados
 # Shown when the program has no statuses.
 adminProgramStatuses.none=Aún no se ha creado ningún estado
 # Marks a status that emails applicants when they are given it.
-adminProgramStatuses.emailAdded=Applicant notification email added
+adminProgramStatuses.emailAdded=Se agregó el correo electrónico de notificación del solicitante
 # Marks the status new applications are given.
 adminProgramStatuses.defaultStatus=Default status
 # Button that deletes a status.
