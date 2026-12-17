@@ -2247,7 +2247,7 @@ adminProgramImport.back=ወደ ሁሉም ፕሮግራሞች ይመለሱ
 # Heading of the page for importing a program from another CiviForm environment.
 adminProgramImport.heading=ነባር ፕሮግራም ያስመጡ
 # Explanation of importing a program.
-adminProgramImport.description=Import a program that exists in another environment into this environment.
+adminProgramImport.description=በሌላ አካባቢ የሚገኝ ፕሮግራምን ወደዚህ አካባቢ ያስገቡ።
 # Heading above the steps for importing a program.
 adminProgramImport.steps.heading=How to import a program
 # Title of a step for importing a program.
