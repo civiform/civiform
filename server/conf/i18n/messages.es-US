@@ -1308,7 +1308,7 @@ adminQuestionForm.adminNote=Nota sobre la pregunta (solo para uso administrativo
 # Label of the selector for the enumerator the question belongs to.
 adminQuestionForm.enumerator=Enumerador de la pregunta
 # Label of the field for the URL that provides the locations of a map question.
-adminQuestionForm.geoJson.url=GeoJSON Endpoint URL
+adminQuestionForm.geoJson.url=URL del endpoint GeoJSON
 # Hint for the field for the URL that provides the locations of a map question.
 adminQuestionForm.geoJson.hint=Se debe introducir una URL para configurar los ajustes de la pregunta que aparecen a continuación.
 # Heading above the settings of the question.
