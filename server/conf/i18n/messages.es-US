@@ -2224,7 +2224,7 @@ adminProgramAdmins.existing.delete=Eliminar
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramExport.back=Back to all programs
+adminProgramExport.back=Volver a todos los programas
 # Heading of the page for exporting a program to another CiviForm environment.
 adminProgramExport.heading=Export a program
 # Instructions for exporting a program.
