@@ -2087,7 +2087,7 @@ adminProgramTranslations.screen.heading=Pantalla {0}
 # Label of the field for the translated name of a screen.
 adminProgramTranslations.screen.name=Nombre de la pantalla
 # Label of the field for the translated description of a screen.
-adminProgramTranslations.screen.description=Screen description
+adminProgramTranslations.screen.description=Descripción de la pantalla
 # Label of the field for the translated message shown to applicants who are not eligible because of their answers on a screen.
 adminProgramTranslations.screen.eligibilityMessage=Screen eligibility message
 # Button that saves the translations. {0} is the name of a language.
