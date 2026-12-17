@@ -308,7 +308,7 @@ label.errorEmailInUseForClientCreate=የኢሜይል አድራሻ አስቀድ�
 # Validation error message below email input when the TI tries to edit a client with an email that is already in use.
 label.errorEmailInUseForClientEdit=የኢሜይል አድራሻ አስቀድሞ ጥቅም ላይ ውሏል። መለያ አስቀድሞ ካለ አመልካችን ማዘመን አይቻልም።
 # Validation error shown when a TI enters an email that is not a valid email address format.
-validation.invalidEmailAddress=Please enter a valid email address
+validation.invalidEmailAddress=እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ
 # The label above the dropdown select field for the month of the client birth date.
 label.month=ወር
 # Label above the "Name" column of the community-based organization members table. Each entry will be listed as "Last name, First name".
