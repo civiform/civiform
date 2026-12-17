@@ -2530,7 +2530,7 @@ adminApiKeys.new.noPrograms=API ቁልፍ ከመጠቀምዎ በፊት አንድ
 # Heading for the name section of the new API key form.
 adminApiKeys.new.name.heading=ስም
 # Description of the name section of the new API key form.
-adminApiKeys.new.name.description=A human-readable name for identifying this API key in the UI.
+adminApiKeys.new.name.description=ይህንን API ቁልፍ በUI ውስጥ ለመለየት በሰው የሚነበብ ስም።
 # Label for the name field on the new API key form.
 adminApiKeys.new.name.label=API key name
 # Heading for the expiration section of the new API key form.
