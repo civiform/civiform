@@ -1969,11 +1969,11 @@ adminApplication.noSubmitTime=ያለ ማስረከብ የገባ ማመልከቻ  
 # Heading of the dialog that confirms a status change.
 adminApplication.statusChange.heading=የዚህን ማመልከቻ ሁኔታ ይለውጡ?
 # When the applicant answered a question. {0} is a date.
-adminApplication.answeredOn=Answered on {0}
+adminApplication.answeredOn=በ{0} ምላሽ ተሰጥቷል
 # Shown when an answer meets the eligibility requirements.
-adminApplication.eligible=Meets eligibility
+adminApplication.eligible=ብቁነትን ያሟላል
 # Shown when an answer does not meet the eligibility requirements.
-adminApplication.notEligible=Doesn''t meet eligibility
+adminApplication.notEligible=ብቁነትን አያሟላም
 # Screen reader label of the field for the note about the application.
 adminApplication.note.label=Note
 # Button that closes a dialog without saving.
