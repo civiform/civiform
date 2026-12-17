@@ -1160,7 +1160,7 @@ map.addTagTitle=Etiqueta
 # Screen reader label of the button that deletes a filter
 map.deleteFilterAriaLabel=Eliminar filtro
 # Screen reader label of the button that deletes a tag
-map.deleteTagAriaLabel=Delete tag
+map.deleteTagAriaLabel=Eliminar etiqueta
 # Label for display name field
 map.displayNameLabel=Nombre para mostrar
 # Label for key field
@@ -1182,7 +1182,7 @@ map.locationNameLabel=Clave de nombre
 # Label for maximum number of locations field
 map.maxLocationSelectionsLabel=Máximo de selecciones de ubicaciones
 # Tooltip on the asterisk that marks a required field.
-map.requiredTooltip=required
+map.requiredTooltip=obligatorio
 # Label for setting text field
 map.settingTextLabel=Texto de alerta
 # Label for value field
