@@ -2301,15 +2301,15 @@ adminProgramImport.duplicates.all.overwrite=Anular todas las instancias de las p
 # Button that saves the imported program.
 adminProgramImport.preview.save=Guardar
 # Button that discards the preview and restarts importing a program.
-adminProgramImport.preview.startOver=Delete and start over
+adminProgramImport.preview.startOver=Eliminar y empezar de nuevo
 # Marks a question that already exists in this environment.
-adminProgramImport.question.duplicate=Duplicate Question
+adminProgramImport.question.duplicate=Pregunta duplicada
 # Marks a question that does not exist in this environment yet.
-adminProgramImport.question.new=New Question
+adminProgramImport.question.new=Nueva pregunta
 # Unique name of a question. {0} is the name.
-adminProgramImport.question.adminId=Admin ID: {0}
+adminProgramImport.question.adminId=ID del administrador: {0}
 # Follows an answer option. {0} is the number of points the option is worth.
-adminProgramImport.question.score=(Score: {0})
+adminProgramImport.question.score=(Puntuación: {0})
 # Heading above options for one question that already exists in this environment.
 adminProgramImport.duplicates.one.heading=How do you want to handle this duplicate question?
 # Note shown for an enumerator, a question that asks applicants to list entities such as household members.
