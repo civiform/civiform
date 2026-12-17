@@ -13,7 +13,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableSet;
 import io.ebean.DuplicateKeyException;
 import java.util.Optional;
-import java.util.concurrent.CompletionException;
 import java.util.function.Function;
 import javax.inject.Provider;
 import models.AccountModel;
@@ -133,8 +132,8 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
 
     // These throw if the account already belongs to a different email or identity, so they run
     // before anything else on the account changes.
-    civiformProfile.setEmailAddress(emailAddress).join();
-    civiformProfile.setAuthorityId(authorityId).join();
+    civiformProfile.setEmailAddressSync(emailAddress);
+    civiformProfile.setAuthorityIdSync(authorityId);
 
     // Meaning: whatever you signed in with most recently is the role you have.
     ImmutableSet<Role> roles = roles(civiformProfile, oidcProfile);
@@ -156,22 +155,19 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
       CiviFormProfile civiformProfile, OidcProfile oidcProfile, ImmutableSet<Role> roles) {
     // Save the id_token from the returned OidcProfile in the account so that it can be
     // retrieved at logout time.
-    civiformProfile
-        .getAccount()
-        .thenAccept(
-            account -> {
-              String sessionId = civiformProfile.getProfileData().getSessionId();
-              if (!account.getActiveSession(sessionId).isPresent()) {
-                logger.warn(
-                    "Session not in account's active sessions for role {}, and OIDC profile {}",
-                    roles,
-                    oidcProfile.getClass().getName());
-              }
-              accountRepositoryProvider
-                  .get()
-                  .addIdTokenAndPrune(account, sessionId, oidcProfile.getIdTokenString());
-            })
-        .join();
+    AccountModel account = civiformProfile.getAccountSync();
+    String sessionId = civiformProfile.getProfileData().getSessionId();
+
+    if (!account.getActiveSession(sessionId).isPresent()) {
+      logger.warn(
+          "Session not in account's active sessions for role {}, and OIDC profile {}",
+          roles,
+          oidcProfile.getClass().getName());
+    }
+
+    accountRepositoryProvider
+        .get()
+        .addIdTokenAndPrune(account, sessionId, oidcProfile.getIdTokenString());
   }
 
   @Override
@@ -231,10 +227,7 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
     try {
       return civiFormProfileMerger.mergeProfiles(
           existingApplicant, guestProfile, mergeFunction, newMergeStage);
-    } catch (DuplicateKeyException | CompletionException e) {
-      if (e instanceof CompletionException && !(e.getCause() instanceof DuplicateKeyException)) {
-        throw e;
-      }
+    } catch (DuplicateKeyException e) {
       // The email is already on an account this login was not allowed to claim, because the
       // identity provider marked the email unverified. The transaction rolled back, so no account
       // was created or changed.
@@ -345,7 +338,7 @@ public abstract class CiviformOidcProfileCreator extends OidcProfileCreator {
   }
 
   protected final boolean isTrustedIntermediary(CiviFormProfile profile) {
-    return isTrustedIntermediary(profile.getAccount().join());
+    return isTrustedIntermediary(profile.getAccountSync());
   }
 
   private boolean isTrustedIntermediary(AccountModel account) {

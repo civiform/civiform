@@ -12,6 +12,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
+import io.ebean.DB;
 import java.util.Locale;
 import java.util.Optional;
 import junitparams.JUnitParamsRunner;
@@ -30,6 +31,7 @@ import org.pac4j.oidc.profile.OidcProfile;
 import repository.AccountRepository;
 import repository.ResetPostgres;
 import repository.StoredFileRepository;
+import services.Path;
 import support.CfTestHelpers;
 
 @RunWith(JUnitParamsRunner.class)
@@ -225,6 +227,86 @@ public final class CiviformOidcProfileCreatorTest extends ResetPostgres {
   }
 
   @Test
+  public void innerCreate_rejectedLogin_noGuestProfile_leavesNoNewAccount() {
+    resourceCreator.insertAccount().setEmailAddress(EMAIL).save();
+    int accountCount = DB.find(AccountModel.class).findCount();
+    int applicantCount = DB.find(ApplicantModel.class).findCount();
+
+    Optional<UserProfile> result =
+        getOidcProfileCreator()
+            .innerCreate(
+                Optional.of(profileWithDifferentSubject(false)),
+                /* guestProfile= */ Optional.empty());
+
+    assertThat(result).isEmpty();
+    assertThat(DB.find(AccountModel.class).findCount()).isEqualTo(accountCount);
+    assertThat(DB.find(ApplicantModel.class).findCount()).isEqualTo(applicantCount);
+  }
+
+  @Test
+  public void innerCreate_rejectedLogin_withGuestProfile_leavesGuestUnchanged() {
+    resourceCreator.insertAccount().setEmailAddress(EMAIL).save();
+    CiviFormProfile guestProfile =
+        profileFactory.wrapProfileData(profileFactory.createNewApplicant());
+    OidcProfile rejectedProfile = profileWithDifferentSubject(false);
+    rejectedProfile.addAttribute("user_displayname", NAME);
+
+    Optional<UserProfile> result =
+        getOidcProfileCreator()
+            .innerCreate(Optional.of(rejectedProfile), Optional.of(guestProfile));
+
+    assertThat(result).isEmpty();
+    assertThat(guestProfile.getAccountSync().getEmailAddress()).isNull();
+    assertThat(guestProfile.getAccountSync().getAuthorityId()).isNull();
+    assertThat(guestProfile.getApplicantSync().getFirstName()).isEmpty();
+  }
+
+  @Test
+  @Parameters({"true", "false"})
+  public void innerCreate_existingUser_withGuestApplications_mergesGuestAndOidcData(
+      boolean guestIsOlder) {
+    // The merge and the OIDC update both save applicants, so check that neither is lost.
+    CiviFormProfile guestProfile;
+    ApplicantModel existingApplicant;
+    if (guestIsOlder) {
+      guestProfile = profileFactory.wrapProfileData(profileFactory.createNewApplicant());
+      existingApplicant = resourceCreator.insertApplicantWithAccount(Optional.of(EMAIL));
+    } else {
+      existingApplicant = resourceCreator.insertApplicantWithAccount(Optional.of(EMAIL));
+      guestProfile = profileFactory.wrapProfileData(profileFactory.createNewApplicant());
+    }
+    AccountModel existingAccount = existingApplicant.getAccount();
+    existingAccount.setAuthorityId(AUTHORITY_ID).save();
+    existingApplicant.getApplicantData().putString(Path.create("applicant.existing"), "one");
+    existingApplicant.save();
+    ApplicantModel guestApplicant = guestProfile.getApplicantSync();
+    guestApplicant.getApplicantData().putString(Path.create("applicant.guest"), "two");
+    guestApplicant.save();
+    resourceCreator.insertActiveApplication(
+        guestApplicant, resourceCreator.insertActiveProgram("test-program"));
+
+    Optional<UserProfile> result =
+        getOidcProfileCreatorWithEnhancedLogoutEnabled()
+            .innerCreate(Optional.of(oidcProfile), Optional.of(guestProfile));
+
+    assertThat(result).isPresent();
+    assertThat(Long.parseLong(result.get().getId())).isEqualTo(existingAccount.id);
+    ApplicantModel older =
+        DB.find(ApplicantModel.class, guestIsOlder ? guestApplicant.id : existingApplicant.id);
+    ApplicantModel newer =
+        DB.find(ApplicantModel.class, guestIsOlder ? existingApplicant.id : guestApplicant.id);
+    assertThat(older.getAccount().id).isEqualTo(existingAccount.id);
+    assertThat(newer.getAccount().id).isEqualTo(existingAccount.id);
+    // The newer applicant gets the merged answers.
+    assertThat(newer.getApplicantData().readString(Path.create("applicant.existing")))
+        .hasValue("one");
+    assertThat(newer.getApplicantData().readString(Path.create("applicant.guest"))).hasValue("two");
+    // The profile uses the oldest applicant, so that one gets the OIDC data.
+    assertThat(older.getFirstName()).hasValue("Philip");
+    assertThat(older.getApplicantData().preferredLocale()).isEqualTo(Locale.FRENCH);
+  }
+
+  @Test
   public void innerCreate_trustedIntermediaryAddedByEmail_missingClaim_failsLogin() {
     accountRepository.addTrustedIntermediaryToGroup(tiGroup.id, EMAIL);
     AccountModel tiAccount = accountRepository.lookupAccountByEmail(EMAIL).orElseThrow();
@@ -286,7 +368,7 @@ public final class CiviformOidcProfileCreatorTest extends ResetPostgres {
                     .innerCreate(
                         Optional.of(profileWithDifferentSubject(true)),
                         /* guestProfile= */ Optional.empty()))
-        .hasRootCauseInstanceOf(ProfileMergeConflictException.class);
+        .isInstanceOf(ProfileMergeConflictException.class);
   }
 
   @Test
@@ -304,7 +386,7 @@ public final class CiviformOidcProfileCreatorTest extends ResetPostgres {
             () ->
                 getOidcProfileCreator()
                     .innerCreate(Optional.of(otherIdentity), /* guestProfile= */ Optional.empty()))
-        .hasRootCauseInstanceOf(ProfileMergeConflictException.class);
+        .isInstanceOf(ProfileMergeConflictException.class);
     applicant.refresh();
     assertThat(applicant.getApplicantData().preferredLocale()).isEqualTo(Locale.ENGLISH);
   }
