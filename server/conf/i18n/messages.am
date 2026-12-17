@@ -1930,7 +1930,7 @@ adminApplicationsList.table.select={0} ይምረጡ
 # Shown when the applicant meets the eligibility requirements.
 adminApplicationsList.table.eligible=ብቁነትን ያሟላል
 # Shown when the applicant does not meet the eligibility requirements.
-adminApplicationsList.table.notEligible=Doesn''t meet eligibility
+adminApplicationsList.table.notEligible=ብቁነትን አያሟላም
 # Heading of the dialog for downloading applications.
 adminApplicationsList.download.heading=Download application data
 # Screen reader heading above the options for which applications to download.
