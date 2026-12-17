@@ -1414,22 +1414,22 @@ adminQuestionForm.number.max=Valor máximo
 # Explanation of which phone numbers a phone question accepts.
 adminQuestionForm.phone.description=Solo se admiten números de teléfono de Estados Unidos y Canadá. Si necesitas otros números internacionales, usa una pregunta de tipo texto.
 # Label above the answer options a yes/no question can show.
-adminQuestionForm.yesNo.selectOptions=Select answer options
+adminQuestionForm.yesNo.selectOptions=Selecciona las opciones de respuesta
 # Label preceding the unique name of an answer option.
-adminQuestionForm.yesNo.adminId=Admin ID:
+adminQuestionForm.yesNo.adminId=ID de administrador:
 # Label preceding the text of an answer option.
-adminQuestionForm.yesNo.optionText=Option text:
+adminQuestionForm.yesNo.optionText=Texto de la opción:
 
 #------------------------------------------------------------------------------#
 #  ADMIN QUESTION TRANSLATIONS                                                 #
 #------------------------------------------------------------------------------#
 
 # Screen reader label of the links that switch which language is being translated.
-adminQuestionTranslations.languageNav.ariaLabel=Translation language
+adminQuestionTranslations.languageNav.ariaLabel=Idioma de traducción
 # Heading above the question text that can be translated.
-adminQuestionTranslations.details.heading=Applicant-visible question details
+adminQuestionTranslations.details.heading=Detalles de la pregunta visibles para el solicitante
 # Link to edit the original English text of the question.
-adminQuestionTranslations.details.editDefault=(edit default)
+adminQuestionTranslations.details.editDefault=(editar predeterminado)
 # Shown instead of answer options for yes/no questions, which are already translated.
 adminQuestionTranslations.yesNoNote=Yes/No question options are pre-translated.
 # Heading above the answer options that can be translated.
