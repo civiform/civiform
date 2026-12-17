@@ -1997,16 +1997,16 @@ adminApplication.statusChange.noApplicantEmail=no recibirá un correo electróni
 # Label of a checkbox, as text before the name of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
 adminApplication.statusChange.notify.beforeName=Notificar a
 # Label of a checkbox, as text between the name and email address of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
-adminApplication.statusChange.notify.beforeEmail=of this change at
+adminApplication.statusChange.notify.beforeEmail=sobre este cambio enviándole un correo electrónico a la dirección
 # Button that confirms a status change.
-adminApplication.statusChange.confirm=Confirm
+adminApplication.statusChange.confirm=Confirmar
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM STATUSES                                                      #
 #------------------------------------------------------------------------------#
 
 # Heading of the page for managing the statuses applications to a program can have.
-adminProgramStatuses.heading=Manage application status
+adminProgramStatuses.heading=Gestiona el estado de solicitud
 # Button that opens the translations of the program.
 adminProgramStatuses.manageTranslations=Manage translations
 # Button that opens the dialog for creating a status, and the heading of that dialog.
