@@ -1926,7 +1926,7 @@ adminApplicationsList.table.submissionDate=Fecha de envío
 # Column header for the email address of whoever submitted the application.
 adminApplicationsList.table.submittedBy=Enviada por
 # Screen reader label of the checkbox that selects one application. {0} is the name of the applicant and the application ID.
-adminApplicationsList.table.select=Select {0}
+adminApplicationsList.table.select=Seleccionar {0}
 # Shown when the applicant meets the eligibility requirements.
 adminApplicationsList.table.eligible=Meets eligibility
 # Shown when the applicant does not meet the eligibility requirements.
