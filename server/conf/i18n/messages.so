@@ -290,7 +290,7 @@ label.dobExample=Tusaale Janaayo 28 1986
 # Visible format instructions above applicant memorable date Month/Day/Year fields. Hidden from screen readers; each field has its own screen-reader-only hint.
 hint.memorableDate=Dooro bil. Geli 1-31 ee qeybta maalinta iyo sannad 4 xaraf ah sida, 1996
 # Screen-reader-only format instruction for the Month dropdown of a memorable date.
-hint.memorableDate.month=Select a month from the dropdown.
+hint.memorableDate.month=Ka dooro bil waxa hoos-u-dhaca.
 # Screen-reader-only format instruction for the Day text input of a memorable date.
 hint.memorableDate.day=Enter 1-31.
 # Screen-reader-only format instruction for the Year text input of a memorable date.
