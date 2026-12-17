@@ -2381,7 +2381,7 @@ adminReporting.column.totalSubmissions=Envíos totales
 # Reporting table column header for the 25th percentile time to complete an application.
 adminReporting.column.p25=Percentil 25
 # Reporting table column header for the 50th percentile (median) time to complete an application.
-adminReporting.column.p50=50th percentile (Median)
+adminReporting.column.p50=Percentil 50 (mediana)
 # Reporting table column header for the 75th percentile time to complete an application.
 adminReporting.column.p75=75th percentile
 # Reporting table column header for the 99th percentile time to complete an application.
