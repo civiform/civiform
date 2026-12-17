@@ -2077,9 +2077,9 @@ adminProgramTranslations.step.title=Título
 # Label of the field for the translated description of a step.
 adminProgramTranslations.step.description=Descripción
 # Heading above one application status. {0} is the name of the status.
-adminProgramTranslations.status.heading=Application status: {0}
+adminProgramTranslations.status.heading=Estado de solicitud: {0}
 # Label of the field for the translated name of a status.
-adminProgramTranslations.status.name=Status name
+adminProgramTranslations.status.name=Nombre del estado
 # Label of the field for the translated email applicants get when they are given a status.
 adminProgramTranslations.status.email=Email content
 # Heading above one screen of the application. {0} is the number of the screen.
