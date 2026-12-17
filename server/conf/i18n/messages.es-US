@@ -2710,13 +2710,13 @@ devtools.addressChecker.latitude=Latitud/Y
 # Label for the longitude of a location.
 devtools.addressChecker.longitude=Longitud/X
 # Label for the field for the well-known ID, a number identifying the coordinate system of a location.
-devtools.addressChecker.wellKnownId=Well Known ID
+devtools.addressChecker.wellKnownId=ID bien conocido
 # Label for the selector of the service area to check.
-devtools.addressChecker.validation=Validation
+devtools.addressChecker.validation=Validación
 # Hint explaining how the options in the service area selector are written.
-devtools.addressChecker.validation.hint=Format: label (attribute=id)
+devtools.addressChecker.validation.hint=Formato: label (attribute=id)
 # Screen reader label for the address correction form.
-devtools.addressChecker.correction.form.ariaLabel=Find Correction Results
+devtools.addressChecker.correction.form.ariaLabel=Buscar resultados de la corrección
 # Label for the first address line.
 devtools.addressChecker.correction.address1=Address 1
 # Label for the second address line.
