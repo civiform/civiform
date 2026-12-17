@@ -963,7 +963,7 @@ validation.dayRequired.listItem=ለ{0} #{1} ቀን ያስገቡ።
 # Error shown when the day of a date is not between 1 and 31. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.dayInvalid.listItem=ለ{0} #{1} ትክክለኛ ከ1 እስከ 31 ቀን ያስገቡ።
 # Error shown when the year of a date does not have 4 digits. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.yearMustBeFourDigits.listItem=Enter a 4-digit year for {0} #{1}, for example 1996.
+validation.yearMustBeFourDigits.listItem=እባክዎ ለ{0} #{1} ባለ 4 አሃዝ ዓመት ያስገቡ፣ ለምሳሌ 1996።
 # Error shown when a date is not in a valid format. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.invalidDateFormat.listItem=Enter a date in the correct format for {0} #{1}.
 # Error shown when the date must be today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
