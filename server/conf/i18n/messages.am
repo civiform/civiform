@@ -1245,7 +1245,7 @@ adminQuestionsList.card.translationIncomplete=ትርጉም አልተጠናቀቀ
 # Button that opens the form for editing a question.
 adminQuestionsList.card.edit=አርትዕ
 # Screen reader label of the button that opens a menu of actions for a question.
-adminQuestionsList.card.moreActions=More actions
+adminQuestionsList.card.moreActions=ተጨማሪ እርምጃዎች
 # Menu item that opens the translations of a question.
 adminQuestionsList.card.manageTranslations=Manage translations
 # Menu item that discards the draft of a question.
