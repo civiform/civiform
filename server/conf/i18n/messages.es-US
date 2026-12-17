@@ -1437,7 +1437,7 @@ adminQuestionTranslations.answerOptions.heading=Opciones de respuesta
 # Heading above the map question settings that can be translated.
 adminQuestionTranslations.settings.heading=Ajustes
 # Text before the "see how it works" link. Markdown is a format for styling text.
-adminQuestionTranslations.markdown.beforeLink=Markdown is supported,
+adminQuestionTranslations.markdown.beforeLink=Se admite Markdown,
 # Visible text of the link to an explanation of markdown.
 adminQuestionTranslations.markdown.linkText=see how it works
 # Label above the original English text of a field being translated.
