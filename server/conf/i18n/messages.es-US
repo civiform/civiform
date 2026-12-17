@@ -1243,7 +1243,7 @@ adminQuestionsList.card.translationComplete=Traducción completada
 # Shown when a question is missing translations.
 adminQuestionsList.card.translationIncomplete=Traducción no completada
 # Button that opens the form for editing a question.
-adminQuestionsList.card.edit=Edit
+adminQuestionsList.card.edit=Editar
 # Screen reader label of the button that opens a menu of actions for a question.
 adminQuestionsList.card.moreActions=More actions
 # Menu item that opens the translations of a question.
