@@ -2140,7 +2140,7 @@ adminProgramForm.scoring.heading=የማመልከቻ ነጥብ አሰጣጥ - ለ
 # Label of the checkbox that scores applications based on their answers.
 adminProgramForm.scoring.enable=የማመልከቻ ነጥብ አሰጣጥን ያንቁ
 # Heading above the categories a program can be tagged with.
-adminProgramForm.categories.heading=Tag this program with 1 or more categories to make it easier to find
+adminProgramForm.categories.heading=ለማግኘት ቀላል ለማድረግ ይህንን ፕሮግራም በ1 ወይም ከዚያ በላይ ምድቦች መለያ ይስጡ
 # Heading above the options for who can see the program.
 adminProgramForm.visibility.heading=Program visibility
 # Option that shows the program to everyone.
