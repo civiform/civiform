@@ -2506,7 +2506,7 @@ adminApiKeys.card.id=ID:
 # Label shown before the IP subnets allowed to use an API key.
 adminApiKeys.card.allowedSubnets=Subredes permitidas:
 # Label shown before the date an API key expires.
-adminApiKeys.card.expiresOn=Expires on:
+adminApiKeys.card.expiresOn=Fecha de caducidad:
 # When an API key was created. {0} is a date.
 adminApiKeys.card.created=Created {0}
 # Who created an API key. {0} identifies the admin who created it.
