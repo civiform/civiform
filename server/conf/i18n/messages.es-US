@@ -382,7 +382,7 @@ adminTiGroups.list.size=Tamaño
 # Column header for the buttons that edit or delete a trusted intermediary group.
 adminTiGroups.list.actions=Acciones
 # Button that opens the members of a trusted intermediary group.
-adminTiGroups.list.editMembers=Edit members
+adminTiGroups.list.editMembers=Editar miembros
 # Button that deletes a trusted intermediary group.
 adminTiGroups.list.delete=Delete
 # Label of the selector that changes the order of the trusted intermediary groups.
