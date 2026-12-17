@@ -1296,7 +1296,7 @@ adminQuestionForm.image.delete=Eliminar imagen
 # Heading above the fields applicants cannot see.
 adminQuestionForm.adminSection.heading=Solo visible para los administradores
 # Label of the field for the unique name of a new question.
-adminQuestionForm.adminId.new=Administrative identifier. This value can''t be changed later
+adminQuestionForm.adminId.new=Identificador administrativo. Este valor no se puede modificar posteriormente
 # Hint for the field for the unique name of a new question.
 adminQuestionForm.adminId.hint=This will be used to identify questions in the API and CSV export. It will be formatted so that white spaces are replaced with underscores, uppercase letters are converted to lowercase and all non-alphabetic characters are stripped.
 # Text preceding a preview of how the unique name of the question appears in the API.
