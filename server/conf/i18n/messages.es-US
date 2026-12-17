@@ -2034,7 +2034,7 @@ adminProgramStatuses.defaultChange.to=to
 # Warning shown when editing a status that emails applicants.
 adminProgramStatuses.emailDeletionWarning=Please be aware that clearing the email body will also clear any associated translations
 # Label of the checkbox that gives new applications this status.
-adminProgramStatuses.setDefault=Set as default status
+adminProgramStatuses.setDefault=Configurar como estado predeterminado
 # Button that saves a status.
 adminProgramStatuses.confirm=Confirm
 # Screen reader label of the button that closes a dialog.
@@ -2102,7 +2102,7 @@ adminProgramTranslations.englishText=English text:
 # Note at the top of the program form. {0} is a red asterisk.
 adminProgramForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
 # Heading above the main settings of the program.
-adminProgramForm.setup.heading=Program setup
+adminProgramForm.setup.heading=Configuración del programa
 # Label of the field for the name of the program.
 adminProgramForm.name=Program name
 # Label of the field for the short description of the program.
