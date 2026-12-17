@@ -2748,4 +2748,4 @@ devtools.addressChecker.serviceArea.results.details=Detalles de resultados
 # Column header for the ID of a service area.
 devtools.addressChecker.serviceArea.results.id=ID de área de servicio
 # Column header for whether a location is in a service area. This is a status, not a US state.
-devtools.addressChecker.serviceArea.results.state=State
+devtools.addressChecker.serviceArea.results.state=Estado
