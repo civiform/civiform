@@ -1843,7 +1843,7 @@ adminProgramCard.externalProgram=Programa externo
 # Label preceding the note admins wrote about a program.
 adminProgramCard.adminNote=Nota de administrador:
 # Label preceding who can see a program.
-adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.visibilityState=Estado de visibilidad:
 # Label preceding the categories a program is tagged with.
 adminProgramCard.categories=Categorías:
 # Button in the program header on the edit predicate page that opens the program details form.
