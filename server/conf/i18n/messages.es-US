@@ -1332,7 +1332,7 @@ adminQuestionForm.demographic.exclude=No incluir en la exportación de datos dem
 # Option that includes answers in the demographic export.
 adminQuestionForm.demographic.include=Incluir en la exportación de datos demográficos
 # Option that includes answers in the demographic export in a form that hides their original value.
-adminQuestionForm.demographic.obfuscate=Obfuscate and include in demographic export
+adminQuestionForm.demographic.obfuscate=Ofuscar e incluir en la exportación de datos demográficos
 # Text before the documentation link below the demographic export settings.
 adminQuestionForm.demographic.learnMore.beforeLink=Obtén más información sobre cada uno de los ajustes de exportación de datos demográficos en la
 # Visible text of the documentation link below the demographic export settings.
