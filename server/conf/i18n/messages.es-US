@@ -2265,9 +2265,9 @@ adminProgramImport.steps.preview.description=A fin de detectar posibles errores,
 # Title of a step for importing a program.
 adminProgramImport.steps.save.heading=Guarda tu programa
 # Description of a step for importing a program.
-adminProgramImport.steps.save.description=Click Save to save the program to this environment. You should now be able to view the program in your program list.
+adminProgramImport.steps.save.description=Haz clic en "Guardar" para guardar el programa en este entorno. Hecho esto, deberías poder ver el programa en tu lista de programas.
 # Heading above the form for importing a program.
-adminProgramImport.json.heading=Program import
+adminProgramImport.json.heading=Importación del programa
 # Instructions above the form for importing a program.
 adminProgramImport.json.instructions=To import a program, copy the JSON file content and paste into the box below.
 # Note about the largest program that can be imported.
