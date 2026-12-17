@@ -2323,7 +2323,7 @@ adminProgramImport.duplicates.one.createDuplicate=አዲስ የየደገመ ጥ�
 # Option as text before the "existing question" link.
 adminProgramImport.duplicates.one.overwrite.beforeLink=የነባር ጥያቄ
 # Visible text of the link to a question that already exists.
-adminProgramImport.duplicates.one.linkText=existing question
+adminProgramImport.duplicates.one.linkText=ሁሉንም ቅጽበቶች በላዩ ላይ ይጽፉ
 # Heading shown after a program is imported.
 adminProgramImport.saved.heading=Your program has been successfully imported
 # Message shown after a program is imported. {0} is the name of the program.
