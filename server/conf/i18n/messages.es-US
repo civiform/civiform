@@ -1380,7 +1380,7 @@ adminQuestionForm.option.add=Agregar opción de respuesta
 # Question for the Yes/No setting that controls whether applicants can enter post office box addresses.
 adminQuestionForm.address.allowPoBox=¿Deseas permitir los apartados postales?
 # Label of the field for the fewest options applicants must select.
-adminQuestionForm.checkbox.minChoices=Minimum number of choices required
+adminQuestionForm.checkbox.minChoices=Número mínimo de opciones requeridas
 # Label of the field for the most options applicants can select.
 adminQuestionForm.checkbox.maxChoices=Maximum number of choices allowed
 # Heading above the settings that limit which dates applicants can enter.
