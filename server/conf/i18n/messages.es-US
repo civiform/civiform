@@ -2196,7 +2196,7 @@ adminProgramForm.preScreenerChange.question=¿Deseas confirmar el cambio?
 # Button that confirms changing which program is the pre-screener.
 adminProgramForm.preScreenerChange.confirm=Confirmar
 # Screen reader label of the button that closes a dialog.
-adminProgramForm.close=Close
+adminProgramForm.close=Cerrar
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM ADMINS - text for managing who administers a program          #
