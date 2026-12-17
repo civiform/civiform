@@ -1294,7 +1294,7 @@ adminQuestionForm.image.maxSize=ለሚሰቀለው ምስል ከፍተኛው መ
 # Button that deletes the image uploaded for the question.
 adminQuestionForm.image.delete=ምስልን ሰርዝ
 # Heading above the fields applicants cannot see.
-adminQuestionForm.adminSection.heading=Visible to administrators only
+adminQuestionForm.adminSection.heading=ለአስተዳዳሪዎች ብቻ ይታያል
 # Label of the field for the unique name of a new question.
 adminQuestionForm.adminId.new=Administrative identifier. This value can''t be changed later
 # Hint for the field for the unique name of a new question.
