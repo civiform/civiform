@@ -2496,9 +2496,9 @@ adminSchemaViewer.yamlError=No se pudo generar la versión de OpenApi "{0}" para
 #------------------------------------------------------------------------------#
 
 # Button on the API keys list page that opens the form for creating an API key.
-adminApiKeys.index.newKey=New API key
+adminApiKeys.index.newKey=Nueva clave de API
 # Screen reader label for the links that filter the API keys list by active, retired, or expired.
-adminApiKeys.index.statusNav.ariaLabel=API key status
+adminApiKeys.index.statusNav.ariaLabel=Estado de clave de API
 # Message shown when the API keys list is empty. {0} is the lowercase status being viewed, such as "active".
 adminApiKeys.index.noKeysFound=No {0} API keys found.
 # Label shown before the ID of an API key.
