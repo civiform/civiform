@@ -1847,7 +1847,7 @@ adminProgramCard.visibilityState=Visibility state:
 # Label preceding the categories a program is tagged with.
 adminProgramCard.categories=Categorías:
 # Button in the program header on the edit predicate page that opens the program details form.
-adminProgramHeader.editProgramDetails=Edit program details
+adminProgramHeader.editProgramDetails=Edita detalles del programa
 # Follows the number 1. The full text reads "1 screen, 5 questions".
 adminProgramCard.screen=pantalla,
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
