@@ -1884,9 +1884,9 @@ adminProgramCard.applications=Solicitudes
 # Heading above the date range that filters the list of applications.
 adminApplicationsList.filter.dateRange=Solicitudes enviadas
 # Label of the field for the start of the date range.
-adminApplicationsList.filter.from=From
+adminApplicationsList.filter.from=Desde
 # Label of the field for the end of the date range.
-adminApplicationsList.filter.until=Until
+adminApplicationsList.filter.until=Hasta
 # Label of the search field that filters the list of applications.
 adminApplicationsList.filter.search=Search by name, email, phone number, or application ID
 # Label of the selector that filters applications by status.
