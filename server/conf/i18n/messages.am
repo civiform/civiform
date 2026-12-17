@@ -1278,7 +1278,7 @@ adminQuestionForm.repeated.reference.helpText=ስምን ያጣቅሱ።
 # Text before the examples "$this.parent" and "$this.parent.parent".
 adminQuestionForm.repeated.parents.beforeExamples=ይህንን የያዙትን የተደጋገሙ አካላት ማጣቀሻ ለማግኘት፣
 # Text after the examples "$this.parent" and "$this.parent.parent".
-adminQuestionForm.repeated.parents.afterExamples=, etc.
+adminQuestionForm.repeated.parents.afterExamples=ወዘተ.
 # Label of the field for the question applicants are asked.
 adminQuestionForm.questionText=Question text displayed to the applicant
 # Label of the field for text that helps applicants answer the question.
