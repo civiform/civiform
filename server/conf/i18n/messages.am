@@ -1160,7 +1160,7 @@ map.addTagTitle=ታግ
 # Screen reader label of the button that deletes a filter
 map.deleteFilterAriaLabel=ማጣሪያ ይሰርዙ
 # Screen reader label of the button that deletes a tag
-map.deleteTagAriaLabel=Delete tag
+map.deleteTagAriaLabel=መለያ ይሰርዙ
 # Label for display name field
 map.displayNameLabel=የሚታይ ስም
 # Label for key field
