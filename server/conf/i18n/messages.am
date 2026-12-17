@@ -374,7 +374,7 @@ adminTiGroups.create.description=መግለጫ
 # Button that creates a trusted intermediary group.
 adminTiGroups.create.submit=ይፍጠሩ
 # Heading above the list of trusted intermediary groups.
-adminTiGroups.list.heading=Existing trusted intermediaries
+adminTiGroups.list.heading=ነባር ታማኝ መካከለኛ አካል ይፍጠሩ
 # Column header for the name and description of a trusted intermediary group.
 adminTiGroups.list.nameAndDescription=Name / Description
 # Column header for the number of members and clients a trusted intermediary group has.
