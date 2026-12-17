@@ -2329,7 +2329,7 @@ adminProgramImport.saved.heading=የእርስዎ ፕሮግራም በስኬት �
 # Message shown after a program is imported. {0} is the name of the program.
 adminProgramImport.saved.description={0} እና ጥያቄዎቹ ወደ እርስዎ የፕሮግራም ዳሽቦርድ ገብቷል። ለመመልከት፣ የፕሮግራም ዳሽቦርዱን ይጎብኙ።
 # Button that opens the imported program.
-adminProgramImport.saved.viewProgram=View program
+adminProgramImport.saved.viewProgram=ፕሮግራም ይመልከቱ
 # Button that restarts the import page for another program.
 adminProgramImport.saved.importAnother=Import another program
 
