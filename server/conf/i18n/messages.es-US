@@ -2065,7 +2065,7 @@ adminProgramTranslations.details.name=Program name
 # Label of the field for the translated description of the program.
 adminProgramTranslations.details.description=Program description
 # Label of the field for the translated message shown after applying to the program.
-adminProgramTranslations.details.confirmationMessage=Custom confirmation screen message
+adminProgramTranslations.details.confirmationMessage=Mensaje personalizado en la pantalla de confirmación
 # Label of the field for the translated description of the program image.
 adminProgramTranslations.details.imageDescription=Program image description
 # Label of the field for the translated short description of the program.
