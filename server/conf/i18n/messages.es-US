@@ -2690,11 +2690,11 @@ devtools.addressChecker.settings.disabled=Desactivado
 # Heading for the list of URLs used to look up address candidates.
 devtools.addressChecker.settings.findCandidatesUrls=URL de búsqueda de candidatos de dirección 
 # Heading for the list of URLs used to validate service areas.
-devtools.addressChecker.settings.serviceAreaUrls=Service Area Validation Url(s)
+devtools.addressChecker.settings.serviceAreaUrls=URL de validación de área de servicio
 # Heading and submit button of the form that looks up corrections for an address.
-devtools.addressChecker.correctAddress=Correct Address
+devtools.addressChecker.correctAddress=Corregir dirección
 # Heading and submit button of the form that checks whether a location is in a service area.
-devtools.addressChecker.checkServiceArea=Check Service Area
+devtools.addressChecker.checkServiceArea=Comprobar área de servicio
 # Button that clears a form on the address tools page.
 devtools.addressChecker.reset=Restablecer
 # Tooltip on the asterisk that marks a required field.
