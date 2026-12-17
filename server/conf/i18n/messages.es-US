@@ -2176,7 +2176,7 @@ adminProgramForm.steps.description=Step {0} description
 # Heading above the message shown after an application is submitted.
 adminProgramForm.confirmation.heading=Confirmation message
 # Heading above a preview of the confirmation message.
-adminProgramForm.confirmation.preview=Current confirmation message preview:
+adminProgramForm.confirmation.preview=Vista previa del mensaje de confirmación actual:
 # Label of the field for the confirmation message.
 adminProgramForm.confirmation.message=A custom message that will be shown on the confirmation page after an application has been submitted. You can use this message to explain next steps of the application process and/or highlight other programs to apply for.
 # Button that saves a new program and goes to the next step of creating it.
