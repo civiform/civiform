@@ -1402,7 +1402,7 @@ adminQuestionForm.date.custom=Fecha personalizada
 # Label of the field for what applicants are asked to list, such as household members.
 adminQuestionForm.enumerator.entityType=Tipo de entidad repetida (lo que enumeramos)
 # Label of the field for the most files applicants can upload.
-adminQuestionForm.fileUpload.maxFiles=Maximum number of file uploads
+adminQuestionForm.fileUpload.maxFiles=Número máximo de archivos por cargar
 # Label of the field for the fewest characters an answer can have.
 adminQuestionForm.text.minLength=Minimum length
 # Label of the field for the most characters an answer can have.
