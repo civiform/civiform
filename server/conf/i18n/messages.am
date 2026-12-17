@@ -1985,7 +1985,7 @@ adminApplication.close=ዝጋ
 # Label preceding the old and new status of the application.
 adminApplication.statusChange.label=የሁኔታ ለውጥ፦
 # Follows the new status of the application.
-adminApplication.statusChange.visible=(visible to applicant)
+adminApplication.statusChange.visible=(ለአመልካች የሚታይ)
 # Label preceding the name of the applicant.
 adminApplication.statusChange.applicant=Applicant:
 # Label preceding the name of the program.
