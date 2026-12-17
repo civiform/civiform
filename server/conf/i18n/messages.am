@@ -2211,7 +2211,7 @@ adminProgramAdmins.add.email=የአስተዳዳሪ ኢሜይል አድራሻ (�
 # Button that adds an admin to the program.
 adminProgramAdmins.add.submit=አክል
 # Heading above the list of admins of the program.
-adminProgramAdmins.existing.heading=Existing admins
+adminProgramAdmins.existing.heading=ነባር አስተዳዳሪዎች
 # Column header for the email address of an admin.
 adminProgramAdmins.existing.email=Admin email
 # Column header for the button that removes an admin.
