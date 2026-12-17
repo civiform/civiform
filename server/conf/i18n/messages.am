@@ -2194,7 +2194,7 @@ adminProgramForm.preScreenerChange.afterName=ፕሮግራም ይዘምናል።
 # Question asked before changing which program is the pre-screener.
 adminProgramForm.preScreenerChange.question=ለውጡን ለማረጋገጥ ይፈልጋሉ?
 # Button that confirms changing which program is the pre-screener.
-adminProgramForm.preScreenerChange.confirm=Confirm
+adminProgramForm.preScreenerChange.confirm=አረጋግጥ
 # Screen reader label of the button that closes a dialog.
 adminProgramForm.close=Close
 
