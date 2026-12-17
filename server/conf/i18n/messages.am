@@ -419,7 +419,7 @@ adminTiGroupMembers.notSignedIn=እስካሁን በመለያ አልገቡም።
 # Button that removes a member from the group.
 adminTiGroupMembers.delete=ይሰርዙ
 # Column header and stacked-table label for the member name and email column on the trusted intermediary group members page.
-adminTiGroupMembers.nameAndEmail=Name / Email
+adminTiGroupMembers.nameAndEmail=ስም / ኢሜይል
 
 #------------------------------------------------------------------------#
 # APPLICANT APPLICATION REVIEW PAGE - text when reviewing an application #
