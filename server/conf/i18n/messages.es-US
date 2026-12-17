@@ -1871,7 +1871,7 @@ adminProgramCard.translationIncomplete=Traducción no completada
 # Screen reader label of the button that opens a menu of actions for a program.
 adminProgramCard.moreActions=Más acciones
 # Button that copies the link to a program.
-adminProgramCard.shareLink=Share link
+adminProgramCard.shareLink=Compartir enlace
 # Button that opens the forms submitted to the pre-screener.
 adminProgramCard.forms=Forms
 # Button that opens the applications submitted to a program.
