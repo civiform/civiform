@@ -112,7 +112,7 @@ input.unlimitedFileUploadHint=Selecciona uno o más archivos
 input.fileUploadMaxSizeHint=Cada archivo debe tener un tamaño inferior a {0} MB.
 # Hint placed above a file input, after the hint about the largest file size, listing the file types that can be
 # uploaded. {0} contains a comma-separated list of file type names, for example "JPEG, PNG, PDF".
-input.fileUploadAcceptedTypesHint=This question accepts {0} file types.
+input.fileUploadAcceptedTypesHint=Esta pregunta acepta {0} tipos de archivo.
 # Screen reader text for the file input when exactly 1 file has already been uploaded.
 # Screen readers announce this when focusing the input, instead of the browser-native "No file selected" text.
 input.filesAlreadyUploadedAriaLabel.singular=Ya se cargó 1 archivo. Selecciona un archivo para cargar más.
