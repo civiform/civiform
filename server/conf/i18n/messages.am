@@ -2321,7 +2321,7 @@ adminProgramImport.duplicates.one.useExisting.beforeLink=የሚከተለውን �
 # Option to create a copy of a question that already exists.
 adminProgramImport.duplicates.one.createDuplicate=አዲስ የየደገመ ጥያቄ ይፍጠሩ
 # Option as text before the "existing question" link.
-adminProgramImport.duplicates.one.overwrite.beforeLink=Overwrite all instances of the
+adminProgramImport.duplicates.one.overwrite.beforeLink=የነባር ጥያቄ
 # Visible text of the link to a question that already exists.
 adminProgramImport.duplicates.one.linkText=existing question
 # Heading shown after a program is imported.
