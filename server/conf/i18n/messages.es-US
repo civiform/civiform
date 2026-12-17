@@ -2583,7 +2583,7 @@ adminApiKeys.credentials.password=API password:
 # Heading of the admin settings page.
 adminSettings.heading=Ajustes
 # Screen reader label for the side navigation that links to each section of the admin settings page.
-adminSettings.sectionsNav.ariaLabel=Settings sections
+adminSettings.sectionsNav.ariaLabel=Secciones de ajustes
 # Button that saves the admin settings form.
 adminSettings.saveChanges=Save changes
 # Error shown when the admin settings form could not be saved because of invalid values.
