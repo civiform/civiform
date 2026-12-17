@@ -2526,9 +2526,9 @@ adminApiKeys.card.permission=Permiso
 # Button that permanently disables an API key.
 adminApiKeys.card.retireKey=Retirar clave
 # Message shown instead of the new API key form when there are no published programs.
-adminApiKeys.new.noPrograms=You must create and publish a program before creating an API Key.
+adminApiKeys.new.noPrograms=Debes crear un programa y publicarlo antes de crear una clave de API.
 # Heading for the name section of the new API key form.
-adminApiKeys.new.name.heading=Name
+adminApiKeys.new.name.heading=Nombre
 # Description of the name section of the new API key form.
 adminApiKeys.new.name.description=A human-readable name for identifying this API key in the UI.
 # Label for the name field on the new API key form.
