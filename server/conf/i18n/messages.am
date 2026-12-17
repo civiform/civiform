@@ -394,7 +394,7 @@ adminTiGroups.list.clients=ደንበኞች፦ {0}
 # Placeholder of the selector that changes the order of the trusted intermediary groups.
 adminTiGroups.list.selectSort=-- ደርድርን ይምረጡ--
 # Button that applies the selected order.
-adminTiGroups.list.sort=Sort
+adminTiGroups.list.sort=ይደርድሩ
 
 #------------------------------------------------------------------------------#
 #  ADMIN TRUSTED INTERMEDIARY GROUP MEMBERS                                    #
