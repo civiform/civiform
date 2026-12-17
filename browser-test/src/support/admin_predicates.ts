@@ -194,12 +194,6 @@ export class AdminPredicates {
       .selectOption(visibilityAction)
   }
 
-  async expectVisibilityAction(visibilityAction: 'HIDE_BLOCK' | 'SHOW_BLOCK') {
-    await expect(
-      this.page.locator('#visibility-predicate-action-select'),
-    ).toHaveValue(visibilityAction)
-  }
-
   async selectRootLogicalOperator(logicalOperatorValue: 'AND' | 'OR') {
     await this.page
       .locator('#root-node-type')

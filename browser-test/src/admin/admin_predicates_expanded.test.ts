@@ -622,7 +622,11 @@ test.describe('create and edit predicates', () => {
         programName,
         'Screen 2',
       )
-      await adminPredicates.expectVisibilityAction('SHOW_BLOCK')
+      await adminPredicates.expectRootLogicalOperatorLabel(
+        'AND',
+        'VISIBILITY',
+        'SHOW_BLOCK',
+      )
     })
 
     await test.step('Save hidden-if visibility condition and reopen', async () => {
@@ -632,7 +636,11 @@ test.describe('create and edit predicates', () => {
         programName,
         'Screen 2',
       )
-      await adminPredicates.expectVisibilityAction('HIDE_BLOCK')
+      await adminPredicates.expectRootLogicalOperatorLabel(
+        'AND',
+        'VISIBILITY',
+        'HIDE_BLOCK',
+      )
     })
   })
 
