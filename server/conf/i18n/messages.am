@@ -1233,7 +1233,7 @@ adminQuestionsList.discard.button=አስወግድ
 # Button that shows which programs use a question.
 adminQuestionsList.card.seeList=ዝርዝር ተመልከት
 # Label preceding the administrative identifier of a question.
-adminQuestionsList.card.adminId=Admin ID:
+adminQuestionsList.card.adminId=የአስተዳዳሪ መታወቂያ፦
 # Label preceding the note admins wrote about a question.
 adminQuestionsList.card.adminNote=Admin note:
 # Text preceding the date a question was last edited.
