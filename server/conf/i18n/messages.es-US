@@ -1249,9 +1249,9 @@ adminQuestionsList.card.moreActions=Más acciones
 # Menu item that opens the translations of a question.
 adminQuestionsList.card.manageTranslations=Gestionar traducciones
 # Menu item that discards the draft of a question.
-adminQuestionsList.card.discardDraft=Discard Draft
+adminQuestionsList.card.discardDraft=Descartar borrador
 # Menu item that archives a question.
-adminQuestionsList.card.archive=Archive
+adminQuestionsList.card.archive=Archivar
 # Menu item that restores an archived question.
 adminQuestionsList.card.restore=Restore archived
 
