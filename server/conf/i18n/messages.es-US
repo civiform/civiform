@@ -394,7 +394,7 @@ adminTiGroups.list.clients=Clientes: {0}
 # Placeholder of the selector that changes the order of the trusted intermediary groups.
 adminTiGroups.list.selectSort=-- Seleccionar orden --
 # Button that applies the selected order.
-adminTiGroups.list.sort=Sort
+adminTiGroups.list.sort=Ordenar
 
 #------------------------------------------------------------------------------#
 #  ADMIN TRUSTED INTERMEDIARY GROUP MEMBERS                                    #
