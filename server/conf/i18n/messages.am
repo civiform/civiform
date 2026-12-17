@@ -1841,15 +1841,15 @@ adminProgramCard.preScreener=ቅድመ-ልየታ
 # Marks a program that is hosted on another website.
 adminProgramCard.externalProgram=የውጪ ፕሮግራም
 # Label preceding the note admins wrote about a program.
-adminProgramCard.adminNote=Admin note:
+adminProgramCard.adminNote=የአስተዳዳሪ ማስታወሻ፦
 # Label preceding who can see a program.
-adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.visibilityState=የእይታ ሁነታ፦
 # Label preceding the categories a program is tagged with.
-adminProgramCard.categories=Categories:
+adminProgramCard.categories=ምድቦች
 # Button in the program header on the edit predicate page that opens the program details form.
-adminProgramHeader.editProgramDetails=Edit program details
+adminProgramHeader.editProgramDetails=የፕሮግራም ዝርዝሮችን ያርትዑ
 # Follows the number 1. The full text reads "1 screen, 5 questions".
-adminProgramCard.screen=screen,
+adminProgramCard.screen=ማያ ገጽ፣
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
 adminProgramCard.screens=screens,
 # Follows the number 1. The full text reads "3 screens, 1 question".
