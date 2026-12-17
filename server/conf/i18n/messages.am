@@ -1861,9 +1861,9 @@ adminProgramCard.active=ንቁ
 # Text preceding the date a program was published.
 adminProgramCard.publishedOn=የታተመው በ
 # Marks the unpublished version of a program.
-adminProgramCard.draft=Draft
+adminProgramCard.draft=ረቂቅ
 # Text preceding the date a draft program was last edited.
-adminProgramCard.editedOn=Edited on
+adminProgramCard.editedOn=አርትዖት የተደረገው በ
 # Shown when a program has been translated into all supported languages.
 adminProgramCard.translationComplete=Translation complete
 # Shown when a program is missing translations.
