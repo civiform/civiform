@@ -1873,9 +1873,9 @@ adminProgramCard.moreActions=Más acciones
 # Button that copies the link to a program.
 adminProgramCard.shareLink=Compartir enlace
 # Button that opens the forms submitted to the pre-screener.
-adminProgramCard.forms=Forms
+adminProgramCard.forms=Formularios
 # Button that opens the applications submitted to a program.
-adminProgramCard.applications=Applications
+adminProgramCard.applications=Solicitudes
 
 #------------------------------------------------------------------------------#
 #  ADMIN APPLICATIONS LIST                                                     #
