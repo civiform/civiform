@@ -2722,11 +2722,11 @@ devtools.addressChecker.correction.address1=Dirección 1
 # Label for the second address line.
 devtools.addressChecker.correction.address2=Dirección 2
 # Label for the city of an address.
-devtools.addressChecker.correction.city=City
+devtools.addressChecker.correction.city=Ciudad
 # Label for the state of an address.
 devtools.addressChecker.correction.state=State
 # Label for the zip code of an address.
-devtools.addressChecker.correction.zip=Zip Code
+devtools.addressChecker.correction.zip=Código postal
 # Heading of the alert shown when the address correction form is unavailable.
 devtools.addressChecker.correction.unavailable=Cannot show address correction tool
 # Heading for the results of an address correction lookup.
