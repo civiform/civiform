@@ -2261,7 +2261,7 @@ adminProgramImport.steps.paste.description=Localiza el código JSON en tu navega
 # Title of a step for importing a program.
 adminProgramImport.steps.preview.heading=Obtén una vista previa del programa antes de guardar
 # Description of a step for importing a program.
-adminProgramImport.steps.preview.description=Review your program information, name and questions, for any errors. If something looks out of place, you can delete and start the process over.
+adminProgramImport.steps.preview.description=A fin de detectar posibles errores, revisa la información, el nombre y las preguntas de tu programa. Puedes eliminarlo y volver a empezar el proceso si ves algo incorrecto.
 # Title of a step for importing a program.
 adminProgramImport.steps.save.heading=Save your program
 # Description of a step for importing a program.
