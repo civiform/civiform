@@ -1806,7 +1806,7 @@ adminProgramsList.statusNav.ariaLabel=Estado del programa
 # Screen reader label of the button that closes a dialog.
 adminProgramsList.close=Cerrar
 # Explanation shown in the demographic data dialog.
-adminProgramsList.demographics.description=This will download demographic data for all applications for all programs. Use the filters below to select a date range for the exported data. If you select a large date range or leave it blank, the data could be slow to export.
+adminProgramsList.demographics.description=Esto descargará los datos demográficos de todas las solicitudes para todos los programas. Usa los filtros que aparecen a continuación para seleccionar un intervalo de fechas en cuanto a los datos por exportar. Si seleccionas un intervalo de fechas amplio o no lo especificas, es posible que la exportación de los datos sea lenta.
 # Heading above the date range that limits which applications are in the demographic data.
 adminProgramsList.demographics.dateRange=Applications submitted
 # Label of the field for the start of the date range.
