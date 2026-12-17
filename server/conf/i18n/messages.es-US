@@ -1932,7 +1932,7 @@ adminApplicationsList.table.eligible=Cumple los requisitos de elegibilidad
 # Shown when the applicant does not meet the eligibility requirements.
 adminApplicationsList.table.notEligible=No cumple los requisitos de elegibilidad
 # Heading of the dialog for downloading applications.
-adminApplicationsList.download.heading=Download application data
+adminApplicationsList.download.heading=Descargar los datos de la solicitud
 # Screen reader heading above the options for which applications to download.
 adminApplicationsList.download.choose=Applications to download
 # Option that downloads only the applications that match the filters.
