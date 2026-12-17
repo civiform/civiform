@@ -1356,7 +1356,7 @@ adminQuestionForm.update=አዘምን
 # Question asked before a question stops being a universal question.
 adminQuestionForm.removeUniversal.heading=ይህንን ጥያቄ ከዓለም አቀፍ የጥያቄዎች ስብስብ ውስጥ ለማስወገድ እንደሚፈልጉ እርግጠኛ ነዎት?
 # Explains what happens when a question stops being a universal question. {0} is the type of question, such as "Text".
-adminQuestionForm.removeUniversal.description=This question will no longer be set as a recommended {0} question.
+adminQuestionForm.removeUniversal.description=ይህ ጥያቄ እንደሚመከር {0} ጥያቄ ተደርጎ ከዞህ በኋላ አይቀመጥም።
 # Button that confirms a question should stop being a universal question.
 adminQuestionForm.removeUniversal.confirm=Remove from universal questions
 # Screen reader label of the button that closes a dialog.
