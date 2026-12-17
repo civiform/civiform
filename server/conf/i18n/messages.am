@@ -1384,7 +1384,7 @@ adminQuestionForm.checkbox.minChoices=የተጠየቀ አነስተኛ የምር�
 # Label of the field for the most options applicants can select.
 adminQuestionForm.checkbox.maxChoices=የተጠየቀ ከፍተኛ የምርጫዎች ቁጥር
 # Heading above the settings that limit which dates applicants can enter.
-adminQuestionForm.date.heading=Validation parameters
+adminQuestionForm.date.heading=የማረጋገጫ መለኪያዎች
 # Explanation of the settings that limit which dates applicants can enter.
 adminQuestionForm.date.description=Set the parameters for allowable values for this date question below.
 # Label of the selector for the earliest date applicants can enter.
