@@ -2162,7 +2162,7 @@ adminProgramForm.notifications.allSubmissions=አንድ ማመልከቻ በገ�
 # Heading above the setting that requires applicants to log in.
 adminProgramForm.loginOnly.heading=በመለያ የመግቢያ ማመልከቻዎች
 # Label of the checkbox that requires applicants to log in.
-adminProgramForm.loginOnly.require=ለዚህ ፕሮግራም ለማመልከት በመለያ ለመግባት ማመልከቻዎችን ይጠይቃል
+adminProgramForm.loginOnly.require=ለዚህ ፕሮግራም ለማመልከት በመለያ ለመግባት ማመልከቻዎችን ይጠይቁ
 # Heading above the long description of the program.
 adminProgramForm.overview.heading=Program overview
 # Label of the field for the long description of the program.
