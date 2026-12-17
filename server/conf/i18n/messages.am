@@ -2277,9 +2277,9 @@ adminProgramImport.json.label=ፕሮግራም JSON
 # Placeholder of the field for the program to import.
 adminProgramImport.json.placeholder=የJSON ፋይል ይዘቶችን ወደዚህ ሳጥን ይለጥፉ።
 # Button that shows a preview of the program to import.
-adminProgramImport.json.preview=Preview program
+adminProgramImport.json.preview=የፕሮግራም ቅድመ እይታን ይመልከቱ
 # Button that restarts importing a program after an error.
-adminProgramImport.tryAgain=Try again
+adminProgramImport.tryAgain=እንደገና ይሞክሩ
 # Heading above the preview of the program to import.
 adminProgramImport.preview.heading=Program preview
 # Instructions above the preview of the program to import.
