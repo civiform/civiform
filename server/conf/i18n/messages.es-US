@@ -1199,7 +1199,7 @@ adminQuestionsList.heading=Todas las preguntas
 # Button that opens a menu of question types to create.
 adminQuestionsList.createQuestion=Crear una nueva pregunta
 # Label and placeholder of the field that filters the list of questions.
-adminQuestionsList.search=Search questions
+adminQuestionsList.search=Buscar preguntas
 # Label of the selector that changes the order of the questions.
 adminQuestionsList.sortBy=Sort by
 # Button next to the field that filters the list of questions.
