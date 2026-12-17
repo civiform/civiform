@@ -1280,7 +1280,7 @@ adminQuestionForm.repeated.parents.beforeExamples=Para hacer referencia a las en
 # Text after the examples "$this.parent" and "$this.parent.parent".
 adminQuestionForm.repeated.parents.afterExamples=, etc.
 # Label of the field for the question applicants are asked.
-adminQuestionForm.questionText=Question text displayed to the applicant
+adminQuestionForm.questionText=Texto de la pregunta que se muestra al solicitante
 # Label of the field for text that helps applicants answer the question.
 adminQuestionForm.helpText=Question help text displayed to the applicant
 # Label of the field for uploading an image shown with the question.
