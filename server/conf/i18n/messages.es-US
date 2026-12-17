@@ -2581,7 +2581,7 @@ adminApiKeys.credentials.password=API password:
 #------------------------------------------------------------------------------#
 
 # Heading of the admin settings page.
-adminSettings.heading=Settings
+adminSettings.heading=Ajustes
 # Screen reader label for the side navigation that links to each section of the admin settings page.
 adminSettings.sectionsNav.ariaLabel=Settings sections
 # Button that saves the admin settings form.
