@@ -959,7 +959,7 @@ validation.noPoBox.listItem=Introduce una dirección válida para {0} #{1}. No a
 # Error shown when no month is selected in a date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.monthRequired.listItem=Selecciona un mes para {0} #{1}.
 # Error shown when the day of a date is left blank. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.dayRequired.listItem=Enter a day for {0} #{1}.
+validation.dayRequired.listItem=Introduce un día para {0} #{1}.
 # Error shown when the day of a date is not between 1 and 31. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.dayInvalid.listItem=Enter a valid day from 1 to 31 for {0} #{1}.
 # Error shown when the year of a date does not have 4 digits. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
