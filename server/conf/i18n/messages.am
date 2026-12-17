@@ -967,7 +967,7 @@ validation.yearMustBeFourDigits.listItem=እባክዎ ለ{0} #{1} ባለ 4 አ�
 # Error shown when a date is not in a valid format. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.invalidDateFormat.listItem=ለ{0} #{1} ቀንን በትክክለኛ ቅርጸት ያስገቡ።
 # Error shown when the date must be today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.currentDateRequired.listItem=Enter today''s date for {0} #{1}.
+validation.currentDateRequired.listItem=ለ{0} #{1} የዛሬውን ቀን ያስገቡ።
 # Error shown when the date is too far in the past. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
 validation.dateBeyondAllowablePast.listItem=Enter a date in the last {2} years for {0} #{1}.
 # Error shown when the date is too far in the future. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
