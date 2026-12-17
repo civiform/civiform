@@ -1354,7 +1354,7 @@ adminQuestionForm.create=Create
 # Button that saves changes to the question.
 adminQuestionForm.update=Update
 # Question asked before a question stops being a universal question.
-adminQuestionForm.removeUniversal.heading=Are you sure you want to remove this question from the universal questions set?
+adminQuestionForm.removeUniversal.heading=¿Confirmas que quieres eliminar esta pregunta del conjunto de preguntas universales?
 # Explains what happens when a question stops being a universal question. {0} is the type of question, such as "Text".
 adminQuestionForm.removeUniversal.description=This question will no longer be set as a recommended {0} question.
 # Button that confirms a question should stop being a universal question.
