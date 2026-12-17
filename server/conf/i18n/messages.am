@@ -1201,9 +1201,9 @@ adminQuestionsList.createQuestion=አዲስ ጥያቄ ይፍጠሩ
 # Label and placeholder of the field that filters the list of questions.
 adminQuestionsList.search=ጥያቄዎችን ይፈልጉ
 # Label of the selector that changes the order of the questions.
-adminQuestionsList.sortBy=Sort by
+adminQuestionsList.sortBy=ይደርድሩ በ
 # Button next to the field that filters the list of questions.
-adminQuestionsList.searchButton=Search
+adminQuestionsList.searchButton=ፍለጋ
 # Heading above the universal questions, which are standardized questions recommended for all programs.
 adminQuestionsList.universal.heading=Universal questions
 # Advice shown above the list of universal questions.
