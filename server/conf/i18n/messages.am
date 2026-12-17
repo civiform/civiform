@@ -1431,9 +1431,9 @@ adminQuestionTranslations.details.heading=ለአመልካች የሚታዩ የጥ
 # Link to edit the original English text of the question.
 adminQuestionTranslations.details.editDefault=(ነባሪ ያርትዑ)
 # Shown instead of answer options for yes/no questions, which are already translated.
-adminQuestionTranslations.yesNoNote=Yes/No question options are pre-translated.
+adminQuestionTranslations.yesNoNote=አዎ/አይ የጥያቄ አማራጮች ቀድመው የተተረጎሙ ናቸው።
 # Heading above the answer options that can be translated.
-adminQuestionTranslations.answerOptions.heading=Answer options
+adminQuestionTranslations.answerOptions.heading=የመልስ ጥያቄዎች
 # Heading above the map question settings that can be translated.
 adminQuestionTranslations.settings.heading=Settings
 # Text before the "see how it works" link. Markdown is a format for styling text.
