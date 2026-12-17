@@ -384,7 +384,7 @@ adminTiGroups.list.actions=እርምጃዎች
 # Button that opens the members of a trusted intermediary group.
 adminTiGroups.list.editMembers=አባላቶችን ያርትዑ
 # Button that deletes a trusted intermediary group.
-adminTiGroups.list.delete=Delete
+adminTiGroups.list.delete=ሰርዝ
 # Label of the selector that changes the order of the trusted intermediary groups.
 adminTiGroups.list.sortBy=Sort by:
 # Number of members in a trusted intermediary group. {0} is a number.
