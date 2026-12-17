@@ -1936,11 +1936,11 @@ adminApplicationsList.download.heading=የማመልከቻ ውሂብን ያውር
 # Screen reader heading above the options for which applications to download.
 adminApplicationsList.download.choose=የማውረድ ማመልከቻዎች
 # Option that downloads only the applications that match the filters.
-adminApplicationsList.download.currentResults=Current results
+adminApplicationsList.download.currentResults=የአሁኑ ውጤቶች
 # Option that downloads every application.
-adminApplicationsList.download.all=All data
+adminApplicationsList.download.all=ሁሉም ውሂብ
 # Button that downloads applications as a CSV file.
-adminApplicationsList.download.csv=Download CSV
+adminApplicationsList.download.csv=CSV አውርድ
 # Button that downloads applications as a JSON file.
 adminApplicationsList.download.json=Download JSON
 # Screen reader label of the button that closes a dialog.
