@@ -2249,7 +2249,7 @@ adminProgramImport.heading=Importa un programa existente
 # Explanation of importing a program.
 adminProgramImport.description=Importa un programa que existe en otro entorno a este entorno.
 # Heading above the steps for importing a program.
-adminProgramImport.steps.heading=How to import a program
+adminProgramImport.steps.heading=Cómo importar un programa
 # Title of a step for importing a program.
 adminProgramImport.steps.export.heading=Export your program from your other environment
 # Description of a step for importing a program.
