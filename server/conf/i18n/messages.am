@@ -1286,7 +1286,7 @@ adminQuestionForm.helpText=ለአመልካቹ የሚታይ የጥያቄ እገ�
 # Label of the field for uploading an image shown with the question.
 adminQuestionForm.image.upload=የምስል ሰቀላ
 # Text before the name of the image already uploaded for the question.
-adminQuestionForm.image.existing.beforeFileName=A file is currently uploaded for this question:
+adminQuestionForm.image.existing.beforeFileName=አንድ ፋይል ለዚህ ጥያቄ በአሁኑ ሰዓት ተሰቅሏል፦
 # Text after the name of the image already uploaded for the question.
 adminQuestionForm.image.existing.afterFileName=. Selecting a new file will replace it.
 # Hint for the image upload field. {0} is a number of megabytes.
