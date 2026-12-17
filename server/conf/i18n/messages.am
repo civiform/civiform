@@ -1276,7 +1276,7 @@ adminQuestionForm.repeated.reference.beforeHelpText=የተተረጎመ የተደ
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the second field.
 adminQuestionForm.repeated.reference.helpText=ስምን ያጣቅሱ።
 # Text before the examples "$this.parent" and "$this.parent.parent".
-adminQuestionForm.repeated.parents.beforeExamples=To reference the repeated entities containing this one, use
+adminQuestionForm.repeated.parents.beforeExamples=ይህንን የያዙትን የተደጋገሙ አካላት ማጣቀሻ ለማግኘት፣
 # Text after the examples "$this.parent" and "$this.parent.parent".
 adminQuestionForm.repeated.parents.afterExamples=, etc.
 # Label of the field for the question applicants are asked.
