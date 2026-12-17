@@ -2522,7 +2522,7 @@ adminApiKeys.card.programName=Nombre del programa
 # Column header for the URL-friendly identifier of a program an API key can access.
 adminApiKeys.card.programSlug=Identificador del programa
 # Column header for the type of access an API key has to a program.
-adminApiKeys.card.permission=Permission
+adminApiKeys.card.permission=Permiso
 # Button that permanently disables an API key.
 adminApiKeys.card.retireKey=Retire key
 # Message shown instead of the new API key form when there are no published programs.
