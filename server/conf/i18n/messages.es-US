@@ -2269,7 +2269,7 @@ adminProgramImport.steps.save.description=Haz clic en "Guardar" para guardar el 
 # Heading above the form for importing a program.
 adminProgramImport.json.heading=Importación del programa
 # Instructions above the form for importing a program.
-adminProgramImport.json.instructions=To import a program, copy the JSON file content and paste into the box below.
+adminProgramImport.json.instructions=Para importar un programa, copia el contenido del archivo JSON y pégalo en la casilla que aparece a continuación.
 # Note about the largest program that can be imported.
 adminProgramImport.json.sizeNote=Note: Programs larger than 256,000 characters will cause an error. If you need to import a larger program, please contact the engineering team.
 # Screen reader label of the field for the program to import.
