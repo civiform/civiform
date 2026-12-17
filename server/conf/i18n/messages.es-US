@@ -1274,7 +1274,7 @@ adminQuestionForm.repeated.reference.questionText=texto de la pregunta
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "question's text" and "help text."
 adminQuestionForm.repeated.reference.beforeHelpText=y, opcionalmente, el
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the second field.
-adminQuestionForm.repeated.reference.helpText=help text.
+adminQuestionForm.repeated.reference.helpText=texto de ayuda.
 # Text before the examples "$this.parent" and "$this.parent.parent".
 adminQuestionForm.repeated.parents.beforeExamples=To reference the repeated entities containing this one, use
 # Text after the examples "$this.parent" and "$this.parent.parent".
