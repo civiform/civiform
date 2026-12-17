@@ -2277,7 +2277,7 @@ adminProgramImport.json.label=JSON del programa
 # Placeholder of the field for the program to import.
 adminProgramImport.json.placeholder=Pega el contenido del archivo JSON en este cuadro.
 # Button that shows a preview of the program to import.
-adminProgramImport.json.preview=Vista previa del programa
+adminProgramImport.json.preview=Obtener vista previa del programa
 # Button that restarts importing a program after an error.
 adminProgramImport.tryAgain=Volver a intentarlo
 # Heading above the preview of the program to import.
