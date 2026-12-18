@@ -2087,7 +2087,7 @@ adminProgramTranslations.screen.heading=Shaashada  {0}
 # Label of the field for the translated name of a screen.
 adminProgramTranslations.screen.name=Wakhtiga shaashada
 # Label of the field for the translated description of a screen.
-adminProgramTranslations.screen.description=Screen description
+adminProgramTranslations.screen.description=Qeexista shaashada
 # Label of the field for the translated message shown to applicants who are not eligible because of their answers on a screen.
 adminProgramTranslations.screen.eligibilityMessage=Screen eligibility message
 # Button that saves the translations. {0} is the name of a language.
