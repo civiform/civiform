@@ -1993,9 +1993,9 @@ adminApplication.statusChange.program=Program:
 # Follows the name of the applicant.
 adminApplication.statusChange.noEmailContent=Ma heli doono iimeyl sababtoo ah ma jirto nuxur iimeyl ah ee u degdan xaaladan. Ku xariir Maamulka CiviForm-kaaga si aad ugu darto iimeyl xaaladan.
 # Follows the name of the applicant.
-adminApplication.statusChange.noApplicantEmail=will not receive an email for this change since they have not provided an email address.
+adminApplication.statusChange.noApplicantEmail=Ma heli doono iimeyl ku aadan bedelkan maadaama eysan bixin cinwaan iimeyl ah.
 # Label of a checkbox, as text before the name of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
-adminApplication.statusChange.notify.beforeName=Notify
+adminApplication.statusChange.notify.beforeName=Ogeysii
 # Label of a checkbox, as text between the name and email address of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
 adminApplication.statusChange.notify.beforeEmail=of this change at
 # Button that confirms a status change.
