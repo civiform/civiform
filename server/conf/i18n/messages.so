@@ -1936,9 +1936,9 @@ adminApplicationsList.download.heading=Dooro xog codsi
 # Screen reader heading above the options for which applications to download.
 adminApplicationsList.download.choose=Codsiyada aytahay in lala soo dago
 # Option that downloads only the applications that match the filters.
-adminApplicationsList.download.currentResults=Current results
+adminApplicationsList.download.currentResults=Natiijooyinka hadda
 # Option that downloads every application.
-adminApplicationsList.download.all=All data
+adminApplicationsList.download.all=Dhammaan xogta
 # Button that downloads applications as a CSV file.
 adminApplicationsList.download.csv=Download CSV
 # Button that downloads applications as a JSON file.
