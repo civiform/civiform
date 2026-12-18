@@ -2564,7 +2564,7 @@ adminApiKeys.credentials.heading=Xogta lagu galo
 # Warning that the credentials of a newly created API key are only shown once.
 adminApiKeys.credentials.copyWarning=Fadlan nuqul ka samee xogta aqoonsiga API-gaaga, kuna kaydi meel ammaan ah. Tani waa fursadda keliya ee aad ku nuqulan karto furaha sirta ah ee CiviForm. Haddii aad dib u cusboonaysiiso bogga ama aad ka baxdo, ma awoodi doontid inaad mar dambe soo ceshato furaha sirta ah, waxaana lagaa doonayaa inaad samaysato fure cusub.
 # Explanation of the credential formats as text before the API documentation link.
-adminApiKeys.credentials.usage.beforeLink=The API credentials are available as both a single token (the "API Secret Token") or a username/password combination, depending on the needs of your API client. See the
+adminApiKeys.credentials.usage.beforeLink=Xogta aqoonsiga API-ga waxaa lagu heli karaa laba qaab: hal furaha sirta ah (API Secret Token) ama isku-dar magac isticmaale iyo eray sir ah, iyadoo ku xiran baahida barnaamijka macmiilka API-ga. Eeg
 # Visible text of the API documentation link on the credentials page.
 adminApiKeys.credentials.usage.linkText=API documentation
 # Explanation of the credential formats as text after the API documentation link.
