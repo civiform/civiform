@@ -1790,7 +1790,7 @@ tooltip.removeEnumeratorQuestionDisabled=Su''aashan lagama saari karo sababtoo a
 #------------------------------------------------------------------------------#
 
 # Button in the demographic data dialog that downloads the data.
-adminProgramsList.demographics.download=Download demographic data (CSV)
+adminProgramsList.demographics.download=Lasoo dag xogta qaab-dhismeed bulshe (CSV)
 # Button that opens the demographic data dialog.
 adminProgramsList.demographics.downloadButton=Download demographic data
 # Button that opens the form for creating a program.
