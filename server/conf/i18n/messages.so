@@ -2287,7 +2287,7 @@ adminProgramImport.preview.review=Fadlan dib u eeg magaca iyo faahfaahinta barna
 # Unique name of the program to import. {0} is the name.
 adminProgramImport.preview.adminName=Magaca maamulaha: {0}
 # Heading above options for all questions that already exist in this environment.
-adminProgramImport.duplicates.all.heading=How do you want to handle all duplicate questions?
+adminProgramImport.duplicates.all.heading=Sidee baad u rabtaa inaad u maareyso dhammaan su'aalaha soo noqnoqda?
 # Explanation of the options for all questions that already exist in this environment.
 adminProgramImport.duplicates.all.description=Selecting an option for any individual question will override this selection
 # Option to choose what to do with each question that already exists.
