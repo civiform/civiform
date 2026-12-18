@@ -2665,7 +2665,7 @@ devtools.session.pac4j=
 devtools.session.play=
 
 # Heading for the debug tools section of the dev tools page.
-devtools.debug.title=Debug Tools
+devtools.debug.title=Agabyada Cillad-bixinta
 # Description for the debug tools section of the dev tools page.
 devtools.debug.description=Debugging aids
 # Button text to log blank lines to the server console.
