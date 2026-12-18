@@ -1828,7 +1828,7 @@ adminProgramsList.publishAll.none=Ogow
 # Link to edit a draft program or draft question that is about to be published.
 adminProgramsList.publishAll.edit=Edit
 # Button that publishes every draft program and question.
-adminProgramsList.publishAll.confirm=Publish all draft programs and questions
+adminProgramsList.publishAll.confirm=Daabac dhammaan barnaamijyada iyo su''aalaha qabyada ah
 # Button that closes a dialog without publishing.
 adminProgramsList.cancel=Cancel
 
