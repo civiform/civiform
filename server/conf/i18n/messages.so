@@ -2036,15 +2036,15 @@ adminProgramStatuses.emailDeletionWarning=Fadlan ogow in tirtirida qoraalka dhex
 # Label of the checkbox that gives new applications this status.
 adminProgramStatuses.setDefault=U degso sida xaalad asali ah
 # Button that saves a status.
-adminProgramStatuses.confirm=Confirm
+adminProgramStatuses.confirm=Xaqiiji
 # Screen reader label of the button that closes a dialog.
-adminProgramStatuses.close=Close
+adminProgramStatuses.close=Xidh
 # Heading of the dialog that confirms deleting a status.
 adminProgramStatuses.delete.heading=Wax ka bedel xaaladan
 # Warning shown before deleting a status.
 adminProgramStatuses.delete.warning=Digniin: Waxey tani sidookale saari doonntaa nuxur kasta oo fasiran ee xaalada iyo qoraalka dhexe ee iimeylka.
 # Label of the field for the name of a status.
-adminProgramStatuses.name=Status name
+adminProgramStatuses.name=Magaca xaalada
 # Label of the field for the email applicants get when they are given a status.
 adminProgramStatuses.emailBody=Iimeyl ugu dir codsadaha si ku saabsan bedelka xaalada
 
