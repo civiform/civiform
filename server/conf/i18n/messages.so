@@ -1942,7 +1942,7 @@ adminApplicationsList.download.all=Dhammaan xogta
 # Button that downloads applications as a CSV file.
 adminApplicationsList.download.csv=Lasoo dag CSV
 # Button that downloads applications as a JSON file.
-adminApplicationsList.download.json=Download JSON
+adminApplicationsList.download.json=Lasoo dag JSON
 # Screen reader label of the button that closes a dialog.
 adminApplicationsList.close=Close
 
