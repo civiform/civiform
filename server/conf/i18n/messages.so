@@ -1374,9 +1374,9 @@ adminQuestionForm.option.moveUp=kor u durji
 # Screen reader label of the button that deletes an answer option.
 adminQuestionForm.option.delete=tirtir
 # Screen reader label of the button that moves an answer option down in the list.
-adminQuestionForm.option.moveDown=move down
+adminQuestionForm.option.moveDown=hoos u durji
 # Button that adds an answer option to the question.
-adminQuestionForm.option.add=Add answer option
+adminQuestionForm.option.add=Ku dar ikhtiyaar jawaab
 # Question for the Yes/No setting that controls whether applicants can enter post office box addresses.
 adminQuestionForm.address.allowPoBox=Allow post office boxes?
 # Label of the field for the fewest options applicants must select.
