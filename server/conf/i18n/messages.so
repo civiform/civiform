@@ -1863,7 +1863,7 @@ adminProgramCard.publishedOn=La daabacay
 # Marks the unpublished version of a program.
 adminProgramCard.draft=Qabyo
 # Text preceding the date a draft program was last edited.
-adminProgramCard.editedOn=Edited on
+adminProgramCard.editedOn=Wax laga bedelay
 # Shown when a program has been translated into all supported languages.
 adminProgramCard.translationComplete=Translation complete
 # Shown when a program is missing translations.
