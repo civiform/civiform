@@ -1841,7 +1841,7 @@ adminProgramCard.preScreener=Tijaabada-kadib
 # Marks a program that is hosted on another website.
 adminProgramCard.externalProgram=Barnaamij dibada ah
 # Label preceding the note admins wrote about a program.
-adminProgramCard.adminNote=Admin note:
+adminProgramCard.adminNote=Qoraalka maamul:
 # Label preceding who can see a program.
 adminProgramCard.visibilityState=Xaalada muuqasho:
 # Label preceding the categories a program is tagged with.
@@ -1857,11 +1857,11 @@ adminProgramCard.question=su''aal,
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
 adminProgramCard.questions=su''aalo
 # Marks the published version of a program.
-adminProgramCard.active=Active
+adminProgramCard.active=Firfircoon
 # Text preceding the date a program was published.
 adminProgramCard.publishedOn=La daabacay
 # Marks the unpublished version of a program.
-adminProgramCard.draft=Draft
+adminProgramCard.draft=Qabyo
 # Text preceding the date a draft program was last edited.
 adminProgramCard.editedOn=Edited on
 # Shown when a program has been translated into all supported languages.
