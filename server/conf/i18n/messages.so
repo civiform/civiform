@@ -1199,9 +1199,9 @@ adminQuestionsList.heading=Dhammaan su'aalaha cusub
 # Button that opens a menu of question types to create.
 adminQuestionsList.createQuestion=Abuur su'aal cusub
 # Label and placeholder of the field that filters the list of questions.
-adminQuestionsList.search=Search questions
+adminQuestionsList.search=Raadi su'aalaha
 # Label of the selector that changes the order of the questions.
-adminQuestionsList.sortBy=Sort by
+adminQuestionsList.sortBy=Ku kala sooc
 # Button next to the field that filters the list of questions.
 adminQuestionsList.searchButton=Search
 # Heading above the universal questions, which are standardized questions recommended for all programs.
