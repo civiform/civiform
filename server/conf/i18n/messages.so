@@ -2142,7 +2142,7 @@ adminProgramForm.scoring.enable=Fur dhiceynta codsiga
 # Heading above the categories a program can be tagged with.
 adminProgramForm.categories.heading=Ku lifaaq barnaamijka 1 ama qeybo ka badan si loogu fududeeyo in la helo
 # Heading above the options for who can see the program.
-adminProgramForm.visibility.heading=Program visibility
+adminProgramForm.visibility.heading=u muuqashada Barnaamijka
 # Option that shows the program to everyone.
 adminProgramForm.visibility.public=Publicly visible
 # Option that leaves the program out of the list applicants see.
