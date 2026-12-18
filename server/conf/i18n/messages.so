@@ -2209,13 +2209,13 @@ adminProgramAdmins.heading=U maamul maamulada barnaamijka: {0}
 # Label of the field for the email address of an admin to add to the program.
 adminProgramAdmins.add.email=Cinwaanka iimeylka maamulaha (Ciwaanka iimeylka waa mid ku kala-duwanaan kara xarfaha-weynaantooda)
 # Button that adds an admin to the program.
-adminProgramAdmins.add.submit=Add
+adminProgramAdmins.add.submit=Ku dar
 # Heading above the list of admins of the program.
 adminProgramAdmins.existing.heading=Maamulada jira
 # Column header for the email address of an admin.
 adminProgramAdmins.existing.email=Iimeylka maamulka
 # Column header for the button that removes an admin.
-adminProgramAdmins.existing.actions=Actions
+adminProgramAdmins.existing.actions=Ficilo
 # Button that removes an admin from the program.
 adminProgramAdmins.existing.delete=Delete
 
