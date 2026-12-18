@@ -2301,7 +2301,7 @@ adminProgramImport.duplicates.all.overwrite=Ku dul qor dhammaan soo noqnoqshada 
 # Button that saves the imported program.
 adminProgramImport.preview.save=Save
 # Button that discards the preview and restarts importing a program.
-adminProgramImport.preview.startOver=Delete and start over
+adminProgramImport.preview.startOver=Tirtir oo dib u bilow
 # Marks a question that already exists in this environment.
 adminProgramImport.question.duplicate=Duplicate Question
 # Marks a question that does not exist in this environment yet.
