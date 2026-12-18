@@ -1158,9 +1158,9 @@ map.addTagSubtitle=Ku dar calaamad si loogu soo bandhigo goobo gaar ah halkaas o
 # Title for tag section
 map.addTagTitle=Calaamad
 # Screen reader label of the button that deletes a filter
-map.deleteFilterAriaLabel=Delete filter
+map.deleteFilterAriaLabel=Tirtir shaandheeyaha
 # Screen reader label of the button that deletes a tag
-map.deleteTagAriaLabel=Delete tag
+map.deleteTagAriaLabel=Tirtir calaamada
 # Label for display name field
 map.displayNameLabel=Muuji magaca
 # Label for key field
