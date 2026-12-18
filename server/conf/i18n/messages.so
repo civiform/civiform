@@ -1276,7 +1276,7 @@ adminQuestionForm.repeated.reference.beforeHelpText=iyo si ikhtiyaari ah
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the second field.
 adminQuestionForm.repeated.reference.helpText=qoraalka caawinta.
 # Text before the examples "$this.parent" and "$this.parent.parent".
-adminQuestionForm.repeated.parents.beforeExamples=Si loogu tixraaco hay''adaha celiska ah ee keydinaya midan, adeegso
+adminQuestionForm.repeated.parents.beforeExamples=Si loogu tixraaco hay'adaha celiska ah ee keydinaya midan, adeegso
 # Text after the examples "$this.parent" and "$this.parent.parent".
 adminQuestionForm.repeated.parents.afterExamples=, iwm.
 # Label of the field for the question applicants are asked.
