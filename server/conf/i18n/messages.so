@@ -2591,11 +2591,11 @@ adminSettings.saveError=Cusbooneysiistaas uma muuqan mid sax ah. Fadlan sax cill
 # Placeholder shown in a setting field that has no value.
 adminSettings.emptyPlaceholder=madhan
 # Option that turns a setting on.
-adminSettings.true=True
+adminSettings.true=Run
 # Option that turns a setting off.
-adminSettings.false=False
+adminSettings.false=Been
 # Note shown under a setting that cannot be edited.
-adminSettings.readOnly=Read-only
+adminSettings.readOnly=Akhris oo keliya
 
 #------------------------------------------------------------------------------#
 #  DEV TOOLS - text for the developer tools page                               #
