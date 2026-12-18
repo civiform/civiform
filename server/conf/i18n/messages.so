@@ -957,7 +957,7 @@ validation.invalidZipcode.listItem=Geli Zip koodh 5-god ah oo loogu talagalay {0
 # Error shown when the address is a PO Box, which is not accepted. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
 validation.noPoBox.listItem=Geli cinwaan sax ah oo loogu talagalay{0} #{1}. Ma aqbaleyno Sanduuqyada Boostada.
 # Error shown when no month is selected in a date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.monthRequired.listItem=Dooro bil loogu talagalay {0} #[1].
+validation.monthRequired.listItem=Dooro bil loogu talagalay {0} #{1}.
 # Error shown when the day of a date is left blank. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.dayRequired.listItem=Geli maalin loogu talagalay {0} #[1].
 # Error shown when the day of a date is not between 1 and 31. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
