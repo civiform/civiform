@@ -2164,7 +2164,7 @@ adminProgramForm.loginOnly.heading=Geli keliya codsiyada
 # Label of the checkbox that requires applicants to log in.
 adminProgramForm.loginOnly.require=Uga baaho codsadayaasha iney galaan si ay codsadaan barnaamijkan
 # Heading above the long description of the program.
-adminProgramForm.overview.heading=Barnaamijka guud
+adminProgramForm.overview.heading=Dulmarka barnaamijka
 # Label of the field for the long description of the program.
 adminProgramForm.overview.description=Long program description
 # Heading above the steps that tell applicants how to apply.
