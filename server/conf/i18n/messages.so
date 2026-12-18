@@ -2093,7 +2093,7 @@ adminProgramTranslations.screen.eligibilityMessage=Fariinta u-qalmitaanka shaash
 # Button that saves the translations. {0} is the name of a language.
 adminProgramTranslations.save=Keydi  {0} cusbooneysiis
 # Label above the original English text of a field being translated.
-adminProgramTranslations.englishText=English text:
+adminProgramTranslations.englishText=Qoraalka English:
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM FORM - text for creating and editing programs                 #
