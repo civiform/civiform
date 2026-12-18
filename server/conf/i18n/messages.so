@@ -2192,7 +2192,7 @@ adminProgramForm.preScreenerChange.beforeName=Tijibaabiyaha-kahor waxaa laga cus
 # Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
 adminProgramForm.preScreenerChange.afterName=barnaamijka hadda.
 # Question asked before changing which program is the pre-screener.
-adminProgramForm.preScreenerChange.question=Would you like to confirm the change?
+adminProgramForm.preScreenerChange.question=Ma jeclaan lahayd inaad xaqiijiso bedelka?
 # Button that confirms changing which program is the pre-screener.
 adminProgramForm.preScreenerChange.confirm=Confirm
 # Screen reader label of the button that closes a dialog.
