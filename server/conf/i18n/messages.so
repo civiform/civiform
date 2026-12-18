@@ -1406,9 +1406,9 @@ adminQuestionForm.fileUpload.maxFiles=Tirada ugu badan ee faylasha lasoo geliyo
 # Label of the field for the fewest characters an answer can have.
 adminQuestionForm.text.minLength=Dhererka ugu yar
 # Label of the field for the most characters an answer can have.
-adminQuestionForm.text.maxLength=Maximum length
+adminQuestionForm.text.maxLength=Dhererka ugu badan
 # Label of the field for the smallest number applicants can enter.
-adminQuestionForm.number.min=Minimum value
+adminQuestionForm.number.min=Qiimaha ugu yar
 # Label of the field for the largest number applicants can enter.
 adminQuestionForm.number.max=Maximum value
 # Explanation of which phone numbers a phone question accepts.
