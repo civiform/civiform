@@ -2275,7 +2275,7 @@ adminProgramImport.json.sizeNote=Ogow: Barnaamijyada ka ballaaran 256,000 oo xar
 # Screen reader label of the field for the program to import.
 adminProgramImport.json.label=Program JSON
 # Placeholder of the field for the program to import.
-adminProgramImport.json.placeholder=Paste the JSON file contents into this box.
+adminProgramImport.json.placeholder=Ku dheji nuxurada faylka JSON sanduuqan.
 # Button that shows a preview of the program to import.
 adminProgramImport.json.preview=Preview program
 # Button that restarts importing a program after an error.
