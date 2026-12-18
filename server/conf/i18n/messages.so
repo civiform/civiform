@@ -1328,7 +1328,7 @@ adminQuestionForm.demographic.heading=Habeynada xogta gaarka ah ee qaab-dhismeed
 # Explanation of the demographic export settings.
 adminQuestionForm.demographic.description=Habeynada hoose keliya waxey xakameeyaan waxa lasoo geliyo ee ah qaab-dhismeedka aadanaha. Jawaaabaha waxaa marwalba laga soo geliyaa API.
 # Option that leaves answers out of the demographic export.
-adminQuestionForm.demographic.exclude=Don''t include in demographic export
+adminQuestionForm.demographic.exclude=Haku darin soo-gelinta qaab-dhismeed bulshe
 # Option that includes answers in the demographic export.
 adminQuestionForm.demographic.include=Include in demographic export
 # Option that includes answers in the demographic export in a form that hides their original value.
