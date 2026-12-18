@@ -2327,9 +2327,9 @@ adminProgramImport.duplicates.one.linkText=existing question
 # Heading shown after a program is imported.
 adminProgramImport.saved.heading=Barnaamijkan si guul leh ayaa loo soo geliyey
 # Message shown after a program is imported. {0} is the name of the program.
-adminProgramImport.saved.description={0} and its questions have been imported to your program dashboard. To view it, visit the program dashboard.
+adminProgramImport.saved.description= {0} iyo su''aalaheeda waxaa lasoo geliyey daashboorka barnaamijkaaga. Si aad u aragto, booqo daashboorka barnaamijka.
 # Button that opens the imported program.
-adminProgramImport.saved.viewProgram=View program
+adminProgramImport.saved.viewProgram=Eeg barnaamijka
 # Button that restarts the import page for another program.
 adminProgramImport.saved.importAnother=Import another program
 
