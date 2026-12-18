@@ -2104,7 +2104,7 @@ adminProgramForm.requiredFieldsNote=Ogow: Godadka lagu calaamadeeyey {0} waa loo
 # Heading above the main settings of the program.
 adminProgramForm.setup.heading=Dejinta barnaamijka
 # Label of the field for the name of the program.
-adminProgramForm.name=Program name
+adminProgramForm.name=Magaca barnaamijka
 # Label of the field for the short description of the program.
 adminProgramForm.shortDescription=Qeexis gaaban ee barnaamijkan ee bulshada. Ugu badnaan 100 xarfood.
 # Label of the field for the unique identifier of a new program.
@@ -2122,7 +2122,7 @@ adminProgramForm.type.default=barnaamijka CiviForm
 # Explanation of the CiviForm program option.
 adminProgramForm.type.default.description=Kaarka Macluumaadka ee barnaamijkan wuxuu furi doonaa faahfaahinada barnaamijka ku qoran mareegta CiviForm.
 # Option for a program that is hosted on another website.
-adminProgramForm.type.external=External program
+adminProgramForm.type.external=Barnaamijka dibada ah
 # Explanation of the external program option.
 adminProgramForm.type.external.description=Kaarka macluumaadka barnaamijkan wuxuu ku furmi doonaa faahfaahinada barnaamij ee ku jira mareeg dibada ah.
 # Option for the program that helps applicants find other programs.
