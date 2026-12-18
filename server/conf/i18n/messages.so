@@ -1330,7 +1330,7 @@ adminQuestionForm.demographic.description=Habeynada hoose keliya waxey xakameeya
 # Option that leaves answers out of the demographic export.
 adminQuestionForm.demographic.exclude=Haku darin soo-gelinta qaab-dhismeed bulshe
 # Option that includes answers in the demographic export.
-adminQuestionForm.demographic.include=Include in demographic export
+adminQuestionForm.demographic.include=Ku dar soo-gelinta qaab-dhismeed bulshe
 # Option that includes answers in the demographic export in a form that hides their original value.
 adminQuestionForm.demographic.obfuscate=Obfuscate and include in demographic export
 # Text before the documentation link below the demographic export settings.
