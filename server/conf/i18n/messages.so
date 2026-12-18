@@ -2102,7 +2102,7 @@ adminProgramTranslations.englishText=English text:
 # Note at the top of the program form. {0} is a red asterisk.
 adminProgramForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
 # Heading above the main settings of the program.
-adminProgramForm.setup.heading=Program setup
+adminProgramForm.setup.heading=Dejinta barnaamijka
 # Label of the field for the name of the program.
 adminProgramForm.name=Program name
 # Label of the field for the short description of the program.
