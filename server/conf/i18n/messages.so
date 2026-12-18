@@ -2554,7 +2554,7 @@ adminApiKeys.new.programs.heading=Barnaamijyada la oggolyahay
 # Description of the allowed programs section of the new API key form.
 adminApiKeys.new.programs.description=Dooro barnaamijyada furahan aqbali karo akhrinta.
 # Error shown when the new API key form is submitted with no programs selected.
-adminApiKeys.new.programs.error=Error: You must select at least one program.
+adminApiKeys.new.programs.error=Cillad: Waa inaad doorataa ugu yaraan hal barnaamij.
 # Button that submits the new API key form.
 adminApiKeys.new.save=Save
 # Cancel button on the new API key form, returns to the API keys list.
