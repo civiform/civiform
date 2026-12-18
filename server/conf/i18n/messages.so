@@ -2203,7 +2203,7 @@ adminProgramForm.close=Xidh
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramAdmins.back=Back
+adminProgramAdmins.back=Noqo
 # Heading of the page for managing who administers a program. {0} is the name of the program.
 adminProgramAdmins.heading=U maamul maamulada barnaamijka: {0}
 # Label of the field for the email address of an admin to add to the program.
