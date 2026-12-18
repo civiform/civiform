@@ -2595,7 +2595,7 @@ adminSettings.true=እውነት
 # Option that turns a setting off.
 adminSettings.false=ሐሰት
 # Note shown under a setting that cannot be edited.
-adminSettings.readOnly=Read-only
+adminSettings.readOnly=ንባብ ብቻ
 
 #------------------------------------------------------------------------------#
 #  DEV TOOLS - text for the developer tools page                               #
