@@ -2710,9 +2710,9 @@ devtools.addressChecker.latitude=Lool/Y
 # Label for the longitude of a location.
 devtools.addressChecker.longitude=Dhigaha/X
 # Label for the field for the well-known ID, a number identifying the coordinate system of a location.
-devtools.addressChecker.wellKnownId=Well Known ID
+devtools.addressChecker.wellKnownId=Aqoonsiga sida Fiican loo Yaqaano
 # Label for the selector of the service area to check.
-devtools.addressChecker.validation=Validation
+devtools.addressChecker.validation=Aqoonsi
 # Hint explaining how the options in the service area selector are written.
 devtools.addressChecker.validation.hint=Format: label (attribute=id)
 # Screen reader label for the address correction form.
