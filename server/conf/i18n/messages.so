@@ -1932,7 +1932,7 @@ adminApplicationsList.table.eligible=Meets eligibility
 # Shown when the applicant does not meet the eligibility requirements.
 adminApplicationsList.table.notEligible=Doesn''t meet eligibility
 # Heading of the dialog for downloading applications.
-adminApplicationsList.download.heading=Download application data
+adminApplicationsList.download.heading=Dooro xog codsi
 # Screen reader heading above the options for which applications to download.
 adminApplicationsList.download.choose=Applications to download
 # Option that downloads only the applications that match the filters.
