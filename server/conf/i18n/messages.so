@@ -1352,7 +1352,7 @@ adminQuestionForm.cancel=Baaji
 # Button that creates the question.
 adminQuestionForm.create=Abuur
 # Button that saves changes to the question.
-adminQuestionForm.update=Update
+adminQuestionForm.update=Cusbooneysii
 # Question asked before a question stops being a universal question.
 adminQuestionForm.removeUniversal.heading=Are you sure you want to remove this question from the universal questions set?
 # Explains what happens when a question stops being a universal question. {0} is the type of question, such as "Text".
