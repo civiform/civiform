@@ -2091,7 +2091,7 @@ adminProgramTranslations.screen.description=Qeexista shaashada
 # Label of the field for the translated message shown to applicants who are not eligible because of their answers on a screen.
 adminProgramTranslations.screen.eligibilityMessage=Fariinta u-qalmitaanka shaashada
 # Button that saves the translations. {0} is the name of a language.
-adminProgramTranslations.save=Save {0} updates
+adminProgramTranslations.save=Keydi  {0} cusbooneysiis
 # Label above the original English text of a field being translated.
 adminProgramTranslations.englishText=English text:
 
