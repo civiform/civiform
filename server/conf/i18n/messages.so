@@ -2281,7 +2281,7 @@ adminProgramImport.json.preview=Horey u  eeg barnaamijka
 # Button that restarts importing a program after an error.
 adminProgramImport.tryAgain=Iskuday markale
 # Heading above the preview of the program to import.
-adminProgramImport.preview.heading=Program preview
+adminProgramImport.preview.heading=Hordhaca barnaamijka
 # Instructions above the preview of the program to import.
 adminProgramImport.preview.review=Please review the program name and details before saving.
 # Unique name of the program to import. {0} is the name.
