@@ -1969,13 +1969,13 @@ adminApplication.noSubmitTime=Codsi la gudbiyey iyadoo wakhtiga gudbinta la cala
 # Heading of the dialog that confirms a status change.
 adminApplication.statusChange.heading=Bedel xaalada codsigan?
 # When the applicant answered a question. {0} is a date.
-adminApplication.answeredOn=Answered on {0}
+adminApplication.answeredOn=Laga jawaabay {0}
 # Shown when an answer meets the eligibility requirements.
 adminApplication.eligible=Meets eligibility
 # Shown when an answer does not meet the eligibility requirements.
 adminApplication.notEligible=Doesn''t meet eligibility
 # Screen reader label of the field for the note about the application.
-adminApplication.note.label=Note
+adminApplication.note.label=Qoraal
 # Button that closes a dialog without saving.
 adminApplication.cancel=Cancel
 # Button that saves the note about the application.
