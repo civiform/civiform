@@ -1890,7 +1890,7 @@ adminApplicationsList.filter.until=Ilaa
 # Label of the search field that filters the list of applications.
 adminApplicationsList.filter.search=Ku raadi magaca, iimeyl, taleefon lambar, ama aqoonsiga codsiga
 # Label of the selector that filters applications by status.
-adminApplicationsList.filter.status=Application status
+adminApplicationsList.filter.status=Xaalada codsiga
 # Heading above the options that are not a specific status.
 adminApplicationsList.filter.status.general=General
 # Option that shows applications with any status.
