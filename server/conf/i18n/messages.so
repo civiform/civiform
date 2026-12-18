@@ -1814,7 +1814,7 @@ adminProgramsList.demographics.from=Start date
 # Label of the field for the end of the date range.
 adminProgramsList.demographics.until=End date
 # Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
-adminProgramsList.publish.missingUniversalQuestions=Warning: This program does not use all recommended universal questions.
+adminProgramsList.publish.missingUniversalQuestions=Digniin: Barnaamijkan ma adeegsado dhammaan su''aalaha guud ee lagu taliyey.
 # Advice shown below the warning about universal questions.
 adminProgramsList.publish.universalQuestionsAdvice=We recommend using all universal questions when possible to create consistent reuse of data and question formatting.
 # Button that publishes one program.
