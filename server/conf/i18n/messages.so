@@ -2174,7 +2174,7 @@ adminProgramForm.steps.title=Cinwaanka tallaabada {0}
 # Label of the field for the description of a step. {0} is the number of the step.
 adminProgramForm.steps.description=Qeexitaanka tallaabada {0}
 # Heading above the message shown after an application is submitted.
-adminProgramForm.confirmation.heading=Confirmation message
+adminProgramForm.confirmation.heading=Farinta xaqiijinta
 # Heading above a preview of the confirmation message.
 adminProgramForm.confirmation.preview=Current confirmation message preview:
 # Label of the field for the confirmation message.
