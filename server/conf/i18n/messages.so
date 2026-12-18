@@ -2566,7 +2566,7 @@ adminApiKeys.credentials.copyWarning=Fadlan nuqul ka samee xogta aqoonsiga API-g
 # Explanation of the credential formats as text before the API documentation link.
 adminApiKeys.credentials.usage.beforeLink=Xogta aqoonsiga API-ga waxaa lagu heli karaa laba qaab: hal furaha sirta ah (API Secret Token) ama isku-dar magac isticmaale iyo eray sir ah, iyadoo ku xiran baahida barnaamijka macmiilka API-ga. Eeg
 # Visible text of the API documentation link on the credentials page.
-adminApiKeys.credentials.usage.linkText=API documentation
+adminApiKeys.credentials.usage.linkText=Dukumintiga API
 # Explanation of the credential formats as text after the API documentation link.
 adminApiKeys.credentials.usage.afterLink=wixii faahfaahin ah
 # Label preceding the secret token of a newly created API key.
@@ -2581,7 +2581,7 @@ adminApiKeys.credentials.password=Fure-sireedka API:
 #------------------------------------------------------------------------------#
 
 # Heading of the admin settings page.
-adminSettings.heading=Settings
+adminSettings.heading=Habeynada
 # Screen reader label for the side navigation that links to each section of the admin settings page.
 adminSettings.sectionsNav.ariaLabel=Qeybaha habeynada
 # Button that saves the admin settings form.
