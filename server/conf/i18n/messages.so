@@ -1912,9 +1912,9 @@ adminApplicationsList.bulkStatus.sendNotification=Dir ogeysiis
 # Button that changes the status of the selected applications.
 adminApplicationsList.bulkStatus.submit=Bedel xaalad
 # Heading of the message shown after changing the status of the selected applications.
-adminApplicationsList.bulkStatus.result=Status Update
+adminApplicationsList.bulkStatus.result=Cusbooneysii xaalad
 # Screen reader label of the checkbox that selects every application.
-adminApplicationsList.table.selectAll=Select all applications
+adminApplicationsList.table.selectAll=Dooro dhammaan codsiyada
 # Column header for the name of the applicant.
 adminApplicationsList.table.name=Name
 # Column header for whether the applicant is eligible.
