@@ -1280,7 +1280,7 @@ adminQuestionForm.repeated.parents.beforeExamples=Si loogu tixraaco hay'adaha ce
 # Text after the examples "$this.parent" and "$this.parent.parent".
 adminQuestionForm.repeated.parents.afterExamples=, iwm.
 # Label of the field for the question applicants are asked.
-adminQuestionForm.questionText=Qoraalka su'aasha loo muujiyey codsadaha
+adminQuestionForm.questionText=Qoraalka su''aasha loo muujiyey codsadaha
 # Label of the field for text that helps applicants answer the question.
 adminQuestionForm.helpText=Qoraalka caawinta su''aasha loo muujiyey codsadaha
 # Label of the field for uploading an image shown with the question.
