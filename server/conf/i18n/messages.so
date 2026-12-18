@@ -1264,7 +1264,7 @@ adminQuestionForm.requiredFieldsNote=Ogow: Godadka lagu calaamadeeyey [0] ayaa l
 # Heading above the fields applicants can see.
 adminQuestionForm.applicantSection.heading=U muuqda codsadayaasha
 # Explanation shown when a question belongs to an enumerator, a question that asks applicants to list entities such as household members.
-adminQuestionForm.repeated.description=By selecting an enumerator, you are creating a repeated question - a question that is asked for each repeated entity enumerated by the applicant.
+adminQuestionForm.repeated.description=Adigoo dooranaya kor-jire, waxaad abuureysaa su'aal celis ah - su'aal loo weydiiyey hay''ad kasta oo celis ah ee uu kor-geeyey codsadaha.
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part before "$this".
 adminQuestionForm.repeated.reference.beforeThis=Please reference the applicant-defined repeated entity name to give the applicant context on which repeated entity they are answering the question for by using
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "$this" and "question's text".
