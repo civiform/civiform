@@ -949,7 +949,7 @@ validation.lastNameRequired.listItem=Geli magaca ugu dambeeya ee loogu talagalay
 # Error shown when the street address is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
 validation.streetRequired.listItem=Geli magaca wadada iyo lambarka loogu talagalay {0) #[1].
 # Error shown when the city is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.cityRequired.listItem=Enter the city for {0} #{1}.
+validation.cityRequired.listItem=Geli magaalada loogu talagalay {0} #[1].
 # Error shown when the state is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
 validation.stateRequired.listItem=Enter the state for {0} #{1}.
 # Error shown when the ZIP code is not a valid 5-digit ZIP code. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
