@@ -2234,7 +2234,7 @@ adminProgramExport.json.heading=Dhoofinta JSON ee loogu talagalay {0}
 # Button that copies the exported program.
 adminProgramExport.json.copy=Koobiyey JSON
 # Button that downloads the exported program.
-adminProgramExport.json.download=Download JSON
+adminProgramExport.json.download=Lasoo dag JSON
 # Screen reader label of the field that contains the exported program.
 adminProgramExport.json.label=Program JSON
 
