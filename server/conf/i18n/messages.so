@@ -1245,7 +1245,7 @@ adminQuestionsList.card.translationIncomplete=Turjumaada waa la dhammeystiray
 # Button that opens the form for editing a question.
 adminQuestionsList.card.edit=Wax ka bedel
 # Screen reader label of the button that opens a menu of actions for a question.
-adminQuestionsList.card.moreActions=More actions
+adminQuestionsList.card.moreActions=Ficilo dheeri ah
 # Menu item that opens the translations of a question.
 adminQuestionsList.card.manageTranslations=Manage translations
 # Menu item that discards the draft of a question.
