@@ -2114,9 +2114,9 @@ adminProgramForm.slug.external=Aqoonsiga barnaamijkan. Aqoonsigan lama bedeli ka
 # Label of the URL of the program.
 adminProgramForm.slug.url=URL-ka barnaamijkan. URL-kan lama bedeli karo
 # Label of the field for a note about the program that only admins see.
-adminProgramForm.adminNote=Program note for administrative use only
+adminProgramForm.adminNote=Qoraalka barnaamijka loogu talagalay adeegsiga maamule oo keliya
 # Heading above the types a program can have.
-adminProgramForm.type.heading=Program type
+adminProgramForm.type.heading=Nooca barnaamijka
 # Option for a program applicants apply to in CiviForm.
 adminProgramForm.type.default=CiviForm program
 # Explanation of the CiviForm program option.
