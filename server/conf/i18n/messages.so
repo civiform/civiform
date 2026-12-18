@@ -2112,7 +2112,7 @@ adminProgramForm.slug.new=Abuur dixir barnaamijka ah. Dixirkan wuxuu keydin kara
 # Label of the unique identifier of a program hosted on another website.
 adminProgramForm.slug.external=Aqoonsiga barnaamijkan. Aqoonsigan lama bedeli karo.
 # Label of the URL of the program.
-adminProgramForm.slug.url=The URL for this program. This URL can''t be changed
+adminProgramForm.slug.url=URL-ka barnaamijkan. URL-kan lama bedeli karo
 # Label of the field for a note about the program that only admins see.
 adminProgramForm.adminNote=Program note for administrative use only
 # Heading above the types a program can have.
