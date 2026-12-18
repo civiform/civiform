@@ -1412,7 +1412,7 @@ adminQuestionForm.number.min=Qiimaha ugu yar
 # Label of the field for the largest number applicants can enter.
 adminQuestionForm.number.max=Qiimaha ugu badan
 # Explanation of which phone numbers a phone question accepts.
-adminQuestionForm.phone.description=This supports only US and CA phone numbers. If you need other international numbers, please use a Text question.
+adminQuestionForm.phone.description=Waxey tani taageertaa keliya lambarada taleefonka ee US iyo CA. Haddii aad u baahantahay lambaro kale ee caalami ah, fadlan isticmaal su''aal qoraal ah.
 # Label above the answer options a yes/no question can show.
 adminQuestionForm.yesNo.selectOptions=Select answer options
 # Label preceding the unique name of an answer option.
