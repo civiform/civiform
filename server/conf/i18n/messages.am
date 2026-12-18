@@ -2564,9 +2564,9 @@ adminApiKeys.credentials.heading=ምስክርነቶች
 # Warning that the credentials of a newly created API key are only shown once.
 adminApiKeys.credentials.copyWarning=እባክዎ የእርስዎን API ምስክርነቶች ይቅዱ እና በተጠበቀ ቦታ ያከማቿቸው። ይህ ከCiviForm የሚያገኙትን ሚስጥር የሚቀዱበት ብቸኛው እድል ነው፣ ገጹን ካደሱት ወይም ወደሌላ ከሄዱ፣ የሚስጥር እሴቱን መመለስ አይችሉም እና በዚህ ፈንታ አዲስ ቁልፍ መፍጠር ያስፈልግዎታል።
 # Explanation of the credential formats as text before the API documentation link.
-adminApiKeys.credentials.usage.beforeLink=The API credentials are available as both a single token (the "API Secret Token") or a username/password combination, depending on the needs of your API client. See the
+adminApiKeys.credentials.usage.beforeLink=የAPI ምስክርነቶች እንደ ነጠላ ቶከን ("የAPI  የሚስጥር ቶከን") ወይም የተጠቃሚ ስም/የይለፍ ቃል ጥምረት ሆነው ይገኛሉ፣ ይህም በእርስዎ የAPI ደንበኛ ፍላጎቶች ላይ ይመሰረታል። የ
 # Visible text of the API documentation link on the credentials page.
-adminApiKeys.credentials.usage.linkText=API documentation
+adminApiKeys.credentials.usage.linkText=API ሰነድን
 # Explanation of the credential formats as text after the API documentation link.
 adminApiKeys.credentials.usage.afterLink=for details.
 # Label preceding the secret token of a newly created API key.
