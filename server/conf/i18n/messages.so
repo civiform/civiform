@@ -2669,7 +2669,7 @@ devtools.debug.title=Agabyada Cillad-bixinta
 # Description for the debug tools section of the dev tools page.
 devtools.debug.description=Gargaarada cillad-bixinta
 # Button text to log blank lines to the server console.
-devtools.debug.logBlankLines=Log blank lines to console
+devtools.debug.logBlankLines=Leeman dhaadheer oo madhan aytahay in la xaliyo
 
 #------------------------------------------------------------------------------#
 #  DEV ADDRESS CHECKER - text for the developer address tools page             #
