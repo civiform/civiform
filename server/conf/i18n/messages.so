@@ -2387,7 +2387,7 @@ adminReporting.column.p75=75-aad boqolkiiba
 # Reporting table column header for the 99th percentile time to complete an application.
 adminReporting.column.p99=99-aad boqolkiiba
 # Screen reader label for the link from a reporting note back to its column header. {0} is the note number.
-adminReporting.noteBackLink.ariaLabel=Back to reference {0}
+adminReporting.noteBackLink.ariaLabel=Ku noqon tixraaca {0}
 
 #------------------------------------------------------------------------------#
 #  ADMIN REPORTING PROGRAM                                                     #
