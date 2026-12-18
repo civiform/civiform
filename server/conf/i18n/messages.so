@@ -2178,7 +2178,7 @@ adminProgramForm.confirmation.heading=Farinta xaqiijinta
 # Heading above a preview of the confirmation message.
 adminProgramForm.confirmation.preview=Dulmarka fariinta xaqiijinta ee hadda:
 # Label of the field for the confirmation message.
-adminProgramForm.confirmation.message=A custom message that will be shown on the confirmation page after an application has been submitted. You can use this message to explain next steps of the application process and/or highlight other programs to apply for.
+adminProgramForm.confirmation.message=Fariin gaar ah oo lagu muujin doono bogga xaqiijinta kadib codsi ayaa la gudbiyey. Waxaad isticmaali kartaa fariintan si aad u sharaxdo tallaabooyinka xiga ee nidaamka codsiga iyo/ama bidhaamisid barnaamijyada kale si aad u codsato.
 # Button that saves a new program and goes to the next step of creating it.
 adminProgramForm.saveAndContinue=Save and continue to next step
 # Button that saves changes to the program.
