@@ -394,7 +394,7 @@ adminTiGroups.list.clients=Macaamiisha: (0)
 # Placeholder of the selector that changes the order of the trusted intermediary groups.
 adminTiGroups.list.selectSort=--Dooro nooc--
 # Button that applies the selected order.
-adminTiGroups.list.sort=Sort
+adminTiGroups.list.sort=Nooc
 
 #------------------------------------------------------------------------------#
 #  ADMIN TRUSTED INTERMEDIARY GROUP MEMBERS                                    #
