@@ -2190,7 +2190,7 @@ adminProgramForm.preScreenerChange.heading=Xaqiiji beddelka tijaabada-kahor?
 # Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
 adminProgramForm.preScreenerChange.beforeName=Tijibaabiyaha-kahor waxaa laga cusbooneysiin doonaa
 # Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
-adminProgramForm.preScreenerChange.afterName=to the current program.
+adminProgramForm.preScreenerChange.afterName=barnaamijka hadda.
 # Question asked before changing which program is the pre-screener.
 adminProgramForm.preScreenerChange.question=Would you like to confirm the change?
 # Button that confirms changing which program is the pre-screener.
