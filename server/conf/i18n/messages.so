@@ -2714,7 +2714,7 @@ devtools.addressChecker.wellKnownId=Aqoonsiga sida Fiican loo Yaqaano
 # Label for the selector of the service area to check.
 devtools.addressChecker.validation=Aqoonsi
 # Hint explaining how the options in the service area selector are written.
-devtools.addressChecker.validation.hint=Format: label (attribute=id)
+devtools.addressChecker.validation.hint=Qaabta: calaamad (attribute=id)
 # Screen reader label for the address correction form.
 devtools.addressChecker.correction.form.ariaLabel=Find Correction Results
 # Label for the first address line.
