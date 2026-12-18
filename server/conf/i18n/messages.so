@@ -1418,7 +1418,7 @@ adminQuestionForm.yesNo.selectOptions=Dooro ikhtiyaaro jawaab ah
 # Label preceding the unique name of an answer option.
 adminQuestionForm.yesNo.adminId=Admin ID:
 # Label preceding the text of an answer option.
-adminQuestionForm.yesNo.optionText=Option text:
+adminQuestionForm.yesNo.optionText=Ikhtaarka qoraalka
 
 #------------------------------------------------------------------------------#
 #  ADMIN QUESTION TRANSLATIONS                                                 #
