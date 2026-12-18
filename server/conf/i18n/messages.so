@@ -2069,7 +2069,7 @@ adminProgramTranslations.details.confirmationMessage=Fariin shaashada ee xaqiiji
 # Label of the field for the translated description of the program image.
 adminProgramTranslations.details.imageDescription=Qeexista sawirka barnaamijka
 # Label of the field for the translated short description of the program.
-adminProgramTranslations.details.shortDescription=Short program description
+adminProgramTranslations.details.shortDescription=Qeexitaan barnaamij gaaban
 # Heading above one step of how to apply. {0} is the number of the step.
 adminProgramTranslations.step.heading=Application step {0}
 # Label of the field for the translated title of a step.
