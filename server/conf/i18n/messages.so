@@ -1985,9 +1985,9 @@ adminApplication.close=Close
 # Label preceding the old and new status of the application.
 adminApplication.statusChange.label=Bedel Xaalad:
 # Follows the new status of the application.
-adminApplication.statusChange.visible=(visible to applicant)
+adminApplication.statusChange.visible=(u muuqda codsadaha)
 # Label preceding the name of the applicant.
-adminApplication.statusChange.applicant=Applicant:
+adminApplication.statusChange.applicant=Codsade:
 # Label preceding the name of the program.
 adminApplication.statusChange.program=Program:
 # Follows the name of the applicant.
