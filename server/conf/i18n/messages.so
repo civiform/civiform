@@ -386,9 +386,9 @@ adminTiGroups.list.editMembers=Wax ka beddel xubnaha
 # Button that deletes a trusted intermediary group.
 adminTiGroups.list.delete=Tirtir
 # Label of the selector that changes the order of the trusted intermediary groups.
-adminTiGroups.list.sortBy=Sort by:
+adminTiGroups.list.sortBy=Ku kala sooc:
 # Number of members in a trusted intermediary group. {0} is a number.
-adminTiGroups.list.members=Members: {0}
+adminTiGroups.list.members=Xubnaha: (0)
 # Number of clients a trusted intermediary group has. {0} is a number.
 adminTiGroups.list.clients=Clients: {0}
 # Placeholder of the selector that changes the order of the trusted intermediary groups.
