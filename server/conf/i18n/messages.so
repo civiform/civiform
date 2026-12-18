@@ -1918,11 +1918,11 @@ adminApplicationsList.table.selectAll=Dooro dhammaan codsiyada
 # Column header for the name of the applicant.
 adminApplicationsList.table.name=Name
 # Column header for whether the applicant is eligible.
-adminApplicationsList.table.eligibility=Eligibility
+adminApplicationsList.table.eligibility=U-qalmitaa
 # Column header for the status of the application.
 adminApplicationsList.table.status=Status
 # Column header for the date the application was submitted.
-adminApplicationsList.table.submissionDate=Submission date
+adminApplicationsList.table.submissionDate=Taariikhda gudbinta
 # Column header for the email address of whoever submitted the application.
 adminApplicationsList.table.submittedBy=Submitted by
 # Screen reader label of the checkbox that selects one application. {0} is the name of the applicant and the application ID.
