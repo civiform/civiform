@@ -2046,24 +2046,24 @@ adminProgramStatuses.delete.warning=Digniin: Waxey tani sidookale saari doonntaa
 # Label of the field for the name of a status.
 adminProgramStatuses.name=Status name
 # Label of the field for the email applicants get when they are given a status.
-adminProgramStatuses.emailBody=Email the applicant about the status change
+adminProgramStatuses.emailBody=Iimeyl ugu dir codsadaha si ku saabsan bedelka xaalada
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM TRANSLATIONS                                                  #
 #------------------------------------------------------------------------------#
 
 # Instructions at the top of the program translations page.
-adminProgramTranslations.instructions=Enter text in the language(s) you want to translate to
+adminProgramTranslations.instructions=Geli qoraal luuqada(daha) aad rabto inaad u fasirto
 # Screen reader label of the links that switch which language is being translated.
 adminProgramTranslations.languageNav.ariaLabel=Translation language
 # Heading above the program text that can be translated.
-adminProgramTranslations.details.heading=Applicant-visible program details
+adminProgramTranslations.details.heading=Faahfaahinada barnaamijka codsadaha-u-muuqda
 # Link to edit the original English text.
 adminProgramTranslations.editDefault=(edit default)
 # Label of the field for the translated name of the program.
 adminProgramTranslations.details.name=Program name
 # Label of the field for the translated description of the program.
-adminProgramTranslations.details.description=Program description
+adminProgramTranslations.details.description=Qeexitaanka barnaamijka
 # Label of the field for the translated message shown after applying to the program.
 adminProgramTranslations.details.confirmationMessage=Custom confirmation screen message
 # Label of the field for the translated description of the program image.
