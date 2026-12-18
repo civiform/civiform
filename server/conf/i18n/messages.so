@@ -2138,7 +2138,7 @@ adminProgramForm.eligibility.notGating=U oggolow dadka degan iney gudbiyaan cods
 # Heading above the setting that scores applications based on their answers.
 adminProgramForm.scoring.heading=Dhibceynta codsiga - dabaq ikhtiyaarka jawaabta natiijooyinnka ee codsiyada la gudbiyey
 # Label of the checkbox that scores applications based on their answers.
-adminProgramForm.scoring.enable=Enable application scoring
+adminProgramForm.scoring.enable=Fur dhiceynta codsiga
 # Heading above the categories a program can be tagged with.
 adminProgramForm.categories.heading=Tag this program with 1 or more categories to make it easier to find
 # Heading above the options for who can see the program.
