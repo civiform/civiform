@@ -2504,7 +2504,7 @@ adminApiKeys.index.noKeysFound=Wax fure {0} API ah lama helin.
 # Label shown before the ID of an API key.
 adminApiKeys.card.id=AQOONSI:
 # Label shown before the IP subnets allowed to use an API key.
-adminApiKeys.card.allowedSubnets=Allowed subnets:
+adminApiKeys.card.allowedSubnets=Kuwa hoose ee la oggolyahay:
 # Label shown before the date an API key expires.
 adminApiKeys.card.expiresOn=Expires on:
 # When an API key was created. {0} is a date.
