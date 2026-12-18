@@ -1918,7 +1918,7 @@ adminApplicationsList.table.selectAll=Dooro dhammaan codsiyada
 # Column header for the name of the applicant.
 adminApplicationsList.table.name=Magaca
 # Column header for whether the applicant is eligible.
-adminApplicationsList.table.eligibility=U-qalmitaa
+adminApplicationsList.table.eligibility=U-qalmitaanka
 # Column header for the status of the application.
 adminApplicationsList.table.status=Xaalada
 # Column header for the date the application was submitted.
