@@ -2325,7 +2325,7 @@ adminProgramImport.duplicates.one.overwrite.beforeLink=Ku dul qor dhammaan meela
 # Visible text of the link to a question that already exists.
 adminProgramImport.duplicates.one.linkText=existing question
 # Heading shown after a program is imported.
-adminProgramImport.saved.heading=Your program has been successfully imported
+adminProgramImport.saved.heading=Barnaamijkan si guul leh ayaa loo soo geliyey
 # Message shown after a program is imported. {0} is the name of the program.
 adminProgramImport.saved.description={0} and its questions have been imported to your program dashboard. To view it, visit the program dashboard.
 # Button that opens the imported program.
