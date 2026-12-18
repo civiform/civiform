@@ -1944,7 +1944,7 @@ adminApplicationsList.download.csv=Lasoo dag CSV
 # Button that downloads applications as a JSON file.
 adminApplicationsList.download.json=Lasoo dag JSON
 # Screen reader label of the button that closes a dialog.
-adminApplicationsList.close=Close
+adminApplicationsList.close=Xidh
 
 #------------------------------------------------------------------------------#
 #  ADMIN APPLICATION - text for viewing one submitted application              #
