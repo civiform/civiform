@@ -2676,15 +2676,15 @@ devtools.debug.logBlankLines=Leeman dhaadheer oo madhan aytahay in la xaliyo
 #------------------------------------------------------------------------------#
 
 # Link from the address tools page back to the dev tools page.
-devtools.addressChecker.back=Back to dev tools
+devtools.addressChecker.back=Ku noqo agabyada hormariyaha
 # Heading for the summary of the current address settings.
-devtools.addressChecker.settings.heading=Current Address Settings
+devtools.addressChecker.settings.heading=Habeynada Hadda ee Cinwaanka
 # Label preceding whether address correction is enabled.
-devtools.addressChecker.settings.correction=Address Correction:
+devtools.addressChecker.settings.correction=Sixitaanka Cinwaanka:
 # Label preceding whether address validation is enabled.
-devtools.addressChecker.settings.validation=Address Validation:
+devtools.addressChecker.settings.validation=Ansixinta Cinwaanka:
 # Shown when an address setting is turned on.
-devtools.addressChecker.settings.enabled=Enabled
+devtools.addressChecker.settings.enabled=La furey
 # Shown when an address setting is turned off.
 devtools.addressChecker.settings.disabled=Disabled
 # Heading for the list of URLs used to look up address candidates.
