@@ -2130,7 +2130,7 @@ adminProgramForm.type.preScreener=Tijaabo-kahor
 # Explanation of the pre-screener option.
 adminProgramForm.type.preScreener.description=Kaarka macluumaadka barnaamijkan wuxuu had iyo jeer kasoo muuuqan doonaa qeybta sare ee bogga Barnaamijyada iyo Adeegyada. Keliya hal barnaamij ayaa noqon kara tijaabo.
 # Heading above the options for whether applicants who are not eligible can apply.
-adminProgramForm.eligibility.heading=Program eligibility gating
+adminProgramForm.eligibility.heading=Albaabeynta u-qalmitaanka barnaamijka
 # Option that stops applicants who are not eligible from applying.
 adminProgramForm.eligibility.gating=Only allow residents to submit applications if they meet all eligibility requirements
 # Option that lets applicants who are not eligible apply.
