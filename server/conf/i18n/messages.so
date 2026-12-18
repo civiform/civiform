@@ -965,9 +965,9 @@ validation.dayInvalid.listItem=Geli maalin sax ah laga bilaabo 1 ilaa 31 loogu t
 # Error shown when the year of a date does not have 4 digits. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.yearMustBeFourDigits.listItem=Geli sannad 4-xaraf ah loogu talagalay {0} #[1], tusaale 1996
 # Error shown when a date is not in a valid format. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.invalidDateFormat.listItem=Enter a date in the correct format for {0} #{1}.
+validation.invalidDateFormat.listItem=Geli taariikhda qaabka saxda ah ee loogu talagalay {0} #[1].
 # Error shown when the date must be today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.currentDateRequired.listItem=Enter today''s date for {0} #{1}.
+validation.currentDateRequired.listItem=Geli taariikhda maanta 
 # Error shown when the date is too far in the past. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
 validation.dateBeyondAllowablePast.listItem=Enter a date in the last {2} years for {0} #{1}.
 # Error shown when the date is too far in the future. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
