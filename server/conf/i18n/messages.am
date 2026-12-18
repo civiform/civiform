@@ -2702,7 +2702,7 @@ devtools.addressChecker.required=ያስፈልጋል
 # Text preceding the list of reasons an address tool is unavailable.
 devtools.addressChecker.likelyReasons=ሊሆኑ የሚችሉ ምክንያቶች፦
 # Reason an address tool is unavailable. {0} is the name of a server setting.
-devtools.addressChecker.noEndpoints={0} has no endpoints
+devtools.addressChecker.noEndpoints={0} ምንም የመጨረሻ ነጥቦች የሉትም
 # Reason an address tool is unavailable. {0} is the name of a server setting.
 devtools.addressChecker.notEnabled={0} is not enabled
 # Label for the latitude of a location.
