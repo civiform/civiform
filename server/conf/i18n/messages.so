@@ -2253,9 +2253,9 @@ adminProgramImport.steps.heading=Sida loo soo geliyo barnaamij
 # Title of a step for importing a program.
 adminProgramImport.steps.export.heading=Ka soo rar barnaamijkaaga deegaankaaga kale
 # Description of a step for importing a program.
-adminProgramImport.steps.export.description=Find your program and choose the "Export program" option from the overflow menu. Then either copy or download the JSON code.
+adminProgramImport.steps.export.description=Hel barnaamijkaaga oo ka dooro ikhtiyaarka "Rar barnaamijka" shaxda buux-dhaafinta. Kadibna ama koobiyey ama lasoo dag koodhka JSON.
 # Title of a step for importing a program.
-adminProgramImport.steps.paste.heading=Paste the JSON code in the field below
+adminProgramImport.steps.paste.heading=Ku koobiyey koodhka JSON godka hoose
 # Description of a step for importing a program.
 adminProgramImport.steps.paste.description=Locate the JSON code in your browser or on your local device. Copy and paste the code into the field below.
 # Title of a step for importing a program.
