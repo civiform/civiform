@@ -1284,7 +1284,7 @@ adminQuestionForm.questionText=Qoraalka su''aasha loo muujiyey codsadaha
 # Label of the field for text that helps applicants answer the question.
 adminQuestionForm.helpText=Qoraalka caawinta su''aasha loo muujiyey codsadaha
 # Label of the field for uploading an image shown with the question.
-adminQuestionForm.image.upload=Image upload
+adminQuestionForm.image.upload=Soo-gelinta sawir
 # Text before the name of the image already uploaded for the question.
 adminQuestionForm.image.existing.beforeFileName=A file is currently uploaded for this question:
 # Text after the name of the image already uploaded for the question.
