@@ -2373,9 +2373,9 @@ content.reportingNoteP99=Ku dhawaad dhammaan codsadayaasha (99 boqolkiiba) ayaa 
 # Heading for the reporting table of completion times for each program.
 adminReporting.byProgram.heading=Wakhtiga dhammeystirka si ku xiran barnaamijka (wakhtiga oo dhan)
 # Heading for the reporting table of completion times for each month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
-adminReporting.byMonth.heading=Completion time by month
+adminReporting.byMonth.heading=Wakhtiga dhammeystirka bil ahaan
 # Subheading below the program name on a single program's reporting page.
-adminReporting.program.subheading=Completion time by month
+adminReporting.program.subheading=Wakhtiga dhammeystirka bil ahaan
 # Reporting table column header for the number of submitted applications.
 adminReporting.column.totalSubmissions=Wadarta gudbinada
 # Reporting table column header for the 25th percentile time to complete an application.
