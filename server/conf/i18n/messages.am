@@ -1843,7 +1843,7 @@ adminProgramCard.externalProgram=የውጪ ፕሮግራም
 # Label preceding the note admins wrote about a program.
 adminProgramCard.adminNote=የአስተዳዳሪ ማስታወሻ፦
 # Label preceding who can see a program.
-adminProgramCard.visibilityState=የእይታ ሁነታ፦
+adminProgramCard.visibilityState=የእይታ ሁኔታ፦
 # Label preceding the categories a program is tagged with.
 adminProgramCard.categories=ምድቦች
 # Button in the program header on the edit predicate page that opens the program details form.
