@@ -2530,9 +2530,9 @@ adminApiKeys.new.noPrograms=Waa inaad abuurtaa oo daabacdaa barnaamij kahor inta
 # Heading for the name section of the new API key form.
 adminApiKeys.new.name.heading=Name
 # Description of the name section of the new API key form.
-adminApiKeys.new.name.description=A human-readable name for identifying this API key in the UI.
+adminApiKeys.new.name.description=Magaca uu biniaadim akhrin karo ee lagu aqoonsanayo furahan API-ga UI-gan.
 # Label for the name field on the new API key form.
-adminApiKeys.new.name.label=API key name
+adminApiKeys.new.name.label=Magaca furaha API
 # Heading for the expiration section of the new API key form.
 adminApiKeys.new.expiration.heading=Expiration date
 # Description of the expiration section of the new API key form.
