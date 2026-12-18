@@ -1312,9 +1312,9 @@ adminQuestionForm.geoJson.url=URL-ka Qeybta Dambe ee GeoJSON
 # Hint for the field for the URL that provides the locations of a map question.
 adminQuestionForm.geoJson.hint=URL-ka waa in la geliyaa sifo loogu xidho habeynada su'aasha hoose.
 # Heading above the settings of the question.
-adminQuestionForm.settings.heading=Question settings
+adminQuestionForm.settings.heading=Habeynada su'aasha
 # Heading above the setting that makes the question a universal question.
-adminQuestionForm.universal.heading=Universal question
+adminQuestionForm.universal.heading=Su'aasha guud
 # Explanation of universal questions.
 adminQuestionForm.universal.description=Universal questions will be recommended as a standardized type of question to be added to all programs.
 # Label of the toggle that makes the question a universal question.
