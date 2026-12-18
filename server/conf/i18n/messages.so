@@ -1260,7 +1260,7 @@ adminQuestionsList.card.restore=Soo celi keydka
 #------------------------------------------------------------------------------#
 
 # Note at the top of the question form. {0} is a red asterisk.
-adminQuestionForm.requiredFieldsNote=Ogow: Godadka lagu calaamadeeyey [0] ayaa loo baahanyahay.
+adminQuestionForm.requiredFieldsNote=Ogow: Godadka lagu calaamadeeyey {0} ayaa loo baahanyahay.
 # Heading above the fields applicants can see.
 adminQuestionForm.applicantSection.heading=U muuqda codsadayaasha
 # Explanation shown when a question belongs to an enumerator, a question that asks applicants to list entities such as household members.
