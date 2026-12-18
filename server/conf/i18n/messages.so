@@ -2362,7 +2362,7 @@ heading.reportingNotes=Notes
 # Screen reader label for a numbered link in a reporting table column header that jumps to the matching note below the table. {0} is the note number.
 link.ariaLabel.reportingNote=Qoraal {0}
 # Note explaining the 25th percentile time to complete column in a reporting table
-content.reportingNoteP25=The fastest 25 percent of applicants finished in this time or less.
+content.reportingNoteP25=25 boqolkiiba codsadayaasha ugu dhakhsaha badan ee dhammeeyey wakhtigan ama ka yar.
 # Note explaining the median time to complete column in a reporting table
 content.reportingNoteMedian=Half of all applicants finished in this time or less.
 # Note explaining the 75th percentile time to complete column in a reporting table
