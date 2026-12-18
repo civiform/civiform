@@ -1928,7 +1928,7 @@ adminApplicationsList.table.submittedBy=Uu gudbiyey
 # Screen reader label of the checkbox that selects one application. {0} is the name of the applicant and the application ID.
 adminApplicationsList.table.select=Dooro {0}
 # Shown when the applicant meets the eligibility requirements.
-adminApplicationsList.table.eligible=Meets eligibility
+adminApplicationsList.table.eligible=Buuxiya u-qalmitaanka
 # Shown when the applicant does not meet the eligibility requirements.
 adminApplicationsList.table.notEligible=Doesn''t meet eligibility
 # Heading of the dialog for downloading applications.
