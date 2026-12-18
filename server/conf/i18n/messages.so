@@ -1358,9 +1358,9 @@ adminQuestionForm.removeUniversal.heading=Ma hubtaa inaad ka saartid su''aashan 
 # Explains what happens when a question stops being a universal question. {0} is the type of question, such as "Text".
 adminQuestionForm.removeUniversal.description=Su''aashan looma dajin doono sida su''aal lagu taliyey.
 # Button that confirms a question should stop being a universal question.
-adminQuestionForm.removeUniversal.confirm=Remove from universal questions
+adminQuestionForm.removeUniversal.confirm=Ka saar su''aalaha guud
 # Screen reader label of the button that closes a dialog.
-adminQuestionForm.close=Close
+adminQuestionForm.close=Xidh
 # Label of the field for the unique name of an answer option.
 adminQuestionForm.option.adminId=Admin ID
 # Label of the field for the text of an answer option.
