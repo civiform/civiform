@@ -2704,7 +2704,7 @@ devtools.addressChecker.likelyReasons=Sabab suuragal ah:
 # Reason an address tool is unavailable. {0} is the name of a server setting.
 devtools.addressChecker.noEndpoints={0} ma lahan dhamaadyo
 # Reason an address tool is unavailable. {0} is the name of a server setting.
-devtools.addressChecker.notEnabled={0} is not enabled
+devtools.addressChecker.notEnabled={0} lama furin
 # Label for the latitude of a location.
 devtools.addressChecker.latitude=Latitude/Y
 # Label for the longitude of a location.
