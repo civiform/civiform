@@ -1388,9 +1388,9 @@ adminQuestionForm.date.heading=Heyndaabyada ansixinta
 # Explanation of the settings that limit which dates applicants can enter.
 adminQuestionForm.date.description=U deji heyndaabyada qiimaha la oggolyahay ee su''aasha taariikhda hoose.
 # Label of the selector for the earliest date applicants can enter.
-adminQuestionForm.date.start=Start date
+adminQuestionForm.date.start=Taariikhda bilowga
 # Option that sets no limit on the earliest date.
-adminQuestionForm.date.anyPast=Any past date
+adminQuestionForm.date.anyPast=Taariikh kasta oo hore
 # Label of the selector for the latest date applicants can enter.
 adminQuestionForm.date.end=End date
 # Option that sets no limit on the latest date.
