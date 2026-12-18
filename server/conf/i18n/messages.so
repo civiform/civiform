@@ -2061,7 +2061,7 @@ adminProgramTranslations.details.heading=Faahfaahinada barnaamijka codsadaha-u-m
 # Link to edit the original English text.
 adminProgramTranslations.editDefault=(wax ka bedel sida asalka ah)
 # Label of the field for the translated name of the program.
-adminProgramTranslations.details.name=Program name
+adminProgramTranslations.details.name=Magaca barnaamijka
 # Label of the field for the translated description of the program.
 adminProgramTranslations.details.description=Qeexitaanka barnaamijka
 # Label of the field for the translated message shown after applying to the program.
@@ -2075,7 +2075,7 @@ adminProgramTranslations.step.heading=Tallaabada codsiga {0}
 # Label of the field for the translated title of a step.
 adminProgramTranslations.step.title=Cinwaan
 # Label of the field for the translated description of a step.
-adminProgramTranslations.step.description=Description
+adminProgramTranslations.step.description=Qeexis
 # Heading above one application status. {0} is the name of the status.
 adminProgramTranslations.status.heading=Xaalada codsiga: {0}
 # Label of the field for the translated name of a status.
