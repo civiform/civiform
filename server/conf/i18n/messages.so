@@ -1241,7 +1241,7 @@ adminQuestionsList.card.editedOn=Wax laga bedelay
 # Shown when a question has been translated into all supported languages.
 adminQuestionsList.card.translationComplete=Turjumaada waa la dhammeystiray
 # Shown when a question is missing translations.
-adminQuestionsList.card.translationIncomplete=Turjumaada waa la dhammeystiray
+adminQuestionsList.card.translationIncomplete=Turjumaada lama dhammeystirin
 # Button that opens the form for editing a question.
 adminQuestionsList.card.edit=Wax ka bedel
 # Screen reader label of the button that opens a menu of actions for a question.
