@@ -1324,7 +1324,7 @@ adminQuestionForm.primaryApplicantInfo.heading=Macluumaadka codsadaha aasaasiga 
 # Shown when the primary applicant information settings are unavailable.
 adminQuestionForm.primaryApplicantInfo.notUniversal=Kama dhigi kartid su''aashan su''aal macluumaad codsade aasaasi ah sababtoo ah su''aasha ma ahan su''aal Guud.
 # Heading above the settings that control whether answers are in the demographic export.
-adminQuestionForm.demographic.heading=Demographic data privacy settings
+adminQuestionForm.demographic.heading=Habeynada xogta gaarka ah ee qaab-dhismeedka aadanaha
 # Explanation of the demographic export settings.
 adminQuestionForm.demographic.description=The setting below only controls what is exported in the demographic export. Answers are always exported via the API.
 # Option that leaves answers out of the demographic export.
