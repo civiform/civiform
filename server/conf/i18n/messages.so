@@ -2269,7 +2269,7 @@ adminProgramImport.steps.save.description=Guji Keydi si aad ugu keydiso barnaami
 # Heading above the form for importing a program.
 adminProgramImport.json.heading=Soo-gelin barnaamijka
 # Instructions above the form for importing a program.
-adminProgramImport.json.instructions=To import a program, copy the JSON file content and paste into the box below.
+adminProgramImport.json.instructions=Si aad u soo geliso barnaamij, koobiyey nuxurka faylka JSON oo ku dheji sanduuqa hoose.
 # Note about the largest program that can be imported.
 adminProgramImport.json.sizeNote=Note: Programs larger than 256,000 characters will cause an error. If you need to import a larger program, please contact the engineering team.
 # Screen reader label of the field for the program to import.
