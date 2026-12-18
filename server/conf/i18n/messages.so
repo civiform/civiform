@@ -1344,7 +1344,7 @@ adminQuestionForm.displayMode.heading=Nooca Muujinta
 # Explanation of the display mode settings.
 adminQuestionForm.displayMode.description=Waxey tani xakameysaa haddii su''aasha ay u muuqato Codsadayaasha.
 # Option that shows the question to applicants.
-adminQuestionForm.displayMode.visible=Visible - Shown to Applicants
+adminQuestionForm.displayMode.visible=Muuqata - La tusiyey Codsadayaasha
 # Option that hides the question from applicants.
 adminQuestionForm.displayMode.hidden=Hidden - Not shown to Applicants
 # Button that leaves the question form or closes a dialog without saving.
