@@ -2285,7 +2285,7 @@ adminProgramImport.preview.heading=Hordhaca barnaamijka
 # Instructions above the preview of the program to import.
 adminProgramImport.preview.review=Fadlan dib u eeg magaca iyo faahfaahinta barnaamijka kahor intaadan keydin.
 # Unique name of the program to import. {0} is the name.
-adminProgramImport.preview.adminName=Admin name: {0}
+adminProgramImport.preview.adminName=Magaca maamulaha: {0}
 # Heading above options for all questions that already exist in this environment.
 adminProgramImport.duplicates.all.heading=How do you want to handle all duplicate questions?
 # Explanation of the options for all questions that already exist in this environment.
