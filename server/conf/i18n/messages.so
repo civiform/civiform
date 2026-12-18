@@ -2022,9 +2022,9 @@ adminProgramStatuses.emailAdded=Iimeyl ogeysiis codsi ayaa lagu daray
 # Marks the status new applications are given.
 adminProgramStatuses.defaultStatus=Xaalada asaliga ah
 # Button that deletes a status.
-adminProgramStatuses.delete=Delete
+adminProgramStatuses.delete=Tirtir
 # Button that opens the dialog for editing a status.
-adminProgramStatuses.edit=Edit
+adminProgramStatuses.edit=Wax ka bedel
 # Heading of the dialog for editing a status.
 adminProgramStatuses.edit.heading=Wax ka bedel xaaladan
 # Part of a sentence asking to confirm a change of the default status. It is followed by the new default status. {0} is the old default status.
