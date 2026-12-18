@@ -2738,7 +2738,7 @@ devtools.addressChecker.correction.results.wellKnownId=WellKnownId
 # Row header for how closely an address correction result matches the address entered.
 devtools.addressChecker.correction.results.score=ነጥብ
 # Screen reader label for the service area form.
-devtools.addressChecker.serviceArea.form.ariaLabel=Search Service Area
+devtools.addressChecker.serviceArea.form.ariaLabel=የአገልግሎት አካባቢ ይፈልጉ
 # Heading of the alert shown when the service area form is unavailable.
 devtools.addressChecker.serviceArea.unavailable=Cannot show service area validation tool
 # Heading preceding the result of a service area check.
