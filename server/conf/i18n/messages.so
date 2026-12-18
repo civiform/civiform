@@ -1808,9 +1808,9 @@ adminProgramsList.close=Xidh
 # Explanation shown in the demographic data dialog.
 adminProgramsList.demographics.description=Tani waxey soo dejin doontaa xogta qaab-dhismeed bulshe ee loogu talagalay dhammaan codsiyada ee dhammaan barnaamijyada. Adeegso shaandheynada hoose si aad u doorato xad taariikh quseysa xogta lasoo geliyyey. Haddii aad doorato xad weyn oo taariikh ama aad kaga tagto madhnaan, xogtu waxey noqon doontaa mid daahda in la dhoofiyo.
 # Heading above the date range that limits which applications are in the demographic data.
-adminProgramsList.demographics.dateRange=Applications submitted
+adminProgramsList.demographics.dateRange=Codsiyo la gudbiyey
 # Label of the field for the start of the date range.
-adminProgramsList.demographics.from=Start date
+adminProgramsList.demographics.from=Taariiikhda bilowga
 # Label of the field for the end of the date range.
 adminProgramsList.demographics.until=End date
 # Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
