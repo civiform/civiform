@@ -2132,7 +2132,7 @@ adminProgramForm.type.preScreener.description=Kaarka macluumaadka barnaamijkan w
 # Heading above the options for whether applicants who are not eligible can apply.
 adminProgramForm.eligibility.heading=Albaabeynta u-qalmitaanka barnaamijka
 # Option that stops applicants who are not eligible from applying.
-adminProgramForm.eligibility.gating=Only allow residents to submit applications if they meet all eligibility requirements
+adminProgramForm.eligibility.gating=Keliya oggolow dadka degan iney gudbiyaab codsiyo haddii ay buuxiyaan dhammaan shuruudaha u-qalmitaanka
 # Option that lets applicants who are not eligible apply.
 adminProgramForm.eligibility.notGating=Allow residents to submit applications even if they don''t meet eligibility requirements
 # Heading above the setting that scores applications based on their answers.
