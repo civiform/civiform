@@ -959,7 +959,7 @@ validation.noPoBox.listItem=Geli cinwaan sax ah oo loogu talagalay {0} #{1}. Ma 
 # Error shown when no month is selected in a date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.monthRequired.listItem=Dooro bil loogu talagalay {0} #{1}.
 # Error shown when the day of a date is left blank. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.dayRequired.listItem=Geli maalin loogu talagalay {0} #[1].
+validation.dayRequired.listItem=Geli maalin loogu talagalay  {0} #{1}.
 # Error shown when the day of a date is not between 1 and 31. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.dayInvalid.listItem=Geli maalin sax ah laga bilaabo 1 ilaa 31 loogu talagalay {0} #[1].
 # Error shown when the year of a date does not have 4 digits. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
