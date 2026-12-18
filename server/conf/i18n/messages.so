@@ -945,7 +945,7 @@ validation.duplicateListOption=Dooqan horey ayaa loo doortay. Fadlan dooro ikhti
 # Error shown when the first name is left blank. In a list of people with one person on each row, {0} is who the list is collecting, as a singular noun such as "household member", and {1} is the row number, so "household member #1" names the first row.
 validation.firstNameRequired.listItem=Geli magaca kowaad ee loogu talagalay {0} #[1].
 # Error shown when the last name is left blank. In a list of people with one person on each row, {0} is who the list is collecting, as a singular noun such as "household member", and {1} is the row number, so "household member #1" names the first row.
-validation.lastNameRequired.listItem=Enter the last name for {0} #{1}.
+validation.lastNameRequired.listItem=Geli magaca ugu dambeeya ee loogu talagalay {0} #[1].
 # Error shown when the street address is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
 validation.streetRequired.listItem=Enter the street name and number for {0} #{1}.
 # Error shown when the city is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
