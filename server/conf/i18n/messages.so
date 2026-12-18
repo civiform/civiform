@@ -2245,7 +2245,7 @@ adminProgramExport.json.label=Program JSON
 # Link back to the list of programs.
 adminProgramImport.back=Back to all programs
 # Heading of the page for importing a program from another CiviForm environment.
-adminProgramImport.heading=Import an existing program
+adminProgramImport.heading=Soo geli barnaamij jira
 # Explanation of importing a program.
 adminProgramImport.description=Import a program that exists in another environment into this environment.
 # Heading above the steps for importing a program.
