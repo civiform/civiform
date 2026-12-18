@@ -1441,7 +1441,7 @@ adminQuestionTranslations.markdown.beforeLink=Calaamadeynta waa la taageeraa,
 # Visible text of the link to an explanation of markdown.
 adminQuestionTranslations.markdown.linkText=arag sida ay u shaqeyso
 # Label above the original English text of a field being translated.
-adminQuestionTranslations.englishText=English text:
+adminQuestionTranslations.englishText=Qoraalka English
 
 #---------------------------------------------------------------------#
 # MULTI OPTION QUESTION ADMIN EDIT - text specific when creating/editing a multi option question. #
@@ -1804,7 +1804,7 @@ adminProgramsList.sortOrder=Kukala soocaya kuwa ugu dambeyntii lasoo cusbooneysi
 # Screen reader label of the links that switch between programs in use and disabled programs.
 adminProgramsList.statusNav.ariaLabel=Xaalada barnaamijka
 # Screen reader label of the button that closes a dialog.
-adminProgramsList.close=Close
+adminProgramsList.close=Xidh
 # Explanation shown in the demographic data dialog.
 adminProgramsList.demographics.description=Tani waxey soo dejin doontaa xogta qaab-dhismeed bulshe ee loogu talagalay dhammaan codsiyada ee dhammaan barnaamijyada. Adeegso shaandheynada hoose si aad u doorato xad taariikh quseysa xogta lasoo geliyyey. Haddii aad doorato xad weyn oo taariikh ama aad kaga tagto madhnaan, xogtu waxey noqon doontaa mid daahda in la dhoofiyo.
 # Heading above the date range that limits which applications are in the demographic data.
