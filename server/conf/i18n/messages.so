@@ -1225,7 +1225,7 @@ adminQuestionsList.programs.added=Su'aashan waxaa lagu daray:
 # Text preceding a list of programs whose draft removes a question.
 adminQuestionsList.programs.removed=Su'aashan waxaa laga saaray:
 # Note shown below the list of programs that use a question.
-adminQuestionsList.programs.refreshNote=Note: This list does not automatically refresh. If edits are made to a program in a separate tab, they won''t be reflected until the page has been refreshed.
+adminQuestionsList.programs.refreshNote=Ogow: Liiskan si otomaatik ah iskuma cusbooneysiinayo. Haddii ka bedelaadyo lagu sameeyo barnaamij kujira bog gooni ah, masoo muuqan doonaan ilaa bogga dib loo cusbooneysiiyey.
 # Question asked before a draft of a question is discarded.
 adminQuestionsList.discard.confirm=Are you sure you want to discard this draft?
 # Button that confirms discarding a draft of a question.
