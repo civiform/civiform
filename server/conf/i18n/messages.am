@@ -2676,7 +2676,7 @@ devtools.debug.logBlankLines=ባዶ መስመሮችን ወደ ኮንሶል ያ�
 #------------------------------------------------------------------------------#
 
 # Link from the address tools page back to the dev tools page.
-devtools.addressChecker.back=Back to dev tools
+devtools.addressChecker.back=ወደ አበልጻጊ መሳሪያዎች ይመለሱ
 # Heading for the summary of the current address settings.
 devtools.addressChecker.settings.heading=Current Address Settings
 # Label preceding whether address correction is enabled.
