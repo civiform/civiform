@@ -403,11 +403,11 @@ adminTiGroups.list.sort=Nooc
 # Link back to the list of trusted intermediary groups.
 adminTiGroupMembers.back=Ku noqo dhammaan dhexdhexaadiyaasha
 # Label of the field for the email address of a member to add to the group.
-adminTiGroupMembers.emailAddress=Member email address
+adminTiGroupMembers.emailAddress=Cinwaanka iimeylka xubinta
 # Button that adds a member to the group.
-adminTiGroupMembers.add=Add
+adminTiGroupMembers.add=Ku dar
 # Column header for the name and email address of a group member.
-adminTiGroupMembers.members=Members
+adminTiGroupMembers.members=Xubnaha
 # Column header for whether a group member has signed in.
 adminTiGroupMembers.status=Status
 # Column header for the button that removes a group member.
