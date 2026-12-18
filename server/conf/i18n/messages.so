@@ -1231,7 +1231,7 @@ adminQuestionsList.discard.confirm=Ma hubtaa inaad rabtid inaad xoortid qabyada?
 # Button that confirms discarding a draft of a question.
 adminQuestionsList.discard.button=Xoor
 # Button that shows which programs use a question.
-adminQuestionsList.card.seeList=See list
+adminQuestionsList.card.seeList=Eeg liis
 # Label preceding the administrative identifier of a question.
 adminQuestionsList.card.adminId=Admin ID:
 # Label preceding the note admins wrote about a question.
