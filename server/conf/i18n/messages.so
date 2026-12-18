@@ -1802,7 +1802,7 @@ adminProgramsList.importProgram=Soogeli barnaamijka jira
 # Describes the order of the programs in the list.
 adminProgramsList.sortOrder=Kukala soocaya kuwa ugu dambeyntii lasoo cusbooneysiiyey
 # Screen reader label of the links that switch between programs in use and disabled programs.
-adminProgramsList.statusNav.ariaLabel=Program status
+adminProgramsList.statusNav.ariaLabel=Xaalada barnaamijka
 # Screen reader label of the button that closes a dialog.
 adminProgramsList.close=Close
 # Explanation shown in the demographic data dialog.
