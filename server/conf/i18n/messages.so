@@ -2309,7 +2309,7 @@ adminProgramImport.question.new=Su''aal Cusub
 # Unique name of a question. {0} is the name.
 adminProgramImport.question.adminId=Aqoonsiga Maamul: {0}
 # Follows an answer option. {0} is the number of points the option is worth.
-adminProgramImport.question.score=(Score: {0})
+adminProgramImport.question.score=(Darajo {0})
 # Heading above options for one question that already exists in this environment.
 adminProgramImport.duplicates.one.heading=How do you want to handle this duplicate question?
 # Note shown for an enumerator, a question that asks applicants to list entities such as household members.
