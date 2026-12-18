@@ -18,6 +18,11 @@
           ></h1>
           <nav th:aria-label="#{adminSettings.sectionsNav.ariaLabel}">
             <ul class="usa-sidenav">
+              <li class="usa-sidenav__item">
+                <a th:href="|#${model.overriddenSectionSlug}|"
+                  >Overridden Settings</a
+                >
+              </li>
               <li
                 th:each="section : ${model.sections}"
                 class="usa-sidenav__item"
@@ -45,6 +50,9 @@
           th:value="${templateGlobals.csrfToken()}"
           name="csrfToken"
         />
+        <div
+          th:replace="~{admin/settings/fragments/SettingsSection :: overriddenSection(${model.overriddenSectionSlug}, ${model.overriddenSettings})}"
+        ></div>
         <th:block th:each="section : ${model.sections}">
           <div
             th:replace="~{admin/settings/fragments/SettingsSection :: topSection(${section})}"

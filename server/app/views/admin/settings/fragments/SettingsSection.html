@@ -13,6 +13,63 @@
   <div th:replace="~{:: sectionContents(${section})}"></div>
 </div>
 
+<!--/*
+  Summary of every setting changed from its default. Each name links to that
+  setting on the page. admin_settings_view.ts handles these link clicks so the
+  setting is scrolled to just below the fixed admin header rather than to the
+  top of the window, where the header would cover it.
+*/-->
+<div th:fragment="overriddenSection(slug, overriddenSettings)">
+  <h2
+    th:id="${slug}"
+    class="font-sans-lg text-bold margin-top-2 margin-bottom-1 line-height-sans-4 padding-top-2 border-bottom-2px border-base-lighter"
+  >
+    Overridden Settings
+  </h2>
+  <p
+    th:if="${overriddenSettings.isEmpty()}"
+    class="font-sans-2xs"
+    data-testid="no-overridden-settings"
+  >
+    All settings are set to their default values.
+  </p>
+  <table
+    th:unless="${overriddenSettings.isEmpty()}"
+    class="usa-table usa-table--borderless usa-table--compact width-full"
+    data-testid="overridden-settings-table"
+  >
+    <thead>
+      <tr>
+        <th scope="col">Setting</th>
+        <th scope="col">Current value</th>
+        <th scope="col">Default value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        th:each="setting : ${overriddenSettings}"
+        th:data-testid="|overridden-${setting.variableName}|"
+      >
+        <th scope="row" class="text-break-all text-normal">
+          <a
+            class="cf-admin-settings-jump-link"
+            th:href="|#${setting.anchorId}|"
+            th:text="${setting.variableName}"
+          ></a>
+        </th>
+        <td
+          class="text-break-all"
+          th:text="${#strings.isEmpty(setting.currentValue)} ? '(empty)' : ${setting.currentValue}"
+        ></td>
+        <td
+          class="text-break-all text-base"
+          th:text="${#strings.isEmpty(setting.defaultValue)} ? '(empty)' : ${setting.defaultValue}"
+        ></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 <div th:fragment="subSection(section)">
   <h3
     class="font-sans-sm text-bold padding-y-1 margin-top-2 margin-bottom-0 text-underline"

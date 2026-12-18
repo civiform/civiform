@@ -13,8 +13,10 @@ class AdminSettingsController {
       return
     }
 
+    // Side nav links jump to a section; links in the "Overridden Settings"
+    // section jump to a single setting.
     addEventListenerToElements(
-      '#admin-settings-side-nav a',
+      '#admin-settings-side-nav a, a.cf-admin-settings-jump-link',
       'click',
       (event: Event) => this.handleNavItemClicked(event),
     )
