@@ -1820,7 +1820,7 @@ adminProgramsList.publish.universalQuestionsAdvice=Waxaan faraynaa adeegsiga dha
 # Button that publishes one program.
 adminProgramsList.publish.confirm=Daabac barnaamish
 # Heading of the warning shown before publishing every draft program.
-adminProgramsList.publishAll.warning.heading=All draft questions in programs will be published.
+adminProgramsList.publishAll.warning.heading=Dhammaan su''aalaha qabyada ah ee barnaamijyada waa la daabici doonaa.
 # Explanation in the warning shown before publishing every draft program.
 adminProgramsList.publishAll.warning.description=Due to the nature of shared questions and versioning, all questions and programs will need to be published together.
 # Shown when there are no draft programs or no draft questions to publish.
