@@ -2186,7 +2186,7 @@ adminProgramForm.save=Save
 # Link to the questions in the program. It is followed by an arrow.
 adminProgramForm.manageQuestions=Xaqiiji bedelka tijaabada-kahor?
 # Heading of the dialog shown when another program is already the pre-screener.
-adminProgramForm.preScreenerChange.heading=Confirm pre-screener change?
+adminProgramForm.preScreenerChange.heading=Xaqiiji beddelka tijaabada-kahor?
 # Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
 adminProgramForm.preScreenerChange.beforeName=The pre-screener will be updated from
 # Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
