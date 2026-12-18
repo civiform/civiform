@@ -2526,7 +2526,7 @@ adminApiKeys.card.permission=Ruqsad
 # Button that permanently disables an API key.
 adminApiKeys.card.retireKey=Furaha hawlgabka
 # Message shown instead of the new API key form when there are no published programs.
-adminApiKeys.new.noPrograms=You must create and publish a program before creating an API Key.
+adminApiKeys.new.noPrograms=Waa inaad abuurtaa oo daabacdaa barnaamij kahor intaadan abuurin fure API ah.
 # Heading for the name section of the new API key form.
 adminApiKeys.new.name.heading=Name
 # Description of the name section of the new API key form.
