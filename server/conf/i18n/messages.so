@@ -1384,7 +1384,7 @@ adminQuestionForm.checkbox.minChoices=Tirada ikhtiyaarada ugu yar ee loo baahany
 # Label of the field for the most options applicants can select.
 adminQuestionForm.checkbox.maxChoices=Tirada ikhtiyaarada ugu badan ee la oggolyahay
 # Heading above the settings that limit which dates applicants can enter.
-adminQuestionForm.date.heading=Validation parameters
+adminQuestionForm.date.heading=Heyndaabyada ansixinta
 # Explanation of the settings that limit which dates applicants can enter.
 adminQuestionForm.date.description=Set the parameters for allowable values for this date question below.
 # Label of the selector for the earliest date applicants can enter.
