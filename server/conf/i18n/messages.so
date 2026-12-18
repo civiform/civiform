@@ -2012,9 +2012,9 @@ adminProgramStatuses.manageTranslations=Manage translations
 # Button that opens the dialog for creating a status, and the heading of that dialog.
 adminProgramStatuses.create=Abuur xaalad cusub
 # Number of statuses when there is exactly one.
-adminProgramStatuses.oneResult=1 result
+adminProgramStatuses.oneResult=1 natiijo
 # Number of statuses when there is not exactly one. {0} is a number.
-adminProgramStatuses.results={0} results
+adminProgramStatuses.results={0} natiijooyinn
 # Shown when the program has no statuses.
 adminProgramStatuses.none=No statuses have been created yet
 # Marks a status that emails applicants when they are given it.
