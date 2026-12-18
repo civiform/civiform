@@ -2317,7 +2317,7 @@ adminProgramImport.duplicates.one.repeatedAlsoDuplicated=Su''aalaha soo noqnoqda
 # Note shown for a question that is repeated for each entity listed in an enumerator.
 adminProgramImport.duplicates.one.optionsDisabled=Ikhtiyaarada qaar waa dansanyihiin sababtoo ah korjiraha lala wadaajiyo waxaa lagu dejin doonaa "Abuur su''aal cusub ee soo noqnoqta."
 # Option as text before the "existing question" link.
-adminProgramImport.duplicates.one.useExisting.beforeLink=Use the
+adminProgramImport.duplicates.one.useExisting.beforeLink=Adeegso
 # Option to create a copy of a question that already exists.
 adminProgramImport.duplicates.one.createDuplicate=Create a new duplicate question
 # Option as text before the "existing question" link.
