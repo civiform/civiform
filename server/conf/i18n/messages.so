@@ -1869,7 +1869,7 @@ adminProgramCard.translationComplete=Fasiraada waa la dhammeystirey
 # Shown when a program is missing translations.
 adminProgramCard.translationIncomplete=Fasiraada lama dhammeystirin
 # Screen reader label of the button that opens a menu of actions for a program.
-adminProgramCard.moreActions=More actions
+adminProgramCard.moreActions=Ficilo dheeri ah
 # Button that copies the link to a program.
 adminProgramCard.shareLink=Wadaag lifaaqa
 # Button that opens the forms submitted to the pre-screener.
@@ -1882,7 +1882,7 @@ adminProgramCard.applications=Codsiyo
 #------------------------------------------------------------------------------#
 
 # Heading above the date range that filters the list of applications.
-adminApplicationsList.filter.dateRange=Applications submitted
+adminApplicationsList.filter.dateRange=Codsiyo ayaa la gudbiyey
 # Label of the field for the start of the date range.
 adminApplicationsList.filter.from=Laga bilaabo
 # Label of the field for the end of the date range.
