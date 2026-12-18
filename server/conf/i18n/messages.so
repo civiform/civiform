@@ -2016,7 +2016,7 @@ adminProgramStatuses.oneResult=1 natiijo
 # Number of statuses when there is not exactly one. {0} is a number.
 adminProgramStatuses.results={0} natiijooyinn
 # Shown when the program has no statuses.
-adminProgramStatuses.none=No statuses have been created yet
+adminProgramStatuses.none=Wax xaalado ah lama abuurin weli
 # Marks a status that emails applicants when they are given it.
 adminProgramStatuses.emailAdded=Applicant notification email added
 # Marks the status new applications are given.
