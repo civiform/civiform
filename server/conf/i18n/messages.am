@@ -2556,9 +2556,9 @@ adminApiKeys.new.programs.description=ይህ ቁልፍ የንባብ መዳረሻ
 # Error shown when the new API key form is submitted with no programs selected.
 adminApiKeys.new.programs.error=ስህተት፦ እርስዎ ቢያንስ አንድ ፕሮግራም መምረጥ አለብዎት።
 # Button that submits the new API key form.
-adminApiKeys.new.save=Save
+adminApiKeys.new.save=አስቀምጥ
 # Cancel button on the new API key form, returns to the API keys list.
-adminApiKeys.new.cancel=Cancel
+adminApiKeys.new.cancel=ተወው
 # Heading on the page that shows the credentials of a newly created API key.
 adminApiKeys.credentials.heading=Credentials
 # Warning that the credentials of a newly created API key are only shown once.
