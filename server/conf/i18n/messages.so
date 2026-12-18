@@ -2303,7 +2303,7 @@ adminProgramImport.preview.save=Save
 # Button that discards the preview and restarts importing a program.
 adminProgramImport.preview.startOver=Tirtir oo dib u bilow
 # Marks a question that already exists in this environment.
-adminProgramImport.question.duplicate=Duplicate Question
+adminProgramImport.question.duplicate=Labalaab Su''aal
 # Marks a question that does not exist in this environment yet.
 adminProgramImport.question.new=New Question
 # Unique name of a question. {0} is the name.
