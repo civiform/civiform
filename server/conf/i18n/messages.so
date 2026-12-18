@@ -2283,7 +2283,7 @@ adminProgramImport.tryAgain=Iskuday markale
 # Heading above the preview of the program to import.
 adminProgramImport.preview.heading=Hordhaca barnaamijka
 # Instructions above the preview of the program to import.
-adminProgramImport.preview.review=Please review the program name and details before saving.
+adminProgramImport.preview.review=Fadlan dib u eeg magaca iyo faahfaahinta barnaamijka kahor intaadan keydin.
 # Unique name of the program to import. {0} is the name.
 adminProgramImport.preview.adminName=Admin name: {0}
 # Heading above options for all questions that already exist in this environment.
