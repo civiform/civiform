@@ -1431,7 +1431,7 @@ adminQuestionTranslations.details.heading=Faahfaahinada su''aal Codsadaha-u-muuq
 # Link to edit the original English text of the question.
 adminQuestionTranslations.details.editDefault=(edit default)
 # Shown instead of answer options for yes/no questions, which are already translated.
-adminQuestionTranslations.yesNoNote=Yes/No question options are pre-translated.
+adminQuestionTranslations.yesNoNote=Ikhtiyaarada su''aasha Haa/Maya iyo kuwa hore loo fasiray.
 # Heading above the answer options that can be translated.
 adminQuestionTranslations.answerOptions.heading=Answer options
 # Heading above the map question settings that can be translated.
