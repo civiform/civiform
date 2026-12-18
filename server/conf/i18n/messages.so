@@ -1865,7 +1865,7 @@ adminProgramCard.draft=Qabyo
 # Text preceding the date a draft program was last edited.
 adminProgramCard.editedOn=Wax laga bedelay
 # Shown when a program has been translated into all supported languages.
-adminProgramCard.translationComplete=Translation complete
+adminProgramCard.translationComplete=Fasiraada waa la dhammeystirey
 # Shown when a program is missing translations.
 adminProgramCard.translationIncomplete=Translation incomplete
 # Screen reader label of the button that opens a menu of actions for a program.
