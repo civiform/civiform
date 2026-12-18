@@ -2154,7 +2154,7 @@ adminProgramForm.visibility.selectedTi=U muuqata dhexdhexaadiye la-aaminsanyahay
 # Option that turns off the program.
 adminProgramForm.visibility.disabled=Disabled
 # Label of the field for the URL of a program hosted on another website.
-adminProgramForm.externalLink=Link to program website
+adminProgramForm.externalLink=Ku xir mareegta barnaamijka
 # Heading above the email notification setting.
 adminProgramForm.notifications.heading=Email notifications
 # Label of the checkbox that emails program admins about new applications.
