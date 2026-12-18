@@ -1818,7 +1818,7 @@ adminProgramsList.publish.missingUniversalQuestions=Digniin: Barnaamijkan ma ade
 # Advice shown below the warning about universal questions.
 adminProgramsList.publish.universalQuestionsAdvice=Waxaan faraynaa adeegsiga dhammaan su''aalaha guud markay suuragal tahay si loo abuuro dib u isticmaal joogto ah ee xogta iyo qaabeynta su''aal.
 # Button that publishes one program.
-adminProgramsList.publish.confirm=Publish program
+adminProgramsList.publish.confirm=Daabac barnaamish
 # Heading of the warning shown before publishing every draft program.
 adminProgramsList.publishAll.warning.heading=All draft questions in programs will be published.
 # Explanation in the warning shown before publishing every draft program.
