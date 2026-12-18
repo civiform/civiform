@@ -1999,7 +1999,7 @@ adminApplication.statusChange.notify.beforeName=Ogeysii
 # Label of a checkbox, as text between the name and email address of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
 adminApplication.statusChange.notify.beforeEmail=bedelkan ee
 # Button that confirms a status change.
-adminApplication.statusChange.confirm=Confirm
+adminApplication.statusChange.confirm=Xaqiiji
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM STATUSES                                                      #
@@ -2008,7 +2008,7 @@ adminApplication.statusChange.confirm=Confirm
 # Heading of the page for managing the statuses applications to a program can have.
 adminProgramStatuses.heading=Bedel xaalada codsiga
 # Button that opens the translations of the program.
-adminProgramStatuses.manageTranslations=Manage translations
+adminProgramStatuses.manageTranslations=Maaree fasiraadyada
 # Button that opens the dialog for creating a status, and the heading of that dialog.
 adminProgramStatuses.create=Abuur xaalad cusub
 # Number of statuses when there is exactly one.
