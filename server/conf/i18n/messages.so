@@ -2688,7 +2688,7 @@ devtools.addressChecker.settings.enabled=La furey
 # Shown when an address setting is turned off.
 devtools.addressChecker.settings.disabled=Disabled
 # Heading for the list of URLs used to look up address candidates.
-devtools.addressChecker.settings.findCandidatesUrls=Find Address Candidates Url(s)
+devtools.addressChecker.settings.findCandidatesUrls=Hel Cinwaanada Url-ada Murashixiinta
 # Heading for the list of URLs used to validate service areas.
 devtools.addressChecker.settings.serviceAreaUrls=Service Area Validation Url(s)
 # Heading and submit button of the form that looks up corrections for an address.
