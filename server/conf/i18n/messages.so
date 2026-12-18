@@ -1816,7 +1816,7 @@ adminProgramsList.demographics.until=End date
 # Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
 adminProgramsList.publish.missingUniversalQuestions=Digniin: Barnaamijkan ma adeegsado dhammaan su''aalaha guud ee lagu taliyey.
 # Advice shown below the warning about universal questions.
-adminProgramsList.publish.universalQuestionsAdvice=We recommend using all universal questions when possible to create consistent reuse of data and question formatting.
+adminProgramsList.publish.universalQuestionsAdvice=Waxaan faraynaa adeegsiga dhammaan su''aalaha guud markay suuragal tahay si loo abuuro dib u isticmaal joogto ah ee xogta iyo qaabeynta su''aal.
 # Button that publishes one program.
 adminProgramsList.publish.confirm=Publish program
 # Heading of the warning shown before publishing every draft program.
