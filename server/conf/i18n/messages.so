@@ -1282,7 +1282,7 @@ adminQuestionForm.repeated.parents.afterExamples=, iwm.
 # Label of the field for the question applicants are asked.
 adminQuestionForm.questionText=Qoraalka su''aasha loo muujiyey codsadaha
 # Label of the field for text that helps applicants answer the question.
-adminQuestionForm.helpText=Question help text displayed to the applicant
+adminQuestionForm.helpText=Qoraalka caawinta su''aasha loo muujiyey codsadaha
 # Label of the field for uploading an image shown with the question.
 adminQuestionForm.image.upload=Image upload
 # Text before the name of the image already uploaded for the question.
