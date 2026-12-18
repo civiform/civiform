@@ -1235,7 +1235,7 @@ adminQuestionsList.card.seeList=Eeg liis
 # Label preceding the administrative identifier of a question.
 adminQuestionsList.card.adminId=Aqoonsiga Maamulala:
 # Label preceding the note admins wrote about a question.
-adminQuestionsList.card.adminNote=Qoraalka maamulka
+adminQuestionsList.card.adminNote=Qoraalka maamulka:
 # Text preceding the date a question was last edited.
 adminQuestionsList.card.editedOn=Edited on
 # Shown when a question has been translated into all supported languages.
