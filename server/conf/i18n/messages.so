@@ -2724,7 +2724,7 @@ devtools.addressChecker.correction.address2=Cinwaanka 2
 # Label for the city of an address.
 devtools.addressChecker.correction.city=Magaalo
 # Label for the state of an address.
-devtools.addressChecker.correction.state=State
+devtools.addressChecker.correction.state=Gobol
 # Label for the zip code of an address.
 devtools.addressChecker.correction.zip=Koodhka ZIP
 # Heading of the alert shown when the address correction form is unavailable.
@@ -2736,7 +2736,7 @@ devtools.addressChecker.correction.results.none=Wax natiijo ah lama heli
 # Row header for the well-known ID of an address correction result.
 devtools.addressChecker.correction.results.wellKnownId=WellKnownId
 # Row header for how closely an address correction result matches the address entered.
-devtools.addressChecker.correction.results.score=Score
+devtools.addressChecker.correction.results.score=Darajo
 # Screen reader label for the service area form.
 devtools.addressChecker.serviceArea.form.ariaLabel=Goobta Raadinta Adeega
 # Heading of the alert shown when the service area form is unavailable.
@@ -2748,4 +2748,4 @@ devtools.addressChecker.serviceArea.results.details=Faahfaahinada Natiijada:
 # Column header for the ID of a service area.
 devtools.addressChecker.serviceArea.results.id=ServiceAreaId
 # Column header for whether a location is in a service area. This is a status, not a US state.
-devtools.addressChecker.serviceArea.results.state=State
+devtools.addressChecker.serviceArea.results.state=Xaalad
