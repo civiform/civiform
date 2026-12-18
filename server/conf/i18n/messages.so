@@ -1404,7 +1404,7 @@ adminQuestionForm.enumerator.entityType=Nooca hay''ada celiska ah (Maxaan kor dh
 # Label of the field for the most files applicants can upload.
 adminQuestionForm.fileUpload.maxFiles=Tirada ugu badan ee faylasha lasoo geliyo
 # Label of the field for the fewest characters an answer can have.
-adminQuestionForm.text.minLength=Minimum length
+adminQuestionForm.text.minLength=Dhererka ugu yar
 # Label of the field for the most characters an answer can have.
 adminQuestionForm.text.maxLength=Maximum length
 # Label of the field for the smallest number applicants can enter.
