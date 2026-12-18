@@ -2552,7 +2552,7 @@ adminApiKeys.new.subnet.label=subnetka furaha API
 # Heading for the allowed programs section of the new API key form.
 adminApiKeys.new.programs.heading=Barnaamijyada la oggolyahay
 # Description of the allowed programs section of the new API key form.
-adminApiKeys.new.programs.description=Select the programs this key grants read access to.
+adminApiKeys.new.programs.description=Dooro barnaamijyada furahan aqbali karo akhrinta/
 # Error shown when the new API key form is submitted with no programs selected.
 adminApiKeys.new.programs.error=Error: You must select at least one program.
 # Button that submits the new API key form.
