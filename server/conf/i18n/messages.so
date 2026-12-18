@@ -1362,7 +1362,7 @@ adminQuestionForm.removeUniversal.confirm=Ka saar su''aalaha guud
 # Screen reader label of the button that closes a dialog.
 adminQuestionForm.close=Xidh
 # Label of the field for the unique name of an answer option.
-adminQuestionForm.option.adminId=Admin ID
+adminQuestionForm.option.adminId=Aqoonsiga Maamulaha
 # Label of the field for the text of an answer option.
 adminQuestionForm.option.text=Option Text
 # Text before a "see how it works" link. Markdown is a format for styling text.
