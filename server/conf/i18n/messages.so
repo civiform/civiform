@@ -1859,7 +1859,7 @@ adminProgramCard.questions=su''aalo
 # Marks the published version of a program.
 adminProgramCard.active=Active
 # Text preceding the date a program was published.
-adminProgramCard.publishedOn=Published on
+adminProgramCard.publishedOn=La daabacay
 # Marks the unpublished version of a program.
 adminProgramCard.draft=Draft
 # Text preceding the date a draft program was last edited.
@@ -1871,7 +1871,7 @@ adminProgramCard.translationIncomplete=Translation incomplete
 # Screen reader label of the button that opens a menu of actions for a program.
 adminProgramCard.moreActions=More actions
 # Button that copies the link to a program.
-adminProgramCard.shareLink=Share link
+adminProgramCard.shareLink=Wadaag lifaaqa
 # Button that opens the forms submitted to the pre-screener.
 adminProgramCard.forms=Forms
 # Button that opens the applications submitted to a program.
