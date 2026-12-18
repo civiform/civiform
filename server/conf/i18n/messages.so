@@ -2548,7 +2548,7 @@ adminApiKeys.new.subnet.description.linkText=hab-qoraalka CIDR
 # Description of the allowed IP addresses section as text after the CIDR notation link.
 adminApiKeys.new.subnet.description.afterLink=ee loo oggol yahay inay wacaan API-ga. Shabakadda hoose lama tafatiri karo ka dib marka la abuuro furaha API-ga. Hal ciwaan oo IP ah waxaa lagu qeexi karaa waji-xirka /32. Tusaale ahaan, "8.8.8.8/32" wuxuu u oggolaanayaa oo keliya IP-ga 8.8.8.8 inuu isticmaalo furaha API-ga. Dhammaan ciwaannada IP-ga waa la oggolaan karaa, laakiin tani aad ayaa looga niyad-jebiyaa sababo ammaan dartood maxaa yeelay waxay u oggolaanaysaa kombiyuutar kasta oo ku xiran internet-ka inuu isticmaalo furaha haddii ay helaan. Dhammaan ciwaannada IP-ga waxaa lagu oggolaan karaa qiimaha 0.0.0.0/0, inkastoo aan tan lagula talinayn.
 # Label for the allowed subnets field on the new API key form.
-adminApiKeys.new.subnet.label=subnetka furaha API
+adminApiKeys.new.subnet.label=Shabakad hoosaadka furaha API
 # Heading for the allowed programs section of the new API key form.
 adminApiKeys.new.programs.heading=Barnaamijyada la oggolyahay
 # Description of the allowed programs section of the new API key form.
