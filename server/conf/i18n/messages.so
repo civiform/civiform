@@ -2498,7 +2498,7 @@ adminSchemaViewer.yamlError=Aan soo saari karin nuqulka OpenApi ''{0}'' ee barna
 # Button on the API keys list page that opens the form for creating an API key.
 adminApiKeys.index.newKey=Fure cusub ee API ah
 # Screen reader label for the links that filter the API keys list by active, retired, or expired.
-adminApiKeys.index.statusNav.ariaLabel=API key status
+adminApiKeys.index.statusNav.ariaLabel=Xaalada furaha API
 # Message shown when the API keys list is empty. {0} is the lowercase status being viewed, such as "active".
 adminApiKeys.index.noKeysFound=No {0} API keys found.
 # Label shown before the ID of an API key.
