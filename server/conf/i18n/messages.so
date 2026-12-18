@@ -1272,7 +1272,7 @@ adminQuestionForm.repeated.reference.beforeQuestionText=ee
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the first field.
 adminQuestionForm.repeated.reference.questionText=qoraalka su''aasha
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "question's text" and "help text."
-adminQuestionForm.repeated.reference.beforeHelpText=and optionally the
+adminQuestionForm.repeated.reference.beforeHelpText=iyo si ikhtiyaari ah
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the second field.
 adminQuestionForm.repeated.reference.helpText=help text.
 # Text before the examples "$this.parent" and "$this.parent.parent".
