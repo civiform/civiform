@@ -1991,7 +1991,7 @@ adminApplication.statusChange.applicant=Codsade:
 # Label preceding the name of the program.
 adminApplication.statusChange.program=Program:
 # Follows the name of the applicant.
-adminApplication.statusChange.noEmailContent=will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.
+adminApplication.statusChange.noEmailContent=Ma heli doono iimeyl sababtoo ah ma jirto nuxur iimeyl ah ee u degdan xaaladan. Ku xariir Maamulka CiviForm-kaaga si aad ugu darto iimeyl xaaladan.
 # Follows the name of the applicant.
 adminApplication.statusChange.noApplicantEmail=will not receive an email for this change since they have not provided an email address.
 # Label of a checkbox, as text before the name of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
