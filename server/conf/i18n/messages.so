@@ -409,9 +409,9 @@ adminTiGroupMembers.add=Ku dar
 # Column header for the name and email address of a group member.
 adminTiGroupMembers.members=Xubnaha
 # Column header for whether a group member has signed in.
-adminTiGroupMembers.status=Status
+adminTiGroupMembers.status=Xaalada
 # Column header for the button that removes a group member.
-adminTiGroupMembers.actions=Actions
+adminTiGroupMembers.actions=Ficillada
 # Status of a group member who has signed in.
 adminTiGroupMembers.signedIn=OK
 # Status of a group member who has never signed in.
