@@ -2680,9 +2680,9 @@ devtools.addressChecker.back=ወደ አበልጻጊ መሳሪያዎች ይመለ
 # Heading for the summary of the current address settings.
 devtools.addressChecker.settings.heading=አሁናዊ የአድራሻ ቅንብሮች
 # Label preceding whether address correction is enabled.
-devtools.addressChecker.settings.correction=Address Correction:
+devtools.addressChecker.settings.correction=የአድራሻ ማስተካከያ፦
 # Label preceding whether address validation is enabled.
-devtools.addressChecker.settings.validation=Address Validation:
+devtools.addressChecker.settings.validation=የአድራሻ ማረጋገጫ፦
 # Shown when an address setting is turned on.
 devtools.addressChecker.settings.enabled=Enabled
 # Shown when an address setting is turned off.
