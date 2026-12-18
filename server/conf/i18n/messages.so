@@ -2034,7 +2034,7 @@ adminProgramStatuses.defaultChange.to=ilaa
 # Warning shown when editing a status that emails applicants.
 adminProgramStatuses.emailDeletionWarning=Fadlan ogow in tirtirida qoraalka dhexe ee iimeylka ay sidookale tirtiri doonto fasiraadyo kasta ee lala xiriiriyo
 # Label of the checkbox that gives new applications this status.
-adminProgramStatuses.setDefault=Set as default status
+adminProgramStatuses.setDefault=U degso sida xaalad asali ah
 # Button that saves a status.
 adminProgramStatuses.confirm=Confirm
 # Screen reader label of the button that closes a dialog.
