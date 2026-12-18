@@ -1822,9 +1822,9 @@ adminProgramsList.publish.confirm=Daabac barnaamish
 # Heading of the warning shown before publishing every draft program.
 adminProgramsList.publishAll.warning.heading=Dhammaan su''aalaha qabyada ah ee barnaamijyada waa la daabici doonaa.
 # Explanation in the warning shown before publishing every draft program.
-adminProgramsList.publishAll.warning.description=Due to the nature of shared questions and versioning, all questions and programs will need to be published together.
+adminProgramsList.publishAll.warning.description=Si ku saleysan nooca su''aalaha iyo nooceynta ee la wadaagay, dhammaan su''aalaha iyo barnaamijyada waxey u baahan doonaan in lawada daabaco.
 # Shown when there are no draft programs or no draft questions to publish.
-adminProgramsList.publishAll.none=None
+adminProgramsList.publishAll.none=Ogow
 # Link to edit a draft program or draft question that is about to be published.
 adminProgramsList.publishAll.edit=Edit
 # Button that publishes every draft program and question.
