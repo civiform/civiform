@@ -1402,7 +1402,7 @@ adminQuestionForm.date.custom=Taariikhda gaarka ah
 # Label of the field for what applicants are asked to list, such as household members.
 adminQuestionForm.enumerator.entityType=Nooca hay''ada celiska ah (Maxaan kor dhigeynaa?)
 # Label of the field for the most files applicants can upload.
-adminQuestionForm.fileUpload.maxFiles=Maximum number of file uploads
+adminQuestionForm.fileUpload.maxFiles=Tirada ugu badan ee faylasha lasoo geliyo
 # Label of the field for the fewest characters an answer can have.
 adminQuestionForm.text.minLength=Minimum length
 # Label of the field for the most characters an answer can have.
