@@ -401,7 +401,7 @@ adminTiGroups.list.sort=Nooc
 #------------------------------------------------------------------------------#
 
 # Link back to the list of trusted intermediary groups.
-adminTiGroupMembers.back=Back to all intermediaries
+adminTiGroupMembers.back=Ku noqo dhammaan dhexdhexaadiyaasha
 # Label of the field for the email address of a member to add to the group.
 adminTiGroupMembers.emailAddress=Member email address
 # Button that adds a member to the group.
