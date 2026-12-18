@@ -2100,7 +2100,7 @@ adminProgramTranslations.englishText=Qoraalka English:
 #------------------------------------------------------------------------------#
 
 # Note at the top of the program form. {0} is a red asterisk.
-adminProgramForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
+adminProgramForm.requiredFieldsNote=Ogow: Godadka lagu calaamadeeyey {0} waa loo baahanyahay
 # Heading above the main settings of the program.
 adminProgramForm.setup.heading=Dejinta barnaamijka
 # Label of the field for the name of the program.
