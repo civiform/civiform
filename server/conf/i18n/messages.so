@@ -2073,7 +2073,7 @@ adminProgramTranslations.details.shortDescription=Qeexitaan barnaamij gaaban
 # Heading above one step of how to apply. {0} is the number of the step.
 adminProgramTranslations.step.heading=Tallaabada codsiga {0}
 # Label of the field for the translated title of a step.
-adminProgramTranslations.step.title=Title
+adminProgramTranslations.step.title=Cinwaan
 # Label of the field for the translated description of a step.
 adminProgramTranslations.step.description=Description
 # Heading above one application status. {0} is the name of the status.
