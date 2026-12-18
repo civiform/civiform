@@ -2321,7 +2321,7 @@ adminProgramImport.duplicates.one.useExisting.beforeLink=Adeegso
 # Option to create a copy of a question that already exists.
 adminProgramImport.duplicates.one.createDuplicate=Abuur su''aal cusub oo soo noqnoqtta
 # Option as text before the "existing question" link.
-adminProgramImport.duplicates.one.overwrite.beforeLink=Overwrite all instances of the
+adminProgramImport.duplicates.one.overwrite.beforeLink=Ku dul qor dhammaan meelaha kasoo muuqato
 # Visible text of the link to a question that already exists.
 adminProgramImport.duplicates.one.linkText=existing question
 # Heading shown after a program is imported.
