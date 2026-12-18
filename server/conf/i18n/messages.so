@@ -1394,7 +1394,7 @@ adminQuestionForm.date.anyPast=Taariikh kasta oo hore
 # Label of the selector for the latest date applicants can enter.
 adminQuestionForm.date.end=Taariikhda dhammaadka
 # Option that sets no limit on the latest date.
-adminQuestionForm.date.anyFuture=Any future date
+adminQuestionForm.date.anyFuture=Taariikh kasta ee mustaqbalka ah
 # Option that limits dates to the day the applicant applies.
 adminQuestionForm.date.applicationDate=Current date of application
 # Option that limits dates to one the admin enters.
