@@ -2732,7 +2732,7 @@ devtools.addressChecker.correction.unavailable=የአድራሻ ማስተካከ�
 # Heading for the results of an address correction lookup.
 devtools.addressChecker.correction.results.heading=የማስተካከያ ውጤቶችን ይፍቱ
 # Message shown when an address correction lookup has no results.
-devtools.addressChecker.correction.results.none=No results found
+devtools.addressChecker.correction.results.none=ምንም ውጤቶች አልተገኙም
 # Row header for the well-known ID of an address correction result.
 devtools.addressChecker.correction.results.wellKnownId=WellKnownId
 # Row header for how closely an address correction result matches the address entered.
