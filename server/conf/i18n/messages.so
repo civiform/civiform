@@ -2726,7 +2726,7 @@ devtools.addressChecker.correction.city=City
 # Label for the state of an address.
 devtools.addressChecker.correction.state=State
 # Label for the zip code of an address.
-devtools.addressChecker.correction.zip=Zip Code
+devtools.addressChecker.correction.zip=Koodhka ZIP
 # Heading of the alert shown when the address correction form is unavailable.
 devtools.addressChecker.correction.unavailable=Cannot show address correction tool
 # Heading for the results of an address correction lookup.
