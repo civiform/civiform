@@ -1306,7 +1306,7 @@ adminQuestionForm.adminId.existing=Aqoonsadaha maamule. Qiimahan lama bedeli kar
 # Label of the field for a note about the question that only admins see.
 adminQuestionForm.adminNote=Qoraalka su'aasha loogu talagalay adeegsi maamule oo keliya
 # Label of the selector for the enumerator the question belongs to.
-adminQuestionForm.enumerator=Question enumerator
+adminQuestionForm.enumerator=Kor-jiraha su''aasha
 # Label of the field for the URL that provides the locations of a map question.
 adminQuestionForm.geoJson.url=GeoJSON Endpoint URL
 # Hint for the field for the URL that provides the locations of a map question.
