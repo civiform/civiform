@@ -2257,9 +2257,9 @@ adminProgramImport.steps.export.description=Hel barnaamijkaaga oo ka dooro ikhti
 # Title of a step for importing a program.
 adminProgramImport.steps.paste.heading=Ku koobiyey koodhka JSON godka hoose
 # Description of a step for importing a program.
-adminProgramImport.steps.paste.description=Locate the JSON code in your browser or on your local device. Copy and paste the code into the field below.
+adminProgramImport.steps.paste.description=Meel ku sheeg koodhka JSON ee barawsarkaaga ama qalabkaaga maxaliga ah. Koobiyey oo ku dheji koodhka godka hoose.
 # Title of a step for importing a program.
-adminProgramImport.steps.preview.heading=Preview program before saving
+adminProgramImport.steps.preview.heading=Horey u eeg barnaamijka kahor intaadan keydin
 # Description of a step for importing a program.
 adminProgramImport.steps.preview.description=Review your program information, name and questions, for any errors. If something looks out of place, you can delete and start the process over.
 # Title of a step for importing a program.
