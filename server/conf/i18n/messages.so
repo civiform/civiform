@@ -2277,9 +2277,9 @@ adminProgramImport.json.label=Program JSON
 # Placeholder of the field for the program to import.
 adminProgramImport.json.placeholder=Ku dheji nuxurada faylka JSON sanduuqan.
 # Button that shows a preview of the program to import.
-adminProgramImport.json.preview=Preview program
+adminProgramImport.json.preview=Horey u  eeg barnaamijka
 # Button that restarts importing a program after an error.
-adminProgramImport.tryAgain=Try again
+adminProgramImport.tryAgain=Iskuday markale
 # Heading above the preview of the program to import.
 adminProgramImport.preview.heading=Program preview
 # Instructions above the preview of the program to import.
