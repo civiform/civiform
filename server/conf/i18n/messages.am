@@ -2570,7 +2570,7 @@ adminApiKeys.credentials.usage.linkText=API ሰነድን
 # Explanation of the credential formats as text after the API documentation link.
 adminApiKeys.credentials.usage.afterLink=ለዝርዝሮች ይመልከቱ።
 # Label preceding the secret token of a newly created API key.
-adminApiKeys.credentials.secretToken=API secret token:
+adminApiKeys.credentials.secretToken=API የሚስጥር ቶከን
 # Label preceding the username of a newly created API key.
 adminApiKeys.credentials.username=API username:
 # Label preceding the password of a newly created API key.
