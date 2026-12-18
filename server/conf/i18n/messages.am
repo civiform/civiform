@@ -2742,9 +2742,9 @@ devtools.addressChecker.serviceArea.form.ariaLabel=የአገልግሎት አካ�
 # Heading of the alert shown when the service area form is unavailable.
 devtools.addressChecker.serviceArea.unavailable=የአገልግሎት አካባቢ የማረጋገጫ መሳሪያን ማሳየት አይቻልም
 # Heading preceding the result of a service area check.
-devtools.addressChecker.serviceArea.results.heading=Validation Result:
+devtools.addressChecker.serviceArea.results.heading=የማረጋገጫ ውጤት፦
 # Heading for the table of service area results.
-devtools.addressChecker.serviceArea.results.details=Result Details
+devtools.addressChecker.serviceArea.results.details=የውጤት ዝርዝሮች
 # Column header for the ID of a service area.
 devtools.addressChecker.serviceArea.results.id=ServiceAreaId
 # Column header for whether a location is in a service area. This is a status, not a US state.
