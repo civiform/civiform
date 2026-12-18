@@ -1227,7 +1227,7 @@ adminQuestionsList.programs.removed=Su'aashan waa laga saaray:
 # Note shown below the list of programs that use a question.
 adminQuestionsList.programs.refreshNote=Ogow: Liiskan si otomaatig ah iskuma cusboonaysiinayo. Haddii wax ka beddelado lagu sameeyo barnaamij ku jira bog gooni ah, masoo muuqan doonaan ilaa bogga dib loo cusboonaysiiyo.
 # Question asked before a draft of a question is discarded.
-adminQuestionsList.discard.confirm=Ma hubtaa inaad rabtid inaad xoortid qabyada?
+adminQuestionsList.discard.confirm=Ma hubtaa inaad rabtid inaad xoortid qabyadan?
 # Button that confirms discarding a draft of a question.
 adminQuestionsList.discard.button=Xoor
 # Button that shows which programs use a question.
