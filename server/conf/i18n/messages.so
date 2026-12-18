@@ -1796,7 +1796,7 @@ adminProgramsList.demographics.downloadButton=Lasoo dag xogta qaab-dhismeed buls
 # Button that opens the form for creating a program.
 adminProgramsList.createProgram=Abuur barnaamij cusub
 # Button that opens a dialog for publishing every draft program.
-adminProgramsList.publishAllDrafts=Publish all drafts
+adminProgramsList.publishAllDrafts=Daabac dhammaan qabyada
 # Link to the page for importing a program from another CiviForm environment.
 adminProgramsList.importProgram=Import existing program
 # Describes the order of the programs in the list.
