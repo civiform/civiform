@@ -2730,7 +2730,7 @@ devtools.addressChecker.correction.zip=Koodhka ZIP
 # Heading of the alert shown when the address correction form is unavailable.
 devtools.addressChecker.correction.unavailable=Ma muujin karo agabka sixita cinwaanka
 # Heading for the results of an address correction lookup.
-devtools.addressChecker.correction.results.heading=Address Correction Results
+devtools.addressChecker.correction.results.heading=Natiijooyinnka Sixista Ciwaanka
 # Message shown when an address correction lookup has no results.
 devtools.addressChecker.correction.results.none=No results found
 # Row header for the well-known ID of an address correction result.
