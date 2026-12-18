@@ -2182,7 +2182,7 @@ adminProgramForm.confirmation.message=Fariin gaar ah oo lagu muujin doono bogga 
 # Button that saves a new program and goes to the next step of creating it.
 adminProgramForm.saveAndContinue=Keydi oo u sii wad tallaabada xigta
 # Button that saves changes to the program.
-adminProgramForm.save=Save
+adminProgramForm.save=Keydi
 # Link to the questions in the program. It is followed by an arrow.
 adminProgramForm.manageQuestions=Xaqiiji bedelka tijaabada-kahor?
 # Heading of the dialog shown when another program is already the pre-screener.
@@ -2194,9 +2194,9 @@ adminProgramForm.preScreenerChange.afterName=barnaamijka hadda.
 # Question asked before changing which program is the pre-screener.
 adminProgramForm.preScreenerChange.question=Ma jeclaan lahayd inaad xaqiijiso bedelka?
 # Button that confirms changing which program is the pre-screener.
-adminProgramForm.preScreenerChange.confirm=Confirm
+adminProgramForm.preScreenerChange.confirm=Xaqiiji
 # Screen reader label of the button that closes a dialog.
-adminProgramForm.close=Close
+adminProgramForm.close=Xidh
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM ADMINS - text for managing who administers a program          #
