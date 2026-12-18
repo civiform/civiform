@@ -2236,7 +2236,7 @@ adminProgramExport.json.copy=Koobiyey JSON
 # Button that downloads the exported program.
 adminProgramExport.json.download=Lasoo dag JSON
 # Screen reader label of the field that contains the exported program.
-adminProgramExport.json.label=Program JSON
+adminProgramExport.json.label=Barnaamijka JSON
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM IMPORT                                                        #
