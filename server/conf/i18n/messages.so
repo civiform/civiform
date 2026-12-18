@@ -1310,7 +1310,7 @@ adminQuestionForm.enumerator=Kor-jiraha su''aasha
 # Label of the field for the URL that provides the locations of a map question.
 adminQuestionForm.geoJson.url=URL-ka Qeybta Dambe ee GeoJSON
 # Hint for the field for the URL that provides the locations of a map question.
-adminQuestionForm.geoJson.hint=URL must be entered in order to configure question settings below.
+adminQuestionForm.geoJson.hint=URL-ka waa in la geliyaa sifo loogu xidho habeynada su'aasha hoose.
 # Heading above the settings of the question.
 adminQuestionForm.settings.heading=Question settings
 # Heading above the setting that makes the question a universal question.
