@@ -1800,7 +1800,7 @@ adminProgramsList.publishAllDrafts=Daabac dhammaan qabyada
 # Link to the page for importing a program from another CiviForm environment.
 adminProgramsList.importProgram=Soogeli barnaamijka jira
 # Describes the order of the programs in the list.
-adminProgramsList.sortOrder=Sorting by most recently updated
+adminProgramsList.sortOrder=Kukala soocaya kuwa ugu dambeyntii lasoo cusbooneysiiyey
 # Screen reader label of the links that switch between programs in use and disabled programs.
 adminProgramsList.statusNav.ariaLabel=Program status
 # Screen reader label of the button that closes a dialog.
