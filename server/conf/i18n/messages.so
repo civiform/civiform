@@ -1830,7 +1830,7 @@ adminProgramsList.publishAll.edit=Wax ka bedel
 # Button that publishes every draft program and question.
 adminProgramsList.publishAll.confirm=Daabac dhammaan barnaamijyada iyo su''aalaha qabyada ah
 # Button that closes a dialog without publishing.
-adminProgramsList.cancel=Cancel
+adminProgramsList.cancel=Baaji
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM CARD - text for a program in the program lists                #
@@ -1839,7 +1839,7 @@ adminProgramsList.cancel=Cancel
 # Marks the program that helps applicants find other programs.
 adminProgramCard.preScreener=Tijaabada-kadib
 # Marks a program that is hosted on another website.
-adminProgramCard.externalProgram=External program
+adminProgramCard.externalProgram=Barnaamij dibada ah
 # Label preceding the note admins wrote about a program.
 adminProgramCard.adminNote=Admin note:
 # Label preceding who can see a program.
