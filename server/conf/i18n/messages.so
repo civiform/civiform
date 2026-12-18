@@ -2261,9 +2261,9 @@ adminProgramImport.steps.paste.description=Meel ku sheeg koodhka JSON ee barawsa
 # Title of a step for importing a program.
 adminProgramImport.steps.preview.heading=Horey u eeg barnaamijka kahor intaadan keydin
 # Description of a step for importing a program.
-adminProgramImport.steps.preview.description=Review your program information, name and questions, for any errors. If something looks out of place, you can delete and start the process over.
+adminProgramImport.steps.preview.description=Dib u eeg macluumaadka barnaamijka, magaca iyo su'aalaha, wax cillado ah. Haddii eysan wax u ekeyn sax, waad tirtiri kartaa oo dib u bilaabi kartaa nidaamka.
 # Title of a step for importing a program.
-adminProgramImport.steps.save.heading=Save your program
+adminProgramImport.steps.save.heading=Keydi barnaamijkaaga
 # Description of a step for importing a program.
 adminProgramImport.steps.save.description=Click Save to save the program to this environment. You should now be able to view the program in your program list.
 # Heading above the form for importing a program.
