@@ -969,7 +969,7 @@ validation.invalidDateFormat.listItem=Geli taariikhda qaabka saxda ah ee loogu t
 # Error shown when the date must be today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.currentDateRequired.listItem=Geli taariikhda maanta loogu talagalay {0} #{1},
 # Error shown when the date is too far in the past. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
-validation.dateBeyondAllowablePast.listItem=Geli taariikhda {2}-dii sanno ee lasoo dhaafay oo loogu talagalay {0} #[1].
+validation.dateBeyondAllowablePast.listItem=Geli taariikhda {2}-dii sanno ee lasoo dhaafay oo loogu talagalay {0} #{1},
 # Error shown when the date is too far in the future. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
 validation.dateBeyondAllowableFuture.listItem=Geli taariikh ka yar {2} sanno ee mustaqbalka ah loogu talagalay {0} #[1].
 # Error shown when the date must be after today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
