@@ -413,7 +413,7 @@ adminTiGroupMembers.status=Xaalada
 # Column header for the button that removes a group member.
 adminTiGroupMembers.actions=Ficillada
 # Status of a group member who has signed in.
-adminTiGroupMembers.signedIn=Waayahay
+adminTiGroupMembers.signedIn=WAAYAHAY
 # Status of a group member who has never signed in.
 adminTiGroupMembers.notSignedIn=Wali lama gelin.
 # Button that removes a member from the group.
