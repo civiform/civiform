@@ -1368,11 +1368,11 @@ adminQuestionForm.option.text=Qoraalka ikhtiyaariga ah
 # Text before a "see how it works" link. Markdown is a format for styling text.
 adminQuestionForm.option.markdown=Qaar calaamadeyn ah ayaa la taageeraa,
 # Label of the field for the number of points an answer option is worth.
-adminQuestionForm.option.score=Score
+adminQuestionForm.option.score=Dhibco
 # Screen reader label of the button that moves an answer option up in the list.
-adminQuestionForm.option.moveUp=move up
+adminQuestionForm.option.moveUp=kor u durji
 # Screen reader label of the button that deletes an answer option.
-adminQuestionForm.option.delete=delete
+adminQuestionForm.option.delete=tirtir
 # Screen reader label of the button that moves an answer option down in the list.
 adminQuestionForm.option.moveDown=move down
 # Button that adds an answer option to the question.
