@@ -2267,7 +2267,7 @@ adminProgramImport.steps.save.heading=Keydi barnaamijkaaga
 # Description of a step for importing a program.
 adminProgramImport.steps.save.description=Guji Keydi si aad ugu keydiso barnaamijka deegaankan. Waxaad haddeertan awoodi doontaa inaad ku eegto barnaamijka liiska barnaamijkaaga.
 # Heading above the form for importing a program.
-adminProgramImport.json.heading=Program import
+adminProgramImport.json.heading=Soo-gelin barnaamijka
 # Instructions above the form for importing a program.
 adminProgramImport.json.instructions=To import a program, copy the JSON file content and paste into the box below.
 # Note about the largest program that can be imported.
