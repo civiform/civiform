@@ -18,11 +18,11 @@ import org.junit.runner.RunWith;
 import play.libs.ws.WSClient;
 import play.libs.ws.WSRequest;
 import play.libs.ws.WSResponse;
-import play.test.WithApplication;
 import repository.GeoJsonDataRepository;
+import services.ObjectMapperSingleton;
 
 @RunWith(JUnitParamsRunner.class)
-public final class GeoJsonClientTest extends WithApplication {
+public final class GeoJsonClientTest {
   private WSResponse wsResponse;
   private GeoJsonClient geoJsonClient;
 
@@ -32,7 +32,7 @@ public final class GeoJsonClientTest extends WithApplication {
   public void setUp() throws Exception {
     WSClient wsClient = mock(WSClient.class);
     GeoJsonDataRepository geoJsonDataRepository = mock(GeoJsonDataRepository.class);
-    ObjectMapper objectMapper = instanceOf(ObjectMapper.class);
+    ObjectMapper objectMapper = ObjectMapperSingleton.instance();
 
     geoJsonClient = new GeoJsonClient(wsClient, geoJsonDataRepository, objectMapper);
 

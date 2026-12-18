@@ -1,21 +1,21 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.settings.AdminSettingsIndexPageViewModel"*/-->
+<!--/*@thymesVar id="featureFlags" type="views.shared.FeatureFlags"*/-->
+<!--/* Settings page. The layout renders the H1 from the view's page heading. */-->
 <th:block th:fragment="content">
-  <div class="padding-x-4">
+  <div class="padding-y-4">
     <div class="grid-row">
-      <div class="grid-col-3 desktop-lg:grid-col-2 padding-right-4">
-        <!--/* admin_settings_view.ts scrolls to a section when one of these
-               links is clicked. USWDS top-* utilities stop at 24px, so the
-               nav sticks at top-0 and its padding/negative margin pair clears
-               the fixed admin header, the same 72px as the main padding. */-->
+      <div class="grid-col-3 padding-right-4">
+        <!--/* The links are plain anchors to the section headings. The new
+               header scrolls with the page, so the nav sticks at top-0 with a
+               little breathing room. The legacy header is fixed, and USWDS
+               top-* utilities stop at 24px, so there the padding/negative
+               margin pair clears its 72px. */-->
         <div
           id="admin-settings-side-nav"
-          class="position-sticky top-0 padding-top-9 margin-top-neg-9"
+          class="position-sticky top-0"
+          th:classappend="${featureFlags.isAdminUiMigrationUxRedesignScEnabled()} ? 'padding-top-2 margin-top-neg-2' : 'padding-top-9 margin-top-neg-9'"
         >
-          <h1
-            class="margin-top-2 margin-bottom-3"
-            th:text="#{adminSettings.heading}"
-          ></h1>
           <nav th:aria-label="#{adminSettings.sectionsNav.ariaLabel}">
             <ul class="usa-sidenav">
               <li class="usa-sidenav__item">
@@ -43,7 +43,7 @@
         th:action="${model.formActionUrl}"
         method="POST"
         id="settings-update-form"
-        class="grid-col-9 desktop-lg:grid-col-10 maxw-desktop margin-bottom-5"
+        class="grid-col-9"
       >
         <input
           hidden

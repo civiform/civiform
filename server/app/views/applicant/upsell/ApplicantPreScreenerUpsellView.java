@@ -60,12 +60,12 @@ public final class ApplicantPreScreenerUpsellView extends ApplicantBaseView {
         "upsellLoginUrl",
         controllers.routes.LoginController.applicantLogin(Optional.of(applyToProgramsUrl)).url());
 
-    // In Thymeleaf, there's no easy way to construct a hyperlink inside a localized string
-    String linkHref = settingsManifest.getCommonIntakeMoreResourcesLinkHref(params.request()).get();
-    String linkText = settingsManifest.getCommonIntakeMoreResourcesLinkText(params.request()).get();
-    String linkHtml =
-        "<a href=\"" + linkHref + "\" target=\"_blank\" class=\"usa-link\">" + linkText + "</a>";
-    context.setVariable("moreResourcesLinkHtml", linkHtml);
+    context.setVariable(
+        "moreResourcesLinkHref",
+        settingsManifest.getCommonIntakeMoreResourcesLinkHref(params.request()).get());
+    context.setVariable(
+        "moreResourcesLinkText",
+        settingsManifest.getCommonIntakeMoreResourcesLinkText(params.request()).get());
 
     final String goBackHref;
     if (settingsManifest.getProgramSlugUrlsEnabled(params.request())) {

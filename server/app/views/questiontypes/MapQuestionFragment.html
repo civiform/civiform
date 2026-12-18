@@ -470,12 +470,21 @@
         <h4 class="usa-alert__heading"></h4>
         <p
           class="usa-alert__text"
-          th:with="homepageText=#{map.homepage},
-             contactUsText=#{map.contactUs},
-             homepageHTML='<a class=\'usa-link\' href=\'' + ${homeUrl} + '\'>' + ${homepageText} + '</a>',
-             contactUsHTML='<a class=\'usa-link\' href=\'mailto:' + ${supportEmail} + '\'>' + ${contactUsText} + '</a>'"
-          th:utext="#{map.geoJsonErrorText(${homepageHTML}, ${contactUsHTML})}"
-        ></p>
+          th:with="errorText=#{map.geoJsonErrorText('%HOME%', '%CONTACT%')},
+             afterHome=${#strings.substringAfter(errorText, '%HOME%')}"
+        >
+          [[${#strings.substringBefore(errorText, '%HOME%')}]]<a
+            class="usa-link"
+            th:href="${homeUrl}"
+            th:text="#{map.homepage}"
+          ></a
+          >[[${#strings.substringBefore(afterHome, '%CONTACT%')}]]<a
+            class="usa-link"
+            th:href="|mailto:${supportEmail}|"
+            th:text="#{map.contactUs}"
+          ></a
+          >[[${#strings.substringAfter(afterHome, '%CONTACT%')}]]
+        </p>
       </div>
     </div>
   </div>
