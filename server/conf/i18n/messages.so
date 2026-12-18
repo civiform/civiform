@@ -2744,7 +2744,7 @@ devtools.addressChecker.serviceArea.unavailable=Ma tusin karo agabka goobta ansi
 # Heading preceding the result of a service area check.
 devtools.addressChecker.serviceArea.results.heading=Natiijada Ansixinta:
 # Heading for the table of service area results.
-devtools.addressChecker.serviceArea.results.details=Result Details
+devtools.addressChecker.serviceArea.results.details=Faahfaahinada Natiijada:
 # Column header for the ID of a service area.
 devtools.addressChecker.serviceArea.results.id=ServiceAreaId
 # Column header for whether a location is in a service area. This is a status, not a US state.
