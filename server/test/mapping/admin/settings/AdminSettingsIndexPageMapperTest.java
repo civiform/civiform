@@ -315,6 +315,128 @@ public final class AdminSettingsIndexPageMapperTest {
     assertThat(onlySetting(map(), "Miscellaneous").isReadOnly()).isTrue();
   }
 
+  private void stubDefaultDisplayValue(SettingDescription settingDescription, String value) {
+    when(settingsManifest.getSettingDefaultDisplayValue(eq(settingDescription)))
+        .thenReturn(Optional.of(value));
+  }
+
+  @Test
+  public void map_marksWriteableSettingThatDiffersFromDefaultAsOverridden() {
+    SettingDescription flag = setting("MY_FLAG", SettingType.BOOLEAN);
+    setSections(section("Feature Flags", ImmutableList.of(flag)));
+    stubDisplayValue(flag, "TRUE");
+    stubDefaultDisplayValue(flag, "FALSE");
+
+    Setting setting = onlySetting(map(), "Feature Flags");
+
+    assertThat(setting.isOverridden()).isTrue();
+    assertThat(setting.getDefaultValue()).isEqualTo("FALSE");
+  }
+
+  @Test
+  public void map_settingMatchingDefaultIsNotOverridden() {
+    SettingDescription flag = setting("MY_FLAG", SettingType.BOOLEAN);
+    setSections(section("Feature Flags", ImmutableList.of(flag)));
+    stubDisplayValue(flag, "TRUE");
+    stubDefaultDisplayValue(flag, "TRUE");
+
+    assertThat(onlySetting(map(), "Feature Flags").isOverridden()).isFalse();
+  }
+
+  @Test
+  public void map_settingWithNoDefaultSetToValueIsOverridden() {
+    SettingDescription logoUrl = setting("LOGO_URL", SettingType.STRING);
+    setSections(section("Branding", ImmutableList.of(logoUrl)));
+    stubDisplayValue(logoUrl, "https://example.com/logo.png");
+
+    Setting setting = onlySetting(map(), "Branding");
+
+    assertThat(setting.isOverridden()).isTrue();
+    assertThat(setting.getDefaultValue()).isEmpty();
+  }
+
+  @Test
+  public void map_unsetSettingWithBlankDefaultIsNotOverridden() {
+    SettingDescription logoUrl = setting("LOGO_URL", SettingType.STRING);
+    setSections(section("Branding", ImmutableList.of(logoUrl)));
+    stubDefaultDisplayValue(logoUrl, "  ");
+
+    assertThat(onlySetting(map(), "Branding").isOverridden()).isFalse();
+  }
+
+  @Test
+  public void map_readOnlySettingIsNeverOverridden() {
+    SettingDescription imageTag =
+        setting("IMAGE_TAG", SettingType.STRING, SettingMode.ADMIN_READABLE);
+    setSections(section("Miscellaneous", ImmutableList.of(imageTag)));
+    stubDisplayValue(imageTag, "latest");
+    stubDefaultDisplayValue(imageTag, "other");
+
+    assertThat(onlySetting(map(), "Miscellaneous").isOverridden()).isFalse();
+  }
+
+  @Test
+  public void map_setsAnchorIdAndCurrentValue() {
+    SettingDescription flag = setting("MY_FLAG", SettingType.BOOLEAN);
+    setSections(section("Feature Flags", ImmutableList.of(flag)));
+    stubDisplayValue(flag, "TRUE");
+
+    Setting setting = onlySetting(map(), "Feature Flags");
+
+    assertThat(setting.getAnchorId()).isEqualTo("setting-MY_FLAG");
+    assertThat(setting.getCurrentValue()).isEqualTo("TRUE");
+  }
+
+  @Test
+  public void map_currentValueIgnoresRejectedValue() {
+    SettingDescription themeColor = setting("THEME_COLOR_PRIMARY", SettingType.STRING);
+    setSections(section("Branding", ImmutableList.of(themeColor)));
+    stubDisplayValue(themeColor, "#01587d");
+    ImmutableMap<String, UpdateError> errors =
+        ImmutableMap.of("THEME_COLOR_PRIMARY", UpdateError.create("#19baff", "Bad contrast"));
+
+    assertThat(onlySetting(map(Optional.of(errors)), "Branding").getCurrentValue())
+        .isEqualTo("#01587d");
+  }
+
+  @Test
+  public void map_listsOverriddenSettingsInPageOrder() {
+    SettingDescription flag = setting("MY_FLAG", SettingType.BOOLEAN);
+    SettingDescription defaultFlag = setting("DEFAULT_FLAG", SettingType.BOOLEAN);
+    SettingDescription logoUrl = setting("LOGO_URL", SettingType.STRING);
+    SettingDescription subsectionSetting = setting("SUB_SETTING", SettingType.STRING);
+    setSections(
+        section("Feature Flags", ImmutableList.of(flag, defaultFlag)),
+        section(
+            "Branding",
+            ImmutableList.of(logoUrl),
+            section("Sub", ImmutableList.of(subsectionSetting))));
+    stubDisplayValue(flag, "TRUE");
+    stubDefaultDisplayValue(flag, "FALSE");
+    stubDisplayValue(defaultFlag, "FALSE");
+    stubDefaultDisplayValue(defaultFlag, "FALSE");
+    stubDisplayValue(logoUrl, "https://example.com/logo.png");
+    stubDisplayValue(subsectionSetting, "changed");
+    stubDefaultDisplayValue(subsectionSetting, "original");
+
+    assertThat(map().getOverriddenSettings())
+        .extracting(Setting::getVariableName, Setting::getCurrentValue, Setting::getDefaultValue)
+        .containsExactly(
+            tuple("MY_FLAG", "TRUE", "FALSE"),
+            tuple("LOGO_URL", "https://example.com/logo.png", ""),
+            tuple("SUB_SETTING", "changed", "original"));
+  }
+
+  @Test
+  public void map_hasNoOverriddenSettingsWhenAllAreDefault() {
+    SettingDescription flag = setting("MY_FLAG", SettingType.BOOLEAN);
+    setSections(section("Feature Flags", ImmutableList.of(flag)));
+    stubDisplayValue(flag, "FALSE");
+    stubDefaultDisplayValue(flag, "FALSE");
+
+    assertThat(map().getOverriddenSettings()).isEmpty();
+  }
+
   @Test
   public void map_setsErrorToastIdWhenTheUpdateFailed() {
     AdminSettingsIndexPageViewModel model =

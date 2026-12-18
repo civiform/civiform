@@ -1,4 +1,5 @@
 <!--/*@thymesVar id="model" type="views.admin.settings.AdminSettingsIndexPageViewModel"*/-->
+<!--/*@thymesVar id="featureFlags" type="views.shared.FeatureFlags"*/-->
 <!--/*
   One server setting: its variable name, its description rendered from
   markdown, and the input for its type.
@@ -8,14 +9,18 @@
 */-->
 <div
   th:fragment="setting(setting)"
+  th:id="${setting.anchorId}"
   th:data-testid="|${setting.variableName}-container|"
   class="grid-col-12 desktop:grid-col-6 margin-bottom-4"
+  th:classappend="${featureFlags.isAdminUiMigrationUxRedesignScEnabled()} ? '' : 'cf-legacy-header-anchor'"
 >
   <!--/* The max width sits on this wrapper, not the grid column: a capped
          column stops filling half the row, so wide screens fit three. */-->
   <div class="maxw-mobile-lg">
+    <!--/* Settings changed from their default value have a red name. */-->
     <div
       class="text-bold text-break-all"
+      th:classappend="${setting.overridden} ? 'text-red' : ''"
       th:text="${setting.variableName}"
     ></div>
     <div class="font-sans-2xs" th:utext="${setting.descriptionHtml}"></div>
@@ -43,5 +48,12 @@
         ></div>
       </th:block>
     </th:block>
+    <!--/* Styled like the "Read-only" note (SettingInputs :: readOnlyText). */-->
+    <div
+      th:if="${setting.overridden}"
+      th:data-testid="|default-${setting.variableName}|"
+      class="usa-hint font-sans-3xs margin-top-1"
+      th:text="${#strings.isEmpty(setting.defaultValue)} ? 'Default: (empty)' : |Default: ${setting.defaultValue}|"
+    ></div>
   </div>
 </div>

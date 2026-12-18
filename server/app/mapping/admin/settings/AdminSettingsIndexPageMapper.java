@@ -73,13 +73,26 @@ public final class AdminSettingsIndexPageMapper {
     successMessage.ifPresent(message -> flashToasts.add(flashToast(message, ToastType.SUCCESS)));
     warningMessage.ifPresent(message -> flashToasts.add(flashToast(message, ToastType.WARNING)));
 
+    ImmutableList.Builder<Setting> overriddenSettings = ImmutableList.builder();
+    sections.forEach(section -> collectOverriddenSettings(section, overriddenSettings));
+
     return AdminSettingsIndexPageViewModel.builder()
         .formActionUrl(routes.AdminSettingsController.update().url())
         .sections(sections)
+        .overriddenSettings(overriddenSettings.build())
         .flashToasts(flashToasts.build())
         // Legacy toasts were built with a random id.
         .errorToastId(errorMessages.isPresent() ? UUID.randomUUID().toString() : null)
         .build();
+  }
+
+  /** Adds the section's overridden settings, then its subsections', in page order. */
+  private static void collectOverriddenSettings(
+      Section section, ImmutableList.Builder<Setting> overriddenSettings) {
+    section.getSettings().stream().filter(Setting::isOverridden).forEach(overriddenSettings::add);
+    section
+        .getSubsections()
+        .forEach(subsection -> collectOverriddenSettings(subsection, overriddenSettings));
   }
 
   private static FlashToast flashToast(String message, ToastType type) {
@@ -138,6 +151,10 @@ public final class AdminSettingsIndexPageMapper {
         settingsManifest
             .getSettingDisplayValue(request, settingDescription)
             .filter(displayValue -> !displayValue.isBlank());
+    Optional<String> defaultValue =
+        settingsManifest
+            .getSettingDefaultDisplayValue(settingDescription)
+            .filter(displayValue -> !displayValue.isBlank());
     Optional<UpdateError> updateError =
         errorMessages.flatMap(
             errors -> Optional.ofNullable(errors.get(settingDescription.variableName())));
@@ -145,8 +162,12 @@ public final class AdminSettingsIndexPageMapper {
     Setting.SettingBuilder setting =
         Setting.builder()
             .variableName(settingDescription.variableName())
+            .anchorId("setting-" + settingDescription.variableName())
+            .currentValue(value.orElse(""))
             .descriptionHtml(civiFormMarkdown.render(settingDescription.settingDescription()))
             .readOnly(settingDescription.isReadOnly())
+            .overridden(!settingDescription.isReadOnly() && !value.equals(defaultValue))
+            .defaultValue(defaultValue.orElse(""))
             .allowableValues(ImmutableList.of());
 
     // A switch expression so that a new SettingType is a compile error rather
