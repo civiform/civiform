@@ -1326,7 +1326,7 @@ adminQuestionForm.primaryApplicantInfo.notUniversal=Kama dhigi kartid su''aashan
 # Heading above the settings that control whether answers are in the demographic export.
 adminQuestionForm.demographic.heading=Habeynada xogta gaarka ah ee qaab-dhismeedka aadanaha
 # Explanation of the demographic export settings.
-adminQuestionForm.demographic.description=The setting below only controls what is exported in the demographic export. Answers are always exported via the API.
+adminQuestionForm.demographic.description=Habeynada hoose keliya waxey xakameeyaan waxa lasoo geliyo ee ah qaab-dhismeedka aadanaha. Jawaaabaha waxaa marwalba laga soo geliyaa API.
 # Option that leaves answers out of the demographic export.
 adminQuestionForm.demographic.exclude=Don''t include in demographic export
 # Option that includes answers in the demographic export.
