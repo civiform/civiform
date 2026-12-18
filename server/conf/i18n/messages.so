@@ -1290,7 +1290,7 @@ adminQuestionForm.image.existing.beforeFileName=Fayl ayaa haddeertan loo soo gel
 # Text after the name of the image already uploaded for the question.
 adminQuestionForm.image.existing.afterFileName=. Doorashada fayl cusub waxey bedeli doontaa.
 # Hint for the image upload field. {0} is a number of megabytes.
-adminQuestionForm.image.maxSize=The maximum size for image upload is {0}MB.
+adminQuestionForm.image.maxSize=Cabbirka ugu weyn ee soogelin sawir waa [0]MB.
 # Button that deletes the image uploaded for the question.
 adminQuestionForm.image.delete=Delete image
 # Heading above the fields applicants cannot see.
