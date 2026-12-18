@@ -2669,7 +2669,7 @@ devtools.debug.title=እክሎችን የማስተካከያ መሳሪያዎች
 # Description for the debug tools section of the dev tools page.
 devtools.debug.description=እክሎችን የማስተካከያ ድጋፎች
 # Button text to log blank lines to the server console.
-devtools.debug.logBlankLines=Log blank lines to console
+devtools.debug.logBlankLines=ባዶ መስመሮችን ወደ ኮንሶል ያስገቡ
 
 #------------------------------------------------------------------------------#
 #  DEV ADDRESS CHECKER - text for the developer address tools page             #
