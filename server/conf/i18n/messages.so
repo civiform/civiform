@@ -2081,9 +2081,9 @@ adminProgramTranslations.status.heading=Xaalada codsiga: {0}
 # Label of the field for the translated name of a status.
 adminProgramTranslations.status.name=Status name
 # Label of the field for the translated email applicants get when they are given a status.
-adminProgramTranslations.status.email=Email content
+adminProgramTranslations.status.email=Nuxurka iimeylka
 # Heading above one screen of the application. {0} is the number of the screen.
-adminProgramTranslations.screen.heading=Screen {0}
+adminProgramTranslations.screen.heading=Shaashada  {0}
 # Label of the field for the translated name of a screen.
 adminProgramTranslations.screen.name=Screen name
 # Label of the field for the translated description of a screen.
