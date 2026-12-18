@@ -1378,7 +1378,7 @@ adminQuestionForm.option.moveDown=hoos u durji
 # Button that adds an answer option to the question.
 adminQuestionForm.option.add=Ku dar ikhtiyaar jawaab
 # Question for the Yes/No setting that controls whether applicants can enter post office box addresses.
-adminQuestionForm.address.allowPoBox=Allow post office boxes?
+adminQuestionForm.address.allowPoBox=Oggolow sanduuqayada xafiiska boostada?
 # Label of the field for the fewest options applicants must select.
 adminQuestionForm.checkbox.minChoices=Minimum number of choices required
 # Label of the field for the most options applicants can select.
