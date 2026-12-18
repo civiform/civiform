@@ -1294,7 +1294,7 @@ adminQuestionForm.image.maxSize=Cabbirka ugu weyn ee soogelin sawir waa [0]MB.
 # Button that deletes the image uploaded for the question.
 adminQuestionForm.image.delete=Tirtir sawir
 # Heading above the fields applicants cannot see.
-adminQuestionForm.adminSection.heading=Visible to administrators only
+adminQuestionForm.adminSection.heading=U muuqata maamuleyaasha oo keliya
 # Label of the field for the unique name of a new question.
 adminQuestionForm.adminId.new=Administrative identifier. This value can''t be changed later
 # Hint for the field for the unique name of a new question.
