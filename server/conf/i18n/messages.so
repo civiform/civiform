@@ -2162,7 +2162,7 @@ adminProgramForm.notifications.allSubmissions=U dir Maamuleyaasha Barnaamijka og
 # Heading above the setting that requires applicants to log in.
 adminProgramForm.loginOnly.heading=Geli keliya codsiyada
 # Label of the checkbox that requires applicants to log in.
-adminProgramForm.loginOnly.require=Require applicants to log in to apply to this program
+adminProgramForm.loginOnly.require=Uga baaho codsadayaasha iney galaan si ay codsadaan barnaamijkan
 # Heading above the long description of the program.
 adminProgramForm.overview.heading=Program overview
 # Label of the field for the long description of the program.
