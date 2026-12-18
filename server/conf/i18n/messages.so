@@ -2331,7 +2331,7 @@ adminProgramImport.saved.description= {0} iyo su''aalaheeda waxaa lasoo geliyey 
 # Button that opens the imported program.
 adminProgramImport.saved.viewProgram=Eeg barnaamijka
 # Button that restarts the import page for another program.
-adminProgramImport.saved.importAnother=Import another program
+adminProgramImport.saved.importAnother=Soo geli barnaamij kale
 
 #------------------------------------------------------------------------------#
 #  ADMIN REPORTING                                                             #
