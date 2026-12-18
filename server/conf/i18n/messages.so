@@ -1410,7 +1410,7 @@ adminQuestionForm.text.maxLength=Dhererka ugu badan
 # Label of the field for the smallest number applicants can enter.
 adminQuestionForm.number.min=Qiimaha ugu yar
 # Label of the field for the largest number applicants can enter.
-adminQuestionForm.number.max=Maximum value
+adminQuestionForm.number.max=Qiimaha ugu badan
 # Explanation of which phone numbers a phone question accepts.
 adminQuestionForm.phone.description=This supports only US and CA phone numbers. If you need other international numbers, please use a Text question.
 # Label above the answer options a yes/no question can show.
