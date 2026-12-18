@@ -2040,7 +2040,7 @@ adminProgramStatuses.confirm=Confirm
 # Screen reader label of the button that closes a dialog.
 adminProgramStatuses.close=Close
 # Heading of the dialog that confirms deleting a status.
-adminProgramStatuses.delete.heading=Delete this status
+adminProgramStatuses.delete.heading=Wax ka bedel xaaladan
 # Warning shown before deleting a status.
 adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
 # Label of the field for the name of a status.
