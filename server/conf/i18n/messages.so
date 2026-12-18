@@ -1266,7 +1266,7 @@ adminQuestionForm.applicantSection.heading=U muuqda codsadayaasha
 # Explanation shown when a question belongs to an enumerator, a question that asks applicants to list entities such as household members.
 adminQuestionForm.repeated.description=Adigoo dooranaya kor-jire, waxaad abuureysaa su'aal celis ah - su'aal loo weydiiyey hay'ad kasta oo celis ah ee uu kor-geeyey codsadaha.
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part before "$this".
-adminQuestionForm.repeated.reference.beforeThis=Fadlan tixraac codsadaha - lagu qeexay magaca hay'ada celiska ah si loo siiyo codsadaha xog guud oo ku saabsan hay'ada lagu soo celiyay ee ay ka jawaabayaan su'aasha iyadoo la isticmaalayo
+adminQuestionForm.repeated.reference.beforeThis=Fadlan tixraac codsadaha - lagu qeexay magaca hay''ada celiska ah si loo siiyo codsadaha xog guud oo ku saabsan hay'ada lagu soo celiyay ee ay ka jawaabayaan su'aasha iyadoo la isticmaalayo
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "$this" and "question's text".
 adminQuestionForm.repeated.reference.beforeQuestionText=ee ku jira
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the first field.
