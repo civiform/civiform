@@ -1346,9 +1346,9 @@ adminQuestionForm.displayMode.description=Waxey tani xakameysaa haddii su''aasha
 # Option that shows the question to applicants.
 adminQuestionForm.displayMode.visible=Muuqata - La tusiyey Codsadayaasha
 # Option that hides the question from applicants.
-adminQuestionForm.displayMode.hidden=Hidden - Not shown to Applicants
+adminQuestionForm.displayMode.hidden=Qarsoon - Lama tusinin Codsadayaasha
 # Button that leaves the question form or closes a dialog without saving.
-adminQuestionForm.cancel=Cancel
+adminQuestionForm.cancel=Baaji
 # Button that creates the question.
 adminQuestionForm.create=Create
 # Button that saves changes to the question.
