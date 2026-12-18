@@ -1221,9 +1221,9 @@ adminQuestionsList.programs.cannotArchive=Su'aalaha lama keydin karo maadaama ay
 # Text preceding a list of programs that use a question.
 adminQuestionsList.programs.used=Su'aasha waxaa lagu adeegsaday:
 # Text preceding a list of programs whose draft adds a question.
-adminQuestionsList.programs.added=This question is added to:
+adminQuestionsList.programs.added=Su'aashan waxaa lagu daray:
 # Text preceding a list of programs whose draft removes a question.
-adminQuestionsList.programs.removed=This question is removed from:
+adminQuestionsList.programs.removed=Su'aashan waxaa laga saaray:
 # Note shown below the list of programs that use a question.
 adminQuestionsList.programs.refreshNote=Note: This list does not automatically refresh. If edits are made to a program in a separate tab, they won''t be reflected until the page has been refreshed.
 # Question asked before a draft of a question is discarded.
