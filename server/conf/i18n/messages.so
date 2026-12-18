@@ -2032,7 +2032,7 @@ adminProgramStatuses.defaultChange.from=laga bilaabo {0} ilaa
 # Part of a sentence asking to confirm the default status when there was none before. It is followed by the new default status.
 adminProgramStatuses.defaultChange.to=ilaa
 # Warning shown when editing a status that emails applicants.
-adminProgramStatuses.emailDeletionWarning=Please be aware that clearing the email body will also clear any associated translations
+adminProgramStatuses.emailDeletionWarning=Fadlan ogow in tirtirida qoraalka dhexe ee iimeylka ay sidookale tirtiri doonto fasiraadyo kasta ee lala xiriiriyo
 # Label of the checkbox that gives new applications this status.
 adminProgramStatuses.setDefault=Set as default status
 # Button that saves a status.
