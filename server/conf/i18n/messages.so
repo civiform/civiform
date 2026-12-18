@@ -1892,7 +1892,7 @@ adminApplicationsList.filter.search=Ku raadi magaca, iimeyl, taleefon lambar, am
 # Label of the selector that filters applications by status.
 adminApplicationsList.filter.status=Xaalada codsiga
 # Heading above the options that are not a specific status.
-adminApplicationsList.filter.status.general=General
+adminApplicationsList.filter.status.general=Guud
 # Option that shows applications with any status.
 adminApplicationsList.filter.status.any=Xaalad kasta ee codsi
 # Option that shows applications that have no status.
@@ -1916,11 +1916,11 @@ adminApplicationsList.bulkStatus.result=Cusbooneysii xaalad
 # Screen reader label of the checkbox that selects every application.
 adminApplicationsList.table.selectAll=Dooro dhammaan codsiyada
 # Column header for the name of the applicant.
-adminApplicationsList.table.name=Name
+adminApplicationsList.table.name=Magaca
 # Column header for whether the applicant is eligible.
 adminApplicationsList.table.eligibility=U-qalmitaa
 # Column header for the status of the application.
-adminApplicationsList.table.status=Status
+adminApplicationsList.table.status=Xaalada
 # Column header for the date the application was submitted.
 adminApplicationsList.table.submissionDate=Taariikhda gudbinta
 # Column header for the email address of whoever submitted the application.
