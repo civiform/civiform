@@ -1798,7 +1798,7 @@ adminProgramsList.createProgram=Abuur barnaamij cusub
 # Button that opens a dialog for publishing every draft program.
 adminProgramsList.publishAllDrafts=Daabac dhammaan qabyada
 # Link to the page for importing a program from another CiviForm environment.
-adminProgramsList.importProgram=Import existing program
+adminProgramsList.importProgram=Soogeli barnaamijka jira
 # Describes the order of the programs in the list.
 adminProgramsList.sortOrder=Sorting by most recently updated
 # Screen reader label of the links that switch between programs in use and disabled programs.
