@@ -2124,7 +2124,7 @@ adminProgramForm.type.default.description=Kaarka Macluumaadka ee barnaamijkan wu
 # Option for a program that is hosted on another website.
 adminProgramForm.type.external=External program
 # Explanation of the external program option.
-adminProgramForm.type.external.description=This program''s informational card will open program details on an external website.
+adminProgramForm.type.external.description=Kaarka macluumaadka barnaamijkan wuxuu ku furmi doonaa faahfaahinada barnaamij ee ku jira mareeg dibada ah.
 # Option for the program that helps applicants find other programs.
 adminProgramForm.type.preScreener=Pre-screener
 # Explanation of the pre-screener option.
