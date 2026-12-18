@@ -1959,9 +1959,9 @@ adminApplication.status=Status:
 # Placeholder of the selector for the status of the application.
 adminApplication.status.placeholder=Choose an option:
 # Button that opens the note about the application, and the heading of the dialog it opens.
-adminApplication.note.edit=Edit note
+adminApplication.note.edit=Wax ka bedel qoraalka
 # Button that opens a dialog for writing a note about the application.
-adminApplication.note.add=Add note
+adminApplication.note.add=Ku dar qoraal
 # Button that downloads the application as a PDF file.
 adminApplication.exportPdf=Export to PDF
 # Shown instead of the date the application was submitted when the date is unknown.
