@@ -1302,7 +1302,7 @@ adminQuestionForm.adminId.hint=Waxaa tani loo adeegsan doonaa in lagu aqoonsado 
 # Text preceding a preview of how the unique name of the question appears in the API.
 adminQuestionForm.adminId.apiPreview=Ugu muuqda API-ga sida:
 # Label of the unique name of an existing question.
-adminQuestionForm.adminId.existing=Administrative identifier. This value can''t be changed
+adminQuestionForm.adminId.existing=Aqoonsadaha maamule. Qiimahan lama bedeli karo
 # Label of the field for a note about the question that only admins see.
 adminQuestionForm.adminNote=Question note for administrative use only
 # Label of the selector for the enumerator the question belongs to.
