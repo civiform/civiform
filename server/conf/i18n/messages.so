@@ -2042,7 +2042,7 @@ adminProgramStatuses.close=Close
 # Heading of the dialog that confirms deleting a status.
 adminProgramStatuses.delete.heading=Wax ka bedel xaaladan
 # Warning shown before deleting a status.
-adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
+adminProgramStatuses.delete.warning=Digniin: Waxey tani sidookale saari doonntaa nuxur kasta oo fasiran ee xaalada iyo qoraalka dhexe ee iimeylka.
 # Label of the field for the name of a status.
 adminProgramStatuses.name=Status name
 # Label of the field for the email applicants get when they are given a status.
