@@ -2265,7 +2265,7 @@ adminProgramImport.steps.preview.description=Dib u eeg macluumaadka barnaamijka,
 # Title of a step for importing a program.
 adminProgramImport.steps.save.heading=Keydi barnaamijkaaga
 # Description of a step for importing a program.
-adminProgramImport.steps.save.description=Click Save to save the program to this environment. You should now be able to view the program in your program list.
+adminProgramImport.steps.save.description=Guji Keydi si aad ugu keydiso barnaamijka deegaankan. Waxaad haddeertan awoodi doontaa inaad ku eegto barnaamijka liiska barnaamijkaaga.
 # Heading above the form for importing a program.
 adminProgramImport.json.heading=Program import
 # Instructions above the form for importing a program.
