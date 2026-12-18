@@ -1433,7 +1433,7 @@ adminQuestionTranslations.details.editDefault=(edit default)
 # Shown instead of answer options for yes/no questions, which are already translated.
 adminQuestionTranslations.yesNoNote=Ikhtiyaarada su''aasha Haa/Maya iyo kuwa hore loo fasiray.
 # Heading above the answer options that can be translated.
-adminQuestionTranslations.answerOptions.heading=Answer options
+adminQuestionTranslations.answerOptions.heading=Ikhtiyaaro jawaab
 # Heading above the map question settings that can be translated.
 adminQuestionTranslations.settings.heading=Settings
 # Text before the "see how it works" link. Markdown is a format for styling text.
