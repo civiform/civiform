@@ -1386,7 +1386,7 @@ adminQuestionForm.checkbox.maxChoices=Tirada ikhtiyaarada ugu badan ee la oggoly
 # Heading above the settings that limit which dates applicants can enter.
 adminQuestionForm.date.heading=Heyndaabyada ansixinta
 # Explanation of the settings that limit which dates applicants can enter.
-adminQuestionForm.date.description=Set the parameters for allowable values for this date question below.
+adminQuestionForm.date.description=U deji heyndaabyada qiimaha la oggolyahay ee su''aasha taariikhda hoose.
 # Label of the selector for the earliest date applicants can enter.
 adminQuestionForm.date.start=Start date
 # Option that sets no limit on the earliest date.
