@@ -1182,7 +1182,7 @@ map.locationNameLabel=Magaca furaha
 # Label for maximum number of locations field
 map.maxLocationSelectionsLabel=Doorashooyinka goobta ee ugu badan
 # Tooltip on the asterisk that marks a required field.
-map.requiredTooltip=required
+map.requiredTooltip=loo baahanyahay
 # Label for setting text field
 map.settingTextLabel=Qoraalka digniinta
 # Label for value field
