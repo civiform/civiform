@@ -1382,7 +1382,7 @@ adminQuestionForm.address.allowPoBox=Oggolow sanduuqayada xafiiska boostada?
 # Label of the field for the fewest options applicants must select.
 adminQuestionForm.checkbox.minChoices=Tirada ikhtiyaarada ugu yar ee loo baahanyahay
 # Label of the field for the most options applicants can select.
-adminQuestionForm.checkbox.maxChoices=Maximum number of choices allowed
+adminQuestionForm.checkbox.maxChoices=Tirada ikhtiyaarada ugu badan ee la oggolyahay
 # Heading above the settings that limit which dates applicants can enter.
 adminQuestionForm.date.heading=Validation parameters
 # Explanation of the settings that limit which dates applicants can enter.
