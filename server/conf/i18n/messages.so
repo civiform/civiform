@@ -2716,7 +2716,7 @@ devtools.addressChecker.validation=Aqoonsi
 # Hint explaining how the options in the service area selector are written.
 devtools.addressChecker.validation.hint=Qaabta: calaamad (attribute=id)
 # Screen reader label for the address correction form.
-devtools.addressChecker.correction.form.ariaLabel=Find Correction Results
+devtools.addressChecker.correction.form.ariaLabel=Hel Natiijooyinka Sixitaanka
 # Label for the first address line.
 devtools.addressChecker.correction.address1=Address 1
 # Label for the second address line.
