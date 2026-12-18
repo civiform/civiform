@@ -2700,7 +2700,7 @@ devtools.addressChecker.reset=ዳግም ጀምር
 # Tooltip on the asterisk that marks a required field.
 devtools.addressChecker.required=ያስፈልጋል
 # Text preceding the list of reasons an address tool is unavailable.
-devtools.addressChecker.likelyReasons=Likely reasons:
+devtools.addressChecker.likelyReasons=ሊሆኑ የሚችሉ ምክንያቶች፦
 # Reason an address tool is unavailable. {0} is the name of a server setting.
 devtools.addressChecker.noEndpoints={0} has no endpoints
 # Reason an address tool is unavailable. {0} is the name of a server setting.
