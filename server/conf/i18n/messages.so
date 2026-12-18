@@ -2166,7 +2166,7 @@ adminProgramForm.loginOnly.require=Uga baaho codsadayaasha iney galaan si ay cod
 # Heading above the long description of the program.
 adminProgramForm.overview.heading=Dulmarka barnaamijka
 # Label of the field for the long description of the program.
-adminProgramForm.overview.description=Long program description
+adminProgramForm.overview.description=Qeexista dheer ee barnaamijka
 # Heading above the steps that tell applicants how to apply.
 adminProgramForm.steps.heading=How to apply
 # Label of the field for the title of a step. {0} is the number of the step.
