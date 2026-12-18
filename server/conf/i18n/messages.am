@@ -2587,9 +2587,9 @@ adminSettings.sectionsNav.ariaLabel=የቅንብሮች ክፍሎች
 # Button that saves the admin settings form.
 adminSettings.saveChanges=ለውጦችን ይቀይሩ
 # Error shown when the admin settings form could not be saved because of invalid values.
-adminSettings.saveError=That update didn''t look quite right. Please fix the errors in the form and try saving again.
+adminSettings.saveError=ያ ዝመና ትክክል አይመስልም። እባክዎ በቅጹ ላይ ያሉትን ስህተቶች ያስተካክሉ እና እንደገና ለማስቀመጥ ይሞክሩ።
 # Placeholder shown in a setting field that has no value.
-adminSettings.emptyPlaceholder=empty
+adminSettings.emptyPlaceholder=ባዶ
 # Option that turns a setting on.
 adminSettings.true=True
 # Option that turns a setting off.
