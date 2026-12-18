@@ -1233,7 +1233,7 @@ adminQuestionsList.discard.button=Xoor
 # Button that shows which programs use a question.
 adminQuestionsList.card.seeList=Eeg liiska
 # Label preceding the administrative identifier of a question.
-adminQuestionsList.card.adminId=Aqoonsiga Maamulala:
+adminQuestionsList.card.adminId=Aqoonsiga (ID) Maamulala:
 # Label preceding the note admins wrote about a question.
 adminQuestionsList.card.adminNote=Qoraalka maamulka:
 # Text preceding the date a question was last edited.
