@@ -2232,7 +2232,7 @@ adminProgramExport.description=Si aad u rarto barnaamij, ama koobiyey nuxurka fa
 # Heading above the exported program. {0} is the name of the program.
 adminProgramExport.json.heading=Dhoofinta JSON ee loogu talagalay {0}
 # Button that copies the exported program.
-adminProgramExport.json.copy=Copy JSON
+adminProgramExport.json.copy=Koobiyey JSON
 # Button that downloads the exported program.
 adminProgramExport.json.download=Download JSON
 # Screen reader label of the field that contains the exported program.
