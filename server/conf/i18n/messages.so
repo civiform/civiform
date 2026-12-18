@@ -1217,7 +1217,7 @@ adminQuestionsList.total=Wadarta Su'aalaha: [0]
 # Screen reader label of the button that closes a dialog.
 adminQuestionsList.modal.close=Xidh
 # Warning shown above the list of programs that use a question the admin tried to archive.
-adminQuestionsList.programs.cannotArchive=This question cannot be archived since there are still programs using it. Please remove all usages from the below programs before attempting to archive.
+adminQuestionsList.programs.cannotArchive=Su'aalaha lama keydin karo maadaama ay wali jiraan barnaamijyo adeegsanayo. Fadlan ka saar dhammaan adeegsiyada barnaamijyada hoose kahor intaadan isku dayin inaad keydiso.
 # Text preceding a list of programs that use a question.
 adminQuestionsList.programs.used=This question is used in:
 # Text preceding a list of programs whose draft adds a question.
