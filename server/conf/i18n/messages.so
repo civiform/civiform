@@ -2128,7 +2128,7 @@ adminProgramForm.type.external.description=Kaarka macluumaadka barnaamijkan wuxu
 # Option for the program that helps applicants find other programs.
 adminProgramForm.type.preScreener=Tijaabo-kahor
 # Explanation of the pre-screener option.
-adminProgramForm.type.preScreener.description=This program informational card will always appear at the top of the Programs and Services page. Only one program can be a screener.
+adminProgramForm.type.preScreener.description=Kaarka macluumaadka barnaamijkan wuxuu had iyo jeer kasoo muuuqan doonaa qeybta sare ee bogga Barnaamijyada iyo Adeegyada. Keliya hal barnaamij ayaa noqon kara tijaabo.
 # Heading above the options for whether applicants who are not eligible can apply.
 adminProgramForm.eligibility.heading=Program eligibility gating
 # Option that stops applicants who are not eligible from applying.
