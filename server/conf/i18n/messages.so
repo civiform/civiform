@@ -2506,9 +2506,9 @@ adminApiKeys.card.id=AQOONSI:
 # Label shown before the IP subnets allowed to use an API key.
 adminApiKeys.card.allowedSubnets=Kuwa hoose ee la oggolyahay:
 # Label shown before the date an API key expires.
-adminApiKeys.card.expiresOn=Expires on:
+adminApiKeys.card.expiresOn=Wuxuu dhacayaa:
 # When an API key was created. {0} is a date.
-adminApiKeys.card.created=Created {0}
+adminApiKeys.card.created=La abuurey {0}
 # Who created an API key. {0} identifies the admin who created it.
 adminApiKeys.card.createdBy=Created by {0}
 # The IP address that last used an API key. {0} is an IP address, or "N/A" if the key has not been used.
