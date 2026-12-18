@@ -2243,7 +2243,7 @@ adminProgramExport.json.label=Barnaamijka JSON
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramImport.back=Back to all programs
+adminProgramImport.back=Ku noqo dhammaan barnaamijyada
 # Heading of the page for importing a program from another CiviForm environment.
 adminProgramImport.heading=Soo geli barnaamij jira
 # Explanation of importing a program.
@@ -2273,7 +2273,7 @@ adminProgramImport.json.instructions=Si aad u soo geliso barnaamij, koobiyey nux
 # Note about the largest program that can be imported.
 adminProgramImport.json.sizeNote=Ogow: Barnaamijyada ka ballaaran 256,000 oo xarfo ah waxey sababi doonaan cillad. Haddii aad u baahantahay inaad soo geliso barnaamij ka weyn, fadlan la xariir kooxda injineernimada.
 # Screen reader label of the field for the program to import.
-adminProgramImport.json.label=Program JSON
+adminProgramImport.json.label=Barnaamijka JSON
 # Placeholder of the field for the program to import.
 adminProgramImport.json.placeholder=Ku dheji nuxurada faylka JSON sanduuqan.
 # Button that shows a preview of the program to import.
@@ -2299,7 +2299,7 @@ adminProgramImport.duplicates.all.createDuplicates=Abuur su''aalo soo noqnoqda o
 # Option to replace the questions that already exist.
 adminProgramImport.duplicates.all.overwrite=Ku dul qor dhammaan soo noqnoqshada su''aalaha jira
 # Button that saves the imported program.
-adminProgramImport.preview.save=Save
+adminProgramImport.preview.save=KEYDI
 # Button that discards the preview and restarts importing a program.
 adminProgramImport.preview.startOver=Tirtir oo dib u bilow
 # Marks a question that already exists in this environment.
