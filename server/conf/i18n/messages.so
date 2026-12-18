@@ -2271,7 +2271,7 @@ adminProgramImport.json.heading=Soo-gelin barnaamijka
 # Instructions above the form for importing a program.
 adminProgramImport.json.instructions=Si aad u soo geliso barnaamij, koobiyey nuxurka faylka JSON oo ku dheji sanduuqa hoose.
 # Note about the largest program that can be imported.
-adminProgramImport.json.sizeNote=Note: Programs larger than 256,000 characters will cause an error. If you need to import a larger program, please contact the engineering team.
+adminProgramImport.json.sizeNote=Ogow: Barnaamijyada ka ballaaran 256,000 oo xarfo ah waxey sababi doonaan cillad. Haddii aad u baahantahay inaad soo geliso barnaamij ka weyn, fadlan la xariir kooxda injineernimada.
 # Screen reader label of the field for the program to import.
 adminProgramImport.json.label=Program JSON
 # Placeholder of the field for the program to import.
