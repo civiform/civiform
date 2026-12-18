@@ -1416,7 +1416,7 @@ adminQuestionForm.phone.description=Waxey tani taageertaa keliya lambarada talee
 # Label above the answer options a yes/no question can show.
 adminQuestionForm.yesNo.selectOptions=Dooro ikhtiyaaro jawaab ah
 # Label preceding the unique name of an answer option.
-adminQuestionForm.yesNo.adminId=Aqoonsiga Maamul"
+adminQuestionForm.yesNo.adminId=Aqoonsiga Maamul:
 # Label preceding the text of an answer option.
 adminQuestionForm.yesNo.optionText=Ikhtaarka qoraalka
 
