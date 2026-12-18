@@ -1356,7 +1356,7 @@ adminQuestionForm.update=Cusbooneysii
 # Question asked before a question stops being a universal question.
 adminQuestionForm.removeUniversal.heading=Ma hubtaa inaad ka saartid su''aashan sedka su''aalaha guud?
 # Explains what happens when a question stops being a universal question. {0} is the type of question, such as "Text".
-adminQuestionForm.removeUniversal.description=This question will no longer be set as a recommended {0} question.
+adminQuestionForm.removeUniversal.description=Su''aashan looma dajin doono sida su''aal lagu taliyey.
 # Button that confirms a question should stop being a universal question.
 adminQuestionForm.removeUniversal.confirm=Remove from universal questions
 # Screen reader label of the button that closes a dialog.
