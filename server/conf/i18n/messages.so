@@ -2152,7 +2152,7 @@ adminProgramForm.visibility.tiOnly=Dhexdhexaadiyaha la-aaminsanyahay oo keliya
 # Option that shows the program only to trusted intermediaries the admin selects.
 adminProgramForm.visibility.selectedTi=U muuqata dhexdhexaadiye la-aaminsanyahay oo keliya
 # Option that turns off the program.
-adminProgramForm.visibility.disabled=Disabled
+adminProgramForm.visibility.disabled=La xirey
 # Label of the field for the URL of a program hosted on another website.
 adminProgramForm.externalLink=Ku xir mareegta barnaamijka
 # Heading above the email notification setting.
@@ -2168,7 +2168,7 @@ adminProgramForm.overview.heading=Dulmarka barnaamijka
 # Label of the field for the long description of the program.
 adminProgramForm.overview.description=Qeexista dheer ee barnaamijka
 # Heading above the steps that tell applicants how to apply.
-adminProgramForm.steps.heading=How to apply
+adminProgramForm.steps.heading=Sida loogu dabaqo
 # Label of the field for the title of a step. {0} is the number of the step.
 adminProgramForm.steps.title=Cinwaanka tallaabada {0}
 # Label of the field for the description of a step. {0} is the number of the step.
