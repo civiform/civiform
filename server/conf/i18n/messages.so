@@ -2217,14 +2217,14 @@ adminProgramAdmins.existing.email=Iimeylka maamulka
 # Column header for the button that removes an admin.
 adminProgramAdmins.existing.actions=Ficilo
 # Button that removes an admin from the program.
-adminProgramAdmins.existing.delete=Delete
+adminProgramAdmins.existing.delete=Tirtir
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM EXPORT                                                        #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramExport.back=Back to all programs
+adminProgramExport.back=Ku noqo dhammaan barnaamijyada
 # Heading of the page for exporting a program to another CiviForm environment.
 adminProgramExport.heading=Rar barnaamij
 # Instructions for exporting a program.
