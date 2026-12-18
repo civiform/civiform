@@ -84,6 +84,7 @@
       th:text="#{placeholder.noDropdownSelection}"
     ></option>
     <option
+      class="cf-multi-option-question-option cf-multi-option-value"
       th:each="option,iterator: ${singleSelectQuestion.getOptions()}"
       th:value="${option.id()}"
       th:text="${option.optionText()}"

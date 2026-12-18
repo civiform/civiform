@@ -18,6 +18,7 @@ export enum QuestionType {
   YES_NO = 'Yes/No',
   RADIO_BUTTON = 'Radio Button',
   CHECKBOX = 'Checkbox',
+  DROPDOWN = 'Dropdown',
 }
 
 export default class PreviewController {
@@ -169,6 +170,7 @@ export default class PreviewController {
         }
         case QuestionType.RADIO_BUTTON:
         case QuestionType.CHECKBOX:
+        case QuestionType.DROPDOWN:
           PreviewController.addOptionObservers({
             questionSettings,
             questionPreviewContainer,
@@ -377,7 +379,7 @@ export default class PreviewController {
       previewOption.remove()
     })
 
-    for (const configuredOption of configuredOptions) {
+    configuredOptions.forEach((configuredOption, index) => {
       const newPreviewOption = previewOptionTemplate.cloneNode(
         true,
       ) as HTMLElement
@@ -399,8 +401,19 @@ export default class PreviewController {
         ADD_ATTR: ['target'],
       })
 
+      // Clones keep the template's input id / label for. Give each preview option a
+      // unique pair so clicking a radio or checkbox selects that option, not the first.
+      const optionInput =
+        newPreviewOption.querySelector<HTMLInputElement>('input')
+      const optionLabel = newPreviewOption.querySelector('label')
+      if (optionInput && optionLabel) {
+        const uniqueId = `preview-multi-option-${index}`
+        optionInput.id = uniqueId
+        optionLabel.htmlFor = uniqueId
+      }
+
       previewQuestionOptionContainer.appendChild(newPreviewOption)
-    }
+    })
   }
 
   private static createFilterElement(

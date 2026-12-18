@@ -91,6 +91,17 @@ test.describe('Radio button question for applicant flow', () => {
         'blue',
       ])
 
+      // Clicking a preview option must select that option, not always the first
+      // (preview.ts clones one template per answer and must unique-ify id/for).
+      const previewRadios = page.locator('#sample-question input[type="radio"]')
+      await page
+        .locator('#sample-question .cf-multi-option-question-option')
+        .nth(1)
+        .locator('label')
+        .click()
+      await expect(previewRadios.nth(1)).toBeChecked()
+      await expect(previewRadios.nth(0)).not.toBeChecked()
+
       // Empty options renders default text.
       await adminQuestions.createRadioButtonQuestion(
         {
