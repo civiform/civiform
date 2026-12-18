@@ -1308,7 +1308,7 @@ adminQuestionForm.adminNote=Qoraalka su'aasha loogu talagalay adeegsi maamule oo
 # Label of the selector for the enumerator the question belongs to.
 adminQuestionForm.enumerator=Kor-jiraha su''aasha
 # Label of the field for the URL that provides the locations of a map question.
-adminQuestionForm.geoJson.url=GeoJSON Endpoint URL
+adminQuestionForm.geoJson.url=URL-ka Qeybta Dambe ee GeoJSON
 # Hint for the field for the URL that provides the locations of a map question.
 adminQuestionForm.geoJson.hint=URL must be entered in order to configure question settings below.
 # Heading above the settings of the question.
