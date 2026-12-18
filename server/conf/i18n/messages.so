@@ -2249,7 +2249,7 @@ adminProgramImport.heading=Soo geli barnaamij jira
 # Explanation of importing a program.
 adminProgramImport.description=Soo geli barnaamij kujira deegaan kale deegaankan.
 # Heading above the steps for importing a program.
-adminProgramImport.steps.heading=How to import a program
+adminProgramImport.steps.heading=Sida loo soo geliyo barnaamij
 # Title of a step for importing a program.
 adminProgramImport.steps.export.heading=Export your program from your other environment
 # Description of a step for importing a program.
