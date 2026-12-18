@@ -979,7 +979,7 @@ validation.pastDateRequired.listItem=Taariikhda loogu talagalay {0} #[1] waa ine
 # Error shown when the date is earlier than the earliest allowed date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is the earliest allowed date.
 validation.dateTooFarInPast.listItem=Taariikhda loogu talagalay {0} #[1] waa iney ahaataa kadib [2].
 # Error shown when the date is later than the latest allowed date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is the latest allowed date.
-validation.dateTooFarInFuture.listItem=The date for {0} #{1} must be before {2}.
+validation.dateTooFarInFuture.listItem=Taariikhda loogu talagalay {0} #[1]. waa iney ahaataa kahor [2].
 # Error shown when the date is outside the allowed range. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is the earliest allowed date and {3} is the latest.
 validation.dateNotInRange.listItem=The date for {0} #{1} must be between {2} and {3}.
 placeholder.entityName=Naanaysta {0}
