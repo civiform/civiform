@@ -2136,7 +2136,7 @@ adminProgramForm.eligibility.gating=Keliya oggolow dadka degan iney gudbiyaab co
 # Option that lets applicants who are not eligible apply.
 adminProgramForm.eligibility.notGating=U oggolow dadka degan iney gudbiyaan codsiyo xitaa haddii eysan buuxinin shuruudaha
 # Heading above the setting that scores applications based on their answers.
-adminProgramForm.scoring.heading=Application scoring - apply answer option scores to submitted applications
+adminProgramForm.scoring.heading=Dhibceynta codsiga - dabaq ikhtiyaarka jawaabta natiijooyinnka ee codsiyada la gudbiyey
 # Label of the checkbox that scores applications based on their answers.
 adminProgramForm.scoring.enable=Enable application scoring
 # Heading above the categories a program can be tagged with.
