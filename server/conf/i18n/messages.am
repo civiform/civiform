@@ -2706,7 +2706,7 @@ devtools.addressChecker.noEndpoints={0} ምንም የመጨረሻ ነጥቦች �
 # Reason an address tool is unavailable. {0} is the name of a server setting.
 devtools.addressChecker.notEnabled={0} አልነቃም
 # Label for the latitude of a location.
-devtools.addressChecker.latitude=Latitude/Y
+devtools.addressChecker.latitude=ላሊትዩድ/Y
 # Label for the longitude of a location.
 devtools.addressChecker.longitude=Longitude/X
 # Label for the field for the well-known ID, a number identifying the coordinate system of a location.
