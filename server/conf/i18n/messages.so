@@ -2518,7 +2518,7 @@ adminApiKeys.card.callCount=Tirada wicitaanka: {0}
 # When an API key was retired. {0} is a date.
 adminApiKeys.card.retired=Hawlgabey {0}
 # Column header for the name of a program an API key can access.
-adminApiKeys.card.programName=Program name
+adminApiKeys.card.programName=Magaca barnaamijka
 # Column header for the URL-friendly identifier of a program an API key can access.
 adminApiKeys.card.programSlug=Dixriga barnaamijka
 # Column header for the type of access an API key has to a program.
@@ -2528,7 +2528,7 @@ adminApiKeys.card.retireKey=Furaha hawlgabka
 # Message shown instead of the new API key form when there are no published programs.
 adminApiKeys.new.noPrograms=Waa inaad abuurtaa oo daabacdaa barnaamij kahor intaadan abuurin fure API ah.
 # Heading for the name section of the new API key form.
-adminApiKeys.new.name.heading=Name
+adminApiKeys.new.name.heading=Magaca
 # Description of the name section of the new API key form.
 adminApiKeys.new.name.description=Magaca uu biniaadim akhrin karo ee lagu aqoonsanayo furahan API-ga UI-gan.
 # Label for the name field on the new API key form.
