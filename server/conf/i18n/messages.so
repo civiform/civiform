@@ -2354,11 +2354,11 @@ content.timeToCompleteP99=Waqtiga la dhameystiraayo (p99)
 # Text on button to download CSV file
 button.downloadCsv=Soo deji CSV
 # Caption for the table showing submissions by month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
-caption.submissionsByMonth.v2=Submissions by month
+caption.submissionsByMonth.v2=Gudbinada si bil ku saabsan
 # Column header for month
 content.month=Bisha
 # Heading above the numbered notes that explain the time to complete columns in a reporting table
-heading.reportingNotes=Notes
+heading.reportingNotes=Qoraalo
 # Screen reader label for a numbered link in a reporting table column header that jumps to the matching note below the table. {0} is the note number.
 link.ariaLabel.reportingNote=Qoraal {0}
 # Note explaining the 25th percentile time to complete column in a reporting table
