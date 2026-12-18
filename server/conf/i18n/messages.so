@@ -1366,7 +1366,7 @@ adminQuestionForm.option.adminId=Aqoonsiga Maamulaha
 # Label of the field for the text of an answer option.
 adminQuestionForm.option.text=Qoraalka ikhtiyaariga ah
 # Text before a "see how it works" link. Markdown is a format for styling text.
-adminQuestionForm.option.markdown=Some markdown is supported,
+adminQuestionForm.option.markdown=Qaar calaamadeyn ah ayaa la taageeraa,
 # Label of the field for the number of points an answer option is worth.
 adminQuestionForm.option.score=Score
 # Screen reader label of the button that moves an answer option up in the list.
