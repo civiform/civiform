@@ -3,6 +3,7 @@ import {
   GeoJSONSource,
   LngLatLike,
   Map as MapLibreMap,
+  NavigationControl,
   Popup,
   setWorkerUrl,
 } from 'maplibre-gl'
@@ -347,6 +348,9 @@ const renderMap = (mapId: string, mapData: MapData): MapLibreMap => {
   const settings: MapSettings = mapData.settings
   const geoJson: FeatureCollection = mapData.geoJson
   const map = createMap(mapId, geoJson)
+  map.addControl(
+    new NavigationControl({showZoom: true, showCompass: false}),
+  )
 
   const canvas: HTMLCanvasElement = map.getCanvas()
   canvas.setAttribute('aria-label', getMessages().mapRegionAltText)
