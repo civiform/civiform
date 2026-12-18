@@ -2568,7 +2568,7 @@ adminApiKeys.credentials.usage.beforeLink=Xogta aqoonsiga API-ga waxaa lagu heli
 # Visible text of the API documentation link on the credentials page.
 adminApiKeys.credentials.usage.linkText=API documentation
 # Explanation of the credential formats as text after the API documentation link.
-adminApiKeys.credentials.usage.afterLink=for details.
+adminApiKeys.credentials.usage.afterLink=wixii faahfaahin ah
 # Label preceding the secret token of a newly created API key.
 adminApiKeys.credentials.secretToken=API secret token:
 # Label preceding the username of a newly created API key.
