@@ -2574,7 +2574,7 @@ adminApiKeys.credentials.secretToken=API የሚስጥር ቶከን
 # Label preceding the username of a newly created API key.
 adminApiKeys.credentials.username=API የተጠቃሚ ስም
 # Label preceding the password of a newly created API key.
-adminApiKeys.credentials.password=API password:
+adminApiKeys.credentials.password=API የይለፍ ቃል፦
 
 #------------------------------------------------------------------------------#
 #  ADMIN SETTINGS                                                              #
