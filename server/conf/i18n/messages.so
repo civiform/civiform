@@ -2550,7 +2550,7 @@ adminApiKeys.new.subnet.description.afterLink=ee loo oggol yahay inay codsiyo u 
 # Label for the allowed subnets field on the new API key form.
 adminApiKeys.new.subnet.label=subnetka furaha API
 # Heading for the allowed programs section of the new API key form.
-adminApiKeys.new.programs.heading=Allowed programs
+adminApiKeys.new.programs.heading=Barnaamijyada la oggolyahay
 # Description of the allowed programs section of the new API key form.
 adminApiKeys.new.programs.description=Select the programs this key grants read access to.
 # Error shown when the new API key form is submitted with no programs selected.
