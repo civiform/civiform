@@ -2228,7 +2228,7 @@ adminProgramExport.back=Back to all programs
 # Heading of the page for exporting a program to another CiviForm environment.
 adminProgramExport.heading=Rar barnaamij
 # Instructions for exporting a program.
-adminProgramExport.description=To export a program, either copy the JSON file content or download the JSON file to your local device.
+adminProgramExport.description=Si aad u rarto barnaamij, ama koobiyey nuxurka faylka JSON ama ugu dagsato faylka JSON qalabkaaga maxaliga ah.
 # Heading above the exported program. {0} is the name of the program.
 adminProgramExport.json.heading=JSON export for {0}
 # Button that copies the exported program.
