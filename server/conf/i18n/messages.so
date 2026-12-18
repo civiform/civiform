@@ -1437,9 +1437,9 @@ adminQuestionTranslations.answerOptions.heading=Ikhtiyaaro jawaab
 # Heading above the map question settings that can be translated.
 adminQuestionTranslations.settings.heading=Settings
 # Text before the "see how it works" link. Markdown is a format for styling text.
-adminQuestionTranslations.markdown.beforeLink=Markdown is supported,
+adminQuestionTranslations.markdown.beforeLink=Calaamadeynta waa la taageeraa,
 # Visible text of the link to an explanation of markdown.
-adminQuestionTranslations.markdown.linkText=see how it works
+adminQuestionTranslations.markdown.linkText=arag sida ay u shaqeyso
 # Label above the original English text of a field being translated.
 adminQuestionTranslations.englishText=English text:
 
