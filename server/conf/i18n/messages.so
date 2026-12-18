@@ -1414,7 +1414,7 @@ adminQuestionForm.number.max=Qiimaha ugu badan
 # Explanation of which phone numbers a phone question accepts.
 adminQuestionForm.phone.description=Waxey tani taageertaa keliya lambarada taleefonka ee US iyo CA. Haddii aad u baahantahay lambaro kale ee caalami ah, fadlan isticmaal su''aal qoraal ah.
 # Label above the answer options a yes/no question can show.
-adminQuestionForm.yesNo.selectOptions=Select answer options
+adminQuestionForm.yesNo.selectOptions=Dooro ikhtiyaaro jawaab ah
 # Label preceding the unique name of an answer option.
 adminQuestionForm.yesNo.adminId=Admin ID:
 # Label preceding the text of an answer option.
