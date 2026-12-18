@@ -1398,7 +1398,7 @@ adminQuestionForm.date.anyFuture=Taariikh kasta ee mustaqbalka ah
 # Option that limits dates to the day the applicant applies.
 adminQuestionForm.date.applicationDate=Taariikhda hadda ee codsiga
 # Option that limits dates to one the admin enters.
-adminQuestionForm.date.custom=Custom date
+adminQuestionForm.date.custom=Taariikhda gaarka ah
 # Label of the field for what applicants are asked to list, such as household members.
 adminQuestionForm.enumerator.entityType=Repeated entity type (What are we enumerating?)
 # Label of the field for the most files applicants can upload.
