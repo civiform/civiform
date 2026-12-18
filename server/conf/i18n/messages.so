@@ -963,7 +963,7 @@ validation.dayRequired.listItem=Geli maalin loogu talagalay {0} #[1].
 # Error shown when the day of a date is not between 1 and 31. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.dayInvalid.listItem=Geli maalin sax ah laga bilaabo 1 ilaa 31 loogu talagalay {0} #[1].
 # Error shown when the year of a date does not have 4 digits. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.yearMustBeFourDigits.listItem=Enter a 4-digit year for {0} #{1}, for example 1996.
+validation.yearMustBeFourDigits.listItem=Geli sannad 4-xaraf ah loogu talagalay {0} #[1], tusaale 1996
 # Error shown when a date is not in a valid format. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
 validation.invalidDateFormat.listItem=Enter a date in the correct format for {0} #{1}.
 # Error shown when the date must be today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
