@@ -1983,7 +1983,7 @@ adminApplication.note.save=Save
 # Screen reader label of the button that closes a dialog.
 adminApplication.close=Close
 # Label preceding the old and new status of the application.
-adminApplication.statusChange.label=Status Change:
+adminApplication.statusChange.label=Bedel Xaalad:
 # Follows the new status of the application.
 adminApplication.statusChange.visible=(visible to applicant)
 # Label preceding the name of the applicant.
