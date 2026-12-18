@@ -2180,7 +2180,7 @@ adminProgramForm.confirmation.preview=Dulmarka fariinta xaqiijinta ee hadda:
 # Label of the field for the confirmation message.
 adminProgramForm.confirmation.message=Fariin gaar ah oo lagu muujin doono bogga xaqiijinta kadib codsi ayaa la gudbiyey. Waxaad isticmaali kartaa fariintan si aad u sharaxdo tallaabooyinka xiga ee nidaamka codsiga iyo/ama bidhaamisid barnaamijyada kale si aad u codsato.
 # Button that saves a new program and goes to the next step of creating it.
-adminProgramForm.saveAndContinue=Save and continue to next step
+adminProgramForm.saveAndContinue=Keydi oo u sii wad tallaabada xigta
 # Button that saves changes to the program.
 adminProgramForm.save=Save
 # Link to the questions in the program. It is followed by an arrow.
