@@ -1812,7 +1812,7 @@ adminProgramsList.demographics.dateRange=Codsiyo la gudbiyey
 # Label of the field for the start of the date range.
 adminProgramsList.demographics.from=Taariiikhda bilowga
 # Label of the field for the end of the date range.
-adminProgramsList.demographics.until=End date
+adminProgramsList.demographics.until=Taariikhda dhammmaadka
 # Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
 adminProgramsList.publish.missingUniversalQuestions=Digniin: Barnaamijkan ma adeegsado dhammaan su''aalaha guud ee lagu taliyey.
 # Advice shown below the warning about universal questions.
@@ -1826,7 +1826,7 @@ adminProgramsList.publishAll.warning.description=Si ku saleysan nooca su''aalaha
 # Shown when there are no draft programs or no draft questions to publish.
 adminProgramsList.publishAll.none=Ogow
 # Link to edit a draft program or draft question that is about to be published.
-adminProgramsList.publishAll.edit=Edit
+adminProgramsList.publishAll.edit=Wax ka bedel
 # Button that publishes every draft program and question.
 adminProgramsList.publishAll.confirm=Daabac dhammaan barnaamijyada iyo su''aalaha qabyada ah
 # Button that closes a dialog without publishing.
