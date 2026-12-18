@@ -2077,7 +2077,7 @@ adminProgramTranslations.step.title=Cinwaan
 # Label of the field for the translated description of a step.
 adminProgramTranslations.step.description=Description
 # Heading above one application status. {0} is the name of the status.
-adminProgramTranslations.status.heading=Application status: {0}
+adminProgramTranslations.status.heading=Xaalada codsiga: {0}
 # Label of the field for the translated name of a status.
 adminProgramTranslations.status.name=Status name
 # Label of the field for the translated email applicants get when they are given a status.
