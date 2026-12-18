@@ -2319,7 +2319,7 @@ adminProgramImport.duplicates.one.optionsDisabled=Ikhtiyaarada qaar waa dansanyi
 # Option as text before the "existing question" link.
 adminProgramImport.duplicates.one.useExisting.beforeLink=Adeegso
 # Option to create a copy of a question that already exists.
-adminProgramImport.duplicates.one.createDuplicate=Create a new duplicate question
+adminProgramImport.duplicates.one.createDuplicate=Abuur su''aal cusub oo soo noqnoqtta
 # Option as text before the "existing question" link.
 adminProgramImport.duplicates.one.overwrite.beforeLink=Overwrite all instances of the
 # Visible text of the link to a question that already exists.
