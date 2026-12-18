@@ -2377,7 +2377,7 @@ adminReporting.byMonth.heading=Completion time by month
 # Subheading below the program name on a single program's reporting page.
 adminReporting.program.subheading=Completion time by month
 # Reporting table column header for the number of submitted applications.
-adminReporting.column.totalSubmissions=Total submissions
+adminReporting.column.totalSubmissions=Wadarta gudbinada
 # Reporting table column header for the 25th percentile time to complete an application.
 adminReporting.column.p25=25th percentile
 # Reporting table column header for the 50th percentile (median) time to complete an application.
