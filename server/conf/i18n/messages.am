@@ -2690,7 +2690,7 @@ devtools.addressChecker.settings.disabled=ተሰናክሏል
 # Heading for the list of URLs used to look up address candidates.
 devtools.addressChecker.settings.findCandidatesUrls=የአድራሻ እጪዎች ዩአርኤል(ሎች)ን ያግኙ
 # Heading for the list of URLs used to validate service areas.
-devtools.addressChecker.settings.serviceAreaUrls=Service Area Validation Url(s)
+devtools.addressChecker.settings.serviceAreaUrls=የአገልግሎት አካባቢ ማረጋገጫ ዩአርኤል(ሎች)
 # Heading and submit button of the form that looks up corrections for an address.
 devtools.addressChecker.correctAddress=Correct Address
 # Heading and submit button of the form that checks whether a location is in a service area.
