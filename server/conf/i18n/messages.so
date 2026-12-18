@@ -2360,7 +2360,7 @@ content.month=Bisha
 # Heading above the numbered notes that explain the time to complete columns in a reporting table
 heading.reportingNotes=Notes
 # Screen reader label for a numbered link in a reporting table column header that jumps to the matching note below the table. {0} is the note number.
-link.ariaLabel.reportingNote=Note {0}
+link.ariaLabel.reportingNote=Qoraal {0}
 # Note explaining the 25th percentile time to complete column in a reporting table
 content.reportingNoteP25=The fastest 25 percent of applicants finished in this time or less.
 # Note explaining the median time to complete column in a reporting table
