@@ -1896,7 +1896,7 @@ adminApplicationsList.filter.status.general=General
 # Option that shows applications with any status.
 adminApplicationsList.filter.status.any=Xaalad kasta ee codsi
 # Option that shows applications that have no status.
-adminApplicationsList.filter.status.none=Only applications without a status
+adminApplicationsList.filter.status.none=Keliya codsiyo lahayn xaalad
 # Heading above the specific statuses.
 adminApplicationsList.filter.status.specific=Application statuses
 # Button that applies the filters.
