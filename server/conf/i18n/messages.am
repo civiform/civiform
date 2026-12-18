@@ -2684,9 +2684,9 @@ devtools.addressChecker.settings.correction=የአድራሻ ማስተካከያ�
 # Label preceding whether address validation is enabled.
 devtools.addressChecker.settings.validation=የአድራሻ ማረጋገጫ፦
 # Shown when an address setting is turned on.
-devtools.addressChecker.settings.enabled=Enabled
+devtools.addressChecker.settings.enabled=ነቅቷል
 # Shown when an address setting is turned off.
-devtools.addressChecker.settings.disabled=Disabled
+devtools.addressChecker.settings.disabled=ተሰናክሏል
 # Heading for the list of URLs used to look up address candidates.
 devtools.addressChecker.settings.findCandidatesUrls=Find Address Candidates Url(s)
 # Heading for the list of URLs used to validate service areas.
