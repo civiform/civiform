@@ -2574,7 +2574,7 @@ adminApiKeys.credentials.secretToken=Daliilka sirta ee API
 # Label preceding the username of a newly created API key.
 adminApiKeys.credentials.username=Magaca isticmaalaha API
 # Label preceding the password of a newly created API key.
-adminApiKeys.credentials.password=API password:
+adminApiKeys.credentials.password=Fure-sireedka API:
 
 #------------------------------------------------------------------------------#
 #  ADMIN SETTINGS                                                              #
