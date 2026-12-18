@@ -2368,7 +2368,7 @@ content.reportingNoteMedian=Wax ka yar nus dhammaan codsadayaasha ayaa ku dhamee
 # Note explaining the 75th percentile time to complete column in a reporting table
 content.reportingNoteP75=Inta badan codsadayaasha (75 boqolkiiba) ayaa ku dhameeyey wakhtigan ama ka yar.
 # Note explaining the 99th percentile time to complete column in a reporting table
-content.reportingNoteP99=Almost all applicants (99 percent) finished in this time or less.
+content.reportingNoteP99=Ku dhawaad dhammaan codsadayaasha (99 boqolkiiba) ayaa ku dhameeyey wakhtigan ama ka yar.
 
 # Heading for the reporting table of completion times for each program.
 adminReporting.byProgram.heading=Completion time by program (all time)
