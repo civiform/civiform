@@ -2148,7 +2148,7 @@ adminProgramForm.visibility.public=U muuqata dadweynaha
 # Option that leaves the program out of the list applicants see.
 adminProgramForm.visibility.hidden=Ka qari codsadayaasha. Keliya shakhsiyaadka leh barnaamij lifaaq gooni ah ayaa marin u heli kara barnaamijka.
 # Option that shows the program only to trusted intermediaries, who apply on behalf of clients.
-adminProgramForm.visibility.tiOnly=Trusted intermediaries only
+adminProgramForm.visibility.tiOnly=Dhexdhexaadiyaha la-aaminsanyahay oo keliya
 # Option that shows the program only to trusted intermediaries the admin selects.
 adminProgramForm.visibility.selectedTi=Visible to selected trusted intermediaries only
 # Option that turns off the program.
