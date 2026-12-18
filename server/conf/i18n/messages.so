@@ -2289,7 +2289,7 @@ adminProgramImport.preview.adminName=Magaca maamulaha: {0}
 # Heading above options for all questions that already exist in this environment.
 adminProgramImport.duplicates.all.heading=Sidee baad u rabtaa inaad u maareyso dhammaan su'aalaha soo noqnoqda?
 # Explanation of the options for all questions that already exist in this environment.
-adminProgramImport.duplicates.all.description=Selecting an option for any individual question will override this selection
+adminProgramImport.duplicates.all.description=U doorashada dooq su''aal kasta oo gaar ah waxey tirtir doontaa doorashadan
 # Option to choose what to do with each question that already exists.
 adminProgramImport.duplicates.all.decideForEach=Decide for each duplicate question individually
 # Option to use the questions that already exist.
