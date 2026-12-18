@@ -1350,7 +1350,7 @@ adminQuestionForm.displayMode.hidden=Qarsoon - Lama tusinin Codsadayaasha
 # Button that leaves the question form or closes a dialog without saving.
 adminQuestionForm.cancel=Baaji
 # Button that creates the question.
-adminQuestionForm.create=Create
+adminQuestionForm.create=Abuur
 # Button that saves changes to the question.
 adminQuestionForm.update=Update
 # Question asked before a question stops being a universal question.
