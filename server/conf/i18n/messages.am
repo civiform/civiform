@@ -2724,7 +2724,7 @@ devtools.addressChecker.correction.address2=አድራሻ 2
 # Label for the city of an address.
 devtools.addressChecker.correction.city=ከተማ
 # Label for the state of an address.
-devtools.addressChecker.correction.state=ስቴት
+devtools.addressChecker.correction.state=ሁኔታ
 # Label for the zip code of an address.
 devtools.addressChecker.correction.zip=ዚፕ ኮድ
 # Heading of the alert shown when the address correction form is unavailable.
