@@ -2338,7 +2338,7 @@ adminProgramImport.saved.importAnother=Soo geli barnaamij kale
 #------------------------------------------------------------------------------#
 
 # Caption for the table showing submissions by program. CiviForm admins see every program; program admins see only the programs they administer.
-caption.submissionsByProgram.v2=Submissions by program
+caption.submissionsByProgram.v2=Gudbinada barnaamijka
 # Column header for program name
 content.program=Barnaamijka
 # Column header for number of submissions
