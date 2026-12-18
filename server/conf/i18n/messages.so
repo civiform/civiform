@@ -2540,7 +2540,7 @@ adminApiKeys.new.expiration.description=Sheeg taariikhda uu furahan API-gu dhaca
 # Label for the expiration date field on the new API key form.
 adminApiKeys.new.expiration.label=Expiration date
 # Heading for the allowed IP addresses section of the new API key form.
-adminApiKeys.new.subnet.heading=Allowed IP addresses
+adminApiKeys.new.subnet.heading=Cinwaanada IP ee la oggolyahay
 # Description of the allowed IP addresses section as text before the CIDR notation link.
 adminApiKeys.new.subnet.description.beforeLink=Specify one or more comma-separated subnets using
 # Visible text of the link to an explanation of CIDR notation, a format for writing IP address ranges.
