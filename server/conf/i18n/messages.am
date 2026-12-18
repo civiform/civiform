@@ -2562,7 +2562,7 @@ adminApiKeys.new.cancel=ተወው
 # Heading on the page that shows the credentials of a newly created API key.
 adminApiKeys.credentials.heading=ምስክርነቶች
 # Warning that the credentials of a newly created API key are only shown once.
-adminApiKeys.credentials.copyWarning=Please copy your API credentials and store them somewhere secure. This is your only opportunity to copy the secret from CiviForm, if you refresh the page or navigate away you will not be able to recover the secret value and will need to create a new key instead.
+adminApiKeys.credentials.copyWarning=እባክዎ የእርስዎን API ምስክርነቶች ይቅዱ እና በተጠበቀ ቦታ ያከማቿቸው። ይህ ከCiviForm የሚያገኙትን ሚስጥር የሚቀዱበት ብቸኛው እድል ነው፣ ገጹን ካደሱት ወይም ወደሌላ ከሄዱ፣ የሚስጥር እሴቱን መመለስ አይችሉም እና በዚህ ፈንታ አዲስ ቁልፍ መፍጠር ያስፈልግዎታል።
 # Explanation of the credential formats as text before the API documentation link.
 adminApiKeys.credentials.usage.beforeLink=The API credentials are available as both a single token (the "API Secret Token") or a username/password combination, depending on the needs of your API client. See the
 # Visible text of the API documentation link on the credentials page.
