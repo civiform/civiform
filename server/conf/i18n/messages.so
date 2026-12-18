@@ -2293,7 +2293,7 @@ adminProgramImport.duplicates.all.description=U doorashada dooq su''aal kasta oo
 # Option to choose what to do with each question that already exists.
 adminProgramImport.duplicates.all.decideForEach=Si gaar ah ugu go'aami su'aal kasta oo soo noqnoqta.
 # Option to use the questions that already exist.
-adminProgramImport.duplicates.all.useExisting=Use the existing questions
+adminProgramImport.duplicates.all.useExisting=Adeegso su'aalaha jira
 # Option to create copies of the questions that already exist.
 adminProgramImport.duplicates.all.createDuplicates=Create new duplicate questions
 # Option to replace the questions that already exist.
