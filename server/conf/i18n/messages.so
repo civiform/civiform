@@ -1334,13 +1334,13 @@ adminQuestionForm.demographic.include=Ku dar soo-gelinta qaab-dhismeed bulshe
 # Option that includes answers in the demographic export in a form that hides their original value.
 adminQuestionForm.demographic.obfuscate=Qari oo ku dar soo-gelin qaab-dhismeed bulshe
 # Text before the documentation link below the demographic export settings.
-adminQuestionForm.demographic.learnMore.beforeLink=Learn more about each of the demographic data export settings in the
+adminQuestionForm.demographic.learnMore.beforeLink=Wax badan ka baro habeyn soo-gelin xog qaab-dhismeed bulshe ee kasta ee kujira
 # Visible text of the documentation link below the demographic export settings.
-adminQuestionForm.demographic.learnMore.linkText=documentation
+adminQuestionForm.demographic.learnMore.linkText=dukumintiyada
 # Text after the documentation link below the demographic export settings.
 adminQuestionForm.demographic.learnMore.afterLink=.
 # Heading above the settings that control whether applicants see the question.
-adminQuestionForm.displayMode.heading=Display Mode
+adminQuestionForm.displayMode.heading=Nooca Muujinta
 # Explanation of the display mode settings.
 adminQuestionForm.displayMode.description=This controls whether or not the question is visible to Applicants.
 # Option that shows the question to applicants.
