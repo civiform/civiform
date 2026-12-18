@@ -2156,7 +2156,7 @@ adminProgramForm.visibility.disabled=Disabled
 # Label of the field for the URL of a program hosted on another website.
 adminProgramForm.externalLink=Ku xir mareegta barnaamijka
 # Heading above the email notification setting.
-adminProgramForm.notifications.heading=Email notifications
+adminProgramForm.notifications.heading=Ogeysiisyada iimeyl
 # Label of the checkbox that emails program admins about new applications.
 adminProgramForm.notifications.allSubmissions=Send Program Admins an email notification every time an application is submitted
 # Heading above the setting that requires applicants to log in.
