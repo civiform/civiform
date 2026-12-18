@@ -415,9 +415,9 @@ adminTiGroupMembers.actions=Ficillada
 # Status of a group member who has signed in.
 adminTiGroupMembers.signedIn=Waayahay
 # Status of a group member who has never signed in.
-adminTiGroupMembers.notSignedIn=Not yet signed in.
+adminTiGroupMembers.notSignedIn=Wali lama gelin.
 # Button that removes a member from the group.
-adminTiGroupMembers.delete=Delete
+adminTiGroupMembers.delete=Tirtir
 # Column header and stacked-table label for the member name and email column on the trusted intermediary group members page.
 adminTiGroupMembers.nameAndEmail=Name / Email
 
