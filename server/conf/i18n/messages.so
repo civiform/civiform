@@ -1853,9 +1853,9 @@ adminProgramCard.screen=shaashad,
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
 adminProgramCard.screens=shaashado,
 # Follows the number 1. The full text reads "3 screens, 1 question".
-adminProgramCard.question=question
+adminProgramCard.question=su''aal,
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
-adminProgramCard.questions=questions
+adminProgramCard.questions=su''aalo
 # Marks the published version of a program.
 adminProgramCard.active=Active
 # Text preceding the date a program was published.
