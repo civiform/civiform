@@ -2315,7 +2315,7 @@ adminProgramImport.duplicates.one.heading=Sidee baad rabtaa inaad ula tacaamushi
 # Note shown for an enumerator, a question that asks applicants to list entities such as household members.
 adminProgramImport.duplicates.one.repeatedAlsoDuplicated=Su''aalaha soo noqnoqday ee kor-jirahan waxaa sidookale lagu dejin doonaa "Abuur su''aal cusub ee soo noqnoqotay."
 # Note shown for a question that is repeated for each entity listed in an enumerator.
-adminProgramImport.duplicates.one.optionsDisabled=Some options are disabled because the associated enumerator is set to ''Create a new duplicate question.''
+adminProgramImport.duplicates.one.optionsDisabled=Ikhtiyaarada qaar waa dansanyihiin sababtoo ah korjiraha lala wadaajiyo waxaa lagu dejin doonaa "Abuur su''aal cusub ee soo noqnoqta."
 # Option as text before the "existing question" link.
 adminProgramImport.duplicates.one.useExisting.beforeLink=Use the
 # Option to create a copy of a question that already exists.
