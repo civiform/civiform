@@ -2718,9 +2718,9 @@ devtools.addressChecker.validation.hint=Qaabta: calaamad (attribute=id)
 # Screen reader label for the address correction form.
 devtools.addressChecker.correction.form.ariaLabel=Hel Natiijooyinka Sixitaanka
 # Label for the first address line.
-devtools.addressChecker.correction.address1=Address 1
+devtools.addressChecker.correction.address1=Cinwaanka 1
 # Label for the second address line.
-devtools.addressChecker.correction.address2=Address 2
+devtools.addressChecker.correction.address2=Cinwaanka 2
 # Label for the city of an address.
 devtools.addressChecker.correction.city=City
 # Label for the state of an address.
