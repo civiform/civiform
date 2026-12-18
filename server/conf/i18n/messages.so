@@ -2686,7 +2686,7 @@ devtools.addressChecker.settings.validation=Ansixinta Cinwaanka:
 # Shown when an address setting is turned on.
 devtools.addressChecker.settings.enabled=La furey
 # Shown when an address setting is turned off.
-devtools.addressChecker.settings.disabled=Disabled
+devtools.addressChecker.settings.disabled=La xirey
 # Heading for the list of URLs used to look up address candidates.
 devtools.addressChecker.settings.findCandidatesUrls=Hel Cinwaanada Url-ada Murashixiinta
 # Heading for the list of URLs used to validate service areas.
@@ -2698,7 +2698,7 @@ devtools.addressChecker.checkServiceArea=Hubi Goobta Adeega
 # Button that clears a form on the address tools page.
 devtools.addressChecker.reset=Dib-u-bilow
 # Tooltip on the asterisk that marks a required field.
-devtools.addressChecker.required=required
+devtools.addressChecker.required=loo baahanyahay
 # Text preceding the list of reasons an address tool is unavailable.
 devtools.addressChecker.likelyReasons=Sabab suuragal ah:
 # Reason an address tool is unavailable. {0} is the name of a server setting.
@@ -2722,7 +2722,7 @@ devtools.addressChecker.correction.address1=Cinwaanka 1
 # Label for the second address line.
 devtools.addressChecker.correction.address2=Cinwaanka 2
 # Label for the city of an address.
-devtools.addressChecker.correction.city=City
+devtools.addressChecker.correction.city=Magaalo
 # Label for the state of an address.
 devtools.addressChecker.correction.state=State
 # Label for the zip code of an address.
