@@ -2708,7 +2708,7 @@ devtools.addressChecker.notEnabled={0} lama furin
 # Label for the latitude of a location.
 devtools.addressChecker.latitude=Lool/Y
 # Label for the longitude of a location.
-devtools.addressChecker.longitude=Longitude/X
+devtools.addressChecker.longitude=Dhigaha/X
 # Label for the field for the well-known ID, a number identifying the coordinate system of a location.
 devtools.addressChecker.wellKnownId=Well Known ID
 # Label for the selector of the service area to check.
