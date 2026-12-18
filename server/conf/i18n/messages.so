@@ -1429,13 +1429,13 @@ adminQuestionTranslations.languageNav.ariaLabel=Luuqada Fasiraada
 # Heading above the question text that can be translated.
 adminQuestionTranslations.details.heading=Faahfaahinada su''aal Codsadaha-u-muuqata
 # Link to edit the original English text of the question.
-adminQuestionTranslations.details.editDefault=(edit default)
+adminQuestionTranslations.details.editDefault=(wax ka bedel sida asalka ah)
 # Shown instead of answer options for yes/no questions, which are already translated.
 adminQuestionTranslations.yesNoNote=Ikhtiyaarada su''aasha Haa/Maya iyo kuwa hore loo fasiray.
 # Heading above the answer options that can be translated.
 adminQuestionTranslations.answerOptions.heading=Ikhtiyaaro jawaab
 # Heading above the map question settings that can be translated.
-adminQuestionTranslations.settings.heading=Settings
+adminQuestionTranslations.settings.heading=Habeynada
 # Text before the "see how it works" link. Markdown is a format for styling text.
 adminQuestionTranslations.markdown.beforeLink=Calaamadeynta waa la taageeraa,
 # Visible text of the link to an explanation of markdown.
