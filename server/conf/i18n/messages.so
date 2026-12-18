@@ -2546,7 +2546,7 @@ adminApiKeys.new.subnet.description.beforeLink=Sheeg netyada hoose ee hal ama ka
 # Visible text of the link to an explanation of CIDR notation, a format for writing IP address ranges.
 adminApiKeys.new.subnet.description.linkText=sheegida CIDR
 # Description of the allowed IP addresses section as text after the CIDR notation link.
-adminApiKeys.new.subnet.description.afterLink=that is allowed to call the API. The subnet may not be edited after the API key is created. A single IP address can be specified with a mask of /32. For example, "8.8.8.8/32" allows only the IP 8.8.8.8 to use the API key. All IP addresses can be allowed, but this is strongly discouraged for security reasons because it would allow any computer connected to the internet to use the key if they obtain it. All IP addresses can be allowed with a value of 0.0.0.0/0, though this is not recommended.
+adminApiKeys.new.subnet.description.afterLink=ee loo oggol yahay inay codsiyo u diraan API-ga. Subnet-ka lama beddeli karo ka dib marka furaha API-ga la sameeyo. Hal cinwaan IP ah ayaa lagu qeexi karaa iyadoo la adeegsanayo maaskaro (mask) ah oo ah /32. Tusaale ahaan, "8.8.8.8/32" waxay oggolaanaysaa oo keliya cinwaanka IP-ga 8.8.8.8 inuu isticmaalo furaha API-ga. Waa suurtagal in la oggolaado dhammaan cinwaannada IP-yada, balse arrintan si weyn looguma talinayo sababo amni awgood, maadaama ay u oggolaanayso kombiyuutar kasta oo internet-ka ku xiran inuu isticmaalo furaha haddii uu helo. Dhammaan cinwaannada IP-yada waxaa lagu oggolaan karaa qiimaha 0.0.0.0/0, hase yeeshee tani laguma talinayo.
 # Label for the allowed subnets field on the new API key form.
 adminApiKeys.new.subnet.label=API key subnet
 # Heading for the allowed programs section of the new API key form.
