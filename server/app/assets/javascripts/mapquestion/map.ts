@@ -348,9 +348,7 @@ const renderMap = (mapId: string, mapData: MapData): MapLibreMap => {
   const settings: MapSettings = mapData.settings
   const geoJson: FeatureCollection = mapData.geoJson
   const map = createMap(mapId, geoJson)
-  map.addControl(
-    new NavigationControl({showZoom: true, showCompass: false}),
-  )
+  map.addControl(new NavigationControl({showZoom: true, showCompass: false}))
 
   const canvas: HTMLCanvasElement = map.getCanvas()
   canvas.setAttribute('aria-label', getMessages().mapRegionAltText)
