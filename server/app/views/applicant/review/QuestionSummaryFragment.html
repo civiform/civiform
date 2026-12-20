@@ -12,27 +12,35 @@
         class="grid-col-6 left-align margin-0 mobile-truncate-3"
         th:utext="${answerData.questionHtml(ariaLabelForNewTabs)}"
       ></span>
-      <div th:replace="~{this :: multilineAnswer(${answerData})}"></div>
+      <div
+        th:replace="~{this :: multilineAnswer(${answerData}, ${ariaLabelForNewTabs})}"
+      ></div>
     </div>
   </div>
 </th:block>
 
-<th:block th:fragment="multilineAnswer(answerData)">
+<th:block th:fragment="multilineAnswer(answerData, ariaLabelForNewTabs)">
   <ol id="summary-multiline-list" class="grid-col-6 usa-list--unstyled">
     <li
-      th:each="answerLine, status : ${answerData.multilineAnswerText()}"
+      th:each="answerLine, status : ${answerData.multilineAnswerText(ariaLabelForNewTabs)}"
       class="usa-prose"
-      th:with="useLink=${status.index < answerData.urls().size()}"
+      th:with="useLink=${status.index < answerData.urls().size()},
+               useMarkdown=${answerLine.rendersMarkdown()}"
     >
       <a
         th:if="${useLink}"
-        th:text="${answerLine}"
+        th:text="${answerLine.text()}"
         th:href="${answerData.urls().get(status.index)}"
         class="margin-0 summary-answer mobile-truncate-3 text-underline"
       ></a>
+      <div
+        th:if="${!useLink && useMarkdown}"
+        th:utext="${answerLine.text()}"
+        class="margin-0 summary-answer mobile-truncate-3"
+      ></div>
       <span
-        th:if="${!useLink}"
-        th:text="${answerLine}"
+        th:if="${!useLink && !useMarkdown}"
+        th:text="${answerLine.text()}"
         class="margin-0 summary-answer mobile-truncate-3"
       ></span>
     </li>
