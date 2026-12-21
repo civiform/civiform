@@ -1,5 +1,6 @@
 package controllers.applicant;
 
+import static controllers.CallbackController.REDIRECT_TO_SESSION_KEY;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static play.mvc.Http.Status.OK;
@@ -15,6 +16,7 @@ import auth.ProgramAcls;
 import com.typesafe.config.Config;
 import controllers.WithMockedProfiles;
 import controllers.geo.AddressSuggestionJsonSerializer;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 import junitparams.JUnitParamsRunner;
@@ -334,5 +336,103 @@ public final class ApplicantProgramDisplayModeAuthorizationTest extends WithMock
     applicant.getAccount().setAuthorityId("authority-id").save();
 
     assertThat(edit(program).status()).isEqualTo(OK);
+  }
+
+  private Result overview(ProgramModel program) {
+    applicant.getApplicantData().setPreferredLocale(Locale.ENGLISH);
+    applicant.save();
+    return instanceOf(ApplicantProgramsController.class)
+        .show(
+            fakeRequestBuilder()
+                .addSessionValue(REDIRECT_TO_SESSION_KEY, "/programs/" + program.getSlug())
+                .build(),
+            program.getSlug())
+        .toCompletableFuture()
+        .join();
+  }
+
+  private Result overviewForClient(ProgramModel program) {
+    return instanceOf(ApplicantProgramsController.class)
+        .showWithApplicantId(fakeRequest(), applicant.id, program.getSlug())
+        .toCompletableFuture()
+        .join();
+  }
+
+  @Test
+  @Parameters({"PUBLIC", "HIDDEN_IN_INDEX"})
+  public void show_programOpenToApplicants_applicant_isServed(String displayMode) {
+    assertThat(overview(programWithDisplayMode(DisplayMode.valueOf(displayMode))).status())
+        .isEqualTo(OK);
+  }
+
+  @Test
+  @Parameters({"TI_ONLY", "SELECT_TI"})
+  public void show_programNotOpenToApplicants_applicant_redirectsHome(String displayMode) {
+    Result result = overview(programWithDisplayMode(DisplayMode.valueOf(displayMode)));
+
+    assertThat(result.status()).isEqualTo(SEE_OTHER);
+    assertThat(result.redirectLocation()).hasValue("/");
+    // Otherwise the user could be sent back to the page they were just turned away from.
+    assertThat(result.session().get(REDIRECT_TO_SESSION_KEY)).isEmpty();
+  }
+
+  @Test
+  @Parameters({"DRAFT", "ACTIVE"})
+  public void show_tiOnlyProgram_applicantWithApplication_redirectsToReview(String lifecycleStage) {
+    ProgramModel program = programWithDisplayMode(DisplayMode.TI_ONLY);
+    resourceCreator().insertApplication(applicant, program, LifecycleStage.valueOf(lifecycleStage));
+
+    Result result = overview(program);
+
+    assertThat(result.status()).isEqualTo(SEE_OTHER);
+    assertThat(result.redirectLocation()).hasValue("/programs/" + program.id + "/review");
+  }
+
+  @Test
+  public void show_disabledProgram_applicant_redirectsToReview() {
+    ProgramModel program = programWithDisplayMode(DisplayMode.DISABLED);
+
+    Result result = overview(program);
+
+    assertThat(result.status()).isEqualTo(SEE_OTHER);
+    assertThat(result.redirectLocation()).hasValue("/programs/" + program.id + "/review");
+  }
+
+  @Test
+  public void showWithApplicantId_tiOnlyProgram_tiActingForClient_isServed() {
+    ProgramModel program = programWithDisplayMode(DisplayMode.TI_ONLY);
+    createTIWithMockedProfile(applicant);
+
+    assertThat(overviewForClient(program).status()).isEqualTo(OK);
+  }
+
+  @Test
+  public void showWithApplicantId_selectTiProgram_tiOnTheListIsServed() {
+    AccountModel ti = createTIWithMockedProfile(applicant);
+    long tiGroupId = ti.getMemberOfGroup().orElseThrow().id;
+
+    assertThat(overviewForClient(selectTiProgram(Set.of(tiGroupId))).status()).isEqualTo(OK);
+  }
+
+  @Test
+  public void showWithApplicantId_selectTiProgram_tiNotOnTheListRedirectsHome() {
+    AccountModel ti = createTIWithMockedProfile(applicant);
+    long tiGroupId = ti.getMemberOfGroup().orElseThrow().id;
+
+    Result result = overviewForClient(selectTiProgram(Set.of(tiGroupId + 1000)));
+
+    assertThat(result.status()).isEqualTo(SEE_OTHER);
+    assertThat(result.redirectLocation()).hasValue("/");
+  }
+
+  @Test
+  public void showWithApplicantId_tiOnlyProgram_civiFormAdmin_isServed() {
+    ProgramModel program = programWithDisplayMode(DisplayMode.TI_ONLY);
+    // Admins preview programs as their own applicant.
+    createGlobalAdminWithMockedProfile();
+    applicant =
+        instanceOf(ProfileUtils.class).currentUserProfile(fakeRequest()).getApplicant().join();
+
+    assertThat(overviewForClient(program).status()).isEqualTo(OK);
   }
 }
