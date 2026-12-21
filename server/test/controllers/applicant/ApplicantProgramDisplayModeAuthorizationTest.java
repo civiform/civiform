@@ -14,6 +14,7 @@ import auth.ProfileUtils;
 import auth.ProgramAccessChecks;
 import auth.ProgramAcls;
 import com.typesafe.config.Config;
+import controllers.FlashKey;
 import controllers.WithMockedProfiles;
 import controllers.geo.AddressSuggestionJsonSerializer;
 import java.util.Locale;
@@ -386,6 +387,9 @@ public final class ApplicantProgramDisplayModeAuthorizationTest extends WithMock
 
     assertThat(result.status()).isEqualTo(SEE_OTHER);
     assertThat(result.redirectLocation()).hasValue("/programs/" + program.id + "/review");
+    // REDIRECTED_FROM_PROGRAM_SLUG would make the review page prompt guests to log in, which
+    // wouldn't let them edit. The flash is null when nothing is set on it.
+    assertThat(result.flash()).isNull();
   }
 
   @Test
@@ -396,6 +400,9 @@ public final class ApplicantProgramDisplayModeAuthorizationTest extends WithMock
 
     assertThat(result.status()).isEqualTo(SEE_OTHER);
     assertThat(result.redirectLocation()).hasValue("/programs/" + program.id + "/review");
+    // ProgramDisabledAction uses the flash to find the program.
+    assertThat(result.flash().get(FlashKey.REDIRECTED_FROM_PROGRAM_SLUG))
+        .hasValue(program.getSlug());
   }
 
   @Test

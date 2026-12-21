@@ -354,7 +354,8 @@ public final class ProgramSlugHandler {
     // ProgramDisabledAction. Otherwise, always show the program overview.
     if (activeProgramDefinition.displayMode() == DisplayMode.DISABLED) {
       return redirectToReviewPage(
-          controller, activeProgramDefinition.id(), applicantId, programSlug, request, profile);
+              controller, activeProgramDefinition.id(), applicantId, programSlug, request, profile)
+          .flashing(FlashKey.REDIRECTED_FROM_PROGRAM_SLUG, programSlug);
     }
 
     return Results.ok(
@@ -385,7 +386,6 @@ public final class ProgramSlugHandler {
     }
     return controller
         .redirect(reviewRoute)
-        .flashing(FlashKey.REDIRECTED_FROM_PROGRAM_SLUG, programSlug)
         // If we had a redirectTo session key that redirected us here, remove it so that it doesn't
         // get used again.
         .removingFromSession(request, REDIRECT_TO_SESSION_KEY);
