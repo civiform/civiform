@@ -27,4 +27,4 @@ As a trial, transifex-glossary.csv contains a glossary of terms in Transifex's [
 
 The file must be manually imported into Transifex.
 
-Translators only see the glossary in the editor once it's linked to a project. After importing, go to Glossaries in Transifex, click "Add project(s)" (or "Edit project(s)") on the glossary, and check the CiviForm project.
+To update it, go to Glossaries in Transifex and use "Edit glossary" on the existing CiviForm Glossary to upload the new file. If you create a new glossary instead, click "Add project(s)" on it and check the CiviForm project, or translators won't see it in the editor.
