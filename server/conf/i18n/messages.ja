@@ -2526,7 +2526,7 @@ adminApiKeys.card.permission=Permission
 # Button that permanently disables an API key.
 adminApiKeys.card.retireKey=Retire key
 # Message shown instead of the new API key form when there are no published programs.
-adminApiKeys.new.noPrograms=You must create and publish a program before creating an API Key.
+adminApiKeys.new.noPrograms=
 # Heading for the name section of the new API key form.
 adminApiKeys.new.name.heading=Name
 # Description of the name section of the new API key form.
