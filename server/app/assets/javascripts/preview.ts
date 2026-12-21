@@ -401,8 +401,10 @@ export default class PreviewController {
         ADD_ATTR: ['target'],
       })
 
-      // Clones keep the template's input id / label for. Give each preview option a
-      // unique pair so clicking a radio or checkbox selects that option, not the first.
+      // A cloned option keeps the template's input id and label for attribute.
+      // Assign this option a unique id and point its label at that id, so the
+      // label is associated with this option's input. Dropdown options have no
+      // input or label, so they skip this step.
       const optionInput =
         newPreviewOption.querySelector<HTMLInputElement>('input')
       const optionLabel = newPreviewOption.querySelector('label')

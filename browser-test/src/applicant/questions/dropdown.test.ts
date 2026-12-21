@@ -74,6 +74,13 @@ test.describe('Dropdown question for applicant flow', () => {
         'blue',
       ])
 
+      // Choose green in the preview dropdown and confirm that option is selected.
+      const previewDropdown = page.locator('#sample-question select')
+      await previewDropdown.selectOption({label: 'green'})
+      await expect(previewDropdown.locator('option:checked')).toHaveText(
+        'green',
+      )
+
       // Empty options renders default text.
       await adminQuestions.createDropdownQuestion(
         {

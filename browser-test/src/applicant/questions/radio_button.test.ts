@@ -91,8 +91,7 @@ test.describe('Radio button question for applicant flow', () => {
         'blue',
       ])
 
-      // Clicking a preview option must select that option, not always the first
-      // (preview.ts clones one template per answer and must unique-ify id/for).
+      // Click the green option label and confirm that radio is selected.
       const previewRadios = page.locator('#sample-question input[type="radio"]')
       await page
         .locator('#sample-question .cf-multi-option-question-option')
