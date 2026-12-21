@@ -429,6 +429,44 @@ public final class ProgramTranslationPageMapperTest {
   }
 
   @Test
+  public void map_screenWithBlankEligibilityMessage_hidesEligibilityField() {
+    ProgramDefinition program =
+        programBuilder()
+            .addBlockDefinition(
+                blockBuilder(10L)
+                    .setLocalizedEligibilityMessage(Optional.of(LocalizedStrings.of(Locale.US, "")))
+                    .build())
+            .build();
+    LocalizationUpdate updateData =
+        updateBuilder().setScreens(ImmutableList.of(screenUpdate(10L))).build();
+
+    ProgramTranslationPageViewModel result = map(program, new StatusDefinitions(), updateData);
+
+    assertThat(result.getScreens().get(0).isShowEligibilityMessage()).isFalse();
+    assertThat(result.getScreens().get(0).getEligibilityMessageField()).isNull();
+  }
+
+  @Test
+  public void map_screenWithBlankEnglishAndLeftoverTranslation_hidesEligibilityField() {
+    ProgramDefinition program =
+        programBuilder()
+            .addBlockDefinition(
+                blockBuilder(10L)
+                    .setLocalizedEligibilityMessage(
+                        Optional.of(
+                            LocalizedStrings.of(Locale.US, "", SPANISH, "Mensaje anterior")))
+                    .build())
+            .build();
+    LocalizationUpdate updateData =
+        updateBuilder().setScreens(ImmutableList.of(screenUpdate(10L))).build();
+
+    ProgramTranslationPageViewModel result = map(program, new StatusDefinitions(), updateData);
+
+    assertThat(result.getScreens().get(0).isShowEligibilityMessage()).isFalse();
+    assertThat(result.getScreens().get(0).getEligibilityMessageField()).isNull();
+  }
+
+  @Test
   public void map_screenWithEligibilityMessage_setsEligibilityField() {
     ProgramDefinition program =
         programBuilder()
@@ -448,7 +486,7 @@ public final class ProgramTranslationPageMapperTest {
     assertThat(section.getEligibilityMessageField().getName())
         .isEqualTo("custom-eligibility-message-10");
     assertThat(section.getEligibilityMessageField().getValue()).isEqualTo("Elegibilidad 10");
-    assertThat(section.getEligibilityMessageField().isRequired()).isFalse();
+    assertThat(section.getEligibilityMessageField().isRequired()).isTrue();
     assertThat(section.getEligibilityMessageField().getDefaultTextHtml())
         .contains("You may be eligible");
   }
