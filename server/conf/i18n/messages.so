@@ -1213,7 +1213,7 @@ adminQuestionsList.other.heading=Dhammaan su'aalaha kale
 # Heading above the questions that will be archived the next time programs are published.
 adminQuestionsList.archived.heading=Loo calaamadeeyey keydin
 # Number of questions in the list. {0} is a number.
-adminQuestionsList.total=Wadarta su'aalaha: {0}
+adminQuestionsList.total=Wadarta su''aalaha: {0}
 # Screen reader label of the button that closes a dialog.
 adminQuestionsList.modal.close=Xidh
 # Warning shown above the list of programs that use a question the admin tried to archive.
