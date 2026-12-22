@@ -307,6 +307,8 @@ label.errorLastName=姓は必須です
 label.errorEmailInUseForClientCreate=このメールアドレスはすでに使用されています。アカウントがすでに存在する場合、申請者を作成できません。
 # Validation error message below email input when the TI tries to edit a client with an email that is already in use.
 label.errorEmailInUseForClientEdit=このメールアドレスはすでに使用されています。アカウントがすでに存在する場合、申請者を更新できません。
+# Validation error shown when a TI enters an email that is not a valid email address format.
+validation.invalidEmailAddress=Please enter a valid email address
 # The label above the dropdown select field for the month of the client birth date.
 label.month=月
 # Label above the "Name" column of the community-based organization members table. Each entry will be listed as "Last name, First name".
@@ -861,6 +863,8 @@ validation.phoneMustBeLocalToCountry=ご入力の電話番号は選択された�
 #----------------------------------------------------------------------------------------------------------#
 
 validation.invalidDateFormat=正しい形式で日付を入力してください
+# Validation error when month, day, or year is missing from a memorable date (without the "Error: " prefix; fieldErrors adds that).
+validation.incompleteDate=Please enter month, day and year.
 # Date cannot be over specified years in past.
 validation.dateBeyondAllowablePast=過去 {0} 年以内の日付を入力してください
 # Date cannot be over specified years in future.

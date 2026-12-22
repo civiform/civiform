@@ -307,6 +307,8 @@ label.errorLastName=성은 필수 항목입니다.
 label.errorEmailInUseForClientCreate=사용 중인 이메일 주소입니다. 계정이 이미 존재하는 경우 신청자 계정을 생성할 수 없습니다.
 # Validation error message below email input when the TI tries to edit a client with an email that is already in use.
 label.errorEmailInUseForClientEdit=사용 중인 이메일 주소입니다. 계정이 이미 존재하는 경우 신청자 계정을 업데이트할 수 없습니다.
+# Validation error shown when a TI enters an email that is not a valid email address format.
+validation.invalidEmailAddress=Please enter a valid email address
 # The label above the dropdown select field for the month of the client birth date.
 label.month=월
 # Label above the "Name" column of the community-based organization members table. Each entry will be listed as "Last name, First name".
@@ -861,6 +863,8 @@ validation.phoneMustBeLocalToCountry=제공하신 전화번호가 거주 국가�
 #----------------------------------------------------------------------------------------------------------#
 
 validation.invalidDateFormat=올바른 형식의 날짜를 입력하세요.
+# Validation error when month, day, or year is missing from a memorable date (without the "Error: " prefix; fieldErrors adds that).
+validation.incompleteDate=Please enter month, day and year.
 # Date cannot be over specified years in past.
 validation.dateBeyondAllowablePast=지난 {0}년 이내의 날짜를 입력하세요
 # Date cannot be over specified years in future.

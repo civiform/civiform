@@ -109,10 +109,10 @@ input.multipleFileUploadHint=Selecciona uno o más archivos (hasta {0})
 input.unlimitedFileUploadHint=Selecciona uno o más archivos
 # Hint placed above a file input, after the hint about how many files can be selected, giving the largest size each
 # file can be. {0} contains a number representing the maximum file size in megabytes, for example 100.
-input.fileUploadMaxSizeHint=Each file must be less than {0} MB.
+input.fileUploadMaxSizeHint=Cada archivo debe tener un tamaño inferior a {0} MB.
 # Hint placed above a file input, after the hint about the largest file size, listing the file types that can be
 # uploaded. {0} contains a comma-separated list of file type names, for example "JPEG, PNG, PDF".
-input.fileUploadAcceptedTypesHint=This question accepts {0} file types.
+input.fileUploadAcceptedTypesHint=Esta pregunta acepta {0} tipos de archivo.
 # Screen reader text for the file input when exactly 1 file has already been uploaded.
 # Screen readers announce this when focusing the input, instead of the browser-native "No file selected" text.
 input.filesAlreadyUploadedAriaLabel.singular=Ya se cargó 1 archivo. Selecciona un archivo para cargar más.
@@ -288,13 +288,13 @@ label.dob=Fecha de nacimiento
 # Example above the 3 birth date input fields (Month, Day, Year).
 label.dobExample=Por ejemplo: 28 de enero de 1986
 # Visible format instructions above applicant memorable date Month/Day/Year fields. Hidden from screen readers; each field has its own screen-reader-only hint.
-hint.memorableDate=Select a month. Enter 1-31 for the day and a 4 digit year e.g. 1996.
+hint.memorableDate=Selecciona un mes. Introduce un día entre el 1 y el 31, así como un año de 4 dígitos; por ejemplo, 1996.
 # Screen-reader-only format instruction for the Month dropdown of a memorable date.
-hint.memorableDate.month=Select a month from the dropdown.
+hint.memorableDate.month=Selecciona un mes en el menú desplegable.
 # Screen-reader-only format instruction for the Day text input of a memorable date.
-hint.memorableDate.day=Enter 1-31.
+hint.memorableDate.day=Introduce un día entre el 1 y el 31.
 # Screen-reader-only format instruction for the Year text input of a memorable date.
-hint.memorableDate.year=Enter a 4 digit year e.g. 1996.
+hint.memorableDate.year=Introduce un año de 4 dígitos; por ejemplo, 1996.
 # Label above the "Email" column of the community-based organization members table.
 label.email=Correo electrónico
 # Validation error message below date of birth input when the TI clicks on save without filling out the field.
@@ -307,6 +307,8 @@ label.errorLastName=Se requiere el apellido
 label.errorEmailInUseForClientCreate=Esta dirección de correo electrónico ya está en uso. No se puede crear un solicitante si ya tiene una cuenta.
 # Validation error message below email input when the TI tries to edit a client with an email that is already in use.
 label.errorEmailInUseForClientEdit=Esta dirección de correo electrónico ya está en uso. No se puede actualizar un solicitante si ya existe una cuenta.
+# Validation error shown when a TI enters an email that is not a valid email address format.
+validation.invalidEmailAddress=Introduce una dirección de correo electrónico válida
 # The label above the dropdown select field for the month of the client birth date.
 label.month=Mes
 # Label above the "Name" column of the community-based organization members table. Each entry will be listed as "Last name, First name".
@@ -351,73 +353,73 @@ title.tiAccountSettings=Intermediario de confianza - Ver la configuración de la
 #------------------------------------------------------------------------------#
 
 # Screen reader label of the client list and account settings links on the trusted intermediary dashboard.
-tiAccount.nav.ariaLabel=Trusted Intermediary
+tiAccount.nav.ariaLabel=Intermediario de confianza
 # Shown instead of the email address of an organization member who does not have one.
-tiAccount.noEmailAddress=(no email address)
+tiAccount.noEmailAddress=(no se proporcionó una dirección de correo electrónico)
 # Status of an organization member who has signed in.
-tiAccount.signedIn=OK
+tiAccount.signedIn=Correcto
 # Status of an organization member who has never signed in.
-tiAccount.notSignedIn=Not yet signed in.
+tiAccount.notSignedIn=Aún no inició sesión.
 
 #------------------------------------------------------------------------------#
 #  ADMIN TRUSTED INTERMEDIARY GROUPS                                           #
 #------------------------------------------------------------------------------#
 
 # Heading above the form for creating a trusted intermediary group, an organization that applies on behalf of clients.
-adminTiGroups.create.heading=Create new trusted intermediary
+adminTiGroups.create.heading=Crea un nuevo intermediario de confianza
 # Label of the field for the name of a trusted intermediary group.
-adminTiGroups.create.name=Name
+adminTiGroups.create.name=Nombre
 # Label of the field for the description of a trusted intermediary group.
-adminTiGroups.create.description=Description
+adminTiGroups.create.description=Descripción
 # Button that creates a trusted intermediary group.
-adminTiGroups.create.submit=Create
+adminTiGroups.create.submit=Crear
 # Heading above the list of trusted intermediary groups.
-adminTiGroups.list.heading=Existing trusted intermediaries
+adminTiGroups.list.heading=Intermediarios de confianza existentes
 # Column header for the name and description of a trusted intermediary group.
-adminTiGroups.list.nameAndDescription=Name / Description
+adminTiGroups.list.nameAndDescription=Nombre/descripción
 # Column header for the number of members and clients a trusted intermediary group has.
-adminTiGroups.list.size=Size
+adminTiGroups.list.size=Tamaño
 # Column header for the buttons that edit or delete a trusted intermediary group.
-adminTiGroups.list.actions=Actions
+adminTiGroups.list.actions=Acciones
 # Button that opens the members of a trusted intermediary group.
-adminTiGroups.list.editMembers=Edit members
+adminTiGroups.list.editMembers=Editar miembros
 # Button that deletes a trusted intermediary group.
-adminTiGroups.list.delete=Delete
+adminTiGroups.list.delete=Eliminar
 # Label of the selector that changes the order of the trusted intermediary groups.
-adminTiGroups.list.sortBy=Sort by:
+adminTiGroups.list.sortBy=Ordenar por:
 # Number of members in a trusted intermediary group. {0} is a number.
-adminTiGroups.list.members=Members: {0}
+adminTiGroups.list.members=Miembros: {0}
 # Number of clients a trusted intermediary group has. {0} is a number.
-adminTiGroups.list.clients=Clients: {0}
+adminTiGroups.list.clients=Clientes: {0}
 # Placeholder of the selector that changes the order of the trusted intermediary groups.
-adminTiGroups.list.selectSort=-- Select sort --
+adminTiGroups.list.selectSort=-- Seleccionar orden --
 # Button that applies the selected order.
-adminTiGroups.list.sort=Sort
+adminTiGroups.list.sort=Ordenar
 
 #------------------------------------------------------------------------------#
 #  ADMIN TRUSTED INTERMEDIARY GROUP MEMBERS                                    #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of trusted intermediary groups.
-adminTiGroupMembers.back=Back to all intermediaries
+adminTiGroupMembers.back=Volver a todos los intermediarios
 # Label of the field for the email address of a member to add to the group.
-adminTiGroupMembers.emailAddress=Member email address
+adminTiGroupMembers.emailAddress=Dirección de correo electrónico del miembro
 # Button that adds a member to the group.
-adminTiGroupMembers.add=Add
+adminTiGroupMembers.add=Agregar
 # Column header for the name and email address of a group member.
-adminTiGroupMembers.members=Members
+adminTiGroupMembers.members=Miembros
 # Column header for whether a group member has signed in.
-adminTiGroupMembers.status=Status
+adminTiGroupMembers.status=Estado
 # Column header for the button that removes a group member.
-adminTiGroupMembers.actions=Actions
+adminTiGroupMembers.actions=Acciones
 # Status of a group member who has signed in.
-adminTiGroupMembers.signedIn=OK
+adminTiGroupMembers.signedIn=Correcto
 # Status of a group member who has never signed in.
-adminTiGroupMembers.notSignedIn=Not yet signed in.
+adminTiGroupMembers.notSignedIn=Aún no inició sesión.
 # Button that removes a member from the group.
-adminTiGroupMembers.delete=Delete
+adminTiGroupMembers.delete=Eliminar
 # Column header and stacked-table label for the member name and email column on the trusted intermediary group members page.
-adminTiGroupMembers.nameAndEmail=Name / Email
+adminTiGroupMembers.nameAndEmail=Nombre/correo electrónico
 
 #------------------------------------------------------------------------#
 # APPLICANT APPLICATION REVIEW PAGE - text when reviewing an application #
@@ -636,7 +638,7 @@ alert.loginOnly=Debes iniciar sesión si deseas enviar una solicitud para este p
 # Description text in an alert that explains why the user must log in to apply for the program
 alert.loginOnlyDescription=Inicia sesión o crea una cuenta para continuar con esta solicitud.
 # Informational "alert" title on the application review page for a program that is no longer open to this applicant. They can still see their answers but can't edit or submit them
-alert.noLongerAcceptingApplications=This program is no longer accepting applications
+alert.noLongerAcceptingApplications=Este programa ya no acepta solicitudes
 
 #-------------------------------------------------------------------------------------------------------------------------#
 # APPLICANT DUPLICATE SUBMISSION PAGE/MODAL - text for a page informing the applicant of a duplicate submission and redirecting #
@@ -670,7 +672,7 @@ link.adminProgramImage.back=Volver
 # Hint under the file input about maximum upload size for a program summary image.
 content.adminProgramImage.hintMaxSize=La imagen por cargar debe tener un tamaño máximo de 1 MB.
 # Hint under the file input about maximum upload size for a program summary image. {0} is the maximum size in megabytes.
-content.adminProgramImage.hintMaxSize.v2=The maximum size for image upload is {0}MB.
+content.adminProgramImage.hintMaxSize.v2=La imagen por cargar debe tener un tamaño máximo de {0} MB.
 # Hint explaining automatic 16x9 cropping and that the preview reflects saved images.
 content.adminProgramImage.hintCrop=La imagen se recortará automáticamente a una dimensión de 16x9. La imagen guardada se mostrará en la vista previa de la tarjeta del programa.
 # Label for the field where the admin enters alt text for the program summary image.
@@ -861,6 +863,8 @@ validation.phoneMustBeLocalToCountry=El teléfono que proporcionaste no es de es
 #----------------------------------------------------------------------------------------------------------#
 
 validation.invalidDateFormat=Ingresa una fecha en el formato correcto.
+# Validation error when month, day, or year is missing from a memorable date (without the "Error: " prefix; fieldErrors adds that).
+validation.incompleteDate=Introduce el mes, el día y el año.
 # Date cannot be over specified years in past.
 validation.dateBeyondAllowablePast=Ingresa una fecha dentro de los últimos {0} años
 # Date cannot be over specified years in future.
@@ -935,49 +939,49 @@ validation.tooManyEntities=Ingresa hasta {0} valores.
 # Error shown if the enumerator question has a minimum answer limit and the applicant enters too few values
 validation.tooFewEntities=Ingresa al menos {0} valores.
 # Error shown in a list where the applicant types each entry, when they enter something that matches another row.
-validation.duplicateListEntry=An identical entry already exists. Please enter a unique entry.
+validation.duplicateListEntry=Ya existe una entrada idéntica. Introduce una entrada única.
 # Error shown in a list where the applicant picks an option on each row, when they pick an option already picked on another row.
-validation.duplicateListOption=This option has already been selected. Please choose a different option.
+validation.duplicateListOption=Esta opción ya se ha seleccionado. Elige otra opción.
 # Error shown when the first name is left blank. In a list of people with one person on each row, {0} is who the list is collecting, as a singular noun such as "household member", and {1} is the row number, so "household member #1" names the first row.
-validation.firstNameRequired.listItem=Enter the first name for {0} #{1}.
+validation.firstNameRequired.listItem=Introduce el nombre para {0} #{1}.
 # Error shown when the last name is left blank. In a list of people with one person on each row, {0} is who the list is collecting, as a singular noun such as "household member", and {1} is the row number, so "household member #1" names the first row.
-validation.lastNameRequired.listItem=Enter the last name for {0} #{1}.
+validation.lastNameRequired.listItem=Introduce el apellido para {0} #{1}.
 # Error shown when the street address is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.streetRequired.listItem=Enter the street name and number for {0} #{1}.
+validation.streetRequired.listItem=Introduce el nombre y número de calle para {0} #{1}.
 # Error shown when the city is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.cityRequired.listItem=Enter the city for {0} #{1}.
+validation.cityRequired.listItem=Introduce la ciudad para {0} #{1}.
 # Error shown when the state is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.stateRequired.listItem=Enter the state for {0} #{1}.
+validation.stateRequired.listItem=Introduce el estado para {0} #{1}.
 # Error shown when the ZIP code is not a valid 5-digit ZIP code. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.invalidZipcode.listItem=Enter a valid 5-digit ZIP code for {0} #{1}.
+validation.invalidZipcode.listItem=Introduce un código postal válido de 5 dígitos para {0} #{1}.
 # Error shown when the address is a PO Box, which is not accepted. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.noPoBox.listItem=Enter a valid address for {0} #{1}. We do not accept PO Boxes.
+validation.noPoBox.listItem=Introduce una dirección válida para {0} #{1}. No aceptamos apartados postales.
 # Error shown when no month is selected in a date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.monthRequired.listItem=Select a month for {0} #{1}.
+validation.monthRequired.listItem=Selecciona un mes para {0} #{1}.
 # Error shown when the day of a date is left blank. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.dayRequired.listItem=Enter a day for {0} #{1}.
+validation.dayRequired.listItem=Introduce un día para {0} #{1}.
 # Error shown when the day of a date is not between 1 and 31. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.dayInvalid.listItem=Enter a valid day from 1 to 31 for {0} #{1}.
+validation.dayInvalid.listItem=Introduce un día válido entre el 1 y el 31 para {0} #{1}.
 # Error shown when the year of a date does not have 4 digits. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.yearMustBeFourDigits.listItem=Enter a 4-digit year for {0} #{1}, for example 1996.
+validation.yearMustBeFourDigits.listItem=Introduce un año de 4 dígitos para {0} #{1}; por ejemplo, 1996.
 # Error shown when a date is not in a valid format. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.invalidDateFormat.listItem=Enter a date in the correct format for {0} #{1}.
+validation.invalidDateFormat.listItem=Introduce una fecha en el formato correcto para {0} #{1}.
 # Error shown when the date must be today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.currentDateRequired.listItem=Enter today''s date for {0} #{1}.
+validation.currentDateRequired.listItem=Introduce la fecha de hoy para {0} #{1}.
 # Error shown when the date is too far in the past. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
-validation.dateBeyondAllowablePast.listItem=Enter a date in the last {2} years for {0} #{1}.
+validation.dateBeyondAllowablePast.listItem=Introduce una fecha de los últimos {2} años para {0} #{1}.
 # Error shown when the date is too far in the future. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
-validation.dateBeyondAllowableFuture.listItem=Enter a date less than {2} years in the future for {0} #{1}.
+validation.dateBeyondAllowableFuture.listItem=Introduce una fecha que esté a menos de {2} años en el futuro para {0} #{1}.
 # Error shown when the date must be after today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.futureDateRequired.listItem=The date for {0} #{1} must be after today''s date.
+validation.futureDateRequired.listItem=La fecha para {0} #{1} debe ser posterior al día de hoy.
 # Error shown when the date must be before today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.pastDateRequired.listItem=The date for {0} #{1} must be before today''s date.
+validation.pastDateRequired.listItem=La fecha para {0} #{1} debe ser anterior al día de hoy.
 # Error shown when the date is earlier than the earliest allowed date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is the earliest allowed date.
-validation.dateTooFarInPast.listItem=The date for {0} #{1} must be after {2}.
+validation.dateTooFarInPast.listItem=La fecha para {0} #{1} debe ser posterior al {2}.
 # Error shown when the date is later than the latest allowed date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is the latest allowed date.
-validation.dateTooFarInFuture.listItem=The date for {0} #{1} must be before {2}.
+validation.dateTooFarInFuture.listItem=La fecha para {0} #{1} debe ser anterior al {2}.
 # Error shown when the date is outside the allowed range. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is the earliest allowed date and {3} is the latest.
-validation.dateNotInRange.listItem=The date for {0} #{1} must be between {2} and {3}.
+validation.dateNotInRange.listItem=La fecha para {0} #{1} debe ser entre el {2} y el {3}.
 placeholder.entityName=Nombre de {0}
 
 #---------------------------------------------------------------------------------#
@@ -1154,9 +1158,9 @@ map.addTagSubtitle=Agrega una etiqueta para que se muestre en ciertas ubicacione
 # Title for tag section
 map.addTagTitle=Etiqueta
 # Screen reader label of the button that deletes a filter
-map.deleteFilterAriaLabel=Delete filter
+map.deleteFilterAriaLabel=Eliminar filtro
 # Screen reader label of the button that deletes a tag
-map.deleteTagAriaLabel=Delete tag
+map.deleteTagAriaLabel=Eliminar etiqueta
 # Label for display name field
 map.displayNameLabel=Nombre para mostrar
 # Label for key field
@@ -1178,7 +1182,7 @@ map.locationNameLabel=Clave de nombre
 # Label for maximum number of locations field
 map.maxLocationSelectionsLabel=Máximo de selecciones de ubicaciones
 # Tooltip on the asterisk that marks a required field.
-map.requiredTooltip=required
+map.requiredTooltip=obligatorio
 # Label for setting text field
 map.settingTextLabel=Texto de alerta
 # Label for value field
@@ -1191,253 +1195,253 @@ map.mapPreviewText=El mapa se mostrará aquí
 #------------------------------------------------------------------------------#
 
 # Heading of the page that lists all questions.
-adminQuestionsList.heading=All questions
+adminQuestionsList.heading=Todas las preguntas
 # Button that opens a menu of question types to create.
-adminQuestionsList.createQuestion=Create new question
+adminQuestionsList.createQuestion=Crear una nueva pregunta
 # Label and placeholder of the field that filters the list of questions.
-adminQuestionsList.search=Search questions
+adminQuestionsList.search=Buscar preguntas
 # Label of the selector that changes the order of the questions.
-adminQuestionsList.sortBy=Sort by
+adminQuestionsList.sortBy=Ordenar por
 # Button next to the field that filters the list of questions.
-adminQuestionsList.searchButton=Search
+adminQuestionsList.searchButton=Buscar
 # Heading above the universal questions, which are standardized questions recommended for all programs.
-adminQuestionsList.universal.heading=Universal questions
+adminQuestionsList.universal.heading=Preguntas universales
 # Advice shown above the list of universal questions.
-adminQuestionsList.universal.recommendation=We recommend using Universal questions in your program for all personal and contact information questions.
+adminQuestionsList.universal.recommendation=Recomendamos usar preguntas universales en tu programa para todas las cuestiones relacionadas con información personal y de contacto.
 # Heading above the questions that are not universal questions.
-adminQuestionsList.other.heading=All other questions
+adminQuestionsList.other.heading=Todas las demás preguntas
 # Heading above the questions that will be archived the next time programs are published.
-adminQuestionsList.archived.heading=Marked for archival
+adminQuestionsList.archived.heading=Selección para archivar
 # Number of questions in the list. {0} is a number.
-adminQuestionsList.total=Total questions: {0}
+adminQuestionsList.total=Preguntas totales: {0}
 # Screen reader label of the button that closes a dialog.
-adminQuestionsList.modal.close=Close
+adminQuestionsList.modal.close=Cerrar
 # Warning shown above the list of programs that use a question the admin tried to archive.
-adminQuestionsList.programs.cannotArchive=This question cannot be archived since there are still programs using it. Please remove all usages from the below programs before attempting to archive.
+adminQuestionsList.programs.cannotArchive=Esta pregunta no se puede archivar, ya que aún hay programas que la usan. Elimina todos los usos en los programas que aparecen a continuación antes de intentar archivarla.
 # Text preceding a list of programs that use a question.
-adminQuestionsList.programs.used=This question is used in:
+adminQuestionsList.programs.used=Esta pregunta se usa en:
 # Text preceding a list of programs whose draft adds a question.
-adminQuestionsList.programs.added=This question is added to:
+adminQuestionsList.programs.added=Esta pregunta se agrega a:
 # Text preceding a list of programs whose draft removes a question.
-adminQuestionsList.programs.removed=This question is removed from:
+adminQuestionsList.programs.removed=Esta pregunta se elimina de:
 # Note shown below the list of programs that use a question.
-adminQuestionsList.programs.refreshNote=Note: This list does not automatically refresh. If edits are made to a program in a separate tab, they won''t be reflected until the page has been refreshed.
+adminQuestionsList.programs.refreshNote=Nota: Esta lista no se actualiza automáticamente. Si se realizan modificaciones en un programa desde otra pestaña, estas no se verán reflejadas hasta que se actualice la página.
 # Question asked before a draft of a question is discarded.
-adminQuestionsList.discard.confirm=Are you sure you want to discard this draft?
+adminQuestionsList.discard.confirm=¿Confirmas que quieres descartar este borrador?
 # Button that confirms discarding a draft of a question.
-adminQuestionsList.discard.button=Discard
+adminQuestionsList.discard.button=Descartar
 # Button that shows which programs use a question.
-adminQuestionsList.card.seeList=See list
+adminQuestionsList.card.seeList=Ver lista
 # Label preceding the administrative identifier of a question.
-adminQuestionsList.card.adminId=Admin ID:
+adminQuestionsList.card.adminId=ID de administrador:
 # Label preceding the note admins wrote about a question.
-adminQuestionsList.card.adminNote=Admin note:
+adminQuestionsList.card.adminNote=Nota de administrador:
 # Text preceding the date a question was last edited.
-adminQuestionsList.card.editedOn=Edited on
+adminQuestionsList.card.editedOn=Fecha de edición
 # Shown when a question has been translated into all supported languages.
-adminQuestionsList.card.translationComplete=Translation complete
+adminQuestionsList.card.translationComplete=Traducción completa
 # Shown when a question is missing translations.
-adminQuestionsList.card.translationIncomplete=Translation incomplete
+adminQuestionsList.card.translationIncomplete=Traducción sin completar
 # Button that opens the form for editing a question.
-adminQuestionsList.card.edit=Edit
+adminQuestionsList.card.edit=Editar
 # Screen reader label of the button that opens a menu of actions for a question.
-adminQuestionsList.card.moreActions=More actions
+adminQuestionsList.card.moreActions=Más acciones
 # Menu item that opens the translations of a question.
-adminQuestionsList.card.manageTranslations=Manage translations
+adminQuestionsList.card.manageTranslations=Gestionar traducciones
 # Menu item that discards the draft of a question.
-adminQuestionsList.card.discardDraft=Discard Draft
+adminQuestionsList.card.discardDraft=Descartar borrador
 # Menu item that archives a question.
-adminQuestionsList.card.archive=Archive
+adminQuestionsList.card.archive=Archivar
 # Menu item that restores an archived question.
-adminQuestionsList.card.restore=Restore archived
+adminQuestionsList.card.restore=Restaurar de archivo
 
 #------------------------------------------------------------------------------#
 #  ADMIN QUESTION FORM - text for creating and editing questions               #
 #------------------------------------------------------------------------------#
 
 # Note at the top of the question form. {0} is a red asterisk.
-adminQuestionForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
+adminQuestionForm.requiredFieldsNote=Nota: Los campos marcados con un {0} son obligatorios.
 # Heading above the fields applicants can see.
-adminQuestionForm.applicantSection.heading=Visible to applicants
+adminQuestionForm.applicantSection.heading=Visible para los solicitantes
 # Explanation shown when a question belongs to an enumerator, a question that asks applicants to list entities such as household members.
-adminQuestionForm.repeated.description=By selecting an enumerator, you are creating a repeated question - a question that is asked for each repeated entity enumerated by the applicant.
+adminQuestionForm.repeated.description=Al seleccionar un enumerador, creas una pregunta repetida: una pregunta que se formula para cada entidad repetida enumerada por el solicitante.
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part before "$this".
-adminQuestionForm.repeated.reference.beforeThis=Please reference the applicant-defined repeated entity name to give the applicant context on which repeated entity they are answering the question for by using
+adminQuestionForm.repeated.reference.beforeThis=Para darle contexto al solicitante sobre qué entidad repetida está respondiendo a la pregunta, haz referencia al nombre de la entidad repetida definida por el solicitante mediante el uso de
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "$this" and "question's text".
-adminQuestionForm.repeated.reference.beforeQuestionText=in the
+adminQuestionForm.repeated.reference.beforeQuestionText=en el
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the first field.
-adminQuestionForm.repeated.reference.questionText=question''s text
+adminQuestionForm.repeated.reference.questionText=texto de la pregunta
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "question's text" and "help text."
-adminQuestionForm.repeated.reference.beforeHelpText=and optionally the
+adminQuestionForm.repeated.reference.beforeHelpText=y, opcionalmente, el
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the second field.
-adminQuestionForm.repeated.reference.helpText=help text.
+adminQuestionForm.repeated.reference.helpText=texto de ayuda.
 # Text before the examples "$this.parent" and "$this.parent.parent".
-adminQuestionForm.repeated.parents.beforeExamples=To reference the repeated entities containing this one, use
+adminQuestionForm.repeated.parents.beforeExamples=Para hacer referencia a las entidades repetidas que contienen esta, usa
 # Text after the examples "$this.parent" and "$this.parent.parent".
 adminQuestionForm.repeated.parents.afterExamples=, etc.
 # Label of the field for the question applicants are asked.
-adminQuestionForm.questionText=Question text displayed to the applicant
+adminQuestionForm.questionText=Texto de la pregunta que se muestra al solicitante
 # Label of the field for text that helps applicants answer the question.
-adminQuestionForm.helpText=Question help text displayed to the applicant
+adminQuestionForm.helpText=Texto de ayuda de la pregunta que se muestra al solicitante
 # Label of the field for uploading an image shown with the question.
-adminQuestionForm.image.upload=Image upload
+adminQuestionForm.image.upload=Imagen por cargar
 # Text before the name of the image already uploaded for the question.
-adminQuestionForm.image.existing.beforeFileName=A file is currently uploaded for this question:
+adminQuestionForm.image.existing.beforeFileName=Actualmente hay un archivo cargado para esta pregunta:
 # Text after the name of the image already uploaded for the question.
-adminQuestionForm.image.existing.afterFileName=. Selecting a new file will replace it.
+adminQuestionForm.image.existing.afterFileName=. Se reemplazará el archivo si seleccionas uno nuevo.
 # Hint for the image upload field. {0} is a number of megabytes.
-adminQuestionForm.image.maxSize=The maximum size for image upload is {0}MB.
+adminQuestionForm.image.maxSize=La imagen por cargar debe tener un tamaño máximo de {0} MB.
 # Button that deletes the image uploaded for the question.
-adminQuestionForm.image.delete=Delete image
+adminQuestionForm.image.delete=Eliminar imagen
 # Heading above the fields applicants cannot see.
-adminQuestionForm.adminSection.heading=Visible to administrators only
+adminQuestionForm.adminSection.heading=Solo visible para los administradores
 # Label of the field for the unique name of a new question.
-adminQuestionForm.adminId.new=Administrative identifier. This value can''t be changed later
+adminQuestionForm.adminId.new=Identificador administrativo. Este valor no se puede modificar posteriormente
 # Hint for the field for the unique name of a new question.
-adminQuestionForm.adminId.hint=This will be used to identify questions in the API and CSV export. It will be formatted so that white spaces are replaced with underscores, uppercase letters are converted to lowercase and all non-alphabetic characters are stripped.
+adminQuestionForm.adminId.hint=Esto se usará para identificar preguntas en la API y en la exportación a CSV. Se aplicará un formato en el que los espacios en blanco se sustituirán por guiones bajos, las letras mayúsculas se convertirán en minúsculas y todos los caracteres no alfabéticos se descartarán.
 # Text preceding a preview of how the unique name of the question appears in the API.
-adminQuestionForm.adminId.apiPreview=Visible in the API as:
+adminQuestionForm.adminId.apiPreview=Visible en la API como:
 # Label of the unique name of an existing question.
-adminQuestionForm.adminId.existing=Administrative identifier. This value can''t be changed
+adminQuestionForm.adminId.existing=Identificador administrativo. Este valor no se puede modificar
 # Label of the field for a note about the question that only admins see.
-adminQuestionForm.adminNote=Question note for administrative use only
+adminQuestionForm.adminNote=Nota sobre la pregunta (solo para uso administrativo)
 # Label of the selector for the enumerator the question belongs to.
-adminQuestionForm.enumerator=Question enumerator
+adminQuestionForm.enumerator=Enumerador de la pregunta
 # Label of the field for the URL that provides the locations of a map question.
-adminQuestionForm.geoJson.url=GeoJSON Endpoint URL
+adminQuestionForm.geoJson.url=URL del endpoint GeoJSON
 # Hint for the field for the URL that provides the locations of a map question.
-adminQuestionForm.geoJson.hint=URL must be entered in order to configure question settings below.
+adminQuestionForm.geoJson.hint=Se debe introducir una URL para configurar los ajustes de la pregunta que aparecen a continuación.
 # Heading above the settings of the question.
-adminQuestionForm.settings.heading=Question settings
+adminQuestionForm.settings.heading=Ajustes de la pregunta
 # Heading above the setting that makes the question a universal question.
-adminQuestionForm.universal.heading=Universal question
+adminQuestionForm.universal.heading=Pregunta universal
 # Explanation of universal questions.
-adminQuestionForm.universal.description=Universal questions will be recommended as a standardized type of question to be added to all programs.
+adminQuestionForm.universal.description=Se recomendarán preguntas universales como un tipo de pregunta estandarizada para incluir en todos los programas.
 # Label of the toggle that makes the question a universal question.
-adminQuestionForm.universal.toggle=Set as a universal question
+adminQuestionForm.universal.toggle=Configurar como pregunta universal
 # Heading above settings that mark the question as asking for information about the applicant, such as their name or email.
-adminQuestionForm.primaryApplicantInfo.heading=Primary applicant information
+adminQuestionForm.primaryApplicantInfo.heading=Información del solicitante principal
 # Shown when the primary applicant information settings are unavailable.
-adminQuestionForm.primaryApplicantInfo.notUniversal=You cannot make this question a Primary applicant information question because the question is not a Universal question.
+adminQuestionForm.primaryApplicantInfo.notUniversal=No puedes convertir esta pregunta en una pregunta sobre la información del solicitante principal, ya que no se trata de una pregunta universal.
 # Heading above the settings that control whether answers are in the demographic export.
-adminQuestionForm.demographic.heading=Demographic data privacy settings
+adminQuestionForm.demographic.heading=Ajustes de privacidad de los datos demográficos
 # Explanation of the demographic export settings.
-adminQuestionForm.demographic.description=The setting below only controls what is exported in the demographic export. Answers are always exported via the API.
+adminQuestionForm.demographic.description=El ajuste que aparece a continuación solo controla lo que se incluye en la exportación de datos demográficos. Las respuestas siempre se exportan a través de la API.
 # Option that leaves answers out of the demographic export.
-adminQuestionForm.demographic.exclude=Don''t include in demographic export
+adminQuestionForm.demographic.exclude=No incluir en la exportación de datos demográficos
 # Option that includes answers in the demographic export.
-adminQuestionForm.demographic.include=Include in demographic export
+adminQuestionForm.demographic.include=Incluir en la exportación de datos demográficos
 # Option that includes answers in the demographic export in a form that hides their original value.
-adminQuestionForm.demographic.obfuscate=Obfuscate and include in demographic export
+adminQuestionForm.demographic.obfuscate=Ofuscar e incluir en la exportación de datos demográficos
 # Text before the documentation link below the demographic export settings.
-adminQuestionForm.demographic.learnMore.beforeLink=Learn more about each of the demographic data export settings in the
+adminQuestionForm.demographic.learnMore.beforeLink=Obtén más información sobre cada uno de los ajustes de exportación de datos demográficos en la
 # Visible text of the documentation link below the demographic export settings.
-adminQuestionForm.demographic.learnMore.linkText=documentation
+adminQuestionForm.demographic.learnMore.linkText=documentación
 # Text after the documentation link below the demographic export settings.
 adminQuestionForm.demographic.learnMore.afterLink=.
 # Heading above the settings that control whether applicants see the question.
-adminQuestionForm.displayMode.heading=Display Mode
+adminQuestionForm.displayMode.heading=Modo de visualización
 # Explanation of the display mode settings.
-adminQuestionForm.displayMode.description=This controls whether or not the question is visible to Applicants.
+adminQuestionForm.displayMode.description=Esto controla si la pregunta es visible o no para los solicitantes.
 # Option that shows the question to applicants.
-adminQuestionForm.displayMode.visible=Visible - Shown to Applicants
+adminQuestionForm.displayMode.visible=Visible: se muestra a los solicitantes
 # Option that hides the question from applicants.
-adminQuestionForm.displayMode.hidden=Hidden - Not shown to Applicants
+adminQuestionForm.displayMode.hidden=Oculto: no se muestra a los solicitantes
 # Button that leaves the question form or closes a dialog without saving.
-adminQuestionForm.cancel=Cancel
+adminQuestionForm.cancel=Cancelar
 # Button that creates the question.
-adminQuestionForm.create=Create
+adminQuestionForm.create=Crear
 # Button that saves changes to the question.
-adminQuestionForm.update=Update
+adminQuestionForm.update=Actualizar
 # Question asked before a question stops being a universal question.
-adminQuestionForm.removeUniversal.heading=Are you sure you want to remove this question from the universal questions set?
+adminQuestionForm.removeUniversal.heading=¿Confirmas que quieres eliminar esta pregunta del conjunto de preguntas universales?
 # Explains what happens when a question stops being a universal question. {0} is the type of question, such as "Text".
-adminQuestionForm.removeUniversal.description=This question will no longer be set as a recommended {0} question.
+adminQuestionForm.removeUniversal.description=Esta pregunta ya no se configurará como una pregunta de {0} recomendada.
 # Button that confirms a question should stop being a universal question.
-adminQuestionForm.removeUniversal.confirm=Remove from universal questions
+adminQuestionForm.removeUniversal.confirm=Eliminar de las preguntas universales
 # Screen reader label of the button that closes a dialog.
-adminQuestionForm.close=Close
+adminQuestionForm.close=Cerrar
 # Label of the field for the unique name of an answer option.
-adminQuestionForm.option.adminId=Admin ID
+adminQuestionForm.option.adminId=ID de administrador
 # Label of the field for the text of an answer option.
-adminQuestionForm.option.text=Option Text
+adminQuestionForm.option.text=Texto de la opción
 # Text before a "see how it works" link. Markdown is a format for styling text.
-adminQuestionForm.option.markdown=Some markdown is supported,
+adminQuestionForm.option.markdown=Se admite algo de Markdown,
 # Label of the field for the number of points an answer option is worth.
-adminQuestionForm.option.score=Score
+adminQuestionForm.option.score=Puntuación
 # Screen reader label of the button that moves an answer option up in the list.
-adminQuestionForm.option.moveUp=move up
+adminQuestionForm.option.moveUp=mover hacia arriba
 # Screen reader label of the button that deletes an answer option.
-adminQuestionForm.option.delete=delete
+adminQuestionForm.option.delete=eliminar
 # Screen reader label of the button that moves an answer option down in the list.
-adminQuestionForm.option.moveDown=move down
+adminQuestionForm.option.moveDown=mover hacia abajo
 # Button that adds an answer option to the question.
-adminQuestionForm.option.add=Add answer option
+adminQuestionForm.option.add=Agregar opción de respuesta
 # Question for the Yes/No setting that controls whether applicants can enter post office box addresses.
-adminQuestionForm.address.allowPoBox=Allow post office boxes?
+adminQuestionForm.address.allowPoBox=¿Deseas permitir los apartados postales?
 # Label of the field for the fewest options applicants must select.
-adminQuestionForm.checkbox.minChoices=Minimum number of choices required
+adminQuestionForm.checkbox.minChoices=Número mínimo de opciones requeridas
 # Label of the field for the most options applicants can select.
-adminQuestionForm.checkbox.maxChoices=Maximum number of choices allowed
+adminQuestionForm.checkbox.maxChoices=Número máximo de opciones permitidas
 # Heading above the settings that limit which dates applicants can enter.
-adminQuestionForm.date.heading=Validation parameters
+adminQuestionForm.date.heading=Parámetros de validación
 # Explanation of the settings that limit which dates applicants can enter.
-adminQuestionForm.date.description=Set the parameters for allowable values for this date question below.
+adminQuestionForm.date.description=Define a continuación los parámetros para los valores permitidos en esta pregunta de fecha.
 # Label of the selector for the earliest date applicants can enter.
-adminQuestionForm.date.start=Start date
+adminQuestionForm.date.start=Fecha de inicio
 # Option that sets no limit on the earliest date.
-adminQuestionForm.date.anyPast=Any past date
+adminQuestionForm.date.anyPast=Cualquier fecha pasada
 # Label of the selector for the latest date applicants can enter.
-adminQuestionForm.date.end=End date
+adminQuestionForm.date.end=Fecha de finalización
 # Option that sets no limit on the latest date.
-adminQuestionForm.date.anyFuture=Any future date
+adminQuestionForm.date.anyFuture=Cualquier fecha futura
 # Option that limits dates to the day the applicant applies.
-adminQuestionForm.date.applicationDate=Current date of application
+adminQuestionForm.date.applicationDate=Fecha actual de la solicitud
 # Option that limits dates to one the admin enters.
-adminQuestionForm.date.custom=Custom date
+adminQuestionForm.date.custom=Fecha personalizada
 # Label of the field for what applicants are asked to list, such as household members.
-adminQuestionForm.enumerator.entityType=Repeated entity type (What are we enumerating?)
+adminQuestionForm.enumerator.entityType=Tipo de entidad repetida (lo que enumeramos)
 # Label of the field for the most files applicants can upload.
-adminQuestionForm.fileUpload.maxFiles=Maximum number of file uploads
+adminQuestionForm.fileUpload.maxFiles=Número máximo de archivos por cargar
 # Label of the field for the fewest characters an answer can have.
-adminQuestionForm.text.minLength=Minimum length
+adminQuestionForm.text.minLength=Longitud mínima
 # Label of the field for the most characters an answer can have.
-adminQuestionForm.text.maxLength=Maximum length
+adminQuestionForm.text.maxLength=Longitud máxima
 # Label of the field for the smallest number applicants can enter.
-adminQuestionForm.number.min=Minimum value
+adminQuestionForm.number.min=Valor mínimo
 # Label of the field for the largest number applicants can enter.
-adminQuestionForm.number.max=Maximum value
+adminQuestionForm.number.max=Valor máximo
 # Explanation of which phone numbers a phone question accepts.
-adminQuestionForm.phone.description=This supports only US and CA phone numbers. If you need other international numbers, please use a Text question.
+adminQuestionForm.phone.description=Solo se admiten números de teléfono de Estados Unidos y Canadá. Si necesitas otros números internacionales, usa una pregunta de tipo texto.
 # Label above the answer options a yes/no question can show.
-adminQuestionForm.yesNo.selectOptions=Select answer options
+adminQuestionForm.yesNo.selectOptions=Selecciona las opciones de respuesta
 # Label preceding the unique name of an answer option.
-adminQuestionForm.yesNo.adminId=Admin ID:
+adminQuestionForm.yesNo.adminId=ID de administrador:
 # Label preceding the text of an answer option.
-adminQuestionForm.yesNo.optionText=Option text:
+adminQuestionForm.yesNo.optionText=Texto de la opción:
 
 #------------------------------------------------------------------------------#
 #  ADMIN QUESTION TRANSLATIONS                                                 #
 #------------------------------------------------------------------------------#
 
 # Screen reader label of the links that switch which language is being translated.
-adminQuestionTranslations.languageNav.ariaLabel=Translation language
+adminQuestionTranslations.languageNav.ariaLabel=Idioma de traducción
 # Heading above the question text that can be translated.
-adminQuestionTranslations.details.heading=Applicant-visible question details
+adminQuestionTranslations.details.heading=Detalles de la pregunta visibles para el solicitante
 # Link to edit the original English text of the question.
-adminQuestionTranslations.details.editDefault=(edit default)
+adminQuestionTranslations.details.editDefault=(editar predeterminado)
 # Shown instead of answer options for yes/no questions, which are already translated.
-adminQuestionTranslations.yesNoNote=Yes/No question options are pre-translated.
+adminQuestionTranslations.yesNoNote=Las opciones de las preguntas de sí/no están previamente traducidas.
 # Heading above the answer options that can be translated.
-adminQuestionTranslations.answerOptions.heading=Answer options
+adminQuestionTranslations.answerOptions.heading=Opciones de respuesta
 # Heading above the map question settings that can be translated.
-adminQuestionTranslations.settings.heading=Settings
+adminQuestionTranslations.settings.heading=Ajustes
 # Text before the "see how it works" link. Markdown is a format for styling text.
-adminQuestionTranslations.markdown.beforeLink=Markdown is supported,
+adminQuestionTranslations.markdown.beforeLink=Se admite Markdown,
 # Visible text of the link to an explanation of markdown.
-adminQuestionTranslations.markdown.linkText=see how it works
+adminQuestionTranslations.markdown.linkText=descubre cómo funciona
 # Label above the original English text of a field being translated.
-adminQuestionTranslations.englishText=English text:
+adminQuestionTranslations.englishText=Texto en inglés:
 
 #---------------------------------------------------------------------#
 # MULTI OPTION QUESTION ADMIN EDIT - text specific when creating/editing a multi option question. #
@@ -1786,555 +1790,555 @@ tooltip.removeEnumeratorQuestionDisabled=Esta pregunta no se puede eliminar porq
 #------------------------------------------------------------------------------#
 
 # Button in the demographic data dialog that downloads the data.
-adminProgramsList.demographics.download=Download demographic data (CSV)
+adminProgramsList.demographics.download=Descargar datos demográficos (CSV)
 # Button that opens the demographic data dialog.
-adminProgramsList.demographics.downloadButton=Download demographic data
+adminProgramsList.demographics.downloadButton=Descargar datos demográficos
 # Button that opens the form for creating a program.
-adminProgramsList.createProgram=Create new program
+adminProgramsList.createProgram=Crear un nuevo programa
 # Button that opens a dialog for publishing every draft program.
-adminProgramsList.publishAllDrafts=Publish all drafts
+adminProgramsList.publishAllDrafts=Publicar todos los borradores
 # Link to the page for importing a program from another CiviForm environment.
-adminProgramsList.importProgram=Import existing program
+adminProgramsList.importProgram=Importar programa existente
 # Describes the order of the programs in the list.
-adminProgramsList.sortOrder=Sorting by most recently updated
+adminProgramsList.sortOrder=Ordenar por fecha de última actualización
 # Screen reader label of the links that switch between programs in use and disabled programs.
-adminProgramsList.statusNav.ariaLabel=Program status
+adminProgramsList.statusNav.ariaLabel=Estado del programa
 # Screen reader label of the button that closes a dialog.
-adminProgramsList.close=Close
+adminProgramsList.close=Cerrar
 # Explanation shown in the demographic data dialog.
-adminProgramsList.demographics.description=This will download demographic data for all applications for all programs. Use the filters below to select a date range for the exported data. If you select a large date range or leave it blank, the data could be slow to export.
+adminProgramsList.demographics.description=Esto descargará los datos demográficos de todas las solicitudes para todos los programas. Usa los filtros que aparecen a continuación para seleccionar un intervalo de fechas en cuanto a los datos por exportar. Si seleccionas un intervalo de fechas amplio o no lo especificas, es posible que la exportación de los datos sea lenta.
 # Heading above the date range that limits which applications are in the demographic data.
-adminProgramsList.demographics.dateRange=Applications submitted
+adminProgramsList.demographics.dateRange=Solicitudes enviadas
 # Label of the field for the start of the date range.
-adminProgramsList.demographics.from=Start date
+adminProgramsList.demographics.from=Fecha de inicio
 # Label of the field for the end of the date range.
-adminProgramsList.demographics.until=End date
+adminProgramsList.demographics.until=Fecha de finalización
 # Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
-adminProgramsList.publish.missingUniversalQuestions=Warning: This program does not use all recommended universal questions.
+adminProgramsList.publish.missingUniversalQuestions=Advertencia: Este programa no usa todas las preguntas universales recomendadas.
 # Advice shown below the warning about universal questions.
-adminProgramsList.publish.universalQuestionsAdvice=We recommend using all universal questions when possible to create consistent reuse of data and question formatting.
+adminProgramsList.publish.universalQuestionsAdvice=Recomendamos usar todas las preguntas universales siempre que sea posible a fin de lograr una reutilización coherente de los datos y del formato de las preguntas.
 # Button that publishes one program.
-adminProgramsList.publish.confirm=Publish program
+adminProgramsList.publish.confirm=Publicar programa
 # Heading of the warning shown before publishing every draft program.
-adminProgramsList.publishAll.warning.heading=All draft questions in programs will be published.
+adminProgramsList.publishAll.warning.heading=Se publicarán todos los borradores de preguntas de los programas.
 # Explanation in the warning shown before publishing every draft program.
-adminProgramsList.publishAll.warning.description=Due to the nature of shared questions and versioning, all questions and programs will need to be published together.
+adminProgramsList.publishAll.warning.description=Debido a la naturaleza de las preguntas compartidas y al control de versiones, todas las preguntas y programas se deberán publicar de forma conjunta.
 # Shown when there are no draft programs or no draft questions to publish.
-adminProgramsList.publishAll.none=None
+adminProgramsList.publishAll.none=Ninguno
 # Link to edit a draft program or draft question that is about to be published.
-adminProgramsList.publishAll.edit=Edit
+adminProgramsList.publishAll.edit=Editar
 # Button that publishes every draft program and question.
-adminProgramsList.publishAll.confirm=Publish all draft programs and questions
+adminProgramsList.publishAll.confirm=Publicar todos los borradores de programas y preguntas
 # Button that closes a dialog without publishing.
-adminProgramsList.cancel=Cancel
+adminProgramsList.cancel=Cancelar
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM CARD - text for a program in the program lists                #
 #------------------------------------------------------------------------------#
 
 # Marks the program that helps applicants find other programs.
-adminProgramCard.preScreener=Pre-Screener
+adminProgramCard.preScreener=Evaluación previa de elegibilidad
 # Marks a program that is hosted on another website.
-adminProgramCard.externalProgram=External program
+adminProgramCard.externalProgram=Programa externo
 # Label preceding the note admins wrote about a program.
-adminProgramCard.adminNote=Admin note:
+adminProgramCard.adminNote=Nota de administrador:
 # Label preceding who can see a program.
-adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.visibilityState=Estado de visibilidad:
 # Label preceding the categories a program is tagged with.
-adminProgramCard.categories=Categories:
+adminProgramCard.categories=Categorías:
 # Button in the program header on the edit predicate page that opens the program details form.
-adminProgramHeader.editProgramDetails=Edit program details
+adminProgramHeader.editProgramDetails=Edita detalles del programa
 # Follows the number 1. The full text reads "1 screen, 5 questions".
-adminProgramCard.screen=screen,
+adminProgramCard.screen=pantalla,
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
-adminProgramCard.screens=screens,
+adminProgramCard.screens=pantallas,
 # Follows the number 1. The full text reads "3 screens, 1 question".
-adminProgramCard.question=question
+adminProgramCard.question=pregunta
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
-adminProgramCard.questions=questions
+adminProgramCard.questions=preguntas
 # Marks the published version of a program.
-adminProgramCard.active=Active
+adminProgramCard.active=Activo
 # Text preceding the date a program was published.
-adminProgramCard.publishedOn=Published on
+adminProgramCard.publishedOn=Fecha de publicación
 # Marks the unpublished version of a program.
-adminProgramCard.draft=Draft
+adminProgramCard.draft=Borrador
 # Text preceding the date a draft program was last edited.
-adminProgramCard.editedOn=Edited on
+adminProgramCard.editedOn=Fecha de edición
 # Shown when a program has been translated into all supported languages.
-adminProgramCard.translationComplete=Translation complete
+adminProgramCard.translationComplete=Traducción completa
 # Shown when a program is missing translations.
-adminProgramCard.translationIncomplete=Translation incomplete
+adminProgramCard.translationIncomplete=Traducción sin completar
 # Screen reader label of the button that opens a menu of actions for a program.
-adminProgramCard.moreActions=More actions
+adminProgramCard.moreActions=Más acciones
 # Button that copies the link to a program.
-adminProgramCard.shareLink=Share link
+adminProgramCard.shareLink=Compartir enlace
 # Button that opens the forms submitted to the pre-screener.
-adminProgramCard.forms=Forms
+adminProgramCard.forms=Formularios
 # Button that opens the applications submitted to a program.
-adminProgramCard.applications=Applications
+adminProgramCard.applications=Solicitudes
 
 #------------------------------------------------------------------------------#
 #  ADMIN APPLICATIONS LIST                                                     #
 #------------------------------------------------------------------------------#
 
 # Heading above the date range that filters the list of applications.
-adminApplicationsList.filter.dateRange=Applications submitted
+adminApplicationsList.filter.dateRange=Solicitudes enviadas
 # Label of the field for the start of the date range.
-adminApplicationsList.filter.from=From
+adminApplicationsList.filter.from=Desde
 # Label of the field for the end of the date range.
-adminApplicationsList.filter.until=Until
+adminApplicationsList.filter.until=Hasta
 # Label of the search field that filters the list of applications.
-adminApplicationsList.filter.search=Search by name, email, phone number, or application ID
+adminApplicationsList.filter.search=Buscar por nombre, correo electrónico, número de teléfono o ID de solicitud
 # Label of the selector that filters applications by status.
-adminApplicationsList.filter.status=Application status
+adminApplicationsList.filter.status=Estado de solicitud
 # Heading above the options that are not a specific status.
 adminApplicationsList.filter.status.general=General
 # Option that shows applications with any status.
-adminApplicationsList.filter.status.any=Any application status
+adminApplicationsList.filter.status.any=Cualquier estado de solicitud
 # Option that shows applications that have no status.
-adminApplicationsList.filter.status.none=Only applications without a status
+adminApplicationsList.filter.status.none=Solo solicitudes sin estado
 # Heading above the specific statuses.
-adminApplicationsList.filter.status.specific=Application statuses
+adminApplicationsList.filter.status.specific=Estados de solicitud
 # Button that applies the filters.
-adminApplicationsList.filter.apply=Filter
+adminApplicationsList.filter.apply=Filtrar
 # Link that removes the filters.
-adminApplicationsList.filter.clear=Clear
+adminApplicationsList.filter.clear=Borrar
 # Button that opens the dialog for downloading applications.
-adminApplicationsList.download.open=Download
+adminApplicationsList.download.open=Descargar
 # Screen reader label of the selector for the status to give the selected applications.
-adminApplicationsList.bulkStatus.label=New status
+adminApplicationsList.bulkStatus.label=Nuevo estado
 # Label of the checkbox that emails applicants about their new status.
-adminApplicationsList.bulkStatus.sendNotification=Send notification
+adminApplicationsList.bulkStatus.sendNotification=Enviar notificación
 # Button that changes the status of the selected applications.
-adminApplicationsList.bulkStatus.submit=Status change
+adminApplicationsList.bulkStatus.submit=Cambio de estado
 # Heading of the message shown after changing the status of the selected applications.
-adminApplicationsList.bulkStatus.result=Status Update
+adminApplicationsList.bulkStatus.result=Actualización de estado
 # Screen reader label of the checkbox that selects every application.
-adminApplicationsList.table.selectAll=Select all applications
+adminApplicationsList.table.selectAll=Seleccionar todas las solicitudes
 # Column header for the name of the applicant.
-adminApplicationsList.table.name=Name
+adminApplicationsList.table.name=Nombre
 # Column header for whether the applicant is eligible.
-adminApplicationsList.table.eligibility=Eligibility
+adminApplicationsList.table.eligibility=Elegibilidad
 # Column header for the status of the application.
-adminApplicationsList.table.status=Status
+adminApplicationsList.table.status=Estado
 # Column header for the date the application was submitted.
-adminApplicationsList.table.submissionDate=Submission date
+adminApplicationsList.table.submissionDate=Fecha de envío
 # Column header for the email address of whoever submitted the application.
-adminApplicationsList.table.submittedBy=Submitted by
+adminApplicationsList.table.submittedBy=Enviada por
 # Screen reader label of the checkbox that selects one application. {0} is the name of the applicant and the application ID.
-adminApplicationsList.table.select=Select {0}
+adminApplicationsList.table.select=Seleccionar {0}
 # Shown when the applicant meets the eligibility requirements.
-adminApplicationsList.table.eligible=Meets eligibility
+adminApplicationsList.table.eligible=Cumple los requisitos de elegibilidad
 # Shown when the applicant does not meet the eligibility requirements.
-adminApplicationsList.table.notEligible=Doesn''t meet eligibility
+adminApplicationsList.table.notEligible=No cumple los requisitos de elegibilidad
 # Heading of the dialog for downloading applications.
-adminApplicationsList.download.heading=Download application data
+adminApplicationsList.download.heading=Descargar los datos de la solicitud
 # Screen reader heading above the options for which applications to download.
-adminApplicationsList.download.choose=Applications to download
+adminApplicationsList.download.choose=Solicitudes por descargar
 # Option that downloads only the applications that match the filters.
-adminApplicationsList.download.currentResults=Current results
+adminApplicationsList.download.currentResults=Resultados actuales
 # Option that downloads every application.
-adminApplicationsList.download.all=All data
+adminApplicationsList.download.all=Todos los datos
 # Button that downloads applications as a CSV file.
-adminApplicationsList.download.csv=Download CSV
+adminApplicationsList.download.csv=Descargar CSV
 # Button that downloads applications as a JSON file.
-adminApplicationsList.download.json=Download JSON
+adminApplicationsList.download.json=Descargar JSON
 # Screen reader label of the button that closes a dialog.
-adminApplicationsList.close=Close
+adminApplicationsList.close=Cerrar
 
 #------------------------------------------------------------------------------#
 #  ADMIN APPLICATION - text for viewing one submitted application              #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of applications.
-adminApplication.back=Back
+adminApplication.back=Volver
 # Heading with the program the application is for. {0} is the name of the program.
-adminApplication.program=Program: {0}
+adminApplication.program=Programa: {0}
 # Label of the selector for the status of the application.
-adminApplication.status=Status:
+adminApplication.status=Estado:
 # Placeholder of the selector for the status of the application.
-adminApplication.status.placeholder=Choose an option:
+adminApplication.status.placeholder=Elige una opción:
 # Button that opens the note about the application, and the heading of the dialog it opens.
-adminApplication.note.edit=Edit note
+adminApplication.note.edit=Editar nota
 # Button that opens a dialog for writing a note about the application.
-adminApplication.note.add=Add note
+adminApplication.note.add=Agregar nota
 # Button that downloads the application as a PDF file.
-adminApplication.exportPdf=Export to PDF
+adminApplication.exportPdf=Exportar en PDF
 # Shown instead of the date the application was submitted when the date is unknown.
-adminApplication.noSubmitTime=Application submitted without submission time marked.
+adminApplication.noSubmitTime=La solicitud se envió sin indicación de la hora de envío.
 # Heading of the dialog that confirms a status change.
-adminApplication.statusChange.heading=Change the status of this application?
+adminApplication.statusChange.heading=¿Deseas cambiar el estado de esta solicitud?
 # When the applicant answered a question. {0} is a date.
-adminApplication.answeredOn=Answered on {0}
+adminApplication.answeredOn=Respondida el {0}
 # Shown when an answer meets the eligibility requirements.
-adminApplication.eligible=Meets eligibility
+adminApplication.eligible=Cumple los requisitos de elegibilidad
 # Shown when an answer does not meet the eligibility requirements.
-adminApplication.notEligible=Doesn''t meet eligibility
+adminApplication.notEligible=No cumple los requisitos de elegibilidad
 # Screen reader label of the field for the note about the application.
-adminApplication.note.label=Note
+adminApplication.note.label=Nota
 # Button that closes a dialog without saving.
-adminApplication.cancel=Cancel
+adminApplication.cancel=Cancelar
 # Button that saves the note about the application.
-adminApplication.note.save=Save
+adminApplication.note.save=Guardar
 # Screen reader label of the button that closes a dialog.
-adminApplication.close=Close
+adminApplication.close=Cerrar
 # Label preceding the old and new status of the application.
-adminApplication.statusChange.label=Status Change:
+adminApplication.statusChange.label=Cambio de estado:
 # Follows the new status of the application.
-adminApplication.statusChange.visible=(visible to applicant)
+adminApplication.statusChange.visible=(visible para el solicitante)
 # Label preceding the name of the applicant.
-adminApplication.statusChange.applicant=Applicant:
+adminApplication.statusChange.applicant=Solicitante:
 # Label preceding the name of the program.
-adminApplication.statusChange.program=Program:
+adminApplication.statusChange.program=Programa:
 # Follows the name of the applicant.
-adminApplication.statusChange.noEmailContent=will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.
+adminApplication.statusChange.noEmailContent=no recibirá un correo electrónico porque no se ha definido ningún contenido de correo para este estado. Para agregar un correo electrónico a este estado, comunícate con tu administrador de CiviForm.
 # Follows the name of the applicant.
-adminApplication.statusChange.noApplicantEmail=will not receive an email for this change since they have not provided an email address.
+adminApplication.statusChange.noApplicantEmail=no recibirá un correo electrónico por este cambio, ya que no ha proporcionado una dirección de correo electrónico.
 # Label of a checkbox, as text before the name of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
-adminApplication.statusChange.notify.beforeName=Notify
+adminApplication.statusChange.notify.beforeName=Notificar a
 # Label of a checkbox, as text between the name and email address of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
-adminApplication.statusChange.notify.beforeEmail=of this change at
+adminApplication.statusChange.notify.beforeEmail=sobre este cambio enviándole un correo electrónico a
 # Button that confirms a status change.
-adminApplication.statusChange.confirm=Confirm
+adminApplication.statusChange.confirm=Confirmar
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM STATUSES                                                      #
 #------------------------------------------------------------------------------#
 
 # Heading of the page for managing the statuses applications to a program can have.
-adminProgramStatuses.heading=Manage application status
+adminProgramStatuses.heading=Gestiona el estado de solicitud
 # Button that opens the translations of the program.
-adminProgramStatuses.manageTranslations=Manage translations
+adminProgramStatuses.manageTranslations=Gestionar traducciones
 # Button that opens the dialog for creating a status, and the heading of that dialog.
-adminProgramStatuses.create=Create a new status
+adminProgramStatuses.create=Crear un nuevo estado
 # Number of statuses when there is exactly one.
-adminProgramStatuses.oneResult=1 result
+adminProgramStatuses.oneResult=1 resultado
 # Number of statuses when there is not exactly one. {0} is a number.
-adminProgramStatuses.results={0} results
+adminProgramStatuses.results={0} resultados
 # Shown when the program has no statuses.
-adminProgramStatuses.none=No statuses have been created yet
+adminProgramStatuses.none=Aún no se ha creado ningún estado
 # Marks a status that emails applicants when they are given it.
-adminProgramStatuses.emailAdded=Applicant notification email added
+adminProgramStatuses.emailAdded=Se agregó el correo electrónico de notificación del solicitante
 # Marks the status new applications are given.
-adminProgramStatuses.defaultStatus=Default status
+adminProgramStatuses.defaultStatus=Estado predeterminado
 # Button that deletes a status.
-adminProgramStatuses.delete=Delete
+adminProgramStatuses.delete=Eliminar
 # Button that opens the dialog for editing a status.
-adminProgramStatuses.edit=Edit
+adminProgramStatuses.edit=Editar
 # Heading of the dialog for editing a status.
-adminProgramStatuses.edit.heading=Edit this status
+adminProgramStatuses.edit.heading=Edita este estado
 # Part of a sentence asking to confirm a change of the default status. It is followed by the new default status. {0} is the old default status.
-adminProgramStatuses.defaultChange.from=from {0} to
+adminProgramStatuses.defaultChange.from=de {0} a
 # Part of a sentence asking to confirm the default status when there was none before. It is followed by the new default status.
-adminProgramStatuses.defaultChange.to=to
+adminProgramStatuses.defaultChange.to=a
 # Warning shown when editing a status that emails applicants.
-adminProgramStatuses.emailDeletionWarning=Please be aware that clearing the email body will also clear any associated translations
+adminProgramStatuses.emailDeletionWarning=Ten en cuenta que se borrarán todas las traducciones asociadas si se borra el cuerpo del correo electrónico
 # Label of the checkbox that gives new applications this status.
-adminProgramStatuses.setDefault=Set as default status
+adminProgramStatuses.setDefault=Configurar como estado predeterminado
 # Button that saves a status.
-adminProgramStatuses.confirm=Confirm
+adminProgramStatuses.confirm=Confirmar
 # Screen reader label of the button that closes a dialog.
-adminProgramStatuses.close=Close
+adminProgramStatuses.close=Cerrar
 # Heading of the dialog that confirms deleting a status.
-adminProgramStatuses.delete.heading=Delete this status
+adminProgramStatuses.delete.heading=Elimina este estado
 # Warning shown before deleting a status.
-adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
+adminProgramStatuses.delete.warning=Advertencia: Esto también eliminará cualquier contenido traducido correspondiente al estado y al cuerpo del correo electrónico.
 # Label of the field for the name of a status.
-adminProgramStatuses.name=Status name
+adminProgramStatuses.name=Nombre del estado
 # Label of the field for the email applicants get when they are given a status.
-adminProgramStatuses.emailBody=Email the applicant about the status change
+adminProgramStatuses.emailBody=Enviar al solicitante un correo electrónico sobre el cambio de estado
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM TRANSLATIONS                                                  #
 #------------------------------------------------------------------------------#
 
 # Instructions at the top of the program translations page.
-adminProgramTranslations.instructions=Enter text in the language(s) you want to translate to
+adminProgramTranslations.instructions=Introduce el texto en los idiomas a los que deseas traducirlo
 # Screen reader label of the links that switch which language is being translated.
-adminProgramTranslations.languageNav.ariaLabel=Translation language
+adminProgramTranslations.languageNav.ariaLabel=Idioma de traducción
 # Heading above the program text that can be translated.
-adminProgramTranslations.details.heading=Applicant-visible program details
+adminProgramTranslations.details.heading=Detalles del programa visibles para el solicitante
 # Link to edit the original English text.
-adminProgramTranslations.editDefault=(edit default)
+adminProgramTranslations.editDefault=(editar predeterminado)
 # Label of the field for the translated name of the program.
-adminProgramTranslations.details.name=Program name
+adminProgramTranslations.details.name=Nombre del programa
 # Label of the field for the translated description of the program.
-adminProgramTranslations.details.description=Program description
+adminProgramTranslations.details.description=Descripción del programa
 # Label of the field for the translated message shown after applying to the program.
-adminProgramTranslations.details.confirmationMessage=Custom confirmation screen message
+adminProgramTranslations.details.confirmationMessage=Mensaje personalizado en la pantalla de confirmación
 # Label of the field for the translated description of the program image.
-adminProgramTranslations.details.imageDescription=Program image description
+adminProgramTranslations.details.imageDescription=Descripción de la imagen del programa
 # Label of the field for the translated short description of the program.
-adminProgramTranslations.details.shortDescription=Short program description
+adminProgramTranslations.details.shortDescription=Descripción breve del programa
 # Heading above one step of how to apply. {0} is the number of the step.
-adminProgramTranslations.step.heading=Application step {0}
+adminProgramTranslations.step.heading=Paso {0} de la solicitud
 # Label of the field for the translated title of a step.
-adminProgramTranslations.step.title=Title
+adminProgramTranslations.step.title=Título
 # Label of the field for the translated description of a step.
-adminProgramTranslations.step.description=Description
+adminProgramTranslations.step.description=Descripción
 # Heading above one application status. {0} is the name of the status.
-adminProgramTranslations.status.heading=Application status: {0}
+adminProgramTranslations.status.heading=Estado de solicitud: {0}
 # Label of the field for the translated name of a status.
-adminProgramTranslations.status.name=Status name
+adminProgramTranslations.status.name=Nombre del estado
 # Label of the field for the translated email applicants get when they are given a status.
-adminProgramTranslations.status.email=Email content
+adminProgramTranslations.status.email=Contenido del correo electrónico
 # Heading above one screen of the application. {0} is the number of the screen.
-adminProgramTranslations.screen.heading=Screen {0}
+adminProgramTranslations.screen.heading=Pantalla {0}
 # Label of the field for the translated name of a screen.
-adminProgramTranslations.screen.name=Screen name
+adminProgramTranslations.screen.name=Nombre de la pantalla
 # Label of the field for the translated description of a screen.
-adminProgramTranslations.screen.description=Screen description
+adminProgramTranslations.screen.description=Descripción de la pantalla
 # Label of the field for the translated message shown to applicants who are not eligible because of their answers on a screen.
-adminProgramTranslations.screen.eligibilityMessage=Screen eligibility message
+adminProgramTranslations.screen.eligibilityMessage=Mensaje de elegibilidad de la pantalla
 # Button that saves the translations. {0} is the name of a language.
-adminProgramTranslations.save=Save {0} updates
+adminProgramTranslations.save=Guardar actualizaciones en {0}
 # Label above the original English text of a field being translated.
-adminProgramTranslations.englishText=English text:
+adminProgramTranslations.englishText=Texto en inglés:
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM FORM - text for creating and editing programs                 #
 #------------------------------------------------------------------------------#
 
 # Note at the top of the program form. {0} is a red asterisk.
-adminProgramForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
+adminProgramForm.requiredFieldsNote=Nota: Los campos marcados con un {0} son obligatorios.
 # Heading above the main settings of the program.
-adminProgramForm.setup.heading=Program setup
+adminProgramForm.setup.heading=Configuración del programa
 # Label of the field for the name of the program.
-adminProgramForm.name=Program name
+adminProgramForm.name=Nombre del programa
 # Label of the field for the short description of the program.
-adminProgramForm.shortDescription=Short description of this program for the public. Maximum 100 characters.
+adminProgramForm.shortDescription=Descripción breve del programa para el público. Máximo: 100 caracteres.
 # Label of the field for the unique identifier of a new program.
-adminProgramForm.slug.new=Create a program slug. This slug can only contain lowercase letters, numbers, and dashes. It will be used in the program''s applicant-facing URL (except for external programs), and it can''t be changed later.
+adminProgramForm.slug.new=Crea un identificador para el programa. Este identificador solo puede contener letras minúsculas, números y guiones. Se usará en la URL del programa que verán los candidatos (a excepción de los programas externos) y no se podrá modificar posteriormente.
 # Label of the unique identifier of a program hosted on another website.
-adminProgramForm.slug.external=The program ID. This ID can''t be changed.
+adminProgramForm.slug.external=El ID del programa. Este ID no se puede modificar.
 # Label of the URL of the program.
-adminProgramForm.slug.url=The URL for this program. This URL can''t be changed
+adminProgramForm.slug.url=La URL para este programa. Esta URL no se puede modificar.
 # Label of the field for a note about the program that only admins see.
-adminProgramForm.adminNote=Program note for administrative use only
+adminProgramForm.adminNote=Nota del programa (solo para uso administrativo)
 # Heading above the types a program can have.
-adminProgramForm.type.heading=Program type
+adminProgramForm.type.heading=Tipo de programa
 # Option for a program applicants apply to in CiviForm.
-adminProgramForm.type.default=CiviForm program
+adminProgramForm.type.default=Programa de CiviForm
 # Explanation of the CiviForm program option.
-adminProgramForm.type.default.description=This program''s informational card will open program details on the CiviForm website.
+adminProgramForm.type.default.description=La tarjeta informativa de este programa abrirá los detalles del programa en el sitio web de CiviForm.
 # Option for a program that is hosted on another website.
-adminProgramForm.type.external=External program
+adminProgramForm.type.external=Programa externo
 # Explanation of the external program option.
-adminProgramForm.type.external.description=This program''s informational card will open program details on an external website.
+adminProgramForm.type.external.description=La tarjeta informativa de este programa abrirá los detalles del programa en un sitio web externo.
 # Option for the program that helps applicants find other programs.
-adminProgramForm.type.preScreener=Pre-screener
+adminProgramForm.type.preScreener=Evaluación previa de elegibilidad
 # Explanation of the pre-screener option.
-adminProgramForm.type.preScreener.description=This program informational card will always appear at the top of the Programs and Services page. Only one program can be a screener.
+adminProgramForm.type.preScreener.description=La tarjeta informativa de este programa aparecerá siempre en la parte superior de la página de Programas y Servicios. Solo un programa puede actuar como evaluación de elegibilidad.
 # Heading above the options for whether applicants who are not eligible can apply.
-adminProgramForm.eligibility.heading=Program eligibility gating
+adminProgramForm.eligibility.heading=Control de elegibilidad del programa
 # Option that stops applicants who are not eligible from applying.
-adminProgramForm.eligibility.gating=Only allow residents to submit applications if they meet all eligibility requirements
+adminProgramForm.eligibility.gating=Permitir que los residentes envíen solicitudes solo si cumplen con todos los requisitos de elegibilidad
 # Option that lets applicants who are not eligible apply.
-adminProgramForm.eligibility.notGating=Allow residents to submit applications even if they don''t meet eligibility requirements
+adminProgramForm.eligibility.notGating=Permitir que los residentes envíen solicitudes incluso si no cumplen con los requisitos de elegibilidad
 # Heading above the setting that scores applications based on their answers.
-adminProgramForm.scoring.heading=Application scoring - apply answer option scores to submitted applications
+adminProgramForm.scoring.heading=Puntuación de solicitudes: aplicar las puntuaciones de las opciones de respuesta a las solicitudes enviadas
 # Label of the checkbox that scores applications based on their answers.
-adminProgramForm.scoring.enable=Enable application scoring
+adminProgramForm.scoring.enable=Activar puntuación de solicitudes
 # Heading above the categories a program can be tagged with.
-adminProgramForm.categories.heading=Tag this program with 1 or more categories to make it easier to find
+adminProgramForm.categories.heading=Etiqueta este programa con una o más categorías para facilitar su búsqueda
 # Heading above the options for who can see the program.
-adminProgramForm.visibility.heading=Program visibility
+adminProgramForm.visibility.heading=Visibilidad del programa
 # Option that shows the program to everyone.
-adminProgramForm.visibility.public=Publicly visible
+adminProgramForm.visibility.public=Visible públicamente
 # Option that leaves the program out of the list applicants see.
-adminProgramForm.visibility.hidden=Hide from applicants. Only individuals with the unique program link can access this program
+adminProgramForm.visibility.hidden=Ocultar a los solicitantes. Solo las personas que cuenten con el enlace único del programa podrán acceder a él.
 # Option that shows the program only to trusted intermediaries, who apply on behalf of clients.
-adminProgramForm.visibility.tiOnly=Trusted intermediaries only
+adminProgramForm.visibility.tiOnly=Solo intermediarios de confianza
 # Option that shows the program only to trusted intermediaries the admin selects.
-adminProgramForm.visibility.selectedTi=Visible to selected trusted intermediaries only
+adminProgramForm.visibility.selectedTi=Visible solo para intermediarios de confianza seleccionados
 # Option that turns off the program.
-adminProgramForm.visibility.disabled=Disabled
+adminProgramForm.visibility.disabled=Desactivado
 # Label of the field for the URL of a program hosted on another website.
-adminProgramForm.externalLink=Link to program website
+adminProgramForm.externalLink=Enlace al sitio web del programa
 # Heading above the email notification setting.
-adminProgramForm.notifications.heading=Email notifications
+adminProgramForm.notifications.heading=Envía notificaciones por correo electrónico
 # Label of the checkbox that emails program admins about new applications.
-adminProgramForm.notifications.allSubmissions=Send Program Admins an email notification every time an application is submitted
+adminProgramForm.notifications.allSubmissions=Envía una notificación por correo electrónico a los administradores del programa cada vez que se envíe una solicitud
 # Heading above the setting that requires applicants to log in.
-adminProgramForm.loginOnly.heading=Login only applications
+adminProgramForm.loginOnly.heading=Solicitudes que requieren inicio de sesión
 # Label of the checkbox that requires applicants to log in.
-adminProgramForm.loginOnly.require=Require applicants to log in to apply to this program
+adminProgramForm.loginOnly.require=Exige que los solicitantes inicien sesión para enviar una solicitud a este programa
 # Heading above the long description of the program.
-adminProgramForm.overview.heading=Program overview
+adminProgramForm.overview.heading=Descripción general del programa
 # Label of the field for the long description of the program.
-adminProgramForm.overview.description=Long program description
+adminProgramForm.overview.description=Descripción extensa del programa
 # Heading above the steps that tell applicants how to apply.
-adminProgramForm.steps.heading=How to apply
+adminProgramForm.steps.heading=Cómo enviar una solicitud
 # Label of the field for the title of a step. {0} is the number of the step.
-adminProgramForm.steps.title=Step {0} title
+adminProgramForm.steps.title=Título del paso {0}
 # Label of the field for the description of a step. {0} is the number of the step.
-adminProgramForm.steps.description=Step {0} description
+adminProgramForm.steps.description=Descripción del paso {0}
 # Heading above the message shown after an application is submitted.
-adminProgramForm.confirmation.heading=Confirmation message
+adminProgramForm.confirmation.heading=Mensaje de confirmación
 # Heading above a preview of the confirmation message.
-adminProgramForm.confirmation.preview=Current confirmation message preview:
+adminProgramForm.confirmation.preview=Vista previa del mensaje de confirmación actual:
 # Label of the field for the confirmation message.
-adminProgramForm.confirmation.message=A custom message that will be shown on the confirmation page after an application has been submitted. You can use this message to explain next steps of the application process and/or highlight other programs to apply for.
+adminProgramForm.confirmation.message=Un mensaje personalizado que se mostrará en la página de confirmación tras el envío de una solicitud. Puedes usar este mensaje para explicar los siguientes pasos del proceso de solicitud o destacar otros programas a los que es posible postularse.
 # Button that saves a new program and goes to the next step of creating it.
-adminProgramForm.saveAndContinue=Save and continue to next step
+adminProgramForm.saveAndContinue=Guardar y continuar al siguiente paso
 # Button that saves changes to the program.
-adminProgramForm.save=Save
+adminProgramForm.save=Guardar
 # Link to the questions in the program. It is followed by an arrow.
-adminProgramForm.manageQuestions=Manage questions
+adminProgramForm.manageQuestions=Gestionar preguntas
 # Heading of the dialog shown when another program is already the pre-screener.
-adminProgramForm.preScreenerChange.heading=Confirm pre-screener change?
+adminProgramForm.preScreenerChange.heading=¿Confirmas el cambio de evaluación previa de elegibilidad?
 # Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
-adminProgramForm.preScreenerChange.beforeName=The pre-screener will be updated from
+adminProgramForm.preScreenerChange.beforeName=La evaluación previa de elegibilidad cambiará de
 # Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
-adminProgramForm.preScreenerChange.afterName=to the current program.
+adminProgramForm.preScreenerChange.afterName=al programa actual.
 # Question asked before changing which program is the pre-screener.
-adminProgramForm.preScreenerChange.question=Would you like to confirm the change?
+adminProgramForm.preScreenerChange.question=¿Deseas confirmar el cambio?
 # Button that confirms changing which program is the pre-screener.
-adminProgramForm.preScreenerChange.confirm=Confirm
+adminProgramForm.preScreenerChange.confirm=Confirmar
 # Screen reader label of the button that closes a dialog.
-adminProgramForm.close=Close
+adminProgramForm.close=Cerrar
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM ADMINS - text for managing who administers a program          #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramAdmins.back=Back
+adminProgramAdmins.back=Volver
 # Heading of the page for managing who administers a program. {0} is the name of the program.
-adminProgramAdmins.heading=Manage admins for program: {0}
+adminProgramAdmins.heading=Gestionar administradores del programa: {0}
 # Label of the field for the email address of an admin to add to the program.
-adminProgramAdmins.add.email=Admin email address (Email address is case-sensitive)
+adminProgramAdmins.add.email=Dirección de correo electrónico del administrador (se distingue entre mayúsculas y minúsculas)
 # Button that adds an admin to the program.
-adminProgramAdmins.add.submit=Add
+adminProgramAdmins.add.submit=Agregar
 # Heading above the list of admins of the program.
-adminProgramAdmins.existing.heading=Existing admins
+adminProgramAdmins.existing.heading=Administradores existentes
 # Column header for the email address of an admin.
-adminProgramAdmins.existing.email=Admin email
+adminProgramAdmins.existing.email=Correo electrónico del administrador
 # Column header for the button that removes an admin.
-adminProgramAdmins.existing.actions=Actions
+adminProgramAdmins.existing.actions=Acciones
 # Button that removes an admin from the program.
-adminProgramAdmins.existing.delete=Delete
+adminProgramAdmins.existing.delete=Eliminar
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM EXPORT                                                        #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramExport.back=Back to all programs
+adminProgramExport.back=Volver a todos los programas
 # Heading of the page for exporting a program to another CiviForm environment.
-adminProgramExport.heading=Export a program
+adminProgramExport.heading=Exporta un programa
 # Instructions for exporting a program.
-adminProgramExport.description=To export a program, either copy the JSON file content or download the JSON file to your local device.
+adminProgramExport.description=Para exportar un programa, copia el contenido del archivo JSON o descarga el archivo JSON en tu dispositivo local.
 # Heading above the exported program. {0} is the name of the program.
-adminProgramExport.json.heading=JSON export for {0}
+adminProgramExport.json.heading=Exportación de JSON para {0}
 # Button that copies the exported program.
-adminProgramExport.json.copy=Copy JSON
+adminProgramExport.json.copy=Copiar JSON
 # Button that downloads the exported program.
-adminProgramExport.json.download=Download JSON
+adminProgramExport.json.download=Descargar JSON
 # Screen reader label of the field that contains the exported program.
-adminProgramExport.json.label=Program JSON
+adminProgramExport.json.label=JSON del programa
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM IMPORT                                                        #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramImport.back=Back to all programs
+adminProgramImport.back=Volver a todos los programas
 # Heading of the page for importing a program from another CiviForm environment.
-adminProgramImport.heading=Import an existing program
+adminProgramImport.heading=Importa un programa existente
 # Explanation of importing a program.
-adminProgramImport.description=Import a program that exists in another environment into this environment.
+adminProgramImport.description=Importa un programa que existe en otro entorno a este entorno.
 # Heading above the steps for importing a program.
-adminProgramImport.steps.heading=How to import a program
+adminProgramImport.steps.heading=Cómo importar un programa
 # Title of a step for importing a program.
-adminProgramImport.steps.export.heading=Export your program from your other environment
+adminProgramImport.steps.export.heading=Exporta tu programa desde tu otro entorno
 # Description of a step for importing a program.
-adminProgramImport.steps.export.description=Find your program and choose the "Export program" option from the overflow menu. Then either copy or download the JSON code.
+adminProgramImport.steps.export.description=Busca tu programa y selecciona la opción "Exportar programa" en el menú desplegable. Luego, copia o descarga el código JSON.
 # Title of a step for importing a program.
-adminProgramImport.steps.paste.heading=Paste the JSON code in the field below
+adminProgramImport.steps.paste.heading=Pega el código JSON en el campo que aparece a continuación
 # Description of a step for importing a program.
-adminProgramImport.steps.paste.description=Locate the JSON code in your browser or on your local device. Copy and paste the code into the field below.
+adminProgramImport.steps.paste.description=Localiza el código JSON en tu navegador o en tu dispositivo local. Copia el código y pégalo en el campo que aparece a continuación.
 # Title of a step for importing a program.
-adminProgramImport.steps.preview.heading=Preview program before saving
+adminProgramImport.steps.preview.heading=Obtén una vista previa del programa antes de guardar
 # Description of a step for importing a program.
-adminProgramImport.steps.preview.description=Review your program information, name and questions, for any errors. If something looks out of place, you can delete and start the process over.
+adminProgramImport.steps.preview.description=A fin de detectar posibles errores, revisa la información, el nombre y las preguntas de tu programa. Puedes eliminarlo y volver a empezar el proceso si ves algo incorrecto.
 # Title of a step for importing a program.
-adminProgramImport.steps.save.heading=Save your program
+adminProgramImport.steps.save.heading=Guarda tu programa
 # Description of a step for importing a program.
-adminProgramImport.steps.save.description=Click Save to save the program to this environment. You should now be able to view the program in your program list.
+adminProgramImport.steps.save.description=Haz clic en "Guardar" para guardar el programa en este entorno. Hecho esto, deberías poder ver el programa en tu lista de programas.
 # Heading above the form for importing a program.
-adminProgramImport.json.heading=Program import
+adminProgramImport.json.heading=Importación del programa
 # Instructions above the form for importing a program.
-adminProgramImport.json.instructions=To import a program, copy the JSON file content and paste into the box below.
+adminProgramImport.json.instructions=Para importar un programa, copia el contenido del archivo JSON y pégalo en el cuadro que aparece a continuación.
 # Note about the largest program that can be imported.
-adminProgramImport.json.sizeNote=Note: Programs larger than 256,000 characters will cause an error. If you need to import a larger program, please contact the engineering team.
+adminProgramImport.json.sizeNote=Nota: Los programas de más de 256 000 caracteres provocarán un error. Si necesitas importar un programa de mayor tamaño, ponte en contacto con el equipo de ingeniería.
 # Screen reader label of the field for the program to import.
-adminProgramImport.json.label=Program JSON
+adminProgramImport.json.label=JSON del programa
 # Placeholder of the field for the program to import.
-adminProgramImport.json.placeholder=Paste the JSON file contents into this box.
+adminProgramImport.json.placeholder=Pega el contenido del archivo JSON en este cuadro.
 # Button that shows a preview of the program to import.
-adminProgramImport.json.preview=Preview program
+adminProgramImport.json.preview=Obtener vista previa del programa
 # Button that restarts importing a program after an error.
-adminProgramImport.tryAgain=Try again
+adminProgramImport.tryAgain=Volver a intentarlo
 # Heading above the preview of the program to import.
-adminProgramImport.preview.heading=Program preview
+adminProgramImport.preview.heading=Vista previa del programa
 # Instructions above the preview of the program to import.
-adminProgramImport.preview.review=Please review the program name and details before saving.
+adminProgramImport.preview.review=Revisa el nombre y los detalles del programa antes de guardar.
 # Unique name of the program to import. {0} is the name.
-adminProgramImport.preview.adminName=Admin name: {0}
+adminProgramImport.preview.adminName=Nombre del administrador: {0}
 # Heading above options for all questions that already exist in this environment.
-adminProgramImport.duplicates.all.heading=How do you want to handle all duplicate questions?
+adminProgramImport.duplicates.all.heading=¿Cómo quieres gestionar todas las preguntas duplicadas?
 # Explanation of the options for all questions that already exist in this environment.
-adminProgramImport.duplicates.all.description=Selecting an option for any individual question will override this selection
+adminProgramImport.duplicates.all.description=Se anulará esta selección si se selecciona una opción para cualquier pregunta individual
 # Option to choose what to do with each question that already exists.
-adminProgramImport.duplicates.all.decideForEach=Decide for each duplicate question individually
+adminProgramImport.duplicates.all.decideForEach=Decidir sobre cada pregunta duplicada de forma individual
 # Option to use the questions that already exist.
-adminProgramImport.duplicates.all.useExisting=Use the existing questions
+adminProgramImport.duplicates.all.useExisting=Usar las preguntas existentes
 # Option to create copies of the questions that already exist.
-adminProgramImport.duplicates.all.createDuplicates=Create new duplicate questions
+adminProgramImport.duplicates.all.createDuplicates=Crear nuevas preguntas duplicadas
 # Option to replace the questions that already exist.
-adminProgramImport.duplicates.all.overwrite=Overwrite all instances of the existing questions
+adminProgramImport.duplicates.all.overwrite=Anular todas las instancias de las preguntas existentes
 # Button that saves the imported program.
-adminProgramImport.preview.save=Save
+adminProgramImport.preview.save=Guardar
 # Button that discards the preview and restarts importing a program.
-adminProgramImport.preview.startOver=Delete and start over
+adminProgramImport.preview.startOver=Eliminar y empezar de nuevo
 # Marks a question that already exists in this environment.
-adminProgramImport.question.duplicate=Duplicate Question
+adminProgramImport.question.duplicate=Pregunta duplicada
 # Marks a question that does not exist in this environment yet.
-adminProgramImport.question.new=New Question
+adminProgramImport.question.new=Nueva pregunta
 # Unique name of a question. {0} is the name.
-adminProgramImport.question.adminId=Admin ID: {0}
+adminProgramImport.question.adminId=ID del administrador: {0}
 # Follows an answer option. {0} is the number of points the option is worth.
-adminProgramImport.question.score=(Score: {0})
+adminProgramImport.question.score=(Puntuación: {0})
 # Heading above options for one question that already exists in this environment.
-adminProgramImport.duplicates.one.heading=How do you want to handle this duplicate question?
+adminProgramImport.duplicates.one.heading=¿Cómo quieres gestionar esta pregunta duplicada?
 # Note shown for an enumerator, a question that asks applicants to list entities such as household members.
-adminProgramImport.duplicates.one.repeatedAlsoDuplicated=Duplicate repeated questions of this enumerator will also be set to ''Create a new duplicate question.''
+adminProgramImport.duplicates.one.repeatedAlsoDuplicated=Las preguntas repetidas duplicadas de este enumerador también se configurarán con el ajuste "Crear una nueva pregunta duplicada".
 # Note shown for a question that is repeated for each entity listed in an enumerator.
-adminProgramImport.duplicates.one.optionsDisabled=Some options are disabled because the associated enumerator is set to ''Create a new duplicate question.''
+adminProgramImport.duplicates.one.optionsDisabled=Algunas opciones están desactivadas porque el enumerador asociado se configuró con el ajuste "Crear una nueva pregunta duplicada".
 # Option as text before the "existing question" link.
-adminProgramImport.duplicates.one.useExisting.beforeLink=Use the
+adminProgramImport.duplicates.one.useExisting.beforeLink=Usar la
 # Option to create a copy of a question that already exists.
-adminProgramImport.duplicates.one.createDuplicate=Create a new duplicate question
+adminProgramImport.duplicates.one.createDuplicate=Crear una nueva pregunta duplicada
 # Option as text before the "existing question" link.
-adminProgramImport.duplicates.one.overwrite.beforeLink=Overwrite all instances of the
+adminProgramImport.duplicates.one.overwrite.beforeLink=Anular todas las instancias de la
 # Visible text of the link to a question that already exists.
-adminProgramImport.duplicates.one.linkText=existing question
+adminProgramImport.duplicates.one.linkText=pregunta existente
 # Heading shown after a program is imported.
-adminProgramImport.saved.heading=Your program has been successfully imported
+adminProgramImport.saved.heading=Tu programa se ha importado correctamente
 # Message shown after a program is imported. {0} is the name of the program.
-adminProgramImport.saved.description={0} and its questions have been imported to your program dashboard. To view it, visit the program dashboard.
+adminProgramImport.saved.description={0} y sus preguntas se han importado al panel de control de tu programa. Para verlo, visita el panel de control del programa.
 # Button that opens the imported program.
-adminProgramImport.saved.viewProgram=View program
+adminProgramImport.saved.viewProgram=Ver programa
 # Button that restarts the import page for another program.
-adminProgramImport.saved.importAnother=Import another program
+adminProgramImport.saved.importAnother=Importar otro programa
 
 #------------------------------------------------------------------------------#
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
 # Caption for the table showing submissions by program. CiviForm admins see every program; program admins see only the programs they administer.
-caption.submissionsByProgram.v2=Submissions by program
+caption.submissionsByProgram.v2=Envíos por programa
 # Column header for program name
 content.program=Programa
 # Column header for number of submissions
@@ -2350,40 +2354,40 @@ content.timeToCompleteP99=Tiempo para completar (p99)
 # Text on button to download CSV file
 button.downloadCsv=Descargar CSV
 # Caption for the table showing submissions by month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
-caption.submissionsByMonth.v2=Submissions by month
+caption.submissionsByMonth.v2=Envíos por mes
 # Column header for month
 content.month=Mes
 # Heading above the numbered notes that explain the time to complete columns in a reporting table
-heading.reportingNotes=Notes
+heading.reportingNotes=Notas
 # Screen reader label for a numbered link in a reporting table column header that jumps to the matching note below the table. {0} is the note number.
-link.ariaLabel.reportingNote=Note {0}
+link.ariaLabel.reportingNote=Nota {0}
 # Note explaining the 25th percentile time to complete column in a reporting table
-content.reportingNoteP25=The fastest 25 percent of applicants finished in this time or less.
+content.reportingNoteP25=El 25 % más rápido de los solicitantes terminó en este tiempo o menos.
 # Note explaining the median time to complete column in a reporting table
-content.reportingNoteMedian=Half of all applicants finished in this time or less.
+content.reportingNoteMedian=La mitad de todos los solicitantes terminó en este tiempo o menos.
 # Note explaining the 75th percentile time to complete column in a reporting table
-content.reportingNoteP75=Most applicants (75 percent) finished in this time or less.
+content.reportingNoteP75=La mayoría de los solicitantes (el 75 %) terminó en este tiempo o menos.
 # Note explaining the 99th percentile time to complete column in a reporting table
-content.reportingNoteP99=Almost all applicants (99 percent) finished in this time or less.
+content.reportingNoteP99=Casi todos los solicitantes (el 99 %) terminó en este tiempo o menos.
 
 # Heading for the reporting table of completion times for each program.
-adminReporting.byProgram.heading=Completion time by program (all time)
+adminReporting.byProgram.heading=Tiempo de finalización por programa (histórico)
 # Heading for the reporting table of completion times for each month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
-adminReporting.byMonth.heading=Completion time by month
+adminReporting.byMonth.heading=Tiempo de finalización por mes
 # Subheading below the program name on a single program's reporting page.
-adminReporting.program.subheading=Completion time by month
+adminReporting.program.subheading=Tiempo de finalización por mes
 # Reporting table column header for the number of submitted applications.
-adminReporting.column.totalSubmissions=Total submissions
+adminReporting.column.totalSubmissions=Envíos totales
 # Reporting table column header for the 25th percentile time to complete an application.
-adminReporting.column.p25=25th percentile
+adminReporting.column.p25=Percentil 25
 # Reporting table column header for the 50th percentile (median) time to complete an application.
-adminReporting.column.p50=50th percentile (Median)
+adminReporting.column.p50=Percentil 50 (mediana)
 # Reporting table column header for the 75th percentile time to complete an application.
-adminReporting.column.p75=75th percentile
+adminReporting.column.p75=Percentil 75
 # Reporting table column header for the 99th percentile time to complete an application.
-adminReporting.column.p99=99th percentile
+adminReporting.column.p99=Percentil 99
 # Screen reader label for the link from a reporting note back to its column header. {0} is the note number.
-adminReporting.noteBackLink.ariaLabel=Back to reference {0}
+adminReporting.noteBackLink.ariaLabel=Volver a la referencia {0}
 
 #------------------------------------------------------------------------------#
 #  ADMIN REPORTING PROGRAM                                                     #
@@ -2492,106 +2496,106 @@ adminSchemaViewer.yamlError=No se pudo generar la versión de OpenApi "{0}" para
 #------------------------------------------------------------------------------#
 
 # Button on the API keys list page that opens the form for creating an API key.
-adminApiKeys.index.newKey=New API key
+adminApiKeys.index.newKey=Nueva clave de API
 # Screen reader label for the links that filter the API keys list by active, retired, or expired.
-adminApiKeys.index.statusNav.ariaLabel=API key status
+adminApiKeys.index.statusNav.ariaLabel=Estado de clave de API
 # Message shown when the API keys list is empty. {0} is the lowercase status being viewed, such as "active".
-adminApiKeys.index.noKeysFound=No {0} API keys found.
+adminApiKeys.index.noKeysFound=No se encontraron claves de API con estado: {0}.
 # Label shown before the ID of an API key.
 adminApiKeys.card.id=ID:
 # Label shown before the IP subnets allowed to use an API key.
-adminApiKeys.card.allowedSubnets=Allowed subnets:
+adminApiKeys.card.allowedSubnets=Subredes permitidas:
 # Label shown before the date an API key expires.
-adminApiKeys.card.expiresOn=Expires on:
+adminApiKeys.card.expiresOn=Fecha de caducidad:
 # When an API key was created. {0} is a date.
-adminApiKeys.card.created=Created {0}
+adminApiKeys.card.created=Creada el {0}
 # Who created an API key. {0} identifies the admin who created it.
-adminApiKeys.card.createdBy=Created by {0}
+adminApiKeys.card.createdBy=Creada por {0}
 # The IP address that last used an API key. {0} is an IP address, or "N/A" if the key has not been used.
-adminApiKeys.card.lastUsedBy=Last used by {0}
+adminApiKeys.card.lastUsedBy=Usada por última vez por {0}
 # How many times an API key has been used. {0} is a number.
-adminApiKeys.card.callCount=Call count: {0}
+adminApiKeys.card.callCount=Recuento de llamadas: {0}
 # When an API key was retired. {0} is a date.
-adminApiKeys.card.retired=Retired {0}
+adminApiKeys.card.retired=Se retiró el {0}
 # Column header for the name of a program an API key can access.
-adminApiKeys.card.programName=Program name
+adminApiKeys.card.programName=Nombre del programa
 # Column header for the URL-friendly identifier of a program an API key can access.
-adminApiKeys.card.programSlug=Program slug
+adminApiKeys.card.programSlug=Identificador del programa
 # Column header for the type of access an API key has to a program.
-adminApiKeys.card.permission=Permission
+adminApiKeys.card.permission=Permiso
 # Button that permanently disables an API key.
-adminApiKeys.card.retireKey=Retire key
+adminApiKeys.card.retireKey=Retirar clave
 # Message shown instead of the new API key form when there are no published programs.
-adminApiKeys.new.noPrograms=You must create and publish a program before creating an API Key.
+adminApiKeys.new.noPrograms=Debes crear un programa y publicarlo antes de crear una clave de API.
 # Heading for the name section of the new API key form.
-adminApiKeys.new.name.heading=Name
+adminApiKeys.new.name.heading=Nombre
 # Description of the name section of the new API key form.
-adminApiKeys.new.name.description=A human-readable name for identifying this API key in the UI.
+adminApiKeys.new.name.description=Un nombre legible por humanos para identificar esta clave de API en la interfaz de usuario.
 # Label for the name field on the new API key form.
-adminApiKeys.new.name.label=API key name
+adminApiKeys.new.name.label=Nombre de la clave de API
 # Heading for the expiration section of the new API key form.
-adminApiKeys.new.expiration.heading=Expiration date
+adminApiKeys.new.expiration.heading=Fecha de caducidad
 # Description of the expiration section of the new API key form.
-adminApiKeys.new.expiration.description=Specify a date when this API key will no longer be valid. The expiration date may be edited after the API key is created. It is strongly recommended to allow API keys to expire and create new ones to ensure that if a key has been stolen, malicious users will eventually lose access. For highly sensitive data, expiring keys once a week or once a month is recommended. Once a year is acceptable in most situations.
+adminApiKeys.new.expiration.description=Especifica una fecha a partir de la cual esta clave de API dejará de ser válida. La fecha de caducidad se puede modificar una vez creada la clave de API. Se recomienda encarecidamente establecer una fecha de caducidad para las claves de API y crear otras nuevas. De este modo, si una clave ha sido sustraída, los usuarios malintencionados terminarán perdiendo el acceso. En el caso de los datos altamente confidenciales, se aconseja que las claves caduquen una vez a la semana o al mes. En la mayoría de los casos, una caducidad anual es suficiente.
 # Label for the expiration date field on the new API key form.
-adminApiKeys.new.expiration.label=Expiration date
+adminApiKeys.new.expiration.label=Fecha de caducidad
 # Heading for the allowed IP addresses section of the new API key form.
-adminApiKeys.new.subnet.heading=Allowed IP addresses
+adminApiKeys.new.subnet.heading=Direcciones IP permitidas
 # Description of the allowed IP addresses section as text before the CIDR notation link.
-adminApiKeys.new.subnet.description.beforeLink=Specify one or more comma-separated subnets using
+adminApiKeys.new.subnet.description.beforeLink=Especifica una o más subredes separadas por comas en
 # Visible text of the link to an explanation of CIDR notation, a format for writing IP address ranges.
-adminApiKeys.new.subnet.description.linkText=CIDR notation
+adminApiKeys.new.subnet.description.linkText=notación CIDR
 # Description of the allowed IP addresses section as text after the CIDR notation link.
-adminApiKeys.new.subnet.description.afterLink=that is allowed to call the API. The subnet may not be edited after the API key is created. A single IP address can be specified with a mask of /32. For example, "8.8.8.8/32" allows only the IP 8.8.8.8 to use the API key. All IP addresses can be allowed, but this is strongly discouraged for security reasons because it would allow any computer connected to the internet to use the key if they obtain it. All IP addresses can be allowed with a value of 0.0.0.0/0, though this is not recommended.
+adminApiKeys.new.subnet.description.afterLink=que tienen permitido llamar a la API. La subred no se puede editar una vez creada la clave de API. Se puede especificar una única dirección IP con una máscara de /32. Por ejemplo, "8.8.8.8/32" permite que solo la IP 8.8.8.8 use la clave de API. Es posible permitir todas las direcciones IP, pero esto se desaconseja encarecidamente por motivos de seguridad, ya que permitiría que cualquier equipo conectado a Internet utilizara la clave si llegara a obtenerla. Se pueden permitir todas las direcciones IP mediante el valor 0.0.0.0/0, aunque esto no es recomendable.
 # Label for the allowed subnets field on the new API key form.
-adminApiKeys.new.subnet.label=API key subnet
+adminApiKeys.new.subnet.label=Subred de clave de API
 # Heading for the allowed programs section of the new API key form.
-adminApiKeys.new.programs.heading=Allowed programs
+adminApiKeys.new.programs.heading=Programas permitidos
 # Description of the allowed programs section of the new API key form.
-adminApiKeys.new.programs.description=Select the programs this key grants read access to.
+adminApiKeys.new.programs.description=Selecciona los programas a los que esta clave otorga acceso de lectura.
 # Error shown when the new API key form is submitted with no programs selected.
-adminApiKeys.new.programs.error=Error: You must select at least one program.
+adminApiKeys.new.programs.error=Error: Debes seleccionar al menos un programa.
 # Button that submits the new API key form.
-adminApiKeys.new.save=Save
+adminApiKeys.new.save=Guardar
 # Cancel button on the new API key form, returns to the API keys list.
-adminApiKeys.new.cancel=Cancel
+adminApiKeys.new.cancel=Cancelar
 # Heading on the page that shows the credentials of a newly created API key.
-adminApiKeys.credentials.heading=Credentials
+adminApiKeys.credentials.heading=Credenciales
 # Warning that the credentials of a newly created API key are only shown once.
-adminApiKeys.credentials.copyWarning=Please copy your API credentials and store them somewhere secure. This is your only opportunity to copy the secret from CiviForm, if you refresh the page or navigate away you will not be able to recover the secret value and will need to create a new key instead.
+adminApiKeys.credentials.copyWarning=Copia tus credenciales de API y guárdalas en un lugar seguro. Esta es tu única oportunidad de copiar el secreto de CiviForm. Si actualizas la página o la abandonas, no podrás recuperar el valor secreto y, en su lugar, tendrás que crear una clave nueva.
 # Explanation of the credential formats as text before the API documentation link.
-adminApiKeys.credentials.usage.beforeLink=The API credentials are available as both a single token (the "API Secret Token") or a username/password combination, depending on the needs of your API client. See the
+adminApiKeys.credentials.usage.beforeLink=Las credenciales de la API están disponibles, ya sea como un único token (el "token secreto de la API") o como una combinación de nombre de usuario y contraseña, según las necesidades de tu cliente de API. Consulta la
 # Visible text of the API documentation link on the credentials page.
-adminApiKeys.credentials.usage.linkText=API documentation
+adminApiKeys.credentials.usage.linkText=documentación de API
 # Explanation of the credential formats as text after the API documentation link.
-adminApiKeys.credentials.usage.afterLink=for details.
+adminApiKeys.credentials.usage.afterLink=para conocer los detalles.
 # Label preceding the secret token of a newly created API key.
-adminApiKeys.credentials.secretToken=API secret token:
+adminApiKeys.credentials.secretToken=Token secreto de la API:
 # Label preceding the username of a newly created API key.
-adminApiKeys.credentials.username=API username:
+adminApiKeys.credentials.username=Nombre de usuario de la API:
 # Label preceding the password of a newly created API key.
-adminApiKeys.credentials.password=API password:
+adminApiKeys.credentials.password=Contraseña de la API:
 
 #------------------------------------------------------------------------------#
 #  ADMIN SETTINGS                                                              #
 #------------------------------------------------------------------------------#
 
 # Heading of the admin settings page.
-adminSettings.heading=Settings
+adminSettings.heading=Ajustes
 # Screen reader label for the side navigation that links to each section of the admin settings page.
-adminSettings.sectionsNav.ariaLabel=Settings sections
+adminSettings.sectionsNav.ariaLabel=Secciones de ajustes
 # Button that saves the admin settings form.
-adminSettings.saveChanges=Save changes
+adminSettings.saveChanges=Guardar cambios
 # Error shown when the admin settings form could not be saved because of invalid values.
-adminSettings.saveError=That update didn''t look quite right. Please fix the errors in the form and try saving again.
+adminSettings.saveError=Esa actualización no parecía estar del todo bien. Corrige los errores en el formulario e intenta guardar de nuevo.
 # Placeholder shown in a setting field that has no value.
-adminSettings.emptyPlaceholder=empty
+adminSettings.emptyPlaceholder=vacío
 # Option that turns a setting on.
-adminSettings.true=True
+adminSettings.true=Verdadero
 # Option that turns a setting off.
-adminSettings.false=False
+adminSettings.false=Falso
 # Note shown under a setting that cannot be edited.
-adminSettings.readOnly=Read-only
+adminSettings.readOnly=Solo lectura
 
 #------------------------------------------------------------------------------#
 #  DEV TOOLS - text for the developer tools page                               #
@@ -2661,87 +2665,87 @@ devtools.session.pac4j=
 devtools.session.play=
 
 # Heading for the debug tools section of the dev tools page.
-devtools.debug.title=Debug Tools
+devtools.debug.title=Herramientas de depuración
 # Description for the debug tools section of the dev tools page.
-devtools.debug.description=Debugging aids
+devtools.debug.description=Ayudas para la depuración
 # Button text to log blank lines to the server console.
-devtools.debug.logBlankLines=Log blank lines to console
+devtools.debug.logBlankLines=Registrar líneas en blanco en la consola
 
 #------------------------------------------------------------------------------#
 #  DEV ADDRESS CHECKER - text for the developer address tools page             #
 #------------------------------------------------------------------------------#
 
 # Link from the address tools page back to the dev tools page.
-devtools.addressChecker.back=Back to dev tools
+devtools.addressChecker.back=Volver a las herramientas de desarrollo
 # Heading for the summary of the current address settings.
-devtools.addressChecker.settings.heading=Current Address Settings
+devtools.addressChecker.settings.heading=Ajustes de dirección actual
 # Label preceding whether address correction is enabled.
-devtools.addressChecker.settings.correction=Address Correction:
+devtools.addressChecker.settings.correction=Corrección de dirección:
 # Label preceding whether address validation is enabled.
-devtools.addressChecker.settings.validation=Address Validation:
+devtools.addressChecker.settings.validation=Validación de dirección:
 # Shown when an address setting is turned on.
-devtools.addressChecker.settings.enabled=Enabled
+devtools.addressChecker.settings.enabled=Activado
 # Shown when an address setting is turned off.
-devtools.addressChecker.settings.disabled=Disabled
+devtools.addressChecker.settings.disabled=Desactivado
 # Heading for the list of URLs used to look up address candidates.
-devtools.addressChecker.settings.findCandidatesUrls=Find Address Candidates Url(s)
+devtools.addressChecker.settings.findCandidatesUrls=URL de búsqueda de candidatos de dirección 
 # Heading for the list of URLs used to validate service areas.
-devtools.addressChecker.settings.serviceAreaUrls=Service Area Validation Url(s)
+devtools.addressChecker.settings.serviceAreaUrls=URL de validación de área de servicio
 # Heading and submit button of the form that looks up corrections for an address.
-devtools.addressChecker.correctAddress=Correct Address
+devtools.addressChecker.correctAddress=Corregir dirección
 # Heading and submit button of the form that checks whether a location is in a service area.
-devtools.addressChecker.checkServiceArea=Check Service Area
+devtools.addressChecker.checkServiceArea=Comprobar área de servicio
 # Button that clears a form on the address tools page.
-devtools.addressChecker.reset=Reset
+devtools.addressChecker.reset=Restablecer
 # Tooltip on the asterisk that marks a required field.
-devtools.addressChecker.required=required
+devtools.addressChecker.required=obligatorio
 # Text preceding the list of reasons an address tool is unavailable.
-devtools.addressChecker.likelyReasons=Likely reasons:
+devtools.addressChecker.likelyReasons=Posibles motivos:
 # Reason an address tool is unavailable. {0} is the name of a server setting.
-devtools.addressChecker.noEndpoints={0} has no endpoints
+devtools.addressChecker.noEndpoints={0} no tiene endpoints
 # Reason an address tool is unavailable. {0} is the name of a server setting.
-devtools.addressChecker.notEnabled={0} is not enabled
+devtools.addressChecker.notEnabled={0} no se activó
 # Label for the latitude of a location.
-devtools.addressChecker.latitude=Latitude/Y
+devtools.addressChecker.latitude=Latitud/Y
 # Label for the longitude of a location.
-devtools.addressChecker.longitude=Longitude/X
+devtools.addressChecker.longitude=Longitud/X
 # Label for the field for the well-known ID, a number identifying the coordinate system of a location.
-devtools.addressChecker.wellKnownId=Well Known ID
+devtools.addressChecker.wellKnownId=ID bien conocido
 # Label for the selector of the service area to check.
-devtools.addressChecker.validation=Validation
+devtools.addressChecker.validation=Validación
 # Hint explaining how the options in the service area selector are written.
-devtools.addressChecker.validation.hint=Format: label (attribute=id)
+devtools.addressChecker.validation.hint=Formato: label (attribute=id)
 # Screen reader label for the address correction form.
-devtools.addressChecker.correction.form.ariaLabel=Find Correction Results
+devtools.addressChecker.correction.form.ariaLabel=Buscar resultados de la corrección
 # Label for the first address line.
-devtools.addressChecker.correction.address1=Address 1
+devtools.addressChecker.correction.address1=Dirección 1
 # Label for the second address line.
-devtools.addressChecker.correction.address2=Address 2
+devtools.addressChecker.correction.address2=Dirección 2
 # Label for the city of an address.
-devtools.addressChecker.correction.city=City
+devtools.addressChecker.correction.city=Ciudad
 # Label for the state of an address.
-devtools.addressChecker.correction.state=State
+devtools.addressChecker.correction.state=Estado
 # Label for the zip code of an address.
-devtools.addressChecker.correction.zip=Zip Code
+devtools.addressChecker.correction.zip=Código postal
 # Heading of the alert shown when the address correction form is unavailable.
-devtools.addressChecker.correction.unavailable=Cannot show address correction tool
+devtools.addressChecker.correction.unavailable=No se puede mostrar la herramienta de corrección de direcciones
 # Heading for the results of an address correction lookup.
-devtools.addressChecker.correction.results.heading=Address Correction Results
+devtools.addressChecker.correction.results.heading=Resultados de la corrección de dirección
 # Message shown when an address correction lookup has no results.
-devtools.addressChecker.correction.results.none=No results found
+devtools.addressChecker.correction.results.none=No se encontraron resultados
 # Row header for the well-known ID of an address correction result.
-devtools.addressChecker.correction.results.wellKnownId=WellKnownId
+devtools.addressChecker.correction.results.wellKnownId=ID bien conocido
 # Row header for how closely an address correction result matches the address entered.
-devtools.addressChecker.correction.results.score=Score
+devtools.addressChecker.correction.results.score=Puntuación
 # Screen reader label for the service area form.
-devtools.addressChecker.serviceArea.form.ariaLabel=Search Service Area
+devtools.addressChecker.serviceArea.form.ariaLabel=Buscar área de servicio
 # Heading of the alert shown when the service area form is unavailable.
-devtools.addressChecker.serviceArea.unavailable=Cannot show service area validation tool
+devtools.addressChecker.serviceArea.unavailable=No se puede mostrar la herramienta de validación de área
 # Heading preceding the result of a service area check.
-devtools.addressChecker.serviceArea.results.heading=Validation Result:
+devtools.addressChecker.serviceArea.results.heading=Resultado de la validación:
 # Heading for the table of service area results.
-devtools.addressChecker.serviceArea.results.details=Result Details
+devtools.addressChecker.serviceArea.results.details=Detalles de resultados
 # Column header for the ID of a service area.
-devtools.addressChecker.serviceArea.results.id=ServiceAreaId
+devtools.addressChecker.serviceArea.results.id=ID de área de servicio
 # Column header for whether a location is in a service area. This is a status, not a US state.
-devtools.addressChecker.serviceArea.results.state=State
+devtools.addressChecker.serviceArea.results.state=Estado

@@ -109,10 +109,10 @@ input.multipleFileUploadHint=Dooro hal ama faylal badan (ugu badnaan {0})
 input.unlimitedFileUploadHint=Dooro hal ama faylal badan
 # Hint placed above a file input, after the hint about how many files can be selected, giving the largest size each
 # file can be. {0} contains a number representing the maximum file size in megabytes, for example 100.
-input.fileUploadMaxSizeHint=Each file must be less than {0} MB.
+input.fileUploadMaxSizeHint=Fayl kasta waa inuu ka yaryahay {0} MB.
 # Hint placed above a file input, after the hint about the largest file size, listing the file types that can be
 # uploaded. {0} contains a comma-separated list of file type names, for example "JPEG, PNG, PDF".
-input.fileUploadAcceptedTypesHint=This question accepts {0} file types.
+input.fileUploadAcceptedTypesHint=Su''aashan waxey aqbalaysaa noocyada fayl ee {0} ah.
 # Screen reader text for the file input when exactly 1 file has already been uploaded.
 # Screen readers announce this when focusing the input, instead of the browser-native "No file selected" text.
 input.filesAlreadyUploadedAriaLabel.singular=1 fayl ayaa horay loo soo galiyay. Dooro fayl si aad wax badan usoo geliso.
@@ -288,13 +288,13 @@ label.dob=Taariikhda dhalashada
 # Example above the 3 birth date input fields (Month, Day, Year).
 label.dobExample=Tusaale Janaayo 28 1986
 # Visible format instructions above applicant memorable date Month/Day/Year fields. Hidden from screen readers; each field has its own screen-reader-only hint.
-hint.memorableDate=Select a month. Enter 1-31 for the day and a 4 digit year e.g. 1996.
+hint.memorableDate=Dooro bil. Geli 1-31 ee qeybta maalinta iyo sannad 4 xaraf ah sida, 1996
 # Screen-reader-only format instruction for the Month dropdown of a memorable date.
-hint.memorableDate.month=Select a month from the dropdown.
+hint.memorableDate.month=Ka dooro bil waxa hoos-u-dhaca.
 # Screen-reader-only format instruction for the Day text input of a memorable date.
-hint.memorableDate.day=Enter 1-31.
+hint.memorableDate.day=Geli 1-31.
 # Screen-reader-only format instruction for the Year text input of a memorable date.
-hint.memorableDate.year=Enter a 4 digit year e.g. 1996.
+hint.memorableDate.year=Geli sannad 4 god ah sida, 1996.
 # Label above the "Email" column of the community-based organization members table.
 label.email=Iimayl
 # Validation error message below date of birth input when the TI clicks on save without filling out the field.
@@ -307,6 +307,8 @@ label.errorLastName=Magaca dambe ayaa loo baahan yahay
 label.errorEmailInUseForClientCreate=Ciwaanka iimaylka hore ayaa loogu furtay. Lama abuuri karo codsadaha haddi akoonka uu horey u jiray.
 # Validation error message below email input when the TI tries to edit a client with an email that is already in use.
 label.errorEmailInUseForClientEdit=Ciwaanka iimaylka hore ayaa loogu furtay. Lama cusboonaysiin karo bogga aqoonsiga codsadaha haddi akoonka uu horey u jiray.
+# Validation error shown when a TI enters an email that is not a valid email address format.
+validation.invalidEmailAddress=Fadlan geli cinwaan iimeyl oo sax ah
 # The label above the dropdown select field for the month of the client birth date.
 label.month=Bisha
 # Label above the "Name" column of the community-based organization members table. Each entry will be listed as "Last name, First name".
@@ -351,73 +353,73 @@ title.tiAccountSettings=Dhexdhexaadiye la aamini karo - Eeg goobaha Koontada - C
 #------------------------------------------------------------------------------#
 
 # Screen reader label of the client list and account settings links on the trusted intermediary dashboard.
-tiAccount.nav.ariaLabel=Trusted Intermediary
+tiAccount.nav.ariaLabel=Dhexdhexaadiye la-aaminsanyahay
 # Shown instead of the email address of an organization member who does not have one.
-tiAccount.noEmailAddress=(no email address)
+tiAccount.noEmailAddress=(ma jiro cinwaan iimeyl ah)
 # Status of an organization member who has signed in.
-tiAccount.signedIn=OK
+tiAccount.signedIn=WAAYAHAY
 # Status of an organization member who has never signed in.
-tiAccount.notSignedIn=Not yet signed in.
+tiAccount.notSignedIn=Wali lama galin.
 
 #------------------------------------------------------------------------------#
 #  ADMIN TRUSTED INTERMEDIARY GROUPS                                           #
 #------------------------------------------------------------------------------#
 
 # Heading above the form for creating a trusted intermediary group, an organization that applies on behalf of clients.
-adminTiGroups.create.heading=Create new trusted intermediary
+adminTiGroups.create.heading=Abuur dhexdhexaadiye cusub oo la-aaminsanyahay
 # Label of the field for the name of a trusted intermediary group.
-adminTiGroups.create.name=Name
+adminTiGroups.create.name=Magaca
 # Label of the field for the description of a trusted intermediary group.
-adminTiGroups.create.description=Description
+adminTiGroups.create.description=Qeexitaan
 # Button that creates a trusted intermediary group.
-adminTiGroups.create.submit=Create
+adminTiGroups.create.submit=Abuur
 # Heading above the list of trusted intermediary groups.
-adminTiGroups.list.heading=Existing trusted intermediaries
+adminTiGroups.list.heading=Dhexdhexaadiyaal jira ee la-aaminsanyahay
 # Column header for the name and description of a trusted intermediary group.
-adminTiGroups.list.nameAndDescription=Name / Description
+adminTiGroups.list.nameAndDescription=Magaca / Qeexitaanka
 # Column header for the number of members and clients a trusted intermediary group has.
-adminTiGroups.list.size=Size
+adminTiGroups.list.size=Cabirka
 # Column header for the buttons that edit or delete a trusted intermediary group.
-adminTiGroups.list.actions=Actions
+adminTiGroups.list.actions=Tallaabooyin
 # Button that opens the members of a trusted intermediary group.
-adminTiGroups.list.editMembers=Edit members
+adminTiGroups.list.editMembers=Wax ka beddel xubnaha
 # Button that deletes a trusted intermediary group.
-adminTiGroups.list.delete=Delete
+adminTiGroups.list.delete=Tirtir
 # Label of the selector that changes the order of the trusted intermediary groups.
-adminTiGroups.list.sortBy=Sort by:
+adminTiGroups.list.sortBy=Ku kala sooc:
 # Number of members in a trusted intermediary group. {0} is a number.
-adminTiGroups.list.members=Members: {0}
+adminTiGroups.list.members=Xubnaha: {0}
 # Number of clients a trusted intermediary group has. {0} is a number.
-adminTiGroups.list.clients=Clients: {0}
+adminTiGroups.list.clients=Macaamiisha: {0}
 # Placeholder of the selector that changes the order of the trusted intermediary groups.
-adminTiGroups.list.selectSort=-- Select sort --
+adminTiGroups.list.selectSort=--Dooro nooc--
 # Button that applies the selected order.
-adminTiGroups.list.sort=Sort
+adminTiGroups.list.sort=Nooc
 
 #------------------------------------------------------------------------------#
 #  ADMIN TRUSTED INTERMEDIARY GROUP MEMBERS                                    #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of trusted intermediary groups.
-adminTiGroupMembers.back=Back to all intermediaries
+adminTiGroupMembers.back=Ku noqo dhammaan dhexdhexaadiyaasha
 # Label of the field for the email address of a member to add to the group.
-adminTiGroupMembers.emailAddress=Member email address
+adminTiGroupMembers.emailAddress=Cinwaanka iimeylka xubinta
 # Button that adds a member to the group.
-adminTiGroupMembers.add=Add
+adminTiGroupMembers.add=Ku dar
 # Column header for the name and email address of a group member.
-adminTiGroupMembers.members=Members
+adminTiGroupMembers.members=Xubnaha
 # Column header for whether a group member has signed in.
-adminTiGroupMembers.status=Status
+adminTiGroupMembers.status=Xaalada
 # Column header for the button that removes a group member.
-adminTiGroupMembers.actions=Actions
+adminTiGroupMembers.actions=Ficillada
 # Status of a group member who has signed in.
-adminTiGroupMembers.signedIn=OK
+adminTiGroupMembers.signedIn=WAAYAHAY
 # Status of a group member who has never signed in.
-adminTiGroupMembers.notSignedIn=Not yet signed in.
+adminTiGroupMembers.notSignedIn=Wali lama gelin.
 # Button that removes a member from the group.
-adminTiGroupMembers.delete=Delete
+adminTiGroupMembers.delete=Tirtir
 # Column header and stacked-table label for the member name and email column on the trusted intermediary group members page.
-adminTiGroupMembers.nameAndEmail=Name / Email
+adminTiGroupMembers.nameAndEmail=Magaca / Iimeyl
 
 #------------------------------------------------------------------------#
 # APPLICANT APPLICATION REVIEW PAGE - text when reviewing an application #
@@ -636,7 +638,7 @@ alert.loginOnly=Waa inaad gasho barta si aad u codsato barnaamijkaan
 # Description text in an alert that explains why the user must log in to apply for the program
 alert.loginOnlyDescription=Fadlan gal barta ama samey akoon si aad usii wado codsigaan.
 # Informational "alert" title on the application review page for a program that is no longer open to this applicant. They can still see their answers but can't edit or submit them
-alert.noLongerAcceptingApplications=This program is no longer accepting applications
+alert.noLongerAcceptingApplications=Barnaamijkan ma aqbalayo codsiyo
 
 #-------------------------------------------------------------------------------------------------------------------------#
 # APPLICANT DUPLICATE SUBMISSION PAGE/MODAL - text for a page informing the applicant of a duplicate submission and redirecting #
@@ -670,7 +672,7 @@ link.adminProgramImage.back=Ka laabo
 # Hint under the file input about maximum upload size for a program summary image.
 content.adminProgramImage.hintMaxSize=Cabirka ugu yar ee gelinta sawirka waa 1MB.
 # Hint under the file input about maximum upload size for a program summary image. {0} is the maximum size in megabytes.
-content.adminProgramImage.hintMaxSize.v2=The maximum size for image upload is {0}MB.
+content.adminProgramImage.hintMaxSize.v2=Cabbirka ugu weyn ee sawirka lasoo geliyo waa {0}MB.
 # Hint explaining automatic 16x9 cropping and that the preview reflects saved images.
 content.adminProgramImage.hintCrop=Sawirka si toos ah ayaa loogu jarayaa 16x9. Fiirinta kaarka barnaamijka ee dhinaca midig wuxuu muujinayaa sawirka la keydiyay.
 # Label for the field where the admin enters alt text for the program summary image.
@@ -861,6 +863,8 @@ validation.phoneMustBeLocalToCountry=Telefoonka aad bixisay wadana malaha
 #----------------------------------------------------------------------------------------------------------#
 
 validation.invalidDateFormat=Fadlan taariikhda ugu qor qaabka saxda ah
+# Validation error when month, day, or year is missing from a memorable date (without the "Error: " prefix; fieldErrors adds that).
+validation.incompleteDate=Fadlan geli bil, maalin iyo sannad.
 # Date cannot be over specified years in past.
 validation.dateBeyondAllowablePast=Fadlan geli taariikh ku jirta {0} sano ee la soo dhaafay
 # Date cannot be over specified years in future.
@@ -935,49 +939,49 @@ validation.tooManyEntities=Fadlan gali ugu badnaan {0} tirooyin.
 # Error shown if the enumerator question has a minimum answer limit and the applicant enters too few values
 validation.tooFewEntities=Fadlan gali ugu yaraan {0} tirooyin.
 # Error shown in a list where the applicant types each entry, when they enter something that matches another row.
-validation.duplicateListEntry=An identical entry already exists. Please enter a unique entry.
+validation.duplicateListEntry=Gelitaan la mid ah ayaa hore u jiray. Fadlan geli gelitaan gaar ah.
 # Error shown in a list where the applicant picks an option on each row, when they pick an option already picked on another row.
-validation.duplicateListOption=This option has already been selected. Please choose a different option.
+validation.duplicateListOption=Ikhtiyaarkan horey ayaa loo doortay. Fadlan dooro ikhtiyaar kale.
 # Error shown when the first name is left blank. In a list of people with one person on each row, {0} is who the list is collecting, as a singular noun such as "household member", and {1} is the row number, so "household member #1" names the first row.
-validation.firstNameRequired.listItem=Enter the first name for {0} #{1}.
+validation.firstNameRequired.listItem=Geli magaca kowaad ee loogu talagalay {0} #{1}.
 # Error shown when the last name is left blank. In a list of people with one person on each row, {0} is who the list is collecting, as a singular noun such as "household member", and {1} is the row number, so "household member #1" names the first row.
-validation.lastNameRequired.listItem=Enter the last name for {0} #{1}.
+validation.lastNameRequired.listItem=Geli magaca ugu dambeeya ee loogu talagalay {0} #{1}.
 # Error shown when the street address is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.streetRequired.listItem=Enter the street name and number for {0} #{1}.
+validation.streetRequired.listItem=Geli magaca wadada iyo lambarka loogu talagalay {0} #{1}.
 # Error shown when the city is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.cityRequired.listItem=Enter the city for {0} #{1}.
+validation.cityRequired.listItem=Geli magaalada loogu talagalay {0} #{1}.
 # Error shown when the state is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.stateRequired.listItem=Enter the state for {0} #{1}.
+validation.stateRequired.listItem=Geli gobolka loogu talagalay {0} #{1}.
 # Error shown when the ZIP code is not a valid 5-digit ZIP code. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.invalidZipcode.listItem=Enter a valid 5-digit ZIP code for {0} #{1}.
+validation.invalidZipcode.listItem=Geli Zip koodh 5-god ah oo loogu talagalay {0} #{1}.
 # Error shown when the address is a PO Box, which is not accepted. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
-validation.noPoBox.listItem=Enter a valid address for {0} #{1}. We do not accept PO Boxes.
+validation.noPoBox.listItem=Geli cinwaan sax ah oo loogu talagalay {0} #{1}. Ma aqbaleyno Sanduuqyada Boostada.
 # Error shown when no month is selected in a date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.monthRequired.listItem=Select a month for {0} #{1}.
+validation.monthRequired.listItem=Dooro bil loogu talagalay {0} #{1}.
 # Error shown when the day of a date is left blank. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.dayRequired.listItem=Enter a day for {0} #{1}.
+validation.dayRequired.listItem=Geli maalin loogu talagalay  {0} #{1}.
 # Error shown when the day of a date is not between 1 and 31. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.dayInvalid.listItem=Enter a valid day from 1 to 31 for {0} #{1}.
+validation.dayInvalid.listItem=Geli maalin sax ah laga bilaabo 1 ilaa 31 loogu talagalay  {0} #{1}.
 # Error shown when the year of a date does not have 4 digits. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.yearMustBeFourDigits.listItem=Enter a 4-digit year for {0} #{1}, for example 1996.
+validation.yearMustBeFourDigits.listItem=Geli sannad 4-god ah loogu talagalay {0} #{1}, tusaale 1996.
 # Error shown when a date is not in a valid format. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.invalidDateFormat.listItem=Enter a date in the correct format for {0} #{1}.
+validation.invalidDateFormat.listItem=Geli taariikhda qaabka saxda ah ee loogu talagalay {0} #{1},
 # Error shown when the date must be today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.currentDateRequired.listItem=Enter today''s date for {0} #{1}.
+validation.currentDateRequired.listItem=Geli taariikhda maanta loogu talagalay {0} #{1},
 # Error shown when the date is too far in the past. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
-validation.dateBeyondAllowablePast.listItem=Enter a date in the last {2} years for {0} #{1}.
+validation.dateBeyondAllowablePast.listItem=Geli taariikhda {2}-dii sanno ee lasoo dhaafay oo loogu talagalay {0} #{1},
 # Error shown when the date is too far in the future. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
-validation.dateBeyondAllowableFuture.listItem=Enter a date less than {2} years in the future for {0} #{1}.
+validation.dateBeyondAllowableFuture.listItem=Geli taariikh ka yar {2} sanno ee mustaqbalka ah oo loogu talagalay {0} #{1}.
 # Error shown when the date must be after today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.futureDateRequired.listItem=The date for {0} #{1} must be after today''s date.
+validation.futureDateRequired.listItem=Taariikhda loogu talagalay {0} #{1} waa inay ka dambeysaa taariikhda maanta.
 # Error shown when the date must be before today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
-validation.pastDateRequired.listItem=The date for {0} #{1} must be before today''s date.
+validation.pastDateRequired.listItem=Taariikhda loogu talagalay {0} #{1} waa inay ka horeysaa taariikhda maanta.
 # Error shown when the date is earlier than the earliest allowed date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is the earliest allowed date.
-validation.dateTooFarInPast.listItem=The date for {0} #{1} must be after {2}.
+validation.dateTooFarInPast.listItem=Taariikhda loogu talagalay {0} #{1} waa inay ka dambeysaa {2}.
 # Error shown when the date is later than the latest allowed date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is the latest allowed date.
-validation.dateTooFarInFuture.listItem=The date for {0} #{1} must be before {2}.
+validation.dateTooFarInFuture.listItem=Taariikhda loogu talagalay {0} #{1} waa inay ka horeysaa {2}.
 # Error shown when the date is outside the allowed range. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is the earliest allowed date and {3} is the latest.
-validation.dateNotInRange.listItem=The date for {0} #{1} must be between {2} and {3}.
+validation.dateNotInRange.listItem=Taariikhda loogu talagalay {0} #{1} waa iney u dhaxeysaa {2} iyo {3}.
 placeholder.entityName=Naanaysta {0}
 
 #---------------------------------------------------------------------------------#
@@ -1154,9 +1158,9 @@ map.addTagSubtitle=Ku dar calaamad si loogu soo bandhigo goobo gaar ah halkaas o
 # Title for tag section
 map.addTagTitle=Calaamad
 # Screen reader label of the button that deletes a filter
-map.deleteFilterAriaLabel=Delete filter
+map.deleteFilterAriaLabel=Tirtir shaandheeyaha
 # Screen reader label of the button that deletes a tag
-map.deleteTagAriaLabel=Delete tag
+map.deleteTagAriaLabel=Tirtir calaamada
 # Label for display name field
 map.displayNameLabel=Muuji magaca
 # Label for key field
@@ -1178,7 +1182,7 @@ map.locationNameLabel=Magaca furaha
 # Label for maximum number of locations field
 map.maxLocationSelectionsLabel=Doorashooyinka goobta ee ugu badan
 # Tooltip on the asterisk that marks a required field.
-map.requiredTooltip=required
+map.requiredTooltip=loo baahanyahay
 # Label for setting text field
 map.settingTextLabel=Qoraalka digniinta
 # Label for value field
@@ -1191,253 +1195,253 @@ map.mapPreviewText=Khariirada halkaan ayay kasoo muuqanaysaa
 #------------------------------------------------------------------------------#
 
 # Heading of the page that lists all questions.
-adminQuestionsList.heading=All questions
+adminQuestionsList.heading=Dhammaan su''aalaha
 # Button that opens a menu of question types to create.
-adminQuestionsList.createQuestion=Create new question
+adminQuestionsList.createQuestion=Abuur su''aal cusub
 # Label and placeholder of the field that filters the list of questions.
-adminQuestionsList.search=Search questions
+adminQuestionsList.search=Raadi su''aalaha
 # Label of the selector that changes the order of the questions.
-adminQuestionsList.sortBy=Sort by
+adminQuestionsList.sortBy=Ku kala sooc
 # Button next to the field that filters the list of questions.
-adminQuestionsList.searchButton=Search
+adminQuestionsList.searchButton=Raadi
 # Heading above the universal questions, which are standardized questions recommended for all programs.
-adminQuestionsList.universal.heading=Universal questions
+adminQuestionsList.universal.heading=Su''aalo caalami ah
 # Advice shown above the list of universal questions.
-adminQuestionsList.universal.recommendation=We recommend using Universal questions in your program for all personal and contact information questions.
+adminQuestionsList.universal.recommendation=Waxaan ku talinaa isticmaalka su''aalaha caalamiga ah ee barnaamijkaaga ee dhammaan su''aalaha gaarka iyo macluumaadka xiriirka.
 # Heading above the questions that are not universal questions.
-adminQuestionsList.other.heading=All other questions
+adminQuestionsList.other.heading=Dhammaan su''aalaha kale
 # Heading above the questions that will be archived the next time programs are published.
-adminQuestionsList.archived.heading=Marked for archival
+adminQuestionsList.archived.heading=Loo calaamadeeyey keydin
 # Number of questions in the list. {0} is a number.
-adminQuestionsList.total=Total questions: {0}
+adminQuestionsList.total=Wadarta su''aalaha: {0}
 # Screen reader label of the button that closes a dialog.
-adminQuestionsList.modal.close=Close
+adminQuestionsList.modal.close=Xidh
 # Warning shown above the list of programs that use a question the admin tried to archive.
-adminQuestionsList.programs.cannotArchive=This question cannot be archived since there are still programs using it. Please remove all usages from the below programs before attempting to archive.
+adminQuestionsList.programs.cannotArchive=Su''aashaan lama keydin karo maadaama ay wali jiraan barnaamijyo adeegsanayo. Fadlan ka saar dhammaan adeegsiyada barnaamijyada hoose kahor intaadan isku dayin inaad keydiso.
 # Text preceding a list of programs that use a question.
-adminQuestionsList.programs.used=This question is used in:
+adminQuestionsList.programs.used=Su''aashan waxaa lagu isticmaalaa:
 # Text preceding a list of programs whose draft adds a question.
-adminQuestionsList.programs.added=This question is added to:
+adminQuestionsList.programs.added=Su''aashan waxaa lagu daray:
 # Text preceding a list of programs whose draft removes a question.
-adminQuestionsList.programs.removed=This question is removed from:
+adminQuestionsList.programs.removed=Su''aashan waa laga saaray:
 # Note shown below the list of programs that use a question.
-adminQuestionsList.programs.refreshNote=Note: This list does not automatically refresh. If edits are made to a program in a separate tab, they won''t be reflected until the page has been refreshed.
+adminQuestionsList.programs.refreshNote=Ogow: Liiskan si otomaatig ah iskuma cusboonaysiinayo. Haddii wax ka beddelado lagu sameeyo barnaamij ku jira bog gooni ah, masoo muuqan doonaan ilaa bogga dib loo cusboonaysiiyo.
 # Question asked before a draft of a question is discarded.
-adminQuestionsList.discard.confirm=Are you sure you want to discard this draft?
+adminQuestionsList.discard.confirm=Ma hubtaa inaad rabtid inaad xoortid qabyadan?
 # Button that confirms discarding a draft of a question.
-adminQuestionsList.discard.button=Discard
+adminQuestionsList.discard.button=Xoor
 # Button that shows which programs use a question.
-adminQuestionsList.card.seeList=See list
+adminQuestionsList.card.seeList=Eeg liiska
 # Label preceding the administrative identifier of a question.
-adminQuestionsList.card.adminId=Admin ID:
+adminQuestionsList.card.adminId=Aqoonsiga Maamulala:
 # Label preceding the note admins wrote about a question.
-adminQuestionsList.card.adminNote=Admin note:
+adminQuestionsList.card.adminNote=Qoraalka maamulka:
 # Text preceding the date a question was last edited.
-adminQuestionsList.card.editedOn=Edited on
+adminQuestionsList.card.editedOn=Wax laga bedelay
 # Shown when a question has been translated into all supported languages.
-adminQuestionsList.card.translationComplete=Translation complete
+adminQuestionsList.card.translationComplete=Turjumaada waa la dhammeystiray
 # Shown when a question is missing translations.
-adminQuestionsList.card.translationIncomplete=Translation incomplete
+adminQuestionsList.card.translationIncomplete=Turjumaada lama dhammeystirin
 # Button that opens the form for editing a question.
-adminQuestionsList.card.edit=Edit
+adminQuestionsList.card.edit=Wax ka bedel
 # Screen reader label of the button that opens a menu of actions for a question.
-adminQuestionsList.card.moreActions=More actions
+adminQuestionsList.card.moreActions=Ficilo dheeri ah
 # Menu item that opens the translations of a question.
-adminQuestionsList.card.manageTranslations=Manage translations
+adminQuestionsList.card.manageTranslations=Maaree turjumaadyada
 # Menu item that discards the draft of a question.
-adminQuestionsList.card.discardDraft=Discard Draft
+adminQuestionsList.card.discardDraft=Xoor Qabyo-qoraalka
 # Menu item that archives a question.
-adminQuestionsList.card.archive=Archive
+adminQuestionsList.card.archive=Keydi
 # Menu item that restores an archived question.
-adminQuestionsList.card.restore=Restore archived
+adminQuestionsList.card.restore=Soo celi keydka
 
 #------------------------------------------------------------------------------#
 #  ADMIN QUESTION FORM - text for creating and editing questions               #
 #------------------------------------------------------------------------------#
 
 # Note at the top of the question form. {0} is a red asterisk.
-adminQuestionForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
+adminQuestionForm.requiredFieldsNote=Ogow: Godadka lagu calaamadeeyey {0} ayaa loo baahanyahay.
 # Heading above the fields applicants can see.
-adminQuestionForm.applicantSection.heading=Visible to applicants
+adminQuestionForm.applicantSection.heading=U muuqda codsadayaasha
 # Explanation shown when a question belongs to an enumerator, a question that asks applicants to list entities such as household members.
-adminQuestionForm.repeated.description=By selecting an enumerator, you are creating a repeated question - a question that is asked for each repeated entity enumerated by the applicant.
+adminQuestionForm.repeated.description=Adigoo dooranaya kor-jire, waxaad abuureysaa su''aal celis ah - su''aal loo weydiiyey hay''ad kasta oo celis ah ee uu kor-geeyey codsadaha.
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part before "$this".
-adminQuestionForm.repeated.reference.beforeThis=Please reference the applicant-defined repeated entity name to give the applicant context on which repeated entity they are answering the question for by using
+adminQuestionForm.repeated.reference.beforeThis=Fadlan tixraac codsadaha - lagu qeexay magaca hay''ada celiska ah si loo siiyo codsadaha xog guud oo ku saabsan hay''ada lagu soo celiyay ee ay ka jawaabayaan su''aasha iyadoo la isticmaalayo
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "$this" and "question's text".
-adminQuestionForm.repeated.reference.beforeQuestionText=in the
+adminQuestionForm.repeated.reference.beforeQuestionText=ee ku jira
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the first field.
-adminQuestionForm.repeated.reference.questionText=question''s text
+adminQuestionForm.repeated.reference.questionText=qoraalka su''aasha
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "question's text" and "help text."
-adminQuestionForm.repeated.reference.beforeHelpText=and optionally the
+adminQuestionForm.repeated.reference.beforeHelpText=iyo si ikhtiyaari ah
 # One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the second field.
-adminQuestionForm.repeated.reference.helpText=help text.
+adminQuestionForm.repeated.reference.helpText=qoraalka caawinta.
 # Text before the examples "$this.parent" and "$this.parent.parent".
-adminQuestionForm.repeated.parents.beforeExamples=To reference the repeated entities containing this one, use
+adminQuestionForm.repeated.parents.beforeExamples=Si loogu tixraaco hay''adaha celiska ah ee keydinaya midan, adeegso
 # Text after the examples "$this.parent" and "$this.parent.parent".
-adminQuestionForm.repeated.parents.afterExamples=, etc.
+adminQuestionForm.repeated.parents.afterExamples=, iwm.
 # Label of the field for the question applicants are asked.
-adminQuestionForm.questionText=Question text displayed to the applicant
+adminQuestionForm.questionText=Qoraalka su''aasha loo muujiyey codsadaha
 # Label of the field for text that helps applicants answer the question.
-adminQuestionForm.helpText=Question help text displayed to the applicant
+adminQuestionForm.helpText=Qoraalka caawinta su''aasha loo muujiyey codsadaha
 # Label of the field for uploading an image shown with the question.
-adminQuestionForm.image.upload=Image upload
+adminQuestionForm.image.upload=Soo-gelinta sawir
 # Text before the name of the image already uploaded for the question.
-adminQuestionForm.image.existing.beforeFileName=A file is currently uploaded for this question:
+adminQuestionForm.image.existing.beforeFileName=Fayl ayaa haddeertan loo soo geliyey su''aashan:
 # Text after the name of the image already uploaded for the question.
-adminQuestionForm.image.existing.afterFileName=. Selecting a new file will replace it.
+adminQuestionForm.image.existing.afterFileName=. Doorashada fayl cusub ayaa bedeli doonta.
 # Hint for the image upload field. {0} is a number of megabytes.
-adminQuestionForm.image.maxSize=The maximum size for image upload is {0}MB.
+adminQuestionForm.image.maxSize=Cabbirka ugu weyn ee soogelinta sawir waa {0}MB.
 # Button that deletes the image uploaded for the question.
-adminQuestionForm.image.delete=Delete image
+adminQuestionForm.image.delete=Tirtir sawir
 # Heading above the fields applicants cannot see.
-adminQuestionForm.adminSection.heading=Visible to administrators only
+adminQuestionForm.adminSection.heading=U muuqata maamuleyaasha oo keliya
 # Label of the field for the unique name of a new question.
-adminQuestionForm.adminId.new=Administrative identifier. This value can''t be changed later
+adminQuestionForm.adminId.new=Aqoonsade maamul. Qiimahan mardambe lama bedeli doono
 # Hint for the field for the unique name of a new question.
-adminQuestionForm.adminId.hint=This will be used to identify questions in the API and CSV export. It will be formatted so that white spaces are replaced with underscores, uppercase letters are converted to lowercase and all non-alphabetic characters are stripped.
+adminQuestionForm.adminId.hint=Waxaa tani loo adeegsan doonaa in lagu aqoonsado su''aalaha kujira soo-gelinta API iyo CSV. Waa la hagaajin doonaa sifo meelaha cad loogu bedelo xariiqmo hoose, xarfaha waaweyn loogu bedelo xarfo yaryar oo dhammaan xarfaha alifbeetaha ahayn la saaro.
 # Text preceding a preview of how the unique name of the question appears in the API.
-adminQuestionForm.adminId.apiPreview=Visible in the API as:
+adminQuestionForm.adminId.apiPreview=Ugu muuqda API-ga sida:
 # Label of the unique name of an existing question.
-adminQuestionForm.adminId.existing=Administrative identifier. This value can''t be changed
+adminQuestionForm.adminId.existing=Aqoonsadaha maamule. Qiimahan lama bedeli karo
 # Label of the field for a note about the question that only admins see.
-adminQuestionForm.adminNote=Question note for administrative use only
+adminQuestionForm.adminNote=Qoraalka su''aasha loogu talagalay adeegsi maamule oo keliya
 # Label of the selector for the enumerator the question belongs to.
-adminQuestionForm.enumerator=Question enumerator
+adminQuestionForm.enumerator=Kor-jiraha su''aasha
 # Label of the field for the URL that provides the locations of a map question.
-adminQuestionForm.geoJson.url=GeoJSON Endpoint URL
+adminQuestionForm.geoJson.url=URL-ka Qeybta Dambe ee GeoJSON
 # Hint for the field for the URL that provides the locations of a map question.
-adminQuestionForm.geoJson.hint=URL must be entered in order to configure question settings below.
+adminQuestionForm.geoJson.hint=URL-ka waa in la geliyaa sifo loogu xidho habeynada su''aasha hoose.
 # Heading above the settings of the question.
-adminQuestionForm.settings.heading=Question settings
+adminQuestionForm.settings.heading=Habeynada su''aasha
 # Heading above the setting that makes the question a universal question.
-adminQuestionForm.universal.heading=Universal question
+adminQuestionForm.universal.heading=Su''aal guud
 # Explanation of universal questions.
-adminQuestionForm.universal.description=Universal questions will be recommended as a standardized type of question to be added to all programs.
+adminQuestionForm.universal.description=Su''aalaha guud waxaa loogu talin doonaa nooca heereysan in lagu daro dhammaan barnaamijyada.
 # Label of the toggle that makes the question a universal question.
-adminQuestionForm.universal.toggle=Set as a universal question
+adminQuestionForm.universal.toggle=Ka dhigo sida su''aal guud
 # Heading above settings that mark the question as asking for information about the applicant, such as their name or email.
-adminQuestionForm.primaryApplicantInfo.heading=Primary applicant information
+adminQuestionForm.primaryApplicantInfo.heading=Macluumaadka codsadaha aasaasiga ah
 # Shown when the primary applicant information settings are unavailable.
-adminQuestionForm.primaryApplicantInfo.notUniversal=You cannot make this question a Primary applicant information question because the question is not a Universal question.
+adminQuestionForm.primaryApplicantInfo.notUniversal=Kama dhigi kartid su''aashan su''aal macluumaad codsade aasaasi ah sababtoo ah su''aasha ma ahan su''aal Guud.
 # Heading above the settings that control whether answers are in the demographic export.
-adminQuestionForm.demographic.heading=Demographic data privacy settings
+adminQuestionForm.demographic.heading=Habeynada xogta gaarka ah ee qaab-dhismeedka aadanaha
 # Explanation of the demographic export settings.
-adminQuestionForm.demographic.description=The setting below only controls what is exported in the demographic export. Answers are always exported via the API.
+adminQuestionForm.demographic.description=Habeynada hoose keliya waxey xakameeyaan waxa lasoo geliyo ee ah qaab-dhismeedka aadanaha. Jawaaabaha waxaa marwalba laga soo geliyaa API.
 # Option that leaves answers out of the demographic export.
-adminQuestionForm.demographic.exclude=Don''t include in demographic export
+adminQuestionForm.demographic.exclude=Haku darin soo-gelinta qaab-dhismeed bulshe
 # Option that includes answers in the demographic export.
-adminQuestionForm.demographic.include=Include in demographic export
+adminQuestionForm.demographic.include=Ku dar soo-gelinta qaab-dhismeed bulshe
 # Option that includes answers in the demographic export in a form that hides their original value.
-adminQuestionForm.demographic.obfuscate=Obfuscate and include in demographic export
+adminQuestionForm.demographic.obfuscate=Qari oo ku dar soo-gelin qaab-dhismeed bulshe
 # Text before the documentation link below the demographic export settings.
-adminQuestionForm.demographic.learnMore.beforeLink=Learn more about each of the demographic data export settings in the
+adminQuestionForm.demographic.learnMore.beforeLink=Wax badan ka baro habeyn soo-gelin xog qaab-dhismeed bulshe ee kasta ee kujira
 # Visible text of the documentation link below the demographic export settings.
-adminQuestionForm.demographic.learnMore.linkText=documentation
+adminQuestionForm.demographic.learnMore.linkText=dukumintiyada
 # Text after the documentation link below the demographic export settings.
 adminQuestionForm.demographic.learnMore.afterLink=.
 # Heading above the settings that control whether applicants see the question.
-adminQuestionForm.displayMode.heading=Display Mode
+adminQuestionForm.displayMode.heading=Nooca Muujinta
 # Explanation of the display mode settings.
-adminQuestionForm.displayMode.description=This controls whether or not the question is visible to Applicants.
+adminQuestionForm.displayMode.description=Waxey tani xakameysaa haddii su''aasha ay u muuqato Codsadayaasha.
 # Option that shows the question to applicants.
-adminQuestionForm.displayMode.visible=Visible - Shown to Applicants
+adminQuestionForm.displayMode.visible=Muuqata - La tusiyey Codsadayaasha
 # Option that hides the question from applicants.
-adminQuestionForm.displayMode.hidden=Hidden - Not shown to Applicants
+adminQuestionForm.displayMode.hidden=Qarsoon - Lama tusinin Codsadayaasha
 # Button that leaves the question form or closes a dialog without saving.
-adminQuestionForm.cancel=Cancel
+adminQuestionForm.cancel=Baaji
 # Button that creates the question.
-adminQuestionForm.create=Create
+adminQuestionForm.create=Abuur
 # Button that saves changes to the question.
-adminQuestionForm.update=Update
+adminQuestionForm.update=Cusbooneysii
 # Question asked before a question stops being a universal question.
-adminQuestionForm.removeUniversal.heading=Are you sure you want to remove this question from the universal questions set?
+adminQuestionForm.removeUniversal.heading=Ma hubtaa inaad ka saartid su''aashan sedka su''aalaha guud?
 # Explains what happens when a question stops being a universal question. {0} is the type of question, such as "Text".
-adminQuestionForm.removeUniversal.description=This question will no longer be set as a recommended {0} question.
+adminQuestionForm.removeUniversal.description=Su''aashan looma dajin doono sida su''aal {0} lagu taliyey.
 # Button that confirms a question should stop being a universal question.
-adminQuestionForm.removeUniversal.confirm=Remove from universal questions
+adminQuestionForm.removeUniversal.confirm=Ka saar su''aalaha guud
 # Screen reader label of the button that closes a dialog.
-adminQuestionForm.close=Close
+adminQuestionForm.close=Xidh
 # Label of the field for the unique name of an answer option.
-adminQuestionForm.option.adminId=Admin ID
+adminQuestionForm.option.adminId=Aqoonsiga Maamulaha
 # Label of the field for the text of an answer option.
-adminQuestionForm.option.text=Option Text
+adminQuestionForm.option.text=Qoraalka ikhtiyaariga ah
 # Text before a "see how it works" link. Markdown is a format for styling text.
-adminQuestionForm.option.markdown=Some markdown is supported,
+adminQuestionForm.option.markdown=Qaar calaamadeyn ah ayaa la taageeraa,
 # Label of the field for the number of points an answer option is worth.
-adminQuestionForm.option.score=Score
+adminQuestionForm.option.score=Dhibco
 # Screen reader label of the button that moves an answer option up in the list.
-adminQuestionForm.option.moveUp=move up
+adminQuestionForm.option.moveUp=kor u durji
 # Screen reader label of the button that deletes an answer option.
-adminQuestionForm.option.delete=delete
+adminQuestionForm.option.delete=tirtir
 # Screen reader label of the button that moves an answer option down in the list.
-adminQuestionForm.option.moveDown=move down
+adminQuestionForm.option.moveDown=hoos u durji
 # Button that adds an answer option to the question.
-adminQuestionForm.option.add=Add answer option
+adminQuestionForm.option.add=Ku dar ikhtiyaar jawaab
 # Question for the Yes/No setting that controls whether applicants can enter post office box addresses.
-adminQuestionForm.address.allowPoBox=Allow post office boxes?
+adminQuestionForm.address.allowPoBox=Oggolow sanduuqayada xafiiska boostada?
 # Label of the field for the fewest options applicants must select.
-adminQuestionForm.checkbox.minChoices=Minimum number of choices required
+adminQuestionForm.checkbox.minChoices=Tirada ikhtiyaarada ugu yar ee loo baahanyahay
 # Label of the field for the most options applicants can select.
-adminQuestionForm.checkbox.maxChoices=Maximum number of choices allowed
+adminQuestionForm.checkbox.maxChoices=Tirada ikhtiyaarada ugu badan ee la oggolyahay
 # Heading above the settings that limit which dates applicants can enter.
-adminQuestionForm.date.heading=Validation parameters
+adminQuestionForm.date.heading=Heyndaabyada ansixinta
 # Explanation of the settings that limit which dates applicants can enter.
-adminQuestionForm.date.description=Set the parameters for allowable values for this date question below.
+adminQuestionForm.date.description=U deji heyndaabyada qiimaha la oggolyahay ee su''aasha taariikhda hoose.
 # Label of the selector for the earliest date applicants can enter.
-adminQuestionForm.date.start=Start date
+adminQuestionForm.date.start=Taariikhda bilowga
 # Option that sets no limit on the earliest date.
-adminQuestionForm.date.anyPast=Any past date
+adminQuestionForm.date.anyPast=Taariikh kasta oo hore
 # Label of the selector for the latest date applicants can enter.
-adminQuestionForm.date.end=End date
+adminQuestionForm.date.end=Taariikhda dhammaadka
 # Option that sets no limit on the latest date.
-adminQuestionForm.date.anyFuture=Any future date
+adminQuestionForm.date.anyFuture=Taariikh kasta ee mustaqbalka ah
 # Option that limits dates to the day the applicant applies.
-adminQuestionForm.date.applicationDate=Current date of application
+adminQuestionForm.date.applicationDate=Taariikhda hadda ee codsiga
 # Option that limits dates to one the admin enters.
-adminQuestionForm.date.custom=Custom date
+adminQuestionForm.date.custom=Taariikhda gaarka ah
 # Label of the field for what applicants are asked to list, such as household members.
-adminQuestionForm.enumerator.entityType=Repeated entity type (What are we enumerating?)
+adminQuestionForm.enumerator.entityType=Nooca hay''ada celiska ah (Maxaan kor dhigeynaa?)
 # Label of the field for the most files applicants can upload.
-adminQuestionForm.fileUpload.maxFiles=Maximum number of file uploads
+adminQuestionForm.fileUpload.maxFiles=Tirada ugu badan ee faylasha lasoo geliyo
 # Label of the field for the fewest characters an answer can have.
-adminQuestionForm.text.minLength=Minimum length
+adminQuestionForm.text.minLength=Dhererka ugu yar
 # Label of the field for the most characters an answer can have.
-adminQuestionForm.text.maxLength=Maximum length
+adminQuestionForm.text.maxLength=Dhererka ugu badan
 # Label of the field for the smallest number applicants can enter.
-adminQuestionForm.number.min=Minimum value
+adminQuestionForm.number.min=Qiimaha ugu yar
 # Label of the field for the largest number applicants can enter.
-adminQuestionForm.number.max=Maximum value
+adminQuestionForm.number.max=Qiimaha ugu badan
 # Explanation of which phone numbers a phone question accepts.
-adminQuestionForm.phone.description=This supports only US and CA phone numbers. If you need other international numbers, please use a Text question.
+adminQuestionForm.phone.description=Waxey tani taageertaa keliya lambarada taleefonka ee US iyo CA. Haddii aad u baahantahay lambaro kale ee caalami ah, fadlan isticmaal su''aal qoraal ah.
 # Label above the answer options a yes/no question can show.
-adminQuestionForm.yesNo.selectOptions=Select answer options
+adminQuestionForm.yesNo.selectOptions=Dooro ikhtiyaaro jawaab ah
 # Label preceding the unique name of an answer option.
-adminQuestionForm.yesNo.adminId=Admin ID:
+adminQuestionForm.yesNo.adminId=Aqoonsiga Maamul:
 # Label preceding the text of an answer option.
-adminQuestionForm.yesNo.optionText=Option text:
+adminQuestionForm.yesNo.optionText=Ikhtaarka qoraalka
 
 #------------------------------------------------------------------------------#
 #  ADMIN QUESTION TRANSLATIONS                                                 #
 #------------------------------------------------------------------------------#
 
 # Screen reader label of the links that switch which language is being translated.
-adminQuestionTranslations.languageNav.ariaLabel=Translation language
+adminQuestionTranslations.languageNav.ariaLabel=Luuqada Fasiraada
 # Heading above the question text that can be translated.
-adminQuestionTranslations.details.heading=Applicant-visible question details
+adminQuestionTranslations.details.heading=Faahfaahinada su''aal Codsadaha-u-muuqata
 # Link to edit the original English text of the question.
-adminQuestionTranslations.details.editDefault=(edit default)
+adminQuestionTranslations.details.editDefault=(wax ka bedel sida asalka ah)
 # Shown instead of answer options for yes/no questions, which are already translated.
-adminQuestionTranslations.yesNoNote=Yes/No question options are pre-translated.
+adminQuestionTranslations.yesNoNote=Ikhtiyaarada su''aasha Haa/Maya iyo kuwa hore loo fasiray.
 # Heading above the answer options that can be translated.
-adminQuestionTranslations.answerOptions.heading=Answer options
+adminQuestionTranslations.answerOptions.heading=Ikhtiyaaro jawaab
 # Heading above the map question settings that can be translated.
-adminQuestionTranslations.settings.heading=Settings
+adminQuestionTranslations.settings.heading=Habeynada
 # Text before the "see how it works" link. Markdown is a format for styling text.
-adminQuestionTranslations.markdown.beforeLink=Markdown is supported,
+adminQuestionTranslations.markdown.beforeLink=Calaamadeynta waa la taageeraa,
 # Visible text of the link to an explanation of markdown.
-adminQuestionTranslations.markdown.linkText=see how it works
+adminQuestionTranslations.markdown.linkText=arag sida ay u shaqeyso
 # Label above the original English text of a field being translated.
-adminQuestionTranslations.englishText=English text:
+adminQuestionTranslations.englishText=Qoraalka English
 
 #---------------------------------------------------------------------#
 # MULTI OPTION QUESTION ADMIN EDIT - text specific when creating/editing a multi option question. #
@@ -1786,555 +1790,555 @@ tooltip.removeEnumeratorQuestionDisabled=Su''aashan lagama saari karo sababtoo a
 #------------------------------------------------------------------------------#
 
 # Button in the demographic data dialog that downloads the data.
-adminProgramsList.demographics.download=Download demographic data (CSV)
+adminProgramsList.demographics.download=Lasoo dag xogta qaab-dhismeed bulshe (CSV)
 # Button that opens the demographic data dialog.
-adminProgramsList.demographics.downloadButton=Download demographic data
+adminProgramsList.demographics.downloadButton=Lasoo dag xogta qaab-dhismeed bulshe
 # Button that opens the form for creating a program.
-adminProgramsList.createProgram=Create new program
+adminProgramsList.createProgram=Abuur barnaamij cusub
 # Button that opens a dialog for publishing every draft program.
-adminProgramsList.publishAllDrafts=Publish all drafts
+adminProgramsList.publishAllDrafts=Daabac dhammaan qabyada
 # Link to the page for importing a program from another CiviForm environment.
-adminProgramsList.importProgram=Import existing program
+adminProgramsList.importProgram=Soogeli barnaamijka jira
 # Describes the order of the programs in the list.
-adminProgramsList.sortOrder=Sorting by most recently updated
+adminProgramsList.sortOrder=Kukala soocaya kuwa ugu dambeyntii lasoo cusbooneysiiyey
 # Screen reader label of the links that switch between programs in use and disabled programs.
-adminProgramsList.statusNav.ariaLabel=Program status
+adminProgramsList.statusNav.ariaLabel=Xaalada barnaamijka
 # Screen reader label of the button that closes a dialog.
-adminProgramsList.close=Close
+adminProgramsList.close=Xidh
 # Explanation shown in the demographic data dialog.
-adminProgramsList.demographics.description=This will download demographic data for all applications for all programs. Use the filters below to select a date range for the exported data. If you select a large date range or leave it blank, the data could be slow to export.
+adminProgramsList.demographics.description=Tani waxey soo dejin doontaa xogta qaab-dhismeed bulshe ee loogu talagalay dhammaan codsiyada ee dhammaan barnaamijyada. Adeegso shaandheynada hoose si aad u doorato xad taariikh quseysa xogta lasoo geliyyey. Haddii aad doorato xad weyn oo taariikh ama aad kaga tagto madhnaan, xogtu waxey noqon doontaa mid daahda in la dhoofiyo.
 # Heading above the date range that limits which applications are in the demographic data.
-adminProgramsList.demographics.dateRange=Applications submitted
+adminProgramsList.demographics.dateRange=Codsiyo la gudbiyey
 # Label of the field for the start of the date range.
-adminProgramsList.demographics.from=Start date
+adminProgramsList.demographics.from=Taariiikhda bilowga
 # Label of the field for the end of the date range.
-adminProgramsList.demographics.until=End date
+adminProgramsList.demographics.until=Taariikhda dhammmaadka
 # Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
-adminProgramsList.publish.missingUniversalQuestions=Warning: This program does not use all recommended universal questions.
+adminProgramsList.publish.missingUniversalQuestions=Digniin: Barnaamijkan ma adeegsado dhammaan su''aalaha guud ee lagu taliyey.
 # Advice shown below the warning about universal questions.
-adminProgramsList.publish.universalQuestionsAdvice=We recommend using all universal questions when possible to create consistent reuse of data and question formatting.
+adminProgramsList.publish.universalQuestionsAdvice=Waxaan faraynaa adeegsiga dhammaan su''aalaha guud markay suuragal tahay si loo abuuro dib u isticmaal joogto ah ee xogta iyo qaabeynta su''aal.
 # Button that publishes one program.
-adminProgramsList.publish.confirm=Publish program
+adminProgramsList.publish.confirm=Daabac barnaamish
 # Heading of the warning shown before publishing every draft program.
-adminProgramsList.publishAll.warning.heading=All draft questions in programs will be published.
+adminProgramsList.publishAll.warning.heading=Dhammaan su''aalaha qabyada ah ee barnaamijyada waa la daabici doonaa.
 # Explanation in the warning shown before publishing every draft program.
-adminProgramsList.publishAll.warning.description=Due to the nature of shared questions and versioning, all questions and programs will need to be published together.
+adminProgramsList.publishAll.warning.description=Si ku saleysan nooca su''aalaha iyo nooceynta ee la wadaagay, dhammaan su''aalaha iyo barnaamijyada waxey u baahan doonaan in lawada daabaco.
 # Shown when there are no draft programs or no draft questions to publish.
-adminProgramsList.publishAll.none=None
+adminProgramsList.publishAll.none=Ogow
 # Link to edit a draft program or draft question that is about to be published.
-adminProgramsList.publishAll.edit=Edit
+adminProgramsList.publishAll.edit=Wax ka bedel
 # Button that publishes every draft program and question.
-adminProgramsList.publishAll.confirm=Publish all draft programs and questions
+adminProgramsList.publishAll.confirm=Daabac dhammaan barnaamijyada iyo su''aalaha qabyada ah
 # Button that closes a dialog without publishing.
-adminProgramsList.cancel=Cancel
+adminProgramsList.cancel=Baaji
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM CARD - text for a program in the program lists                #
 #------------------------------------------------------------------------------#
 
 # Marks the program that helps applicants find other programs.
-adminProgramCard.preScreener=Pre-Screener
+adminProgramCard.preScreener=Baaraha Hordhaca ah
 # Marks a program that is hosted on another website.
-adminProgramCard.externalProgram=External program
+adminProgramCard.externalProgram=Barnaamij dibada ah
 # Label preceding the note admins wrote about a program.
-adminProgramCard.adminNote=Admin note:
+adminProgramCard.adminNote=Qoraalka maamul:
 # Label preceding who can see a program.
-adminProgramCard.visibilityState=Visibility state:
+adminProgramCard.visibilityState=Xaalada muuqasho:
 # Label preceding the categories a program is tagged with.
-adminProgramCard.categories=Categories:
+adminProgramCard.categories=Xaaladaha;
 # Button in the program header on the edit predicate page that opens the program details form.
-adminProgramHeader.editProgramDetails=Edit program details
+adminProgramHeader.editProgramDetails=Wax ka bedel faahfaahinada barnaamijka:
 # Follows the number 1. The full text reads "1 screen, 5 questions".
-adminProgramCard.screen=screen,
+adminProgramCard.screen=shaashad,
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
-adminProgramCard.screens=screens,
+adminProgramCard.screens=shaashado,
 # Follows the number 1. The full text reads "3 screens, 1 question".
-adminProgramCard.question=question
+adminProgramCard.question=su''aal,
 # Follows a number other than 1. The full text reads "3 screens, 5 questions".
-adminProgramCard.questions=questions
+adminProgramCard.questions=su''aalo
 # Marks the published version of a program.
-adminProgramCard.active=Active
+adminProgramCard.active=Firfircoon
 # Text preceding the date a program was published.
-adminProgramCard.publishedOn=Published on
+adminProgramCard.publishedOn=La daabacay
 # Marks the unpublished version of a program.
-adminProgramCard.draft=Draft
+adminProgramCard.draft=Qabyo
 # Text preceding the date a draft program was last edited.
-adminProgramCard.editedOn=Edited on
+adminProgramCard.editedOn=Wax laga bedelay
 # Shown when a program has been translated into all supported languages.
-adminProgramCard.translationComplete=Translation complete
+adminProgramCard.translationComplete=Fasiraada waa la dhammeystirey
 # Shown when a program is missing translations.
-adminProgramCard.translationIncomplete=Translation incomplete
+adminProgramCard.translationIncomplete=Fasiraada lama dhammeystirin
 # Screen reader label of the button that opens a menu of actions for a program.
-adminProgramCard.moreActions=More actions
+adminProgramCard.moreActions=Ficilo dheeri ah
 # Button that copies the link to a program.
-adminProgramCard.shareLink=Share link
+adminProgramCard.shareLink=Wadaag lifaaqa
 # Button that opens the forms submitted to the pre-screener.
-adminProgramCard.forms=Forms
+adminProgramCard.forms=Foomam
 # Button that opens the applications submitted to a program.
-adminProgramCard.applications=Applications
+adminProgramCard.applications=Codsiyo
 
 #------------------------------------------------------------------------------#
 #  ADMIN APPLICATIONS LIST                                                     #
 #------------------------------------------------------------------------------#
 
 # Heading above the date range that filters the list of applications.
-adminApplicationsList.filter.dateRange=Applications submitted
+adminApplicationsList.filter.dateRange=Codsiyo ayaa la gudbiyey
 # Label of the field for the start of the date range.
-adminApplicationsList.filter.from=From
+adminApplicationsList.filter.from=Laga bilaabo
 # Label of the field for the end of the date range.
-adminApplicationsList.filter.until=Until
+adminApplicationsList.filter.until=Ilaa
 # Label of the search field that filters the list of applications.
-adminApplicationsList.filter.search=Search by name, email, phone number, or application ID
+adminApplicationsList.filter.search=Ku raadi magaca, iimeyl, taleefon lambar, ama aqoonsiga codsiga
 # Label of the selector that filters applications by status.
-adminApplicationsList.filter.status=Application status
+adminApplicationsList.filter.status=Xaalada codsiga
 # Heading above the options that are not a specific status.
-adminApplicationsList.filter.status.general=General
+adminApplicationsList.filter.status.general=Guud
 # Option that shows applications with any status.
-adminApplicationsList.filter.status.any=Any application status
+adminApplicationsList.filter.status.any=Xaalad kasta ee codsi
 # Option that shows applications that have no status.
-adminApplicationsList.filter.status.none=Only applications without a status
+adminApplicationsList.filter.status.none=Keliya codsiyo lahayn xaalad
 # Heading above the specific statuses.
-adminApplicationsList.filter.status.specific=Application statuses
+adminApplicationsList.filter.status.specific=Xaaladaha codsiga
 # Button that applies the filters.
-adminApplicationsList.filter.apply=Filter
+adminApplicationsList.filter.apply=Shaandheyn
 # Link that removes the filters.
-adminApplicationsList.filter.clear=Clear
+adminApplicationsList.filter.clear=Tirtir
 # Button that opens the dialog for downloading applications.
-adminApplicationsList.download.open=Download
+adminApplicationsList.download.open=Lasoo dag
 # Screen reader label of the selector for the status to give the selected applications.
-adminApplicationsList.bulkStatus.label=New status
+adminApplicationsList.bulkStatus.label=Xaalad cusub
 # Label of the checkbox that emails applicants about their new status.
-adminApplicationsList.bulkStatus.sendNotification=Send notification
+adminApplicationsList.bulkStatus.sendNotification=Dir ogeysiis
 # Button that changes the status of the selected applications.
-adminApplicationsList.bulkStatus.submit=Status change
+adminApplicationsList.bulkStatus.submit=Bedel xaalad
 # Heading of the message shown after changing the status of the selected applications.
-adminApplicationsList.bulkStatus.result=Status Update
+adminApplicationsList.bulkStatus.result=Cusbooneysii xaalad
 # Screen reader label of the checkbox that selects every application.
-adminApplicationsList.table.selectAll=Select all applications
+adminApplicationsList.table.selectAll=Dooro dhammaan codsiyada
 # Column header for the name of the applicant.
-adminApplicationsList.table.name=Name
+adminApplicationsList.table.name=Magaca
 # Column header for whether the applicant is eligible.
-adminApplicationsList.table.eligibility=Eligibility
+adminApplicationsList.table.eligibility=U-qalmitaanka
 # Column header for the status of the application.
-adminApplicationsList.table.status=Status
+adminApplicationsList.table.status=Xaalada
 # Column header for the date the application was submitted.
-adminApplicationsList.table.submissionDate=Submission date
+adminApplicationsList.table.submissionDate=Taariikhda gudbinta
 # Column header for the email address of whoever submitted the application.
-adminApplicationsList.table.submittedBy=Submitted by
+adminApplicationsList.table.submittedBy=Uu gudbiyey
 # Screen reader label of the checkbox that selects one application. {0} is the name of the applicant and the application ID.
-adminApplicationsList.table.select=Select {0}
+adminApplicationsList.table.select=Dooro {0}
 # Shown when the applicant meets the eligibility requirements.
-adminApplicationsList.table.eligible=Meets eligibility
+adminApplicationsList.table.eligible=Buuxiya u-qalmitaanka
 # Shown when the applicant does not meet the eligibility requirements.
-adminApplicationsList.table.notEligible=Doesn''t meet eligibility
+adminApplicationsList.table.notEligible=Ma buuxinayo u-qalmitaanka
 # Heading of the dialog for downloading applications.
-adminApplicationsList.download.heading=Download application data
+adminApplicationsList.download.heading=Dooro xog codsi
 # Screen reader heading above the options for which applications to download.
-adminApplicationsList.download.choose=Applications to download
+adminApplicationsList.download.choose=Codsiyada aytahay in lala soo dago
 # Option that downloads only the applications that match the filters.
-adminApplicationsList.download.currentResults=Current results
+adminApplicationsList.download.currentResults=Natiijooyinka hadda
 # Option that downloads every application.
-adminApplicationsList.download.all=All data
+adminApplicationsList.download.all=Dhammaan xogta
 # Button that downloads applications as a CSV file.
-adminApplicationsList.download.csv=Download CSV
+adminApplicationsList.download.csv=Lasoo dag CSV
 # Button that downloads applications as a JSON file.
-adminApplicationsList.download.json=Download JSON
+adminApplicationsList.download.json=Lasoo dag JSON
 # Screen reader label of the button that closes a dialog.
-adminApplicationsList.close=Close
+adminApplicationsList.close=Xidh
 
 #------------------------------------------------------------------------------#
 #  ADMIN APPLICATION - text for viewing one submitted application              #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of applications.
-adminApplication.back=Back
+adminApplication.back=Noqo
 # Heading with the program the application is for. {0} is the name of the program.
-adminApplication.program=Program: {0}
+adminApplication.program=Barnaamij: {0}
 # Label of the selector for the status of the application.
-adminApplication.status=Status:
+adminApplication.status=Xaalad:
 # Placeholder of the selector for the status of the application.
-adminApplication.status.placeholder=Choose an option:
+adminApplication.status.placeholder=Dooro ikhtiyaar:
 # Button that opens the note about the application, and the heading of the dialog it opens.
-adminApplication.note.edit=Edit note
+adminApplication.note.edit=Wax ka bedel qoraalka
 # Button that opens a dialog for writing a note about the application.
-adminApplication.note.add=Add note
+adminApplication.note.add=Ku dar qoraal
 # Button that downloads the application as a PDF file.
-adminApplication.exportPdf=Export to PDF
+adminApplication.exportPdf=U rar PDF
 # Shown instead of the date the application was submitted when the date is unknown.
-adminApplication.noSubmitTime=Application submitted without submission time marked.
+adminApplication.noSubmitTime=Codsi la gudbiyey iyadoo wakhtiga gudbinta la calaamadeyn.
 # Heading of the dialog that confirms a status change.
-adminApplication.statusChange.heading=Change the status of this application?
+adminApplication.statusChange.heading=Bedel xaalada codsigan?
 # When the applicant answered a question. {0} is a date.
-adminApplication.answeredOn=Answered on {0}
+adminApplication.answeredOn=Laga jawaabay {0}
 # Shown when an answer meets the eligibility requirements.
-adminApplication.eligible=Meets eligibility
+adminApplication.eligible=Buuxinaya u-qalmitaanka
 # Shown when an answer does not meet the eligibility requirements.
-adminApplication.notEligible=Doesn''t meet eligibility
+adminApplication.notEligible=Ma buuxinayo u-qalmitaanka
 # Screen reader label of the field for the note about the application.
-adminApplication.note.label=Note
+adminApplication.note.label=Qoraal
 # Button that closes a dialog without saving.
-adminApplication.cancel=Cancel
+adminApplication.cancel=Baaji
 # Button that saves the note about the application.
-adminApplication.note.save=Save
+adminApplication.note.save=Keydi
 # Screen reader label of the button that closes a dialog.
-adminApplication.close=Close
+adminApplication.close=Xidh
 # Label preceding the old and new status of the application.
-adminApplication.statusChange.label=Status Change:
+adminApplication.statusChange.label=Bedel Xaalad:
 # Follows the new status of the application.
-adminApplication.statusChange.visible=(visible to applicant)
+adminApplication.statusChange.visible=(u muuqda codsadaha)
 # Label preceding the name of the applicant.
-adminApplication.statusChange.applicant=Applicant:
+adminApplication.statusChange.applicant=Codsade:
 # Label preceding the name of the program.
-adminApplication.statusChange.program=Program:
+adminApplication.statusChange.program=Barnaamij:
 # Follows the name of the applicant.
-adminApplication.statusChange.noEmailContent=will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.
+adminApplication.statusChange.noEmailContent=Ma heli doono iimeyl sababtoo ah ma jirto nuxur iimeyl ah ee u degdan xaaladan. Ku xariir Maamulka CiviForm-kaaga si aad ugu darto iimeyl xaaladan.
 # Follows the name of the applicant.
-adminApplication.statusChange.noApplicantEmail=will not receive an email for this change since they have not provided an email address.
+adminApplication.statusChange.noApplicantEmail=Ma heli doono iimeyl ku aadan bedelkan maadaama eysan bixin cinwaan iimeyl ah.
 # Label of a checkbox, as text before the name of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
-adminApplication.statusChange.notify.beforeName=Notify
+adminApplication.statusChange.notify.beforeName=Ogeysii
 # Label of a checkbox, as text between the name and email address of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
-adminApplication.statusChange.notify.beforeEmail=of this change at
+adminApplication.statusChange.notify.beforeEmail=bedelkan ee
 # Button that confirms a status change.
-adminApplication.statusChange.confirm=Confirm
+adminApplication.statusChange.confirm=Xaqiiji
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM STATUSES                                                      #
 #------------------------------------------------------------------------------#
 
 # Heading of the page for managing the statuses applications to a program can have.
-adminProgramStatuses.heading=Manage application status
+adminProgramStatuses.heading=Bedel xaalada codsiga
 # Button that opens the translations of the program.
-adminProgramStatuses.manageTranslations=Manage translations
+adminProgramStatuses.manageTranslations=Maaree fasiraadyada
 # Button that opens the dialog for creating a status, and the heading of that dialog.
-adminProgramStatuses.create=Create a new status
+adminProgramStatuses.create=Abuur xaalad cusub
 # Number of statuses when there is exactly one.
-adminProgramStatuses.oneResult=1 result
+adminProgramStatuses.oneResult=1 natiijo
 # Number of statuses when there is not exactly one. {0} is a number.
-adminProgramStatuses.results={0} results
+adminProgramStatuses.results={0} natiijooyinn
 # Shown when the program has no statuses.
-adminProgramStatuses.none=No statuses have been created yet
+adminProgramStatuses.none=Wax xaalado ah lama abuurin weli
 # Marks a status that emails applicants when they are given it.
-adminProgramStatuses.emailAdded=Applicant notification email added
+adminProgramStatuses.emailAdded=Iimeyl ogeysiis codsi ayaa lagu daray
 # Marks the status new applications are given.
-adminProgramStatuses.defaultStatus=Default status
+adminProgramStatuses.defaultStatus=Xaalada asaliga ah
 # Button that deletes a status.
-adminProgramStatuses.delete=Delete
+adminProgramStatuses.delete=Tirtir
 # Button that opens the dialog for editing a status.
-adminProgramStatuses.edit=Edit
+adminProgramStatuses.edit=Wax ka bedel
 # Heading of the dialog for editing a status.
-adminProgramStatuses.edit.heading=Edit this status
+adminProgramStatuses.edit.heading=Wax ka bedel xaaladan
 # Part of a sentence asking to confirm a change of the default status. It is followed by the new default status. {0} is the old default status.
-adminProgramStatuses.defaultChange.from=from {0} to
+adminProgramStatuses.defaultChange.from=laga bilaabo {0} ilaa
 # Part of a sentence asking to confirm the default status when there was none before. It is followed by the new default status.
-adminProgramStatuses.defaultChange.to=to
+adminProgramStatuses.defaultChange.to=ilaa
 # Warning shown when editing a status that emails applicants.
-adminProgramStatuses.emailDeletionWarning=Please be aware that clearing the email body will also clear any associated translations
+adminProgramStatuses.emailDeletionWarning=Fadlan ogow in tirtirida qoraalka dhexe ee iimeylka ay sidookale tirtiri doonto fasiraadyo kasta ee lala xiriiriyo
 # Label of the checkbox that gives new applications this status.
-adminProgramStatuses.setDefault=Set as default status
+adminProgramStatuses.setDefault=U degso sida xaalad asali ah
 # Button that saves a status.
-adminProgramStatuses.confirm=Confirm
+adminProgramStatuses.confirm=Xaqiiji
 # Screen reader label of the button that closes a dialog.
-adminProgramStatuses.close=Close
+adminProgramStatuses.close=Xidh
 # Heading of the dialog that confirms deleting a status.
-adminProgramStatuses.delete.heading=Delete this status
+adminProgramStatuses.delete.heading=Wax ka bedel xaaladan
 # Warning shown before deleting a status.
-adminProgramStatuses.delete.warning=Warning: This will also remove any translated content for the status and email body.
+adminProgramStatuses.delete.warning=Digniin: Waxey tani sidookale saari doonntaa nuxur kasta oo fasiran ee xaalada iyo qoraalka dhexe ee iimeylka.
 # Label of the field for the name of a status.
-adminProgramStatuses.name=Status name
+adminProgramStatuses.name=Magaca xaalada
 # Label of the field for the email applicants get when they are given a status.
-adminProgramStatuses.emailBody=Email the applicant about the status change
+adminProgramStatuses.emailBody=Iimeyl ugu dir codsadaha si ku saabsan bedelka xaalada
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM TRANSLATIONS                                                  #
 #------------------------------------------------------------------------------#
 
 # Instructions at the top of the program translations page.
-adminProgramTranslations.instructions=Enter text in the language(s) you want to translate to
+adminProgramTranslations.instructions=Geli qoraal luuqada(daha) aad rabto inaad u fasirto
 # Screen reader label of the links that switch which language is being translated.
-adminProgramTranslations.languageNav.ariaLabel=Translation language
+adminProgramTranslations.languageNav.ariaLabel=Luuqada fasiraada
 # Heading above the program text that can be translated.
-adminProgramTranslations.details.heading=Applicant-visible program details
+adminProgramTranslations.details.heading=Faahfaahinada barnaamijka codsadaha-u-muuqda
 # Link to edit the original English text.
-adminProgramTranslations.editDefault=(edit default)
+adminProgramTranslations.editDefault=(wax ka bedel sida asalka ah)
 # Label of the field for the translated name of the program.
-adminProgramTranslations.details.name=Program name
+adminProgramTranslations.details.name=Magaca barnaamijka
 # Label of the field for the translated description of the program.
-adminProgramTranslations.details.description=Program description
+adminProgramTranslations.details.description=Qeexitaanka barnaamijka
 # Label of the field for the translated message shown after applying to the program.
-adminProgramTranslations.details.confirmationMessage=Custom confirmation screen message
+adminProgramTranslations.details.confirmationMessage=Fariin shaashada ee xaqiijinta ee gaar ah
 # Label of the field for the translated description of the program image.
-adminProgramTranslations.details.imageDescription=Program image description
+adminProgramTranslations.details.imageDescription=Qeexista sawirka barnaamijka
 # Label of the field for the translated short description of the program.
-adminProgramTranslations.details.shortDescription=Short program description
+adminProgramTranslations.details.shortDescription=Qeexitaan barnaamij gaaban
 # Heading above one step of how to apply. {0} is the number of the step.
-adminProgramTranslations.step.heading=Application step {0}
+adminProgramTranslations.step.heading=Tallaabada codsiga {0}
 # Label of the field for the translated title of a step.
-adminProgramTranslations.step.title=Title
+adminProgramTranslations.step.title=Cinwaan
 # Label of the field for the translated description of a step.
-adminProgramTranslations.step.description=Description
+adminProgramTranslations.step.description=Qeexis
 # Heading above one application status. {0} is the name of the status.
-adminProgramTranslations.status.heading=Application status: {0}
+adminProgramTranslations.status.heading=Xaalada codsiga: {0}
 # Label of the field for the translated name of a status.
-adminProgramTranslations.status.name=Status name
+adminProgramTranslations.status.name=Magaca xaalada
 # Label of the field for the translated email applicants get when they are given a status.
-adminProgramTranslations.status.email=Email content
+adminProgramTranslations.status.email=Nuxurka iimeylka
 # Heading above one screen of the application. {0} is the number of the screen.
-adminProgramTranslations.screen.heading=Screen {0}
+adminProgramTranslations.screen.heading=Shaashada  {0}
 # Label of the field for the translated name of a screen.
-adminProgramTranslations.screen.name=Screen name
+adminProgramTranslations.screen.name=Wakhtiga shaashada
 # Label of the field for the translated description of a screen.
-adminProgramTranslations.screen.description=Screen description
+adminProgramTranslations.screen.description=Qeexista shaashada
 # Label of the field for the translated message shown to applicants who are not eligible because of their answers on a screen.
-adminProgramTranslations.screen.eligibilityMessage=Screen eligibility message
+adminProgramTranslations.screen.eligibilityMessage=Fariinta u-qalmitaanka shaashada
 # Button that saves the translations. {0} is the name of a language.
-adminProgramTranslations.save=Save {0} updates
+adminProgramTranslations.save=Keydi  {0} cusbooneysiis
 # Label above the original English text of a field being translated.
-adminProgramTranslations.englishText=English text:
+adminProgramTranslations.englishText=Qoraalka English:
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM FORM - text for creating and editing programs                 #
 #------------------------------------------------------------------------------#
 
 # Note at the top of the program form. {0} is a red asterisk.
-adminProgramForm.requiredFieldsNote=Note: Fields marked with a {0} are required.
+adminProgramForm.requiredFieldsNote=Ogow: Godadka lagu calaamadeeyey {0} waa loo baahanyahay
 # Heading above the main settings of the program.
-adminProgramForm.setup.heading=Program setup
+adminProgramForm.setup.heading=Dejinta barnaamijka
 # Label of the field for the name of the program.
-adminProgramForm.name=Program name
+adminProgramForm.name=Magaca barnaamijka
 # Label of the field for the short description of the program.
-adminProgramForm.shortDescription=Short description of this program for the public. Maximum 100 characters.
+adminProgramForm.shortDescription=Qeexis gaaban ee barnaamijkan ee bulshada. Ugu badnaan 100 xarfood.
 # Label of the field for the unique identifier of a new program.
-adminProgramForm.slug.new=Create a program slug. This slug can only contain lowercase letters, numbers, and dashes. It will be used in the program''s applicant-facing URL (except for external programs), and it can''t be changed later.
+adminProgramForm.slug.new=Abuur dixir barnaamijka ah. Dixirkan wuxuu keydin karaa oo keliya xarfo yaryar, lambaro, iyo leeman. Waxaa loo adeegsan doonaa URL-ka barnaamijka ee codsaha-arko (marka laga reebo barnaamijyada dibada), oo hadhowna lama bedeli karo.
 # Label of the unique identifier of a program hosted on another website.
-adminProgramForm.slug.external=The program ID. This ID can''t be changed.
+adminProgramForm.slug.external=Aqoonsiga barnaamijkan. Aqoonsigan lama bedeli karo.
 # Label of the URL of the program.
-adminProgramForm.slug.url=The URL for this program. This URL can''t be changed
+adminProgramForm.slug.url=URL-ka barnaamijkan. URL-kan lama bedeli karo
 # Label of the field for a note about the program that only admins see.
-adminProgramForm.adminNote=Program note for administrative use only
+adminProgramForm.adminNote=Qoraalka barnaamijka loogu talagalay adeegsiga maamule oo keliya
 # Heading above the types a program can have.
-adminProgramForm.type.heading=Program type
+adminProgramForm.type.heading=Nooca barnaamijka
 # Option for a program applicants apply to in CiviForm.
-adminProgramForm.type.default=CiviForm program
+adminProgramForm.type.default=barnaamijka CiviForm
 # Explanation of the CiviForm program option.
-adminProgramForm.type.default.description=This program''s informational card will open program details on the CiviForm website.
+adminProgramForm.type.default.description=Kaarka Macluumaadka ee barnaamijkan wuxuu furi doonaa faahfaahinada barnaamijka ku qoran mareegta CiviForm.
 # Option for a program that is hosted on another website.
-adminProgramForm.type.external=External program
+adminProgramForm.type.external=Barnaamijka dibada ah
 # Explanation of the external program option.
-adminProgramForm.type.external.description=This program''s informational card will open program details on an external website.
+adminProgramForm.type.external.description=Kaarka macluumaadka barnaamijkan wuxuu ku furmi doonaa faahfaahinada barnaamij ee ku jira mareeg dibada ah.
 # Option for the program that helps applicants find other programs.
-adminProgramForm.type.preScreener=Pre-screener
+adminProgramForm.type.preScreener=Tijaabo-kahor
 # Explanation of the pre-screener option.
-adminProgramForm.type.preScreener.description=This program informational card will always appear at the top of the Programs and Services page. Only one program can be a screener.
+adminProgramForm.type.preScreener.description=Kaarka macluumaadka barnaamijkan wuxuu had iyo jeer kasoo muuuqan doonaa qeybta sare ee bogga Barnaamijyada iyo Adeegyada. Keliya hal barnaamij ayaa noqon kara tijaabo.
 # Heading above the options for whether applicants who are not eligible can apply.
-adminProgramForm.eligibility.heading=Program eligibility gating
+adminProgramForm.eligibility.heading=Albaabeynta u-qalmitaanka barnaamijka
 # Option that stops applicants who are not eligible from applying.
-adminProgramForm.eligibility.gating=Only allow residents to submit applications if they meet all eligibility requirements
+adminProgramForm.eligibility.gating=Keliya oggolow dadka degan iney gudbiyaab codsiyo haddii ay buuxiyaan dhammaan shuruudaha u-qalmitaanka
 # Option that lets applicants who are not eligible apply.
-adminProgramForm.eligibility.notGating=Allow residents to submit applications even if they don''t meet eligibility requirements
+adminProgramForm.eligibility.notGating=U oggolow dadka degan iney gudbiyaan codsiyo xitaa haddii eysan buuxinin shuruudaha
 # Heading above the setting that scores applications based on their answers.
-adminProgramForm.scoring.heading=Application scoring - apply answer option scores to submitted applications
+adminProgramForm.scoring.heading=Dhibceynta codsiga - dabaq ikhtiyaarka jawaabta natiijooyinnka ee codsiyada la gudbiyey
 # Label of the checkbox that scores applications based on their answers.
-adminProgramForm.scoring.enable=Enable application scoring
+adminProgramForm.scoring.enable=Fur dhiceynta codsiga
 # Heading above the categories a program can be tagged with.
-adminProgramForm.categories.heading=Tag this program with 1 or more categories to make it easier to find
+adminProgramForm.categories.heading=Ku lifaaq barnaamijka 1 ama qeybo ka badan si loogu fududeeyo in la helo
 # Heading above the options for who can see the program.
-adminProgramForm.visibility.heading=Program visibility
+adminProgramForm.visibility.heading=u muuqashada Barnaamijka
 # Option that shows the program to everyone.
-adminProgramForm.visibility.public=Publicly visible
+adminProgramForm.visibility.public=U muuqata dadweynaha
 # Option that leaves the program out of the list applicants see.
-adminProgramForm.visibility.hidden=Hide from applicants. Only individuals with the unique program link can access this program
+adminProgramForm.visibility.hidden=Ka qari codsadayaasha. Keliya shakhsiyaadka leh barnaamij lifaaq gooni ah ayaa marin u heli kara barnaamijka.
 # Option that shows the program only to trusted intermediaries, who apply on behalf of clients.
-adminProgramForm.visibility.tiOnly=Trusted intermediaries only
+adminProgramForm.visibility.tiOnly=Dhexdhexaadiyaha la-aaminsanyahay oo keliya
 # Option that shows the program only to trusted intermediaries the admin selects.
-adminProgramForm.visibility.selectedTi=Visible to selected trusted intermediaries only
+adminProgramForm.visibility.selectedTi=U muuqata dhexdhexaadiye la-aaminsanyahay oo keliya
 # Option that turns off the program.
-adminProgramForm.visibility.disabled=Disabled
+adminProgramForm.visibility.disabled=La xirey
 # Label of the field for the URL of a program hosted on another website.
-adminProgramForm.externalLink=Link to program website
+adminProgramForm.externalLink=Ku xir mareegta barnaamijka
 # Heading above the email notification setting.
-adminProgramForm.notifications.heading=Email notifications
+adminProgramForm.notifications.heading=Ogeysiisyada iimeyl
 # Label of the checkbox that emails program admins about new applications.
-adminProgramForm.notifications.allSubmissions=Send Program Admins an email notification every time an application is submitted
+adminProgramForm.notifications.allSubmissions=U dir Maamuleyaasha Barnaamijka ogeysiis iimeyl marwalba codsi la diro
 # Heading above the setting that requires applicants to log in.
-adminProgramForm.loginOnly.heading=Login only applications
+adminProgramForm.loginOnly.heading=Geli keliya codsiyada
 # Label of the checkbox that requires applicants to log in.
-adminProgramForm.loginOnly.require=Require applicants to log in to apply to this program
+adminProgramForm.loginOnly.require=Uga baaho codsadayaasha iney galaan si ay codsadaan barnaamijkan
 # Heading above the long description of the program.
-adminProgramForm.overview.heading=Program overview
+adminProgramForm.overview.heading=Dulmarka barnaamijka
 # Label of the field for the long description of the program.
-adminProgramForm.overview.description=Long program description
+adminProgramForm.overview.description=Qeexista dheer ee barnaamijka
 # Heading above the steps that tell applicants how to apply.
-adminProgramForm.steps.heading=How to apply
+adminProgramForm.steps.heading=Sida loogu dabaqo
 # Label of the field for the title of a step. {0} is the number of the step.
-adminProgramForm.steps.title=Step {0} title
+adminProgramForm.steps.title=Cinwaanka tallaabada {0}
 # Label of the field for the description of a step. {0} is the number of the step.
-adminProgramForm.steps.description=Step {0} description
+adminProgramForm.steps.description=Qeexitaanka tallaabada {0}
 # Heading above the message shown after an application is submitted.
-adminProgramForm.confirmation.heading=Confirmation message
+adminProgramForm.confirmation.heading=Farinta xaqiijinta
 # Heading above a preview of the confirmation message.
-adminProgramForm.confirmation.preview=Current confirmation message preview:
+adminProgramForm.confirmation.preview=Dulmarka fariinta xaqiijinta ee hadda:
 # Label of the field for the confirmation message.
-adminProgramForm.confirmation.message=A custom message that will be shown on the confirmation page after an application has been submitted. You can use this message to explain next steps of the application process and/or highlight other programs to apply for.
+adminProgramForm.confirmation.message=Fariin gaar ah oo lagu muujin doono bogga xaqiijinta kadib codsi ayaa la gudbiyey. Waxaad isticmaali kartaa fariintan si aad u sharaxdo tallaabooyinka xiga ee nidaamka codsiga iyo/ama bidhaamisid barnaamijyada kale si aad u codsato.
 # Button that saves a new program and goes to the next step of creating it.
-adminProgramForm.saveAndContinue=Save and continue to next step
+adminProgramForm.saveAndContinue=Keydi oo u sii wad tallaabada xigta
 # Button that saves changes to the program.
-adminProgramForm.save=Save
+adminProgramForm.save=Keydi
 # Link to the questions in the program. It is followed by an arrow.
-adminProgramForm.manageQuestions=Manage questions
+adminProgramForm.manageQuestions=Xaqiiji bedelka tijaabada-kahor?
 # Heading of the dialog shown when another program is already the pre-screener.
-adminProgramForm.preScreenerChange.heading=Confirm pre-screener change?
+adminProgramForm.preScreenerChange.heading=Xaqiiji beddelka tijaabada-kahor?
 # Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
-adminProgramForm.preScreenerChange.beforeName=The pre-screener will be updated from
+adminProgramForm.preScreenerChange.beforeName=Tijibaabiyaha-kahor waxaa laga cusbooneysiin doonaa
 # Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
-adminProgramForm.preScreenerChange.afterName=to the current program.
+adminProgramForm.preScreenerChange.afterName=barnaamijka hadda.
 # Question asked before changing which program is the pre-screener.
-adminProgramForm.preScreenerChange.question=Would you like to confirm the change?
+adminProgramForm.preScreenerChange.question=Ma jeclaan lahayd inaad xaqiijiso bedelka?
 # Button that confirms changing which program is the pre-screener.
-adminProgramForm.preScreenerChange.confirm=Confirm
+adminProgramForm.preScreenerChange.confirm=Xaqiiji
 # Screen reader label of the button that closes a dialog.
-adminProgramForm.close=Close
+adminProgramForm.close=Xidh
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM ADMINS - text for managing who administers a program          #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramAdmins.back=Back
+adminProgramAdmins.back=Noqo
 # Heading of the page for managing who administers a program. {0} is the name of the program.
-adminProgramAdmins.heading=Manage admins for program: {0}
+adminProgramAdmins.heading=U maamul maamulada barnaamijka: {0}
 # Label of the field for the email address of an admin to add to the program.
-adminProgramAdmins.add.email=Admin email address (Email address is case-sensitive)
+adminProgramAdmins.add.email=Cinwaanka iimeylka maamulaha (Ciwaanka iimeylka waa mid ku kala-duwanaan kara xarfaha-weynaantooda)
 # Button that adds an admin to the program.
-adminProgramAdmins.add.submit=Add
+adminProgramAdmins.add.submit=Ku dar
 # Heading above the list of admins of the program.
-adminProgramAdmins.existing.heading=Existing admins
+adminProgramAdmins.existing.heading=Maamulada jira
 # Column header for the email address of an admin.
-adminProgramAdmins.existing.email=Admin email
+adminProgramAdmins.existing.email=Iimeylka maamulka
 # Column header for the button that removes an admin.
-adminProgramAdmins.existing.actions=Actions
+adminProgramAdmins.existing.actions=Ficilo
 # Button that removes an admin from the program.
-adminProgramAdmins.existing.delete=Delete
+adminProgramAdmins.existing.delete=Tirtir
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM EXPORT                                                        #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramExport.back=Back to all programs
+adminProgramExport.back=Ku noqo dhammaan barnaamijyada
 # Heading of the page for exporting a program to another CiviForm environment.
-adminProgramExport.heading=Export a program
+adminProgramExport.heading=Rar barnaamij
 # Instructions for exporting a program.
-adminProgramExport.description=To export a program, either copy the JSON file content or download the JSON file to your local device.
+adminProgramExport.description=Si aad u rarto barnaamij, ama koobiyey nuxurka faylka JSON ama ugu dagsato faylka JSON qalabkaaga maxaliga ah.
 # Heading above the exported program. {0} is the name of the program.
-adminProgramExport.json.heading=JSON export for {0}
+adminProgramExport.json.heading=Dhoofinta JSON ee loogu talagalay {0}
 # Button that copies the exported program.
-adminProgramExport.json.copy=Copy JSON
+adminProgramExport.json.copy=Koobiyey JSON
 # Button that downloads the exported program.
-adminProgramExport.json.download=Download JSON
+adminProgramExport.json.download=Lasoo dag JSON
 # Screen reader label of the field that contains the exported program.
-adminProgramExport.json.label=Program JSON
+adminProgramExport.json.label=Barnaamijka JSON
 
 #------------------------------------------------------------------------------#
 #  ADMIN PROGRAM IMPORT                                                        #
 #------------------------------------------------------------------------------#
 
 # Link back to the list of programs.
-adminProgramImport.back=Back to all programs
+adminProgramImport.back=Ku noqo dhammaan barnaamijyada
 # Heading of the page for importing a program from another CiviForm environment.
-adminProgramImport.heading=Import an existing program
+adminProgramImport.heading=Soo geli barnaamij jira
 # Explanation of importing a program.
-adminProgramImport.description=Import a program that exists in another environment into this environment.
+adminProgramImport.description=Soo geli barnaamij kujira deegaan kale deegaankan.
 # Heading above the steps for importing a program.
-adminProgramImport.steps.heading=How to import a program
+adminProgramImport.steps.heading=Sida loo soo geliyo barnaamij
 # Title of a step for importing a program.
-adminProgramImport.steps.export.heading=Export your program from your other environment
+adminProgramImport.steps.export.heading=Ka soo rar barnaamijkaaga deegaankaaga kale
 # Description of a step for importing a program.
-adminProgramImport.steps.export.description=Find your program and choose the "Export program" option from the overflow menu. Then either copy or download the JSON code.
+adminProgramImport.steps.export.description=Hel barnaamijkaaga oo ka dooro ikhtiyaarka "Rar barnaamijka" shaxda buux-dhaafinta. Kadibna ama koobiyey ama lasoo dag koodhka JSON.
 # Title of a step for importing a program.
-adminProgramImport.steps.paste.heading=Paste the JSON code in the field below
+adminProgramImport.steps.paste.heading=Ku koobiyey koodhka JSON godka hoose
 # Description of a step for importing a program.
-adminProgramImport.steps.paste.description=Locate the JSON code in your browser or on your local device. Copy and paste the code into the field below.
+adminProgramImport.steps.paste.description=Meel ku sheeg koodhka JSON ee barawsarkaaga ama qalabkaaga maxaliga ah. Koobiyey oo ku dheji koodhka godka hoose.
 # Title of a step for importing a program.
-adminProgramImport.steps.preview.heading=Preview program before saving
+adminProgramImport.steps.preview.heading=Horey u eeg barnaamijka kahor intaadan keydin
 # Description of a step for importing a program.
-adminProgramImport.steps.preview.description=Review your program information, name and questions, for any errors. If something looks out of place, you can delete and start the process over.
+adminProgramImport.steps.preview.description=Dib u eeg macluumaadka barnaamijka, magaca iyo su''aalaha, wax cillado ah. Haddii eysan wax u ekeyn sax, waad tirtiri kartaa oo dib u bilaabi kartaa nidaamka.
 # Title of a step for importing a program.
-adminProgramImport.steps.save.heading=Save your program
+adminProgramImport.steps.save.heading=Keydi barnaamijkaaga
 # Description of a step for importing a program.
-adminProgramImport.steps.save.description=Click Save to save the program to this environment. You should now be able to view the program in your program list.
+adminProgramImport.steps.save.description=Guji Keydi si aad ugu keydiso barnaamijka deegaankan. Waxaad haddeertan awoodi doontaa inaad ku eegto barnaamijka liiska barnaamijkaaga.
 # Heading above the form for importing a program.
-adminProgramImport.json.heading=Program import
+adminProgramImport.json.heading=Soo-gelin barnaamijka
 # Instructions above the form for importing a program.
-adminProgramImport.json.instructions=To import a program, copy the JSON file content and paste into the box below.
+adminProgramImport.json.instructions=Si aad u soo geliso barnaamij, koobiyey nuxurka faylka JSON oo ku dheji sanduuqa hoose.
 # Note about the largest program that can be imported.
-adminProgramImport.json.sizeNote=Note: Programs larger than 256,000 characters will cause an error. If you need to import a larger program, please contact the engineering team.
+adminProgramImport.json.sizeNote=Ogow: Barnaamijyada ka ballaaran 256,000 oo xarfo ah waxey sababi doonaan cillad. Haddii aad u baahantahay inaad soo geliso barnaamij ka weyn, fadlan la xariir kooxda injineernimada.
 # Screen reader label of the field for the program to import.
-adminProgramImport.json.label=Program JSON
+adminProgramImport.json.label=Barnaamijka JSON
 # Placeholder of the field for the program to import.
-adminProgramImport.json.placeholder=Paste the JSON file contents into this box.
+adminProgramImport.json.placeholder=Ku dheji nuxurada faylka JSON sanduuqan.
 # Button that shows a preview of the program to import.
-adminProgramImport.json.preview=Preview program
+adminProgramImport.json.preview=Horey u  eeg barnaamijka
 # Button that restarts importing a program after an error.
-adminProgramImport.tryAgain=Try again
+adminProgramImport.tryAgain=Iskuday markale
 # Heading above the preview of the program to import.
-adminProgramImport.preview.heading=Program preview
+adminProgramImport.preview.heading=Hordhaca barnaamijka
 # Instructions above the preview of the program to import.
-adminProgramImport.preview.review=Please review the program name and details before saving.
+adminProgramImport.preview.review=Fadlan dib u eeg magaca iyo faahfaahinta barnaamijka kahor intaadan keydin.
 # Unique name of the program to import. {0} is the name.
-adminProgramImport.preview.adminName=Admin name: {0}
+adminProgramImport.preview.adminName=Magaca maamulaha: {0}
 # Heading above options for all questions that already exist in this environment.
-adminProgramImport.duplicates.all.heading=How do you want to handle all duplicate questions?
+adminProgramImport.duplicates.all.heading=Sidee baad u rabtaa inaad u maareyso dhammaan su''aalaha soo noqnoqda?
 # Explanation of the options for all questions that already exist in this environment.
-adminProgramImport.duplicates.all.description=Selecting an option for any individual question will override this selection
+adminProgramImport.duplicates.all.description=U doorashada dooq su''aal kasta oo gaar ah waxey tirtir doontaa doorashadan
 # Option to choose what to do with each question that already exists.
-adminProgramImport.duplicates.all.decideForEach=Decide for each duplicate question individually
+adminProgramImport.duplicates.all.decideForEach=Si gaar ah ugu go''aami su''aal kasta oo soo noqnoqta.
 # Option to use the questions that already exist.
-adminProgramImport.duplicates.all.useExisting=Use the existing questions
+adminProgramImport.duplicates.all.useExisting=Adeegso su''aalaha jira
 # Option to create copies of the questions that already exist.
-adminProgramImport.duplicates.all.createDuplicates=Create new duplicate questions
+adminProgramImport.duplicates.all.createDuplicates=Abuur su''aalo soo noqnoqda oo cusub.
 # Option to replace the questions that already exist.
-adminProgramImport.duplicates.all.overwrite=Overwrite all instances of the existing questions
+adminProgramImport.duplicates.all.overwrite=Ku dul qor dhammaan soo noqnoqshada su''aalaha jira
 # Button that saves the imported program.
-adminProgramImport.preview.save=Save
+adminProgramImport.preview.save=KEYDI
 # Button that discards the preview and restarts importing a program.
-adminProgramImport.preview.startOver=Delete and start over
+adminProgramImport.preview.startOver=Tirtir oo dib u bilow
 # Marks a question that already exists in this environment.
-adminProgramImport.question.duplicate=Duplicate Question
+adminProgramImport.question.duplicate=Labalaab Su''aal
 # Marks a question that does not exist in this environment yet.
-adminProgramImport.question.new=New Question
+adminProgramImport.question.new=Su''aal Cusub
 # Unique name of a question. {0} is the name.
-adminProgramImport.question.adminId=Admin ID: {0}
+adminProgramImport.question.adminId=Aqoonsiga Maamul: {0}
 # Follows an answer option. {0} is the number of points the option is worth.
-adminProgramImport.question.score=(Score: {0})
+adminProgramImport.question.score=(Darajo {0})
 # Heading above options for one question that already exists in this environment.
-adminProgramImport.duplicates.one.heading=How do you want to handle this duplicate question?
+adminProgramImport.duplicates.one.heading=Sidee baad rabtaa inaad ula tacaamushid su''aashan soo noqnoqtay?
 # Note shown for an enumerator, a question that asks applicants to list entities such as household members.
-adminProgramImport.duplicates.one.repeatedAlsoDuplicated=Duplicate repeated questions of this enumerator will also be set to ''Create a new duplicate question.''
+adminProgramImport.duplicates.one.repeatedAlsoDuplicated=Su''aalaha soo noqnoqday ee kor-jirahan waxaa sidookale lagu dejin doonaa "Abuur su''aal cusub ee soo noqnoqotay."
 # Note shown for a question that is repeated for each entity listed in an enumerator.
-adminProgramImport.duplicates.one.optionsDisabled=Some options are disabled because the associated enumerator is set to ''Create a new duplicate question.''
+adminProgramImport.duplicates.one.optionsDisabled=Ikhtiyaarada qaar waa dansanyihiin sababtoo ah korjiraha lala wadaajiyo waxaa lagu dejin doonaa "Abuur su''aal cusub ee soo noqnoqta."
 # Option as text before the "existing question" link.
-adminProgramImport.duplicates.one.useExisting.beforeLink=Use the
+adminProgramImport.duplicates.one.useExisting.beforeLink=Adeegso
 # Option to create a copy of a question that already exists.
-adminProgramImport.duplicates.one.createDuplicate=Create a new duplicate question
+adminProgramImport.duplicates.one.createDuplicate=Abuur su''aal cusub oo soo noqnoqtta
 # Option as text before the "existing question" link.
-adminProgramImport.duplicates.one.overwrite.beforeLink=Overwrite all instances of the
+adminProgramImport.duplicates.one.overwrite.beforeLink=Ku dul qor dhammaan meelaha kasoo muuqato
 # Visible text of the link to a question that already exists.
-adminProgramImport.duplicates.one.linkText=existing question
+adminProgramImport.duplicates.one.linkText=su''aal jirta
 # Heading shown after a program is imported.
-adminProgramImport.saved.heading=Your program has been successfully imported
+adminProgramImport.saved.heading=Barnaamijkan si guul leh ayaa loo soo geliyey
 # Message shown after a program is imported. {0} is the name of the program.
-adminProgramImport.saved.description={0} and its questions have been imported to your program dashboard. To view it, visit the program dashboard.
+adminProgramImport.saved.description= {0} iyo su''aalaheeda waxaa lasoo geliyey daashboorka barnaamijkaaga. Si aad u aragto, booqo daashboorka barnaamijka.
 # Button that opens the imported program.
-adminProgramImport.saved.viewProgram=View program
+adminProgramImport.saved.viewProgram=Eeg barnaamijka
 # Button that restarts the import page for another program.
-adminProgramImport.saved.importAnother=Import another program
+adminProgramImport.saved.importAnother=Soo geli barnaamij kale
 
 #------------------------------------------------------------------------------#
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
 # Caption for the table showing submissions by program. CiviForm admins see every program; program admins see only the programs they administer.
-caption.submissionsByProgram.v2=Submissions by program
+caption.submissionsByProgram.v2=Gudbinada barnaamijka
 # Column header for program name
 content.program=Barnaamijka
 # Column header for number of submissions
@@ -2350,40 +2354,40 @@ content.timeToCompleteP99=Waqtiga la dhameystiraayo (p99)
 # Text on button to download CSV file
 button.downloadCsv=Soo deji CSV
 # Caption for the table showing submissions by month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
-caption.submissionsByMonth.v2=Submissions by month
+caption.submissionsByMonth.v2=Gudbinada si bil ku saabsan
 # Column header for month
 content.month=Bisha
 # Heading above the numbered notes that explain the time to complete columns in a reporting table
-heading.reportingNotes=Notes
+heading.reportingNotes=Qoraalo
 # Screen reader label for a numbered link in a reporting table column header that jumps to the matching note below the table. {0} is the note number.
-link.ariaLabel.reportingNote=Note {0}
+link.ariaLabel.reportingNote=Qoraal {0}
 # Note explaining the 25th percentile time to complete column in a reporting table
-content.reportingNoteP25=The fastest 25 percent of applicants finished in this time or less.
+content.reportingNoteP25=25 boqolkiiba codsadayaasha ugu dhakhsaha badan ee dhammeeyey wakhtigan ama ka yar.
 # Note explaining the median time to complete column in a reporting table
-content.reportingNoteMedian=Half of all applicants finished in this time or less.
+content.reportingNoteMedian=Wax ka yar nus dhammaan codsadayaasha ayaa ku dhameeyey wakhtigan ama ka yar.
 # Note explaining the 75th percentile time to complete column in a reporting table
-content.reportingNoteP75=Most applicants (75 percent) finished in this time or less.
+content.reportingNoteP75=Inta badan codsadayaasha (75 boqolkiiba) ayaa ku dhameeyey wakhtigan ama ka yar.
 # Note explaining the 99th percentile time to complete column in a reporting table
-content.reportingNoteP99=Almost all applicants (99 percent) finished in this time or less.
+content.reportingNoteP99=Ku dhawaad dhammaan codsadayaasha (99 boqolkiiba) ayaa ku dhameeyey wakhtigan ama ka yar.
 
 # Heading for the reporting table of completion times for each program.
-adminReporting.byProgram.heading=Completion time by program (all time)
+adminReporting.byProgram.heading=Wakhtiga dhammeystirka si ku xiran barnaamijka (wakhtiga oo dhan)
 # Heading for the reporting table of completion times for each month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
-adminReporting.byMonth.heading=Completion time by month
+adminReporting.byMonth.heading=Wakhtiga dhammeystirka bil ahaan
 # Subheading below the program name on a single program's reporting page.
-adminReporting.program.subheading=Completion time by month
+adminReporting.program.subheading=Wakhtiga dhammeystirka bil ahaan
 # Reporting table column header for the number of submitted applications.
-adminReporting.column.totalSubmissions=Total submissions
+adminReporting.column.totalSubmissions=Wadarta gudbinada
 # Reporting table column header for the 25th percentile time to complete an application.
-adminReporting.column.p25=25th percentile
+adminReporting.column.p25=25-aad boqolkiiba
 # Reporting table column header for the 50th percentile (median) time to complete an application.
-adminReporting.column.p50=50th percentile (Median)
+adminReporting.column.p50=50-aad boqolkiiba (Dhexe)
 # Reporting table column header for the 75th percentile time to complete an application.
-adminReporting.column.p75=75th percentile
+adminReporting.column.p75=75-aad boqolkiiba
 # Reporting table column header for the 99th percentile time to complete an application.
-adminReporting.column.p99=99th percentile
+adminReporting.column.p99=99-aad boqolkiiba
 # Screen reader label for the link from a reporting note back to its column header. {0} is the note number.
-adminReporting.noteBackLink.ariaLabel=Back to reference {0}
+adminReporting.noteBackLink.ariaLabel=Ku noqon tixraaca {0}
 
 #------------------------------------------------------------------------------#
 #  ADMIN REPORTING PROGRAM                                                     #
@@ -2492,106 +2496,106 @@ adminSchemaViewer.yamlError=Aan soo saari karin nuqulka OpenApi ''{0}'' ee barna
 #------------------------------------------------------------------------------#
 
 # Button on the API keys list page that opens the form for creating an API key.
-adminApiKeys.index.newKey=New API key
+adminApiKeys.index.newKey=Fure cusub ee API ah
 # Screen reader label for the links that filter the API keys list by active, retired, or expired.
-adminApiKeys.index.statusNav.ariaLabel=API key status
+adminApiKeys.index.statusNav.ariaLabel=Xaalada furaha API
 # Message shown when the API keys list is empty. {0} is the lowercase status being viewed, such as "active".
-adminApiKeys.index.noKeysFound=No {0} API keys found.
+adminApiKeys.index.noKeysFound=Wax fure {0} API ah lama helin.
 # Label shown before the ID of an API key.
-adminApiKeys.card.id=ID:
+adminApiKeys.card.id=AQOONSI:
 # Label shown before the IP subnets allowed to use an API key.
-adminApiKeys.card.allowedSubnets=Allowed subnets:
+adminApiKeys.card.allowedSubnets=Kuwa hoose ee la oggolyahay:
 # Label shown before the date an API key expires.
-adminApiKeys.card.expiresOn=Expires on:
+adminApiKeys.card.expiresOn=Wuxuu dhacayaa:
 # When an API key was created. {0} is a date.
-adminApiKeys.card.created=Created {0}
+adminApiKeys.card.created=La abuurey {0}
 # Who created an API key. {0} identifies the admin who created it.
-adminApiKeys.card.createdBy=Created by {0}
+adminApiKeys.card.createdBy=Waxaa abuurey {0}
 # The IP address that last used an API key. {0} is an IP address, or "N/A" if the key has not been used.
-adminApiKeys.card.lastUsedBy=Last used by {0}
+adminApiKeys.card.lastUsedBy=Ugu dambeyn isticmaalay {0}
 # How many times an API key has been used. {0} is a number.
-adminApiKeys.card.callCount=Call count: {0}
+adminApiKeys.card.callCount=Tirada wicitaanka: {0}
 # When an API key was retired. {0} is a date.
-adminApiKeys.card.retired=Retired {0}
+adminApiKeys.card.retired=Hawlgabey {0}
 # Column header for the name of a program an API key can access.
-adminApiKeys.card.programName=Program name
+adminApiKeys.card.programName=Magaca barnaamijka
 # Column header for the URL-friendly identifier of a program an API key can access.
-adminApiKeys.card.programSlug=Program slug
+adminApiKeys.card.programSlug=Dixriga barnaamijka
 # Column header for the type of access an API key has to a program.
-adminApiKeys.card.permission=Permission
+adminApiKeys.card.permission=Ruqsad
 # Button that permanently disables an API key.
-adminApiKeys.card.retireKey=Retire key
+adminApiKeys.card.retireKey=Furaha hawlgabka
 # Message shown instead of the new API key form when there are no published programs.
-adminApiKeys.new.noPrograms=You must create and publish a program before creating an API Key.
+adminApiKeys.new.noPrograms=Waa inaad abuurtaa oo daabacdaa barnaamij kahor intaadan abuurin fure API ah.
 # Heading for the name section of the new API key form.
-adminApiKeys.new.name.heading=Name
+adminApiKeys.new.name.heading=Magaca
 # Description of the name section of the new API key form.
-adminApiKeys.new.name.description=A human-readable name for identifying this API key in the UI.
+adminApiKeys.new.name.description=Magaca uu biniaadim akhrin karo ee lagu aqoonsanayo furahan API-ga UI-gan.
 # Label for the name field on the new API key form.
-adminApiKeys.new.name.label=API key name
+adminApiKeys.new.name.label=Magaca furaha API
 # Heading for the expiration section of the new API key form.
-adminApiKeys.new.expiration.heading=Expiration date
+adminApiKeys.new.expiration.heading=Taariikhda dhicista
 # Description of the expiration section of the new API key form.
-adminApiKeys.new.expiration.description=Specify a date when this API key will no longer be valid. The expiration date may be edited after the API key is created. It is strongly recommended to allow API keys to expire and create new ones to ensure that if a key has been stolen, malicious users will eventually lose access. For highly sensitive data, expiring keys once a week or once a month is recommended. Once a year is acceptable in most situations.
+adminApiKeys.new.expiration.description=Sheeg taariikhda uu furahan API-gu dhacayo oo aanu mar dambe shaqayn doonin. Taariikhda dhicitaanka waa la beddeli karaa ka dib marka furaha API-ga la sameeyo. Waxaa si weyn loogu talinayaa in furayaasha API-ga loo sameeyo taariikh ay ku dhacayaan, dabadeedna kuwo cusub la sameeyo. Tani waxay xaqiijinaysaa in haddii furaha la xado, dadka u adeegsanaya si xaasidnimo leh ay ugu dambayn waayaan marin-u-helka. Marka laga hadlayo xogta aadka u xasaasiga ah, waxaa lagu talinayaa in furayaasha la cusboonaysiiyo toddobaadkiiba mar ama bishii hal mar. Inta badan xaaladaha kale, in sannadkiiba hal mar la cusboonaysiiyo waa la aqbali karaa xaaladaha badankood.
 # Label for the expiration date field on the new API key form.
-adminApiKeys.new.expiration.label=Expiration date
+adminApiKeys.new.expiration.label=Taariikhda dhicista
 # Heading for the allowed IP addresses section of the new API key form.
-adminApiKeys.new.subnet.heading=Allowed IP addresses
+adminApiKeys.new.subnet.heading=Cinwaanada IP ee la oggolyahay
 # Description of the allowed IP addresses section as text before the CIDR notation link.
-adminApiKeys.new.subnet.description.beforeLink=Specify one or more comma-separated subnets using
+adminApiKeys.new.subnet.description.beforeLink=Sheeg hal ama in ka badan oo ah shabakadaha hoose oo ay kala saarayso hakad adigoo isticmaalaya
 # Visible text of the link to an explanation of CIDR notation, a format for writing IP address ranges.
-adminApiKeys.new.subnet.description.linkText=CIDR notation
+adminApiKeys.new.subnet.description.linkText=hab-qoraalka CIDR
 # Description of the allowed IP addresses section as text after the CIDR notation link.
-adminApiKeys.new.subnet.description.afterLink=that is allowed to call the API. The subnet may not be edited after the API key is created. A single IP address can be specified with a mask of /32. For example, "8.8.8.8/32" allows only the IP 8.8.8.8 to use the API key. All IP addresses can be allowed, but this is strongly discouraged for security reasons because it would allow any computer connected to the internet to use the key if they obtain it. All IP addresses can be allowed with a value of 0.0.0.0/0, though this is not recommended.
+adminApiKeys.new.subnet.description.afterLink=ee loo oggol yahay inay wacaan API-ga. Shabakadda hoose lama tafatiri karo ka dib marka la abuuro furaha API-ga. Hal ciwaan oo IP ah waxaa lagu qeexi karaa waji-xirka /32. Tusaale ahaan, "8.8.8.8/32" wuxuu u oggolaanayaa oo keliya IP-ga 8.8.8.8 inuu isticmaalo furaha API-ga. Dhammaan ciwaannada IP-ga waa la oggolaan karaa, laakiin tani aad ayaa looga niyad-jebiyaa sababo ammaan dartood maxaa yeelay waxay u oggolaanaysaa kombiyuutar kasta oo ku xiran internet-ka inuu isticmaalo furaha haddii ay helaan. Dhammaan ciwaannada IP-ga waxaa lagu oggolaan karaa qiimaha 0.0.0.0/0, inkastoo aan tan lagula talinayn.
 # Label for the allowed subnets field on the new API key form.
-adminApiKeys.new.subnet.label=API key subnet
+adminApiKeys.new.subnet.label=Shabakad hoosaadka furaha API
 # Heading for the allowed programs section of the new API key form.
-adminApiKeys.new.programs.heading=Allowed programs
+adminApiKeys.new.programs.heading=Barnaamijyada la oggolyahay
 # Description of the allowed programs section of the new API key form.
-adminApiKeys.new.programs.description=Select the programs this key grants read access to.
+adminApiKeys.new.programs.description=Dooro barnaamijyada furahan aqbali karo akhrinta.
 # Error shown when the new API key form is submitted with no programs selected.
-adminApiKeys.new.programs.error=Error: You must select at least one program.
+adminApiKeys.new.programs.error=Cillad: Waa inaad doorataa ugu yaraan hal barnaamij.
 # Button that submits the new API key form.
-adminApiKeys.new.save=Save
+adminApiKeys.new.save=Keydi
 # Cancel button on the new API key form, returns to the API keys list.
-adminApiKeys.new.cancel=Cancel
+adminApiKeys.new.cancel=Baaji
 # Heading on the page that shows the credentials of a newly created API key.
-adminApiKeys.credentials.heading=Credentials
+adminApiKeys.credentials.heading=Xogta lagu galo
 # Warning that the credentials of a newly created API key are only shown once.
-adminApiKeys.credentials.copyWarning=Please copy your API credentials and store them somewhere secure. This is your only opportunity to copy the secret from CiviForm, if you refresh the page or navigate away you will not be able to recover the secret value and will need to create a new key instead.
+adminApiKeys.credentials.copyWarning=Fadlan nuqul ka samee xogta aqoonsiga API-gaaga, kuna kaydi meel ammaan ah. Tani waa fursadda keliya ee aad ku nuqulan karto furaha sirta ah ee CiviForm. Haddii aad dib u cusboonaysiiso bogga ama aad ka baxdo, ma awoodi doontid inaad mar dambe soo ceshato furaha sirta ah, waxaana lagaa doonayaa inaad samaysato fure cusub.
 # Explanation of the credential formats as text before the API documentation link.
-adminApiKeys.credentials.usage.beforeLink=The API credentials are available as both a single token (the "API Secret Token") or a username/password combination, depending on the needs of your API client. See the
+adminApiKeys.credentials.usage.beforeLink=Xogta aqoonsiga API-ga waxaa lagu heli karaa laba qaab: hal furaha sirta ah (API Secret Token) ama isku-dar magac isticmaale iyo eray sir ah, iyadoo ku xiran baahida barnaamijka macmiilka API-ga. Eeg
 # Visible text of the API documentation link on the credentials page.
-adminApiKeys.credentials.usage.linkText=API documentation
+adminApiKeys.credentials.usage.linkText=Dukumintiga API
 # Explanation of the credential formats as text after the API documentation link.
-adminApiKeys.credentials.usage.afterLink=for details.
+adminApiKeys.credentials.usage.afterLink=wixii faahfaahin ah
 # Label preceding the secret token of a newly created API key.
-adminApiKeys.credentials.secretToken=API secret token:
+adminApiKeys.credentials.secretToken=Daliilka sirta ee API
 # Label preceding the username of a newly created API key.
-adminApiKeys.credentials.username=API username:
+adminApiKeys.credentials.username=Magaca isticmaalaha API
 # Label preceding the password of a newly created API key.
-adminApiKeys.credentials.password=API password:
+adminApiKeys.credentials.password=Fure-sireedka API:
 
 #------------------------------------------------------------------------------#
 #  ADMIN SETTINGS                                                              #
 #------------------------------------------------------------------------------#
 
 # Heading of the admin settings page.
-adminSettings.heading=Settings
+adminSettings.heading=Habeynada
 # Screen reader label for the side navigation that links to each section of the admin settings page.
-adminSettings.sectionsNav.ariaLabel=Settings sections
+adminSettings.sectionsNav.ariaLabel=Qeybaha habeynada
 # Button that saves the admin settings form.
-adminSettings.saveChanges=Save changes
+adminSettings.saveChanges=Keydi isbeddelada
 # Error shown when the admin settings form could not be saved because of invalid values.
-adminSettings.saveError=That update didn''t look quite right. Please fix the errors in the form and try saving again.
+adminSettings.saveError=Cusbooneysiistaas uma muuqan mid sax ah. Fadlan sax cilladaha kujira foomka oo iskuday markale inaad keydiso.
 # Placeholder shown in a setting field that has no value.
-adminSettings.emptyPlaceholder=empty
+adminSettings.emptyPlaceholder=madhan
 # Option that turns a setting on.
-adminSettings.true=True
+adminSettings.true=Run
 # Option that turns a setting off.
-adminSettings.false=False
+adminSettings.false=Been
 # Note shown under a setting that cannot be edited.
-adminSettings.readOnly=Read-only
+adminSettings.readOnly=Akhris oo keliya
 
 #------------------------------------------------------------------------------#
 #  DEV TOOLS - text for the developer tools page                               #
@@ -2661,87 +2665,87 @@ devtools.session.pac4j=
 devtools.session.play=
 
 # Heading for the debug tools section of the dev tools page.
-devtools.debug.title=Debug Tools
+devtools.debug.title=Agabyada Cillad-bixinta
 # Description for the debug tools section of the dev tools page.
-devtools.debug.description=Debugging aids
+devtools.debug.description=Gargaarada cillad-bixinta
 # Button text to log blank lines to the server console.
-devtools.debug.logBlankLines=Log blank lines to console
+devtools.debug.logBlankLines=Leeman dhaadheer oo madhan aytahay in la xaliyo
 
 #------------------------------------------------------------------------------#
 #  DEV ADDRESS CHECKER - text for the developer address tools page             #
 #------------------------------------------------------------------------------#
 
 # Link from the address tools page back to the dev tools page.
-devtools.addressChecker.back=Back to dev tools
+devtools.addressChecker.back=Ku noqo agabyada hormariyaha
 # Heading for the summary of the current address settings.
-devtools.addressChecker.settings.heading=Current Address Settings
+devtools.addressChecker.settings.heading=Habeynada Hadda ee Cinwaanka
 # Label preceding whether address correction is enabled.
-devtools.addressChecker.settings.correction=Address Correction:
+devtools.addressChecker.settings.correction=Sixitaanka Cinwaanka:
 # Label preceding whether address validation is enabled.
-devtools.addressChecker.settings.validation=Address Validation:
+devtools.addressChecker.settings.validation=Ansixinta Cinwaanka:
 # Shown when an address setting is turned on.
-devtools.addressChecker.settings.enabled=Enabled
+devtools.addressChecker.settings.enabled=La furey
 # Shown when an address setting is turned off.
-devtools.addressChecker.settings.disabled=Disabled
+devtools.addressChecker.settings.disabled=La xirey
 # Heading for the list of URLs used to look up address candidates.
-devtools.addressChecker.settings.findCandidatesUrls=Find Address Candidates Url(s)
+devtools.addressChecker.settings.findCandidatesUrls=Hel Cinwaanada Url(yada) Murashixiinta
 # Heading for the list of URLs used to validate service areas.
-devtools.addressChecker.settings.serviceAreaUrls=Service Area Validation Url(s)
+devtools.addressChecker.settings.serviceAreaUrls=Ansixinta Goobta Adeega Url(yada)
 # Heading and submit button of the form that looks up corrections for an address.
-devtools.addressChecker.correctAddress=Correct Address
+devtools.addressChecker.correctAddress=Cinwaanka Saxda ah
 # Heading and submit button of the form that checks whether a location is in a service area.
-devtools.addressChecker.checkServiceArea=Check Service Area
+devtools.addressChecker.checkServiceArea=Hubi Goobta Adeega
 # Button that clears a form on the address tools page.
-devtools.addressChecker.reset=Reset
+devtools.addressChecker.reset=Dib-u-bilow
 # Tooltip on the asterisk that marks a required field.
-devtools.addressChecker.required=required
+devtools.addressChecker.required=loo baahanyahay
 # Text preceding the list of reasons an address tool is unavailable.
-devtools.addressChecker.likelyReasons=Likely reasons:
+devtools.addressChecker.likelyReasons=Sabab suuragal ah:
 # Reason an address tool is unavailable. {0} is the name of a server setting.
-devtools.addressChecker.noEndpoints={0} has no endpoints
+devtools.addressChecker.noEndpoints={0} ma lahan dhamaadyo
 # Reason an address tool is unavailable. {0} is the name of a server setting.
-devtools.addressChecker.notEnabled={0} is not enabled
+devtools.addressChecker.notEnabled={0} lama furin
 # Label for the latitude of a location.
-devtools.addressChecker.latitude=Latitude/Y
+devtools.addressChecker.latitude=Lool/Y
 # Label for the longitude of a location.
-devtools.addressChecker.longitude=Longitude/X
+devtools.addressChecker.longitude=Dhigaha/X
 # Label for the field for the well-known ID, a number identifying the coordinate system of a location.
-devtools.addressChecker.wellKnownId=Well Known ID
+devtools.addressChecker.wellKnownId=Aqoonsiga sida Fiican loo Yaqaano
 # Label for the selector of the service area to check.
-devtools.addressChecker.validation=Validation
+devtools.addressChecker.validation=Aqoonsi
 # Hint explaining how the options in the service area selector are written.
-devtools.addressChecker.validation.hint=Format: label (attribute=id)
+devtools.addressChecker.validation.hint=Qaabta: calaamad (attribute=id)
 # Screen reader label for the address correction form.
-devtools.addressChecker.correction.form.ariaLabel=Find Correction Results
+devtools.addressChecker.correction.form.ariaLabel=Hel Natiijooyinka Sixitaanka
 # Label for the first address line.
-devtools.addressChecker.correction.address1=Address 1
+devtools.addressChecker.correction.address1=Cinwaanka 1
 # Label for the second address line.
-devtools.addressChecker.correction.address2=Address 2
+devtools.addressChecker.correction.address2=Cinwaanka 2
 # Label for the city of an address.
-devtools.addressChecker.correction.city=City
+devtools.addressChecker.correction.city=Magaalo
 # Label for the state of an address.
-devtools.addressChecker.correction.state=State
+devtools.addressChecker.correction.state=Gobol
 # Label for the zip code of an address.
-devtools.addressChecker.correction.zip=Zip Code
+devtools.addressChecker.correction.zip=Koodhka ZIP
 # Heading of the alert shown when the address correction form is unavailable.
-devtools.addressChecker.correction.unavailable=Cannot show address correction tool
+devtools.addressChecker.correction.unavailable=Ma muujin karo agabka sixita cinwaanka
 # Heading for the results of an address correction lookup.
-devtools.addressChecker.correction.results.heading=Address Correction Results
+devtools.addressChecker.correction.results.heading=Natiijooyinnka Sixista Ciwaanka
 # Message shown when an address correction lookup has no results.
-devtools.addressChecker.correction.results.none=No results found
+devtools.addressChecker.correction.results.none=Wax natiijo ah lama heli
 # Row header for the well-known ID of an address correction result.
 devtools.addressChecker.correction.results.wellKnownId=WellKnownId
 # Row header for how closely an address correction result matches the address entered.
-devtools.addressChecker.correction.results.score=Score
+devtools.addressChecker.correction.results.score=Darajo
 # Screen reader label for the service area form.
-devtools.addressChecker.serviceArea.form.ariaLabel=Search Service Area
+devtools.addressChecker.serviceArea.form.ariaLabel=Goobta Raadinta Adeega
 # Heading of the alert shown when the service area form is unavailable.
-devtools.addressChecker.serviceArea.unavailable=Cannot show service area validation tool
+devtools.addressChecker.serviceArea.unavailable=Ma tusin karo agabka goobta ansixinta adeega
 # Heading preceding the result of a service area check.
-devtools.addressChecker.serviceArea.results.heading=Validation Result:
+devtools.addressChecker.serviceArea.results.heading=Natiijada Ansixinta:
 # Heading for the table of service area results.
-devtools.addressChecker.serviceArea.results.details=Result Details
+devtools.addressChecker.serviceArea.results.details=Faahfaahinada Natiijada:
 # Column header for the ID of a service area.
 devtools.addressChecker.serviceArea.results.id=ServiceAreaId
 # Column header for whether a location is in a service area. This is a status, not a US state.
-devtools.addressChecker.serviceArea.results.state=State
+devtools.addressChecker.serviceArea.results.state=Xaalad

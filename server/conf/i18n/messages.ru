@@ -307,6 +307,8 @@ label.errorLastName=Укажите фамилию.
 label.errorEmailInUseForClientCreate=Этот электронный адрес уже используется. Нельзя создать заявителя, если его данные зарегистрированы в другом аккаунте.
 # Validation error message below email input when the TI tries to edit a client with an email that is already in use.
 label.errorEmailInUseForClientEdit=Этот электронный адрес уже используется. Нельзя указывать данные, которые уже зарегистрированы в другом аккаунте.
+# Validation error shown when a TI enters an email that is not a valid email address format.
+validation.invalidEmailAddress=Please enter a valid email address
 # The label above the dropdown select field for the month of the client birth date.
 label.month=Месяц
 # Label above the "Name" column of the community-based organization members table. Each entry will be listed as "Last name, First name".
@@ -861,6 +863,8 @@ validation.phoneMustBeLocalToCountry=Указанный номер телефо�
 #----------------------------------------------------------------------------------------------------------#
 
 validation.invalidDateFormat=Укажите дату в правильном формате.
+# Validation error when month, day, or year is missing from a memorable date (without the "Error: " prefix; fieldErrors adds that).
+validation.incompleteDate=Please enter month, day and year.
 # Date cannot be over specified years in past.
 validation.dateBeyondAllowablePast=Допустимый период – последние {0} лет.
 # Date cannot be over specified years in future.
