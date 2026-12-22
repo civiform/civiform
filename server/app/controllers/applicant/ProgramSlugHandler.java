@@ -197,7 +197,8 @@ public final class ProgramSlugHandler {
       long applicantId,
       ProgramDefinition programDefinition,
       ApplicationPrograms relevantPrograms) {
-    // The review page sends everyone to the disabled program info page.
+    // Disabled programs skip the access check, which would send applicants home. They go to the
+    // review page instead, which redirects to the disabled program info page.
     if (programDefinition.displayMode() == DisplayMode.DISABLED) {
       return CompletableFuture.completedFuture(
           redirectToOverviewOrReviewPage(

@@ -373,7 +373,7 @@ public final class ApplicantProgramDisplayModeAuthorizationTest extends WithMock
 
     assertThat(result.status()).isEqualTo(SEE_OTHER);
     assertThat(result.redirectLocation()).hasValue("/");
-    // Otherwise the user could be sent back to the page they were just turned away from.
+    // The saved redirect to this program is removed, so the user isn't sent back to it.
     assertThat(result.session().get(REDIRECT_TO_SESSION_KEY)).isEmpty();
   }
 
