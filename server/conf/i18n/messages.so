@@ -2261,7 +2261,7 @@ adminProgramImport.steps.paste.description=Meel ku sheeg koodhka JSON ee barawsa
 # Title of a step for importing a program.
 adminProgramImport.steps.preview.heading=Horey u eeg barnaamijka kahor intaadan keydin
 # Description of a step for importing a program.
-adminProgramImport.steps.preview.description=Dib u eeg macluumaadka barnaamijka, magaca iyo su'aalaha, wax cillado ah. Haddii eysan wax u ekeyn sax, waad tirtiri kartaa oo dib u bilaabi kartaa nidaamka.
+adminProgramImport.steps.preview.description=Dib u eeg macluumaadka barnaamijka, magaca iyo su''aalaha, wax cillado ah. Haddii eysan wax u ekeyn sax, waad tirtiri kartaa oo dib u bilaabi kartaa nidaamka.
 # Title of a step for importing a program.
 adminProgramImport.steps.save.heading=Keydi barnaamijkaaga
 # Description of a step for importing a program.
