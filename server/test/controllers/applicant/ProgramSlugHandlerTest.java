@@ -44,7 +44,7 @@ import services.settings.SettingsManifest;
 import support.ProgramBuilder;
 import views.applicant.programoverview.ProgramOverviewView;
 
-public class ProgramSlugHandlerTest extends WithMockedProfiles {
+public final class ProgramSlugHandlerTest extends WithMockedProfiles {
 
   @Before
   public void setUp() {

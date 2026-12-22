@@ -25,7 +25,7 @@ import services.question.types.QuestionDefinition;
 import support.ProgramBuilder;
 
 @RunWith(JUnitParamsRunner.class)
-public class ActiveAndDraftQuestionsTest extends ResetPostgres {
+public final class ActiveAndDraftQuestionsTest extends ResetPostgres {
 
   private static final String TEST_QUESTION_NAME = "test-question";
 

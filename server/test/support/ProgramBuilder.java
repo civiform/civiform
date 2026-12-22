@@ -32,7 +32,7 @@ import services.question.types.QuestionDefinition;
 import services.statuses.StatusDefinitions;
 
 /** Use a ProgramBuilder to create a ProgramModel for testing. */
-public class ProgramBuilder {
+public final class ProgramBuilder {
 
   private static final BlockDefinition EMPTY_FIRST_BLOCK =
       BlockDefinition.builder()
@@ -389,6 +389,11 @@ public class ProgramBuilder {
     return this;
   }
 
+  public ProgramBuilder withLoginOnly(boolean loginOnly) {
+    builder.setLoginOnly(loginOnly);
+    return this;
+  }
+
   public ProgramBuilder withUsesScoring(boolean usesScoring) {
     builder.setUsesScoring(usesScoring);
     return this;
@@ -461,7 +466,7 @@ public class ProgramBuilder {
    * Fluently creates {@link BlockDefinition}s with {@link ProgramBuilder}. This class has no public
    * constructors and should only be used with {@link ProgramBuilder}.
    */
-  public static class BlockBuilder {
+  public static final class BlockBuilder {
 
     private final ProgramBuilder programBuilder;
     private BlockDefinition.Builder blockDefBuilder;

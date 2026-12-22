@@ -10,7 +10,7 @@ import org.junit.Test;
 import services.LocalizedStrings;
 import support.TestQuestionBank;
 
-public class QuestionDefinitionBuilderTest {
+public final class QuestionDefinitionBuilderTest {
 
   private static final TestQuestionBank QUESTION_BANK = new TestQuestionBank(false);
   private QuestionDefinitionBuilder builder;

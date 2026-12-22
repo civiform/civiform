@@ -16,8 +16,6 @@ import views.style.ReferenceClasses;
 public final class SelectWithLabel extends FieldWithLabel {
 
   private ImmutableList<OptionGroup> optionGroups = ImmutableList.of();
-  private ImmutableList<OptionTag> customOptions = ImmutableList.of();
-  private boolean placeholderVisible = false;
 
   @Override
   public SelectWithLabel addReferenceClass(String referenceClass) {
@@ -31,36 +29,11 @@ public final class SelectWithLabel extends FieldWithLabel {
     return this;
   }
 
-  @Override
-  public SelectWithLabel addStyleClass(String styleClass) {
-    super.addStyleClass(styleClass);
-    return this;
-  }
-
   /** Sets the options associated with the select element. */
   public SelectWithLabel setOptions(ImmutableList<OptionValue> options) {
     this.optionGroups =
         ImmutableList.of(OptionGroup.builder().setLabel("").setOptions(options).build());
     return this;
-  }
-
-  /**
-   * If you want more flexibility over your options (for example, if you want to add individual
-   * classes or other attributes), set custom options here.
-   */
-  public SelectWithLabel setCustomOptions(ImmutableList<OptionTag> customOptions) {
-    this.customOptions = customOptions;
-    return this;
-  }
-
-  /** If true, allows selecting the blank placeholder option. Defaults to false. */
-  public SelectWithLabel setPlaceholderVisible(boolean placeholderVisible) {
-    this.placeholderVisible = placeholderVisible;
-    return this;
-  }
-
-  public DivTag getUSWDSSelectTag() {
-    return getSelectTag(true);
   }
 
   @Override
@@ -136,29 +109,17 @@ public final class SelectWithLabel extends FieldWithLabel {
   }
 
   public DivTag getSelectTag() {
-    return getSelectTag(false);
-  }
-
-  public DivTag getSelectTag(boolean isUSWDS) {
     SelectTag fieldTag = TagCreator.select();
-    OptionTag placeholder = option(placeholderText).withValue("");
+    OptionTag placeholder = option(placeholderText).withValue("").isHidden();
 
-    if (!placeholderVisible) {
-      placeholder.isHidden();
-    }
     if (this.fieldValue.isEmpty()) {
       placeholder.isSelected();
     }
     fieldTag.with(placeholder);
 
-    // Either set the options to be custom options or create options from the (text, value) pairs.
-    if (!customOptions.isEmpty()) {
-      customOptions.forEach(fieldTag::with);
-    } else {
-      fieldTag.with(optionGroups.stream().map(this::renderOptionGroup));
-    }
+    fieldTag.with(optionGroups.stream().map(this::renderOptionGroup));
 
-    return isUSWDS ? applyUSWDSAttrsClassesAndLabel(fieldTag) : applyAttrsClassesAndLabel(fieldTag);
+    return applyAttrsClassesAndLabel(fieldTag);
   }
 
   private OptgroupTag renderOptionGroup(OptionGroup optionGroup) {

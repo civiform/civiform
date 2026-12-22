@@ -30,7 +30,7 @@ import views.admin.apikeys.ApiKeyNewOnePageView;
 import views.admin.apikeys.ApiKeyNewOnePageViewModel;
 import views.admin.apikeys.ApiKeyNewOnePageViewModel.ProgramCheckbox;
 
-public class AdminApiKeysControllerTest extends ResetPostgres {
+public final class AdminApiKeysControllerTest extends ResetPostgres {
 
   private static final String INTERNAL_PROGRAM_ONE = "Internal One";
   private static final String INTERNAL_PROGRAM_TWO = "Internal Two";

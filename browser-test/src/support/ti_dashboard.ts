@@ -48,7 +48,7 @@ export class TIDashboard {
         client.nameSuffix.toString(),
       )
     }
-    await this.page.fill('#date-of-birth-input', client.dobDate)
+    await this.fillDateOfBirth(client.dobDate)
     if (client.notes != undefined) {
       await this.page.fill('#ti-note-input', client.notes)
     }
@@ -72,7 +72,7 @@ export class TIDashboard {
       await this.page.fill('#email-input', nameBase + i + '@test.com')
       await this.page.fill('#first-name-input', nameBase + i)
       await this.page.fill('#last-name-input', 'last')
-      await this.page.fill('#date-of-birth-input', '2021-05-10')
+      await this.fillDateOfBirth('2021-05-10')
       await this.page.getByRole('button', {name: 'Save'}).click()
       await waitForPageJsLoad(this.page)
     }
@@ -124,9 +124,17 @@ export class TIDashboard {
     // The success alert should not be present before the form is submitted
     await this.expectSuccessAlertNotPresent()
 
-    await this.page.fill('#date-of-birth-input', newDobDate)
+    await this.fillDateOfBirth(newDobDate)
     await this.page.click('text="Save"')
     await this.expectSuccessAlertOnUpdate()
+  }
+
+  /** Fills the memorable-date DOB fields from an ISO yyyy-MM-dd string. */
+  async fillDateOfBirth(isoDate: string) {
+    const [year, month, day] = isoDate.split('-')
+    await this.page.selectOption('#date-of-birth-month', String(Number(month)))
+    await this.page.fill('#date-of-birth-day', String(Number(day)))
+    await this.page.fill('#date-of-birth-year', year)
   }
 
   async expectSuccessAlertNotPresent() {
@@ -262,7 +270,7 @@ export class TIDashboard {
   }
 
   async expectDateSearchError() {
-    const errorDiv = await this.page.innerHTML('#memorable_date_error')
+    const errorDiv = await this.page.innerHTML('#date-of-birth-search-error')
     expect(errorDiv).toContain('Error:')
   }
 

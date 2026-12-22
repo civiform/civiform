@@ -1,33 +1,38 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.questions.QuestionTranslationPageViewModel"*/-->
-<th:block th:fragment="content">
-  <!--/* The layout's <main> supplies the centered wrapper. */-->
-  <h1 class="mb-4" th:text="${model.title}"></h1>
-
-  <!--/* Language picker. The currently selected locale is underlined. */-->
-  <div class="m-2">
+<!--/* Language picker below the H1. The selected locale is ink with a
+       primary underline and aria-current="page"; the rest are bold
+       usa-links. cf-admin-language-link is the hook the browser tests click. */-->
+<th:block th:fragment="callToAction">
+  <nav
+    th:aria-label="#{adminQuestionTranslations.languageNav.ariaLabel}"
+    class="display-flex flex-wrap flex-align-start text-bold"
+  >
     <a
       th:each="link : ${model.languageLinks}"
       th:href="${link.href}"
-      class="text-blue-600 hover:text-blue-500 inline-flex items-center cf-admin-language-link m-2"
-      th:classappend="${link.selected} ? 'border-blue-400 border-b-2'"
+      class="cf-admin-language-link text-no-underline margin-right-3"
+      th:classappend="${link.selected} ? 'text-ink border-bottom-05 border-primary padding-bottom-05' : 'usa-link'"
+      th:attr="aria-current=${link.selected} ? 'page' : null"
       th:text="${link.displayLanguage}"
     ></a>
-  </div>
+  </nav>
+</th:block>
 
-  <form method="POST" th:action="${model.formActionUrl}">
-    <input hidden th:value="${templateGlobals.csrfToken()}" name="csrfToken" />
-
-    <fieldset class="my-4 pt-1 pb-2 px-2 border border-gray-200">
-      <legend>
-        <span>Applicant-visible question details</span
-        ><a
-          th:href="${model.editDefaultUrl}"
-          class="text-blue-600 hover:text-blue-500 inline-flex items-center ml-2"
-          >(edit default)</a
+<th:block th:fragment="content">
+  <div class="padding-y-4">
+    <form method="POST" th:action="${model.formActionUrl}" class="spacing-4">
+      <fieldset class="usa-fieldset spacing-3">
+        <legend
+          class="usa-legend maxw-none font-sans-xl text-bold margin-top-0"
         >
-      </legend>
-      <div class="flex-row space-y-4">
+          <span th:text="#{adminQuestionTranslations.details.heading}"></span
+          ><a
+            th:href="${model.editDefaultUrl}"
+            class="usa-link font-sans-md text-normal margin-left-1"
+            th:text="#{adminQuestionTranslations.details.editDefault}"
+          ></a>
+        </legend>
         <div
           th:replace="~{admin/questions/fragments/TranslationField :: translationField(${model.questionTextField})}"
         ></div>
@@ -43,77 +48,88 @@
             th:replace="~{admin/questions/fragments/TranslationField :: translationField(${model.imageDescriptionField})}"
           ></div>
         </th:block>
-      </div>
-    </fieldset>
+      </fieldset>
 
-    <input
-      hidden
-      name="concurrencyToken"
-      th:value="${model.concurrencyToken}"
-    />
+      <!--/* Question-type specific fields. At most one of these renders. */-->
+      <th:block th:if="${model.showYesNoNote}">
+        <p th:text="#{adminQuestionTranslations.yesNoNote}"></p>
+      </th:block>
 
-    <!--/* Question-type specific fields. At most one of these renders. */-->
-    <th:block th:if="${model.showYesNoNote}">
-      <div class="mb-4">Yes/No question options are pre-translated.</div>
-    </th:block>
-
-    <th:block th:if="${model.showAnswerOptions}">
-      <fieldset class="my-4 pt-1 pb-2 px-2 border border-gray-200">
-        <legend>Answer options</legend>
-        <div class="flex-row space-y-4">
+      <th:block th:if="${model.showAnswerOptions}">
+        <fieldset class="usa-fieldset spacing-3">
+          <legend
+            class="usa-legend maxw-none font-sans-xl text-bold margin-top-0"
+            th:text="#{adminQuestionTranslations.answerOptions.heading}"
+          ></legend>
           <th:block th:each="field : ${model.answerOptionFields}">
             <div
               th:replace="~{admin/questions/fragments/TranslationField :: translationField(${field})}"
             ></div>
           </th:block>
-        </div>
-      </fieldset>
-    </th:block>
+        </fieldset>
+      </th:block>
 
-    <!--/* Enumerator entity type is not wrapped in a fieldset. */-->
-    <th:block th:if="${model.showEntityType}">
-      <div
-        th:replace="~{admin/questions/fragments/TranslationField :: translationField(${model.entityTypeField})}"
-      ></div>
-    </th:block>
+      <!--/* Enumerator entity type is not wrapped in a fieldset. */-->
+      <th:block th:if="${model.showEntityType}">
+        <div
+          th:replace="~{admin/questions/fragments/TranslationField :: translationField(${model.entityTypeField})}"
+        ></div>
+      </th:block>
 
-    <!--/* Map settings. The fieldset is rendered whenever the question has
+      <!--/* Map settings. The fieldset is rendered whenever the question has
            any settings, even if none of them are translatable, which leaves
-           the inner div empty. */-->
-    <th:block th:if="${model.showMapSettings}">
-      <fieldset class="my-4 pt-1 pb-2 px-2 border border-gray-200">
-        <legend>Settings</legend>
-        <div class="flex-row space-y-4">
+           only the legend. */-->
+      <th:block th:if="${model.showMapSettings}">
+        <fieldset class="usa-fieldset spacing-3">
+          <legend
+            class="usa-legend maxw-none font-sans-xl text-bold margin-top-0"
+            th:text="#{adminQuestionTranslations.settings.heading}"
+          ></legend>
           <th:block th:each="field : ${model.mapSettingFields}">
             <div
               th:replace="~{admin/questions/fragments/TranslationField :: translationField(${field})}"
             ></div>
           </th:block>
-        </div>
-      </fieldset>
-    </th:block>
+        </fieldset>
+      </th:block>
 
-    <div class="flex flex-row gap-x-2">
-      <button
-        type="submit"
-        id="update-localizations-button"
-        class="block py-2 text-center rounded-full border bg-civiform-blue border-transparent text-white rounded-full font-semibold px-8 hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 text-base"
-        th:text="${model.saveButtonText}"
-      ></button>
-    </div>
-  </form>
+      <ul class="usa-button-group">
+        <li class="usa-button-group__item">
+          <button
+            type="submit"
+            id="update-localizations-button"
+            class="usa-button usa-button--big"
+            th:text="${model.saveButtonText}"
+          ></button>
+        </li>
+      </ul>
 
-  <!--/* Error toast (save failures and the concurrent-update notice), consumed
+      <!--/* Hidden inputs go last so the first visible section doesn't pick
+           up the spacing-4 top margin. */-->
+      <input
+        hidden
+        th:value="${templateGlobals.csrfToken()}"
+        name="csrfToken"
+      />
+      <input
+        hidden
+        name="concurrencyToken"
+        th:value="${model.concurrencyToken}"
+      />
+    </form>
+
+    <!--/* Error toast (save failures and the concurrent-update notice), consumed
          by toast.ts. */-->
-  <div
-    th:if="${model.errorMessage.isPresent()}"
-    class="hidden cf-toast-data"
-    th:id="${model.errorToastId}"
-    canDismiss="true"
-    canIgnore="false"
-    toastDuration="0"
-    condOnStorageKey
-    toastType="ERROR"
-    th:text="${model.errorMessage.get()}"
-  ></div>
+    <div
+      th:if="${model.errorMessage.isPresent()}"
+      class="display-none cf-toast-data"
+      th:id="${model.errorToastId}"
+      canDismiss="true"
+      canIgnore="false"
+      toastDuration="0"
+      condOnStorageKey
+      toastType="ERROR"
+      th:text="${model.errorMessage.get()}"
+    ></div>
+  </div>
 </th:block>

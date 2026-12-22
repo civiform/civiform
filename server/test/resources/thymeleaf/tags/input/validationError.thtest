@@ -1,0 +1,24 @@
+%NAME cf:input - validation error via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'email'
+name = 'email'
+label = 'Email Address'
+isValid = 'false'
+validationMessage = 'Please enter a valid email address'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:is-valid="${isValid}"
+  th:validation-message="${validationMessage}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group usa-form-group--error"
+  ><label class="usa-label" for="email">Email Address</label
+  ><span id="error-message-email" class="usa-error-message" role="alert">Please enter a valid email address</span
+  ><input type="text" class="usa-input" id="email" name="email" aria-describedby="error-message-email" aria-invalid="true"
+/></div>

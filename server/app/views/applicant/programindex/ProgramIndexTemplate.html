@@ -50,7 +50,7 @@
       </div>
       <div
         id="programs-list"
-        class="grid-container padding-section-large-three-sides usa-prose"
+        class="grid-container padding-top-4 padding-x-4 usa-prose"
       >
         <div th:if="${preScreenerSection.isPresent()}">
           <div
@@ -88,7 +88,7 @@
             ></div>
           </th:block>
           <th:block th:if="${!unfilteredSection.isPresent()}">
-            <div class="section usa-prose">
+            <div class="margin-y-3 usa-prose">
               <div
                 th:replace="~{components/AlertFragment :: alert(alertSettings=${noProgramsAlertSettings}, headingLevel='H3')}"
               ></div>

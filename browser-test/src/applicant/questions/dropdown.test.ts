@@ -44,8 +44,7 @@ test.describe('Dropdown question for applicant flow', () => {
       })
     })
 
-    // TODO(#7892): When admin console supports dropdown previews, unskip this test
-    test.skip('Updates options in preview', async ({page, adminQuestions}) => {
+    test('Updates options in preview', async ({page, adminQuestions}) => {
       await loginAsAdmin(page)
 
       await adminQuestions.createDropdownQuestion(
@@ -69,11 +68,18 @@ test.describe('Dropdown question for applicant flow', () => {
         questionHelpText: 'Sample question help text',
       })
       await adminQuestions.expectPreviewOptions([
-        'red\n',
-        'green\n',
-        'orange\n',
-        'blue\n',
+        'red',
+        'green',
+        'orange',
+        'blue',
       ])
+
+      // Choose green in the preview dropdown and confirm that option is selected.
+      const previewDropdown = page.locator('#sample-question select')
+      await previewDropdown.selectOption({label: 'green'})
+      await expect(previewDropdown.locator('option:checked')).toHaveText(
+        'green',
+      )
 
       // Empty options renders default text.
       await adminQuestions.createDropdownQuestion(
@@ -85,7 +91,7 @@ test.describe('Dropdown question for applicant flow', () => {
         },
         /* clickSubmit= */ false,
       )
-      await adminQuestions.expectPreviewOptions(['Sample question option\n'])
+      await adminQuestions.expectPreviewOptions(['Sample question option'])
     })
 
     test('attempts to submit', async ({applicantQuestions, page}) => {

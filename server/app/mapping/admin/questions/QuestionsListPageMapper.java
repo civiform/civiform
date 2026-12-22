@@ -336,7 +336,7 @@ public final class QuestionsListPageMapper {
                 .type(ModalModel.Type.DISCARD_DRAFT)
                 .id("discard-confirmation-modal")
                 .title("Discard draft?")
-                .widthClass("lg:w-1/4")
+                .widthClass("maxw-mobile-lg")
                 .discardUrl(routes.AdminQuestionController.discardDraft(question.getId()).url())
                 .discardFormId(RandomStringUtils.randomAlphabetic(32))
                 .build());
@@ -355,20 +355,16 @@ public final class QuestionsListPageMapper {
     }
 
     String badgeText;
-    String badgeBgClass;
-    String badgeTextClass;
+    String badgeStage;
     if (isActive) {
       badgeText = "Active";
-      badgeBgClass = "bg-civiform-green-light";
-      badgeTextClass = "text-civiform-green";
+      badgeStage = "active";
     } else if (isPendingDeletion(question, activeAndDraftQuestions)) {
       badgeText = "Archived";
-      badgeBgClass = "bg-civiform-yellow-light";
-      badgeTextClass = "text-civiform-yellow";
+      badgeStage = "archived";
     } else {
       badgeText = "Draft";
-      badgeBgClass = "bg-civiform-purple-light";
-      badgeTextClass = "text-civiform-purple";
+      badgeStage = "draft";
     }
 
     Optional<Instant> lastModified = question.getLastModifiedTime();
@@ -376,8 +372,7 @@ public final class QuestionsListPageMapper {
     return VersionRow.builder()
         .secondRow(isSecondRow)
         .badgeText(badgeText)
-        .badgeBgClass(badgeBgClass)
-        .badgeTextClass(badgeTextClass)
+        .badgeStage(badgeStage)
         .editedOnTimeText(
             lastModified.map(dateConverter::renderDateTimeHumanReadable).orElse("unknown"))
         .editedOnDateText(lastModified.map(dateConverter::renderDate).orElse("unknown"))
@@ -482,7 +477,7 @@ public final class QuestionsListPageMapper {
             .type(ModalModel.Type.REFERENCING_PROGRAMS)
             .id("uuid-" + UUID.randomUUID())
             .title(String.format("Programs referencing %s", questionName))
-            .widthClass("lg:w-1/2")
+            .widthClass("maxw-tablet-lg")
             .showCantArchiveHeader(showCantArchiveHeader)
             .usedProgramNames(defaultNames(grouped.usedPrograms()))
             .addedProgramNames(defaultNames(grouped.addedPrograms()))

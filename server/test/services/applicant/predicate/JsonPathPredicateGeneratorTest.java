@@ -31,7 +31,7 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionBuilder;
 import support.TestQuestionBank;
 
-public class JsonPathPredicateGeneratorTest {
+public final class JsonPathPredicateGeneratorTest {
 
   private Clock clock = Clock.fixed(Instant.parse("2030-01-01T00:00:00.00Z"), ZoneId.of("UTC"));
   private final TestQuestionBank questionBank = new TestQuestionBank(false);

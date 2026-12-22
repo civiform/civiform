@@ -10,7 +10,7 @@ import play.data.FormFactory;
 import play.mvc.Http;
 import repository.ResetPostgres;
 
-public class ProgramImageDescriptionFormTest extends ResetPostgres {
+public final class ProgramImageDescriptionFormTest extends ResetPostgres {
 
   private FormFactory formFactory;
 

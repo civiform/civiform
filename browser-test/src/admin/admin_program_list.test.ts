@@ -6,7 +6,6 @@ import {
   loginAsProgramAdmin,
   logout,
   validateScreenshot,
-  enableFeatureFlag,
 } from '../support'
 import {
   ProgramAction,
@@ -17,13 +16,6 @@ import {
 } from '../support/admin_programs'
 
 test.describe('Program list page.', () => {
-  test.beforeEach(async ({page}) => {
-    await enableFeatureFlag(
-      page,
-      'ADMIN_UI_MIGRATION_J2HTML_TO_THYMELEAF_SC_ENABLED',
-    )
-  })
-
   test('view draft program', async ({page, adminPrograms}) => {
     await loginAsAdmin(page)
 
@@ -34,6 +26,48 @@ test.describe('Program list page.', () => {
     const programCard = page.locator('.cf-admin-program-card').first()
     await expect(programCard.getByText('Draft')).toBeVisible()
     await expect(programCard.getByText('Active')).toBeHidden()
+  })
+
+  test('opening one program extra-actions menu closes another', async ({
+    page,
+    adminPrograms,
+  }) => {
+    await loginAsAdmin(page)
+
+    const firstProgram = 'First program'
+    const secondProgram = 'Second program'
+    await adminPrograms.addProgram(firstProgram)
+    await adminPrograms.addProgram(secondProgram)
+    await adminPrograms.gotoAdminProgramsPage()
+
+    await adminPrograms
+      .getProgramExtraActionsButton(firstProgram, ProgramLifecycle.DRAFT)
+      .click()
+    await expect(
+      adminPrograms.getProgramExtraAction(
+        firstProgram,
+        ProgramLifecycle.DRAFT,
+        ProgramExtraAction.MANAGE_TRANSLATIONS,
+      ),
+    ).toBeVisible()
+
+    await adminPrograms
+      .getProgramExtraActionsButton(secondProgram, ProgramLifecycle.DRAFT)
+      .click()
+    await expect(
+      adminPrograms.getProgramExtraAction(
+        secondProgram,
+        ProgramLifecycle.DRAFT,
+        ProgramExtraAction.MANAGE_TRANSLATIONS,
+      ),
+    ).toBeVisible()
+    await expect(
+      adminPrograms.getProgramExtraAction(
+        firstProgram,
+        ProgramLifecycle.DRAFT,
+        ProgramExtraAction.MANAGE_TRANSLATIONS,
+      ),
+    ).toBeHidden()
   })
 
   test('view active program', async ({page, adminPrograms}) => {
@@ -161,10 +195,6 @@ test.describe('Program list page.', () => {
   }) => {
     await loginAsAdmin(page)
 
-    const activeElementClassList =
-      'text-blue-600 hover:text-blue-500 inline-flex items-center m-2 border-blue-400 border-b-2'
-    const inactiveElementClassList =
-      'text-blue-600 hover:text-blue-500 inline-flex items-center m-2'
     const publicProgram = 'List test public program'
     const disabledProgram = 'List test disabled program'
     await adminPrograms.addProgram(publicProgram)
@@ -172,12 +202,13 @@ test.describe('Program list page.', () => {
 
     // in use programs
     await expectProgramListElements(adminPrograms, [publicProgram])
-    await expect(page.getByRole('link', {name: 'In use'})).toHaveClass(
-      activeElementClassList,
+    await expect(page.getByRole('link', {name: 'In use'})).toHaveAttribute(
+      'aria-current',
+      'page',
     )
-    await expect(page.getByRole('link', {name: 'Disabled'})).toHaveClass(
-      inactiveElementClassList,
-    )
+    await expect(
+      page.getByRole('link', {name: 'Disabled'}),
+    ).not.toHaveAttribute('aria-current')
 
     // disabled programs
     await expectProgramListElements(
@@ -185,11 +216,12 @@ test.describe('Program list page.', () => {
       [disabledProgram],
       /* isProgramDisabled = */ true,
     )
-    await expect(page.getByRole('link', {name: 'In use'})).toHaveClass(
-      inactiveElementClassList,
+    await expect(page.getByRole('link', {name: 'In use'})).not.toHaveAttribute(
+      'aria-current',
     )
-    await expect(page.getByRole('link', {name: 'Disabled'})).toHaveClass(
-      activeElementClassList,
+    await expect(page.getByRole('link', {name: 'Disabled'})).toHaveAttribute(
+      'aria-current',
+      'page',
     )
   })
 

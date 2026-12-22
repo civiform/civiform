@@ -29,7 +29,7 @@ import support.ProgramBuilder;
 import views.admin.programs.ProgramBlocksView;
 import views.components.ProgramQuestionBank;
 
-public class AdminProgramBlocksControllerTest extends ResetPostgres {
+public final class AdminProgramBlocksControllerTest extends ResetPostgres {
 
   private AdminProgramBlocksController controller;
   private QuestionService questionService;

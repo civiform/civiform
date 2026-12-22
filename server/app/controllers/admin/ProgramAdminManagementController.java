@@ -26,36 +26,27 @@ import services.CiviFormError;
 import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
 import services.role.RoleService;
-import services.settings.SettingsManifest;
 import views.admin.programs.ManageProgramAdminsPageView;
 import views.admin.programs.ManageProgramAdminsPageViewModel;
-import views.admin.programs.ManageProgramAdminsView;
-import views.components.ToastMessage;
 
 /** Controller for admins to manage program admins of programs. */
 public final class ProgramAdminManagementController {
 
-  private final ManageProgramAdminsView manageAdminsView;
   private final ManageProgramAdminsPageView manageAdminsPageView;
   private final ProgramRepository programRepository;
   private final RoleService roleService;
   private final FormFactory formFactory;
-  private final SettingsManifest settingsManifest;
 
   @Inject
   public ProgramAdminManagementController(
-      ManageProgramAdminsView manageAdminsView,
       ManageProgramAdminsPageView manageAdminsPageView,
       ProgramRepository programRepository,
       RoleService roleService,
-      FormFactory formFactory,
-      SettingsManifest settingsManifest) {
-    this.manageAdminsView = manageAdminsView;
+      FormFactory formFactory) {
     this.manageAdminsPageView = checkNotNull(manageAdminsPageView);
     this.programRepository = programRepository;
     this.roleService = roleService;
     this.formFactory = formFactory;
-    this.settingsManifest = checkNotNull(settingsManifest);
   }
 
   /** Displays a form for managing program admins of a given program. */
@@ -120,19 +111,10 @@ public final class ProgramAdminManagementController {
         ProgramDefinition programDefinition =
             programRepository.getShallowProgramDefinition(program.get());
 
-        if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-          ManageProgramAdminsPageViewModel model =
-              new ManageProgramAdminsPageMapper()
-                  .map(programDefinition, programAdmins, errorMessage);
-          return ok(manageAdminsPageView.render(request, model)).as(Http.MimeTypes.HTML);
-        }
+        ManageProgramAdminsPageViewModel model =
+            new ManageProgramAdminsPageMapper().map(programDefinition, programAdmins, errorMessage);
 
-        return ok(
-            manageAdminsView.render(
-                request,
-                programDefinition,
-                programAdmins,
-                errorMessage.map(ToastMessage::errorNonLocalized)));
+        return ok(manageAdminsPageView.render(request, model)).as(Http.MimeTypes.HTML);
       }
     } catch (ProgramNotFoundException e) {
       return notFound(e.getLocalizedMessage());

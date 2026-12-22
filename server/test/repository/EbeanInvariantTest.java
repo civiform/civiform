@@ -42,7 +42,7 @@ import support.SqlStatementCounter.SqlCounts;
  * actually operates, and possibly serves as a guard for changes in future Ebean releases.
  */
 @RunWith(JUnitParamsRunner.class)
-public class EbeanInvariantTest extends ResetPostgres {
+public final class EbeanInvariantTest extends ResetPostgres {
 
   private static final QuestionDefinition QUESTION_DEFINITION =
       new TextQuestionDefinition(

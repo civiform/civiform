@@ -24,7 +24,7 @@ import parsers.cloud.gcp.GcpMultipartUploadSinkProvider;
 import services.cloud.BucketType;
 import services.cloud.StorageServiceName;
 
-public class MultipartUploadSinksTest {
+public final class MultipartUploadSinksTest {
   private static final String FILE_KEY = "test-file-key";
   private static final Integer CHUNK_SIZE = 1024 * 1024; // 1 MB
 

@@ -17,7 +17,7 @@ import play.mvc.Result;
 import play.mvc.Results;
 import services.settings.SettingsManifest;
 
-public class QuestionImagesEnabledActionTest {
+public final class QuestionImagesEnabledActionTest {
 
   private SettingsManifest settingsManifest;
   private Action.Simple delegate;

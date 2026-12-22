@@ -12,7 +12,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * test/resources/thymeleaf/admin/shared/legacyFieldFragments/}: it declares the fragment call, the
  * context/messages it needs, and the markup the fragment is expected to produce.
  */
-public class LegacyFieldFragmentsTest {
+public final class LegacyFieldFragmentsTest {
 
   private static final String DIR = "admin/shared/legacyFieldFragments/";
 

@@ -40,7 +40,7 @@
         th:href="${pagination.previousPageUrl}"
       >
         <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconNavigateBefore('usa-icon h-4 w-4')}"
+          th:replace="~{admin/shared/LegacySvgFragments :: iconNavigateBefore('usa-icon')}"
         ></svg>
         <span
           class="usa-pagination__link-text"
@@ -82,7 +82,7 @@
       >
         <span class="usa-pagination__link-text" th:text="${nextLabel}"></span>
         <svg
-          th:replace="~{admin/shared/LegacySvgFragments :: iconNavigateNext('usa-icon h-4 w-4')}"
+          th:replace="~{admin/shared/LegacySvgFragments :: iconNavigateNext('usa-icon')}"
         ></svg>
       </a>
     </li>

@@ -6,7 +6,7 @@ import org.junit.Test;
 import services.applicant.question.Scalar;
 import services.export.enums.ApiPathSegment;
 
-public class PathTest {
+public final class PathTest {
 
   @Test
   public void pathWithPrefix_removesOnlyPrefixAndWhitespace() {

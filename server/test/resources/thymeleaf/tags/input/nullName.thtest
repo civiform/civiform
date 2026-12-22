@@ -1,0 +1,16 @@
+%NAME cf:input - null th:name throws IllegalStateException
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'test'
+name = null
+label = 'Test'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException
+%EXCEPTION_MESSAGE_PATTERN (?s).*Attribute 'name' is null\..*

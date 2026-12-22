@@ -8,7 +8,7 @@ import org.junit.Test;
 import repository.ResetPostgres;
 import views.questiontypes.ApplicantQuestionRendererParams;
 
-public class ApplicantProgramBlockEditViewTest extends ResetPostgres {
+public final class ApplicantProgramBlockEditViewTest extends ResetPostgres {
 
   @Test
   public void

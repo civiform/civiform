@@ -32,7 +32,7 @@ import org.mockito.MockedConstruction;
  * Download tokens must be read-only so that a link handed to someone who is allowed to read a file
  * can't be used to replace it. The Azure SDK is mocked, so no storage account or Azurite is needed.
  */
-public class AzureBlobStorageClientSasPermissionTest {
+public final class AzureBlobStorageClientSasPermissionTest {
 
   private static final String FILE_NAME = "applicant-1/program-2/block-3/file";
   private static final Config CONFIG =

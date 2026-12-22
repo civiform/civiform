@@ -20,7 +20,7 @@ import repository.ResetPostgres;
 import repository.StoredFileRepository;
 
 @RunWith(JUnitParamsRunner.class)
-public class IdcsClientProviderTest extends ResetPostgres {
+public final class IdcsClientProviderTest extends ResetPostgres {
   private IdcsClientProvider idcsProvider;
   private ProfileFactory profileFactory;
   private static AccountRepository accountRepository;

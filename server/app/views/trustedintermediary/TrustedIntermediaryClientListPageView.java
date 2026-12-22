@@ -8,7 +8,7 @@ import views.shared.LayoutDeps;
 
 /**
  * Thymeleaf view for the trusted intermediary client list page, rendering
- * TrustedIntermediaryClientListPage.html. A 1:1 port of {@link TrustedIntermediaryClientListView}.
+ * TrustedIntermediaryClientListPage.html.
  */
 public final class TrustedIntermediaryClientListPageView
     extends TrustedIntermediaryLayoutBaseView<TrustedIntermediaryClientListPageViewModel> {

@@ -22,7 +22,7 @@ import support.RoutesFile;
  * and contentType lists); none is set today. It also only reads conf/routes, not routes files
  * pulled in with a sub-router include ({@code ->}); there are none today.
  */
-public class NoCsrfRoutesTest {
+public final class NoCsrfRoutesTest {
 
   /** Routes allowed to skip CSRF protection, as "METHOD /path handler". */
   private static final ImmutableSet<String> ALLOWED =

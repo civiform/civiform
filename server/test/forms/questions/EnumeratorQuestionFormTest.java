@@ -10,7 +10,7 @@ import services.LocalizedStrings;
 import services.question.types.EnumeratorQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
-public class EnumeratorQuestionFormTest {
+public final class EnumeratorQuestionFormTest {
   @Test
   public void getEntityType_returnsEntityTypeFromQuestionDefinition() {
     QuestionDefinitionConfig config = makeQuestionDefinitionConfig();

@@ -1,0 +1,13 @@
+%NAME cf:button - invalid variant throws IllegalArgumentException
+%TEMPLATE_MODE HTML
+%CONTEXT
+variant = 'primary'
+text = 'Button'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button
+  th:variant="${variant}"
+  th:text="${text}"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalArgumentException

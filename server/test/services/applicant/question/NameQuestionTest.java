@@ -27,7 +27,7 @@ import services.question.types.NameQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
 @RunWith(JUnitParamsRunner.class)
-public class NameQuestionTest extends ResetPostgres {
+public final class NameQuestionTest extends ResetPostgres {
   private static final NameQuestionDefinition nameQuestionDefinition =
       new NameQuestionDefinition(
           QuestionDefinitionConfig.builder()

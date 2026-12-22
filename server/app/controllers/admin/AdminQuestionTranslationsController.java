@@ -34,7 +34,7 @@ import views.admin.questions.QuestionTranslationPageView;
 import views.admin.questions.QuestionTranslationPageViewModel;
 
 /** Provides controller methods for editing and updating question translations. */
-public class AdminQuestionTranslationsController extends CiviFormController {
+public final class AdminQuestionTranslationsController extends CiviFormController {
 
   private final QuestionService questionService;
   private final QuestionTranslationPageView translationPageView;
@@ -181,9 +181,7 @@ public class AdminQuestionTranslationsController extends CiviFormController {
   private QuestionDefinition getDraftQuestionDefinition(String questionName) {
     Optional<QuestionDefinition> draftQuestionMaybe =
         questionService
-            .getReadOnlyQuestionService()
-            .toCompletableFuture()
-            .join()
+            .getReadOnlyQuestionServiceSync()
             .getActiveAndDraftQuestions()
             .getDraftQuestionDefinition(questionName);
 
@@ -194,9 +192,7 @@ public class AdminQuestionTranslationsController extends CiviFormController {
     // If no draft is found, return the active question
     Optional<QuestionDefinition> activeQuestionMaybe =
         questionService
-            .getReadOnlyQuestionService()
-            .toCompletableFuture()
-            .join()
+            .getReadOnlyQuestionServiceSync()
             .getActiveAndDraftQuestions()
             .getActiveQuestionDefinition(questionName);
 

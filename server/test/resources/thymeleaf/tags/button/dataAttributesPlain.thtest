@@ -1,0 +1,12 @@
+%NAME cf:button - plain data-* attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button
+  text="Track Me"
+  data-testid="submit-button"
+  data-analytics="track-click"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="button" class="usa-button" data-testid="submit-button" data-analytics="track-click">Track Me</button>

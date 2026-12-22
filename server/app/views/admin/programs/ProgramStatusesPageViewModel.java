@@ -6,10 +6,7 @@ import lombok.Data;
 import services.RandomStringUtils;
 import views.BaseViewModel;
 
-/**
- * ViewModel for the admin "Manage application statuses" page (Thymeleaf), a 1:1 port of {@link
- * ProgramStatusesView}.
- */
+/** ViewModel for the admin "Manage application statuses" page (Thymeleaf). */
 @Data
 @Builder
 public final class ProgramStatusesPageViewModel implements BaseViewModel {

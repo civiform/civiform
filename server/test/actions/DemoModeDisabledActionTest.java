@@ -15,7 +15,7 @@ import play.mvc.Result;
 import repository.ResetPostgres;
 import services.settings.SettingsManifest;
 
-public class DemoModeDisabledActionTest extends ResetPostgres {
+public final class DemoModeDisabledActionTest extends ResetPostgres {
 
   private SettingsManifest mockSettingsManifest;
 

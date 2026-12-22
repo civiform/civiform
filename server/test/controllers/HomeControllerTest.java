@@ -23,7 +23,7 @@ import repository.ResetPostgres;
 import support.CfTestHelpers;
 import support.CfTestHelpers.ResultWithFinalRequestUri;
 
-public class HomeControllerTest extends ResetPostgres {
+public final class HomeControllerTest extends ResetPostgres {
   @Test
   public void testSecurePage() {
     // This test accesses a resource that is protected by a @Secure annotation.

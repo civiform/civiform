@@ -10,7 +10,8 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import controllers.ti.routes;
 import forms.TiClientInfoForm;
-import java.time.Clock;
+import java.time.Instant;
+import java.time.LocalDate;
 import java.util.Optional;
 import models.AccountModel;
 import models.ApplicantModel;
@@ -20,7 +21,6 @@ import org.junit.Test;
 import play.data.Form;
 import play.i18n.Lang;
 import play.i18n.Messages;
-import services.DateConverter;
 import views.trustedintermediary.TrustedIntermediaryEditClientPageViewModel;
 
 public final class TrustedIntermediaryEditClientPageMapperTest {
@@ -31,13 +31,11 @@ public final class TrustedIntermediaryEditClientPageMapperTest {
   private TrustedIntermediaryEditClientPageMapper mapper;
   private TrustedIntermediaryGroupModel tiGroup;
   private AccountModel account;
-  private DateConverter dateConverter;
   private Messages messages;
 
   @Before
   public void setup() {
     mapper = new TrustedIntermediaryEditClientPageMapper();
-    dateConverter = new DateConverter(Clock.systemUTC());
     messages = stubMessagesApi().preferred(ImmutableSet.of(Lang.defaultLang()));
 
     tiGroup = mock(TrustedIntermediaryGroupModel.class);
@@ -69,13 +67,7 @@ public final class TrustedIntermediaryEditClientPageMapperTest {
   private TrustedIntermediaryEditClientPageViewModel map(
       Optional<Form<TiClientInfoForm>> submittedForm) {
     return mapper.map(
-        tiGroup,
-        account,
-        submittedForm,
-        /* showNameSuffix= */ false,
-        BASE_URL,
-        dateConverter,
-        messages);
+        tiGroup, account, submittedForm, /* showNameSuffix= */ false, BASE_URL, messages);
   }
 
   @Test
@@ -117,6 +109,40 @@ public final class TrustedIntermediaryEditClientPageMapperTest {
     TrustedIntermediaryEditClientPageViewModel model = map(/* submittedForm= */ Optional.empty());
 
     assertThat(model.getForm().getFirstName().value()).isEqualTo("Ada");
+  }
+
+  @Test
+  public void map_accountWithTwoApplicants_fillsFormFromOldestApplicant() {
+    ApplicantModel older = mock(ApplicantModel.class);
+    when(older.getWhenCreated()).thenReturn(Instant.EPOCH);
+    when(older.getFirstName()).thenReturn(Optional.of("Older"));
+    when(older.getDateOfBirth()).thenReturn(Optional.of(LocalDate.of(2000, 1, 1)));
+
+    ApplicantModel newer = mock(ApplicantModel.class);
+    when(newer.getWhenCreated()).thenReturn(Instant.ofEpochSecond(60));
+    when(newer.getFirstName()).thenReturn(Optional.of("Newer"));
+    when(newer.getDateOfBirth()).thenReturn(Optional.of(LocalDate.of(2012, 12, 12)));
+
+    // A real account so representativeApplicant() picks the applicant. Older is listed second
+    // so the list order can't decide it.
+    AccountModel twoApplicantAccount =
+        new AccountModel().setApplicants(ImmutableList.of(newer, older));
+    twoApplicantAccount.id = ACCOUNT_ID;
+    twoApplicantAccount.setTiNote("");
+
+    TrustedIntermediaryEditClientPageViewModel model =
+        mapper.map(
+            tiGroup,
+            twoApplicantAccount,
+            /* submittedForm= */ Optional.empty(),
+            /* showNameSuffix= */ false,
+            BASE_URL,
+            messages);
+
+    assertThat(model.getForm().getFirstName().value()).isEqualTo("Older");
+    assertThat(model.getForm().getDateOfBirth().month()).isEqualTo("1");
+    assertThat(model.getForm().getDateOfBirth().day()).isEqualTo("1");
+    assertThat(model.getForm().getDateOfBirth().year()).isEqualTo("2000");
   }
 
   @Test

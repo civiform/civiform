@@ -5,19 +5,28 @@
     th:if="${model.selectedResult().isPresent()}"
     th:with="result=${model.selectedResult().get()}"
   >
-    Validation Result:
+    [[#{devtools.addressChecker.serviceArea.results.heading}]]
     <span
       th:text="${result.state.serializationFormat}"
       th:class="${model.isInArea(result)} ? 'text-success-dark' : 'text-error-dark'"
     ></span>
   </h2>
 
-  <h3 class="margin-bottom-0">Result Details</h3>
+  <h3
+    class="margin-bottom-0"
+    th:text="#{devtools.addressChecker.serviceArea.results.details}"
+  ></h3>
   <table class="usa-table">
     <thead>
       <tr>
-        <th scope="col">ServiceAreaId</th>
-        <th scope="col">State</th>
+        <th
+          scope="col"
+          th:text="#{devtools.addressChecker.serviceArea.results.id}"
+        ></th>
+        <th
+          scope="col"
+          th:text="#{devtools.addressChecker.serviceArea.results.state}"
+        ></th>
       </tr>
     </thead>
     <tbody>

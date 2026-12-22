@@ -87,7 +87,7 @@
         <th:block th:each="category : ${card.categories()}">
           <div
             th:text="${category}"
-            class="usa-tag usa-prose border border-base-light radius-sm bg-white text-ink text-no-uppercase"
+            class="usa-tag line-height-sans-5 border border-base-light radius-sm bg-white text-ink text-no-uppercase"
           ></div>
         </th:block>
       </div>
@@ -105,41 +105,35 @@
       ></div>
 
       <!--Application status (set by admin) -->
-      <div
-        th:if="${card.applicationStatus().isPresent()}"
-        class="text-medium-margin-top"
-      >
+      <div th:if="${card.applicationStatus().isPresent()}" class="margin-top-1">
         <span
           th:if="${card.dateStatusApplied.isPresent()}"
           th:text="#{label.statusOn(${card.applicationStatus().get()}, ${card.dateStatusApplied.get()})}"
-          class="cf-program-card-tag tag-submitted cf-bt-date"
+          class="padding-x-1 padding-y-05 radius-sm tag-submitted bg-info-light cf-bt-date"
         ></span>
         <span
           th:if="${card.dateSubmitted.isEmpty()}"
           th:text="${card.applicationStatus().get()}"
-          class="cf-program-card-tag tag-submitted"
+          class="padding-x-1 padding-y-05 radius-sm tag-submitted bg-info-light"
         ></span>
       </div>
 
       <!--Eligibility tag -->
-      <div
-        th:if="${card.eligible().isPresent()}"
-        class="text-medium-margin-top"
-      >
-        <div class="flex-parent">
+      <div th:if="${card.eligible().isPresent()}" class="margin-top-1">
+        <div class="display-flex">
           <div
             th:if="${card.eligible().get()}"
-            class="flex-parent success-state"
+            class="display-flex bg-success-lighter radius-sm padding-y-05 padding-x-1 flex-align-center cf-flex-gap"
           >
             <cf:icon type="icon-check-circle" />
             <span
               th:text="${card.eligibilityMessage().get()}"
-              th:classappend="cf-eligible-tag"
+              class="cf-eligible-tag font-sans-xs"
             ></span>
           </div>
           <div
             th:if="${!card.eligible().get()}"
-            class="flex-parent failed-state"
+            class="display-flex bg-error-lighter radius-sm padding-y-05 padding-x-1 flex-align-center cf-flex-gap"
           >
             <cf:icon type="icon-block-circle" />
             <span
@@ -179,28 +173,31 @@
 </div>
 
 <!-- Standard Card title -->
-<div th:fragment="cardTitle(card)" class="usa-card__header usa-prose">
+<div th:fragment="cardTitle(card)" class="usa-card__header">
   <h3
-    class="usa-card__heading cf-application-card-title cf-prose-h4"
+    class="usa-card__heading cf-application-card-title text-bold"
     th:text="${card.title()}"
     th:data-program-id="${card.programId()}"
   ></h3>
 </div>
 
 <!-- Standard Card Program description/-->
-<div th:fragment="cardProgramDescription(card)" class="usa-prose">
-  <p th:text="${card.body()}" class="cf-wrap-anywhere margin-0"></p>
+<div th:fragment="cardProgramDescription(card)">
+  <p
+    th:text="${card.body()}"
+    class="font-family-sans font-sans-sm line-height-sans-5 measure-6 cf-wrap-anywhere margin-0"
+  ></p>
 </div>
 
 <!-- Standard Card In progress tag -->
 <div
   th:fragment="inProgressCardTag (card)"
   th:if="${card.lifecycleStage.isPresent() and card.lifecycleStage.get().toString() == 'DRAFT' and !card.dateSubmitted.isPresent()}"
-  class="text-medium-margin-top"
+  class="margin-top-1"
 >
   <span
     th:text="#{label.inProgress}"
-    class="cf-program-card-tag tag-in-progress"
+    class="padding-x-1 padding-y-05 radius-sm bg-warning-lighter"
   ></span>
 </div>
 
@@ -208,17 +205,17 @@
 <div
   th:fragment="submittedCardTag (card)"
   th:if="${!card.applicationStatus().isPresent() and card.dateSubmitted.isPresent()}"
-  class="text-medium-margin-top"
+  class="margin-top-1"
 >
   <span
     th:if="${card.dateSubmitted.isPresent()}"
     th:text="#{label.submittedOn(${card.dateSubmitted.get()})}"
-    class="cf-program-card-tag tag-submitted cf-bt-date"
+    class="padding-x-1 padding-y-05 radius-sm tag-submitted bg-info-light cf-bt-date"
   ></span>
   <span
     th:if="${card.dateSubmitted.isEmpty()}"
     th:text="#{label.submitted}"
-    class="cf-program-card-tag tag-submitted"
+    class="padding-x-1 padding-y-05 radius-sm tag-submitted bg-info-light"
   ></span>
 </div>
 

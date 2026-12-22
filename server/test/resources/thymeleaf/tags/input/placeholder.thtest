@@ -1,0 +1,22 @@
+%NAME cf:input - placeholder via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'phone'
+name = 'phone'
+label = 'Phone Number'
+placeholder = '(555) 555-5555'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:placeholder="${placeholder}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="phone">Phone Number</label
+  ><span id="error-message-phone" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input" id="phone" name="phone" placeholder="(555) 555-5555"
+/></div>

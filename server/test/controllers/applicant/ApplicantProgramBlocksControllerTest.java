@@ -20,6 +20,7 @@ import static support.FakeRequestBuilder.fakeRequest;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.typesafe.config.Config;
@@ -62,7 +63,6 @@ import services.cloud.ApplicantStorageClient;
 import services.geo.AddressLocation;
 import services.geo.AddressSuggestion;
 import services.monitoring.MonitoringMetricCounters;
-import services.program.ProgramService;
 import services.question.QuestionAnswerer;
 import services.question.types.FileUploadQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
@@ -72,7 +72,7 @@ import views.applicant.addresscorrection.AddressCorrectionBlockView;
 import views.applicant.blocks.ApplicantProgramBlockEditView;
 
 @RunWith(JUnitParamsRunner.class)
-public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
+public final class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
   private static final String SUGGESTED_ADDRESS = "456 Suggested Ave, Seattle, Washington, 99999";
   private static final String SUGGESTED_ADDRESS_STREET = "456 Suggested Ave";
 
@@ -112,12 +112,12 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
             instanceOf(Config.class),
             settingsManifest,
             addressSuggestionJsonSerializer,
-            instanceOf(ProgramService.class),
             instanceOf(VersionRepository.class),
             instanceOf(ProgramSlugHandler.class),
             instanceOf(ApplicantRoutes.class),
             instanceOf(EligibilityAlertSettingsCalculator.class),
-            instanceOf(MonitoringMetricCounters.class));
+            instanceOf(MonitoringMetricCounters.class),
+            instanceOf(ProgramAccessChecks.class));
   }
 
   @Test
@@ -382,11 +382,7 @@ public class ApplicantProgramBlocksControllerTest extends WithMockedProfiles {
     long initialQuestionId =
         enumeratorQuestion.getQuestionDefinition().getEnumeratorInitialQuestionId().orElseThrow();
     QuestionModel initialQuestion =
-        instanceOf(QuestionRepository.class)
-            .lookupQuestion(initialQuestionId)
-            .toCompletableFuture()
-            .join()
-            .orElseThrow();
+        instanceOf(QuestionRepository.class).lookupQuestion(initialQuestionId).orElseThrow();
     return ProgramBuilder.newActiveProgram()
         .withBlock()
         .withRequiredQuestions(enumeratorQuestion, initialQuestion)

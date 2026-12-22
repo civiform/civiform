@@ -1,0 +1,20 @@
+%NAME cf:input - basic text input via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'firstName'
+name = 'firstName'
+label = 'First Name'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="firstName">First Name</label
+  ><span id="error-message-firstName" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input" id="firstName" name="firstName"
+/></div>

@@ -60,14 +60,6 @@ test.describe('Radio button question for applicant flow', () => {
         {fullPage: false, mobileScreenshot: true},
       )
     })
-  })
-
-  test.describe('single radio button question', () => {
-    const programName = 'Test program for single radio button'
-
-    test.beforeEach(async ({page, adminPrograms, seeding}) => {
-      await setUpForSingleQuestion(programName, page, seeding, adminPrograms)
-    })
 
     test('Updates options in preview', async ({page, adminQuestions}) => {
       await loginAsAdmin(page)
@@ -98,6 +90,16 @@ test.describe('Radio button question for applicant flow', () => {
         'orange',
         'blue',
       ])
+
+      // Click the green option label and confirm that radio is selected.
+      const previewRadios = page.locator('#sample-question input[type="radio"]')
+      await page
+        .locator('#sample-question .cf-multi-option-question-option')
+        .nth(1)
+        .locator('label')
+        .click()
+      await expect(previewRadios.nth(1)).toBeChecked()
+      await expect(previewRadios.nth(0)).not.toBeChecked()
 
       // Empty options renders default text.
       await adminQuestions.createRadioButtonQuestion(

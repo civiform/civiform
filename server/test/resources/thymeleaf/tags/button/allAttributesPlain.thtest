@@ -1,0 +1,17 @@
+%NAME cf:button - all attributes via plain HTML attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button
+  id="actionBtn"
+  name="action"
+  value="submit"
+  text="Submit Form"
+  type="submit"
+  variant="secondary"
+  size="big"
+  inverse="true"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="submit" class="usa-button usa-button--secondary usa-button--big usa-button--inverse" id="actionBtn" name="action" value="submit">Submit Form</button>

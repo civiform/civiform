@@ -1,0 +1,26 @@
+%NAME cf:input - all attributes via plain attributes
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  id="fullName"
+  name="fullName"
+  label="Full Name"
+  value="John Doe"
+  placeholder="Enter your full name"
+  help-text="First and last name"
+  type="text"
+  required="true"
+  size="md"
+  minlength="2"
+  maxlength="100"
+  pattern="[A-Z]"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="fullName">Full Name</label
+  ><div id="help-text-fullName" class="usa-hint">First and last name</div
+  ><span id="error-message-fullName" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input usa-input--md" id="fullName" name="fullName" value="John Doe" placeholder="Enter your full name" required="required" aria-describedby="help-text-fullName" minlength="2" maxlength="100" pattern="[A-Z]"
+/></div>

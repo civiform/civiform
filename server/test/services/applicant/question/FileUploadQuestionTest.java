@@ -9,14 +9,13 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.OptionalLong;
+import java.util.stream.IntStream;
 import junitparams.JUnitParamsRunner;
 import models.ApplicantModel;
-import models.StoredFileModel;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import repository.ResetPostgres;
-import repository.StoredFileRepository;
 import services.LocalizedStrings;
 import services.applicant.ApplicantData;
 import services.question.QuestionAnswerer;
@@ -24,7 +23,7 @@ import services.question.types.FileUploadQuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 
 @RunWith(JUnitParamsRunner.class)
-public class FileUploadQuestionTest extends ResetPostgres {
+public final class FileUploadQuestionTest extends ResetPostgres {
   private static final FileUploadQuestionDefinition fileUploadQuestionDefinition =
       new FileUploadQuestionDefinition(
           QuestionDefinitionConfig.builder()
@@ -234,50 +233,45 @@ public class FileUploadQuestionTest extends ResetPostgres {
   }
 
   @Test
-  public void getOriginalFileNameForFileKey_keyNotFound_returnsEmpty() {
-    StoredFileRepository storedFileRepository = instanceOf(StoredFileRepository.class);
+  public void canUploadFile_noMaxSet_stopsAtTheLimitOnFilesPerQuestion() {
+    ApplicantQuestion applicantQuestion =
+        new ApplicantQuestion(
+            fileUploadQuestionDefinition, applicant, applicantData, Optional.empty());
+    FileUploadQuestion fileUploadQuestion = new FileUploadQuestion(applicantQuestion);
 
-    Optional<String> result =
-        FileUploadQuestion.getOriginalFileNameForFileKey(storedFileRepository, "nonexistent-key")
-            .toCompletableFuture()
-            .join();
+    QuestionAnswerer.answerFileQuestionWithMultipleUpload(
+        applicantData, applicantQuestion.getContextualizedPath(), fileKeys(999));
+    assertThat(fileUploadQuestion.canUploadFile()).isTrue();
 
-    assertThat(result).isEmpty();
+    QuestionAnswerer.answerFileQuestionWithMultipleUpload(
+        applicantData, applicantQuestion.getContextualizedPath(), fileKeys(1000));
+    assertThat(fileUploadQuestion.canUploadFile()).isFalse();
   }
 
   @Test
-  public void getOriginalFileNameForFileKey_findsOriginalName() {
-    StoredFileRepository storedFileRepository = instanceOf(StoredFileRepository.class);
+  public void canUploadFile_savedMaxOverTheLimit_stopsAtTheLimit() {
+    FileUploadQuestionDefinition definitionWithHighMax =
+        new FileUploadQuestionDefinition(
+            QuestionDefinitionConfig.builder()
+                .setName("question name")
+                .setDescription("description")
+                .setQuestionText(LocalizedStrings.of(Locale.US, "question?"))
+                .setQuestionHelpText(LocalizedStrings.of(Locale.US, "help text"))
+                .setId(OptionalLong.of(1))
+                .setValidationPredicates(
+                    FileUploadQuestionDefinition.FileUploadValidationPredicates.builder()
+                        .setMaxFiles(OptionalInt.of(5000))
+                        .build())
+                .setLastModifiedTime(Optional.empty())
+                .build());
+    ApplicantQuestion applicantQuestion =
+        new ApplicantQuestion(definitionWithHighMax, applicant, applicantData, Optional.empty());
+    FileUploadQuestion fileUploadQuestion = new FileUploadQuestion(applicantQuestion);
 
-    StoredFileModel storedFile = new StoredFileModel();
-    storedFile.setName("applicant-1/program-2/block-3/uuid-key");
-    storedFile.setOriginalFileName("report.pdf");
-    storedFileRepository.insert(storedFile).toCompletableFuture().join();
+    QuestionAnswerer.answerFileQuestionWithMultipleUpload(
+        applicantData, applicantQuestion.getContextualizedPath(), fileKeys(1000));
 
-    Optional<String> result =
-        FileUploadQuestion.getOriginalFileNameForFileKey(
-                storedFileRepository, "applicant-1/program-2/block-3/uuid-key")
-            .toCompletableFuture()
-            .join();
-
-    assertThat(result).contains("report.pdf");
-  }
-
-  @Test
-  public void getOriginalFileNameForFileKey_noOriginalName_returnsEmpty() {
-    StoredFileRepository storedFileRepository = instanceOf(StoredFileRepository.class);
-
-    StoredFileModel storedFile = new StoredFileModel();
-    storedFile.setName("applicant-1/program-2/block-3/uuid-key-no-name");
-    storedFileRepository.insert(storedFile).toCompletableFuture().join();
-
-    Optional<String> result =
-        FileUploadQuestion.getOriginalFileNameForFileKey(
-                storedFileRepository, "applicant-1/program-2/block-3/uuid-key-no-name")
-            .toCompletableFuture()
-            .join();
-
-    assertThat(result).isEmpty();
+    assertThat(fileUploadQuestion.canUploadFile()).isFalse();
   }
 
   @Test
@@ -368,5 +362,11 @@ public class FileUploadQuestionTest extends ResetPostgres {
             FileUploadQuestion.getUniqueName(
                 ".gitignore", ImmutableList.of(".gitignore", ".gitignore-2")))
         .isEqualTo(".gitignore-3");
+  }
+
+  private static ImmutableList<String> fileKeys(int count) {
+    return IntStream.rangeClosed(1, count)
+        .mapToObj(i -> "filekey" + i)
+        .collect(ImmutableList.toImmutableList());
   }
 }

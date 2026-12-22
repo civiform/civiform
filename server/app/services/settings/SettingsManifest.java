@@ -876,7 +876,8 @@ public final class SettingsManifest extends AbstractSettingsManifest {
   /**
    * Specifies the allowed file types that can be uploaded. Uses any valid [file type
    * specifiers](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept#unique_file_type_specifiers).
-   * Multiple are separated by commas. Default: "image/*,.pdf"
+   * Multiple are separated by commas. Default:
+   * "image/jpeg,image/png,image/gif,image/webp,image/tiff,image/bmp,.pdf"
    */
   public Optional<String> getFileUploadAllowedFileTypeSpecifiers() {
     return getString("FILE_UPLOAD_ALLOWED_FILE_TYPE_SPECIFIERS");
@@ -1046,6 +1047,17 @@ public final class SettingsManifest extends AbstractSettingsManifest {
   }
 
   /**
+   * Allows an applicant login to match an existing account by email address when the applicant
+   * identity provider does not send the email_verified claim. Leave this off unless your identity
+   * provider omits the claim and trusted intermediaries or returning applicants can't log in. When
+   * it is off, a login without the claim can't take over an existing account that has no identity
+   * provider ID. A provider that sends email_verified as false is always refused.
+   */
+  public boolean getApplicantOidcAllowMissingEmailVerified() {
+    return getBool("APPLICANT_OIDC_ALLOW_MISSING_EMAIL_VERIFIED");
+  }
+
+  /**
    * Upsell: Add programs cards to the confirmation screen that an applicant sees after finishing an
    * application.
    */
@@ -1104,6 +1116,16 @@ public final class SettingsManifest extends AbstractSettingsManifest {
     return getBool("ANSWER_OPTION_SCORING_ENABLED", request);
   }
 
+  /** Enables improvements which make it easier for admins to work with enumerators. */
+  public boolean getEnumeratorImprovementsEnabled(RequestHeader request) {
+    return getBool("ENUMERATOR_IMPROVEMENTS_ENABLED", request);
+  }
+
+  /** Enables an image to be shown in a static question. */
+  public boolean getImagesInQuestionFeatureEnabled(RequestHeader request) {
+    return getBool("IMAGES_IN_QUESTION_FEATURE_ENABLED", request);
+  }
+
   /** (NOT FOR PRODUCTION USE) Use program slugs instead of program IDs in URLs. */
   public boolean getProgramSlugUrlsEnabled(RequestHeader request) {
     return getBool("PROGRAM_SLUG_URLS_ENABLED", request);
@@ -1112,14 +1134,6 @@ public final class SettingsManifest extends AbstractSettingsManifest {
   /** (NOT FOR PRODUCTION USE) Enables changes to support API Bridge */
   public boolean getApiBridgeEnabled(RequestHeader request) {
     return getBool("API_BRIDGE_ENABLED", request);
-  }
-
-  /**
-   * (NOT FOR PRODUCTION USE) Enables improvements which make it easier for admins to work with
-   * enumerators.
-   */
-  public boolean getEnumeratorImprovementsEnabled(RequestHeader request) {
-    return getBool("ENUMERATOR_IMPROVEMENTS_ENABLED", request);
   }
 
   /**
@@ -1151,11 +1165,6 @@ public final class SettingsManifest extends AbstractSettingsManifest {
    */
   public boolean getNewApplicantGuestMergingStrategyDryRunEnabled() {
     return getBool("NEW_APPLICANT_GUEST_MERGING_STRATEGY_DRY_RUN_ENABLED");
-  }
-
-  /** (NOT FOR PRODUCTION USE) Enables an image to be shown in a static question. */
-  public boolean getImagesInQuestionFeatureEnabled(RequestHeader request) {
-    return getBool("IMAGES_IN_QUESTION_FEATURE_ENABLED", request);
   }
 
   private static final ImmutableMap<String, SettingsSection> GENERATED_SECTIONS =
@@ -2326,6 +2335,19 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                           SettingType.BOOLEAN,
                           SettingMode.ADMIN_READABLE),
                       SettingDescription.create(
+                          "APPLICANT_OIDC_ALLOW_MISSING_EMAIL_VERIFIED",
+                          "Allows an applicant login to match an existing account by email address"
+                              + " when the applicant identity provider does not send the"
+                              + " email_verified claim. Leave this off unless your identity"
+                              + " provider omits the claim and trusted intermediaries or returning"
+                              + " applicants can't log in. When it is off, a login without the"
+                              + " claim can't take over an existing account that has no identity"
+                              + " provider ID. A provider that sends email_verified as false is"
+                              + " always refused.",
+                          /* isRequired= */ false,
+                          SettingType.BOOLEAN,
+                          SettingMode.ADMIN_READABLE),
+                      SettingDescription.create(
                           "SUGGEST_PROGRAMS_ON_APPLICATION_CONFIRMATION_PAGE",
                           "Upsell: Add programs cards to the confirmation screen that an applicant"
                               + " sees after finishing an application.",
@@ -2389,6 +2411,19 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                               + " in.",
                           /* isRequired= */ false,
                           SettingType.BOOLEAN,
+                          SettingMode.ADMIN_WRITEABLE),
+                      SettingDescription.create(
+                          "ENUMERATOR_IMPROVEMENTS_ENABLED",
+                          "Enables improvements which make it easier for admins to work with"
+                              + " enumerators.",
+                          /* isRequired= */ false,
+                          SettingType.BOOLEAN,
+                          SettingMode.ADMIN_WRITEABLE),
+                      SettingDescription.create(
+                          "IMAGES_IN_QUESTION_FEATURE_ENABLED",
+                          "Enables an image to be shown in a static question.",
+                          /* isRequired= */ false,
+                          SettingType.BOOLEAN,
                           SettingMode.ADMIN_WRITEABLE))))
           .put(
               "Experimental",
@@ -2408,13 +2443,6 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                       SettingDescription.create(
                           "API_BRIDGE_ENABLED",
                           "(NOT FOR PRODUCTION USE) Enables changes to support API Bridge",
-                          /* isRequired= */ false,
-                          SettingType.BOOLEAN,
-                          SettingMode.ADMIN_WRITEABLE),
-                      SettingDescription.create(
-                          "ENUMERATOR_IMPROVEMENTS_ENABLED",
-                          "(NOT FOR PRODUCTION USE) Enables improvements which make it easier for"
-                              + " admins to work with enumerators.",
                           /* isRequired= */ false,
                           SettingType.BOOLEAN,
                           SettingMode.ADMIN_WRITEABLE),
@@ -2454,14 +2482,7 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                               + " applicant-guest merging strategy.",
                           /* isRequired= */ false,
                           SettingType.BOOLEAN,
-                          SettingMode.ADMIN_READABLE),
-                      SettingDescription.create(
-                          "IMAGES_IN_QUESTION_FEATURE_ENABLED",
-                          "(NOT FOR PRODUCTION USE) Enables an image to be shown in a static"
-                              + " question.",
-                          /* isRequired= */ false,
-                          SettingType.BOOLEAN,
-                          SettingMode.ADMIN_WRITEABLE))))
+                          SettingMode.ADMIN_READABLE))))
           .put(
               "Miscellaneous",
               SettingsSection.create(
@@ -2569,7 +2590,8 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                           "Specifies the allowed file types that can be uploaded. Uses any valid"
                               + " [file type"
                               + " specifiers](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept#unique_file_type_specifiers)."
-                              + " Multiple are separated by commas. Default: \"image/*,.pdf\"",
+                              + " Multiple are separated by commas. Default:"
+                              + " \"image/jpeg,image/png,image/gif,image/webp,image/tiff,image/bmp,.pdf\"",
                           /* isRequired= */ false,
                           SettingType.STRING,
                           SettingMode.ADMIN_READABLE))))

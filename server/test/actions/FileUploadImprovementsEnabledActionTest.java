@@ -17,7 +17,7 @@ import play.mvc.Result;
 import play.mvc.Results;
 import services.settings.SettingsManifest;
 
-public class FileUploadImprovementsEnabledActionTest {
+public final class FileUploadImprovementsEnabledActionTest {
 
   private SettingsManifest settingsManifest;
   private Action.Simple delegate;

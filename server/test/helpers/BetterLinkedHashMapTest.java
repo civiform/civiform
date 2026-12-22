@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.Test;
 
-public class BetterLinkedHashMapTest {
+public final class BetterLinkedHashMapTest {
 
   @Test
   public void testPutIf_conditionTrue() {

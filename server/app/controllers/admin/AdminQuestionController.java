@@ -9,6 +9,7 @@ import com.google.common.collect.ImmutableSet;
 import controllers.CiviFormController;
 import controllers.FlashKey;
 import forms.questions.EnumeratorQuestionForm;
+import forms.questions.FileUploadQuestionForm;
 import forms.questions.MapFilterForm;
 import forms.questions.MapQuestionForm;
 import forms.questions.MultiOptionQuestionForm;
@@ -61,13 +62,11 @@ import views.admin.questions.QuestionFormPageView;
 import views.admin.questions.QuestionFormPageViewModel;
 import views.admin.questions.QuestionsListPageView;
 import views.admin.questions.QuestionsListPageViewModel;
-import views.admin.questions.QuestionsListView;
 import views.components.TextFormatter;
 
 /** Controller for handling methods for admins managing questions. */
 public final class AdminQuestionController extends CiviFormController {
   private final QuestionService service;
-  private final QuestionsListView listView;
   private final FormFactory formFactory;
   private final ClassLoaderExecutionContext classLoaderExecutionContext;
   private final SettingsManifest settingsManifest;
@@ -88,7 +87,6 @@ public final class AdminQuestionController extends CiviFormController {
       ProfileUtils profileUtils,
       VersionRepository versionRepository,
       QuestionService service,
-      QuestionsListView listView,
       SettingsManifest settingsManifest,
       FormFactory formFactory,
       PartialView<MapQuestionSettingsFiltersPartialViewModel> mapQuestionSettingsFiltersPartialView,
@@ -103,7 +101,6 @@ public final class AdminQuestionController extends CiviFormController {
       PublicStorageClient publicStorageClient) {
     super(profileUtils, versionRepository);
     this.service = checkNotNull(service);
-    this.listView = checkNotNull(listView);
     this.settingsManifest = checkNotNull(settingsManifest);
     this.formFactory = checkNotNull(formFactory);
     this.classLoaderExecutionContext = checkNotNull(classLoaderExecutionContext);
@@ -127,27 +124,20 @@ public final class AdminQuestionController extends CiviFormController {
         .getReadOnlyQuestionService()
         .thenApplyAsync(
             readOnlyService -> {
-              if (settingsManifest.getAdminUiMigrationJ2htmlToThymeleafScEnabled(request)) {
-                QuestionsListPageViewModel model =
-                    new QuestionsListPageMapper()
-                        .map(
-                            readOnlyService.getActiveAndDraftQuestions(),
-                            filter.map(TextFormatter::sanitizeHtml),
-                            translationLocales,
-                            question -> service.isTranslationComplete(translationLocales, question),
-                            dateConverter,
-                            settingsManifest.getEnumeratorImprovementsEnabled(request),
-                            request.flash().get(FlashKey.SUCCESS),
-                            request.flash().get(FlashKey.ERROR),
-                            publicStorageClient,
-                            settingsManifest.getImagesInQuestionFeatureEnabled(request));
-                return ok(questionsListPageView.render(request, model)).as(Http.MimeTypes.HTML);
-              }
-              return ok(
-                  listView.render(
-                      readOnlyService.getActiveAndDraftQuestions(),
-                      filter.map(TextFormatter::sanitizeHtml),
-                      request));
+              QuestionsListPageViewModel model =
+                  new QuestionsListPageMapper()
+                      .map(
+                          readOnlyService.getActiveAndDraftQuestions(),
+                          filter.map(TextFormatter::sanitizeHtml),
+                          translationLocales,
+                          question -> service.isTranslationComplete(translationLocales, question),
+                          dateConverter,
+                          settingsManifest.getEnumeratorImprovementsEnabled(request),
+                          request.flash().get(FlashKey.SUCCESS),
+                          request.flash().get(FlashKey.ERROR),
+                          publicStorageClient,
+                          settingsManifest.getImagesInQuestionFeatureEnabled(request));
+              return ok(questionsListPageView.render(request, model)).as(Http.MimeTypes.HTML);
             },
             classLoaderExecutionContext.current());
   }
@@ -206,11 +196,7 @@ public final class AdminQuestionController extends CiviFormController {
     }
 
     ImmutableList<EnumeratorQuestionDefinition> enumeratorQuestionDefinitions =
-        service
-            .getReadOnlyQuestionService()
-            .toCompletableFuture()
-            .join()
-            .getUpToDateEnumeratorQuestions();
+        service.getReadOnlyQuestionServiceSync().getUpToDateEnumeratorQuestions();
 
     try {
       QuestionForm questionForm = QuestionFormBuilder.create(questionType);
@@ -228,8 +214,7 @@ public final class AdminQuestionController extends CiviFormController {
               questionForm.setEnumeratorSelectEnabled(false);
             });
       }
-      ReadOnlyQuestionService roService =
-          service.getReadOnlyQuestionService().toCompletableFuture().join();
+      ReadOnlyQuestionService roService = service.getReadOnlyQuestionServiceSync();
       MapQuestionSettingsPartialViewModel mapSettings = buildMapSettingsViewModel(questionForm);
       QuestionFormPageViewModel model =
           new QuestionFormPageMapper()
@@ -263,11 +248,11 @@ public final class AdminQuestionController extends CiviFormController {
 
     boolean scoringEnabled = settingsManifest.getAnswerOptionScoringEnabled(request);
 
-    // Invalid scores surface as form validation errors and re-render the form, rather than being
-    // silently dropped by the builder below.
-    ImmutableSet<CiviFormError> scoreErrors = getOptionScoreErrors(questionForm, scoringEnabled);
-    if (!scoreErrors.isEmpty()) {
-      return renderNewQuestionFormWithError(request, questionForm, joinErrors(scoreErrors));
+    // Invalid scores and other unreadable form values surface as form validation errors and
+    // re-render the form, rather than being silently dropped by the builder below.
+    ImmutableSet<CiviFormError> formErrors = getFormErrors(questionForm, scoringEnabled);
+    if (!formErrors.isEmpty()) {
+      return renderNewQuestionFormWithError(request, questionForm, joinErrors(formErrors));
     }
 
     QuestionDefinition questionDefinition;
@@ -410,8 +395,7 @@ public final class AdminQuestionController extends CiviFormController {
             ? routes.AdminQuestionController.index(Optional.empty()).url()
             : questionForm.getRedirectUrl();
 
-    ReadOnlyQuestionService roService =
-        service.getReadOnlyQuestionService().toCompletableFuture().join();
+    ReadOnlyQuestionService roService = service.getReadOnlyQuestionServiceSync();
 
     // Resolve maybeExisting from the draft row when one already exists for this question name.
     // createOrUpdateDraft always targets the draft by name, not by the URL id. If the admin
@@ -429,17 +413,17 @@ public final class AdminQuestionController extends CiviFormController {
         maybeDraft.isPresent() ? maybeDraft : Optional.of(questionDefinitionForUrlId);
 
     boolean scoringEnabled = settingsManifest.getAnswerOptionScoringEnabled(request);
-    // Invalid scores surface as form validation errors and re-render the form, rather than being
-    // silently dropped by the builder below.
-    ImmutableSet<CiviFormError> scoreErrors = getOptionScoreErrors(questionForm, scoringEnabled);
-    if (!scoreErrors.isEmpty()) {
+    // Invalid scores and other unreadable form values surface as form validation errors and
+    // re-render the form, rather than being silently dropped by the builder below.
+    ImmutableSet<CiviFormError> formErrors = getFormErrors(questionForm, scoringEnabled);
+    if (!formErrors.isEmpty()) {
       return renderEditQuestionFormWithError(
           request,
           id,
           questionForm,
           maybeGetEnumerationQuestion(roService, maybeExisting.get()),
           roService,
-          joinErrors(scoreErrors));
+          joinErrors(formErrors));
     }
 
     QuestionDefinition questionDefinition;
@@ -512,8 +496,7 @@ public final class AdminQuestionController extends CiviFormController {
   /** Re-renders the new-question form with a form-level error. */
   private Result renderNewQuestionFormWithError(
       Request request, QuestionForm questionForm, String errorText) {
-    ReadOnlyQuestionService roService =
-        service.getReadOnlyQuestionService().toCompletableFuture().join();
+    ReadOnlyQuestionService roService = service.getReadOnlyQuestionServiceSync();
     ImmutableList<EnumeratorQuestionDefinition> enumeratorQuestionDefinitions =
         roService.getUpToDateEnumeratorQuestions();
 
@@ -559,6 +542,17 @@ public final class AdminQuestionController extends CiviFormController {
             existingImageFileKey,
             initialQuestionAdminName);
     return ok(questionFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
+  }
+
+  /** Returns the errors for submitted values that the form could not read. */
+  private ImmutableSet<CiviFormError> getFormErrors(
+      QuestionForm questionForm, boolean scoringEnabled) {
+    ImmutableSet.Builder<CiviFormError> errors = ImmutableSet.builder();
+    errors.addAll(getOptionScoreErrors(questionForm, scoringEnabled));
+    if (questionForm instanceof FileUploadQuestionForm fileUploadQuestionForm) {
+      errors.addAll(fileUploadQuestionForm.getMaxFilesErrors());
+    }
+    return errors.build();
   }
 
   /**

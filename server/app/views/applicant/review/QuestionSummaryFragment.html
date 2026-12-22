@@ -1,15 +1,15 @@
 <th:block th:fragment="questionSummaryFragment(answerData)">
   <div class="cf-applicant-summary-row">
     <!-- Horizontal separator line -->
-    <div class="border-top border-base-lighter content"></div>
+    <div class="border-top border-base-lighter margin-y-105"></div>
 
     <div
-      class="usa-prose container"
+      class="usa-prose display-flex flex-justify"
       th:with="ariaLabelForNewTabs=#{link.opensNewTabSr}"
     >
       <!-- TODO(#5510): Add indicator for optional questions -->
       <span
-        class="grid-col-6 left-align zero-margin mobile-truncate-3"
+        class="grid-col-6 left-align margin-0 mobile-truncate-3"
         th:utext="${answerData.questionHtml(ariaLabelForNewTabs)}"
       ></span>
       <div th:replace="~{this :: multilineAnswer(${answerData})}"></div>
@@ -28,12 +28,12 @@
         th:if="${useLink}"
         th:text="${answerLine}"
         th:href="${answerData.urls().get(status.index)}"
-        class="zero-margin summary-answer mobile-truncate-3 summary-download-file-link"
+        class="margin-0 summary-answer mobile-truncate-3 text-underline"
       ></a>
       <span
         th:if="${!useLink}"
         th:text="${answerLine}"
-        class="zero-margin summary-answer mobile-truncate-3"
+        class="margin-0 summary-answer mobile-truncate-3"
       ></span>
     </li>
   </ol>

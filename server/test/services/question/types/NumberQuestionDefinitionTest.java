@@ -16,7 +16,7 @@ import services.LocalizedStrings;
 import services.question.types.NumberQuestionDefinition.NumberValidationPredicates;
 
 @RunWith(JUnitParamsRunner.class)
-public class NumberQuestionDefinitionTest {
+public final class NumberQuestionDefinitionTest {
   @SuppressWarnings("unused") // Is used via reflection by the @Parameters annotation below
   private static ImmutableList<Object[]> getValidationTestData() {
     return ImmutableList.of(

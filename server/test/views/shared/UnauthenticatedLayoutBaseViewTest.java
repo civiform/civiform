@@ -28,10 +28,10 @@ import views.dev.DevToolsPageView;
 import views.dev.DevToolsPageViewModel;
 import views.support.UnsupportedBrowserPageView;
 
-public class UnauthenticatedLayoutBaseViewTest extends WithMockedProfiles {
+public final class UnauthenticatedLayoutBaseViewTest extends WithMockedProfiles {
   protected record CustomViewModel() implements BaseViewModel {}
 
-  public static class CustomView extends UnauthenticatedLayoutBaseView<CustomViewModel> {
+  public static final class CustomView extends UnauthenticatedLayoutBaseView<CustomViewModel> {
     private final String pageTemplate;
 
     public CustomView(LayoutDeps layoutDeps, String pageTemplate) {

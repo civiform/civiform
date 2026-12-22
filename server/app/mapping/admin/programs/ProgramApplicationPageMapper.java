@@ -264,7 +264,7 @@ public final class ProgramApplicationPageMapper {
     return controllers.routes.FileController.acledAdminShow(encodedFileKey).url();
   }
 
-  /** Mirrors the legacy Modal.randomModalId(): ids must start with a letter, UUIDs may not. */
+  /** Mirrors Modal.randomModalId(): ids must start with a letter, UUIDs may not. */
   private String randomModalId() {
     return "uuid-" + UUID.randomUUID();
   }

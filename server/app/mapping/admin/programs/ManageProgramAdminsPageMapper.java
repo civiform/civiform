@@ -28,8 +28,7 @@ public final class ManageProgramAdminsPageMapper {
         .deleteAdminUrl(
             controllers.admin.routes.ProgramAdminManagementController.delete(program.id()).url())
         .existingAdminEmails(existingAdminEmails)
-        // The legacy ToastMessage.errorNonLocalized prefixed the message, and every
-        // ToastMessage gets a random id.
+        // Error toasts are prefixed with "Error: " and get a random id.
         .errorMessage(errorMessage.map(error -> "Error: " + error).orElse(null))
         .errorToastId(errorMessage.isPresent() ? UUID.randomUUID().toString() : null)
         .build();

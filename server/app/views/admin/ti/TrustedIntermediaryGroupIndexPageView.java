@@ -3,16 +3,16 @@ package views.admin.ti;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.TransitionalLayoutBaseView;
+import views.admin.AdminLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /**
  * Thymeleaf view for the trusted intermediary group list page, rendering
- * TrustedIntermediaryGroupIndexPage.html. A 1:1 port of {@link TrustedIntermediaryGroupListView};
- * the redesigned page is {@link TrustedIntermediaryGroupListPageView}.
+ * TrustedIntermediaryGroupIndexPage.html. The redesigned page is {@link
+ * TrustedIntermediaryGroupListPageView}.
  */
 public final class TrustedIntermediaryGroupIndexPageView
-    extends TransitionalLayoutBaseView<TrustedIntermediaryGroupIndexPageViewModel> {
+    extends AdminLayoutBaseView<TrustedIntermediaryGroupIndexPageViewModel> {
 
   @Inject
   public TrustedIntermediaryGroupIndexPageView(LayoutDeps layoutDeps) {
@@ -22,6 +22,12 @@ public final class TrustedIntermediaryGroupIndexPageView
   @Override
   protected String pageTitle(TrustedIntermediaryGroupIndexPageViewModel model, Messages messages) {
     return "Manage trusted intermediaries";
+  }
+
+  @Override
+  protected String pageHeading(
+      TrustedIntermediaryGroupIndexPageViewModel model, Messages messages) {
+    return messages.at("adminTiGroups.create.heading");
   }
 
   @Override

@@ -32,7 +32,7 @@ import repository.ResetPostgres;
 import repository.StoredFileRepository;
 
 @RunWith(JUnitParamsRunner.class)
-public class LoginGovClientProviderTest extends ResetPostgres {
+public final class LoginGovClientProviderTest extends ResetPostgres {
   private LoginGovClientProvider loginGovProvider;
   private static final String DISCOVERY_URI =
       "http://dev-oidc:3390/.well-known/openid-configuration";

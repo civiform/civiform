@@ -23,7 +23,7 @@ import services.DeploymentType;
  * <p>Fake requests can't cover this: they don't go through the HTTP parser, so they can't send an
  * absolute-form request target.
  */
-public class DevRoutesFilterServerTest {
+public final class DevRoutesFilterServerTest {
 
   private static TestServer server;
   private static int port;

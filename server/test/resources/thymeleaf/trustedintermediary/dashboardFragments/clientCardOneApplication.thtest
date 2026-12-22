@@ -31,46 +31,39 @@ label.notes=Notes
 %OUTPUT
 <li class="usa-card grid-col-12">
   <div class="usa-card__container">
-    <div class="usa-card__header flex justify-between">
-      <div class="flex-col">
-        <div class="flex">
+    <div class="usa-card__header display-flex flex-justify">
+      <div>
+        <div class="display-flex flex-align-center">
           <h2 class="usa-card__heading">Gu, Darren</h2>
-          <u class="ml-2"
-            ><a
-              id="edit-client"
-              href="/admin/tiDash/editClientForm/7"
-              class="text-blue-600 hover:text-blue-500 inline-flex items-center"
-              >Edit</a
-            ></u
-          >
+          <a id="edit-client" href="/admin/tiDash/editClientForm/7" class="usa-link margin-left-1">Edit</a>
         </div>
-        <div class="flex text-xs">
-          <svg>iconCake(h-3 w-3 mr-1)</svg>
-          <p></p>
+        <div class="display-flex flex-align-center font-sans-3xs">
+          <svg>iconCake(usa-icon margin-right-05)</svg>
+          <p class="margin-0"></p>
         </div>
       </div>
       <div>
         <a
-          class="usa-button usa-button--outline"
+          class="usa-button usa-button--outline margin-right-0"
           id="act-as-42-button"
           href="/applicants/42/programs"
           >View applications</a
         >
       </div>
     </div>
-    <div class="usa-card__body flex">
-      <div class="w-2/5">
-        <label for="card_contact_info" class="whitespace-nowrap">Contact Information</label>
-        <div class="text-xs" id="card_contact_info">
+    <div class="usa-card__body display-flex">
+      <div class="flex-2">
+        <label for="card_contact_info" class="text-no-wrap">Contact Information</label>
+        <div class="font-sans-3xs" id="card_contact_info">
         </div>
       </div>
-      <div class="ml-10 w-2/5">
-        <label for="card_applications" class="whitespace-nowrap">1 application submitted</label>
-        <p class="text-xs" id="card_applications">Food Assistance</p>
+      <div class="flex-2 margin-left-5">
+        <label for="card_applications" class="text-no-wrap">1 application submitted</label>
+        <p class="margin-0 font-sans-3xs" id="card_applications">Food Assistance</p>
       </div>
-      <div class="ml-10 w-3/5">
+      <div class="flex-3 margin-left-5">
         <label for="card_notes">Notes</label>
-        <p class="text-xs" id="card_notes"></p>
+        <p class="margin-0 font-sans-3xs" id="card_notes"></p>
       </div>
     </div>
   </div>

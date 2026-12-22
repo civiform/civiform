@@ -148,11 +148,11 @@ test.describe('normal question lifecycle', () => {
     )
 
     const downButtons = page.locator(
-      '.cf-multi-option-question-option-editable:not(.hidden) > .multi-option-question-field-move-down-button',
+      '.cf-multi-option-question-option-editable .multi-option-question-field-move-down-button',
     )
 
     const upButtons = page.locator(
-      '.cf-multi-option-question-option-editable:not(.hidden) > .multi-option-question-field-move-up-button',
+      '.cf-multi-option-question-option-editable .multi-option-question-field-move-up-button',
     )
 
     await expect(upButtons).toHaveCount(4)
@@ -176,7 +176,7 @@ test.describe('normal question lifecycle', () => {
       text: 'option5',
     })
     const newUpButtons = page.locator(
-      '.cf-multi-option-question-option-editable:not(.hidden) > .multi-option-question-field-move-up-button',
+      '.cf-multi-option-question-option-editable .multi-option-question-field-move-up-button',
     )
 
     await expect(newUpButtons).toHaveCount(5)
@@ -501,8 +501,11 @@ test.describe('normal question lifecycle', () => {
     // Flag is on and we are going from "on" to "off" so the modal should show
     await validateScreenshot(page, 'remove-universal-confirmation-modal')
 
-    // Clicking "Cancel" on the modal closes the modal and returns you to the edit page
-    await adminQuestions.clickSubmitButtonAndNavigate('Cancel')
+    // Clicking "Cancel" on the modal closes the modal and returns you to the edit page.
+    // Scope to the modal: the edit page has its own Cancel button behind it.
+    const confirmModal = page.locator('#confirm-question-updates-modal')
+    await confirmModal.getByRole('button', {name: 'Cancel'}).click()
+    await expect(confirmModal).toBeHidden()
     await adminQuestions.expectQuestionEditPage(questionName)
 
     // Clicking "Remove from universal questions" submits the form and redirects you to the admin questions page

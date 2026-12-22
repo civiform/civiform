@@ -15,6 +15,7 @@ import models.ApplicantModel;
 import models.ProgramModel;
 import models.StoredFileModel;
 import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.Test;
 import org.mockito.Mockito;
 import play.mvc.Http.Request;
@@ -22,19 +23,25 @@ import play.mvc.Result;
 import services.settings.SettingsManifest;
 import support.ProgramBuilder;
 
-public class FileControllerTest extends WithMockedProfiles {
+public final class FileControllerTest extends WithMockedProfiles {
+
+  private static final SettingsManifest mockSettingsManifest = Mockito.mock(SettingsManifest.class);
 
   private FileController controller;
-  private SettingsManifest mockSettingsManifest;
   private final Request request = fakeRequest();
+
+  @BeforeClass
+  public static void setupClass() {
+    when(mockSettingsManifest.getClientIpType()).thenReturn(Optional.of("FORWARDED"));
+    setupInjectorWithExtraBinding(bind(SettingsManifest.class).toInstance(mockSettingsManifest));
+  }
 
   @Before
   public void setUp() {
     resetDatabase();
-    mockSettingsManifest = Mockito.mock(SettingsManifest.class);
+    Mockito.reset(mockSettingsManifest);
     when(mockSettingsManifest.getClientIpType()).thenReturn(Optional.of("FORWARDED"));
     when(mockSettingsManifest.getAllowCiviformAdminAccessPrograms(request)).thenReturn(false);
-    setupInjectorWithExtraBinding(bind(SettingsManifest.class).toInstance(mockSettingsManifest));
     controller = instanceOf(FileController.class);
   }
 

@@ -7,7 +7,7 @@ import models.JobType;
 import models.PersistedDurableJobModel;
 import org.junit.Test;
 
-public class DurableJobRegistryTest {
+public final class DurableJobRegistryTest {
 
   @Test
   public void register_andGetAJob() throws Exception {
@@ -64,7 +64,7 @@ public class DurableJobRegistryTest {
         .isInstanceOf(IllegalArgumentException.class);
   }
 
-  static class FakeJobFactory implements DurableJobFactory {
+  static final class FakeJobFactory implements DurableJobFactory {
 
     @Override
     public DurableJob create(PersistedDurableJobModel persistedDurableJob) {

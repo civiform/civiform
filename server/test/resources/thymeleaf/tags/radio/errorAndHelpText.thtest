@@ -1,0 +1,38 @@
+%NAME cf:radio - validation error combined with help text
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'subscription'
+name = 'subscription'
+label = 'Subscription Plan'
+helpText = 'Choose your subscription plan'
+isValid = 'false'
+validationMessage = 'Please select a subscription plan'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:radio
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:help-text="${helpText}"
+  th:is-valid="${isValid}"
+  th:validation-message="${validationMessage}">
+  <item id="free" value="free" label="Free"/>
+  <item id="premium" value="premium" label="Premium"/>
+</cf:radio>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group usa-form-group--error"
+  ><fieldset class="usa-fieldset" data-required-message="Please select a subscription plan"
+    ><legend class="usa-legend">Subscription Plan</legend
+    ><div id="help-text-subscription" class="usa-hint">Choose your subscription plan</div
+    ><span id="error-message-subscription" class="usa-error-message" role="alert">Please select a subscription plan</span
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile usa-radio__input--error" id="free" name="subscription" value="free" aria-describedby="error-message-subscription" aria-invalid="true"
+      /><label class="usa-radio__label" for="free">Free</label
+    ></div
+    ><div class="usa-radio"
+      ><input type="radio" class="usa-radio__input usa-radio__input--tile usa-radio__input--error" id="premium" name="subscription" value="premium" aria-describedby="error-message-subscription" aria-invalid="true"
+      /><label class="usa-radio__label" for="premium">Premium</label
+    ></div
+  ></fieldset
+></div>

@@ -1,0 +1,12 @@
+%NAME cf:textarea - invalid size throws IllegalStateException
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  id="test"
+  name="test"
+  label="Test"
+  size="invalid-size"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

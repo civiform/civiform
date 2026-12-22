@@ -16,7 +16,7 @@ import models.GeoJsonDataModel;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import play.test.WithApplication;
+import repository.ResetPostgres;
 import services.CiviFormError;
 import services.LocalizedStrings;
 import services.geojson.Feature;
@@ -28,7 +28,7 @@ import services.question.exceptions.UnsupportedQuestionTypeException;
 import services.question.types.MapQuestionDefinition.MapValidationPredicates;
 
 @RunWith(JUnitParamsRunner.class)
-public class MapQuestionDefinitionTest extends WithApplication {
+public final class MapQuestionDefinitionTest extends ResetPostgres {
   private final FeatureCollection testFeatureCollection =
       new FeatureCollection(
           "FeatureCollection",

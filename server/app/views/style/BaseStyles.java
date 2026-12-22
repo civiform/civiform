@@ -6,8 +6,6 @@ public final class BaseStyles {
   public static final String LINK_TEXT = "text-blue-600";
   public static final String LINK_HOVER_TEXT = StyleUtils.hover("text-blue-500");
 
-  public static final String TABLE_CELL_STYLES = StyleUtils.joinStyles("px-4", "py-2");
-
   // ///////////////////////////////////////////////////////////////////////////////////////////////
   // CiviForm color classes
   // ///////////////////////////////////////////////////////////////////////////////////////////////
@@ -32,8 +30,6 @@ public final class BaseStyles {
   public static final String FORM_FIELD_MARGIN_BOTTOM = "mb-2";
 
   public static final String FORM_FIELD_BORDER_COLOR = "border-gray-500";
-  public static final String FORM_FIELD_ERROR_BORDER_COLOR = "border-red-600";
-
   public static final String FORM_LABEL_TEXT_COLOR = "text-gray-600";
 
   public static final String FORM_ERROR_TEXT_COLOR = "text-red-600";
@@ -60,11 +56,6 @@ public final class BaseStyles {
   /** For use on `input` elements that are not of type "checkbox" or "radio". */
   public static final String INPUT = StyleUtils.joinStyles(INPUT_BASE, "placeholder-gray-500");
 
-  public static final String INPUT_WITH_ERROR =
-      StyleUtils.joinStyles(
-          StyleUtils.removeStyles(INPUT, BaseStyles.FORM_FIELD_BORDER_COLOR),
-          FORM_FIELD_ERROR_BORDER_COLOR);
-
   /** For use on `label` elements that label non-checkbox and non-radio `input` elements. */
   public static final String BASE_INPUT_LABEL_STYLES =
       StyleUtils.joinStyles(BaseStyles.FORM_LABEL_TEXT_COLOR, "text-base", "px-1", "py-2");
@@ -73,27 +64,8 @@ public final class BaseStyles {
   public static final String INPUT_LABEL =
       StyleUtils.joinStyles("pointer-events-none", BASE_INPUT_LABEL_STYLES);
 
-  /** For use on `label` elements that need to have interactive tooltip elements inside them. */
-  public static final String INPUT_LABEL_WITH_TOOLTIP = BASE_INPUT_LABEL_STYLES;
-
-  /**
-   * For use on a `label` that labels a checkbox. The label element should contain the checkbox
-   * input element and its label text, e.g., <label><input type="checkbox">This is the label
-   * text.</label>
-   */
-  public static final String CHECKBOX_LABEL =
-      StyleUtils.joinStyles(INPUT_BASE, "align-middle", "flex", "flex-row");
-
-  /** For use on an `input` of type "checkbox". */
-  public static final String CHECKBOX =
-      StyleUtils.joinStyles("h-4", "w-4", "mr-4", "align-middle", "self-center", "flex-none");
-
   /** For use on a `select` element. */
   public static final String SELECT = StyleUtils.joinStyles(BaseStyles.INPUT, "h-11.5");
-
-  /** For use on a `select` element with an error, using INPUT_WITH_ERROR instead of INPUT. */
-  public static final String SELECT_WITH_ERROR =
-      StyleUtils.joinStyles(BaseStyles.INPUT_WITH_ERROR, "h-11.5");
 
   // ///////////////////////////////////////////////////////////////////////////////////////////////
   // Modal style classes
@@ -143,16 +115,4 @@ public final class BaseStyles {
   public static String ALERT_ERROR = "usa-alert--error";
   public static String ALERT_SUCCESS = "usa-alert--success";
   public static String ALERT_SLIM = "usa-alert--slim";
-
-  public static final String TI_HEADER_BAND_H1 =
-      StyleUtils.joinStyles("py-16", "px-20", "ti-header-band");
-
-  public static final String TI_HEADER_BAND_H2 =
-      StyleUtils.joinStyles("flex", "items-center", "h-24", "px-20", "ti-header-band", "mb-10");
-
-  public static final String TI_NAV_CURRENT =
-      StyleUtils.joinStyles("border-b-4", "border-blue-600", "text-bold");
-
-  public static final String TI_NAV_NOT_CURRENT =
-      StyleUtils.joinStyles("hover:border-b-4", "hover:border-blue-600", "hover:text-blue-600");
 }

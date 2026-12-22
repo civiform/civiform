@@ -1,6 +1,8 @@
 package mapping.trustedintermediary;
 
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableListMultimap;
+import com.google.common.collect.ImmutableMap;
 import com.google.i18n.phonenumbers.NumberParseException;
 import com.google.i18n.phonenumbers.PhoneNumberUtil;
 import com.google.i18n.phonenumbers.Phonenumber;
@@ -12,8 +14,6 @@ import java.util.stream.Collectors;
 import mapping.admin.shared.LegacyPaginationMapper;
 import models.AccountModel;
 import models.ApplicantModel;
-import models.ApplicationModel;
-import models.LifecycleStage;
 import models.TrustedIntermediaryGroupModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,8 +21,6 @@ import repository.SearchParameters;
 import services.DateConverter;
 import services.PhoneValidationResult;
 import services.PhoneValidationUtils;
-import services.program.ProgramNotFoundException;
-import services.program.ProgramService;
 import services.ti.TrustedIntermediaryService;
 import views.admin.shared.LegacyPagination;
 import views.trustedintermediary.TrustedIntermediaryClientListPageViewModel;
@@ -44,7 +42,9 @@ public final class TrustedIntermediaryClientListPageMapper {
    * @param page the current (1-based) page number
    * @param searchParameters the search the clients were filtered by, kept sticky in the form
    * @param baseUrl the URL of the CiviForm deployment, prefixed to the tab links
-   * @param programService resolves the names of the programs the clients applied to
+   * @param activeProgramIdsByApplicant pre-loaded map of applicant IDs to active application
+   *     program IDs
+   * @param programNamesById pre-loaded map of program IDs to default localized names
    * @param dateConverter formats the clients' dates of birth
    * @param errorMessage the flash error, shown as an error toast
    */
@@ -55,13 +55,17 @@ public final class TrustedIntermediaryClientListPageMapper {
       int page,
       SearchParameters searchParameters,
       String baseUrl,
-      ProgramService programService,
+      ImmutableListMultimap<Long, Long> activeProgramIdsByApplicant,
+      ImmutableMap<Long, String> programNamesById,
       DateConverter dateConverter,
       Optional<String> errorMessage) {
     ImmutableList<Client> clients =
         managedAccounts.stream()
             .sorted(Comparator.comparing(AccountModel::getApplicantDisplayName))
-            .map(account -> buildClient(account, programService, dateConverter))
+            .map(
+                account ->
+                    buildClient(
+                        account, activeProgramIdsByApplicant, programNamesById, dateConverter))
             .collect(ImmutableList.toImmutableList());
 
     return TrustedIntermediaryClientListPageViewModel.builder()
@@ -135,7 +139,10 @@ public final class TrustedIntermediaryClientListPageMapper {
   }
 
   private static Client buildClient(
-      AccountModel account, ProgramService programService, DateConverter dateConverter) {
+      AccountModel account,
+      ImmutableListMultimap<Long, Long> activeProgramIdsByApplicant,
+      ImmutableMap<Long, String> programNamesById,
+      DateConverter dateConverter) {
     Client.ClientBuilder client =
         Client.builder()
             .displayName(account.getApplicantDisplayName())
@@ -148,10 +155,7 @@ public final class TrustedIntermediaryClientListPageMapper {
     }
 
     ApplicantModel applicant = newestApplicant.get();
-    ImmutableList<ApplicationModel> submittedApplications =
-        applicant.getApplications().stream()
-            .filter(application -> application.getLifecycleStage() == LifecycleStage.ACTIVE)
-            .collect(ImmutableList.toImmutableList());
+    ImmutableList<Long> submittedProgramIds = activeProgramIdsByApplicant.get(applicant.id);
 
     return client
         .hasApplicant(true)
@@ -167,8 +171,8 @@ public final class TrustedIntermediaryClientListPageMapper {
                 .map(TrustedIntermediaryClientListPageMapper::formatPhone)
                 .orElse(null))
         .emailAddress(applicant.getEmailAddress().orElse(null))
-        .applicationCount(submittedApplications.size())
-        .programNames(buildProgramNames(submittedApplications, programService))
+        .applicationCount(submittedProgramIds.size())
+        .programNames(buildProgramNames(submittedProgramIds, programNamesById))
         .build();
   }
 
@@ -186,26 +190,22 @@ public final class TrustedIntermediaryClientListPageMapper {
   }
 
   private static String buildProgramNames(
-      ImmutableList<ApplicationModel> submittedApplications, ProgramService programService) {
-    return submittedApplications.stream()
+      ImmutableList<Long> submittedProgramIds, ImmutableMap<Long, String> programNamesById) {
+    return submittedProgramIds.stream()
         .map(
-            application -> {
-              try {
-                return programService
-                    .getFullProgramDefinition(application.getProgram().id)
-                    .localizedName()
-                    .getDefault();
-              } catch (ProgramNotFoundException e) {
+            programId -> {
+              String programName = programNamesById.get(programId);
+              if (programName == null) {
                 // Since this is just trying to get a csv representation of the programs
-                // put a placeholder string if this exception occurs. Realistically at
+                // put a placeholder string if this happens. Realistically at
                 // this area of CiviForm it "shouldn't" occur, but why leave it up to
                 // fate to raise an exception.
                 logger.error(
-                    "Unable to build complete string of programs. At least one program was not"
-                        + " found",
-                    e);
+                    "Unable to build complete string of programs. Program with ID {} was not found",
+                    programId);
                 return "<unknown>";
               }
+              return programName;
             })
         .collect(Collectors.joining(", "));
   }

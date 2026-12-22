@@ -3,7 +3,12 @@ import {
   YesNoOptionAdminId,
   YesNoOptionValue,
 } from '@/admin_yes_no_question_option'
-import {assertNotNull, formatText, formatTextHtml} from '@/util'
+import {
+  assertNotNull,
+  formatText,
+  formatTextHtml,
+  setElementHidden,
+} from '@/util'
 import DOMPurify from 'dompurify'
 
 // This doesn't include all the possible question types, just the ones we need to
@@ -13,6 +18,7 @@ export enum QuestionType {
   YES_NO = 'Yes/No',
   RADIO_BUTTON = 'Radio Button',
   CHECKBOX = 'Checkbox',
+  DROPDOWN = 'Dropdown',
 }
 
 export default class PreviewController {
@@ -164,6 +170,7 @@ export default class PreviewController {
         }
         case QuestionType.RADIO_BUTTON:
         case QuestionType.CHECKBOX:
+        case QuestionType.DROPDOWN:
           PreviewController.addOptionObservers({
             questionSettings,
             questionPreviewContainer,
@@ -258,12 +265,14 @@ export default class PreviewController {
       const filterContainer = questionPreviewContainer.querySelector(
         PreviewController.QUESTION_MAP_FILTERS_CONTAINER_SELECTOR,
       )
-      if (newFilterCount === 0) {
-        filterContainer?.classList.add('hidden')
-        filterContainer?.setAttribute('aria-hidden', 'true')
-      } else {
-        filterContainer?.classList.remove('hidden')
-        filterContainer?.removeAttribute('aria-hidden')
+      if (filterContainer) {
+        setElementHidden(filterContainer, newFilterCount === 0)
+
+        if (newFilterCount === 0) {
+          filterContainer.setAttribute('aria-hidden', 'true')
+        } else {
+          filterContainer.removeAttribute('aria-hidden')
+        }
       }
 
       if (newFilterCount !== currentFilterCount) {
@@ -370,7 +379,7 @@ export default class PreviewController {
       previewOption.remove()
     })
 
-    for (const configuredOption of configuredOptions) {
+    configuredOptions.forEach((configuredOption, index) => {
       const newPreviewOption = previewOptionTemplate.cloneNode(
         true,
       ) as HTMLElement
@@ -392,8 +401,21 @@ export default class PreviewController {
         ADD_ATTR: ['target'],
       })
 
+      // A cloned option keeps the template's input id and label for attribute.
+      // Assign this option a unique id and point its label at that id, so the
+      // label is associated with this option's input. Dropdown options have no
+      // input or label, so they skip this step.
+      const optionInput =
+        newPreviewOption.querySelector<HTMLInputElement>('input')
+      const optionLabel = newPreviewOption.querySelector('label')
+      if (optionInput && optionLabel) {
+        const uniqueId = `preview-multi-option-${index}`
+        optionInput.id = uniqueId
+        optionLabel.htmlFor = uniqueId
+      }
+
       previewQuestionOptionContainer.appendChild(newPreviewOption)
-    }
+    })
   }
 
   private static createFilterElement(
@@ -468,7 +490,7 @@ export default class PreviewController {
       const contentElement = formatTextHtml(text)
       const paragraph = contentElement.querySelector('p')
       if (paragraph) {
-        paragraph.classList.add('break-words', 'break-all', 'whitespace-normal')
+        paragraph.classList.add('text-break-all')
       }
 
       const contentParent = document.querySelector(
@@ -512,8 +534,8 @@ export default class PreviewController {
         PreviewController.REPEATED_QUESTION_INFORMATION_ID,
       ),
     )
-    repeatedQuestionInformation.classList.toggle(
-      'hidden',
+    setElementHidden(
+      repeatedQuestionInformation,
       enumeratorSelectorValue === '',
     )
   }
@@ -561,7 +583,7 @@ export default class PreviewController {
     pieces.forEach((piece) => {
       if (piece.match(PreviewController.THIS_REGEX)) {
         const thisSpan = document.createElement('span')
-        thisSpan.classList.add('bg-amber-300')
+        thisSpan.classList.add('bg-warning-light')
         thisSpan.textContent = piece
         previewDiv.appendChild(thisSpan)
       } else {

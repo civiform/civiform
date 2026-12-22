@@ -26,7 +26,7 @@ import views.PartialView;
 import views.questiontypes.FileUploadQuestionPartialViewModel;
 import views.shared.BaseViewDeps;
 
-public class FileUploadControllerTest extends WithMockedProfiles {
+public final class FileUploadControllerTest extends WithMockedProfiles {
 
   private FileUploadController subject;
   private ApplicantModel applicant;

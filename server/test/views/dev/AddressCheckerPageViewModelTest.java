@@ -7,7 +7,7 @@ import com.google.common.collect.ImmutableMap;
 import java.util.Optional;
 import org.junit.Test;
 
-public class AddressCheckerPageViewModelTest {
+public final class AddressCheckerPageViewModelTest {
 
   private static AddressCheckerPageViewModel.AddressCheckerPageViewModelBuilder baseBuilder() {
     return AddressCheckerPageViewModel.builder()

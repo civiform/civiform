@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.Test;
 
-public class ApplicantRequestedActionWrapperTest {
+public final class ApplicantRequestedActionWrapperTest {
   @Test
   public void getAction_constructedWithReviewPage_returnsReviewPage() {
     ApplicantRequestedActionWrapper wrapper =

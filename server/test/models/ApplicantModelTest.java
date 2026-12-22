@@ -16,7 +16,7 @@ import repository.ResetPostgres;
 import services.Path;
 import services.applicant.ApplicantData;
 
-public class ApplicantModelTest extends ResetPostgres {
+public final class ApplicantModelTest extends ResetPostgres {
 
   private AccountRepository repo;
 

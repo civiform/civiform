@@ -3,18 +3,15 @@ package views.admin.programs;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.LegacyTailwindLayoutBaseView;
+import views.admin.AdminLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /**
  * Thymeleaf view for the admin "Manage application statuses" page, rendering
- * ProgramStatusesPage.html. A 1:1 port of {@link ProgramStatusesView}.
- *
- * <p>Uses the transitional {@link LegacyTailwindLayoutBaseView} and is slated for replacement by an
- * {@code AdminLayoutBaseView} page in the admin redesign.
+ * ProgramStatusesPage.html.
  */
 public final class ProgramStatusesPageView
-    extends LegacyTailwindLayoutBaseView<ProgramStatusesPageViewModel> {
+    extends AdminLayoutBaseView<ProgramStatusesPageViewModel> {
 
   @Inject
   public ProgramStatusesPageView(LayoutDeps layoutDeps) {
@@ -24,6 +21,11 @@ public final class ProgramStatusesPageView
   @Override
   protected String pageTitle(ProgramStatusesPageViewModel model, Messages messages) {
     return "Manage program statuses";
+  }
+
+  @Override
+  protected String pageHeading(ProgramStatusesPageViewModel model, Messages messages) {
+    return messages.at("adminProgramStatuses.heading");
   }
 
   @Override

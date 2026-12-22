@@ -250,9 +250,15 @@
         <p
           th:if="${immigrationStatusInfoBannerLearnMoreUrl != ''}"
           class="usa-alert__text"
-          th:with="moreInfoUrl='<a class=\'usa-link\' href=\'' + ${immigrationStatusInfoBannerLearnMoreUrl} + '\'>' + #{banner.immigrationStatusInfoBanner.linkText} + '</a>'"
-          th:utext="#{banner.immigrationStatusInfoBanner.bodyWithLink(${moreInfoUrl})}"
-        ></p>
+          th:with="body=#{banner.immigrationStatusInfoBanner.bodyWithLink('%LINK%')}"
+        >
+          [[${#strings.substringBefore(body, '%LINK%')}]]<a
+            class="usa-link"
+            th:href="${immigrationStatusInfoBannerLearnMoreUrl}"
+            th:text="#{banner.immigrationStatusInfoBanner.linkText}"
+          ></a
+          >[[${#strings.substringAfter(body, '%LINK%')}]]
+        </p>
         <p
           th:if="${immigrationStatusInfoBannerLearnMoreUrl == ''}"
           class="usa-alert__text"
@@ -269,7 +275,7 @@
   >
     <div class="usa-alert" aria-role="status">
       <div class="usa-alert__body">
-        <div class="ti-banner-internal">
+        <div class="display-inline">
           <span
             class="usa-alert__text"
             th:text="#{banner.viewApplication(${applicantDisplayName})}"
@@ -499,7 +505,7 @@
 
 <section
   th:fragment="adminPreviewBackButton(goBackToAdminUrl)"
-  class="grid-container section"
+  class="grid-container margin-y-3"
   th:if="${userIsAdmin}"
 >
   <div class="grid-row">

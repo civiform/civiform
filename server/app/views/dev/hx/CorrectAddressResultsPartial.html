@@ -1,8 +1,14 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.dev.hx.CorrectAddressResultsPartialViewModel"*/-->
 <div data-testid="address-correction-results">
-  <h2 class="margin-top-0">Address Correction Results</h2>
-  <p th:if="${model.addressSuggestions().isEmpty()}">No results found</p>
+  <h2
+    class="margin-top-0"
+    th:text="#{devtools.addressChecker.correction.results.heading}"
+  ></h2>
+  <p
+    th:if="${model.addressSuggestions().isEmpty()}"
+    th:text="#{devtools.addressChecker.correction.results.none}"
+  ></p>
 
   <form
     th:each="suggestion, stat : ${model.addressSuggestions()}"
@@ -41,19 +47,25 @@
     <table class="usa-table usa-table--borderless usa-table--compact">
       <tbody>
         <tr>
-          <th scope="row">Latitude/Y</th>
+          <th scope="row" th:text="#{devtools.addressChecker.latitude}"></th>
           <td th:text="${suggestion.location.latitude}"></td>
         </tr>
         <tr>
-          <th scope="row">Longitude/X</th>
+          <th scope="row" th:text="#{devtools.addressChecker.longitude}"></th>
           <td th:text="${suggestion.location.longitude}"></td>
         </tr>
         <tr>
-          <th scope="row">WellKnownId</th>
+          <th
+            scope="row"
+            th:text="#{devtools.addressChecker.correction.results.wellKnownId}"
+          ></th>
           <td th:text="${suggestion.location.wellKnownId}"></td>
         </tr>
         <tr>
-          <th scope="row">Score</th>
+          <th
+            scope="row"
+            th:text="#{devtools.addressChecker.correction.results.score}"
+          ></th>
           <td th:text="${suggestion.score}"></td>
         </tr>
       </tbody>
@@ -61,12 +73,16 @@
 
     <th:block th:if="${model.serviceAreaValidationEnabled()}">
       <div class="usa-form-group">
-        <label class="usa-label" th:for="|validationOption-${stat.index}|"
-          >Validation</label
-        >
-        <div class="usa-hint" th:id="|validationOption-${stat.index}-hint|">
-          Format: label (attribute=id)
-        </div>
+        <label
+          class="usa-label"
+          th:for="|validationOption-${stat.index}|"
+          th:text="#{devtools.addressChecker.validation}"
+        ></label>
+        <div
+          class="usa-hint"
+          th:id="|validationOption-${stat.index}-hint|"
+          th:text="#{devtools.addressChecker.validation.hint}"
+        ></div>
         <select
           class="usa-select"
           th:id="|validationOption-${stat.index}|"
@@ -80,9 +96,11 @@
           ></option>
         </select>
       </div>
-      <button class="usa-button margin-top-2" type="submit">
-        Check Service Area
-      </button>
+      <button
+        class="usa-button margin-top-2"
+        type="submit"
+        th:text="#{devtools.addressChecker.checkServiceArea}"
+      ></button>
     </th:block>
   </form>
 </div>

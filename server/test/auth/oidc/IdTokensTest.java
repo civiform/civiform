@@ -13,7 +13,7 @@ import java.time.ZoneOffset;
 import java.util.Date;
 import org.junit.Test;
 
-public class IdTokensTest {
+public final class IdTokensTest {
 
   JWT getJwtWithExpiration(int expTimeInSeconds) {
     JWTClaimsSet claims =

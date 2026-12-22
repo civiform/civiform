@@ -39,7 +39,7 @@ import services.question.types.TextQuestionDefinition;
 import support.ProgramBuilder;
 import views.admin.programs.ProgramBlocksView;
 
-public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
+public final class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
 
   private AdminProgramBlockQuestionsController controller;
   private ProgramService programService;
@@ -176,8 +176,9 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
     QuestionDefinition initialOnBlock =
         blockAfter.programQuestionDefinitions().get(1).getQuestionDefinition();
     assertThat(enumeratorOnBlock.isEnumerator()).isTrue();
-    // A copy of the initial question was created with " -_- a" suffix.
-    assertThat(initialOnBlock.getName()).isEqualTo(initialQuestion.getName() + " -_- a");
+    // A copy of the initial question was created with the list set name as a suffix.
+    assertThat(initialOnBlock.getName())
+        .isEqualTo(String.format("%s (pets enumerator)", initialQuestion.getName()));
     assertThat(initialOnBlock.getEnumeratorId()).contains(enumeratorOnBlock.getId());
     // The enumerator links to the persisted initial question copy.
     assertThat(enumeratorOnBlock.getEnumeratorInitialQuestionId()).contains(initialOnBlock.getId());
@@ -226,7 +227,7 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
     QuestionDefinition initialOnBlock =
         blockAfter.programQuestionDefinitions().get(1).getQuestionDefinition();
     assertThat(enumeratorOnBlock.isEnumerator()).isTrue();
-    // Update-in-place: same id, no " -_- a" suffix on the name.
+    // Update-in-place: same id, no list set suffix on the name.
     assertThat(initialOnBlock.getId()).isEqualTo(initialQuestion.getId());
     assertThat(initialOnBlock.getName()).isEqualTo(initialQuestion.getName());
     assertThat(initialOnBlock.getEnumeratorId()).contains(enumeratorOnBlock.getId());
@@ -568,6 +569,46 @@ public class AdminProgramBlockQuestionsControllerTest extends ResetPostgres {
     // The initial question is a copy that repeats under the enumerator.
     assertThat(initialQuestion.getEnumeratorId()).hasValue(enumeratorAfter.getId());
     assertThat(initialQuestion.getName()).isNotEqualTo(nameQuestion.getName());
+  }
+
+  @Test
+  public void hxBackfillInitialQuestion_withQuestionUsedElsewhere_savesCopyAndKeepsOriginal()
+      throws Exception {
+    QuestionModel enumeratorQuestion = testQuestionBank.enumeratorApplicantHouseholdMembers();
+    QuestionDefinition nameQuestion = testQuestionBank.nameApplicantName().getQuestionDefinition();
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram()
+            .withBlock()
+            .withRequiredQuestion(enumeratorQuestion)
+            .withBlock()
+            .withRequiredQuestionDefinition(nameQuestion)
+            .build();
+    long enumeratorBlockId = program.getProgramDefinition().blockDefinitions().get(0).id();
+    long otherBlockId = program.getProgramDefinition().blockDefinitions().get(1).id();
+
+    Result result =
+        controller.hxBackfillInitialQuestion(
+            backfillRequest(nameQuestion.getId(), /* flagOn= */ true),
+            program.id,
+            enumeratorBlockId);
+
+    assertThat(result.status()).isEqualTo(OK);
+    ProgramDefinition programAfter = programService.getFullProgramDefinition(program.id);
+    BlockDefinition enumeratorBlockAfter = programAfter.getBlockDefinition(enumeratorBlockId);
+    long initialQuestionId =
+        enumeratorBlockAfter
+            .getEnumeratorQuestionDefinition()
+            .getEnumeratorInitialQuestionId()
+            .orElseThrow();
+    QuestionDefinition initialQuestion =
+        enumeratorBlockAfter.getQuestionDefinitions().stream()
+            .filter(q -> q.getId() == initialQuestionId)
+            .findFirst()
+            .orElseThrow();
+    // The initial question is a copy, and the original stays on its own screen.
+    assertThat(initialQuestion.getName()).isNotEqualTo(nameQuestion.getName());
+    assertThat(programAfter.getBlockDefinition(otherBlockId).getQuestionDefinition(0).getId())
+        .isEqualTo(nameQuestion.getId());
   }
 
   @Test

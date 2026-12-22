@@ -1,0 +1,22 @@
+%NAME cf:input - value via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'email'
+name = 'email'
+label = 'Email Address'
+value = 'test@example.com'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:value="${value}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="email">Email Address</label
+  ><span id="error-message-email" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input" id="email" name="email" value="test@example.com"
+/></div>

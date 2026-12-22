@@ -1,0 +1,22 @@
+%NAME cf:textarea - required via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'terms'
+name = 'terms'
+label = 'Terms'
+required = 'true'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:textarea
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:required="${required}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="terms">Terms</label
+  ><span id="error-message-terms" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><textarea class="usa-textarea" id="terms" name="terms" required="required"></textarea
+></div>

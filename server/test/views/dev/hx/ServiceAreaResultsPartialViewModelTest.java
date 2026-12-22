@@ -7,7 +7,7 @@ import org.junit.Test;
 import services.geo.ServiceAreaInclusion;
 import services.geo.ServiceAreaState;
 
-public class ServiceAreaResultsPartialViewModelTest {
+public final class ServiceAreaResultsPartialViewModelTest {
 
   private static final ServiceAreaInclusion SEATTLE =
       ServiceAreaInclusion.create("Seattle", ServiceAreaState.IN_AREA, 0L);

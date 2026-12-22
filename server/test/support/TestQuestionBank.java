@@ -51,7 +51,7 @@ import services.question.types.TextQuestionDefinition;
  * cached question. Add new methods in alphabetical order by {@link QuestionType}, grouping those
  * methods with the same type together.
  */
-public class TestQuestionBank {
+public final class TestQuestionBank {
   private final Map<QuestionEnum, QuestionModel> questionCache = new ConcurrentHashMap<>();
   private final AtomicLong nextId = new AtomicLong(1L);
 

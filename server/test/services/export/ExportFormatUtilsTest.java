@@ -7,7 +7,7 @@ import org.junit.Test;
 import services.geo.ServiceAreaInclusion;
 import services.geo.ServiceAreaState;
 
-public class ExportFormatUtilsTest {
+public final class ExportFormatUtilsTest {
   @Test
   public void formatNumberAnswer_integer() {
     assertThat(ExportFormatUtils.formatNumberAnswer(5L)).isEqualTo("5");

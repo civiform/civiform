@@ -2,10 +2,22 @@ package support.thymeleaf;
 
 import static org.assertj.core.api.Assertions.fail;
 
+import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
+import org.thymeleaf.dialect.AbstractProcessorDialect;
+import org.thymeleaf.dialect.IDialect;
+import org.thymeleaf.processor.IProcessor;
+import org.thymeleaf.standard.StandardDialect;
 import org.thymeleaf.testing.templateengine.engine.TestExecutor;
 import org.thymeleaf.testing.templateengine.report.ConsoleTestReporter;
 import org.thymeleaf.testing.templateengine.testable.ITestResult;
+import views.tags.ButtonElementTagModelProcessor;
+import views.tags.CheckboxElementTagModelProcessor;
+import views.tags.InputElementTagModelProcessor;
+import views.tags.RadioElementTagModelProcessor;
+import views.tags.SelectElementTagModelProcessor;
+import views.tags.TextAreaElementTagModelProcessor;
 
 /**
  * Runs a thymeleaf-testing {@code .thtest} file (or a folder of them) and fails the JUnit test if
@@ -23,6 +35,20 @@ public final class ThymeleafFragmentTester {
 
   private static final String TEST_RESOURCE_ROOT = "test/resources/thymeleaf/";
 
+  private static final IDialect CIVIFORM_FORM_DIALECT =
+      new AbstractProcessorDialect("CiviForm", "cf", 10) {
+        @Override
+        public Set<IProcessor> getProcessors(String dialectPrefix) {
+          return Set.of(
+              new ButtonElementTagModelProcessor(getPrefix()),
+              new CheckboxElementTagModelProcessor(getPrefix()),
+              new InputElementTagModelProcessor(getPrefix()),
+              new RadioElementTagModelProcessor(getPrefix()),
+              new SelectElementTagModelProcessor(getPrefix()),
+              new TextAreaElementTagModelProcessor(getPrefix()));
+        }
+      };
+
   private ThymeleafFragmentTester() {}
 
   /**
@@ -37,6 +63,7 @@ public final class ThymeleafFragmentTester {
     // The single-argument TestExecutor constructor passes a null name to its own null-check.
     TestExecutor executor =
         new TestExecutor("ThymeleafFragmentTester", new NonWebProcessingContextBuilder());
+    executor.setDialects(List.of(new StandardDialect(), CIVIFORM_FORM_DIALECT));
     executor.setTestableResolver(new AppViewsTestableResolver());
     executor.setReporter(reporter);
     executor.execute("file:" + TEST_RESOURCE_ROOT + path);

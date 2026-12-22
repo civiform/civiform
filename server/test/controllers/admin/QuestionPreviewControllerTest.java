@@ -24,7 +24,7 @@ import services.cloud.PublicFileNameFormatter;
 import services.question.QuestionService;
 import services.question.types.QuestionDefinition;
 
-public class QuestionPreviewControllerTest extends WithMockedProfiles {
+public final class QuestionPreviewControllerTest extends WithMockedProfiles {
   private QuestionPreviewController controller;
   private QuestionService questionService;
   private VersionRepository versionRepository;
@@ -143,6 +143,25 @@ public class QuestionPreviewControllerTest extends WithMockedProfiles {
 
     assertThat(result.status()).isEqualTo(OK);
     assertThat(contentAsString(result)).contains("enumerator-field-template");
+  }
+
+  @Test
+  public void sampleQuestion_fileUploadWithImprovementsEnabled_showsTheAcceptedFileTypes()
+      throws Exception {
+    QuestionModel fileUpload = testQuestionBank().fileUploadApplicantFile();
+    Request request =
+        fakeRequestBuilder()
+            .addCiviFormSetting("FILE_UPLOAD_QUESTION_IMPROVEMENTS_ENABLED", "true")
+            .call(
+                routes.QuestionPreviewController.sampleQuestion(
+                    "File Upload", Optional.of(fileUpload.id)))
+            .build();
+
+    Result result = controller.sampleQuestion(request, "File Upload", Optional.of(fileUpload.id));
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result))
+        .contains("This question accepts JPEG, PNG, GIF, WebP, TIFF, BMP, and PDF file types.");
   }
 
   @Test

@@ -11,6 +11,8 @@ import play.mvc.Http.RequestHeader;
 final class NonUserRoutes {
   public static ImmutableList<String> prefixes =
       ImmutableList.of(
+          // Paths that start with a second slash are turned away by RejectedPathController.
+          "//",
           "/api/",
           "/assets/",
           "/dev/",

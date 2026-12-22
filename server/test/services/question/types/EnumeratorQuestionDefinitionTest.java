@@ -16,7 +16,7 @@ import services.LocalizedStrings;
 import services.question.types.EnumeratorQuestionDefinition.EnumeratorValidationPredicates;
 
 @RunWith(JUnitParamsRunner.class)
-public class EnumeratorQuestionDefinitionTest {
+public final class EnumeratorQuestionDefinitionTest {
   @Test
   public void validate_withEmptyEntityString_returnsError() throws Exception {
     QuestionDefinition question =

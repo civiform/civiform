@@ -1,6 +1,5 @@
 import {test, expect} from './support/civiform_fixtures'
 import {
-  disableFeatureFlag,
   enableFeatureFlag,
   loginAsAdmin,
   loginAsProgramAdmin,
@@ -13,6 +12,11 @@ import {
   PrimaryApplicantInfoAlertType,
   PrimaryApplicantInfoField,
 } from './support/admin_questions'
+import {SAMPLE_QUESTIONS} from './support/seeding'
+import {
+  addRepeatedSetBlocks,
+  fillAndSubmitEnumeratorQuestionForm,
+} from './support/admin_enumerators'
 
 test.describe('primary applicant info questions', () => {
   test.beforeEach(async ({page}) => {
@@ -25,8 +29,8 @@ test.describe('primary applicant info questions', () => {
   test('shows primary applicant info toggles/alerts correctly when creating a new question, and tag is persisted', async ({
     page,
     adminQuestions,
+    adminPrograms,
   }) => {
-    await disableFeatureFlag(page, 'enumerator_improvements_enabled')
     await loginAsAdmin(page)
 
     const enumeratorName = 'name-enumerator'
@@ -34,8 +38,13 @@ test.describe('primary applicant info questions', () => {
     const nameField = PrimaryApplicantInfoField.APPLICANT_NAME
 
     // Create an enumerator
-    await adminQuestions.addEnumeratorQuestion({
-      questionName: enumeratorName,
+    await adminQuestions.addTextQuestion({questionName: 'initial-question'})
+    await adminPrograms.addProgram('Enumerator program')
+    await adminPrograms.gotoEditDraftProgramPage('Enumerator program')
+    await addRepeatedSetBlocks(page)
+    await fillAndSubmitEnumeratorQuestionForm(page, {
+      adminId: enumeratorName,
+      initialQuestion: 'initial-question',
     })
 
     // Create a new question
@@ -242,21 +251,20 @@ test.describe('primary applicant info questions', () => {
     adminQuestions,
     adminPrograms,
     applicantQuestions,
+    seeding,
   }) => {
+    await seeding.seedQuestions()
     await loginAsAdmin(page)
 
-    await adminQuestions.addNameQuestion({
-      questionName: 'name',
-      universal: true,
-      primaryApplicantInfo: true,
-    })
     await adminPrograms.addProgram('test')
-    await adminPrograms.editProgramBlock('test', 'desc', ['name'])
+    await adminPrograms.editProgramBlock('test', 'desc', [
+      SAMPLE_QUESTIONS.name,
+    ])
     await adminPrograms.gotoAdminProgramsPage()
     await adminPrograms.expectDraftProgram('test')
     await adminPrograms.publishProgram('test')
     await adminPrograms.expectActiveProgram('test')
-    await adminQuestions.expectActiveQuestionExist('name')
+    await adminQuestions.expectActiveQuestionExist(SAMPLE_QUESTIONS.name)
 
     await logout(page)
     await loginAsTestUser(page)

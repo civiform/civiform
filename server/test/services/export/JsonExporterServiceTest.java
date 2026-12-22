@@ -44,7 +44,7 @@ import services.question.types.QuestionDefinitionBuilder;
 import services.question.types.QuestionDefinitionConfig;
 import services.question.types.TextQuestionDefinition;
 
-public class JsonExporterServiceTest extends AbstractExporterTest {
+public final class JsonExporterServiceTest extends AbstractExporterTest {
 
   private static final String BASE_URL = String.format("http://localhost:%d", testServerPort());
 
@@ -3036,7 +3036,7 @@ public class JsonExporterServiceTest extends AbstractExporterTest {
     resultAsserter.assertTopLevelPathAbsent("total_score");
   }
 
-  private static class ResultAsserter {
+  private static final class ResultAsserter {
     final CfJsonDocumentContext resultJson;
 
     ResultAsserter(String resultJsonString) {

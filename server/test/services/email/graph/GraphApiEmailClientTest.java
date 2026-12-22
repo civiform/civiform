@@ -31,7 +31,7 @@ import services.cloud.azure.Credentials;
 import services.monitoring.EmailSendMetrics;
 import services.settings.SettingsManifest;
 
-public class GraphApiEmailClientTest extends ResetPostgres {
+public final class GraphApiEmailClientTest extends ResetPostgres {
   private static final String GRAPH_ACCOUNT_ID = "user-id";
 
   private final Config mockConfig = mock(Config.class);

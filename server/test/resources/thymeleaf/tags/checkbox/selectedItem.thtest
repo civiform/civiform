@@ -1,0 +1,38 @@
+%NAME cf:checkbox - items with selected attribute render checked
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'colors'
+name = 'colors'
+label = 'Favorite Colors'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:checkbox
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}">
+  <item id="red" value="red" label="Red" selected="true"/>
+  <item id="blue" value="blue" label="Blue"/>
+  <item id="green" value="green" label="Green" selected="true"/>
+</cf:checkbox>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><fieldset class="usa-fieldset"
+    ><legend class="usa-legend">Favorite Colors</legend
+    ><span id="error-message-colors" class="usa-error-message" role="alert" hidden="hidden"></span
+    ><div class="checkbox-group"
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="red" name="colors" value="red" checked="checked"
+        /><label class="usa-checkbox__label" for="red">Red</label
+      ></div
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="blue" name="colors" value="blue"
+        /><label class="usa-checkbox__label" for="blue">Blue</label
+      ></div
+      ><div class="usa-checkbox"
+        ><input type="checkbox" class="usa-checkbox__input usa-checkbox__input--tile" id="green" name="colors" value="green" checked="checked"
+        /><label class="usa-checkbox__label" for="green">Green</label
+      ></div
+    ></div
+  ></fieldset
+></div>

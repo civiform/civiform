@@ -1,0 +1,28 @@
+%NAME cf:select - plain aria-* attributes
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'role'
+name = 'role'
+label = 'Role'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  aria-label="Select role">
+  <option value="">Select role</option>
+  <option value="admin">Admin</option>
+  <option value="user">User</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="role">Role</label
+  ><span id="error-message-role" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select" id="role" name="role" aria-label="Select role">
+    <option value="">Select role</option>
+    <option value="admin">Admin</option>
+    <option value="user">User</option>
+  </select
+></div>

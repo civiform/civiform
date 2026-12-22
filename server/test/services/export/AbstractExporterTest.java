@@ -487,7 +487,7 @@ public abstract class AbstractExporterTest extends ResetPostgres {
         testQuestionBank.enumeratorWithInitialQuestionApplicantHouseholdMembers();
     QuestionModel initialQuestion =
         instanceOf(QuestionRepository.class)
-            .lookupQuestionSync(
+            .lookupQuestion(
                 enumerator.getQuestionDefinition().getEnumeratorInitialQuestionId().orElseThrow())
             .orElseThrow();
     return ProgramBuilder.newActiveProgram()
@@ -652,7 +652,7 @@ public abstract class AbstractExporterTest extends ResetPostgres {
   }
 
   /** A Builder to build a fake program */
-  static class FakeProgramBuilder {
+  static final class FakeProgramBuilder {
     ProgramBuilder fakeProgramBuilder;
     boolean addEnumeratorQuestion = false;
     boolean addNestedEnumeratorQuestion = false;
@@ -811,7 +811,7 @@ public abstract class AbstractExporterTest extends ResetPostgres {
   }
 
   /** A "Builder" to fill a fake application one question at a time. */
-  static class FakeApplicationFiller {
+  static final class FakeApplicationFiller {
     AccountModel admin;
     ApplicantModel applicant;
     ProgramModel program;

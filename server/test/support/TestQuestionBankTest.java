@@ -15,7 +15,7 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionType;
 
 @RunWith(JUnitParamsRunner.class)
-public class TestQuestionBankTest {
+public final class TestQuestionBankTest {
 
   private static final TestQuestionBank testQuestionBank = new TestQuestionBank(false);
 

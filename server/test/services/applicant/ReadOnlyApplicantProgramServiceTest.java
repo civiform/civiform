@@ -7,6 +7,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.function.Function;
 import junitparams.JUnitParamsRunner;
 import junitparams.Parameters;
 import models.ApplicantModel;
@@ -38,7 +39,7 @@ import services.question.types.ScalarType;
 import support.ProgramBuilder;
 
 @RunWith(JUnitParamsRunner.class)
-public class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
+public final class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
   private QuestionDefinition nameQuestion;
   private QuestionDefinition colorQuestion;
   private QuestionDefinition addressQuestion;
@@ -83,6 +84,20 @@ public class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
             /* enumeratorImprovementsEnabled= */ false);
 
     assertThat(subject.getProgramTitle()).isEqualTo("My Program setup");
+  }
+
+  @Test
+  public void getProgramDefinition_returnsProgramDefinition() {
+    ReadOnlyApplicantProgramService subject =
+        new ReadOnlyApplicantProgramService(
+            jsonPathPredicateGeneratorFactory,
+            applicant,
+            applicantData,
+            programDefinition,
+            /* failedUpdates= */ ImmutableMap.of(),
+            /* enumeratorImprovementsEnabled= */ false);
+
+    assertThat(subject.getProgramDefinition()).isEqualTo(programDefinition);
   }
 
   @Test
@@ -942,6 +957,87 @@ public class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
   }
 
   @Test
+  public void getAllActiveBlocks_predicateOnRepeatedQuestion() {
+    QuestionDefinition enumeratorQuestion =
+        testQuestionBank.enumeratorApplicantHouseholdMembers().getQuestionDefinition();
+    QuestionDefinition repeatedNumberQuestion =
+        testQuestionBank.numberRepeatedHouseholdMemberNumber().getQuestionDefinition();
+    QuestionDefinition repeatedTextQuestion =
+        testQuestionBank
+            .textRepeatedApplicantHouseholdMemberFavoriteShape()
+            .getQuestionDefinition();
+    PredicateDefinition predicate =
+        PredicateDefinition.create(
+            PredicateExpressionNode.create(
+                LeafOperationExpressionNode.create(
+                    repeatedNumberQuestion.getId(),
+                    Scalar.NUMBER,
+                    Operator.GREATER_THAN,
+                    PredicateValue.of(5))),
+            PredicateAction.SHOW_BLOCK);
+    ProgramDefinition program =
+        ProgramBuilder.newActiveProgram()
+            .withBlock("enumerator")
+            .withRequiredQuestionDefinition(enumeratorQuestion)
+            .withRepeatedBlock("repeated")
+            .withRequiredQuestionDefinition(repeatedNumberQuestion)
+            .withAnotherRepeatedBlock("repeated follow-up")
+            .withVisibilityPredicate(predicate)
+            .withRequiredQuestionDefinition(repeatedTextQuestion)
+            .withBlock("after enumerator")
+            .withVisibilityPredicate(predicate)
+            .withRequiredQuestionDefinition(colorQuestion)
+            .buildDefinition();
+
+    Path enumeratorPath =
+        ApplicantData.APPLICANT_PATH.join(enumeratorQuestion.getQuestionPathSegment());
+    QuestionAnswerer.answerEnumeratorQuestion(
+        applicantData, enumeratorPath, ImmutableList.of("member one", "member two"));
+    QuestionAnswerer.answerNumberQuestion(
+        applicantData,
+        enumeratorPath.atIndex(0).join(repeatedNumberQuestion.getQuestionPathSegment()),
+        10);
+    QuestionAnswerer.answerNumberQuestion(
+        applicantData,
+        enumeratorPath.atIndex(1).join(repeatedNumberQuestion.getQuestionPathSegment()),
+        1);
+
+    ReadOnlyApplicantProgramService service =
+        new ReadOnlyApplicantProgramService(
+            jsonPathPredicateGeneratorFactory,
+            applicant,
+            applicantData,
+            program,
+            /* failedUpdates= */ ImmutableMap.of(),
+            /* enumeratorImprovementsEnabled= */ false);
+
+    Function<Block, String> nameWithEntity =
+        block ->
+            block.getName()
+                + block
+                    .getRepeatedEntity()
+                    .map(entity -> " (" + entity.entityName() + ")")
+                    .orElse("");
+
+    // The repeated follow-up block reads the number answered for its own household member, so it's
+    // shown only for the member whose number is over 5.
+    assertThat(service.getAllActiveBlocks().stream().map(nameWithEntity))
+        .containsExactly(
+            "enumerator",
+            "repeated (member one)",
+            "repeated follow-up (member one)",
+            "repeated (member two)");
+    assertThat(service.getAllHiddenBlocks().stream().map(nameWithEntity))
+        .containsExactlyInAnyOrder(
+            "repeated follow-up (member two)",
+            // TODO(#14624): While we are fabricating the circumstance of the issue
+            // this test asserts the circumstances of it, that when an inaccessible
+            // question is used in visibility predicates that the result is incorrect.
+            // A valid value exists but the predicate doesn't show as configured.
+            "after enumerator");
+  }
+
+  @Test
   public void
       shouldDisplayEligibilityMessage_hasAnsweredEligibilityQuestionsIneligibleAndGatingEligibility_isTrue() {
     QuestionDefinition numberQuestionDefinition =
@@ -1561,7 +1657,7 @@ public class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
         testQuestionBank.enumeratorWithInitialQuestion(QuestionType.TEXT).getQuestionDefinition();
     QuestionDefinition initialQuestionDefinition =
         instanceOf(QuestionRepository.class)
-            .lookupQuestionSync(
+            .lookupQuestion(
                 newFlowEnumeratorQuestionDefinition.getEnumeratorInitialQuestionId().orElseThrow())
             .orElseThrow()
             .getQuestionDefinition();
@@ -2178,7 +2274,7 @@ public class ReadOnlyApplicantProgramServiceTest extends ResetPostgres {
         testQuestionBank.enumeratorWithInitialQuestion(QuestionType.TEXT).getQuestionDefinition();
     initialQuestion =
         instanceOf(QuestionRepository.class)
-            .lookupQuestionSync(
+            .lookupQuestion(
                 initialQuestionEnumerator.getEnumeratorInitialQuestionId().orElseThrow())
             .orElseThrow()
             .getQuestionDefinition();

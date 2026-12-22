@@ -16,7 +16,7 @@ import play.mvc.Http;
 import play.mvc.Result;
 import play.mvc.Results;
 
-public class RecordCookieSizeFilterTest {
+public final class RecordCookieSizeFilterTest {
 
   @Before
   public void clearRegistry() {

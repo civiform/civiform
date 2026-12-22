@@ -9,10 +9,9 @@ import support.thymeleaf.ThymeleafFragmentTester;
  *
  * <p>Each case is a {@code .thtest} file under {@code
  * test/resources/thymeleaf/admin/programs/programStatusesFragments/}: it declares the fragment
- * call, the context it needs, and the markup the fragment is expected to produce, derived from the
- * legacy j2html ProgramStatusesView output.
+ * call, the context it needs, and the markup the fragment is expected to produce.
  */
-public class ProgramStatusesFragmentsTest {
+public final class ProgramStatusesFragmentsTest {
 
   private static final String DIR = "admin/programs/programStatusesFragments/";
 

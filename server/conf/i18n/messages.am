@@ -36,6 +36,8 @@ header.endSession=ክፍለ-ጊዜን አብቃ
 heading.informationAriaLabelPrefix=ለእርስዎ መረጃ፦ {0}
 # Message for screen readers as part of the aria label to let user know they completed an action successfully.
 heading.successAriaLabelPrefix=ተሳክቷል፦ {0}
+# Hidden text read by screen readers before a warning message, so users know the message is a warning.
+heading.warningPrefix=ማስጠንቀቂያ፦
 # Toast message that tells the user their session has ended, to help indicate that they are no longer logged in to an account (but still as a guest).
 toast.sessionEnded=የእርስዎ ክፍለ-ጊዜ አብቅቷል።
 # Message for guest users, to avoid showing "Logged in as Guest" when they are really not logged in.
@@ -105,6 +107,12 @@ input.singleFileUploadHint=ፋይል ይምረጡ
 input.multipleFileUploadHint=አንድ ወይም ተጨማሪ ፋይሎችን ይምረጡ (ቢበዛ {0})
 # Hint placed above file inputs which accept any number of files.
 input.unlimitedFileUploadHint=አንድ ወይም ተጨማሪ ፋይሎችን ይምረጡ
+# Hint placed above a file input, after the hint about how many files can be selected, giving the largest size each
+# file can be. {0} contains a number representing the maximum file size in megabytes, for example 100.
+input.fileUploadMaxSizeHint=እያንዳንዱ ፋይል ከ{0} ሜባ ማነስ አለበት።
+# Hint placed above a file input, after the hint about the largest file size, listing the file types that can be
+# uploaded. {0} contains a comma-separated list of file type names, for example "JPEG, PNG, PDF".
+input.fileUploadAcceptedTypesHint=ይህ ጥያቄ {0} የፋይል አይነቶችን ይቀበላል።
 # Screen reader text for the file input when exactly 1 file has already been uploaded.
 # Screen readers announce this when focusing the input, instead of the browser-native "No file selected" text.
 input.filesAlreadyUploadedAriaLabel.singular=1 ፋይል አስቀድሞ ተሰቅሏል። ተጨማሪ ለመስቀል አንድ ፋይል ይምረጡ።
@@ -279,6 +287,14 @@ label.day=ቀን
 label.dob=የልደት ቀን
 # Example above the 3 birth date input fields (Month, Day, Year).
 label.dobExample=ለምሳሌ፦ ጃንዋሪ 28፣ 1986
+# Visible format instructions above applicant memorable date Month/Day/Year fields. Hidden from screen readers; each field has its own screen-reader-only hint.
+hint.memorableDate=አንድ ወር ይምረጡ። ለቀኑ ከ1-31 እና ባለ 4 አሃዝ ዓመት ለምሳሌ፦ 1996 ያስገቡ።
+# Screen-reader-only format instruction for the Month dropdown of a memorable date.
+hint.memorableDate.month=ከተቆልቋዩ ውስጥ አንድ ወር ይምረጡ።
+# Screen-reader-only format instruction for the Day text input of a memorable date.
+hint.memorableDate.day=ከ1-31 ያስገቡ።
+# Screen-reader-only format instruction for the Year text input of a memorable date.
+hint.memorableDate.year=ባለ 4 አሃዝ ዓመት ለምሳሌ፦ 1996 ያስገቡ።
 # Label above the "Email" column of the community-based organization members table.
 label.email=ኢሜይል
 # Validation error message below date of birth input when the TI clicks on save without filling out the field.
@@ -291,6 +307,8 @@ label.errorLastName=የመጨረሻ ስም ያስፈልጋል
 label.errorEmailInUseForClientCreate=የኢሜይል አድራሻ አስቀድሞ ጥቅም ላይ ውሏል። መለያ አስቀድሞ ካለ አመልካችን መፍጠር አይቻልም።
 # Validation error message below email input when the TI tries to edit a client with an email that is already in use.
 label.errorEmailInUseForClientEdit=የኢሜይል አድራሻ አስቀድሞ ጥቅም ላይ ውሏል። መለያ አስቀድሞ ካለ አመልካችን ማዘመን አይቻልም።
+# Validation error shown when a TI enters an email that is not a valid email address format.
+validation.invalidEmailAddress=እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ
 # The label above the dropdown select field for the month of the client birth date.
 label.month=ወር
 # Label above the "Name" column of the community-based organization members table. Each entry will be listed as "Last name, First name".
@@ -329,6 +347,79 @@ title.orgMembers=የድርጅት አባላት
 title.tiDashboard=የታመነ አገናኝ - ደንበኞችን ያስተዳድሩ - CiviForm
 # HTML document title for the trusted intermediary account settings page
 title.tiAccountSettings=የታመነ አገናኝ - የመለያ ቅንብሮችን ይመልከቱ - CiviForm
+
+#------------------------------------------------------------------------------#
+#  TRUSTED INTERMEDIARY NAVIGATION AND ACCOUNT SETTINGS                        #
+#------------------------------------------------------------------------------#
+
+# Screen reader label of the client list and account settings links on the trusted intermediary dashboard.
+tiAccount.nav.ariaLabel=ታማኝ መካከለኛ አካል
+# Shown instead of the email address of an organization member who does not have one.
+tiAccount.noEmailAddress=(ምንም የኢሜይል አድራሻ የለም)
+# Status of an organization member who has signed in.
+tiAccount.signedIn=እሺ
+# Status of an organization member who has never signed in.
+tiAccount.notSignedIn=እስካሁን በመለያ አልገቡም።
+
+#------------------------------------------------------------------------------#
+#  ADMIN TRUSTED INTERMEDIARY GROUPS                                           #
+#------------------------------------------------------------------------------#
+
+# Heading above the form for creating a trusted intermediary group, an organization that applies on behalf of clients.
+adminTiGroups.create.heading=አዲስ ታማኝ መካከለኛ አካል ይፍጠሩ
+# Label of the field for the name of a trusted intermediary group.
+adminTiGroups.create.name=ስም
+# Label of the field for the description of a trusted intermediary group.
+adminTiGroups.create.description=መግለጫ
+# Button that creates a trusted intermediary group.
+adminTiGroups.create.submit=ይፍጠሩ
+# Heading above the list of trusted intermediary groups.
+adminTiGroups.list.heading=ነባር ታማኝ መካከለኛ አካል
+# Column header for the name and description of a trusted intermediary group.
+adminTiGroups.list.nameAndDescription=ስም / መግለጫ
+# Column header for the number of members and clients a trusted intermediary group has.
+adminTiGroups.list.size=መጠን
+# Column header for the buttons that edit or delete a trusted intermediary group.
+adminTiGroups.list.actions=እርምጃዎች
+# Button that opens the members of a trusted intermediary group.
+adminTiGroups.list.editMembers=አባላቶችን ያርትዑ
+# Button that deletes a trusted intermediary group.
+adminTiGroups.list.delete=ሰርዝ
+# Label of the selector that changes the order of the trusted intermediary groups.
+adminTiGroups.list.sortBy=ይደርድሩ በ፦
+# Number of members in a trusted intermediary group. {0} is a number.
+adminTiGroups.list.members=አባላት፦ {0}
+# Number of clients a trusted intermediary group has. {0} is a number.
+adminTiGroups.list.clients=ደንበኞች፦ {0}
+# Placeholder of the selector that changes the order of the trusted intermediary groups.
+adminTiGroups.list.selectSort=-- ደርድርን ይምረጡ--
+# Button that applies the selected order.
+adminTiGroups.list.sort=ይደርድሩ
+
+#------------------------------------------------------------------------------#
+#  ADMIN TRUSTED INTERMEDIARY GROUP MEMBERS                                    #
+#------------------------------------------------------------------------------#
+
+# Link back to the list of trusted intermediary groups.
+adminTiGroupMembers.back=ወደ መካከለኛ አካላት ይመለሱ
+# Label of the field for the email address of a member to add to the group.
+adminTiGroupMembers.emailAddress=የአባል ኢሜይል አድራሻ
+# Button that adds a member to the group.
+adminTiGroupMembers.add=ያክሉ
+# Column header for the name and email address of a group member.
+adminTiGroupMembers.members=አባላት
+# Column header for whether a group member has signed in.
+adminTiGroupMembers.status=ሁኔታ
+# Column header for the button that removes a group member.
+adminTiGroupMembers.actions=እርምጃዎች
+# Status of a group member who has signed in.
+adminTiGroupMembers.signedIn=እሺ
+# Status of a group member who has never signed in.
+adminTiGroupMembers.notSignedIn=እስካሁን በመለያ አልገቡም።
+# Button that removes a member from the group.
+adminTiGroupMembers.delete=ይሰርዙ
+# Column header and stacked-table label for the member name and email column on the trusted intermediary group members page.
+adminTiGroupMembers.nameAndEmail=ስም / ኢሜይል
 
 #------------------------------------------------------------------------#
 # APPLICANT APPLICATION REVIEW PAGE - text when reviewing an application #
@@ -373,6 +464,18 @@ title.programSummary=የፕሮግራም ማመልከቻ ማጠቃለያ
 title.programOverview={0} - የፕሮግራም አጠቃላይ እይታ
 # Heading for the section of the program overview page that contains the application steps.
 heading.applicationSteps=እንዴት ማመልከት እንደሚቻል
+# Heading for the section of the program overview page where the applicant can start the application.
+heading.startApplication=ማመልከቻ ይጀምሩ
+# Prompt text in the start application card encouraging guests to log in to save their progress.
+content.startApplicationPrompt=ለማመልከት ዝግጁ ነዎት? ሂደትዎን ለማስቀመጥ በመለያ ይግቡ።
+# Button text to start an application when the applicant has not started one yet.
+button.startApplication=ማመልከቻ ይጀምሩ
+# Button text to continue an application when the applicant has already started or submitted one.
+button.continueApplication=ማመልከቻ ይቀጥሉ
+# Button text in the start application section and create account alert that takes users to log in before starting an application.
+button.loginToStartApplication=ማመልከቻ ለመጀመር በመለያ ይግቡ
+# Description text in the create account alert on the program overview page explaining how an account helps the user.
+alert.createAccountDescriptionOverview=የእርስዎን የማመልከቻ ሁኔታ ለማረጋገጥ ተመልሰው እንዲገቡ መለያዎን ይጠቀሙ እና ሌሎች ፕሮግራሞች ላይ በማመልከት ጊዜ ይቆጥቡ።
 # Top-level heading for the program overview page.  The {0} is the program name.
 heading.programOverview=ለ{0} ፕሮግራም ያመልክቱ
 # The text on the button that takes users to the account creation form.
@@ -534,6 +637,8 @@ content.loginToExistingAccount=ወደ ነባር መለያ ይግቡ
 alert.loginOnly=ለዚህ ፕሮግራም ለማመልከት መግባት አለብዎ
 # Description text in an alert that explains why the user must log in to apply for the program
 alert.loginOnlyDescription=እባክዎ በዚህ ማመልከቻ ለመቀጠል እባክዎ ይግቡ ወይም መለያ ይፍጠሩ።
+# Informational "alert" title on the application review page for a program that is no longer open to this applicant. They can still see their answers but can't edit or submit them
+alert.noLongerAcceptingApplications=ይህ ፕሮግራም ከእንግዲህ ማመልከቻዎችን አይቀበልም
 
 #-------------------------------------------------------------------------------------------------------------------------#
 # APPLICANT DUPLICATE SUBMISSION PAGE/MODAL - text for a page informing the applicant of a duplicate submission and redirecting #
@@ -566,6 +671,8 @@ title.adminProgramImage=ምስል ይስቀሉ
 link.adminProgramImage.back=ተመለስ
 # Hint under the file input about maximum upload size for a program summary image.
 content.adminProgramImage.hintMaxSize=ለሚሰቀለው ምስል ከፍተኛው መጠን 1 ሜባ ነው።
+# Hint under the file input about maximum upload size for a program summary image. {0} is the maximum size in megabytes.
+content.adminProgramImage.hintMaxSize.v2=ለሚሰቀለው ምስል ከፍተኛው መጠን {0} ሜባ ነው።
 # Hint explaining automatic 16x9 cropping and that the preview reflects saved images.
 content.adminProgramImage.hintCrop=ምስሉ በራስ-ሰር ወደ 16x9 ይከረከማል። የፕሮግራሙ ካርድ ቅድመ ዕይታ በቀኝ በኩል የተቀመጠውን ምስል ያሳያል።
 # Label for the field where the admin enters alt text for the program summary image.
@@ -594,11 +701,11 @@ content.adminProgramImage.cardPreviewError=የካርድ ቅድመ ዕይታን �
 #--------------------------------------------------------------------------------------------------------------#
 
 # Message shown when alt text is required but missing.
-validation.adminQuestionImage.altTextRequired=Image description is required when a question image is uploaded.
+validation.adminQuestionImage.altTextRequired=የጥያቄ ምስል ሲሰቀል የምስል መግለጫ ያስፈልጋል።
 # Error when alt text cannot be cleared while an image remains.
-validation.adminQuestionImage.descriptionNotRemovable=Description can''t be removed because an image is present. Delete the image before deleting the description.
+validation.adminQuestionImage.descriptionNotRemovable=መግለጫ ምስል ስላለ ሊወገድ አይችልም። መግለጫውን ከመሰረዝዎ በፊት ምስሉን ይሰርዙ።
 # Label for the field where the admin enters alt text for the question image.
-label.adminQuestionImage.altText=Enter image description (Alt Text)
+label.adminQuestionImage.altText=የምስል መግለጫ ያስገቡ (Alt Text)
 
 #--------------------------------------------------------------------------------------------------------------#
 # ADMIN PREDICATE EDIT - admin-facing text for editing eligibility / visibility predicates in draft programs #
@@ -756,6 +863,8 @@ validation.phoneMustBeLocalToCountry=ያቀረቡት ስልክ የአገሩ አ�
 #----------------------------------------------------------------------------------------------------------#
 
 validation.invalidDateFormat=እባክዎ ቀንን በትክክለኛው ቅርጸት ያስገቡ
+# Validation error when month, day, or year is missing from a memorable date (without the "Error: " prefix; fieldErrors adds that).
+validation.incompleteDate=እባክዎ ወር፣ ቀን እና ዓመት ያስገቡ።
 # Date cannot be over specified years in past.
 validation.dateBeyondAllowablePast=እባክዎ ባለፉት {0} ዓመታት ውስጥ ቀን ያስገቡ
 # Date cannot be over specified years in future.
@@ -771,6 +880,14 @@ validation.dateTooFarInFuture=ቀን ከ{0} በፊት መሆን አለበት
 # Validation error shown when the user enters a date that is before or after the allowed date range.
 validation.dateNotInRange=ቀን በ{0} እና {1} መካከል መሆን አለበት
 validation.currentDateRequired=እባክዎ የዛሬን ቀን ያስገቡ
+# Validation hint shown when the year field does not contain exactly 4 digits.
+validation.yearMustBeFourDigits=እባክዎ ባለ 4 አሃዝ ዓመት ያስገቡ፣ ለምሳሌ 1996።
+# Validation error shown when the month was not selected.
+validation.monthRequired=እባክዎ ወር ያስገቡ።
+# Validation error shown when the day field was left blank.
+validation.dayRequired=እባክዎ ቀን ያስገቡ።
+# Validation error shown when the day is outside 1-31 or is not a real day for the selected month.
+validation.dayInvalid=እባክዎ ከ1 እስከ 31 ትክክለኛ ቀን ያስገቡ።
 # A month option when selecting a specific date from a dropdown menu.
 option.memorableDate.January=01 - ጃኑዋሪ
 # A month option when selecting a specific date from a dropdown menu.
@@ -821,6 +938,50 @@ validation.duplicateEntityName=እባክዎ ለእያንዳንዱ መስመር �
 validation.tooManyEntities=እባክዎ ቢበዛ {0} እሴቶችን ያስገቡ።
 # Error shown if the enumerator question has a minimum answer limit and the applicant enters too few values
 validation.tooFewEntities=እባክዎ ቢያንስ {0} እሴቶችን ያስገቡ።
+# Error shown in a list where the applicant types each entry, when they enter something that matches another row.
+validation.duplicateListEntry=አንድ አይነት ግቤት አስቀድሞ ይገኛል። እባክዎ ልዩ ግቤት ያስገቡ።
+# Error shown in a list where the applicant picks an option on each row, when they pick an option already picked on another row.
+validation.duplicateListOption=ይህ አማራጭ አስቀድሞ ተመርጧል። እባክዎ የተለየ አማራጭ ይምረጡ።
+# Error shown when the first name is left blank. In a list of people with one person on each row, {0} is who the list is collecting, as a singular noun such as "household member", and {1} is the row number, so "household member #1" names the first row.
+validation.firstNameRequired.listItem=ለ{0} #{1} የመጀመሪያ ስምዎን ያስገቡ።
+# Error shown when the last name is left blank. In a list of people with one person on each row, {0} is who the list is collecting, as a singular noun such as "household member", and {1} is the row number, so "household member #1" names the first row.
+validation.lastNameRequired.listItem=ለ{0} #{1} የአያት ስምዎን ያስገቡ።
+# Error shown when the street address is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
+validation.streetRequired.listItem=ለ{0} #{1} የጎዳና ስምዎን ያስገቡ።
+# Error shown when the city is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
+validation.cityRequired.listItem=ለ{0} #{1} ከተማዎን ያስገቡ።
+# Error shown when the state is left blank. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
+validation.stateRequired.listItem=ለ{0} #{1} ሁኔታዎን ያስገቡ።
+# Error shown when the ZIP code is not a valid 5-digit ZIP code. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
+validation.invalidZipcode.listItem=ለ{0} #{1} ትክክለኛ ባለ 5 አሃዝ ኮድ ያስገቡ።
+# Error shown when the address is a PO Box, which is not accepted. In a list of addresses with one address on each row, {0} is what the list is collecting, as a singular noun such as "employer" or "previous home", and {1} is the row number, so "employer #1" names the first row.
+validation.noPoBox.listItem=እባክዎ  ለ{0} #{1} ትክክለኛ አድራሻ ያስገቡ። የፖስታ ሳጥን ቁጥሮችን አንቀበልም።
+# Error shown when no month is selected in a date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
+validation.monthRequired.listItem=አንድ ወር ለ{0} #{1} ያስገቡ።
+# Error shown when the day of a date is left blank. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
+validation.dayRequired.listItem=ለ{0} #{1} ቀን ያስገቡ።
+# Error shown when the day of a date is not between 1 and 31. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
+validation.dayInvalid.listItem=ለ{0} #{1} ትክክለኛ ከ1 እስከ 31 ቀን ያስገቡ።
+# Error shown when the year of a date does not have 4 digits. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
+validation.yearMustBeFourDigits.listItem=እባክዎ ለ{0} #{1} ባለ 4 አሃዝ ዓመት ያስገቡ፣ ለምሳሌ 1996።
+# Error shown when a date is not in a valid format. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
+validation.invalidDateFormat.listItem=ለ{0} #{1} ቀንን በትክክለኛ ቅርጸት ያስገቡ።
+# Error shown when the date must be today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
+validation.currentDateRequired.listItem=ለ{0} #{1} የዛሬውን ቀን ያስገቡ።
+# Error shown when the date is too far in the past. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
+validation.dateBeyondAllowablePast.listItem=ለ{0} #{1} ባለፉት {2} ዓመታት ቀንን ያስገቡ።
+# Error shown when the date is too far in the future. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is a number of years.
+validation.dateBeyondAllowableFuture.listItem=ለ{0} #{1} ለወደፊቱ {2} ዓመታት ቀንን ያስገቡ
+# Error shown when the date must be after today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
+validation.futureDateRequired.listItem=ለ{0} #{1}  ያለው ቀን ከሚከተለው በኋላ መሆን አለበት
+# Error shown when the date must be before today. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row.
+validation.pastDateRequired.listItem=ለ{0} #{1}  ያለው ቀን ከዛሬው ቀን በፊት መከናወን አለበት።
+# Error shown when the date is earlier than the earliest allowed date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is the earliest allowed date.
+validation.dateTooFarInPast.listItem=ለ{0} #{1}  ያለው ቀን ከ{2} በኋላ መሆን አለበት።
+# Error shown when the date is later than the latest allowed date. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is the latest allowed date.
+validation.dateTooFarInFuture.listItem=ለ{0} #{1}  ያለው ቀን ከ{2} በፊት መሆን አለበት።
+# Error shown when the date is outside the allowed range. In a list of dates with one date on each row, {0} is what the list is collecting, as a singular noun such as "appointment", and {1} is the row number, so "appointment #1" names the first row. {2} is the earliest allowed date and {3} is the latest.
+validation.dateNotInRange.listItem=ለ{0} #{1}  ያለው ቀን በ{2} እና {3} መካከል መሆን አለበት
 placeholder.entityName={0} ስም
 
 #---------------------------------------------------------------------------------#
@@ -996,6 +1157,10 @@ map.addTagButton=ታግ አክል
 map.addTagSubtitle=የተመረጠ ቁልፍ ከአንድ እሴት ጋር ተመሳሳይ በሚሆንባቸው የተወሰኑ ቦታዎች ላይ የሚታይ ታግ ያክሉ። አንድ አመልካች ከእነዚህ ቦታዎች ቢያንስ አንዱን በሚመርጥ ጊዜ፣ እንደ አማራጭ በተመረጡት ቦታዎች አካባቢ ውስጥ ማንቂያ አሳይ።
 # Title for tag section
 map.addTagTitle=ታግ
+# Screen reader label of the button that deletes a filter
+map.deleteFilterAriaLabel=ማጣሪያ ይሰርዙ
+# Screen reader label of the button that deletes a tag
+map.deleteTagAriaLabel=መለያ ይሰርዙ
 # Label for display name field
 map.displayNameLabel=የሚታይ ስም
 # Label for key field
@@ -1016,12 +1181,267 @@ map.locationNameHelpText=የትኛው ቁልፍ የቦታውን ስም እንደ
 map.locationNameLabel=የስም ቁልፍ
 # Label for maximum number of locations field
 map.maxLocationSelectionsLabel=ከፍተኛው የቦታ መረጣዎች
+# Tooltip on the asterisk that marks a required field.
+map.requiredTooltip=ያስፈልጋል
 # Label for setting text field
 map.settingTextLabel=የማንቂያ ጽሁፍ
 # Label for value field
 map.valueLabel=እሴት
 # Text on a grey square that indicates where a map will appear once a question has been published
 map.mapPreviewText=ካርታ እዚህ ይታያል
+
+#------------------------------------------------------------------------------#
+#  ADMIN QUESTIONS LIST                                                        #
+#------------------------------------------------------------------------------#
+
+# Heading of the page that lists all questions.
+adminQuestionsList.heading=ሁሉም ጥያቄዎች
+# Button that opens a menu of question types to create.
+adminQuestionsList.createQuestion=አዲስ ጥያቄ ይፍጠሩ
+# Label and placeholder of the field that filters the list of questions.
+adminQuestionsList.search=ጥያቄዎችን ይፈልጉ
+# Label of the selector that changes the order of the questions.
+adminQuestionsList.sortBy=ይደርድሩ በ
+# Button next to the field that filters the list of questions.
+adminQuestionsList.searchButton=ፍለጋ
+# Heading above the universal questions, which are standardized questions recommended for all programs.
+adminQuestionsList.universal.heading=ዓለም አቀፍ ጥያቄዎች
+# Advice shown above the list of universal questions.
+adminQuestionsList.universal.recommendation=ለእርስዎ ሁሉም ግላዊ እና የእውቂያ መረጃ ጥያቄዎች ዓለም አቀፍ ጥያቄዎችን በፕሮግራምዎ ውስጥ እንዲጠቀሙ እንመክራለን።
+# Heading above the questions that are not universal questions.
+adminQuestionsList.other.heading=ሌሎች ሁሉም ጥያቄዎች
+# Heading above the questions that will be archived the next time programs are published.
+adminQuestionsList.archived.heading=ማህደር ውስጥ እንዲቀመጡ ምልክት ተደርጎባቸዋል
+# Number of questions in the list. {0} is a number.
+adminQuestionsList.total=ጠቅላላ ጥያቄዎች፦ {0}
+# Screen reader label of the button that closes a dialog.
+adminQuestionsList.modal.close=ዝጋ
+# Warning shown above the list of programs that use a question the admin tried to archive.
+adminQuestionsList.programs.cannotArchive=ጥያቄው በማህደር ውስጥ ሊቀመጥ አይችልም ምክንያቱም አሁንም እየተጠቀሙበት የሚገኙ ፕሮግራሞች አሉ። በማህደር ለማስቀመጥ ከመሞከር በፊት እባክዎ ሁሉንም አጠቃቀሞች ከታች ካሉት ፕሮግራሞች ውስጥ ያስወግዱ።
+# Text preceding a list of programs that use a question.
+adminQuestionsList.programs.used=ይህ ጥያቄ በሚከተለው ውስጥ ጥቅም ላይ ውሏል፦
+# Text preceding a list of programs whose draft adds a question.
+adminQuestionsList.programs.added=ይህ ጥያቄ በሚከተለው ውስጥ ጥቅም ውስጥ ታክሏል፦
+# Text preceding a list of programs whose draft removes a question.
+adminQuestionsList.programs.removed=ይህ ጥያቄ ከሚከተለው ተወግዷል፦
+# Note shown below the list of programs that use a question.
+adminQuestionsList.programs.refreshNote=ማስታወሻ፦ ይህ ዝርዝር በራስ ሰር አይታደስም። በተናጠል ትር ውስጥ ባለ ፕሮግራም ላይ ማስተካከያዎች ከተደረጉ፣ ገጹ እስኪታደስ ድረስ አይንጸባረቁም።
+# Question asked before a draft of a question is discarded.
+adminQuestionsList.discard.confirm=ይህንን ረቂቅ ለማስወገድ እንደሚፈልጉ እርግጠኛ ነዎት?
+# Button that confirms discarding a draft of a question.
+adminQuestionsList.discard.button=አስወግድ
+# Button that shows which programs use a question.
+adminQuestionsList.card.seeList=ዝርዝር ተመልከት
+# Label preceding the administrative identifier of a question.
+adminQuestionsList.card.adminId=የአስተዳዳሪ መታወቂያ፦
+# Label preceding the note admins wrote about a question.
+adminQuestionsList.card.adminNote=የአስተዳዳሪ መታወቂያ፦
+# Text preceding the date a question was last edited.
+adminQuestionsList.card.editedOn=አርትዖት የተደረገው በ
+# Shown when a question has been translated into all supported languages.
+adminQuestionsList.card.translationComplete=ትርጉም ተጠናቅቋል
+# Shown when a question is missing translations.
+adminQuestionsList.card.translationIncomplete=ትርጉም አልተጠናቀቀም
+# Button that opens the form for editing a question.
+adminQuestionsList.card.edit=አርትዕ
+# Screen reader label of the button that opens a menu of actions for a question.
+adminQuestionsList.card.moreActions=ተጨማሪ እርምጃዎች
+# Menu item that opens the translations of a question.
+adminQuestionsList.card.manageTranslations=ትርጉሞችን ያስተዳድሩ
+# Menu item that discards the draft of a question.
+adminQuestionsList.card.discardDraft=ረቂቆችን ያስወግዱ
+# Menu item that archives a question.
+adminQuestionsList.card.archive=ወደ ማህደር ያስገቡ
+# Menu item that restores an archived question.
+adminQuestionsList.card.restore=ወደነበረበት መመለስ ማህደር ውስጥ ገብቷል
+
+#------------------------------------------------------------------------------#
+#  ADMIN QUESTION FORM - text for creating and editing questions               #
+#------------------------------------------------------------------------------#
+
+# Note at the top of the question form. {0} is a red asterisk.
+adminQuestionForm.requiredFieldsNote=ማስታወሻ፦ በ {0} ምልክት የተደረገባቸው መስኮች አስፈላጊ ናቸው።
+# Heading above the fields applicants can see.
+adminQuestionForm.applicantSection.heading=ለአመልካቾች ይታያል
+# Explanation shown when a question belongs to an enumerator, a question that asks applicants to list entities such as household members.
+adminQuestionForm.repeated.description=ዘርዛሪን በመምረጥ፣ የተደገመ ጥያቄ እየፈጠሩ ነው፤ ይህም በአመልካቹ የተዘረዘረ ለእያንዳንዱ የተደገመ አካል የሚጠየቅ ጥያቄ።
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part before "$this".
+adminQuestionForm.repeated.reference.beforeThis=በጥያቄው ጽሁፍ ውስጥ እና እንደ አማራጭ የእገዛ ጽሁፉን በመጠቀም ጥያቄውን የሚመልሱበት የተደጋገመ አካል ውቅድን ለአመልካቹ ለመስጠት
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "$this" and "question's text".
+adminQuestionForm.repeated.reference.beforeQuestionText=እባክዎ
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the first field.
+adminQuestionForm.repeated.reference.questionText=በአመልካቹ
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the part between "question's text" and "help text."
+adminQuestionForm.repeated.reference.beforeHelpText=የተተረጎመ የተደጋገመ አካል
+# One sentence split around its formatted words: "Please reference the ... by using "$this" in the questions text and optionally the help text." This is the bold text naming the second field.
+adminQuestionForm.repeated.reference.helpText=ስምን ያጣቅሱ።
+# Text before the examples "$this.parent" and "$this.parent.parent".
+adminQuestionForm.repeated.parents.beforeExamples=ይህንን የያዙትን የተደጋገሙ አካላት ማጣቀሻ ለማግኘት፣
+# Text after the examples "$this.parent" and "$this.parent.parent".
+adminQuestionForm.repeated.parents.afterExamples=ወዘተ.
+# Label of the field for the question applicants are asked.
+adminQuestionForm.questionText=ለአመልካቹ የሚታይ የጥያቄ ጽሁፍ
+# Label of the field for text that helps applicants answer the question.
+adminQuestionForm.helpText=ለአመልካቹ የሚታይ የጥያቄ እገዛ ጽሁፍ
+# Label of the field for uploading an image shown with the question.
+adminQuestionForm.image.upload=የምስል ሰቀላ
+# Text before the name of the image already uploaded for the question.
+adminQuestionForm.image.existing.beforeFileName=አንድ ፋይል ለዚህ ጥያቄ በአሁኑ ሰዓት ተሰቅሏል፦
+# Text after the name of the image already uploaded for the question.
+adminQuestionForm.image.existing.afterFileName=። አዲስ ፋይል መምረጥ ይተካዋል።
+# Hint for the image upload field. {0} is a number of megabytes.
+adminQuestionForm.image.maxSize=ለሚሰቀለው ምስል ከፍተኛው መጠን {0} ሜባ ነው።
+# Button that deletes the image uploaded for the question.
+adminQuestionForm.image.delete=ምስልን ሰርዝ
+# Heading above the fields applicants cannot see.
+adminQuestionForm.adminSection.heading=ለአስተዳዳሪዎች ብቻ ይታያል
+# Label of the field for the unique name of a new question.
+adminQuestionForm.adminId.new=አስተዳደራዊ ለዪ። ይህ እሴት በኋላ ላይ ሊቀየር አይችልም
+# Hint for the field for the unique name of a new question.
+adminQuestionForm.adminId.hint=ይህ በAPI እና CSV ወደውጪ ማውጣት ውስጥ ጥያቄዎችን ለመለየት ጥቅም ላይ ይውላል። ነጭ ባዶ ቦታዎች በታችኛው ሰረዝ እንዲተኩ፣ አቢይ ፊደላት ወደ ንኡስ ፊደላት እንዲቀየሩ እና ሁሉም ፊደላዊ ያልሆኑ ቁምፊዎች እንዲወጡ ቅርጸት ይደረግበታል።
+# Text preceding a preview of how the unique name of the question appears in the API.
+adminQuestionForm.adminId.apiPreview=በAPI ውስጥ እንደሚከተለው ሆኖ ይታያል፦
+# Label of the unique name of an existing question.
+adminQuestionForm.adminId.existing=አስተዳደራዊ ለዪ። ይህ እሴት ሊቀየር አይችልም
+# Label of the field for a note about the question that only admins see.
+adminQuestionForm.adminNote=ለአስተዳዳሪ ጥቅም ብቻ የሚቀርብ የጥያቄ ማስታወሻ
+# Label of the selector for the enumerator the question belongs to.
+adminQuestionForm.enumerator=የጥያቄ ዝርዝር
+# Label of the field for the URL that provides the locations of a map question.
+adminQuestionForm.geoJson.url=GeoJSON የመጨረሻ ነጥብ URL
+# Hint for the field for the URL that provides the locations of a map question.
+adminQuestionForm.geoJson.hint=ከታች ያሉትን የጥያቄ ቅንብሮች ለማዋቀር URL መግባት አለበት።
+# Heading above the settings of the question.
+adminQuestionForm.settings.heading=የጥያቄ ቅንብሮች
+# Heading above the setting that makes the question a universal question.
+adminQuestionForm.universal.heading=ዓለም አቀፍ ጥያቄ
+# Explanation of universal questions.
+adminQuestionForm.universal.description=ዓለም አቀፍ ጥያቄዎች በሁሉም ፕሮግራሞች ውስጥ የሚታከሉ እንደ ደረጃውን የጠበቀ ጥያቄ ተደርገው ይመከራሉ።
+# Label of the toggle that makes the question a universal question.
+adminQuestionForm.universal.toggle=እንደ ዓለም አቀፍ ጥያቄ ያስቀምጡ
+# Heading above settings that mark the question as asking for information about the applicant, such as their name or email.
+adminQuestionForm.primaryApplicantInfo.heading=የዋና አመልካች መረጃ
+# Shown when the primary applicant information settings are unavailable.
+adminQuestionForm.primaryApplicantInfo.notUniversal=ይህንን ጥያቄ ዋና የአመልካች መረጃ ጥያቄ ማድረግ አይችሉም ምክንያቱም ጥያቄው ዓለማ አቀፍ ጥያቄ አይደለም።
+# Heading above the settings that control whether answers are in the demographic export.
+adminQuestionForm.demographic.heading=የስነ ሕዝብ አወቃቀር ውሂብ የግላዊነት ቅንብሮች
+# Explanation of the demographic export settings.
+adminQuestionForm.demographic.description=ከታች ያለው ቅንብር በስነ ሕዝብ አወቃቀር ወደውጪ መላክ ውስጥ የተላኩ መቆጣጠሪያዎችን ብቻ ይቆጣጠራል።
+# Option that leaves answers out of the demographic export.
+adminQuestionForm.demographic.exclude=በስነ ሕዝብ አወቃቀር ወደውጪ መላክ ውስጥ አታካትት
+# Option that includes answers in the demographic export.
+adminQuestionForm.demographic.include=በስነ ሕዝብ አወቃቀር ወደውጪ መላክ ውስጥ አካትት
+# Option that includes answers in the demographic export in a form that hides their original value.
+adminQuestionForm.demographic.obfuscate=በስነ ሕዝብ አወቃቀር ውስጥ መላክ ውስጥ አደናግር እና አካትት
+# Text before the documentation link below the demographic export settings.
+adminQuestionForm.demographic.learnMore.beforeLink=በሰነዱ ውስጥ ስለ እያንዳንዱ የስነ ሕዝብ ውሂብ ወደ ውጭ የመላክ ቅንብሮች
+# Visible text of the documentation link below the demographic export settings.
+adminQuestionForm.demographic.learnMore.linkText=የበለጠ ይወቁ
+# Text after the documentation link below the demographic export settings.
+adminQuestionForm.demographic.learnMore.afterLink=።
+# Heading above the settings that control whether applicants see the question.
+adminQuestionForm.displayMode.heading=የማሳያ ሁነታ
+# Explanation of the display mode settings.
+adminQuestionForm.displayMode.description=ይህ ጥያቄው ለአማልካቾቹ ይታይ እንደሆነ ወይም እንዳልሆነ ይቆጣጠራል።
+# Option that shows the question to applicants.
+adminQuestionForm.displayMode.visible=ይታያል፤ ለአመልካቾች ይታያል
+# Option that hides the question from applicants.
+adminQuestionForm.displayMode.hidden=አይታይም ፤ ለአመልካቾች አይታይም
+# Button that leaves the question form or closes a dialog without saving.
+adminQuestionForm.cancel=ይቅር
+# Button that creates the question.
+adminQuestionForm.create=ይፍጠሩ
+# Button that saves changes to the question.
+adminQuestionForm.update=አዘምን
+# Question asked before a question stops being a universal question.
+adminQuestionForm.removeUniversal.heading=ይህንን ጥያቄ ከዓለም አቀፍ የጥያቄዎች ስብስብ ውስጥ ለማስወገድ እንደሚፈልጉ እርግጠኛ ነዎት?
+# Explains what happens when a question stops being a universal question. {0} is the type of question, such as "Text".
+adminQuestionForm.removeUniversal.description=ይህ ጥያቄ እንደሚመከር {0} ጥያቄ ተደርጎ ከዚህ በኋላ አይቀመጥም።
+# Button that confirms a question should stop being a universal question.
+adminQuestionForm.removeUniversal.confirm=ከዓለም አቀፍ ጥያቄዎች ያስወግዱ
+# Screen reader label of the button that closes a dialog.
+adminQuestionForm.close=ዝጋ
+# Label of the field for the unique name of an answer option.
+adminQuestionForm.option.adminId=የአስተዳዳሪ መታወቂያ፦
+# Label of the field for the text of an answer option.
+adminQuestionForm.option.text=አማራጭ ጽሁፍ
+# Text before a "see how it works" link. Markdown is a format for styling text.
+adminQuestionForm.option.markdown=አንዳንድ markdown ይደገፋል፣
+# Label of the field for the number of points an answer option is worth.
+adminQuestionForm.option.score=ነጥብ
+# Screen reader label of the button that moves an answer option up in the list.
+adminQuestionForm.option.moveUp=ወደላይ ተንቀሳቀስ
+# Screen reader label of the button that deletes an answer option.
+adminQuestionForm.option.delete=ሰርዝ
+# Screen reader label of the button that moves an answer option down in the list.
+adminQuestionForm.option.moveDown=ወደላይ ተንቀሳቀስ
+# Button that adds an answer option to the question.
+adminQuestionForm.option.add=የጥያቄ አማራጭ አክል
+# Question for the Yes/No setting that controls whether applicants can enter post office box addresses.
+adminQuestionForm.address.allowPoBox=የፖስታ ቤት ሳጥኖችን ይፍቀዱ?
+# Label of the field for the fewest options applicants must select.
+adminQuestionForm.checkbox.minChoices=የተጠየቀ አነስተኛ የምርጫዎች ቁጥር
+# Label of the field for the most options applicants can select.
+adminQuestionForm.checkbox.maxChoices=የተጠየቀ ከፍተኛ የምርጫዎች ቁጥር
+# Heading above the settings that limit which dates applicants can enter.
+adminQuestionForm.date.heading=የማረጋገጫ መለኪያዎች
+# Explanation of the settings that limit which dates applicants can enter.
+adminQuestionForm.date.description=ለዚህ ቀን ጥያቄ ከታች ለሚፈቀዱ እሴቶች መለኪያዎችን ያስቀምጡ።
+# Label of the selector for the earliest date applicants can enter.
+adminQuestionForm.date.start=የጅማሬ ቀን
+# Option that sets no limit on the earliest date.
+adminQuestionForm.date.anyPast=ማንኛውም ያለፈ ቀን
+# Label of the selector for the latest date applicants can enter.
+adminQuestionForm.date.end=የማብቂያ ቀን
+# Option that sets no limit on the latest date.
+adminQuestionForm.date.anyFuture=ማንኛውም የወደፊት ቀን
+# Option that limits dates to the day the applicant applies.
+adminQuestionForm.date.applicationDate=አሁናዊ የማመልከቻ ቀን
+# Option that limits dates to one the admin enters.
+adminQuestionForm.date.custom=ብጁ ቀን
+# Label of the field for what applicants are asked to list, such as household members.
+adminQuestionForm.enumerator.entityType=የተደገመ የአካል አይነት (ምን እየዘረዘርን ነው?)
+# Label of the field for the most files applicants can upload.
+adminQuestionForm.fileUpload.maxFiles=ከፍተኛ የፋይል ሰቀላዎች ቁጥር
+# Label of the field for the fewest characters an answer can have.
+adminQuestionForm.text.minLength=አነስተኛ ርዝመት
+# Label of the field for the most characters an answer can have.
+adminQuestionForm.text.maxLength=ከፍተኛ ርዝመት
+# Label of the field for the smallest number applicants can enter.
+adminQuestionForm.number.min=አነስተኛ እሴት
+# Label of the field for the largest number applicants can enter.
+adminQuestionForm.number.max=ከፍተኛ እሴት
+# Explanation of which phone numbers a phone question accepts.
+adminQuestionForm.phone.description=ይህ የዩኤስ እና የካናዳ ስልክ ቁጥሮችን ብቻ ይደግፋል። ሌሎች ዓለም አቀፋዊ ቁጥሮች ከፈለጉ፣ እባክዎ የጽሑፍ ጥያቄን ይጠቀሙ።
+# Label above the answer options a yes/no question can show.
+adminQuestionForm.yesNo.selectOptions=የጥያቄ አማራጮችን ይምረጡ
+# Label preceding the unique name of an answer option.
+adminQuestionForm.yesNo.adminId=የአስተዳዳሪ መታወቂያ፦
+# Label preceding the text of an answer option.
+adminQuestionForm.yesNo.optionText=አማራጭ ጽሁፍ
+
+#------------------------------------------------------------------------------#
+#  ADMIN QUESTION TRANSLATIONS                                                 #
+#------------------------------------------------------------------------------#
+
+# Screen reader label of the links that switch which language is being translated.
+adminQuestionTranslations.languageNav.ariaLabel=የትርጉም ቋንቋ
+# Heading above the question text that can be translated.
+adminQuestionTranslations.details.heading=ለአመልካች የሚታዩ የጥያቄ ዝርዝሮች
+# Link to edit the original English text of the question.
+adminQuestionTranslations.details.editDefault=(ነባሪ ያርትዑ)
+# Shown instead of answer options for yes/no questions, which are already translated.
+adminQuestionTranslations.yesNoNote=አዎ/አይ የጥያቄ አማራጮች ቀድመው የተተረጎሙ ናቸው።
+# Heading above the answer options that can be translated.
+adminQuestionTranslations.answerOptions.heading=የመልስ ጥያቄዎች
+# Heading above the map question settings that can be translated.
+adminQuestionTranslations.settings.heading=ቅንብሮች
+# Text before the "see how it works" link. Markdown is a format for styling text.
+adminQuestionTranslations.markdown.beforeLink=Markdown ይደገፋል፣
+# Visible text of the link to an explanation of markdown.
+adminQuestionTranslations.markdown.linkText=እንዴት እንደሚሰራ ይመልከቱ
+# Label above the original English text of a field being translated.
+adminQuestionTranslations.englishText=የእንግሊዝኛ ጽሑፍ፦
 
 #---------------------------------------------------------------------#
 # MULTI OPTION QUESTION ADMIN EDIT - text specific when creating/editing a multi option question. #
@@ -1031,6 +1451,16 @@ map.mapPreviewText=ካርታ እዚህ ይታያል
 adminValidation.multiOptionEmpty=ባለብዙ አማራጭ ጥያቄዎች ባዶ አማራጮች ሊኖሯቸው አይችሉም።
 # An error messaging saying that the admin name (a unique, admin-facing identifier) that the admin just entered is invalid.
 adminValidation.multiOptionAdminError=የአስተዳዳሪ ስሞች መያዝ የሚችሉት ፊደሎችን፣ ቁጥሮችን፣ የሥር መስመሮችን እና ዳሾችንን ብቻ ነው።
+
+#---------------------------------------------------------------------#
+# STATIC QUESTION IMAGE TEXTS - text that is shown on the applicant facing page when a question has a static image attatched.
+#---------------------------------------------------------------------#
+
+#Label shown to enlarge an image in the questions screen
+staticQuestion.imageEnlargeText = ምስል ያሳድጉ
+
+# Label shown to indicate that an image will open in a new tab
+staticQuestion.enlargeImageScreenReaderText=በአዲስ ትር ይከፍታል
 
 #----------------------------------#
 # ERRORS - various error messages  #
@@ -1129,6 +1559,19 @@ banner.immigrationStatusInfoBanner.bodyWithLink=ስለ ዜግነትዎ ወይም
 banner.immigrationStatusInfoBanner.linkText=እዚህ
 
 #------------------------------------------------------------------------------#
+# DEMO BANNER - alert explaining that this is a demo environment               #
+#------------------------------------------------------------------------------#
+
+# Header for demo banner alert
+label.demoBanner.heading=ማሳያ፦ {0}
+# Aria-label for demo banner
+label.demoBanner.label=የማሳያ ሁነታ መረጃ
+# Count of remaining days for the demo environment (singular)
+banner.demoBanner.dayRemaining=1 ቀን ይቀራል
+# Count of remaining days for the demo environment (plural)
+banner.demoBanner.daysRemaining={0} ቀናት ይቀራሉ
+
+#------------------------------------------------------------------------------#
 # CATEGORIES - tags that admins can choose to specify the type of program #
 # Note for developers: these messages aren't used in static text, but instead they #
 #  are seeded into the database, since these will be admin defined in the future #
@@ -1212,100 +1655,690 @@ session.length.warning.message.loggedIn=ክፍለ ጊዜዎ ሊያበቃ ነው�
 #------------------------------------------------------------------------------#
 
 # A screen reader label for the arrow icon shown on child screens in the block order panel, indicating the screen is indented under its parent screen.
-ariaLabel.indentedPage=
+ariaLabel.indentedPage=ገባ ያልተደረገ ገጽ
 # Heading for the list set creation method radio buttons
-heading.repeatedSet.creationMethod=
+heading.repeatedSet.creationMethod=የዝርዝር ስብስብ የፈጠራ ዘዴ
 # Option for allowing an admin to create a new list set
-option.repeatedSet.createNew=
+option.repeatedSet.createNew=አዲስ ይፍጠሩ
 # Option for allowing an admin to choose an existing list set
-option.repeatedSet.chooseExisting=
+option.repeatedSet.chooseExisting=ነባር ይምረጡ
 # Label for the new list set form
-label.repeatedSet.newSetForm=
+label.repeatedSet.newSetForm=አዲስ የዝርዝር ስብስብ ይፍጠሩ
 # Label for the text input field asking what type of entity users will be listing (e.g., household members)
-input.repeatedSet.listedEntity=
+input.repeatedSet.listedEntity=ምን እየተዘረዘረ ነው?
 # Label for the text input field asking for the admin identifier of the list set
-input.repeatedSet.adminId=
+input.repeatedSet.adminId=የዝርዝር ስብስብ አስተዳደር መታወቂያ
 # A text input field asking admins for the text that will prompt applicants to list out the entity
-input.repeatedSet.questionText=
+input.repeatedSet.questionText=የመጠየቂያ ጽሑፍ
 # Autofill suggestion template shown in the admin ID field when applicant selects a listed entity. {0} is the listed entity name.
-input.repeatedSet.adminIdAutofillSuggestion=
+input.repeatedSet.adminIdAutofillSuggestion={0} የዝርዝር ስብስብ
 # Autofill suggestion template shown in the question text field when applicant selects a listed entity. {0} is the listed entity name.
-input.repeatedSet.questionTextAutofillSuggestion=
+input.repeatedSet.questionTextAutofillSuggestion=እባክዎ እያንዳንዱን {0} ይጨምሩ።
 # A text input field for admins to add a hint that will help applicants decide what entities to list out
-input.repeatedSet.hintText=
+input.repeatedSet.hintText=የጥቆማ ጽሑፍ
 # A form field where admins set the minimum number of entities that applicants must list
 input.repeatedSet.minEntities=
 # A form field where admins set the maximum number of entities that applicants can list
 input.repeatedSet.maxEntities=
+# A form field where admins set the minimum number of items or people that applicants must add to a list set
+input.repeatedSet.minListCount=አነስተኛ የዝርዝር ቁጥር
+# A form field where admins set the maximum number of items or people that applicants can add to a list set
+input.repeatedSet.maxListCount=ከፍተኛ የዝርዝር ቁጥር
 # Label for the field on the new list set form where an admin will select the question that the user will complete first in the enumerator flow
-label.repeatedSet.initialQuestion=
-# Description explaining what the initial question is and what the "Add question" button does
-description.repeatedSet.initialQuestion=
+label.repeatedSet.initialQuestion=የመነሻ ጥያቄ
+# First paragraph of the description explaining what the initial question is, shown on the new list set form and on the card for adding an initial question to an existing list set
+description.repeatedSet.initialQuestion=እያንዳንዱን እቃ ወይም ግለሰብ የሚለይ ጥያቄ ያክሉ። ለምሳሌ፣ አመልካቾች የቤተሰብ አባላትነየዘረዘሩ ከሆነ፣ የእያንዳንዱን አባል ስም ለመሰብሰብ ጥያቄ ያክሉ።
+# Second paragraph explaining what the initial question is. Questions are data items that can be reused. A list set is a collection of answers to the same initial question.
+description.repeatedSet.initialQuestionCopy=ነባር ጥያቄ ከመረጡ፣ ስርዓቱ በጥያቄ ስብስቡ ውስጥ የተቀመጠውን የዚህን ዝርዝር ቅጂ ያስቀምጣል።
+# Third paragraph explaining what the initial question is, shown in italics, explaining which prompt and hint text applicants see
+description.repeatedSet.initialQuestionNote=ማስታወሻ፦ አመልካቾች የእርስዎን ዝርዝር የማስቀመጥ መጠይቅ ይመለከታሉ እና ከዚህ ጥያቄ የራሱ መጠይቅ እና የጥቆማ ጽሑፍ ይልቅ ጽሑፍን ይጠቁማሉ።
+# Label shown before the initial question's admin ID in the "Initial question" section of the enumerator question edit form
+label.repeatedSet.initialQuestionAdminId=የአስተዳዳሪ መታወቂያ፦
+# Description in the "Initial question" section of the enumerator question edit form, explaining what the initial question is
+description.repeatedSet.initialQuestionAdminId=አመልካቾች እያንዳንዱን ንጥል ወይም ግለሰብ ወደ ዝርዝር ስብስብ ለማከል ይህንን ጥያቄ ይጠቀማሉ።
+# Warning shown on the list set screen after an admin picks an initial question for a list set that does not have one yet, before they save it
+alert.repeatedSet.backfillSaveWarning=ካስቀመጡት በኋላ የመነሻ ጥያቄውን ማስወገድ አይችሉም።
+# Shown before the save warning when exactly one other program also uses this list set. {0} is "1 program", shown in bold
+alert.repeatedSet.backfillSaveWarningOneProgram= ይህንን ዝርዝር ስብስብ የሚጠቀመውን ይህን {0} ያዘምናል።
+# Shown before the save warning when several other programs also use this list set. {0} is the number of programs with the word "programs", shown in bold
+alert.repeatedSet.backfillSaveWarningPrograms= ይህንን ዝርዝር ስብስብ የሚጠቀመውን ይህን {0} ያዘምናል።
+# The number of other programs that use a list set, shown in bold inside the save warning when exactly one program does
+text.repeatedSet.backfillProgramCountOne=1 ፕሮግራም
+# The number of other programs that use a list set, shown in bold inside the save warning when several programs do. {0} is the number of programs
+text.repeatedSet.backfillProgramCountMany={0} ፕሮግራሞች
+# Button that saves the picked initial question onto an existing list set
+button.repeatedSet.initialQuestion.save=የመነሻ ጥያቄውን ያስቀምጡ
 # Alert shown to notify admins that repeated-screen questions are blocked until an enumerator question is saved.
-alert.repeatedSet.addQuestionDisabled=
+alert.repeatedSet.addQuestionDisabled=ተደጋጋሚ ጥያቄዎን ከማከልዎ በፊት የዝርዝር ስብስብ ያክሉ። አንድ ለማከል ወደ {0} ይሂዱ።
+# Clickable link text. It replaces {0} in the sentence "Add a list set before you add repeated questions. Go to the {0} to add one." Clicking it takes the user back to the screen where they set up the list.
+link.repeatedSet.previousScreen=የቀድሞ ማያ ገጽ
 # Alert shown when the admin submits the new list set form but selected an initial question that is now archived.
-alert.repeatedSet.initialQuestionArchived=Initial question has been archived. Select a new initial question
+alert.repeatedSet.initialQuestionArchived=የመነሻ ጥያቄ ወደ ማህደር ገብቷል። አዲስ የመነሻ ጥያቄ ይምረጡ
 # Alert shown when the admin submits the new list set form but selected an initial question that can not be found.
-alert.repeatedSet.initialQuestionNotFound=
+alert.repeatedSet.initialQuestionNotFound=የመነሻ ጥያቄ አልተገኘም። አዲስ የመነሻ ጥያቄ ይምረጡ
 # Alert shown when the admin submits the new list set form without selecting an initial question.
-alert.repeatedSet.initialQuestionRequired=
+alert.repeatedSet.initialQuestionRequired=እባክዎ የመነሻ ጥያቄ ያክሉ
 # Alert shown to notify admin that creating a new list set will add a new question to the question bank
-alert.repeatedSet.newQuestion=
+alert.repeatedSet.newQuestion=ይህንን ዝርዝር ስብስብ ሲፈጥሩ፣ ስርዓቱ ወደ ጥያቄ ስብስብ ያስቀምጠዋል።
 # Alert shown in the question bank section listing repeated questions that are already associated with this list set
-alert.repeatedSet.previouslyUsed=
+alert.repeatedSet.previouslyUsed=በሌላ ዝርዝር ስብስብ ውስጥ የሆኑ ጥያቄዎች አይገኙም።
 # Submission button for creating a new list set
-button.repeatedSet.submitNew=
+button.repeatedSet.submitNew=ዝርዝር ስብስብ ይፍጠሩ
 # Button for admins to add a new list set
-button.repeatedSet.addNew=
-# Screen-reader-only aria-label for the Delete button on the initial question card. {0} is the question's admin identifier.
-button.repeatedSet.initialQuestion.removeAriaLabel=
+button.repeatedSet.addNew=የዝርዝር ስብስብ ማያ ገጽ ያክሉ
+# Button on the "Choose existing" option of the list set screen that opens the question bank so admins can pick an existing list set
+button.repeatedSet.chooseExisting=የዝርዝር ስብስብ ያክሉ
+# Button on the new list set form that opens the question bank so admins can add the initial question
+button.repeatedSet.initialQuestion.add=የመነሻ ጥያቄ ያክሉ
+# Screen-reader-only aria-label for the Remove button on the initial question card. {0} is the question's admin identifier.
+button.repeatedSet.initialQuestion.removeAriaLabel={0} የመነሻ ጥያቄን ያስወግዱ
 # Text letting admins know which block represents the group of screens for repeating questions
-text.repeatedSet=
+text.repeatedSet=ዝርዝር ስብስብ
 # Text letting admins know which block represents the group of screens for nested repeating questions
-text.nestedRepeatedSet=
+text.nestedRepeatedSet=የታቀፈ ዝርዝር ስብስብ
 # Description shown beneath the screen name field in the screen editing modal, explaining that the applicant's listed entity appears in the screen name
-text.repeatedSet.screenNameDescription=
+text.repeatedSet.screenNameDescription=አመልካቾች ከመነሻ ጥያቄ የመለሱትን ዝርዝር አካል እንደ ማያ ገጹ ስም አካል አድርገው ያያሉ። ተጨማሪ አውድ ለማቅረብ ከዚህ በታች ባለው የመጀመሪያ ሳጥን ውስጥ ተጨማሪ ጽሑፍ ማከል ይችላሉ። ለምሳሌ፣ የመነሻ ጥያቄው የቤተሰብ አባላትን የሚጠይቅ ከሆነ  እና አመልካቹ "ጄኒፈር"  ብሎ የሚዘረዝር ከሆነ፣ የማያ ገጹ ስም፦ "ጄኒፈር - የጀርባ የበስተኋላ ታሪክ መረጃ" ሊሆን ይችላል።
 #An additional description explaining what the add question button does
-text.repeatedSet.addQuestionDescription=
-# Information shown to admins when they are adding a question to a repeated screen.
-text.repeatedQuestions.description=
+text.repeatedSet.addQuestionDescription=አንድ የዝርዝር ስብስብ ንጥሎች ወይም ሰዎችን ወደ ዝርዝር ለማከል ይጠይቃል።
+# First paragraph of the information shown to admins when they are adding a question to a repeated screen.
+text.repeatedQuestions.description=እነርሱ የዘረዘሩት ስለ እያንዳንዱ ንጥል ወይም ሰው እርስዎ አመልካቾች እንዲመልሱ የሚፈልጉትን ጥያቄዎች ያክሉ።
+# Second paragraph of the information shown to admins when they are adding a question to a repeated screen, explaining that choosing an existing question saves a copy of it
+text.repeatedQuestions.copyDescription=ከጥያቄ ስብስቡ ነባር ጥያቄ ከመረጡ፣ ስርዓቱ በጥያቄ ስብስቡ ውስጥ የተቀመጠውን የዚህን ዝርዝር ቅጂ ያስቀምጣል። ኦሪጂናሉ ሳይቀየር ይቀመጣል።
+# Information shown on the question create and edit form after an admin selects an initial question, explaining that the question will be repeated
+text.repeatedQuestion.listSetInformation=ይህ ጥያቄ አንድ አመልካች በሚያክለው እያንዳንዱ ንጥል ወይም ግለሰብ ይደገማል። ለምሳሌ፣ አመልካቾች በሚዘረዝሯቸው በእያንዳንዱ የቤተሰብ አባል አንዴ ይመልሳሉ።
+# Label for the dropdown on the question create and edit form where an admin selects the list set a repeated question belongs to
+label.repeatedQuestion.associatedListSet=የተገናኘ ዝርዝር ስብስብ
 # Heading above the list set question in the program block editor
-heading.repeatedSet.question=
+heading.repeatedSet.question=ዝርዝር ስብስብ
 # Heading shown above repeated questions in the question bank that are already associated with this list set
-heading.repeatedSet.previouslyUsed=
+heading.repeatedSet.previouslyUsed=ለዚህ ዝርዝር ስብስብ አስቀድሞ ጥቅም ላይ የዋለ
+# Heading for the question bank drawer when an admin adds an existing list set to a list set screen
+heading.repeatedSet.questionBank=ዝርዝር ስብስብ ያክሉ
 # Heading above the questions section on repeated screens in the admin program screen editor.
-heading.repeatedQuestions=
+heading.repeatedQuestions=የተደጋገሙ ጥያቄዎች
+# Heading above the questions section on a repeated screen, naming what the applicant lists on the parent list set screen. {0} is that item, and will be a singular noun,for example "household member".
+heading.repeatedQuestionsAboutEntity=ስለ {0} የተደጋገሙ ጥያቄዎች
 # Informative text above the listed entity input field to help admins understand what to enter in that field.
-description.repeatedSet.listedEntity=
+description.repeatedSet.listedEntity=እንደ "ቤተሰብ አባል" ወይም "የገቢ ምንጭ" ያሉ አንድ አመልካች የሚዘረዝራቸውን ንጥሎች ወይም ሰዎች ያስገቡ።
 # Informative text above the admin ID input field telling admins that an ID will be auto-generated based on the wording they entered in the preview field.
-description.repeatedSet.adminId=
+description.repeatedSet.adminId=እርስዎ ከላይ ባስገቡት ላይ በመመስረት በዚህ መለያ ውስጥ እንሞላለን። እባክዎ እንደ አስፈላጊነቱ ያብጁ።
 # An informative description above the question text input field to help admins understand what to enter in that field.
-description.repeatedSet.questionText=
+description.repeatedSet.questionText=አመልካቾች እያንዳንዱን ንጥል ወይም ግለሰብ እንዲያክሉ የሚጠይቀውን ጽሑፍ ያስገቡ።
 # An informative description above the hint text input field to help admins understand what to enter in that field.
-description.repeatedSet.hintText=
+description.repeatedSet.hintText=አመልካቾች ምን እንደሚያክሉ ለመወሰን እንዲረዳቸው ጥቆማ ያስገቡ። ለምሳሌ፣ "እራስዎን አያካትቱ።"
 #An informative description below the option to create a new list set question
-description.repeatedSet.createNewQuestion=
+description.repeatedSet.createNewQuestion=ከዚህ የማያ ገጽ አዲስ ዝርዝር ስብስብ ጥያቄዎችን ይፍጠሩ። ለወደፊት አጠቃቀም በትያቄ ስብስቡ ውስጥ ለእርስዎ እናስቀምጠዋለን።
 #An informative description below the option to choose an existing question
-description.repeatedSet.chooseExistingQuestion=
+description.repeatedSet.chooseExistingQuestion=ከጥያቄ ስብስቡ ነባር የዝርዝር ስብስብ ያክሉ።
 # A button for admins to add a child screen (sub screen) to a program
-button.addRepeatedScreen=
+button.addRepeatedScreen=የልጅ ማያ ገጽ ያክሉ
 # A button for admins to add a nested list set to a program
-button.addNestedRepeatedSet=
+button.addNestedRepeatedSet=የታቀፈ ዝርዝር ስብስብ ያክሉ
 # A button for admins to navigate from a parent screen to its first child screen (sub screen)
-button.continueToChildScreen=
+button.continueToChildScreen=ወደ ልጅ ማያ ገጽ ይቀጥሉ
 # A button for admins to add a pre-existing enumerator question to a program
-button.addQuestion=
+button.addQuestion=ጥያቄ ያክሉ
+# A button on a question card for admins to remove the question from the screen.
+button.removeQuestion=ያስወግዱ
 # A tooltip shown to admins when the delete screen button is disabled
-tooltip.deleteScreenDisabled=
-# A tooltip shown to admins when the delete question button is disabled for a list set question
-tooltip.removeEnumeratorQuestionDisabled=
+tooltip.deleteScreenDisabled=ይህ ማያ ገጽ ሊሰረዝ አይችልም ምክንያቱም የተደጋገሙ የተያያዙ የገጽ እይታዎች አሉት።
+# A tooltip shown to admins when the remove question button is disabled for a list set question
+tooltip.removeEnumeratorQuestionDisabled=ይህ ጥያቄ ሊወገድ አይችልም ምክንያቱም የተያያዙ የክትትል ጥያቄዎች አሉት።
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAMS LIST                                                         #
+#------------------------------------------------------------------------------#
+
+# Button in the demographic data dialog that downloads the data.
+adminProgramsList.demographics.download=የስነ ሕዝብ አወቃቀር ውሂብ ያውርዱ (CSV)
+# Button that opens the demographic data dialog.
+adminProgramsList.demographics.downloadButton=የስነ ሕዝብ አወቃቀር ውሂብ ያውርዱ
+# Button that opens the form for creating a program.
+adminProgramsList.createProgram=አዲስ ፕሮግራም ይፍጠሩ
+# Button that opens a dialog for publishing every draft program.
+adminProgramsList.publishAllDrafts=ሁሉንም ረቂቆች ያትሙ
+# Link to the page for importing a program from another CiviForm environment.
+adminProgramsList.importProgram=ነባር ፕሮግራም ያስገቡ
+# Describes the order of the programs in the list.
+adminProgramsList.sortOrder=በጣም በቅርብ የተዘመነ ድርድር
+# Screen reader label of the links that switch between programs in use and disabled programs.
+adminProgramsList.statusNav.ariaLabel=የፕሮግራም ሁነታ
+# Screen reader label of the button that closes a dialog.
+adminProgramsList.close=ዝጋ
+# Explanation shown in the demographic data dialog.
+adminProgramsList.demographics.description=ይህ በሁሉም ፕሮግራሞች ላሉ የሁሉም ማመልከቻዎች የስነ ሕዝብ አወቃቀር ውሂብን ያወርዳል። ወደውጪ ለሚላክ ውሂብ የቀን ክልልን ለመምረጥ ከታች ያሉትን ማጣሪያዎች ይጠቀሙ። ትልቅ የውሂብ ክልልን ከመረጡ ወይም ባዶ አድርገው ከተው፣ ውሂቡ ወደውጪ ለመላክ ቀስ ሊል ይችላል።
+# Heading above the date range that limits which applications are in the demographic data.
+adminProgramsList.demographics.dateRange=የገቡ ማመልከቻዎች
+# Label of the field for the start of the date range.
+adminProgramsList.demographics.from=የጅማሬ ቀን
+# Label of the field for the end of the date range.
+adminProgramsList.demographics.until=የማብቂያ ቀን
+# Warning shown before publishing a program. Universal questions are standardized questions recommended for all programs.
+adminProgramsList.publish.missingUniversalQuestions=ማስጠንቀቂያ፦ ይህ ፕሮግራም ሁሉንም የሚመከሩ ዓለም አቀፍ ጥያቄዎች አይጠቀምም።
+# Advice shown below the warning about universal questions.
+adminProgramsList.publish.universalQuestionsAdvice=ወጥ የሆነ የውሂብ ዳግም አጠቃቀምን ለመፍጠር እና ቅርጸትን ለመጠየቅ፣ ከተቻለ ሁሉንም ዓለም አቀፍ ጥያቄዎች እንዲጠቀሙ ይመከራል።
+# Button that publishes one program.
+adminProgramsList.publish.confirm=ፕሮግራም ያትሙ
+# Heading of the warning shown before publishing every draft program.
+adminProgramsList.publishAll.warning.heading=በፕሮግራሞች ውስጥ ያሉ ሁሉም ረቂቅ ጥያቄዎች ይታተማሉ።
+# Explanation in the warning shown before publishing every draft program.
+adminProgramsList.publishAll.warning.description=በተጋሩ ጥያዌዎች እና ስሪቶች ተፈጥሮ ምክንያት፣ ሁሉም ጥያቄዎች እና ፕሮግራሞች በጋራ መታተም ያስፈልጋቸዋል።
+# Shown when there are no draft programs or no draft questions to publish.
+adminProgramsList.publishAll.none=ምንም
+# Link to edit a draft program or draft question that is about to be published.
+adminProgramsList.publishAll.edit=አርትዕ
+# Button that publishes every draft program and question.
+adminProgramsList.publishAll.confirm=ሁሉንም የረቂቅ ፕሮግራሞች እና ጥያቄዎችን ያትሙ
+# Button that closes a dialog without publishing.
+adminProgramsList.cancel=ይቅር
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM CARD - text for a program in the program lists                #
+#------------------------------------------------------------------------------#
+
+# Marks the program that helps applicants find other programs.
+adminProgramCard.preScreener=ቅድመ-ልየታ
+# Marks a program that is hosted on another website.
+adminProgramCard.externalProgram=የውጪ ፕሮግራም
+# Label preceding the note admins wrote about a program.
+adminProgramCard.adminNote=የአስተዳዳሪ ማስታወሻ፦
+# Label preceding who can see a program.
+adminProgramCard.visibilityState=የእይታ ሁኔታ፦
+# Label preceding the categories a program is tagged with.
+adminProgramCard.categories=ምድቦች
+# Button in the program header on the edit predicate page that opens the program details form.
+adminProgramHeader.editProgramDetails=የፕሮግራም ዝርዝሮችን ያርትዑ
+# Follows the number 1. The full text reads "1 screen, 5 questions".
+adminProgramCard.screen=ማያ ገጽ፣
+# Follows a number other than 1. The full text reads "3 screens, 5 questions".
+adminProgramCard.screens=ማያ ገጾች፣
+# Follows the number 1. The full text reads "3 screens, 1 question".
+adminProgramCard.question=ጥያቄ
+# Follows a number other than 1. The full text reads "3 screens, 5 questions".
+adminProgramCard.questions=ጥያቄዎች
+# Marks the published version of a program.
+adminProgramCard.active=ንቁ
+# Text preceding the date a program was published.
+adminProgramCard.publishedOn=የታተመው በ
+# Marks the unpublished version of a program.
+adminProgramCard.draft=ረቂቅ
+# Text preceding the date a draft program was last edited.
+adminProgramCard.editedOn=አርትዖት የተደረገው በ
+# Shown when a program has been translated into all supported languages.
+adminProgramCard.translationComplete=ትርጉም ተጠናቅቋል
+# Shown when a program is missing translations.
+adminProgramCard.translationIncomplete=ትርጉም አልተጠናቀቀም
+# Screen reader label of the button that opens a menu of actions for a program.
+adminProgramCard.moreActions=ተጨማሪ እርምጃዎች
+# Button that copies the link to a program.
+adminProgramCard.shareLink=አገናኝ ያጋሩ
+# Button that opens the forms submitted to the pre-screener.
+adminProgramCard.forms=ቅጾች
+# Button that opens the applications submitted to a program.
+adminProgramCard.applications=ማመልከቻዎች
+
+#------------------------------------------------------------------------------#
+#  ADMIN APPLICATIONS LIST                                                     #
+#------------------------------------------------------------------------------#
+
+# Heading above the date range that filters the list of applications.
+adminApplicationsList.filter.dateRange=ማመልከቻዎች ገብተዋል
+# Label of the field for the start of the date range.
+adminApplicationsList.filter.from=ከ
+# Label of the field for the end of the date range.
+adminApplicationsList.filter.until=እስከ
+# Label of the search field that filters the list of applications.
+adminApplicationsList.filter.search=በስም፣ በኢሜይል፣ በስልክ ቁጥር ወይም በማመልከቻ መታወቂያ ይፈልጉ
+# Label of the selector that filters applications by status.
+adminApplicationsList.filter.status=የማመልከቻ ሁኔታ
+# Heading above the options that are not a specific status.
+adminApplicationsList.filter.status.general=ጠቅላላ
+# Option that shows applications with any status.
+adminApplicationsList.filter.status.any=ማንኛውም የማመልከቻ ሁኔታ
+# Option that shows applications that have no status.
+adminApplicationsList.filter.status.none=ያለ ሁኔታ ያሉ ማመልከቻዎች ብቻ
+# Heading above the specific statuses.
+adminApplicationsList.filter.status.specific=የማመልከቻ ሁኔታዎች
+# Button that applies the filters.
+adminApplicationsList.filter.apply=አጣራ
+# Link that removes the filters.
+adminApplicationsList.filter.clear=አጽዳ
+# Button that opens the dialog for downloading applications.
+adminApplicationsList.download.open=አውርድ
+# Screen reader label of the selector for the status to give the selected applications.
+adminApplicationsList.bulkStatus.label=አዲስ ሁነታ
+# Label of the checkbox that emails applicants about their new status.
+adminApplicationsList.bulkStatus.sendNotification=ማሳወቂያ ላክ
+# Button that changes the status of the selected applications.
+adminApplicationsList.bulkStatus.submit=የሁነታ ለውጥ
+# Heading of the message shown after changing the status of the selected applications.
+adminApplicationsList.bulkStatus.result=የሁነታ ዝመና
+# Screen reader label of the checkbox that selects every application.
+adminApplicationsList.table.selectAll=ሁሉንም ማመልከቻዎች ይምረጡ
+# Column header for the name of the applicant.
+adminApplicationsList.table.name=ስም
+# Column header for whether the applicant is eligible.
+adminApplicationsList.table.eligibility=ብቁነት
+# Column header for the status of the application.
+adminApplicationsList.table.status=ሁኔታ
+# Column header for the date the application was submitted.
+adminApplicationsList.table.submissionDate=የማስረከቢያ ቀን
+# Column header for the email address of whoever submitted the application.
+adminApplicationsList.table.submittedBy=የገባበት ቀን
+# Screen reader label of the checkbox that selects one application. {0} is the name of the applicant and the application ID.
+adminApplicationsList.table.select={0} ይምረጡ
+# Shown when the applicant meets the eligibility requirements.
+adminApplicationsList.table.eligible=ብቁነትን ያሟላል
+# Shown when the applicant does not meet the eligibility requirements.
+adminApplicationsList.table.notEligible=ብቁነትን አያሟላም
+# Heading of the dialog for downloading applications.
+adminApplicationsList.download.heading=የማመልከቻ ውሂብን ያውርዱ
+# Screen reader heading above the options for which applications to download.
+adminApplicationsList.download.choose=የማውረድ ማመልከቻዎች
+# Option that downloads only the applications that match the filters.
+adminApplicationsList.download.currentResults=የአሁኑ ውጤቶች
+# Option that downloads every application.
+adminApplicationsList.download.all=ሁሉም ውሂብ
+# Button that downloads applications as a CSV file.
+adminApplicationsList.download.csv=CSV አውርድ
+# Button that downloads applications as a JSON file.
+adminApplicationsList.download.json=JSON አውርድ
+# Screen reader label of the button that closes a dialog.
+adminApplicationsList.close=ዝጋ
+
+#------------------------------------------------------------------------------#
+#  ADMIN APPLICATION - text for viewing one submitted application              #
+#------------------------------------------------------------------------------#
+
+# Link back to the list of applications.
+adminApplication.back=ተመለስ
+# Heading with the program the application is for. {0} is the name of the program.
+adminApplication.program=ፕሮግራም፦ {0}
+# Label of the selector for the status of the application.
+adminApplication.status=ሁኔታ፦
+# Placeholder of the selector for the status of the application.
+adminApplication.status.placeholder=አንድ አማራጭ ይምረጡ፡-
+# Button that opens the note about the application, and the heading of the dialog it opens.
+adminApplication.note.edit=ማስታወሻ ያርትዑ
+# Button that opens a dialog for writing a note about the application.
+adminApplication.note.add=ማስታወሻ ያክሉ
+# Button that downloads the application as a PDF file.
+adminApplication.exportPdf=ወደ PDF ያውጡ
+# Shown instead of the date the application was submitted when the date is unknown.
+adminApplication.noSubmitTime=ያለ ማስረከብ የገባ ማመልከቻ  ጊዜው ምልክት ተደርጎበታል።
+# Heading of the dialog that confirms a status change.
+adminApplication.statusChange.heading=የዚህን ማመልከቻ ሁኔታ ይለውጡ?
+# When the applicant answered a question. {0} is a date.
+adminApplication.answeredOn=በ{0} ምላሽ ተሰጥቷል
+# Shown when an answer meets the eligibility requirements.
+adminApplication.eligible=ብቁነትን ያሟላል
+# Shown when an answer does not meet the eligibility requirements.
+adminApplication.notEligible=ብቁነትን አያሟላም
+# Screen reader label of the field for the note about the application.
+adminApplication.note.label=ማስታወሻ
+# Button that closes a dialog without saving.
+adminApplication.cancel=ተወው
+# Button that saves the note about the application.
+adminApplication.note.save=አስቀምጥ
+# Screen reader label of the button that closes a dialog.
+adminApplication.close=ዝጋ
+# Label preceding the old and new status of the application.
+adminApplication.statusChange.label=የሁኔታ ለውጥ፦
+# Follows the new status of the application.
+adminApplication.statusChange.visible=(ለአመልካች የሚታይ)
+# Label preceding the name of the applicant.
+adminApplication.statusChange.applicant=አመልካች፦
+# Label preceding the name of the program.
+adminApplication.statusChange.program=ፕሮግራም፦
+# Follows the name of the applicant.
+adminApplication.statusChange.noEmailContent=ኢሜይል አይቀበልም ምክንያቱም ለዚህ ሁኔታ የተቀመጠ ምንም የኢሜይል ይዘት የለም። ኢሜይል ወደዚህ ሁኔታ ለማከል ከእርስዎ CiviForm አስተዳዳሪ ጋር ያገናኙ።
+# Follows the name of the applicant.
+adminApplication.statusChange.noApplicantEmail=ለዚህ ለውጥ ኢሜይል አይቀበሉም ምክንያቱም የኢሜይል አድራሻ አላቀረቡም።
+# Label of a checkbox, as text before the name of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
+adminApplication.statusChange.notify.beforeName=ይህንን ለውጥ
+# Label of a checkbox, as text between the name and email address of the applicant. The full text reads "Notify (applicant) of this change at (email address)".
+adminApplication.statusChange.notify.beforeEmail=በሚከተለው ያሳውቁ
+# Button that confirms a status change.
+adminApplication.statusChange.confirm=አረጋግጥ
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM STATUSES                                                      #
+#------------------------------------------------------------------------------#
+
+# Heading of the page for managing the statuses applications to a program can have.
+adminProgramStatuses.heading=የማመልከቻ ሁኔታን ያስተዳድሩ
+# Button that opens the translations of the program.
+adminProgramStatuses.manageTranslations=ትርጉሞችን ያስተዳድሩ
+# Button that opens the dialog for creating a status, and the heading of that dialog.
+adminProgramStatuses.create=አዲስ ሁኔታ ይፍጠሩ
+# Number of statuses when there is exactly one.
+adminProgramStatuses.oneResult=1 ውጤት
+# Number of statuses when there is not exactly one. {0} is a number.
+adminProgramStatuses.results={0} ውጤቶች
+# Shown when the program has no statuses.
+adminProgramStatuses.none=ምንም ሁኔታዎች እስካሁን አልተፈጠሩም
+# Marks a status that emails applicants when they are given it.
+adminProgramStatuses.emailAdded=የማመልከቻ ማሳወቂያ ኢሜይል ታክሏል
+# Marks the status new applications are given.
+adminProgramStatuses.defaultStatus=ነባሪ ሁኔታ
+# Button that deletes a status.
+adminProgramStatuses.delete=ሰርዝ
+# Button that opens the dialog for editing a status.
+adminProgramStatuses.edit=አርትዕ
+# Heading of the dialog for editing a status.
+adminProgramStatuses.edit.heading=ይህንን ሁኔታ አርትዕ
+# Part of a sentence asking to confirm a change of the default status. It is followed by the new default status. {0} is the old default status.
+adminProgramStatuses.defaultChange.from=ከ{0} ወደ
+# Part of a sentence asking to confirm the default status when there was none before. It is followed by the new default status.
+adminProgramStatuses.defaultChange.to=ወደ
+# Warning shown when editing a status that emails applicants.
+adminProgramStatuses.emailDeletionWarning=የኢሜይል ዋና መልእክትን ማጽዳት ማናቸውንም የተሳሰሩ ትርጉሞች እንዲሁ እንደሚያጸዳ እባክዎ ልብ ይበሉ
+# Label of the checkbox that gives new applications this status.
+adminProgramStatuses.setDefault=እንደ ነባሪ ሁኔታ ያስቀምጡ
+# Button that saves a status.
+adminProgramStatuses.confirm=አረጋግጥ
+# Screen reader label of the button that closes a dialog.
+adminProgramStatuses.close=ዝጋ
+# Heading of the dialog that confirms deleting a status.
+adminProgramStatuses.delete.heading=ይህንን ሁኔታ ሰርዝ
+# Warning shown before deleting a status.
+adminProgramStatuses.delete.warning=ማስጠንቀቂያ፦ ይህ ለሁኔታ እና ለኢሜይል አካል ማንኛውንም የተተረጎመ ይዘት እንዲሁ ያስወግዳል።
+# Label of the field for the name of a status.
+adminProgramStatuses.name=የሁኔታ ስም
+# Label of the field for the email applicants get when they are given a status.
+adminProgramStatuses.emailBody=ስለ ሁኔታው ለውጥ ለአመልካቹ ኢሜይል ያድርጉ
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM TRANSLATIONS                                                  #
+#------------------------------------------------------------------------------#
+
+# Instructions at the top of the program translations page.
+adminProgramTranslations.instructions=መተርጎም ወደሚፈልጉት ቋንቋ(ዎች) ጽሑፍ ያስገቡ
+# Screen reader label of the links that switch which language is being translated.
+adminProgramTranslations.languageNav.ariaLabel=የትርጉም ቋንቋ
+# Heading above the program text that can be translated.
+adminProgramTranslations.details.heading=ለአመልካች የሚታዩ የፕሮግራም ዝርዝሮች
+# Link to edit the original English text.
+adminProgramTranslations.editDefault=(ነባሪ ያርትዑ)
+# Label of the field for the translated name of the program.
+adminProgramTranslations.details.name=የፕሮግራም ስም
+# Label of the field for the translated description of the program.
+adminProgramTranslations.details.description=የፕሮግራም መግለጫ
+# Label of the field for the translated message shown after applying to the program.
+adminProgramTranslations.details.confirmationMessage=ብጁ የማረጋገጫ ገጽ እይታ መልእክት
+# Label of the field for the translated description of the program image.
+adminProgramTranslations.details.imageDescription=የፕሮግራም ምስል መግለጫ
+# Label of the field for the translated short description of the program.
+adminProgramTranslations.details.shortDescription=አጭር የፕሮግራም መግለጫ
+# Heading above one step of how to apply. {0} is the number of the step.
+adminProgramTranslations.step.heading=የማመልከቻ ደረጃ {0}
+# Label of the field for the translated title of a step.
+adminProgramTranslations.step.title=ርዕስ
+# Label of the field for the translated description of a step.
+adminProgramTranslations.step.description=መግለጫ
+# Heading above one application status. {0} is the name of the status.
+adminProgramTranslations.status.heading=የማመልከቻ ሁኔታ፦ {0}
+# Label of the field for the translated name of a status.
+adminProgramTranslations.status.name=የሁኔታ ስም
+# Label of the field for the translated email applicants get when they are given a status.
+adminProgramTranslations.status.email=የኢሜይል ይዘት
+# Heading above one screen of the application. {0} is the number of the screen.
+adminProgramTranslations.screen.heading=ገጽ እይታ {0}
+# Label of the field for the translated name of a screen.
+adminProgramTranslations.screen.name=የገጽ እይታ ስም
+# Label of the field for the translated description of a screen.
+adminProgramTranslations.screen.description=የገጽ እይታ መግለጫ
+# Label of the field for the translated message shown to applicants who are not eligible because of their answers on a screen.
+adminProgramTranslations.screen.eligibilityMessage=የገጽ እይታ ብቁነት መልእክት
+# Button that saves the translations. {0} is the name of a language.
+adminProgramTranslations.save=የ{0} ዝመናዎችን ያስቀምጡ
+# Label above the original English text of a field being translated.
+adminProgramTranslations.englishText=የእንግሊዝኛ ጽሑፍ፦
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM FORM - text for creating and editing programs                 #
+#------------------------------------------------------------------------------#
+
+# Note at the top of the program form. {0} is a red asterisk.
+adminProgramForm.requiredFieldsNote=ማስታወሻ፦ {0} የተደረጉ መስኮች ያስፈልጋሉ።
+# Heading above the main settings of the program.
+adminProgramForm.setup.heading=የፕሮግራም ቅንብር
+# Label of the field for the name of the program.
+adminProgramForm.name=የፕሮግራም ስም
+# Label of the field for the short description of the program.
+adminProgramForm.shortDescription=ለሕዝቡ የዚህ ፕሮግራም አጭር መግለጫ። ከፍተኝዐው 100 ቁምፊዎች።
+# Label of the field for the unique identifier of a new program.
+adminProgramForm.slug.new=የፕሮግራም slug ይፍጠሩ። ይህ slug ንኡስ ፊደላት፣ ቁጥሮች እና ሰረዞችን ብቻ መያዝ ይችላሉ። በፕሮግራሙ የአመልካች የሚታይ URL ውስጥ ይታያል (ለውጫዊ ፕሮግራሞች ካልሆነ በቀር)፣ እና በኋላ ላይ ሊቀየር አይችልም።
+# Label of the unique identifier of a program hosted on another website.
+adminProgramForm.slug.external=የፕሮግራም መታወቂያ። ይህ መታወቂያ ሊለወጥ አይችልም።
+# Label of the URL of the program.
+adminProgramForm.slug.url=የዚህ ፕሮግራም URL። ይህ URL ሊለወጥ አይችልም
+# Label of the field for a note about the program that only admins see.
+adminProgramForm.adminNote=ለአስተዳደራዊ አጠቃቀም ብቻ ያለ የፕሮግራም ማስታወሻ
+# Heading above the types a program can have.
+adminProgramForm.type.heading=የፕሮግራም አይነት
+# Option for a program applicants apply to in CiviForm.
+adminProgramForm.type.default=CiviForm ፕሮግራም
+# Explanation of the CiviForm program option.
+adminProgramForm.type.default.description=የዚህ ፕሮግራም የመረጃ ካርድ በCiviForm ገጽ እይታ ላይ ያሉ የፕሮግራም ዝርዝሮችን ይከፍታል።
+# Option for a program that is hosted on another website.
+adminProgramForm.type.external=ውጫዊ ፕሮግራም
+# Explanation of the external program option.
+adminProgramForm.type.external.description=የዚህ ፕሮግራም የመረጃ ካርድ በውጫዊ ድር ጣቢያ ላይ የፕሮግራም ዝርዝሮችን ይከፍታል።
+# Option for the program that helps applicants find other programs.
+adminProgramForm.type.preScreener=ቅድመ-ልየታ አድራጊ
+# Explanation of the pre-screener option.
+adminProgramForm.type.preScreener.description=የዚህ ፕሮግራም የመረጃ ካርድ  በፕሮግራሞች እና አገልግሎቶች ገጽ ላይ ሁልጊዜ ይታያል። አንድ ፕሮግራም ብቻ ለዪ አካል ሊሆን ይችላል።
+# Heading above the options for whether applicants who are not eligible can apply.
+adminProgramForm.eligibility.heading=የፕሮግራም ብቁነት በር
+# Option that stops applicants who are not eligible from applying.
+adminProgramForm.eligibility.gating=ነዋሪዎች ሁሉንም የብቁነት መስፈርቶች ካሟሉ ብቻ ማመልከቻዎች እንዲያስገቡ ይፍቀዱላቸው።
+# Option that lets applicants who are not eligible apply.
+adminProgramForm.eligibility.notGating=ነዋሪዎች ሁሉንም የብቁነት መስፈርቶች ባያሟሉም እንኳን ማመልከቻዎች እንዲያስገቡ ይፍቀዱላቸው።
+# Heading above the setting that scores applications based on their answers.
+adminProgramForm.scoring.heading=የማመልከቻ ነጥብ አሰጣጥ - ለሚገቡ ማመልከቻዎች የመልስ ምርጫ ነጥቦችን ይተግብሩ
+# Label of the checkbox that scores applications based on their answers.
+adminProgramForm.scoring.enable=የማመልከቻ ነጥብ አሰጣጥን ያንቁ
+# Heading above the categories a program can be tagged with.
+adminProgramForm.categories.heading=ለማግኘት ቀላል ለማድረግ ይህንን ፕሮግራም በ1 ወይም ከዚያ በላይ ምድቦች መለያ ይስጡ
+# Heading above the options for who can see the program.
+adminProgramForm.visibility.heading=የፕሮግራም እይታ
+# Option that shows the program to everyone.
+adminProgramForm.visibility.public=በይፋ የሚታይ
+# Option that leaves the program out of the list applicants see.
+adminProgramForm.visibility.hidden=ከአመልካቾች ይደብቁ። ልዩ የፕሮግራም አገናኝ ያላቸው ግለሰቦች ብቻ ይህንን ፕሮግራም መዳረስ ይችላሉ።
+# Option that shows the program only to trusted intermediaries, who apply on behalf of clients.
+adminProgramForm.visibility.tiOnly=ታማኝ የመካከለኛ አካላት ብቻ
+# Option that shows the program only to trusted intermediaries the admin selects.
+adminProgramForm.visibility.selectedTi=ለተመረጡ የመካከለኛ አካላት ብቻ የሚታይ
+# Option that turns off the program.
+adminProgramForm.visibility.disabled=ተሰናክሏል
+# Label of the field for the URL of a program hosted on another website.
+adminProgramForm.externalLink=ከፕሮግራም ድረገጽ ጋር ያገናኙ
+# Heading above the email notification setting.
+adminProgramForm.notifications.heading=የኢሜይል ማሳወቂያዎች
+# Label of the checkbox that emails program admins about new applications.
+adminProgramForm.notifications.allSubmissions=አንድ ማመልከቻ በገባ በእያንዳንዱ ጊዜ ለፕሮግራም አስተዳዳሪዎች የኢሜይል ማሳወቂያ ይላኩ
+# Heading above the setting that requires applicants to log in.
+adminProgramForm.loginOnly.heading=በመለያ የመግቢያ ማመልከቻዎች
+# Label of the checkbox that requires applicants to log in.
+adminProgramForm.loginOnly.require=ለዚህ ፕሮግራም ለማመልከት በመለያ ለመግባት ማመልከቻዎችን ይጠይቁ
+# Heading above the long description of the program.
+adminProgramForm.overview.heading=የፕሮግራም ጠቅላላ እይታ
+# Label of the field for the long description of the program.
+adminProgramForm.overview.description=የረጅም ፕሮግራም መግለጫ
+# Heading above the steps that tell applicants how to apply.
+adminProgramForm.steps.heading=እንዴት እንደሚያመለክቱ
+# Label of the field for the title of a step. {0} is the number of the step.
+adminProgramForm.steps.title=ደረጃ {0} ርዕስ
+# Label of the field for the description of a step. {0} is the number of the step.
+adminProgramForm.steps.description=ደረጃ {0} መግለጫ
+# Heading above the message shown after an application is submitted.
+adminProgramForm.confirmation.heading=የማረጋገጫ መልእክት
+# Heading above a preview of the confirmation message.
+adminProgramForm.confirmation.preview=አሁናዊ የማረጋገጫ መልእክት ቅድመ እይታ፦
+# Label of the field for the confirmation message.
+adminProgramForm.confirmation.message=ማመልከቻ ከገባ በኋላ በማረጋገጫ ገጽ ላይ የሚታይ ብጁ መልእክት። የማመልከቻ ሂደቱን ቀጣይ እርምጃዎች ለማስረዳት እና/ወይም ለማመልከት ሌሎች ፕሮግራሞችን ለማጉላት ይህንን መልእክት መጠቀም ይችላሉ።
+# Button that saves a new program and goes to the next step of creating it.
+adminProgramForm.saveAndContinue=ወደሚቀጥለው እርምጃ ለመቀጠል ያስቀምጡ እና ይቀጥሉ
+# Button that saves changes to the program.
+adminProgramForm.save=ያስቀምጡ
+# Link to the questions in the program. It is followed by an arrow.
+adminProgramForm.manageQuestions=ጥያቄዎችን ያስተዳድሩ
+# Heading of the dialog shown when another program is already the pre-screener.
+adminProgramForm.preScreenerChange.heading=የቅድመ ለዪ ለውጥን ያረጋግጡ?
+# Text before the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
+adminProgramForm.preScreenerChange.beforeName=የቅድመ ለዪ ወደ አሁናዊ
+# Text after the name of the current pre-screener. The full text reads "The pre-screener will be updated from (program) to the current program."
+adminProgramForm.preScreenerChange.afterName=ፕሮግራም ይዘምናል።
+# Question asked before changing which program is the pre-screener.
+adminProgramForm.preScreenerChange.question=ለውጡን ለማረጋገጥ ይፈልጋሉ?
+# Button that confirms changing which program is the pre-screener.
+adminProgramForm.preScreenerChange.confirm=አረጋግጥ
+# Screen reader label of the button that closes a dialog.
+adminProgramForm.close=ዝጋ
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM ADMINS - text for managing who administers a program          #
+#------------------------------------------------------------------------------#
+
+# Link back to the list of programs.
+adminProgramAdmins.back=ተመለስ
+# Heading of the page for managing who administers a program. {0} is the name of the program.
+adminProgramAdmins.heading=ለፕሮግራም አስተዳዳሪዎችን ያስተዳድሩ፦ {0}
+# Label of the field for the email address of an admin to add to the program.
+adminProgramAdmins.add.email=የአስተዳዳሪ ኢሜይል አድራሻ (የኢሜይል አድራሻ  በአብይ እና በንኡስ ፊደላት ልዩነቶች ስሱ ነው)
+# Button that adds an admin to the program.
+adminProgramAdmins.add.submit=አክል
+# Heading above the list of admins of the program.
+adminProgramAdmins.existing.heading=ነባር አስተዳዳሪዎች
+# Column header for the email address of an admin.
+adminProgramAdmins.existing.email=የአስተዳዳሪ ኢሜይል
+# Column header for the button that removes an admin.
+adminProgramAdmins.existing.actions=እርምጃዎች
+# Button that removes an admin from the program.
+adminProgramAdmins.existing.delete=ሰርዝ
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM EXPORT                                                        #
+#------------------------------------------------------------------------------#
+
+# Link back to the list of programs.
+adminProgramExport.back=ወደ ሁሉም ፕሮግራሞች ይመለሱ
+# Heading of the page for exporting a program to another CiviForm environment.
+adminProgramExport.heading=ፕሮግራም ወደውጪ ላክ
+# Instructions for exporting a program.
+adminProgramExport.description=ፕሮግራም ወደ ውጪ ለመላክ፣ ወይም የJSON ፋይል ይዘትን ይቅዱ ወይም የJSON ፋይልን ወደ አካባቢዎ መሳሪያ ያውርዱ።
+# Heading above the exported program. {0} is the name of the program.
+adminProgramExport.json.heading=JSON ወደውጪ መላክ ለ{0}
+# Button that copies the exported program.
+adminProgramExport.json.copy=JSON ይቅዱ
+# Button that downloads the exported program.
+adminProgramExport.json.download=JSON ያውርዱ
+# Screen reader label of the field that contains the exported program.
+adminProgramExport.json.label=የፕሮግራም JSON
+
+#------------------------------------------------------------------------------#
+#  ADMIN PROGRAM IMPORT                                                        #
+#------------------------------------------------------------------------------#
+
+# Link back to the list of programs.
+adminProgramImport.back=ወደ ሁሉም ፕሮግራሞች ይመለሱ
+# Heading of the page for importing a program from another CiviForm environment.
+adminProgramImport.heading=ነባር ፕሮግራም ያስመጡ
+# Explanation of importing a program.
+adminProgramImport.description=በሌላ አካባቢ የሚገኝ ፕሮግራምን ወደዚህ አካባቢ ያስገቡ።
+# Heading above the steps for importing a program.
+adminProgramImport.steps.heading=አንድን ፕሮግራም እንዴት ማስገባት እንደሚቻል
+# Title of a step for importing a program.
+adminProgramImport.steps.export.heading=ከእርስዎ ሌላ አካባቢ የእርስዎን ፕሮግራም ያስወጡ
+# Description of a step for importing a program.
+adminProgramImport.steps.export.description=ፕሮግራምዎን ይፈልጉ እና ከተጨማሪ ፍሰት ምናሌ ውስጥ "ፕሮግራም ወደውጪ ላክ" የሚለውን ይምረጡ። ከዚያም የJSON ኮዱን ይቅዱ ወይም ያውርዱ።
+# Title of a step for importing a program.
+adminProgramImport.steps.paste.heading=የJSON ኮድን ከታች ባለው መስክ ላይ ይለጥፉ
+# Description of a step for importing a program.
+adminProgramImport.steps.paste.description=በእርስዎ አሳሽ ውስጥ ወይም በአካባቢዎ መሳሪያ ላይ የJSON ኮድን ያግኙ። ኮዱን ወደታችኛው መስክ ይቅዱ እና ይለጥፉ።
+# Title of a step for importing a program.
+adminProgramImport.steps.preview.heading=ከማስቀመጥዎ በፊት የፕሮግራሙን ቅድመ እይታ ይመልከቱ
+# Description of a step for importing a program.
+adminProgramImport.steps.preview.description=የእርስዎን የፕሮግራም መረጃ፣ ስም እና ጥያቄዎች ለማናቸውም ስህተቶች ይገምግሙ። የሆነ ነገር ከቦታው የተዛባ ከመሰለ፣ መሰረዝ እና ሂደቱን እንደገና መጀመር ይችላሉ።
+# Title of a step for importing a program.
+adminProgramImport.steps.save.heading=ፕሮግራምዎን ያስቀምጡ
+# Description of a step for importing a program.
+adminProgramImport.steps.save.description=ፕሮግራሙን ወደ እዚህ አካባቢ ለማስቀመጥ አስቀምጥ የሚለውን ጠቅ ያድርጉ። እርስዎ አሁን በፕሮግራም ዝርዝርዎ ውስጥ መመልከት ይገባዎታል።
+# Heading above the form for importing a program.
+adminProgramImport.json.heading=የፕሮግራም ማስገባት
+# Instructions above the form for importing a program.
+adminProgramImport.json.instructions=ፕሮግራም ለማስገባት፣ የJSON ፋይል ይዘትን ይቅዱ እና ከታች ባለው ሳጥን ውስጥ ይለጥፉ።
+# Note about the largest program that can be imported.
+adminProgramImport.json.sizeNote=ማስታወሻ፦ ከ256,000 ቁምፊዎች በላይ የሆኑ ፕሮግራሞች ስህተት ያመጣሉ። ትልቅ ፕሮግራምን ማስገባት ከፈለጉ፣ እባክዎ የምህንድስና ቡድንን ያነጋግሩ።
+# Screen reader label of the field for the program to import.
+adminProgramImport.json.label=ፕሮግራም JSON
+# Placeholder of the field for the program to import.
+adminProgramImport.json.placeholder=የJSON ፋይል ይዘቶችን ወደዚህ ሳጥን ይለጥፉ።
+# Button that shows a preview of the program to import.
+adminProgramImport.json.preview=የፕሮግራም ቅድመ እይታን ይመልከቱ
+# Button that restarts importing a program after an error.
+adminProgramImport.tryAgain=እንደገና ይሞክሩ
+# Heading above the preview of the program to import.
+adminProgramImport.preview.heading=የፕሮግራም ቅድመ እይታ
+# Instructions above the preview of the program to import.
+adminProgramImport.preview.review=እባክዎ ስሙን እና ዝርዝሮችን ከማስቀመጥዎ በፊት ይገምግሙ።
+# Unique name of the program to import. {0} is the name.
+adminProgramImport.preview.adminName=የአስተዳዳሪ ስም፡ {0}
+# Heading above options for all questions that already exist in this environment.
+adminProgramImport.duplicates.all.heading=ሁሉንም የተደጋገሙ ጥያቄዎች እንዴት ለመፍታት ይፈልጋሉ?
+# Explanation of the options for all questions that already exist in this environment.
+adminProgramImport.duplicates.all.description=ለማንኛውም ግላዊ ጥያቄ አማራጭን መምረጥ ይህንን ምርጫ ይሽራል
+# Option to choose what to do with each question that already exists.
+adminProgramImport.duplicates.all.decideForEach=ለእያንዳንዱ የድግግሞሽ ጥያቄ በግል ይወስኑ
+# Option to use the questions that already exist.
+adminProgramImport.duplicates.all.useExisting=ነባር ጥያቄዎችን ይጠቀሙ
+# Option to create copies of the questions that already exist.
+adminProgramImport.duplicates.all.createDuplicates=አዲሱን የድግግሞሽ ጥያቄዎች ይፍጠሩ
+# Option to replace the questions that already exist.
+adminProgramImport.duplicates.all.overwrite=የነባር ጥያቄዎች ሁሉንም ቅጽበቶች በላዩ ላይ ይጻፉ
+# Button that saves the imported program.
+adminProgramImport.preview.save=አስቀምጥ
+# Button that discards the preview and restarts importing a program.
+adminProgramImport.preview.startOver=ሰርዝ እና እንደገና ጀምር
+# Marks a question that already exists in this environment.
+adminProgramImport.question.duplicate=የተደጋገመ ጥያቄ
+# Marks a question that does not exist in this environment yet.
+adminProgramImport.question.new=አዲስ ጥያቄ
+# Unique name of a question. {0} is the name.
+adminProgramImport.question.adminId=የአስተዳዳሪ መለያ፦ {0}
+# Follows an answer option. {0} is the number of points the option is worth.
+adminProgramImport.question.score=(ነጥብ፦ {0})
+# Heading above options for one question that already exists in this environment.
+adminProgramImport.duplicates.one.heading=ይህንን የድግግሞሽ ጥያቄ እንዴት ለመፍታት ይፈልጋሉ?
+# Note shown for an enumerator, a question that asks applicants to list entities such as household members.
+adminProgramImport.duplicates.one.repeatedAlsoDuplicated=በዚህ ቆጣሪ የሚቀርቡ ተደጋጋሚ ጥያቄዎች እንዲሁ እንደ «አዲስ የተደጋገመ ጥያቄ ፍጠር» ተደርገው ይዋቀራሉ።
+# Note shown for a question that is repeated for each entity listed in an enumerator.
+adminProgramImport.duplicates.one.optionsDisabled=አንዳንድ አማራጮች ተሰናክለዋል ምክንያቱም የተሳሰረው ቆጣሪ "አዲስ የተደገመ ጥያቄ ፍጠር" በሚለው ተቀናብሯል።
+# Option as text before the "existing question" link.
+adminProgramImport.duplicates.one.useExisting.beforeLink=የሚከተለውን ይጠቀሙ
+# Option to create a copy of a question that already exists.
+adminProgramImport.duplicates.one.createDuplicate=አዲስ የየደገመ ጥያቄ ይፍጠሩ
+# Option as text before the "existing question" link.
+adminProgramImport.duplicates.one.overwrite.beforeLink=የነባር ጥያቄ
+# Visible text of the link to a question that already exists.
+adminProgramImport.duplicates.one.linkText=ሁሉንም ቅጽበቶች በላዩ ላይ ይጽፉ
+# Heading shown after a program is imported.
+adminProgramImport.saved.heading=የእርስዎ ፕሮግራም በስኬት ገብቷል
+# Message shown after a program is imported. {0} is the name of the program.
+adminProgramImport.saved.description={0} እና ጥያቄዎቹ ወደ እርስዎ የፕሮግራም ዳሽቦርድ መጥቷል። ለመመልከት፣ የፕሮግራም ዳሽቦርዱን ይጎብኙ።
+# Button that opens the imported program.
+adminProgramImport.saved.viewProgram=ፕሮግራም ይመልከቱ
+# Button that restarts the import page for another program.
+adminProgramImport.saved.importAnother=ሌላ ፕሮግራም ያስመጡ
 
 #------------------------------------------------------------------------------#
 #  ADMIN REPORTING                                                             #
 #------------------------------------------------------------------------------#
 
-# Caption for the table showing submissions by program
-caption.submissionsByProgram=በፕሮግራም የተደራጁ ማመልከቻዎች (ሁሉም ፕሮግራሞች)
+# Caption for the table showing submissions by program. CiviForm admins see every program; program admins see only the programs they administer.
+caption.submissionsByProgram.v2=ማስገባቶች በፕሮግራም
 # Column header for program name
 content.program=ፕሮግራም
 # Column header for number of submissions
@@ -1320,10 +2353,41 @@ content.timeToCompleteP75=ማጠናቀቂያ ጊዜ (ገጽ75)
 content.timeToCompleteP99=ማጠናቀቂያ ጊዜ (ገጽ99)
 # Text on button to download CSV file
 button.downloadCsv=CSV አውርድ
-# Caption for the table showing submissions by month
-caption.submissionsByMonth=በወር የተደራጁ ማመለክቻዎች (ሁሉም ፕሮግራሞች)
+# Caption for the table showing submissions by month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
+caption.submissionsByMonth.v2=ማስገባቶች በወር
 # Column header for month
 content.month=ወር
+# Heading above the numbered notes that explain the time to complete columns in a reporting table
+heading.reportingNotes=ማስታወሻ
+# Screen reader label for a numbered link in a reporting table column header that jumps to the matching note below the table. {0} is the note number.
+link.ariaLabel.reportingNote=ማስታወሻ {0}
+# Note explaining the 25th percentile time to complete column in a reporting table
+content.reportingNoteP25=በዚህ ጊዜ ውስጥ ወይም ከዚህ ባነሰ ያጠናቀቁ ፈጣኖቹ 25 በመቶ አመልካቾች።
+# Note explaining the median time to complete column in a reporting table
+content.reportingNoteMedian=በዚህ ጊዜ ወይም ወይም ከዚህ ባነሰ ያጠናቀቁ ከሁሉም አመልካቾች ግማሽ የሆኑት።
+# Note explaining the 75th percentile time to complete column in a reporting table
+content.reportingNoteP75=ኣብዛኞቹ አመልካቾች (75 በመቶ) በዚህ ሰዓት ወይም ከዚህ በታች አጠናቅቀዋል።
+# Note explaining the 99th percentile time to complete column in a reporting table
+content.reportingNoteP99=ሁሉም አመልካቾች ማለት ይቻላል (99 በመቶ) በዚህ ሰዓት ወይም ከዚህ በታች አጠናቅቀዋል።
+
+# Heading for the reporting table of completion times for each program.
+adminReporting.byProgram.heading=የማጠናቀቂያ ጊዜ በፕሮግራም (የሁሉም ጊዜ)
+# Heading for the reporting table of completion times for each month, totaled across the programs the admin can see. CiviForm admins see every program; program admins see only the programs they administer.
+adminReporting.byMonth.heading=የማጠናቀቂያ ጊዜ በወር
+# Subheading below the program name on a single program's reporting page.
+adminReporting.program.subheading=የማጠናቀቂያ ጊዜ በወር
+# Reporting table column header for the number of submitted applications.
+adminReporting.column.totalSubmissions=ጠቅላላ ማስገባቶች
+# Reporting table column header for the 25th percentile time to complete an application.
+adminReporting.column.p25=25ኛ ፐርሰንታይል
+# Reporting table column header for the 50th percentile (median) time to complete an application.
+adminReporting.column.p50=50ኛ ፐርሰንታይል (መካከለኛ)
+# Reporting table column header for the 75th percentile time to complete an application.
+adminReporting.column.p75=75ኛ ፐርሰንታይል
+# Reporting table column header for the 99th percentile time to complete an application.
+adminReporting.column.p99=99ኛ ፐርሰንታይል
+# Screen reader label for the link from a reporting note back to its column header. {0} is the note number.
+adminReporting.noteBackLink.ariaLabel=ወደ {0} ማጣቀሻ ይመለሱ
 
 #------------------------------------------------------------------------------#
 #  ADMIN REPORTING PROGRAM                                                     #
@@ -1425,7 +2489,113 @@ adminSchemaViewer.selectStatus=ሁነታ፦
 # Label for the OpenAPI version selector on the schema viewer page.
 adminSchemaViewer.selectVersion=የOpenApi ሥሪት፦
 # Error generating OpenAPI YAML
-adminSchemaViewer.yamlError=በ'{2}' ደረጃ ላይ ለ'{1}' ፕሮግራም የOpenApi ሥሪት '{0}'ን ማመንጨት አልተቻለም።
+adminSchemaViewer.yamlError=በ''{2}'' ደረጃ ላይ ለ''{1}'' ፕሮግራም የOpenApi ሥሪት ''{0}''ን ማመንጨት አልተቻለም።
+
+#------------------------------------------------------------------------------#
+#  ADMIN API KEYS                                                              #
+#------------------------------------------------------------------------------#
+
+# Button on the API keys list page that opens the form for creating an API key.
+adminApiKeys.index.newKey=አዲስ API ቁልፍ
+# Screen reader label for the links that filter the API keys list by active, retired, or expired.
+adminApiKeys.index.statusNav.ariaLabel=API የቁልፍ ሁኔታ
+# Message shown when the API keys list is empty. {0} is the lowercase status being viewed, such as "active".
+adminApiKeys.index.noKeysFound=ምንም {0} API ቁልፎች አልተገኙም።
+# Label shown before the ID of an API key.
+adminApiKeys.card.id=መለያ፦
+# Label shown before the IP subnets allowed to use an API key.
+adminApiKeys.card.allowedSubnets=የሚፈቀዱ subnets፦
+# Label shown before the date an API key expires.
+adminApiKeys.card.expiresOn=የአገልግሎት ጊዜው የሚያበቃው በ፦
+# When an API key was created. {0} is a date.
+adminApiKeys.card.created=የተፈጠረው {0}
+# Who created an API key. {0} identifies the admin who created it.
+adminApiKeys.card.createdBy=የተፈጠረው በ{0}
+# The IP address that last used an API key. {0} is an IP address, or "N/A" if the key has not been used.
+adminApiKeys.card.lastUsedBy=ለመጨረሻ ጊዜ ጥቅም ላይ የዋለው በ{0}
+# How many times an API key has been used. {0} is a number.
+adminApiKeys.card.callCount=የጥሪ ቁጥር፦ {0}
+# When an API key was retired. {0} is a date.
+adminApiKeys.card.retired=ጡረታ የወጣው {0}
+# Column header for the name of a program an API key can access.
+adminApiKeys.card.programName=የፕሮግራም ስም
+# Column header for the URL-friendly identifier of a program an API key can access.
+adminApiKeys.card.programSlug=የፕሮግራም slug
+# Column header for the type of access an API key has to a program.
+adminApiKeys.card.permission=ፈቃድ
+# Button that permanently disables an API key.
+adminApiKeys.card.retireKey=የጡረታ ቁልፍ
+# Message shown instead of the new API key form when there are no published programs.
+adminApiKeys.new.noPrograms=API ቁልፍ ከመጠቀምዎ በፊት አንድ ፕሮግራም መፍጠር እና ማተም አለብዎት።
+# Heading for the name section of the new API key form.
+adminApiKeys.new.name.heading=ስም
+# Description of the name section of the new API key form.
+adminApiKeys.new.name.description=ይህንን API ቁልፍ በUI ውስጥ ለመለየት በሰው የሚነበብ ስም።
+# Label for the name field on the new API key form.
+adminApiKeys.new.name.label=API የቁልፍ ስም
+# Heading for the expiration section of the new API key form.
+adminApiKeys.new.expiration.heading=የአገልግሎት ማብቂያ ቀን
+# Description of the expiration section of the new API key form.
+adminApiKeys.new.expiration.description=ይህ የAPI ቁልፍ ከዚህ በኋላ አገልግሎት የማይሰጥበትን ቀን ይግለጹ። የአገልግሎት ማብቂያ ቀኑ API ቁልፉ ከተፈጠረ በኋላ አርትዕ ሊደረግ ይችላል። የAPI ቁልፎች የአገልግሎት ጊዜያቸውን እንዲጨርሱ መፍቀድ እና አዳዲሶችን መፍጠር፣ አንድ ቁልፍ ቢሰረቅ፣ ጊጂ ተጠቃሚዎች መዳረሻ እንዳጡ ለማረጋገጥ ያስችላል። ከፍተኛ ጥንቃቄ ለሚያስፈልገው ውሂብ፣ በሳምንት አንዴ ወይም በወር አንዴ የአገልግሎት ጊዜ የሚያበቃባቸው ቁልፎች እንዲሆኑ ይመከራል። በአብዛኞቹ ጊዜያት በአመት አንዲሆን ተቀባይነት አለው።
+# Label for the expiration date field on the new API key form.
+adminApiKeys.new.expiration.label=የአገልግሎት ጊዜ ማብቂያ ቀን
+# Heading for the allowed IP addresses section of the new API key form.
+adminApiKeys.new.subnet.heading=የተፈቀዱ የአይፒ አድራሻዎች
+# Description of the allowed IP addresses section as text before the CIDR notation link.
+adminApiKeys.new.subnet.description.beforeLink=ተከታዩን በመጠቀም አንድ ወይም ከዚያ በላይ በነጠላ ሰረዝ የተለዩ subnet ይግለጹ
+# Visible text of the link to an explanation of CIDR notation, a format for writing IP address ranges.
+adminApiKeys.new.subnet.description.linkText=CIDR ማስታወሻ
+# Description of the allowed IP addresses section as text after the CIDR notation link.
+adminApiKeys.new.subnet.description.afterLink=ኤፒአይ ለመጥራት የተፈቀደለት። የኤፒአይ ቁልፉ ከተፈጠረ በኋላ subnet  አርትዕ ሊደረግ ላይችል ይችላል። አንድ የአይፒ አድራሻ በ/32 ማስክ ሊገለጽ ይችላል። ለምሳሌ፣ "8.8.8.8/32" የአይፒ 8.8.8.8.8 ብቻ የኤፒአይ ቁልፉን እንዲጠቀም ይፈቅዳል። ሁሉም የአይፒ አድራሻዎች ሊፈቀዱ ይችላሉ፣ ነገር ግን ይህ በደህንነት ምክንያቶች በጥብቅ የተከለከለ ነው ምክንያቱም ከበይነመረቡ ጋር የተገናኘ ማንኛውም ኮምፒውተር ቁልፉን ካገኘ እንዲጠቀምበት ያስችለዋል። ምንም እንኳን ይህ ባይመከርም ሁሉም የአይፒ አድራሻዎች በ0.0.0.0/0 እሴት ሊፈቀዱ ይችላሉ።
+# Label for the allowed subnets field on the new API key form.
+adminApiKeys.new.subnet.label=ኤፒአይ ቁልፍ subnet
+# Heading for the allowed programs section of the new API key form.
+adminApiKeys.new.programs.heading=የተፈቀዱ ፕሮግራሞች
+# Description of the allowed programs section of the new API key form.
+adminApiKeys.new.programs.description=ይህ ቁልፍ የንባብ መዳረሻን የሚፈቅድባቸው ፕሮግራሞችን ይምረጡ።
+# Error shown when the new API key form is submitted with no programs selected.
+adminApiKeys.new.programs.error=ስህተት፦ እርስዎ ቢያንስ አንድ ፕሮግራም መምረጥ አለብዎት።
+# Button that submits the new API key form.
+adminApiKeys.new.save=አስቀምጥ
+# Cancel button on the new API key form, returns to the API keys list.
+adminApiKeys.new.cancel=ተወው
+# Heading on the page that shows the credentials of a newly created API key.
+adminApiKeys.credentials.heading=ምስክርነቶች
+# Warning that the credentials of a newly created API key are only shown once.
+adminApiKeys.credentials.copyWarning=እባክዎ የእርስዎን API ምስክርነቶች ይቅዱ እና በተጠበቀ ቦታ ያከማቿቸው። ይህ ከCiviForm የሚያገኙትን ሚስጥር የሚቀዱበት ብቸኛው እድል ነው፣ ገጹን ካደሱት ወይም ወደሌላ ከሄዱ፣ የሚስጥር እሴቱን መመለስ አይችሉም እና በዚህ ፈንታ አዲስ ቁልፍ መፍጠር ያስፈልግዎታል።
+# Explanation of the credential formats as text before the API documentation link.
+adminApiKeys.credentials.usage.beforeLink=የAPI ምስክርነቶች እንደ ነጠላ ቶከን ("የAPI  የሚስጥር ቶከን") ወይም የተጠቃሚ ስም/የይለፍ ቃል ጥምረት ሆነው ይገኛሉ፣ ይህም በእርስዎ የAPI ደንበኛ ፍላጎቶች ላይ ይመሰረታል። የ
+# Visible text of the API documentation link on the credentials page.
+adminApiKeys.credentials.usage.linkText=API ሰነድን
+# Explanation of the credential formats as text after the API documentation link.
+adminApiKeys.credentials.usage.afterLink=ለዝርዝሮች ይመልከቱ።
+# Label preceding the secret token of a newly created API key.
+adminApiKeys.credentials.secretToken=API የሚስጥር ቶከን
+# Label preceding the username of a newly created API key.
+adminApiKeys.credentials.username=API የተጠቃሚ ስም
+# Label preceding the password of a newly created API key.
+adminApiKeys.credentials.password=API የይለፍ ቃል፦
+
+#------------------------------------------------------------------------------#
+#  ADMIN SETTINGS                                                              #
+#------------------------------------------------------------------------------#
+
+# Heading of the admin settings page.
+adminSettings.heading=ቅንብሮች
+# Screen reader label for the side navigation that links to each section of the admin settings page.
+adminSettings.sectionsNav.ariaLabel=የቅንብሮች ክፍሎች
+# Button that saves the admin settings form.
+adminSettings.saveChanges=ለውጦችን ይቀይሩ
+# Error shown when the admin settings form could not be saved because of invalid values.
+adminSettings.saveError=ያ ዝመና ትክክል አይመስልም። እባክዎ በቅጹ ላይ ያሉትን ስህተቶች ያስተካክሉ እና እንደገና ለማስቀመጥ ይሞክሩ።
+# Placeholder shown in a setting field that has no value.
+adminSettings.emptyPlaceholder=ባዶ
+# Option that turns a setting on.
+adminSettings.true=እውነት
+# Option that turns a setting off.
+adminSettings.false=ሐሰት
+# Note shown under a setting that cannot be edited.
+adminSettings.readOnly=ንባብ ብቻ
 
 #------------------------------------------------------------------------------#
 #  DEV TOOLS - text for the developer tools page                               #
@@ -1493,3 +2663,89 @@ devtools.session.description=
 devtools.session.pac4j=
 # Button text to view the current Play session.
 devtools.session.play=
+
+# Heading for the debug tools section of the dev tools page.
+devtools.debug.title=እክሎችን የማስተካከያ መሳሪያዎች
+# Description for the debug tools section of the dev tools page.
+devtools.debug.description=እክሎችን የማስተካከያ ድጋፎች
+# Button text to log blank lines to the server console.
+devtools.debug.logBlankLines=ባዶ መስመሮችን ወደ ኮንሶል ያስገቡ
+
+#------------------------------------------------------------------------------#
+#  DEV ADDRESS CHECKER - text for the developer address tools page             #
+#------------------------------------------------------------------------------#
+
+# Link from the address tools page back to the dev tools page.
+devtools.addressChecker.back=ወደ አበልጻጊ መሳሪያዎች ይመለሱ
+# Heading for the summary of the current address settings.
+devtools.addressChecker.settings.heading=አሁናዊ የአድራሻ ቅንብሮች
+# Label preceding whether address correction is enabled.
+devtools.addressChecker.settings.correction=የአድራሻ ማስተካከያ፦
+# Label preceding whether address validation is enabled.
+devtools.addressChecker.settings.validation=የአድራሻ ማረጋገጫ፦
+# Shown when an address setting is turned on.
+devtools.addressChecker.settings.enabled=ነቅቷል
+# Shown when an address setting is turned off.
+devtools.addressChecker.settings.disabled=ተሰናክሏል
+# Heading for the list of URLs used to look up address candidates.
+devtools.addressChecker.settings.findCandidatesUrls=የአድራሻ እጪዎች ዩአርኤል(ሎች)ን ያግኙ
+# Heading for the list of URLs used to validate service areas.
+devtools.addressChecker.settings.serviceAreaUrls=የአገልግሎት አካባቢ ማረጋገጫ ዩአርኤል(ሎች)
+# Heading and submit button of the form that looks up corrections for an address.
+devtools.addressChecker.correctAddress=ትክክለኛው አድራሻ
+# Heading and submit button of the form that checks whether a location is in a service area.
+devtools.addressChecker.checkServiceArea=የአገልግሎት አካባቢን ያረጋግጡ
+# Button that clears a form on the address tools page.
+devtools.addressChecker.reset=ዳግም ጀምር
+# Tooltip on the asterisk that marks a required field.
+devtools.addressChecker.required=ያስፈልጋል
+# Text preceding the list of reasons an address tool is unavailable.
+devtools.addressChecker.likelyReasons=ሊሆኑ የሚችሉ ምክንያቶች፦
+# Reason an address tool is unavailable. {0} is the name of a server setting.
+devtools.addressChecker.noEndpoints={0} ምንም የመጨረሻ ነጥቦች የሉትም
+# Reason an address tool is unavailable. {0} is the name of a server setting.
+devtools.addressChecker.notEnabled={0} አልነቃም
+# Label for the latitude of a location.
+devtools.addressChecker.latitude=ላሊትዩድ/Y
+# Label for the longitude of a location.
+devtools.addressChecker.longitude=ሎንግቲዩድ/X
+# Label for the field for the well-known ID, a number identifying the coordinate system of a location.
+devtools.addressChecker.wellKnownId=ታዋቂ መለያ
+# Label for the selector of the service area to check.
+devtools.addressChecker.validation=ማረጋገጫ
+# Hint explaining how the options in the service area selector are written.
+devtools.addressChecker.validation.hint=ቅርጸት፦ መለያ (attribute=id)
+# Screen reader label for the address correction form.
+devtools.addressChecker.correction.form.ariaLabel=የማስተካከያ ውጤቶችን ያግኙ
+# Label for the first address line.
+devtools.addressChecker.correction.address1=አድራሻ 1
+# Label for the second address line.
+devtools.addressChecker.correction.address2=አድራሻ 2
+# Label for the city of an address.
+devtools.addressChecker.correction.city=ከተማ
+# Label for the state of an address.
+devtools.addressChecker.correction.state=ሁኔታ
+# Label for the zip code of an address.
+devtools.addressChecker.correction.zip=ዚፕ ኮድ
+# Heading of the alert shown when the address correction form is unavailable.
+devtools.addressChecker.correction.unavailable=የአድራሻ ማስተካከያ መሳሪያ መታየት አይችሉም
+# Heading for the results of an address correction lookup.
+devtools.addressChecker.correction.results.heading=የማስተካከያ ውጤቶችን ይፍቱ
+# Message shown when an address correction lookup has no results.
+devtools.addressChecker.correction.results.none=ምንም ውጤቶች አልተገኙም
+# Row header for the well-known ID of an address correction result.
+devtools.addressChecker.correction.results.wellKnownId=WellKnownId
+# Row header for how closely an address correction result matches the address entered.
+devtools.addressChecker.correction.results.score=ነጥብ
+# Screen reader label for the service area form.
+devtools.addressChecker.serviceArea.form.ariaLabel=የአገልግሎት አካባቢ ይፈልጉ
+# Heading of the alert shown when the service area form is unavailable.
+devtools.addressChecker.serviceArea.unavailable=የአገልግሎት አካባቢ የማረጋገጫ መሳሪያን ማሳየት አይቻልም
+# Heading preceding the result of a service area check.
+devtools.addressChecker.serviceArea.results.heading=የማረጋገጫ ውጤት፦
+# Heading for the table of service area results.
+devtools.addressChecker.serviceArea.results.details=የውጤት ዝርዝሮች
+# Column header for the ID of a service area.
+devtools.addressChecker.serviceArea.results.id=ServiceAreaId
+# Column header for whether a location is in a service area. This is a status, not a US state.
+devtools.addressChecker.serviceArea.results.state=ሁኔታ

@@ -11,7 +11,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * test/resources/thymeleaf/admin/programs/programIndexFragments/}: it declares the fragment call,
  * the context it needs, and the markup the fragment is expected to produce.
  */
-public class ProgramIndexFragmentsTest {
+public final class ProgramIndexFragmentsTest {
 
   private static final String DIR = "admin/programs/programIndexFragments/";
 
@@ -21,7 +21,7 @@ public class ProgramIndexFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "programCardDraftAndActive.thtest");
   }
 
-  /** External program: image, incomplete translation, and an invisible extra-actions button. */
+  /** External program: image, incomplete translation, and no extra-actions dropdown. */
   @Test
   public void programCard_externalActiveRowWithImageAndNoExtraActions() {
     ThymeleafFragmentTester.run(DIR + "programCardExternalActive.thtest");

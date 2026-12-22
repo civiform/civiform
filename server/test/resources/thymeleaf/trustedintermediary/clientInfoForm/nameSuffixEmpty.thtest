@@ -14,11 +14,11 @@ label.nameSuffix=Suffix
 <div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: nameSuffixSelect(${form})}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="mb-2">
-  <label for="name-suffix-select" class="usa-label mt-0"
-    >Suffix<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
+<div class="usa-form-group">
+  <label for="name-suffix-select" class="usa-label"
+    >Suffix<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
   >
-  <div class="flex flex-col">
+  <div class="display-flex flex-column">
     <select
       maxlength="10000"
       id="name-suffix-select"
@@ -37,7 +37,7 @@ label.nameSuffix=Suffix
         >Sr.</option>
       </optgroup>
     </select>
-    <div id="name-suffix-select-errors" class="text-red-600 text-xs p-1 hidden">
+    <div id="name-suffix-select-errors" class="usa-error-message display-none">
     </div>
   </div>
 </div>

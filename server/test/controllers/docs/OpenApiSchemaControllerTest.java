@@ -30,7 +30,7 @@ import support.ProgramBuilder;
 import views.admin.docs.SchemaPageView;
 import views.shared.LayoutDeps;
 
-public class OpenApiSchemaControllerTest extends ResetPostgres {
+public final class OpenApiSchemaControllerTest extends ResetPostgres {
 
   private static final String SCHEMA_UI_NO_PROGRAM_FOUND_ERROR = "No programs found.";
 

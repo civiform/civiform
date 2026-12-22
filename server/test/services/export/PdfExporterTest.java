@@ -45,7 +45,7 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionType;
 
 @RunWith(JUnitParamsRunner.class)
-public class PdfExporterTest extends AbstractExporterTest {
+public final class PdfExporterTest extends AbstractExporterTest {
   /** The horizontal position of unindented text in the PDF. */
   private static final float PAGE_LEFT_MARGIN = 36f;
 
@@ -475,7 +475,7 @@ public class PdfExporterTest extends AbstractExporterTest {
             .getQuestionDefinition();
     QuestionModel initialQuestion =
         instanceOf(QuestionRepository.class)
-            .lookupQuestionSync(enumerator.getEnumeratorInitialQuestionId().orElseThrow())
+            .lookupQuestion(enumerator.getEnumeratorInitialQuestionId().orElseThrow())
             .orElseThrow();
     ApplicantModel applicant = resourceCreator.insertApplicantWithAccount();
     Path enumeratorPath = ApplicantData.APPLICANT_PATH.join(enumerator.getQuestionPathSegment());

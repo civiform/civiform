@@ -13,8 +13,9 @@ import org.apache.pekko.util.ByteString;
 import org.junit.Before;
 import org.junit.Test;
 import repository.ResetPostgres;
+import services.settings.SettingsManifest;
 
-public class FileTypeValidationTest extends ResetPostgres {
+public final class FileTypeValidationTest extends ResetPostgres {
   private static final ImmutableList<String> ALLOWED =
       FileTypeValidation.parseSpecifiers("image/*,.pdf");
 
@@ -202,6 +203,18 @@ public class FileTypeValidationTest extends ResetPostgres {
                 validator.validateHeaderBytes(ByteString.fromArray(UNKNOWN), "photo.png", ALLOWED))
         .isInstanceOf(FileUploadTypeException.class)
         .hasMessageContaining("do not match extension");
+  }
+
+  @Test
+  public void defaultAllowedFileTypes_namesSpecificImageTypesInsteadOfImageWildcard() {
+    // image/* lets iOS hand over HEIC photos as is. Naming specific types makes iOS convert them to
+    // JPEG when they are picked, so admins and downstream systems never get a .heic file.
+    String allowed =
+        instanceOf(SettingsManifest.class).getFileUploadAllowedFileTypeSpecifiers().get();
+
+    assertThat(allowed.split(","))
+        .contains("image/jpeg", "image/png", ".pdf")
+        .doesNotContain("image/*", "image/heic", "image/heif", ".heic", ".heif");
   }
 
   @Test

@@ -19,7 +19,7 @@ import support.RoutesFile;
  * Fails if a route that uses a streaming upload body parser lacks the {@code deferBodyParsing}
  * modifier. See {@link FileUploadRouteAuthorizationTest}.
  */
-public class StreamingUploadRoutesTest {
+public final class StreamingUploadRoutesTest {
 
   private record StreamingRoute(String routeLine, boolean defersBodyParsing, Method method) {}
 

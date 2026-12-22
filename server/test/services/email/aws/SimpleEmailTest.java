@@ -15,7 +15,7 @@ import software.amazon.awssdk.services.ses.SesClient;
 import software.amazon.awssdk.services.ses.model.SendEmailRequest;
 import software.amazon.awssdk.services.ses.model.SesException;
 
-public class SimpleEmailTest extends ResetPostgres {
+public final class SimpleEmailTest extends ResetPostgres {
   private SimpleEmail simpleEmail;
   private SesClient sesClient;
   private EmailSendMetrics metrics;

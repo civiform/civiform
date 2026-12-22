@@ -2,7 +2,6 @@ package services.geo.esri;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.ImmutableList;
 import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
@@ -10,11 +9,11 @@ import java.time.Clock;
 import java.time.ZoneId;
 import org.junit.Before;
 import org.junit.Test;
-import play.test.WithApplication;
+import services.ObjectMapperSingleton;
 import services.geo.AddressLocation;
 import services.geo.ServiceAreaInclusion;
 
-public class EsriServiceAreaValidationOptionTest extends WithApplication {
+public final class EsriServiceAreaValidationOptionTest {
   private Config config;
   EsriServiceAreaValidationConfig esriServiceAreaValidationConfig;
   private EsriServiceAreaValidationOption esriServiceAreaValidationOption;
@@ -47,7 +46,8 @@ public class EsriServiceAreaValidationOptionTest extends WithApplication {
             .build();
 
     client =
-        new FakeEsriClient(clock, esriServiceAreaValidationConfig, instanceOf(ObjectMapper.class));
+        new FakeEsriClient(
+            clock, esriServiceAreaValidationConfig, ObjectMapperSingleton.instance());
 
     inclusionGroup =
         client

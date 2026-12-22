@@ -37,7 +37,7 @@ import views.dev.hx.AddressCheckerErrorPartialViewModel;
 import views.dev.hx.CorrectAddressResultsPartialViewModel;
 import views.dev.hx.ServiceAreaResultsPartialViewModel;
 
-public class AddressCheckerControllerTest extends ResetPostgres {
+public final class AddressCheckerControllerTest extends ResetPostgres {
 
   private SettingsManifest settingsManifest;
   private EsriClient esriClient;

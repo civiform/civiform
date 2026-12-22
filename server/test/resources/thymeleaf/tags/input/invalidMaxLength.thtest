@@ -1,0 +1,14 @@
+%NAME cf:input - non-numeric maxLength throws IllegalStateException
+%TEMPLATE_MODE HTML
+%CONTEXT
+maxLength = 'myField'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  id="test"
+  name="test"
+  label="Test"
+  th:maxLength="${maxLength}"
+/>
+# ----------------------------------------------------------------------
+%EXCEPTION java.lang.IllegalStateException

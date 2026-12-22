@@ -20,18 +20,7 @@ public final class TrustedIntermediaryGroupIndexPageViewModel implements BaseVie
   // "Error: ..." text of the flash error toast, or null when there is no error
   private final String errorMessage;
 
-  private final ImmutableList<SortOption> sortOptions;
-
   private final ImmutableList<Group> groups;
-
-  /** One option of the client-side sort select. */
-  @Data
-  @Builder
-  public static final class SortOption {
-    private final String value;
-    private final String label;
-    private final boolean selected;
-  }
 
   /** One row of the group table. */
   @Data

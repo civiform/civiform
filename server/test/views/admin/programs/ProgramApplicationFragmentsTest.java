@@ -11,20 +11,19 @@ import support.thymeleaf.ThymeleafFragmentTester;
  *
  * <p>Each case is a {@code .thtest} file under {@code
  * test/resources/thymeleaf/admin/programs/programApplicationFragments/}: it declares the fragment
- * call, the context it needs, and the markup the fragment is expected to produce, derived from the
- * legacy j2html {@link ProgramApplicationView} DOM.
+ * call, the context it needs, and the markup the fragment is expected to produce.
  */
-public class ProgramApplicationFragmentsTest {
+public final class ProgramApplicationFragmentsTest {
 
   private static final String DIR = "admin/programs/programApplicationFragments/";
 
-  /** Legacy source: ProgramApplicationView#renderApplicationBlock with a plain text answer. */
+  /** A screen with a plain text answer. */
   @Test
   public void blockCard_textAnswerWithoutEligibility() {
     ThymeleafFragmentTester.run(DIR + "blockCardTextAnswer.thtest");
   }
 
-  /** Legacy source: ProgramApplicationView#renderAnswer file branches. */
+  /** Multiple-file and single-file answers. */
   @Test
   public void blockCard_multipleAndSingleFileAnswers() {
     ThymeleafFragmentTester.run(DIR + "blockCardFileAnswers.thtest");
@@ -40,37 +39,37 @@ public class ProgramApplicationFragmentsTest {
     ThymeleafFragmentTester.run(DIR + "answerEligibilityNotMet.thtest");
   }
 
-  /** Legacy source: Modal.getContainerTag with Width.THREE_FOURTHS and Top.QUARTER. */
+  /** Modal shell at three-fourths width, a quarter from the top. */
   @Test
   public void modal_shellWithContentFragmentAndCloseButton() {
     ThymeleafFragmentTester.run(DIR + "legacyModalShell.thtest");
   }
 
-  /** Legacy source: ProgramApplicationView#renderUpdateNoteConfirmationModal, no note yet. */
+  /** Note form with no note yet. */
   @Test
   public void noteForm_withoutExistingNote() {
     ThymeleafFragmentTester.run(DIR + "noteFormEmpty.thtest");
   }
 
-  /** Legacy source: ProgramApplicationView#renderUpdateNoteConfirmationModal, existing note. */
+  /** Note form with an existing note. */
   @Test
   public void noteForm_withExistingNote() {
     ThymeleafFragmentTester.run(DIR + "noteFormWithNote.thtest");
   }
 
-  /** Legacy source: renderStatusUpdateConfirmationModalEmailSection, no email body configured. */
+  /** Status form when the status has no email body configured. */
   @Test
   public void statusUpdateForm_noEmailContentForStatus() {
     ThymeleafFragmentTester.run(DIR + "statusFormNoEmailContent.thtest");
   }
 
-  /** Legacy source: renderStatusUpdateConfirmationModalEmailSection, applicant has no email. */
+  /** Status form when the applicant has no email. */
   @Test
   public void statusUpdateForm_applicantWithoutEmail() {
     ThymeleafFragmentTester.run(DIR + "statusFormNoApplicantEmail.thtest");
   }
 
-  /** Legacy source: renderStatusUpdateConfirmationModalEmailSection, notify checkbox shown. */
+  /** Status form with the notify checkbox shown. */
   @Test
   public void statusUpdateForm_notifyApplicant() {
     ThymeleafFragmentTester.run(DIR + "statusFormNotify.thtest");

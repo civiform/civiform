@@ -1,0 +1,16 @@
+%NAME cf:button - outline variant with big size
+%TEMPLATE_MODE HTML
+%CONTEXT
+variant = 'outline'
+size = 'big'
+text = 'Large Outline Button'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button
+  th:variant="${variant}"
+  th:size="${size}"
+  th:text="${text}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="button" class="usa-button usa-button--outline usa-button--big">Large Outline Button</button>

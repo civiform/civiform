@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.Test;
 
-public class ApplicantFileNameFormatterTest {
+public final class ApplicantFileNameFormatterTest {
   private static final String FILE_NAME =
       ApplicantFileNameFormatter.formatFileUploadQuestionFilename(
           /* applicantId= */ 1L, /* programId= */ 2L, /* blockId= */ "3-4");

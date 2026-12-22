@@ -36,7 +36,7 @@ import services.question.types.QuestionDefinition;
 import services.question.types.QuestionDefinitionConfig;
 import support.ProgramBuilder;
 
-public class ApplicationScoreCalculatorTest extends ResetPostgres {
+public final class ApplicationScoreCalculatorTest extends ResetPostgres {
 
   private static final ObjectMapper mapper = ObjectMapperSingleton.instance();
 

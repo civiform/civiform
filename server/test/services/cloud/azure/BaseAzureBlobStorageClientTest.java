@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.azure.storage.blob.sas.BlobSasPermission;
 import org.junit.Test;
 
-public class BaseAzureBlobStorageClientTest {
+public final class BaseAzureBlobStorageClientTest {
 
   @Test
   public void downloadSasPermission_canReadButNotWrite() {

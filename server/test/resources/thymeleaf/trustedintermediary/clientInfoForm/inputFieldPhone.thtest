@@ -7,11 +7,13 @@ field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field(""
 <div th:replace="~{trustedintermediary/fragments/ClientInfoForm :: inputField('text', 'phone-number-input', 'phoneNumber', 'Phone number (optional)', false, ${field}, 'tel', '(xxx) xxx-xxxx', null)}"></div>
 # ----------------------------------------------------------------------
 %OUTPUT
-<div class="mb-2">
-  <label for="phone-number-input" class="usa-label mt-0"
-    >Phone number (optional)<span class="usa-hint--required hidden" aria-hidden="true">&nbsp;*</span></label
-  >
-  <div class="flex flex-col">
+<div class="usa-form-group">
+  <div class="display-flex flex-align-center">
+    <label id="phone-number-input-label" for="phone-number-input" class="usa-label margin-top-0"
+      >Phone number (optional)<span class="usa-hint--required display-none" aria-hidden="true">&nbsp;*</span></label
+    >
+  </div>
+  <div class="display-flex flex-column">
     <input
       type="text"
       inputmode="tel"
@@ -22,7 +24,7 @@ field = new views.trustedintermediary.TrustedIntermediaryClientInfoForm$Field(""
       placeholder="(xxx) xxx-xxxx"
       class="usa-input"
     />
-    <div id="phone-number-input-errors" class="text-red-600 text-xs p-1 hidden">
+    <div id="phone-number-input-errors" class="usa-error-message display-none">
     </div>
   </div>
 </div>

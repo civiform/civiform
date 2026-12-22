@@ -19,7 +19,7 @@ import play.i18n.Lang;
 import play.mvc.Result;
 import support.ProgramBuilder;
 
-public class AdminExportControllerTest extends WithMockedProfiles {
+public final class AdminExportControllerTest extends WithMockedProfiles {
   private AdminExportController controller;
 
   @Before

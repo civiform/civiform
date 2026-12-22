@@ -1,5 +1,6 @@
 package mapping.admin.programs;
 
+import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
 import controllers.admin.routes;
 import java.util.Optional;
@@ -19,7 +20,6 @@ import services.statuses.StatusDefinitions;
 import views.ApplicantUtils;
 import views.admin.programs.ProgramApplicationListPageViewModel;
 import views.admin.programs.ProgramApplicationListPageViewModel.ApplicationRow;
-import views.admin.programs.ProgramApplicationTableView.RenderFilterParams;
 import views.admin.shared.LegacyPagination;
 
 /** Maps data to the ProgramApplicationListPageViewModel for the program applications list page. */
@@ -44,7 +44,7 @@ public final class ProgramApplicationListPageMapper {
    * @param applicantService computes each application's eligibility status
    * @param dateConverter renders submission times
    * @param enUsMessages en-US messages, for the guest applicant name and the bulk status selector
-   *     placeholder; the legacy view rendered both in English regardless of locale
+   *     placeholder; both render in English regardless of locale
    */
   public ProgramApplicationListPageViewModel map(
       ProgramDefinition program,
@@ -198,7 +198,7 @@ public final class ProgramApplicationListPageMapper {
         .build();
   }
 
-  /** The legacy view rendered an empty cell (and logged) for applications without a submit time. */
+  /** Renders an empty cell (and logs) for applications without a submit time. */
   private static String renderSubmitTime(
       ApplicationModel application, DateConverter dateConverter) {
     if (application.getSubmitTime() == null) {
@@ -207,5 +207,35 @@ public final class ProgramApplicationListPageMapper {
     }
 
     return dateConverter.renderDateTimeHumanReadable(application.getSubmitTime());
+  }
+
+  /** The filter values the admin applied to the applications list. */
+  @AutoValue
+  public abstract static class RenderFilterParams {
+    public abstract Optional<String> search();
+
+    public abstract Optional<String> fromDate();
+
+    public abstract Optional<String> untilDate();
+
+    public abstract Optional<String> selectedApplicationStatus();
+
+    public static Builder builder() {
+      return new AutoValue_ProgramApplicationListPageMapper_RenderFilterParams.Builder();
+    }
+
+    @AutoValue.Builder
+    public abstract static class Builder {
+      public abstract Builder setSearch(Optional<String> search);
+
+      public abstract Builder setFromDate(Optional<String> fromDate);
+
+      public abstract Builder setUntilDate(Optional<String> untilDate);
+
+      public abstract Builder setSelectedApplicationStatus(
+          Optional<String> selectedApplicationStatus);
+
+      public abstract RenderFilterParams build();
+    }
   }
 }

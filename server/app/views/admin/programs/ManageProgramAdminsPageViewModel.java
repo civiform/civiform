@@ -10,8 +10,8 @@ import views.BaseViewModel;
 @Builder
 public final class ManageProgramAdminsPageViewModel implements BaseViewModel {
 
-  // Admin name of the program whose admins are being managed; the template
-  // renders it after the "Manage admins for program: " heading prefix.
+  // Admin name of the program whose admins are being managed; the view puts
+  // it in the "Manage admins for program: " page title and heading.
   private final String programAdminName;
 
   // Target of the "Back" link (the programs index page)
@@ -26,7 +26,7 @@ public final class ManageProgramAdminsPageViewModel implements BaseViewModel {
   // Email addresses of the program's current admins, in repository order
   private final ImmutableList<String> existingAdminEmails;
 
-  // Error toast text with the legacy "Error: " prefix already applied; null when
+  // Error toast text with the "Error: " prefix already applied; null when
   // there is no error to show.
   private final String errorMessage;
 

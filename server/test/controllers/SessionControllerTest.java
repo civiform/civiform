@@ -19,7 +19,7 @@ import play.mvc.Http;
 import play.mvc.Result;
 import services.settings.SettingsManifest;
 
-public class SessionControllerTest {
+public final class SessionControllerTest {
   private SessionController controller;
   private ProfileUtils profileUtils;
   private CiviFormProfileData mockProfileData;

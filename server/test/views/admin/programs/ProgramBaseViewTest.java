@@ -26,7 +26,7 @@ import support.TestQuestionBank;
 import views.ViewUtils.ProgramDisplayType;
 
 @RunWith(JUnitParamsRunner.class)
-public class ProgramBaseViewTest {
+public final class ProgramBaseViewTest {
 
   private static final long PROGRAM_ID = 1;
   private static final long BLOCK_ID = 2;

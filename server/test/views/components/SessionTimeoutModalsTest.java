@@ -11,7 +11,7 @@ import play.i18n.Messages;
 import play.i18n.MessagesApi;
 import repository.ResetPostgres;
 
-public class SessionTimeoutModalsTest extends ResetPostgres {
+public final class SessionTimeoutModalsTest extends ResetPostgres {
 
   private Messages messages;
 

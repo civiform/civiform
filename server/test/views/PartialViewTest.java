@@ -14,7 +14,7 @@ import support.FakeOutsidePartialViewModel;
 import views.shared.BaseViewDeps;
 import views.testdata.FakeEditPartialViewModel;
 
-public class PartialViewTest {
+public final class PartialViewTest {
   private BaseViewDeps baseViewDeps;
 
   @Before

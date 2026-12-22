@@ -18,7 +18,7 @@ import repository.ResetPostgres;
 import services.question.QuestionService;
 import services.question.types.QuestionDefinition;
 
-public class DevDatabaseSeedTaskTest extends ResetPostgres {
+public final class DevDatabaseSeedTaskTest extends ResetPostgres {
 
   private QuestionRepository questionRepository;
   private ProgramRepository programRepository;

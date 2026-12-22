@@ -27,10 +27,10 @@ import views.BaseViewModel;
 import views.shared.BaseViewDeps;
 import views.shared.LayoutDeps;
 
-public class AdminLayoutBaseViewTest extends WithMockedProfiles {
+public final class AdminLayoutBaseViewTest extends WithMockedProfiles {
   protected record CustomViewModel() implements BaseViewModel {}
 
-  public static class CustomView extends AdminLayoutBaseView<CustomViewModel> {
+  public static final class CustomView extends AdminLayoutBaseView<CustomViewModel> {
     private final String pageTemplate;
 
     public CustomView(LayoutDeps layoutDeps, String pageTemplate) {

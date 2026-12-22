@@ -1,0 +1,8 @@
+%NAME cf:button - nested icon content without text attribute
+%TEMPLATE_MODE HTML
+# ----------------------------------------------------------------------
+%INPUT
+<cf:button variant="outline"><svg class="usa-icon" aria-hidden="true"><use href="#close"></use></svg>Close</cf:button>
+# ----------------------------------------------------------------------
+%OUTPUT
+<button type="button" class="usa-button usa-button--outline"><svg class="usa-icon" aria-hidden="true"><use href="#close"></use></svg>Close</button>

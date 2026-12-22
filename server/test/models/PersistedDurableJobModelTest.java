@@ -6,7 +6,7 @@ import java.time.Instant;
 import org.junit.Test;
 import repository.ResetPostgres;
 
-public class PersistedDurableJobModelTest extends ResetPostgres {
+public final class PersistedDurableJobModelTest extends ResetPostgres {
 
   @Test
   public void canBePersisted() {

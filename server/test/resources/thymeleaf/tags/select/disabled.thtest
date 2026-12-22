@@ -1,0 +1,27 @@
+%NAME cf:select - disabled via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'country'
+name = 'country'
+label = 'Country'
+disabled = 'true'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:select
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:disabled="${disabled}">
+  <option value="">Select a country</option>
+  <option value="us">United States</option>
+</cf:select>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="country">Country</label
+  ><span id="error-message-country" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><select class="usa-select" id="country" name="country" disabled="disabled">
+    <option value="">Select a country</option>
+    <option value="us">United States</option>
+  </select
+></div>

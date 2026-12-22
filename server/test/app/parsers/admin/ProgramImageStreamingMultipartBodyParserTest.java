@@ -26,9 +26,10 @@ import play.mvc.Http;
 import repository.ResetPostgres;
 import services.cloud.BucketType;
 import services.cloud.PublicFileNameFormatter;
+import services.cloud.PublicStorageClient;
 import services.cloud.StorageServiceName;
 
-public class ProgramImageStreamingMultipartBodyParserTest extends ResetPostgres {
+public final class ProgramImageStreamingMultipartBodyParserTest extends ResetPostgres {
   private static final String MULTIPART_BOUNDARY = "boundary";
   private static final long PROGRAM_ID = 7L;
   private static final String EDIT_STATUS = "EDIT";
@@ -52,14 +53,21 @@ public class ProgramImageStreamingMultipartBodyParserTest extends ResetPostgres 
     0x52
   };
 
-  private ProgramImageStreamingMultipartBodyParser parser;
+  private static final String UPLOAD_URI =
+      String.format("/admin/programs/%d/image/upload/%s", PROGRAM_ID, EDIT_STATUS);
+
+  private static final byte[] ONE_AND_A_HALF_MB_PNG =
+      java.util.Arrays.copyOf(PNG_HEADER, 3 * 512 * 1024);
+
+  private ProgramImageStreamingMultipartBodyParser parserWith1MbLimit;
   private Materializer materializer;
+  private DefaultHttpErrorHandler errorHandler;
   private MultipartUploadSinks sinks;
 
   @Before
   public void setUp() {
     materializer = instanceOf(Materializer.class);
-    DefaultHttpErrorHandler errorHandler = instanceOf(DefaultHttpErrorHandler.class);
+    errorHandler = instanceOf(DefaultHttpErrorHandler.class);
 
     sinks = mock(MultipartUploadSinks.class);
     when(sinks.getSinkForCloudProvider(any(BucketType.class), anyString(), any(), any(), anyInt()))
@@ -75,15 +83,50 @@ public class ProgramImageStreamingMultipartBodyParserTest extends ResetPostgres 
                                         .setStorageServiceName(StorageServiceName.S3)
                                         .build())));
 
-    parser =
-        new ProgramImageStreamingMultipartBodyParser(
-            materializer, errorHandler, sinks, instanceOf(FileTypeValidation.class));
+    parserWith1MbLimit = newParser(/* fileLimitMb= */ 1);
+  }
+
+  private ProgramImageStreamingMultipartBodyParser newParser(int fileLimitMb) {
+    PublicStorageClient publicStorageClient = mock(PublicStorageClient.class);
+    when(publicStorageClient.getFileLimitMb()).thenReturn(fileLimitMb);
+    return new ProgramImageStreamingMultipartBodyParser(
+        materializer,
+        errorHandler,
+        sinks,
+        instanceOf(FileTypeValidation.class),
+        publicStorageClient);
   }
 
   @Test
-  public void maxFileSize_isOneMegabyte() {
-    assertThat(ProgramImageStreamingMultipartBodyParser.MAX_FILE_SIZE)
-        .isEqualTo(1L * 1024L * 1024L);
+  public void streamingUpload_fileUnderPublicStorageLimit_isAccepted() {
+    ProgramImageStreamingMultipartBodyParser parserWith2MbLimit = newParser(/* fileLimitMb= */ 2);
+
+    var result = upload(parserWith2MbLimit, ONE_AND_A_HALF_MB_PNG);
+
+    assertThat(result.right.isPresent()).isTrue();
+  }
+
+  @Test
+  public void streamingUpload_fileOverPublicStorageLimit_isRejected() {
+    var result = upload(parserWith1MbLimit, ONE_AND_A_HALF_MB_PNG);
+
+    assertThat(result.left.isPresent()).isTrue();
+    assertThat(result.left.get().status()).isEqualTo(Http.Status.REQUEST_ENTITY_TOO_LARGE);
+  }
+
+  private play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>> upload(
+      ProgramImageStreamingMultipartBodyParser uploadParser, byte[] content) {
+    Http.RequestHeader request =
+        fakeRequest()
+            .method("POST")
+            .uri(UPLOAD_URI)
+            .header("Content-Type", "multipart/form-data; boundary=" + MULTIPART_BOUNDARY)
+            .build();
+    return uploadParser
+        .apply(request)
+        .run(createMultipartRequestBody("big.png", content), materializer)
+        .toCompletableFuture()
+        .join();
   }
 
   @Test
@@ -98,7 +141,7 @@ public class ProgramImageStreamingMultipartBodyParserTest extends ResetPostgres 
     Source<ByteString, ?> source = createMultipartRequestBody("hello.png", PNG_HEADER);
 
     CompletionStage<play.libs.F.Either<play.mvc.Result, Http.MultipartFormData<String>>> stage =
-        parser.apply(request).run(source, materializer);
+        parserWith1MbLimit.apply(request).run(source, materializer);
     Http.MultipartFormData<String> body = stage.toCompletableFuture().join().right.get();
 
     Http.MultipartFormData.FilePart<String> filePart = body.getFile("file");

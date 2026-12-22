@@ -13,7 +13,7 @@ import support.thymeleaf.ThymeleafFragmentTester;
  * admin/shared/legacySvgFragments/}. Which slots appear for a given page is decided by {@code
  * LegacyPaginationMapper}, covered by its own unit test.
  */
-public class LegacyPaginationFragmentTest {
+public final class LegacyPaginationFragmentTest {
 
   private static final String DIR = "admin/shared/legacyPagination/";
 

@@ -29,7 +29,7 @@ import repository.ResetPostgres;
 import repository.StoredFileRepository;
 
 @RunWith(JUnitParamsRunner.class)
-public class Auth0ProviderTest extends ResetPostgres {
+public final class Auth0ProviderTest extends ResetPostgres {
   private Auth0ClientProvider auth0Provider;
   private static final String DISCOVERY_URI =
       "http://dev-oidc:3390/.well-known/openid-configuration";

@@ -15,7 +15,7 @@ import services.application.ApplicationEventDetails;
 import services.statuses.StatusDefinitions;
 import support.ProgramBuilder;
 
-public class ApplicationModelTest extends ResetPostgres {
+public final class ApplicationModelTest extends ResetPostgres {
 
   private static final StatusDefinitions.Status APPROVED_STATUS =
       StatusDefinitions.Status.builder()

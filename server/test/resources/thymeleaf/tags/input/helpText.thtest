@@ -1,0 +1,23 @@
+%NAME cf:input - help text via Thymeleaf expressions
+%TEMPLATE_MODE HTML
+%CONTEXT
+id = 'username'
+name = 'username'
+label = 'Username'
+helpText = 'Choose a unique username'
+# ----------------------------------------------------------------------
+%INPUT
+<cf:input
+  th:id="${id}"
+  th:name="${name}"
+  th:label="${label}"
+  th:help-text="${helpText}"
+/>
+# ----------------------------------------------------------------------
+%OUTPUT
+<div class="usa-form-group"
+  ><label class="usa-label" for="username">Username</label
+  ><div id="help-text-username" class="usa-hint">Choose a unique username</div
+  ><span id="error-message-username" class="usa-error-message" role="alert" hidden="hidden"></span
+  ><input type="text" class="usa-input" id="username" name="username" aria-describedby="help-text-username"
+/></div>

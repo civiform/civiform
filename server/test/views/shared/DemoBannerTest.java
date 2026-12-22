@@ -15,7 +15,7 @@ import org.junit.Test;
 import repository.ResetPostgres;
 import services.settings.SettingsManifest;
 
-public class DemoBannerTest extends ResetPostgres {
+public final class DemoBannerTest extends ResetPostgres {
   private static final Clock FIXED_CLOCK =
       Clock.fixed(Instant.parse("2026-09-01T12:00:00Z"), ZoneId.of("America/Los_Angeles"));
 

@@ -52,6 +52,18 @@ test.describe('Checkbox question for applicant flow', () => {
         'blue',
       ])
 
+      // Click the green option label and confirm that checkbox is selected.
+      const previewOptions = page.locator(
+        '#sample-question .cf-multi-option-question-option',
+      )
+      await previewOptions.nth(1).locator('label').click()
+      await expect(
+        previewOptions.nth(1).locator('input[type="checkbox"]'),
+      ).toBeChecked()
+      await expect(
+        previewOptions.nth(0).locator('input[type="checkbox"]'),
+      ).not.toBeChecked()
+
       // Empty options renders default text.
       await adminQuestions.createCheckboxQuestion(
         {
