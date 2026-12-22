@@ -1219,7 +1219,7 @@ adminQuestionsList.modal.close=Xidh
 # Warning shown above the list of programs that use a question the admin tried to archive.
 adminQuestionsList.programs.cannotArchive=Su''aashaan lama keydin karo maadaama ay wali jiraan barnaamijyo adeegsanayo. Fadlan ka saar dhammaan adeegsiyada barnaamijyada hoose kahor intaadan isku dayin inaad keydiso.
 # Text preceding a list of programs that use a question.
-adminQuestionsList.programs.used=Su'aashan waxaa lagu isticmaalaa:
+adminQuestionsList.programs.used=Su''aashan waxaa lagu isticmaalaa:
 # Text preceding a list of programs whose draft adds a question.
 adminQuestionsList.programs.added=Su'aashan waxaa lagu daray:
 # Text preceding a list of programs whose draft removes a question.
