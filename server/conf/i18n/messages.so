@@ -1205,7 +1205,7 @@ adminQuestionsList.sortBy=Ku kala sooc
 # Button next to the field that filters the list of questions.
 adminQuestionsList.searchButton=Raadi
 # Heading above the universal questions, which are standardized questions recommended for all programs.
-adminQuestionsList.universal.heading=Su'aalo caalami ah
+adminQuestionsList.universal.heading=Su''aalo caalami ah
 # Advice shown above the list of universal questions.
 adminQuestionsList.universal.recommendation=Waxaan ku talinaa isticmaalka su'aalaha caalamiga ah ee barnaamijkaaga ee dhammaan su'aalaha gaarka iyo macluumaadka xiriirka.
 # Heading above the questions that are not universal questions.
