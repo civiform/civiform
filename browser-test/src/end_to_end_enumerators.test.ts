@@ -2660,6 +2660,15 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           await expect(applicationSummary).toContainText('12')
         })
 
+        await test.step('Review page lists each pet on its own line', async () => {
+          const petsAnswers = page
+            .locator('.cf-applicant-summary-row', {
+              hasText: 'List the names of your pets',
+            })
+            .getByRole('listitem')
+          await expect(petsAnswers).toHaveText(['Bugs Bunny', 'Daffy Duck'])
+        })
+
         await test.step('Edit the Pets enumerator from review and remove Bugs Bunny', async () => {
           await applicantQuestions.editQuestionFromReviewPage(
             'List the names of your pets',

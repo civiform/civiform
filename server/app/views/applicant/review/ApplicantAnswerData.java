@@ -39,10 +39,15 @@ public final class ApplicantAnswerData implements Comparable<ApplicantAnswerData
     boolean isFileUploadQuestion =
         answerData.questionDefinition().getQuestionType() == QuestionType.FILEUPLOAD;
     boolean hasFiles = !answerData.encodedFileKeys().isEmpty();
+    boolean isEnumeratorQuestion =
+        answerData.questionDefinition().getQuestionType() == QuestionType.ENUMERATOR;
 
     if (isFileUploadQuestion && hasFiles) {
       // TODO(#8985): Allow user to download files on this page
       return fileNames();
+    } else if (isEnumeratorQuestion && isAnswered) {
+      // One line per entity so the names don't run together.
+      return answerData.applicantQuestion().createEnumeratorQuestion().getEntityNames();
     } else if (isAnswered) {
       return ImmutableList.of(answerData.answerText());
     } else {
