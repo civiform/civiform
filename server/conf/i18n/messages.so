@@ -1221,7 +1221,7 @@ adminQuestionsList.programs.cannotArchive=Su''aashaan lama keydin karo maadaama 
 # Text preceding a list of programs that use a question.
 adminQuestionsList.programs.used=Su''aashan waxaa lagu isticmaalaa:
 # Text preceding a list of programs whose draft adds a question.
-adminQuestionsList.programs.added=Su'aashan waxaa lagu daray:
+adminQuestionsList.programs.added=Su''aashan waxaa lagu daray:
 # Text preceding a list of programs whose draft removes a question.
 adminQuestionsList.programs.removed=Su'aashan waa laga saaray:
 # Note shown below the list of programs that use a question.
