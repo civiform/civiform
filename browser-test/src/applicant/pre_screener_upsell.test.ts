@@ -169,7 +169,7 @@ test.describe('Pre-Screener Upsell Tests', () => {
         lastName: 'last',
         dobDate: '2021-06-10',
       }
-      await tiDashboard.createClient(client, true)
+      await tiDashboard.createClient(client)
       await tiDashboard.expectDashboardContainClient(client)
     })
 
@@ -205,7 +205,7 @@ test.describe('Pre-Screener Upsell Tests', () => {
         lastName: 'last',
         dobDate: '2021-06-10',
       }
-      await tiDashboard.createClient(client, true)
+      await tiDashboard.createClient(client)
       await tiDashboard.expectDashboardContainClient(client)
     })
 

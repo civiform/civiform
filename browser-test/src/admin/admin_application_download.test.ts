@@ -363,8 +363,11 @@ test.describe('csv json pdf download test- two applications', () => {
       await adminPrograms.viewApplications(programName)
       const csvContent = await adminPrograms.getCsv(noApplyFilters)
       expect(csvContent).toContain(
-        'NOT_SELECTED,' + 'NOT_SELECTED,' + 'NOT_SELECTED,' + 'SELECTED',
-        +'1000.00,' +
+        'NOT_SELECTED,' +
+          'NOT_SELECTED,' +
+          'NOT_SELECTED,' +
+          'SELECTED,' +
+          '1000.00,' +
           '05/10/2021,' +
           'op2_admin,' +
           'sarah,' +
@@ -455,7 +458,7 @@ test.describe('csv json pdf download test- two applications', () => {
         '2000.00,01/01/1990,op2_admin,1500,Gus,,Guest,,',
       )
 
-      const numberOfGusEntries = [...postEditCsvContent.matchAll('Gus')].length
+      const numberOfGusEntries = [...postEditCsvContent.matchAll(/Gus/g)].length
       expect(numberOfGusEntries).toEqual(2)
 
       const postEditJsonContent = await adminPrograms.getJson(noApplyFilters)
