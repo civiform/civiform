@@ -2291,9 +2291,9 @@ adminProgramImport.duplicates.all.heading=Sidee baad u rabtaa inaad u maareyso d
 # Explanation of the options for all questions that already exist in this environment.
 adminProgramImport.duplicates.all.description=U doorashada dooq su''aal kasta oo gaar ah waxey tirtir doontaa doorashadan
 # Option to choose what to do with each question that already exists.
-adminProgramImport.duplicates.all.decideForEach=Si gaar ah ugu go'aami su'aal kasta oo soo noqnoqta.
+adminProgramImport.duplicates.all.decideForEach=Si gaar ah ugu go''aami su''aal kasta oo soo noqnoqta.
 # Option to use the questions that already exist.
-adminProgramImport.duplicates.all.useExisting=Adeegso su'aalaha jira
+adminProgramImport.duplicates.all.useExisting=Adeegso su''aalaha jira
 # Option to create copies of the questions that already exist.
 adminProgramImport.duplicates.all.createDuplicates=Abuur su''aalo soo noqnoqda oo cusub.
 # Option to replace the questions that already exist.
