@@ -157,11 +157,12 @@ for (const key of [...samples.keys()].sort()) {
     durations[key] = Math.round(median(samples.get(key)) * 10) / 10
   }
 }
-// How well the committed file split the tests: time each shard of each run
-// with the new durations, which takes runner speed out of it, and compare the
-// heaviest shard with the mean. Take the median across runs, since each run
-// may come from a PR that added or removed tests. Runs with a single results
-// file can't be compared.
+// Measure how evenly the committed file split the tests across shards.
+// For each run, add up the new durations of the tests in each shard, then
+// divide the slowest shard's total by the average. 1.0 is a perfect split.
+// Using the new durations instead of measured times ignores runner speed.
+// Use the median across runs, because a PR may have added or removed tests.
+// Skip runs with one results file, since there is nothing to compare.
 const newSeconds = (key) =>
   samples.has(key) ? median(samples.get(key)) : 0
 const imbalances = [...shardsByRun.values()]
