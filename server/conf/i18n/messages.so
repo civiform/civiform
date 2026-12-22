@@ -1195,7 +1195,7 @@ map.mapPreviewText=Khariirada halkaan ayay kasoo muuqanaysaa
 #------------------------------------------------------------------------------#
 
 # Heading of the page that lists all questions.
-adminQuestionsList.heading=Dhammaan su'aalaha
+adminQuestionsList.heading=Dhammaan su''aalaha
 # Button that opens a menu of question types to create.
 adminQuestionsList.createQuestion=Abuur su'aal cusub
 # Label and placeholder of the field that filters the list of questions.
