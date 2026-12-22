@@ -1286,7 +1286,7 @@ adminQuestionForm.helpText=Qoraalka caawinta su''aasha loo muujiyey codsadaha
 # Label of the field for uploading an image shown with the question.
 adminQuestionForm.image.upload=Soo-gelinta sawir
 # Text before the name of the image already uploaded for the question.
-adminQuestionForm.image.existing.beforeFileName=Fayl ayaa haddeertan loo soo geliyey su'aashan:
+adminQuestionForm.image.existing.beforeFileName=Fayl ayaa haddeertan loo soo geliyey su''aashan:
 # Text after the name of the image already uploaded for the question.
 adminQuestionForm.image.existing.afterFileName=. Doorashada fayl cusub ayaa bedeli doonta.
 # Hint for the image upload field. {0} is a number of megabytes.
