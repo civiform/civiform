@@ -3116,16 +3116,22 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
     }) => {
       const programName = 'Enumerator name initial question validation program'
 
-      await test.step('Publish a program whose enumerator has a name initial question', async () => {
+      await test.step('Publish a program that uses the sample list set, which has a name initial question', async () => {
         await loginAsAdmin(page)
         await adminPrograms.addProgram(programName)
         await adminPrograms.gotoEditDraftProgramPage(programName)
         await addRepeatedSetBlocks(page)
-        await fillAndSubmitEnumeratorQuestionForm(page, {
-          questionText: 'List the names of your pets.',
-          listedEntity: 'Pet',
-          initialQuestion: SAMPLE_QUESTIONS.name,
-        })
+        const blockPanel = page.getByTestId('block-panel-edit')
+        await blockPanel.getByTestId('choose-existing-radio-label').click()
+        await blockPanel
+          .getByRole('button', {name: 'Add list set', exact: true})
+          .click()
+        await pickQuestionFromBank(page, SAMPLE_QUESTIONS.listSet)
+        await expect(
+          blockPanel.getByTestId(
+            `question-admin-name-${SAMPLE_QUESTIONS.listSet}`,
+          ),
+        ).toBeVisible()
         await adminPrograms.publishProgram(programName)
         await logout(page)
       })
@@ -3136,7 +3142,9 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
 
       await test.step('Add an entity and continue with all fields empty', async () => {
         await applicantQuestions.applyProgram(programName)
-        await blockForm.getByRole('button', {name: 'Add Pet'}).click()
+        await blockForm
+          .getByRole('button', {name: 'Add household member'})
+          .click()
         await waitForHtmxReady(page)
         await applicantQuestions.clickContinue()
       })
@@ -3148,7 +3156,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
           page.getByText('Error: This question is required.'),
         ).toBeVisible()
         await expect(
-          page.getByText('Error: Enter the last name for Pet #1.'),
+          page.getByText('Error: Enter the last name for household member #1.'),
         ).toBeHidden()
         await expect(firstName).toHaveClass(/usa-input--error/)
         await expect(lastName).toHaveClass(/usa-input--error/)
@@ -3161,7 +3169,7 @@ test.describe('End to end enumerator test with enumerators feature flag on', () 
 
       await test.step('Verify a field-specific error attaches to the missing last name only', async () => {
         await expect(
-          page.getByText('Error: Enter the last name for Pet #1.'),
+          page.getByText('Error: Enter the last name for household member #1.'),
         ).toBeVisible()
         await expect(
           page.getByText('Error: This question is required.'),
