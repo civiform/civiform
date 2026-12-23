@@ -417,6 +417,13 @@ test.describe('program migration', () => {
       await expect(
         page.getByRole('heading', {name: 'repeated screen for enumerator'}),
       ).toBeVisible()
+      // 'exact: true' distinguishes this heading from the 'repeated screen for list set' heading
+      await expect(
+        page.getByRole('heading', {name: 'list set', exact: true}),
+      ).toBeVisible()
+      await expect(
+        page.getByRole('heading', {name: 'repeated screen for list set'}),
+      ).toBeVisible()
       await expect(page.getByRole('heading', {name: 'Screen 3'})).toBeVisible()
       await expect(
         page.getByRole('heading', {name: 'Screen with Predicate'}),
@@ -427,13 +434,13 @@ test.describe('program migration', () => {
 
       // Assert the warning about duplicate question names is shown
       await adminProgramMigration.expectAlert(
-        'This program will add 1 new question to the question bank and contains 16 duplicate questions that must be resolved.',
+        'This program will add 1 new question to the question bank and contains 19 duplicate questions that must be resolved.',
         ALERT_WARNING,
       )
 
       // Assert all the questions are shown
       const allQuestions = page.getByTestId('question-div')
-      await expect(allQuestions).toHaveCount(17)
+      await expect(allQuestions).toHaveCount(20)
       // Check that all the expected fields are shown (on at least one question)
       const addressQuestion = page.getByTestId(
         'question-admin-name-Sample Address Question',
@@ -501,7 +508,7 @@ test.describe('program migration', () => {
         downloadedComprehensiveProgram,
       )
       await adminProgramMigration.expectAlert(
-        'This program will add 1 new question to the question bank and contains 16 duplicate questions that must be resolved.',
+        'This program will add 1 new question to the question bank and contains 19 duplicate questions that must be resolved.',
         ALERT_WARNING,
       )
     })
@@ -652,7 +659,7 @@ test.describe('program migration', () => {
 
       // Assert the warning about duplicate question names is shown
       await adminProgramMigration.expectAlert(
-        'This program contains 17 duplicate questions that must be resolved.',
+        'This program contains 20 duplicate questions that must be resolved.',
         ALERT_WARNING,
       )
 
