@@ -403,7 +403,7 @@ public final class DevDatabaseSeedTask {
           /* enumeratorImprovementsEnabled= */ false,
           /* fileUploadQuestionImprovementsEnabled= */ false);
 
-      addListSetScreens(programId, createdSampleQuestions, enumeratorImprovementsEnabled);
+      addListSetScreens(programId, createdSampleQuestions);
 
       blockId =
           programService
@@ -489,13 +489,11 @@ public final class DevDatabaseSeedTask {
    * Adds a screen with the sample list set and its initial question, followed by a repeated screen
    * with a copy of the sample phone question.
    *
-   * <p>The questions are always added as if enumerator improvements are enabled. Otherwise, the
-   * initial question would be rejected and the phone question wouldn't be copied.
+   * <p>The screens and questions are always added as if enumerator improvements are enabled.
+   * Otherwise, the initial question would be rejected and the phone question wouldn't be copied.
    */
   private void addListSetScreens(
-      long programId,
-      ImmutableList<QuestionDefinition> createdSampleQuestions,
-      boolean enumeratorImprovementsEnabled)
+      long programId, ImmutableList<QuestionDefinition> createdSampleQuestions)
       throws ProgramNotFoundException,
           ProgramBlockDefinitionNotFoundException,
           CantAddQuestionToBlockException {
@@ -507,7 +505,8 @@ public final class DevDatabaseSeedTask {
 
     long listSetBlockId =
         programService
-            .addBlockToProgram(programId, Optional.of(true), enumeratorImprovementsEnabled)
+            .addBlockToProgram(
+                programId, Optional.of(true), /* enumeratorImprovementsEnabled= */ true)
             .getResult()
             .maybeAddedBlock()
             .get()
@@ -526,7 +525,8 @@ public final class DevDatabaseSeedTask {
 
     long repeatedBlockId =
         programService
-            .addRepeatedBlockToProgram(programId, listSetBlockId, enumeratorImprovementsEnabled)
+            .addRepeatedBlockToProgram(
+                programId, listSetBlockId, /* enumeratorImprovementsEnabled= */ true)
             .getResult()
             .maybeAddedBlock()
             .get()
