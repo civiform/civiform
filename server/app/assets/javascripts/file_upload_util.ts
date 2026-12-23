@@ -337,8 +337,8 @@ export const syncServerErrorState = (
 
 /**
  * Moves focus to the file count after an upload or removal so screen readers read how many files
- * are uploaded and sighted keyboard users see where focus went. With no files uploaded there is no status text, so focus goes to the file
- * input.
+ * are uploaded and sighted keyboard users see where focus went. With no files uploaded there is no
+ * count, so focus goes to the file input.
  *
  * Changes to a live region were not read reliably in Firefox with VoiceOver. Focusing the file
  * input instead reads its whole description, which is too long to hear after every upload.

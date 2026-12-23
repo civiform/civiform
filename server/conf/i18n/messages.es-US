@@ -113,12 +113,6 @@ input.fileUploadMaxSizeHint=Cada archivo debe tener un tamaño inferior a {0} M
 # Hint placed above a file input, after the hint about the largest file size, listing the file types that can be
 # uploaded. {0} contains a comma-separated list of file type names, for example "JPEG, PNG, PDF".
 input.fileUploadAcceptedTypesHint=Esta pregunta acepta {0} tipos de archivo.
-# Screen reader text for the file input when exactly 1 file has already been uploaded.
-# Screen readers announce this when focusing the input, instead of the browser-native "No file selected" text.
-input.filesAlreadyUploadedAriaLabel.singular=Ya se cargó 1 archivo. Selecciona un archivo para cargar más.
-# Screen reader text for the file input when 2 or more files have already been uploaded. {0} is the number of files.
-# Screen readers announce this when focusing the input, instead of the browser-native "No file selected" text.
-input.filesAlreadyUploadedAriaLabel.plural=Ya se cargaron {0} archivos. Selecciona un archivo para cargar más.
 # The button text for saving the current applicant-entered data and continuing to the next screen in the form.
 button.nextScreen=Guardar y continuar
 # The button text for navigating to the previous screen in the form.

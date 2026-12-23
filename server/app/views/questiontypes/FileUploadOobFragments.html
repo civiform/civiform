@@ -38,7 +38,7 @@
   <span
     th:if="${fileUploadQuestion.getFileKeyListValue().isPresent() and !fileUploadQuestion.getFileKeyListValue().get().isEmpty()}"
     th:id="'cf-fileupload-sr-status-' + ${fileUploadQuestion.getQuestionDefinition().getId()}"
-    class="cf-file-upload-status display-block text-bold margin-top-6 margin-bottom-0"
+    class="display-block text-bold margin-top-6 margin-bottom-0"
     tabindex="-1"
     th:with="fileCount=${fileUploadQuestion.getFileKeyListValue().get().size()}"
     th:text="${fileCount == 1} ? #{input.filesUploaded.singular} : #{input.filesUploaded.plural(${fileCount})}"
