@@ -9,6 +9,7 @@ import com.google.common.collect.ImmutableSet;
 import controllers.CiviFormController;
 import controllers.FlashKey;
 import forms.questions.EnumeratorQuestionForm;
+import forms.questions.FileUploadQuestionForm;
 import forms.questions.MapFilterForm;
 import forms.questions.MapQuestionForm;
 import forms.questions.MultiOptionQuestionForm;
@@ -247,11 +248,11 @@ public final class AdminQuestionController extends CiviFormController {
 
     boolean scoringEnabled = settingsManifest.getAnswerOptionScoringEnabled(request);
 
-    // Invalid scores surface as form validation errors and re-render the form, rather than being
-    // silently dropped by the builder below.
-    ImmutableSet<CiviFormError> scoreErrors = getOptionScoreErrors(questionForm, scoringEnabled);
-    if (!scoreErrors.isEmpty()) {
-      return renderNewQuestionFormWithError(request, questionForm, joinErrors(scoreErrors));
+    // Invalid scores and other unreadable form values surface as form validation errors and
+    // re-render the form, rather than being silently dropped by the builder below.
+    ImmutableSet<CiviFormError> formErrors = getFormErrors(questionForm, scoringEnabled);
+    if (!formErrors.isEmpty()) {
+      return renderNewQuestionFormWithError(request, questionForm, joinErrors(formErrors));
     }
 
     QuestionDefinition questionDefinition;
@@ -412,17 +413,17 @@ public final class AdminQuestionController extends CiviFormController {
         maybeDraft.isPresent() ? maybeDraft : Optional.of(questionDefinitionForUrlId);
 
     boolean scoringEnabled = settingsManifest.getAnswerOptionScoringEnabled(request);
-    // Invalid scores surface as form validation errors and re-render the form, rather than being
-    // silently dropped by the builder below.
-    ImmutableSet<CiviFormError> scoreErrors = getOptionScoreErrors(questionForm, scoringEnabled);
-    if (!scoreErrors.isEmpty()) {
+    // Invalid scores and other unreadable form values surface as form validation errors and
+    // re-render the form, rather than being silently dropped by the builder below.
+    ImmutableSet<CiviFormError> formErrors = getFormErrors(questionForm, scoringEnabled);
+    if (!formErrors.isEmpty()) {
       return renderEditQuestionFormWithError(
           request,
           id,
           questionForm,
           maybeGetEnumerationQuestion(roService, maybeExisting.get()),
           roService,
-          joinErrors(scoreErrors));
+          joinErrors(formErrors));
     }
 
     QuestionDefinition questionDefinition;
@@ -541,6 +542,17 @@ public final class AdminQuestionController extends CiviFormController {
             existingImageFileKey,
             initialQuestionAdminName);
     return ok(questionFormPageView.render(request, model)).as(Http.MimeTypes.HTML);
+  }
+
+  /** Returns the errors for submitted values that the form could not read. */
+  private ImmutableSet<CiviFormError> getFormErrors(
+      QuestionForm questionForm, boolean scoringEnabled) {
+    ImmutableSet.Builder<CiviFormError> errors = ImmutableSet.builder();
+    errors.addAll(getOptionScoreErrors(questionForm, scoringEnabled));
+    if (questionForm instanceof FileUploadQuestionForm fileUploadQuestionForm) {
+      errors.addAll(fileUploadQuestionForm.getMaxFilesErrors());
+    }
+    return errors.build();
   }
 
   /**

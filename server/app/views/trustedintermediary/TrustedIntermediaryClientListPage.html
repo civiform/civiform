@@ -66,15 +66,29 @@
         </div>
         <div class="margin-left-3">
           <div>
-            <legend class="usa-legend" th:text="#{label.searchByDob}"></legend>
+            <p
+              class="usa-label margin-y-0"
+              id="date-of-birth-label"
+              th:text="#{label.searchByDob}"
+            ></p>
             <span
               class="usa-hint"
-              id="mdHint"
+              id="date-of-birth-hint"
               th:text="#{label.dobExample}"
             ></span>
           </div>
+          <div
+            class="usa-error-message"
+            id="date-of-birth-search-error"
+            th:classappend="${!model.validSearch} ? '' : 'display-none'"
+          >
+            <span
+              th:if="${!model.validSearch}"
+              th:text="#{error.incompleteDate}"
+            ></span>
+          </div>
           <fieldset
-            th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', ${model.monthQuery}, 'dayQuery', ${model.dayQuery}, 'yearQuery', ${model.yearQuery}, ${!model.validSearch})}"
+            th:replace="~{trustedintermediary/fragments/MemorableDate :: memorableDate('date-of-birth', 'monthQuery', ${model.monthQuery}, 'dayQuery', ${model.dayQuery}, 'yearQuery', ${model.yearQuery}, ${!model.validSearch}, false)}"
           ></fieldset>
         </div>
         <input

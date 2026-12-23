@@ -3,12 +3,12 @@ package views.admin.questions;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.TransitionalLayoutBaseView;
+import views.admin.AdminLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /** Thymeleaf view for the question translations page, rendering QuestionTranslationPage.html. */
 public final class QuestionTranslationPageView
-    extends TransitionalLayoutBaseView<QuestionTranslationPageViewModel> {
+    extends AdminLayoutBaseView<QuestionTranslationPageViewModel> {
 
   @Inject
   public QuestionTranslationPageView(LayoutDeps layoutDeps) {

@@ -17,9 +17,18 @@
               <div>
                 <p
                   class="margin-0"
-                  th:with="emailLink='<a href=&quot;mailto:' + ${supportEmail} + '?body=[CiviForm Error ID: ' + ${exceptionId} + ']&quot; class=&quot;usa-link&quot;>' + ${supportEmail} + '</a>'"
-                  th:utext="#{error.internalServerDescription(${emailLink}, ${exceptionId})}"
-                ></p>
+                  th:with="description=#{error.internalServerDescription('%LINK%', '%ID%')},
+                     afterLink=${#strings.substringAfter(description, '%LINK%')},
+                     beforeId=${#strings.substringBefore(afterLink, '%ID%')},
+                     afterId=${#strings.substringAfter(afterLink, '%ID%')}"
+                >
+                  [[${#strings.substringBefore(description, '%LINK%')}]]<a
+                    class="usa-link"
+                    th:href="|mailto:${supportEmail}?body=[CiviForm Error ID: ${#uris.escapeQueryParam(exceptionId)}]|"
+                    th:text="${supportEmail}"
+                  ></a
+                  >[[${beforeId}]][[${exceptionId}]][[${afterId}]]
+                </p>
               </div>
               <div class="margin-y-5">
                 <div class="margin-y-5">

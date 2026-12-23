@@ -104,6 +104,7 @@ public final class UpsellController extends CiviFormController {
       return CompletableFuture.completedFuture(notFound());
     }
     long appApplicantId = maybeApplication.get().getApplicant().id;
+    String applicationProgramSlug = maybeApplication.get().getProgram().getSlug();
 
     return checkApplicantAuthorization(request, appApplicantId)
         .thenComposeAsync(
@@ -134,6 +135,16 @@ public final class UpsellController extends CiviFormController {
                       applicantPersonalInfo, roApplicantProgramService, relevantProgramsFuture)
                   .thenComposeAsync(
                       _ -> {
+                        // The page is only for the program the application is to, in any of its
+                        // published versions.
+                        if (!roApplicantProgramService
+                                .join()
+                                .getProgramSlug()
+                                .equals(applicationProgramSlug)
+                            || (versionRepository.isDraftProgram(programId)
+                                && !versionRepository.isActiveProgram(programId))) {
+                          throw new SecurityException();
+                        }
                         if (!roApplicantProgramService
                             .join()
                             .getProgramDefinition()
