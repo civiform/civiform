@@ -46,6 +46,24 @@ public final class ApiPaginationTokenSerializerTest {
   }
 
   @Test
+  public void deserialize_jsonNull_throwsBadApiRequest() {
+    String token = Base64.getEncoder().encodeToString("null".getBytes(StandardCharsets.UTF_8));
+
+    assertThatThrownBy(() -> serializer.deserialize(token))
+        .isInstanceOf(BadApiRequestException.class)
+        .hasMessage("Page token is not valid");
+  }
+
+  @Test
+  public void deserialize_jsonWithoutPayload_throwsBadApiRequest() {
+    String token = Base64.getEncoder().encodeToString("{}".getBytes(StandardCharsets.UTF_8));
+
+    assertThatThrownBy(() -> serializer.deserialize(token))
+        .isInstanceOf(BadApiRequestException.class)
+        .hasMessage("Page token is not valid");
+  }
+
+  @Test
   public void deserialize_invalidBase64Characters_throwsBadApiRequest() {
     assertThatThrownBy(() -> serializer.deserialize("not*base64!"))
         .isInstanceOf(BadApiRequestException.class)

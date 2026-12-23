@@ -71,6 +71,10 @@ public final class ApiPaginationTokenSerializer {
       throw new BadApiRequestException("Page token is not valid");
     }
     ApiPaginationToken token = deserializeJson(tokenJson, ApiPaginationToken.class);
+    // Jackson returns null for the JSON "null", and leaves missing fields null.
+    if (token == null || token.getSerializedPayload() == null) {
+      throw new BadApiRequestException("Page token is not valid");
+    }
 
     var computedPayloadSignature =
         CryptographicUtils.sign(token.getSerializedPayload(), signingSecret);
