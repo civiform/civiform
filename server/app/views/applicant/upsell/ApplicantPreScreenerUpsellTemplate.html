@@ -31,13 +31,20 @@
               </h2>
 
               <div th:if="${eligiblePrograms.size() eq 0}">
-                <!-- utext is necessary to insert a hyperlink into a localized string. -->
                 <p
                   class="margin-0"
-                  th:utext="${isTrustedIntermediary} ?
-                  #{content.preScreenerNoMatchingProgramsTi(${moreResourcesLinkHtml})} :
-                  #{content.preScreenerNoMatchingPrograms(${moreResourcesLinkHtml})}"
-                ></p>
+                  th:with="noMatches=${isTrustedIntermediary} ?
+                  #{content.preScreenerNoMatchingProgramsTi('%LINK%')} :
+                  #{content.preScreenerNoMatchingPrograms('%LINK%')}"
+                >
+                  [[${#strings.substringBefore(noMatches, '%LINK%')}]]<a
+                    th:href="${moreResourcesLinkHref}"
+                    target="_blank"
+                    class="usa-link"
+                    th:text="${moreResourcesLinkText}"
+                  ></a
+                  >[[${#strings.substringAfter(noMatches, '%LINK%')}]]
+                </p>
               </div>
 
               <th:block

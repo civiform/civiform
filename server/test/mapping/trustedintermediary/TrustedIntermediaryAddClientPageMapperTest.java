@@ -10,7 +10,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import controllers.ti.routes;
 import forms.TiClientInfoForm;
-import java.time.Clock;
 import java.util.Optional;
 import models.TrustedIntermediaryGroupModel;
 import org.junit.Before;
@@ -18,7 +17,6 @@ import org.junit.Test;
 import play.data.Form;
 import play.i18n.Lang;
 import play.i18n.Messages;
-import services.DateConverter;
 import views.trustedintermediary.TrustedIntermediaryAddClientPageViewModel;
 
 public final class TrustedIntermediaryAddClientPageMapperTest {
@@ -29,13 +27,11 @@ public final class TrustedIntermediaryAddClientPageMapperTest {
 
   private TrustedIntermediaryAddClientPageMapper mapper;
   private TrustedIntermediaryGroupModel tiGroup;
-  private DateConverter dateConverter;
   private Messages messages;
 
   @Before
   public void setup() {
     mapper = new TrustedIntermediaryAddClientPageMapper();
-    dateConverter = new DateConverter(Clock.systemUTC());
     messages = stubMessagesApi().preferred(ImmutableSet.of(Lang.defaultLang()));
 
     tiGroup = mock(TrustedIntermediaryGroupModel.class);
@@ -66,7 +62,6 @@ public final class TrustedIntermediaryAddClientPageMapperTest {
         newClientApplicantId,
         /* showNameSuffix= */ false,
         BASE_URL,
-        dateConverter,
         messages);
   }
 
@@ -122,7 +117,6 @@ public final class TrustedIntermediaryAddClientPageMapperTest {
             /* newClientApplicantId= */ Optional.empty(),
             /* showNameSuffix= */ true,
             BASE_URL,
-            dateConverter,
             messages);
 
     assertThat(model.getForm().isShowNameSuffix()).isTrue();

@@ -1,25 +1,31 @@
 <!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 <!--/*@thymesVar id="model" type="views.admin.programs.ProgramFormPageViewModel"*/-->
-<th:block th:fragment="content">
-  <div class="padding-4 spacing-2">
-    <h1 th:text="${model.title}"></h1>
+<!--/* Required-fields note below the H1. Rendered here rather than as the
+       page intro so the asterisk can be the red USWDS required marker. The
+       message is static and the asterisk markup is a literal, so th:utext is
+       safe. */-->
+<th:block th:fragment="callToAction">
+  <p
+    class="margin-0"
+    th:with="redAsterisk='&lt;span class=&quot;usa-hint--required&quot;&gt;*&lt;/span&gt;'"
+    th:utext="#{adminProgramForm.requiredFieldsNote(${redAsterisk})}"
+  ></p>
+</th:block>
 
+<th:block th:fragment="content">
+  <div class="padding-y-4 spacing-2">
     <form
       method="POST"
       id="program-details-form"
-      class="maxw-tablet spacing-4"
+      class="maxw-mobile-lg spacing-4"
       th:data-default-confirmation-message="${model.defaultConfirmationMessage}"
       th:action="${model.formActionUrl}"
     >
-      <!--/* utext: the message argument is the red asterisk markup. */-->
-      <p
-        class="usa-hint"
-        th:with="redAsterisk='&lt;span class=&quot;usa-hint--required&quot;&gt;*&lt;/span&gt;'"
-        th:utext="#{adminProgramForm.requiredFieldsNote(${redAsterisk})}"
-      ></p>
-
       <section class="spacing-3">
-        <h2 th:text="#{adminProgramForm.setup.heading}"></h2>
+        <h2
+          class="font-sans-xl text-bold"
+          th:text="#{adminProgramForm.setup.heading}"
+        ></h2>
 
         <!--/* Program name */-->
         <div
@@ -127,12 +133,10 @@
             class="usa-legend margin-top-0"
             th:text="#{adminProgramForm.categories.heading}"
           ></legend>
-          <div class="grid-row grid-gap-md">
+          <div>
             <th:block th:each="category : ${model.categoryOptions}">
-              <!--/* These options use the grid classes in place of the
-                   "usa-checkbox" wrapper class. */-->
               <div
-                th:replace="~{admin/programs/fragments/UswdsCheckboxOption :: uswdsCheckboxOption(|checkbox-category-${category.name}|, 'categories[]', ${category.value}, ${category.checked}, ${model.categoriesDisabled}, ${category.name}, 'grid-col-12 tablet:grid-col-6')}"
+                th:replace="~{admin/programs/fragments/UswdsCheckboxOption :: uswdsCheckboxOption(|checkbox-category-${category.name}|, 'categories[]', ${category.value}, ${category.checked}, ${model.categoriesDisabled}, ${category.name}, 'usa-checkbox')}"
               ></div>
             </th:block>
           </div>
@@ -222,7 +226,10 @@
       </section>
 
       <section class="spacing-3">
-        <h2 th:text="#{adminProgramForm.overview.heading}"></h2>
+        <h2
+          class="font-sans-xl text-bold"
+          th:text="#{adminProgramForm.overview.heading}"
+        ></h2>
 
         <!--/* Program long description */-->
         <div
@@ -234,7 +241,10 @@
            it directly (applicationSteps[0][title]) while ids and labels use
            the one-based number (apply-step-1-title, "Step 1 title"). */-->
       <section class="spacing-3">
-        <h2 th:text="#{adminProgramForm.steps.heading}"></h2>
+        <h2
+          class="font-sans-xl text-bold"
+          th:text="#{adminProgramForm.steps.heading}"
+        ></h2>
 
         <th:block th:each="step : ${model.applicationSteps}">
           <div
@@ -253,12 +263,18 @@
       </section>
 
       <section class="spacing-3">
-        <h2 th:text="#{adminProgramForm.confirmation.heading}"></h2>
+        <h2
+          class="font-sans-xl text-bold"
+          th:text="#{adminProgramForm.confirmation.heading}"
+        ></h2>
 
         <!--/* admin_application_view.ts fills the preview from the default
              message and the textarea below. */-->
         <div class="spacing-1">
-          <h3 th:text="#{adminProgramForm.confirmation.preview}"></h3>
+          <h3
+            class="font-sans-lg text-bold"
+            th:text="#{adminProgramForm.confirmation.preview}"
+          ></h3>
           <div
             class="usa-alert usa-alert--success"
             aria-live="polite"
@@ -280,7 +296,7 @@
         <button
           type="submit"
           id="program-update-button"
-          class="usa-button"
+          class="usa-button usa-button--big"
           th:text="${model.saveAndContinue} ? #{adminProgramForm.saveAndContinue} : #{adminProgramForm.save}"
         ></button>
         <a

@@ -392,6 +392,28 @@ public final class ProgramRepositoryTest extends ResetPostgres {
   }
 
   @Test
+  public void getVersionsForProgram_doesNotCacheDraftProgramAndCachesAfterPublish() {
+    Mockito.when(mockSettingsManifest.getProgramCacheEnabled()).thenReturn(true);
+    ProgramModel draft = resourceCreator.insertDraftProgram("draft-program");
+
+    ImmutableList<VersionModel> draftVersions = repo.getVersionsForProgram(draft);
+
+    assertThat(draftVersions).hasSize(1);
+    assertThat(draftVersions.get(0).getLifecycleStage()).isEqualTo(LifecycleStage.DRAFT);
+    assertThat(versionsByProgramCache.get(String.valueOf(draft.id))).isEmpty();
+
+    versionRepo.publishNewSynchronizedVersion();
+    draft.refresh();
+
+    ImmutableList<VersionModel> activeVersions = repo.getVersionsForProgram(draft);
+
+    assertThat(activeVersions).hasSize(1);
+    assertThat(activeVersions.get(0).getLifecycleStage()).isEqualTo(LifecycleStage.ACTIVE);
+    assertThat(versionsByProgramCache.get(String.valueOf(draft.id)).get())
+        .isEqualTo(activeVersions);
+  }
+
+  @Test
   public void returnsAllAdmins() throws ProgramNotFoundException {
     ProgramModel withAdmins = resourceCreator.insertActiveProgram("with admins");
     AccountModel admin = new AccountModel();

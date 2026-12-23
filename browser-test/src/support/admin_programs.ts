@@ -203,11 +203,10 @@ export class AdminPrograms {
       this.page.getByRole('heading', {name: 'Program dashboard'}),
     ).toBeVisible()
     await expect(
-      this.page.getByRole('heading', {
-        name:
-          'Create, edit and publish programs in ' +
-          TEST_CIVIC_ENTITY_SHORT_NAME,
-      }),
+      this.page.getByText(
+        'Create, edit and publish programs in ' + TEST_CIVIC_ENTITY_SHORT_NAME,
+        {exact: true},
+      ),
     ).toBeVisible()
   }
 

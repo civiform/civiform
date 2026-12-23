@@ -99,7 +99,6 @@
   "admin/admin_program_creation.test.ts › program creation › when editing an external program, \"Manage questions\" link is hidden": 1.7,
   "admin/admin_program_email_notifications.test.ts › program email notifications › program admin application submission email preference persists through error": 1.5,
   "admin/admin_program_email_notifications.test.ts › program email notifications › program admin application submission email preference persists through publish": 5.1,
-  "admin/admin_program_header.test.ts › admin program page headers › predicate page program header": 2.4,
   "admin/admin_program_image.test.ts › Admin can manage program image › Program card preview › Views program card preview": 5.3,
   "admin/admin_program_image.test.ts › Admin can manage program image › back button › back button preserves location after interaction": 2.3,
   "admin/admin_program_image.test.ts › Admin can manage program image › back button › back button redirects to block page if came from block page": 2.7,

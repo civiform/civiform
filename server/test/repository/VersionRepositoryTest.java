@@ -24,7 +24,9 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mockito;
+import play.cache.NamedCacheImpl;
 import play.cache.SyncCacheApi;
+import play.inject.BindingKey;
 import repository.VersionRepository.PublishProgramPreview;
 import services.applicant.question.Scalar;
 import services.program.CantPublishProgramWithSharedQuestionsException;
@@ -56,8 +58,12 @@ public final class VersionRepositoryTest extends ResetPostgres {
   @Before
   public void setupVersionRepository() {
     mockSettingsManifest = Mockito.mock(SettingsManifest.class);
-    questionsByVersionCache = instanceOf(SyncCacheApi.class);
-    programsByVersionCache = instanceOf(SyncCacheApi.class);
+    BindingKey<SyncCacheApi> versionQuestionsKey =
+        new BindingKey<>(SyncCacheApi.class).qualifiedWith(new NamedCacheImpl("version-questions"));
+    questionsByVersionCache = instanceOf(versionQuestionsKey.asScala());
+    BindingKey<SyncCacheApi> versionProgramsKey =
+        new BindingKey<>(SyncCacheApi.class).qualifiedWith(new NamedCacheImpl("version-programs"));
+    programsByVersionCache = instanceOf(versionProgramsKey.asScala());
     versionRepository =
         new VersionRepository(
             instanceOf(ProgramRepository.class),
@@ -1270,7 +1276,9 @@ public final class VersionRepositoryTest extends ResetPostgres {
     ProgramBuilder.newDraftProgram("draft program2").build();
     version2.save();
     versionRepository.publishNewSynchronizedVersion();
+    version1.refresh();
     version2.refresh();
+    assertThat(version1.getLifecycleStage()).isEqualTo(LifecycleStage.OBSOLETE);
 
     String version1Key = String.valueOf(version1.id);
 
@@ -1282,6 +1290,12 @@ public final class VersionRepositoryTest extends ResetPostgres {
         versionRepository.getQuestionsForVersion(version1);
 
     assertThat(questionsByVersionCache.get(version1Key).get()).isEqualTo(questionsForVersion);
+
+    sqlStatementsSinceLastCount();
+    ImmutableList<QuestionModel> cachedQuestions =
+        versionRepository.getQuestionsForVersion(version1);
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+    assertThat(cachedQuestions).isEqualTo(questionsForVersion);
   }
 
   @Test
@@ -1336,7 +1350,9 @@ public final class VersionRepositoryTest extends ResetPostgres {
     VersionModel version2 = versionRepository.getDraftVersionOrCreate();
     resourceCreator.insertDraftProgram("second-program");
     versionRepository.publishNewSynchronizedVersion();
+    version1.refresh();
     version2.refresh();
+    assertThat(version1.getLifecycleStage()).isEqualTo(LifecycleStage.OBSOLETE);
 
     String version1Key = String.valueOf(version1.id);
 
@@ -1344,6 +1360,11 @@ public final class VersionRepositoryTest extends ResetPostgres {
         versionRepository.getProgramsForVersion(version1);
 
     assertThat(programsByVersionCache.get(version1Key).get()).isEqualTo(programsForVersion);
+
+    sqlStatementsSinceLastCount();
+    ImmutableList<ProgramModel> cachedPrograms = versionRepository.getProgramsForVersion(version1);
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+    assertThat(cachedPrograms).isEqualTo(programsForVersion);
   }
 
   @Test
@@ -1376,6 +1397,115 @@ public final class VersionRepositoryTest extends ResetPostgres {
     versionRepository.getProgramsForVersion(version1);
 
     assertThat(programsByVersionCache.get(version1Key).isPresent()).isFalse();
+  }
+
+  @Test
+  public void getProgramsForVersion_cacheHit_doesNotQueryDatabase() {
+    Mockito.when(mockSettingsManifest.getVersionCacheEnabled()).thenReturn(true);
+    versionRepository.getDraftVersionOrCreate();
+    resourceCreator.insertDraftProgram("first-program");
+    versionRepository.publishNewSynchronizedVersion();
+    VersionModel activeVersion = versionRepository.getActiveVersion();
+
+    ImmutableList<ProgramModel> initial = versionRepository.getProgramsForVersion(activeVersion);
+
+    sqlStatementsSinceLastCount();
+    ImmutableList<ProgramModel> cached = versionRepository.getProgramsForVersion(activeVersion);
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+    assertThat(cached).isEqualTo(initial);
+  }
+
+  @Test
+  public void getQuestionsForVersion_cacheHit_doesNotQueryDatabase() {
+    Mockito.when(mockSettingsManifest.getVersionCacheEnabled()).thenReturn(true);
+    VersionModel version1 = versionRepository.getDraftVersionOrCreate();
+    QuestionModel question = resourceCreator.insertQuestion("first-question");
+    question.addVersion(version1).save();
+    versionRepository.publishNewSynchronizedVersion();
+    VersionModel activeVersion = versionRepository.getActiveVersion();
+
+    ImmutableList<QuestionModel> initial = versionRepository.getQuestionsForVersion(activeVersion);
+
+    sqlStatementsSinceLastCount();
+    ImmutableList<QuestionModel> cached = versionRepository.getQuestionsForVersion(activeVersion);
+    assertThat(sqlStatementsSinceLastCount()).isEqualTo(SqlCounts.withOnlyReads(0));
+    assertThat(cached).isEqualTo(initial);
+  }
+
+  @Test
+  public void publishNewSynchronizedVersion_doesNotPopulateVersionCaches() {
+    Mockito.when(mockSettingsManifest.getVersionCacheEnabled()).thenReturn(true);
+    VersionModel draftVersion = versionRepository.getDraftVersionOrCreate();
+    resourceCreator.insertDraftProgram("first-program");
+    QuestionModel question = resourceCreator.insertQuestion("first-question");
+    question.addVersion(draftVersion).save();
+
+    versionRepository.publishNewSynchronizedVersion();
+
+    String versionKey = String.valueOf(draftVersion.id);
+    assertThat(programsByVersionCache.get(versionKey)).isEmpty();
+    assertThat(questionsByVersionCache.get(versionKey)).isEmpty();
+  }
+
+  @Test
+  public void publishNewSynchronizedVersion_questionOnlyDraft_doesNotPopulateVersionCaches() {
+    Mockito.when(mockSettingsManifest.getVersionCacheEnabled()).thenReturn(true);
+    VersionModel draftVersion = versionRepository.getDraftVersionOrCreate();
+    QuestionModel question = resourceCreator.insertQuestion("question-only");
+    question.addVersion(draftVersion).save();
+
+    versionRepository.publishNewSynchronizedVersion();
+
+    String versionKey = String.valueOf(draftVersion.id);
+    assertThat(programsByVersionCache.get(versionKey)).isEmpty();
+    assertThat(questionsByVersionCache.get(versionKey)).isEmpty();
+  }
+
+  @Test
+  public void
+      publishNewSynchronizedVersion_tombstonedProgramRemoved_doesNotCacheTombstonedProgram() {
+    Mockito.when(mockSettingsManifest.getVersionCacheEnabled()).thenReturn(true);
+    VersionModel draftVersion = versionRepository.getDraftVersionOrCreate();
+    ProgramModel keptProgram =
+        ProgramBuilder.newDraftProgram("kept-program").withBlock("Screen 1").build();
+    ProgramModel tombstonedProgram =
+        ProgramBuilder.newDraftProgram("tombstoned-program").withBlock("Screen 1").build();
+    assertThat(draftVersion.addTombstoneForProgramForTest(tombstonedProgram)).isTrue();
+    draftVersion.save();
+
+    versionRepository.publishNewSynchronizedVersion();
+
+    String versionKey = String.valueOf(draftVersion.id);
+    assertThat(programsByVersionCache.get(versionKey)).isEmpty();
+
+    ImmutableList<ProgramModel> activePrograms =
+        versionRepository.getProgramsForVersion(versionRepository.getActiveVersion());
+    assertThat(activePrograms.stream().map(p -> p.id)).containsExactly(keptProgram.id);
+    assertThat(programsByVersionCache.get(versionKey).get()).isEqualTo(activePrograms);
+  }
+
+  @Test
+  public void getProgramsAndQuestionsForVersion_deletedOrNullLifecycleStage_doesNotPopulateCache() {
+    Mockito.when(mockSettingsManifest.getVersionCacheEnabled()).thenReturn(true);
+
+    VersionModel deletedVersion = new VersionModel(LifecycleStage.DELETED);
+    deletedVersion.save();
+    deletedVersion.refresh();
+
+    assertThat(versionRepository.getProgramsForVersion(deletedVersion)).isEmpty();
+    assertThat(versionRepository.getQuestionsForVersion(deletedVersion)).isEmpty();
+    assertThat(programsByVersionCache.get(String.valueOf(deletedVersion.id))).isEmpty();
+    assertThat(questionsByVersionCache.get(String.valueOf(deletedVersion.id))).isEmpty();
+
+    VersionModel nullStageVersion = new VersionModel(LifecycleStage.DRAFT);
+    nullStageVersion.save();
+    nullStageVersion.refresh();
+    nullStageVersion.setLifecycleStage(null);
+
+    assertThat(versionRepository.getProgramsForVersion(nullStageVersion)).isEmpty();
+    assertThat(versionRepository.getQuestionsForVersion(nullStageVersion)).isEmpty();
+    assertThat(programsByVersionCache.get(String.valueOf(nullStageVersion.id))).isEmpty();
+    assertThat(questionsByVersionCache.get(String.valueOf(nullStageVersion.id))).isEmpty();
   }
 
   @Test

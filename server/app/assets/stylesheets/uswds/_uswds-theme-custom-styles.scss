@@ -79,36 +79,6 @@ See the radio-option below as an example.
   flex-shrink: 0;
 }
 
-// Draft, active and archived pills on the program and question lists. The fixed
-// width keeps the columns after the pill aligned between rows. The colors are the
-// CiviForm brand colors, which have no matching USWDS tokens.
-.cf-lifecycle-pill {
-  @include u-radius('pill');
-  @include u-height(5);
-  align-items: center;
-  display: flex;
-  flex: none;
-  font-weight: 500;
-  gap: 0.5rem;
-  justify-content: center;
-  width: 8rem;
-}
-
-.cf-lifecycle-pill--active {
-  background-color: #e8f5e9;
-  color: #1b5e20;
-}
-
-.cf-lifecycle-pill--draft {
-  background-color: #f3e5f5;
-  color: #4a148c;
-}
-
-.cf-lifecycle-pill--archived {
-  background-color: #ffefc9;
-  color: #6b4b00;
-}
-
 .cf-radio-option:focus-within {
   @include u-border('blue-40v');
 }
@@ -314,6 +284,14 @@ body {
   }
 }
 
+// Anchor targets under the legacy fixed admin header. Jumping to one stops
+// short by the header's height so the header doesn't cover it. The redesigned
+// header scrolls with the page and needs no offset. USWDS has no
+// scroll-margin utility.
+.cf-legacy-header-anchor {
+  scroll-margin-top: units(9);
+}
+
 // The rest of the widescreen main styles are utility classes in TransitionalLayout.html.
 // USWDS has no 1500px breakpoint, so this one stays custom.
 @media (screen and min-width: 1500px) {
@@ -379,7 +357,7 @@ body {
 }
 
 // The program description is rendered HTML, so its <p> tags can't take utility classes.
-.cf-legacy-program-header .cf-no-margin-padding p {
+.cf-no-margin-padding p {
   margin: 0;
   padding: 0;
 }
@@ -392,12 +370,6 @@ body {
 // Remove after admin redesign
 .border-gray-200 {
   border-color: #e5e7eb;
-}
-
-// Backwards compatibility after enabling USWDS to generate it's border options.
-// Remove after admin redesign
-.border-gray-300 {
-  border-color: #d1d5db;
 }
 
 .usa-form .usa-button.zero-top-margin {
@@ -464,10 +436,17 @@ fieldset .usa-error-message {
   display: none;
 }
 
-// Add asterisk for required fields
-.usa-label:has(~ input.usa-input[required]:enabled)::after,
-.usa-label:has(~ textarea.usa-textarea[required]:enabled)::after,
-.usa-label:has(~ select.usa-select[required]:enabled)::after,
+// Add asterisk for required fields (skip memorable-date part labels;
+// group-level marker stays on the caller, e.g. Date of birth *)
+.usa-label:not(:where(.usa-memorable-date .usa-label)):has(
+    ~ input.usa-input[required]:enabled
+  )::after,
+.usa-label:not(:where(.usa-memorable-date .usa-label)):has(
+    ~ textarea.usa-textarea[required]:enabled
+  )::after,
+.usa-label:not(:where(.usa-memorable-date .usa-label)):has(
+    ~ select.usa-select[required]:enabled
+  )::after,
 .usa-legend:has(
     ~ .checkbox-group
       .usa-checkbox

@@ -26,3 +26,5 @@ When updating this file:
 As a trial, transifex-glossary.csv contains a glossary of terms in Transifex's [import format](https://help.transifex.com/en/articles/6230893-upload-a-glossary). A point of friction is that Transifex requires the glossary to have at least one translation, but it doesn't need all of them to still show the definition of the term.
 
 The file must be manually imported into Transifex.
+
+To update it, go to Glossaries in Transifex and use "Edit glossary" on the existing CiviForm Glossary to upload the new file. If you create a new glossary instead, click "Add project(s)" on it and check the CiviForm project, or translators won't see it in the editor.

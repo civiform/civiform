@@ -214,6 +214,34 @@ public final class SampleQuestionDefinitions {
                   Lang.forCode("ar").toLocale(),
                   "عضو في الأسرة")));
 
+  /**
+   * A list set that must always be seeded with an initial question. It isn't in {@link
+   * #ALL_SAMPLE_QUESTION_DEFINITIONS} because it's incomplete until its initial question is
+   * attached.
+   */
+  @VisibleForTesting
+  public static final EnumeratorQuestionDefinition LIST_SET_QUESTION_DEFINITION =
+      new EnumeratorQuestionDefinition(
+          QuestionDefinitionConfig.builder()
+              .setName("Sample List Set Question")
+              .setDescription("description")
+              .setQuestionText(
+                  LocalizedStrings.withDefaultValue("List the members of your household."))
+              .setQuestionHelpText(
+                  LocalizedStrings.of(
+                      ImmutableMap.of(
+                          Lang.forCode("en-US").toLocale(),
+                          "help text",
+                          Lang.forCode("ar").toLocale(),
+                          "نص المساعدة")))
+              .build(),
+          LocalizedStrings.of(
+              ImmutableMap.of(
+                  Lang.forCode("en-US").toLocale(),
+                  "household member",
+                  Lang.forCode("ar").toLocale(),
+                  "عضو في الأسرة")));
+
   @VisibleForTesting
   public static final FileUploadQuestionDefinition FILE_UPLOAD_QUESTION_DEFINITION =
       new FileUploadQuestionDefinition(
@@ -497,7 +525,10 @@ public final class SampleQuestionDefinitions {
         DATE_ENUMERATED_QUESTION_DEFINITION_BUILDER.setEnumeratorId(enumeratorId).build());
   }
 
-  /** All members of this class that are of type {@link QuestionDefinition}. */
+  /**
+   * The sample questions that are complete on their own. {@link #LIST_SET_QUESTION_DEFINITION} is
+   * seeded separately, together with its initial question.
+   */
   public static final ImmutableList<QuestionDefinition> ALL_SAMPLE_QUESTION_DEFINITIONS =
       ImmutableList.of(
           ADDRESS_QUESTION_DEFINITION,

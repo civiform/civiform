@@ -5,13 +5,12 @@ import modules.ThymeleafModule;
 import play.i18n.Messages;
 import play.mvc.Http;
 import views.admin.AdminLayout;
-import views.admin.TransitionalLayoutBaseView;
+import views.admin.AdminLayoutBaseView;
 import views.components.Icons;
 import views.shared.LayoutDeps;
 
 /** Thymeleaf admin page for program image; used when file upload improvements are on. */
-public final class ProgramImagePageView
-    extends TransitionalLayoutBaseView<ProgramImagePageViewModel> {
+public final class ProgramImagePageView extends AdminLayoutBaseView<ProgramImagePageViewModel> {
 
   @Inject
   public ProgramImagePageView(LayoutDeps layoutDeps) {
@@ -35,7 +34,7 @@ public final class ProgramImagePageView
 
   @Override
   protected String pageTitle(ProgramImagePageViewModel model, Messages messages) {
-    return "Image upload";
+    return messages.at("title.adminProgramImage");
   }
 
   @Override

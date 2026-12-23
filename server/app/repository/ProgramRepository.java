@@ -201,8 +201,20 @@ public final class ProgramRepository {
 
   public ImmutableList<VersionModel> getVersionsForProgram(ProgramModel program) {
     if (settingsManifest.getProgramCacheEnabled()) {
-      return versionsByProgramCache.getOrElseUpdate(
-          String.valueOf(program.id), program::getVersions);
+      Optional<ImmutableList<VersionModel>> cached =
+          versionsByProgramCache.get(String.valueOf(program.id));
+      if (cached.isPresent()) {
+        return cached.get();
+      }
+      ImmutableList<VersionModel> versions = program.getVersions();
+      // Never cache while a DRAFT version is attached: publish transitions DRAFT -> ACTIVE/OBSOLETE
+      // in Postgres without invalidating versionsByProgramCache, which would leave a stale DRAFT
+      // VersionModel in cache and bypass questionsByVersionCache after publish.
+      if (!versions.isEmpty()
+          && versions.stream().noneMatch(v -> v.getLifecycleStage() == LifecycleStage.DRAFT)) {
+        versionsByProgramCache.set(String.valueOf(program.id), versions);
+      }
+      return versions;
     }
     return program.getVersions();
   }
