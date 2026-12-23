@@ -51,6 +51,7 @@ import services.CiviFormError;
 import services.ErrorAnd;
 import services.ImageDescriptionNotRemovableException;
 import services.LocalizedStrings;
+import services.ProgramBlockValidation;
 import services.ProgramBlockValidation.AddQuestionResult;
 import services.ProgramBlockValidationFactory;
 import services.TranslationLocales;
@@ -1742,10 +1743,13 @@ public final class ProgramService {
 
       // If this is a repeated block and the question is not repeated
       // Create a new question that is a copy and save that question before adding it to the block.
-      if (enumeratorImprovementsEnabled
-          && blockDefinition.isRepeated()
-          && !questionDefinition.isEnumerator()
-          && questionDefinition.getEnumeratorId().isEmpty()) {
+      // Initial questions are copied before they reach this method; only repeated-block copies
+      // happen here.
+      if (ProgramBlockValidation.isCopiedWhenAdded(
+          blockDefinition,
+          questionDefinition,
+          enumeratorImprovementsEnabled,
+          /* isInitialQuestion= */ false)) {
         questionDefinition =
             createQuestionCopy(questionDefinition, programDefinition, blockDefinition);
       }

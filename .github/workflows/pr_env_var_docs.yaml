@@ -20,6 +20,9 @@ on:
 permissions:
   contents: read
 
+env:
+  HAS_DOCKER_HUB_CREDENTIALS: ${{ secrets.DOCKER_HUB_USER_NAME != '' && secrets.DOCKER_HUB_PUBLIC_READONLY_TOKEN != '' }}
+
 jobs:
   run-validations:
     runs-on: ubuntu-latest
@@ -29,6 +32,13 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
+
+      - name: Log in to Docker Hub
+        if: env.HAS_DOCKER_HUB_CREDENTIALS == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKER_HUB_USER_NAME }}
+          password: ${{ secrets.DOCKER_HUB_PUBLIC_READONLY_TOKEN }}
 
       - name: Run tests
         run: bin/env-var-docs-run-tests

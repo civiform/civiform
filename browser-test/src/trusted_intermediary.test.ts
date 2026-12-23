@@ -309,7 +309,7 @@ test.describe('Trusted intermediaries', () => {
     await page.fill('#first-name-input', client.firstName)
     await page.fill('#middle-name-input', client.middleName)
     await page.fill('#last-name-input', client.lastName)
-    await page.fill('#date-of-birth-input', client.dobDate)
+    await tiDashboard.fillDateOfBirth(client.dobDate)
 
     await page.getByRole('button', {name: 'Save'}).click()
     await waitForPageJsLoad(page)
@@ -340,7 +340,7 @@ test.describe('Trusted intermediaries', () => {
     await page.fill('#first-name-input', client.firstName)
     await page.fill('#middle-name-input', client.middleName)
     await page.fill('#last-name-input', client.lastName)
-    await page.fill('#date-of-birth-input', client.dobDate)
+    await tiDashboard.fillDateOfBirth(client.dobDate)
 
     await page.getByRole('button', {name: 'Save'}).click()
     await validateScreenshot(page, 'add-client-invalid-dob')
@@ -529,7 +529,7 @@ test.describe('Trusted intermediaries', () => {
     await waitForPageJsLoad(page)
     await tiDashboard.expectEditHeadingToBeVisible()
     // update client dob
-    await page.fill('#date-of-birth-input', '2022-10-13')
+    await tiDashboard.fillDateOfBirth('2022-10-13')
 
     await page.click('text=Cancel')
     await waitForPageJsLoad(page)
@@ -557,7 +557,7 @@ test.describe('Trusted intermediaries', () => {
       .click()
     await waitForPageJsLoad(page)
     await tiDashboard.expectEditHeadingToBeVisible()
-    await page.fill('#date-of-birth-input', '2027-12-20')
+    await tiDashboard.fillDateOfBirth('2027-12-20')
     await page.click('text="Save"')
 
     await tiDashboard.expectSuccessAlertNotPresent()
@@ -585,10 +585,10 @@ test.describe('Trusted intermediaries', () => {
     await page.fill('#first-name-input', client.firstName)
     await page.fill('#middle-name-input', client.middleName)
     await page.fill('#last-name-input', client.lastName)
-    await page.fill('#date-of-birth-input', client.dobDate)
+    await tiDashboard.fillDateOfBirth(client.dobDate)
 
     await page.getByRole('button', {name: 'Save'}).click()
-    await validateScreenshot(page, 'cannot-add-client-with-existing-email')
+    await validateScreenshot(page, 'cannot-add-client-invalid-email')
     await tiDashboard.gotoTIDashboardPage(page)
     await waitForPageJsLoad(page)
     await tiDashboard.expectDashboardNotContainClient(client)
@@ -624,10 +624,10 @@ test.describe('Trusted intermediaries', () => {
     await page.fill('#first-name-input', client2.firstName)
     await page.fill('#middle-name-input', client2.middleName)
     await page.fill('#last-name-input', client2.lastName)
-    await page.fill('#date-of-birth-input', client2.dobDate)
+    await tiDashboard.fillDateOfBirth(client2.dobDate)
 
     await page.getByRole('button', {name: 'Save'}).click()
-    await validateScreenshot(page, 'cannot-add-client-invalid-email')
+    await validateScreenshot(page, 'cannot-add-client-with-existing-email')
   })
 
   test('ti landing page is the TI Dashboard', async ({page, tiDashboard}) => {
@@ -650,6 +650,29 @@ test.describe('Trusted intermediaries', () => {
     expect(await page.textContent('html')).toContain(
       'Fields marked with a * are required.',
     )
+
+    // Required fields use HTML required (not aria-required); form
+    // novalidate keeps validation on the server.
+    await expect(page.locator('#add-ti')).toHaveAttribute('novalidate', '')
+    for (const selector of [
+      '#first-name-input',
+      '#last-name-input',
+      '#date-of-birth-month',
+      '#date-of-birth-day',
+      '#date-of-birth-year',
+    ]) {
+      await expect(page.locator(selector)).toHaveAttribute('required')
+      await expect(page.locator(selector)).not.toHaveAttribute('aria-required')
+    }
+    for (const selector of [
+      '#middle-name-input',
+      '#email-input',
+      '#phone-number-input',
+      '#ti-note-input',
+    ]) {
+      await expect(page.locator(selector)).not.toHaveAttribute('required')
+      await expect(page.locator(selector)).not.toHaveAttribute('aria-required')
+    }
   })
 
   test('Trusted intermediary sees the dashboard fully translated', async ({

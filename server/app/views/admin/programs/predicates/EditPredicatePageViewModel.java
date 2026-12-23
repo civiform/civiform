@@ -9,6 +9,7 @@ import lombok.Builder;
 import services.program.BlockDefinition;
 import services.program.ProgramDefinition;
 import services.program.predicate.PredicateAction;
+import services.program.predicate.PredicateDefinition;
 import services.program.predicate.PredicateLogicalOperator;
 import services.program.predicate.PredicateUseCase;
 import views.admin.programs.ProgramEditStatus;
@@ -52,6 +53,16 @@ public record EditPredicatePageViewModel(
 
   public ImmutableList<PredicateAction> visibilityActions() {
     return ImmutableList.of(PredicateAction.HIDE_BLOCK, PredicateAction.SHOW_BLOCK);
+  }
+
+  /**
+   * Saved show/hide action, or {@link PredicateAction#HIDE_BLOCK} when creating a new condition.
+   */
+  public PredicateAction selectedVisibilityAction() {
+    return blockDefinition
+        .visibilityPredicate()
+        .map(PredicateDefinition::action)
+        .orElse(PredicateAction.HIDE_BLOCK);
   }
 
   public PredicateAction eligibilityAction() {

@@ -3,6 +3,6 @@
      field. */-->
 <th:block th:fragment="build(questionForm)" xmlns:th="http://www.thymeleaf.org">
   <div
-    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'maxFiles', #{adminQuestionForm.fileUpload.maxFiles}, ${questionForm.getMaxFiles().isPresent() ? questionForm.getMaxFiles().getAsInt() : null}, '1', 'margin-top-0')}"
+    th:replace="~{admin/shared/LegacyFieldWithLabel/NumberField :: numberField(${model.randomFieldId()}, 'maxFiles', #{adminQuestionForm.fileUpload.maxFiles}, ${questionForm.getMaxFilesText()}, '1', 'margin-top-0')}"
   ></div>
 </th:block>

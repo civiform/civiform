@@ -1,14 +1,14 @@
 package views.admin.migration;
 
 import com.google.inject.Inject;
+import java.util.Optional;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.TransitionalLayoutBaseView;
+import views.admin.AdminLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /** Thymeleaf view for the program export page, rendering AdminExportPage.html. */
-public final class AdminExportPageView
-    extends TransitionalLayoutBaseView<AdminExportPageViewModel> {
+public final class AdminExportPageView extends AdminLayoutBaseView<AdminExportPageViewModel> {
 
   @Inject
   public AdminExportPageView(LayoutDeps layoutDeps) {
@@ -17,7 +17,12 @@ public final class AdminExportPageView
 
   @Override
   protected String pageTitle(AdminExportPageViewModel model, Messages messages) {
-    return "Export a program";
+    return messages.at("adminProgramExport.heading");
+  }
+
+  @Override
+  protected Optional<String> pageIntro(AdminExportPageViewModel model, Messages messages) {
+    return Optional.of(messages.at("adminProgramExport.description"));
   }
 
   @Override
@@ -28,11 +33,5 @@ public final class AdminExportPageView
   @Override
   protected String pageTemplate() {
     return "admin/migration/AdminExportPage.html";
-  }
-
-  @Override
-  @SuppressWarnings("deprecation")
-  protected boolean isWidescreen() {
-    return true;
   }
 }

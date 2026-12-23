@@ -2,11 +2,11 @@
 <div id="program-data" class="spacing-3">
   <div class="usa-alert usa-alert--error" aria-live="polite" role="alert">
     <div class="usa-alert__body">
-      <h4
+      <h3
         th:if="${model.title != null}"
         class="usa-alert__heading"
         th:text="${model.title}"
-      ></h4>
+      ></h3>
       <p
         th:each="line : ${model.errorLines}"
         class="usa-alert__text"

@@ -31,37 +31,37 @@ block = @views.admin.programs.ProgramApplicationPageViewModel$BlockCard@builder(
 # ----------------------------------------------------------------------
 # Both the multi-file list and the single-file link are usa-link links.
 %OUTPUT
-<div class="usa-card cf-admin-application-block-card">
-  <div class="usa-card__container margin-x-0">
-    <div
-      class="usa-card__header display-flex flex-wrap flex-align-baseline flex-justify"
-    >
-      <h3 class="usa-card__heading margin-right-2">Documents</h3>
-      <p class="margin-0 text-base text-italic"></p>
-    </div>
-    <div class="usa-card__body spacing-2">
-      <div class="grid-row grid-gap-2">
-        <div class="grid-col-12 tablet:grid-col-4 text-base-dark">files-q</div>
-        <div class="grid-col-12 tablet:grid-col-fill">
-          <a href="/admin/applicant-files/key-1" class="usa-link">a.pdf</a><span>, </span>
-          <a href="/admin/applicant-files/key-2" class="usa-link">b.pdf</a>
-        </div>
-        <div
-          class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base"
-        >
-          <div class="cf-bt-date">Answered on 2024/01/01</div>
-        </div>
+<div
+  class="cf-admin-application-block-card border-1px border-base-lighter radius-md bg-white"
+>
+  <div
+    class="display-flex flex-wrap flex-align-baseline flex-justify padding-x-3 padding-y-2 bg-gray-2 border-bottom-1px border-base-lighter radius-top-md"
+  >
+    <h3 class="font-sans-lg text-bold margin-right-2">Documents</h3>
+    <p class="margin-0 text-base-dark text-italic"></p>
+  </div>
+  <div class="padding-3 spacing-3">
+    <div class="grid-row grid-gap-2">
+      <div class="grid-col-12 tablet:grid-col-4 text-base-dark">files-q</div>
+      <div class="grid-col-12 tablet:grid-col-fill">
+        <a href="/admin/applicant-files/key-1" class="usa-link">a.pdf</a><span>, </span>
+        <a href="/admin/applicant-files/key-2" class="usa-link">b.pdf</a>
       </div>
-      <div class="grid-row grid-gap-2">
-        <div class="grid-col-12 tablet:grid-col-4 text-base-dark">file-q</div>
-        <div class="grid-col-12 tablet:grid-col-fill">
-          <a href="/admin/applicant-files/key-3" class="usa-link">resume.pdf</a>
-        </div>
-        <div
-          class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base"
-        >
-          <div class="cf-bt-date">Answered on 2024/01/02</div>
-        </div>
+      <div
+        class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base-dark"
+      >
+        <div class="cf-bt-date">Answered on 2024/01/01</div>
+      </div>
+    </div>
+    <div class="grid-row grid-gap-2">
+      <div class="grid-col-12 tablet:grid-col-4 text-base-dark">file-q</div>
+      <div class="grid-col-12 tablet:grid-col-fill">
+        <a href="/admin/applicant-files/key-3" class="usa-link">resume.pdf</a>
+      </div>
+      <div
+        class="grid-col-12 tablet:grid-col-auto text-right font-sans-3xs text-base-dark"
+      >
+        <div class="cf-bt-date">Answered on 2024/01/02</div>
       </div>
     </div>
   </div>

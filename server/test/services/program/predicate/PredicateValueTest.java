@@ -10,20 +10,20 @@ import junitparams.JUnitParamsRunner;
 import junitparams.Parameters;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import play.test.WithApplication;
+import services.ObjectMapperSingleton;
 import services.question.types.QuestionDefinition;
 import services.question.types.QuestionType;
 import support.TestQuestionBank;
 
 @RunWith(JUnitParamsRunner.class)
-public final class PredicateValueTest extends WithApplication {
+public final class PredicateValueTest {
 
   private final TestQuestionBank testQuestionBank = new TestQuestionBank(false);
 
   @Test
   public void oldValue_withoutTypeField_parsesCorrectly() throws Exception {
     String valueWithoutType = "{\"value\":\"\\\"hello\\\"\"}";
-    ObjectMapper mapper = instanceOf(ObjectMapper.class);
+    ObjectMapper mapper = ObjectMapperSingleton.instance();
 
     assertThat(mapper.readValue(valueWithoutType, PredicateValue.class))
         .isEqualTo(PredicateValue.of("hello"));

@@ -1,6 +1,5 @@
 import {test, expect} from './support/civiform_fixtures'
 import {
-  disableFeatureFlag,
   enableFeatureFlag,
   loginAsAdmin,
   loginAsProgramAdmin,
@@ -14,6 +13,10 @@ import {
   PrimaryApplicantInfoField,
 } from './support/admin_questions'
 import {SAMPLE_QUESTIONS} from './support/seeding'
+import {
+  addRepeatedSetBlocks,
+  fillAndSubmitEnumeratorQuestionForm,
+} from './support/admin_enumerators'
 
 test.describe('primary applicant info questions', () => {
   test.beforeEach(async ({page}) => {
@@ -26,8 +29,8 @@ test.describe('primary applicant info questions', () => {
   test('shows primary applicant info toggles/alerts correctly when creating a new question, and tag is persisted', async ({
     page,
     adminQuestions,
+    adminPrograms,
   }) => {
-    await disableFeatureFlag(page, 'enumerator_improvements_enabled')
     await loginAsAdmin(page)
 
     const enumeratorName = 'name-enumerator'
@@ -35,8 +38,13 @@ test.describe('primary applicant info questions', () => {
     const nameField = PrimaryApplicantInfoField.APPLICANT_NAME
 
     // Create an enumerator
-    await adminQuestions.addEnumeratorQuestion({
-      questionName: enumeratorName,
+    await adminQuestions.addTextQuestion({questionName: 'initial-question'})
+    await adminPrograms.addProgram('Enumerator program')
+    await adminPrograms.gotoEditDraftProgramPage('Enumerator program')
+    await addRepeatedSetBlocks(page)
+    await fillAndSubmitEnumeratorQuestionForm(page, {
+      adminId: enumeratorName,
+      initialQuestion: 'initial-question',
     })
 
     // Create a new question

@@ -339,15 +339,17 @@ public final class SettingsService {
       SettingDescription settingDescription, String newValue) {
     return switch (settingDescription.variableName()) {
       case "FILE_UPLOAD_QUESTION_IMPROVEMENTS_ENABLED" -> {
-        List<String> programScreenDescriptions = getMixedFileUploadProgramScreenDescriptions();
-        if (newValue.equals("false") && !programScreenDescriptions.isEmpty()) {
-          yield Optional.of(
-              SettingsGroupUpdateResult.UpdateError.create(
-                  newValue,
-                  "To turn this off, first remove file upload questions from any"
-                      + " screens that contain other question types. Affected programs: "
-                      + String.join(", ", programScreenDescriptions)
-                      + "."));
+        if (newValue.equals("false")) {
+          List<String> programScreenDescriptions = getMixedFileUploadProgramScreenDescriptions();
+          if (!programScreenDescriptions.isEmpty()) {
+            yield Optional.of(
+                SettingsGroupUpdateResult.UpdateError.create(
+                    newValue,
+                    "To turn this off, first remove file upload questions from any"
+                        + " screens that contain other question types. Affected programs: "
+                        + String.join(", ", programScreenDescriptions)
+                        + "."));
+          }
         }
         yield Optional.empty();
       }

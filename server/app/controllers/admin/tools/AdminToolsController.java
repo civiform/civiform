@@ -10,6 +10,7 @@ import java.util.concurrent.CompletionStage;
 import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import org.pac4j.play.java.Secure;
+import org.unbescape.html.HtmlEscape;
 import play.data.FormFactory;
 import play.data.validation.ValidationError;
 import play.libs.ws.WSClient;
@@ -65,9 +66,15 @@ public final class AdminToolsController extends Controller {
         .execute()
         .thenApply(
             response ->
-                ok("[%d] %s".formatted(response.getStatus(), response.getStatusText()))
+                ok("[%d] %s"
+                        .formatted(
+                            response.getStatus(),
+                            HtmlEscape.escapeHtml4Xml(response.getStatusText())))
                     .as(Http.MimeTypes.HTML))
-        .exceptionally(throwable -> ok("Error: " + throwable.getMessage()).as(Http.MimeTypes.HTML));
+        .exceptionally(
+            throwable ->
+                ok("Error: " + HtmlEscape.escapeHtml4Xml(throwable.getMessage()))
+                    .as(Http.MimeTypes.HTML));
   }
 
   /** Return true if string is valid absolute url */

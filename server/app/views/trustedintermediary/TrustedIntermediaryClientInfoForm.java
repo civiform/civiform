@@ -28,8 +28,7 @@ public final class TrustedIntermediaryClientInfoForm {
   private final Field phoneNumber;
   private final Field emailAddress;
 
-  // ISO date
-  private final Field dateOfBirth;
+  private final DateOfBirthField dateOfBirth;
 
   private final Field tiNote;
 
@@ -43,6 +42,22 @@ public final class TrustedIntermediaryClientInfoForm {
    * @param errors Localized validation error messages, without the "Error: " prefix
    */
   public record Field(String value, ImmutableList<String> errors) {
+
+    public boolean hasErrors() {
+      return !errors.isEmpty();
+    }
+  }
+
+  /**
+   * Memorable date of birth parts and validation errors.
+   *
+   * @param month Month value "1"–"12", or empty
+   * @param day Day of month, or empty
+   * @param year Four-digit year, or empty
+   * @param errors Localized validation error messages, without the "Error: " prefix
+   */
+  public record DateOfBirthField(
+      String month, String day, String year, ImmutableList<String> errors) {
 
     public boolean hasErrors() {
       return !errors.isEmpty();

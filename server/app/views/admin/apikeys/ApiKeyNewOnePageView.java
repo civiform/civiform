@@ -3,12 +3,11 @@ package views.admin.apikeys;
 import com.google.inject.Inject;
 import play.i18n.Messages;
 import views.admin.AdminLayout;
-import views.admin.TransitionalLayoutBaseView;
+import views.admin.AdminLayoutBaseView;
 import views.shared.LayoutDeps;
 
 /** Thymeleaf view for the new API key page, rendering ApiKeyNewOnePage.html. */
-public final class ApiKeyNewOnePageView
-    extends TransitionalLayoutBaseView<ApiKeyNewOnePageViewModel> {
+public final class ApiKeyNewOnePageView extends AdminLayoutBaseView<ApiKeyNewOnePageViewModel> {
 
   @Inject
   public ApiKeyNewOnePageView(LayoutDeps layoutDeps) {

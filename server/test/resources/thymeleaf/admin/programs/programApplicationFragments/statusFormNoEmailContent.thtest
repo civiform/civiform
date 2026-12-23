@@ -22,31 +22,37 @@ modal = @views.admin.programs.ProgramApplicationPageViewModel$StatusModal@builde
 # No form action: admin_application_view.ts posts the values to the main
 # frame.
 %OUTPUT
-<form class="cf-program-admin-status-update-form">
-  <input name="programId" value="5" hidden />
-  <input name="applicationId" value="42" hidden />
-  <p>
-    <span>Status Change: </span><span class="text-bold">Unset</span><span class="text-bold"> -&gt; </span><span class="text-bold">Approved</span><span> (visible to applicant)</span>
-  </p>
-  <p>
-    <span>Applicant: </span><span class="text-bold cf-application-id">Doe, Jane (42)</span>
-  </p>
-  <p>
-    <span>Program: </span><span class="text-bold">Utility Discount</span>
-  </p>
-  <div class="margin-top-2">
+<form class="cf-program-admin-status-update-form spacing-3">
+  <div class="spacing-1">
+    <p class="margin-0">
+      <span>Status Change: </span><span class="text-bold">Unset</span><span class="text-bold"> -&gt; </span><span class="text-bold">Approved</span><span> (visible to applicant)</span>
+    </p>
+    <p class="margin-0">
+      <span>Applicant: </span><span class="text-bold cf-application-id">Doe, Jane (42)</span>
+    </p>
+    <p class="margin-0">
+      <span>Program: </span><span class="text-bold">Utility Discount</span>
+    </p>
+  </div>
+  <div>
     <input hidden type="text" name="newStatus" value="Approved" />
     <input hidden type="text" name="currentStatus" value="" />
     <div>
       <input type="checkbox" name="sendEmail" hidden />
-      <p>
+      <p class="margin-0">
         <span class="text-bold cf-application-id">Doe, Jane (42)</span><span> will not receive an email because there is no email content set for this status. Connect with your CiviForm Admin to add an email to this status.</span>
       </p>
     </div>
   </div>
-  <div class="display-flex flex-justify-end margin-top-3">
-    <button type="button" class="cf-modal-close usa-button usa-button--outline">Cancel</button>
-    <button type="submit" class="usa-button margin-right-0">Confirm</button>
-    <input hidden value="token" name="csrfToken" />
-  </div>
+  <ul class="usa-button-group flex-align-center">
+    <li class="usa-button-group__item">
+      <button type="submit" class="usa-button">Confirm</button>
+    </li>
+    <li class="usa-button-group__item">
+      <button type="button" class="cf-modal-close usa-button usa-button--unstyled">Cancel</button>
+    </li>
+  </ul>
+  <input name="programId" value="5" hidden />
+  <input name="applicationId" value="42" hidden />
+  <input hidden value="token" name="csrfToken" />
 </form>
