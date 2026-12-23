@@ -18,6 +18,7 @@ export enum QuestionType {
   YES_NO = 'Yes/No',
   RADIO_BUTTON = 'Radio Button',
   CHECKBOX = 'Checkbox',
+  DROPDOWN = 'Dropdown',
 }
 
 export default class PreviewController {
@@ -169,6 +170,7 @@ export default class PreviewController {
         }
         case QuestionType.RADIO_BUTTON:
         case QuestionType.CHECKBOX:
+        case QuestionType.DROPDOWN:
           PreviewController.addOptionObservers({
             questionSettings,
             questionPreviewContainer,
@@ -377,7 +379,7 @@ export default class PreviewController {
       previewOption.remove()
     })
 
-    for (const configuredOption of configuredOptions) {
+    configuredOptions.forEach((configuredOption, index) => {
       const newPreviewOption = previewOptionTemplate.cloneNode(
         true,
       ) as HTMLElement
@@ -399,8 +401,21 @@ export default class PreviewController {
         ADD_ATTR: ['target'],
       })
 
+      // A cloned option keeps the template's input id and label for attribute.
+      // Assign this option a unique id and point its label at that id, so the
+      // label is associated with this option's input. Dropdown options have no
+      // input or label, so they skip this step.
+      const optionInput =
+        newPreviewOption.querySelector<HTMLInputElement>('input')
+      const optionLabel = newPreviewOption.querySelector('label')
+      if (optionInput && optionLabel) {
+        const uniqueId = `preview-multi-option-${index}`
+        optionInput.id = uniqueId
+        optionLabel.htmlFor = uniqueId
+      }
+
       previewQuestionOptionContainer.appendChild(newPreviewOption)
-    }
+    })
   }
 
   private static createFilterElement(

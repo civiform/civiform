@@ -6,29 +6,60 @@ import static play.test.Helpers.contentAsString;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
 import com.google.common.collect.ImmutableMap;
+import com.google.inject.TypeLiteral;
 import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
 import controllers.WithMockedProfiles;
 import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.Test;
 import play.Environment;
 import play.Mode;
+import play.data.FormFactory;
+import play.libs.concurrent.ClassLoaderExecutionContext;
+import repository.ApiBridgeConfigurationRepository;
+import services.apibridge.ApiBridgeService;
+import services.settings.SettingsManifest;
+import views.PartialView;
+import views.admin.apibridge.MessagePartialViewModel;
+import views.admin.apibridge.discovery.DiscoveryDetailsPartialViewModel;
+import views.admin.apibridge.discovery.DiscoveryPageView;
+import views.shared.BaseViewDeps;
 
 public final class DiscoveryControllerTest extends WithMockedProfiles {
-  private DiscoveryController controller;
-  private Config config =
+  private static final Config CONFIG =
       ConfigFactory.parseMap(
               ImmutableMap.<String, String>builder()
                   .put("api_bridge_enabled", "true")
                   .buildKeepingLast())
           .withFallback(ConfigFactory.load());
 
+  private DiscoveryController controller;
+
+  @BeforeClass
+  public static void setupClass() {
+    setupInjectorWithExtraBinding(bind(Config.class).toInstance(CONFIG));
+  }
+
   @Before
   public void setup() {
     resetDatabase();
     createGlobalAdminWithMockedProfile();
-    setupInjectorWithExtraBinding(bind(Config.class).toInstance(config));
     controller = instanceOf(DiscoveryController.class);
+  }
+
+  private DiscoveryController controllerWithEnvironment(Environment environment) {
+    BaseViewDeps baseViewDeps = instanceOf(BaseViewDeps.class);
+    return new DiscoveryController(
+        instanceOf(ClassLoaderExecutionContext.class),
+        instanceOf(SettingsManifest.class),
+        environment,
+        instanceOf(ApiBridgeConfigurationRepository.class),
+        instanceOf(ApiBridgeService.class),
+        instanceOf(FormFactory.class),
+        instanceOf(DiscoveryPageView.class),
+        new PartialView<>(baseViewDeps, TypeLiteral.get(DiscoveryDetailsPartialViewModel.class)),
+        new PartialView<>(baseViewDeps, TypeLiteral.get(MessagePartialViewModel.class)));
   }
 
   @Test
@@ -65,11 +96,7 @@ public final class DiscoveryControllerTest extends WithMockedProfiles {
 
   @Test
   public void hxDiscoveryPopulate_prodModeRequiresHttps() {
-    setupInjectorWithExtraBinding(
-        bind(Config.class).toInstance(config),
-        bind(Environment.class).toInstance(new Environment(Mode.PROD)));
-
-    controller = instanceOf(DiscoveryController.class);
+    controller = controllerWithEnvironment(new Environment(Mode.PROD));
 
     var request =
         fakeRequestBuilder().bodyForm(ImmutableMap.of("hostUrl", "http://vin.com")).build();
@@ -134,11 +161,7 @@ public final class DiscoveryControllerTest extends WithMockedProfiles {
 
   @Test
   public void hxAdd_prodModeRequiresHttps() {
-    setupInjectorWithExtraBinding(
-        bind(Config.class).toInstance(config),
-        bind(Environment.class).toInstance(new Environment(Mode.PROD)));
-
-    controller = instanceOf(DiscoveryController.class);
+    controller = controllerWithEnvironment(new Environment(Mode.PROD));
 
     var request =
         fakeRequestBuilder()

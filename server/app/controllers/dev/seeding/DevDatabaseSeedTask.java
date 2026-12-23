@@ -11,6 +11,7 @@ import static controllers.dev.seeding.SampleQuestionDefinitions.EMAIL_QUESTION_D
 import static controllers.dev.seeding.SampleQuestionDefinitions.ENUMERATOR_QUESTION_DEFINITION;
 import static controllers.dev.seeding.SampleQuestionDefinitions.FILE_UPLOAD_QUESTION_DEFINITION;
 import static controllers.dev.seeding.SampleQuestionDefinitions.ID_QUESTION_DEFINITION;
+import static controllers.dev.seeding.SampleQuestionDefinitions.LIST_SET_QUESTION_DEFINITION;
 import static controllers.dev.seeding.SampleQuestionDefinitions.NAME_QUESTION_DEFINITION;
 import static controllers.dev.seeding.SampleQuestionDefinitions.NUMBER_QUESTION_DEFINITION;
 import static controllers.dev.seeding.SampleQuestionDefinitions.PHONE_QUESTION_DEFINITION;
@@ -68,6 +69,8 @@ import services.program.predicate.PredicateDefinition;
 import services.program.predicate.PredicateExpressionNode;
 import services.program.predicate.PredicateValue;
 import services.question.QuestionService;
+import services.question.exceptions.InvalidUpdateException;
+import services.question.exceptions.UnsupportedQuestionTypeException;
 import services.question.types.QuestionDefinition;
 import services.statuses.DuplicateStatusException;
 import services.statuses.StatusDefinitions;
@@ -118,6 +121,9 @@ public final class DevDatabaseSeedTask {
   /**
    * Ensures that all questions in {@link SampleQuestionDefinitions} are present in the database,
    * inserting the definitions in if any aren't found.
+   *
+   * @return the sample questions, including the list set but not the copy of the name question that
+   *     is its initial question, since the copy is not a sample question in its own right
    */
   public ImmutableList<QuestionDefinition> seedQuestions() {
     ImmutableList<QuestionDefinition> sampleQuestionDefinitions =
@@ -147,7 +153,52 @@ public final class DevDatabaseSeedTask {
             1);
       }
     }
+    questionDefinitions.add(seedListSetQuestion(questionDefinitions.build()));
     return questionDefinitions.build();
+  }
+
+  /**
+   * Ensures that the sample list set is present in the database, with a copy of the sample name
+   * question as its initial question. Both are created in one transaction so that the list set is
+   * never saved without its initial question.
+   */
+  private QuestionDefinition seedListSetQuestion(
+      ImmutableList<QuestionDefinition> createdSampleQuestions) {
+    String listSetName = LIST_SET_QUESTION_DEFINITION.getName();
+    Optional<QuestionDefinition> existingListSet = findExistingQuestion(listSetName);
+    if (existingListSet.isPresent()) {
+      logger.info("Sample question \"{}\" exists at server start", listSetName);
+      return existingListSet.get();
+    }
+
+    QuestionDefinition nameQuestion =
+        createdSampleQuestions.stream()
+            .filter(q -> q.getName().equals(NAME_QUESTION_DEFINITION.getName()))
+            .findFirst()
+            .orElseThrow();
+    // Ensure a draft version exists to avoid transaction collisions with getDraftVersion.
+    versionRepository.getDraftVersionOrCreate();
+    inSerializableTransaction(() -> createListSetWithInitialQuestion(nameQuestion), 1);
+    return findExistingQuestion(listSetName).orElseThrow();
+  }
+
+  private void createListSetWithInitialQuestion(QuestionDefinition initialQuestion) {
+    QuestionDefinition listSet = createQuestion(LIST_SET_QUESTION_DEFINITION).orElseThrow();
+    try {
+      questionService.copyOrUpdateInitialQuestionAndAttachToEnumerator(
+          listSet, initialQuestion, /* initialQuestionWasNewlyCreated= */ false);
+    } catch (InvalidUpdateException | UnsupportedQuestionTypeException e) {
+      throw new RuntimeException(
+          String.format(
+              "Could not add initial question \"%s\" to sample list set \"%s\"",
+              initialQuestion.getName(), listSet.getName()),
+          e);
+    }
+  }
+
+  private Optional<QuestionDefinition> findExistingQuestion(String name) {
+    return Optional.ofNullable(
+        questionService.getExistingQuestions(ImmutableSet.of(name)).get(name));
   }
 
   private Optional<QuestionDefinition> createQuestion(QuestionDefinition questionDefinition) {

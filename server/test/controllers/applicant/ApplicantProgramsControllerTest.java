@@ -33,8 +33,10 @@ import models.ApplicationModel;
 import models.LifecycleStage;
 import models.ProgramModel;
 import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.Ignore;
 import org.junit.Test;
+import org.mockito.Mockito;
 import play.i18n.MessagesApi;
 import play.libs.concurrent.ClassLoaderExecutionContext;
 import play.mvc.Http;
@@ -55,14 +57,23 @@ import views.applicant.programindex.ProgramIndexView;
 
 public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
 
+  private static SettingsManifest spySettingsManifest;
+
   private ApplicantModel currentApplicant;
   private ApplicantModel applicantWithoutProfile;
   private ApplicantProgramsController controller;
   private SettingsManifest settingsManifest;
 
+  @BeforeClass
+  public static void setupClass() {
+    spySettingsManifest = spy(app.injector().instanceOf(SettingsManifest.class));
+    setupInjectorWithExtraBinding(bind(SettingsManifest.class).toInstance(spySettingsManifest));
+  }
+
   @Before
   public void setUp() {
     resetDatabase();
+    Mockito.reset(spySettingsManifest);
 
     currentApplicant = createApplicantWithMockedProfile();
     applicantWithoutProfile = createApplicant();
@@ -290,12 +301,7 @@ public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
 
   @Test
   public void indexWithApplicantId_withMeasurementId_includesGoogleTagManager() {
-    SettingsManifest spySettingsManifest = spy(instanceOf(SettingsManifest.class));
     when(spySettingsManifest.getMeasurementId()).thenReturn(Optional.of("abcdef"));
-
-    setupInjectorWithExtraBinding(bind(SettingsManifest.class).toInstance(spySettingsManifest));
-
-    // Must get the controller after settings the extra injector binding
     ApplicantProgramsController controller = instanceOf(ApplicantProgramsController.class);
 
     Request request =
@@ -314,13 +320,7 @@ public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
 
   @Test
   public void indexWithApplicantId_withoutMeasurementId_includesGoogleTagManager() {
-
-    SettingsManifest spySettingsManifest = spy(instanceOf(SettingsManifest.class));
     when(spySettingsManifest.getMeasurementId()).thenReturn(Optional.empty());
-
-    setupInjectorWithExtraBinding(bind(SettingsManifest.class).toInstance(spySettingsManifest));
-
-    // Must get the controller after settings the extra injector binding
     ApplicantProgramsController controller = instanceOf(ApplicantProgramsController.class);
 
     Request request =
@@ -760,12 +760,7 @@ public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
 
   @Test
   public void showWithApplicantId_showsMessageWithSingleHoursAndMinutes() {
-    SettingsManifest spySettingsManifest = spy(instanceOf(SettingsManifest.class));
     when(spySettingsManifest.getMaximumSessionDurationMinutes()).thenReturn(Optional.of(90));
-
-    setupInjectorWithExtraBinding(bind(SettingsManifest.class).toInstance(spySettingsManifest));
-
-    // Must get the controller after settings the extra injector binding
     ApplicantProgramsController controller = instanceOf(ApplicantProgramsController.class);
 
     ProgramModel program = resourceCreator().insertActiveProgram("program");
@@ -786,12 +781,7 @@ public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
 
   @Test
   public void showWithApplicantId_showsMessageWithHoursAndMinutes() {
-    SettingsManifest spySettingsManifest = spy(instanceOf(SettingsManifest.class));
     when(spySettingsManifest.getMaximumSessionDurationMinutes()).thenReturn(Optional.of(130));
-
-    setupInjectorWithExtraBinding(bind(SettingsManifest.class).toInstance(spySettingsManifest));
-
-    // Must get the controller after settings the extra injector binding
     ApplicantProgramsController controller = instanceOf(ApplicantProgramsController.class);
 
     ProgramModel program = resourceCreator().insertActiveProgram("program");
@@ -812,12 +802,7 @@ public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
 
   @Test
   public void showWithApplicantId_showsMessageWithSingleMinute() {
-    SettingsManifest spySettingsManifest = spy(instanceOf(SettingsManifest.class));
     when(spySettingsManifest.getMaximumSessionDurationMinutes()).thenReturn(Optional.of(1));
-
-    setupInjectorWithExtraBinding(bind(SettingsManifest.class).toInstance(spySettingsManifest));
-
-    // Must get the controller after settings the extra injector binding
     ApplicantProgramsController controller = instanceOf(ApplicantProgramsController.class);
 
     ProgramModel program = resourceCreator().insertActiveProgram("program");
@@ -837,12 +822,7 @@ public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
 
   @Test
   public void showWithApplicantId_showsMessageWithMultipleMinutes() {
-    SettingsManifest spySettingsManifest = spy(instanceOf(SettingsManifest.class));
     when(spySettingsManifest.getMaximumSessionDurationMinutes()).thenReturn(Optional.of(5));
-
-    setupInjectorWithExtraBinding(bind(SettingsManifest.class).toInstance(spySettingsManifest));
-
-    // Must get the controller after settings the extra injector binding
     ApplicantProgramsController controller = instanceOf(ApplicantProgramsController.class);
 
     ProgramModel program = resourceCreator().insertActiveProgram("program");
@@ -862,12 +842,7 @@ public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
 
   @Test
   public void showWithApplicantId_showsMessageWithMultipleHoursAndSingleMinute() {
-    SettingsManifest spySettingsManifest = spy(instanceOf(SettingsManifest.class));
     when(spySettingsManifest.getMaximumSessionDurationMinutes()).thenReturn(Optional.of(121));
-
-    setupInjectorWithExtraBinding(bind(SettingsManifest.class).toInstance(spySettingsManifest));
-
-    // Must get the controller after settings the extra injector binding
     ApplicantProgramsController controller = instanceOf(ApplicantProgramsController.class);
 
     ProgramModel program = resourceCreator().insertActiveProgram("program");
@@ -888,12 +863,7 @@ public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
 
   @Test
   public void showWithApplicantId_showsMessageWithOneHour() {
-    SettingsManifest spySettingsManifest = spy(instanceOf(SettingsManifest.class));
     when(spySettingsManifest.getMaximumSessionDurationMinutes()).thenReturn(Optional.of(60));
-
-    setupInjectorWithExtraBinding(bind(SettingsManifest.class).toInstance(spySettingsManifest));
-
-    // Must get the controller after settings the extra injector binding
     ApplicantProgramsController controller = instanceOf(ApplicantProgramsController.class);
 
     ProgramModel program = resourceCreator().insertActiveProgram("program");
@@ -913,12 +883,7 @@ public final class ApplicantProgramsControllerTest extends WithMockedProfiles {
 
   @Test
   public void showWithApplicantId_showsMessageWithMultipleHours() {
-    SettingsManifest spySettingsManifest = spy(instanceOf(SettingsManifest.class));
     when(spySettingsManifest.getMaximumSessionDurationMinutes()).thenReturn(Optional.of(120));
-
-    setupInjectorWithExtraBinding(bind(SettingsManifest.class).toInstance(spySettingsManifest));
-
-    // Must get the controller after settings the extra injector binding
     ApplicantProgramsController controller = instanceOf(ApplicantProgramsController.class);
 
     ProgramModel program = resourceCreator().insertActiveProgram("program");

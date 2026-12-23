@@ -17,9 +17,9 @@ adminValidation.multiOptionEmpty=Multi option questions cannot have blank option
 # ----------------------------------------------------------------------
 %OUTPUT
 <div
-  class="cf-multi-option-question-option cf-multi-option-question-option-editable display-flex flex-align-start bg-white border-1px border-base-lighter radius-md padding-2"
+  class="cf-multi-option-question-option cf-multi-option-question-option-editable display-flex flex-align-start padding-top-3 border-top-1px border-base-light"
 >
-  <div class="flex-fill spacing-2">
+  <div class="flex-fill spacing-3">
     <div class="cf-multi-option-admin-input usa-form-group">
       <label for="field-2" class="usa-label"
         >Admin ID<span class="usa-hint--required" aria-hidden="true">&nbsp;*</span></label
@@ -85,7 +85,7 @@ adminValidation.multiOptionEmpty=Multi option questions cannot have blank option
       </span>
     </div>
   </div>
-  <div class="display-flex flex-column flex-align-center margin-left-2">
+  <div class="display-flex flex-column flex-align-center margin-left-3 margin-top-5 spacing-1">
     <button
       type="button"
       class="usa-button usa-button--unstyled width-auto padding-05 multi-option-question-field-move-up-button"

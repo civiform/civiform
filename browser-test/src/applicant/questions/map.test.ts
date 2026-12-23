@@ -68,6 +68,13 @@ if (isLocalDevEnvironment()) {
 
           const mapCanvas = mapContainer.getByRole('region', {name: 'Map'})
           await expect(mapCanvas).toBeVisible()
+
+          await expect(
+            mapContainer.locator('.maplibregl-ctrl-zoom-in'),
+          ).toBeVisible()
+          await expect(
+            mapContainer.locator('.maplibregl-ctrl-zoom-out'),
+          ).toBeVisible()
         })
 
         const locationsList = page.getByRole('group', {

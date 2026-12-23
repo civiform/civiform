@@ -250,9 +250,15 @@
         <p
           th:if="${immigrationStatusInfoBannerLearnMoreUrl != ''}"
           class="usa-alert__text"
-          th:with="moreInfoUrl='<a class=\'usa-link\' href=\'' + ${immigrationStatusInfoBannerLearnMoreUrl} + '\'>' + #{banner.immigrationStatusInfoBanner.linkText} + '</a>'"
-          th:utext="#{banner.immigrationStatusInfoBanner.bodyWithLink(${moreInfoUrl})}"
-        ></p>
+          th:with="body=#{banner.immigrationStatusInfoBanner.bodyWithLink('%LINK%')}"
+        >
+          [[${#strings.substringBefore(body, '%LINK%')}]]<a
+            class="usa-link"
+            th:href="${immigrationStatusInfoBannerLearnMoreUrl}"
+            th:text="#{banner.immigrationStatusInfoBanner.linkText}"
+          ></a
+          >[[${#strings.substringAfter(body, '%LINK%')}]]
+        </p>
         <p
           th:if="${immigrationStatusInfoBannerLearnMoreUrl == ''}"
           class="usa-alert__text"

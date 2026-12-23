@@ -5,28 +5,32 @@
 <div class="spacing-3">
   <div class="usa-alert usa-alert--success" aria-live="polite" role="alert">
     <div class="usa-alert__body">
-      <h4
+      <h3
         class="usa-alert__heading"
         th:text="#{adminProgramImport.saved.heading}"
-      ></h4>
+      ></h3>
       <p
         class="usa-alert__text"
         th:text="#{adminProgramImport.saved.description(${model.programName})}"
       ></p>
     </div>
   </div>
-  <div class="display-flex">
-    <button
-      type="button"
-      th:attr="data-redirect-to=${model.viewProgramUrl}"
-      class="usa-button"
-      th:text="#{adminProgramImport.saved.viewProgram}"
-    ></button>
-    <button
-      type="button"
-      th:attr="data-redirect-to=${model.importAnotherProgramUrl}"
-      class="usa-button usa-button--outline"
-      th:text="#{adminProgramImport.saved.importAnother}"
-    ></button>
-  </div>
+  <ul class="usa-button-group">
+    <li class="usa-button-group__item">
+      <button
+        type="button"
+        th:attr="data-redirect-to=${model.viewProgramUrl}"
+        class="usa-button"
+        th:text="#{adminProgramImport.saved.viewProgram}"
+      ></button>
+    </li>
+    <li class="usa-button-group__item">
+      <button
+        type="button"
+        th:attr="data-redirect-to=${model.importAnotherProgramUrl}"
+        class="usa-button usa-button--outline"
+        th:text="#{adminProgramImport.saved.importAnother}"
+      ></button>
+    </li>
+  </ul>
 </div>

@@ -8,7 +8,8 @@ import views.ViewUtils.ProgramDisplayType;
 import views.components.TextFormatter;
 
 /**
- * This record contains values used by the {@code admin/programs/ProgramHeaderFragment.html} file.
+ * Values for the program header on the edit predicate page: the lifecycle tag, program name H1,
+ * description, details and edit button.
  */
 public record ProgramHeader(ProgramDefinition programDefinition, ProgramDisplayType displayType) {
   public String displayTypeName() {

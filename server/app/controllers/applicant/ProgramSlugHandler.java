@@ -5,11 +5,14 @@ import static controllers.CallbackController.REDIRECT_TO_SESSION_KEY;
 
 import auth.CiviFormProfile;
 import auth.ProfileUtils;
+import auth.ProgramAccessChecks;
+import com.google.common.base.Throwables;
 import controllers.CiviFormController;
 import controllers.FlashKey;
 import controllers.LanguageUtils;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.CompletionStage;
 import javax.inject.Inject;
 import models.ApplicantModel;
@@ -46,6 +49,7 @@ public final class ProgramSlugHandler {
   private final MessagesApi messagesApi;
   private final SettingsManifest settingsManifest;
   private final ProgramRepository programRepository;
+  private final ProgramAccessChecks programAccessChecks;
 
   @Inject
   public ProgramSlugHandler(
@@ -58,7 +62,8 @@ public final class ProgramSlugHandler {
       ProgramOverviewView programOverviewView,
       MessagesApi messagesApi,
       SettingsManifest settingsManifest,
-      ProgramRepository programRepository) {
+      ProgramRepository programRepository,
+      ProgramAccessChecks programAccessChecks) {
     this.classLoaderExecutionContext = checkNotNull(classLoaderExecutionContext);
     this.applicantService = checkNotNull(applicantService);
     this.profileUtils = checkNotNull(profileUtils);
@@ -69,6 +74,7 @@ public final class ProgramSlugHandler {
     this.messagesApi = checkNotNull(messagesApi);
     this.settingsManifest = checkNotNull(settingsManifest);
     this.programRepository = checkNotNull(programRepository);
+    this.programAccessChecks = checkNotNull(programAccessChecks);
   }
 
   public CompletionStage<Result> showProgram(
@@ -159,9 +165,9 @@ public final class ProgramSlugHandler {
                     programService.getActiveShallowProgramDefinitionAsync(programSlug);
               }
               return programDefinitionStage
-                  .thenApply(
+                  .thenCompose(
                       activeProgramDefinition ->
-                          redirectToOverviewOrReviewPage(
+                          showProgramIfAuthorized(
                               controller,
                               request,
                               programSlug,
@@ -176,6 +182,70 @@ public final class ProgramSlugHandler {
                               .removingFromSession(request, REDIRECT_TO_SESSION_KEY));
             },
             classLoaderExecutionContext.current());
+  }
+
+  /**
+   * Shows the program to users its display mode allows. An applicant who may only view an
+   * application they already have goes to the review page, the one page that shows it to them.
+   * Everyone else goes home.
+   */
+  private CompletionStage<Result> showProgramIfAuthorized(
+      CiviFormController controller,
+      Http.Request request,
+      String programSlug,
+      CiviFormProfile profile,
+      long applicantId,
+      ProgramDefinition programDefinition,
+      ApplicationPrograms relevantPrograms) {
+    // Disabled programs skip the access check, which would send applicants home. They go to the
+    // review page instead, which redirects to the disabled program info page.
+    if (programDefinition.displayMode() == DisplayMode.DISABLED) {
+      return CompletableFuture.completedFuture(
+          redirectToOverviewOrReviewPage(
+              controller,
+              request,
+              programSlug,
+              profile,
+              applicantId,
+              programDefinition,
+              relevantPrograms));
+    }
+
+    return programAccessChecks
+        .checkProgramViewAuthorization(request, applicantId, programDefinition.id())
+        .thenApplyAsync(
+            access ->
+                switch (access) {
+                  case FULL ->
+                      redirectToOverviewOrReviewPage(
+                          controller,
+                          request,
+                          programSlug,
+                          profile,
+                          applicantId,
+                          programDefinition,
+                          relevantPrograms);
+                  case VIEW_ONLY ->
+                      redirectToReviewPage(
+                          controller,
+                          programDefinition.id(),
+                          applicantId,
+                          programSlug,
+                          request,
+                          profile);
+                },
+            classLoaderExecutionContext.current())
+        .exceptionally(
+            ex -> {
+              if (Throwables.getRootCause(ex) instanceof SecurityException) {
+                return controller
+                    .redirect(controllers.routes.HomeController.index())
+                    // The session may still hold this page's URL. Remove it so that the user isn't
+                    // sent back here.
+                    .removingFromSession(request, REDIRECT_TO_SESSION_KEY);
+              }
+              throw new CompletionException(ex);
+            });
   }
 
   /**
@@ -285,7 +355,8 @@ public final class ProgramSlugHandler {
     // ProgramDisabledAction. Otherwise, always show the program overview.
     if (activeProgramDefinition.displayMode() == DisplayMode.DISABLED) {
       return redirectToReviewPage(
-          controller, activeProgramDefinition.id(), applicantId, programSlug, request, profile);
+              controller, activeProgramDefinition.id(), applicantId, programSlug, request, profile)
+          .flashing(FlashKey.REDIRECTED_FROM_PROGRAM_SLUG, programSlug);
     }
 
     return Results.ok(
@@ -316,7 +387,6 @@ public final class ProgramSlugHandler {
     }
     return controller
         .redirect(reviewRoute)
-        .flashing(FlashKey.REDIRECTED_FROM_PROGRAM_SLUG, programSlug)
         // If we had a redirectTo session key that redirected us here, remove it so that it doesn't
         // get used again.
         .removingFromSession(request, REDIRECT_TO_SESSION_KEY);
