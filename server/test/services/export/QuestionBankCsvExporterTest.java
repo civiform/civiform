@@ -6,6 +6,7 @@ import com.google.common.collect.ImmutableList;
 import java.io.IOException;
 import java.io.StringReader;
 import java.util.List;
+import java.util.Optional;
 import models.QuestionModel;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
@@ -94,6 +95,45 @@ public final class QuestionBankCsvExporterTest extends ResetPostgres {
     CSVRecord record = export().get(0);
 
     assertThat(record.get("Answer options")).isEqualTo("Vanilla; Mint");
+  }
+
+  @Test
+  public void export_withHiddenAnswerOption_listsOnlyDisplayedOptions() throws IOException {
+    QuestionModel yesNo =
+        new QuestionModel(
+            new MultiOptionQuestionDefinition(
+                QuestionDefinitionConfig.builder()
+                    .setName("has-pets")
+                    .setDescription("")
+                    .setQuestionText(LocalizedStrings.withDefaultValue("Do you have pets?"))
+                    .setQuestionHelpText(LocalizedStrings.empty())
+                    .build(),
+                ImmutableList.of(
+                    QuestionOption.create(
+                        1L,
+                        1L,
+                        "yes",
+                        LocalizedStrings.withDefaultValue("Yes"),
+                        /* displayInAnswerOptions= */ Optional.of(true)),
+                    QuestionOption.create(
+                        0L,
+                        2L,
+                        "no",
+                        LocalizedStrings.withDefaultValue("No"),
+                        /* displayInAnswerOptions= */ Optional.of(true)),
+                    QuestionOption.create(
+                        2L,
+                        3L,
+                        "not-sure",
+                        LocalizedStrings.withDefaultValue("Not sure"),
+                        /* displayInAnswerOptions= */ Optional.of(false))),
+                MultiOptionQuestionType.YES_NO));
+    yesNo.save();
+    versionRepository.getActiveVersion().addQuestion(yesNo).save();
+
+    CSVRecord record = export().get(0);
+
+    assertThat(record.get("Answer options")).isEqualTo("Yes; No");
   }
 
   @Test

@@ -12,6 +12,7 @@ import javax.inject.Singleton;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import services.DeletionStatus;
+import services.LocalizedStrings;
 import services.question.ActiveAndDraftQuestions;
 import services.question.ActiveAndDraftQuestions.ReferencingPrograms;
 import services.question.LocalizedQuestionOption;
@@ -117,7 +118,9 @@ public final class QuestionBankCsvExporter {
     if (!(question instanceof MultiOptionQuestionDefinition multiOption)) {
       return "";
     }
-    return multiOption.getOptionsForDefaultLocale().stream()
+    return multiOption
+        .getDisplayableOptionsForLocaleOrDefault(LocalizedStrings.DEFAULT_LOCALE)
+        .stream()
         .map(LocalizedQuestionOption::optionText)
         .collect(Collectors.joining(LIST_SEPARATOR));
   }
