@@ -5,6 +5,7 @@ import {
   AdminQuestions,
   enableFeatureFlag,
   loginAsAdmin,
+  validateAccessibility,
   validateScreenshot,
   waitForPageJsLoad,
 } from '../support'
@@ -92,8 +93,12 @@ test.describe('Admin question list', () => {
       'question list test question two\n',
     ])
 
-    await test.step('Export all questions to CSV', async () => {
+    await test.step('Question list is accessible', async () => {
       await adminQuestions.gotoAdminQuestionsPage()
+      await validateAccessibility(page)
+    })
+
+    await test.step('Export all questions to CSV', async () => {
       const downloadPromise = page.waitForEvent('download')
       await page
         .getByRole('link', {name: 'Export all questions to CSV'})
