@@ -19,6 +19,9 @@ public final class QuestionsListPageViewModel implements BaseViewModel {
   // "Create new question" dropdown entries, in QuestionType declaration order.
   private final List<CreateQuestionOption> createQuestionOptions;
 
+  // URL of the CSV download of every question in the question bank.
+  private final String exportCsvUrl;
+
   // Options for the sort select, first option selected by default.
   private final List<SortOption> sortOptions;
 
