@@ -34,10 +34,7 @@ public final class ApplicantAnswerData implements Comparable<ApplicantAnswerData
     return answerData.applicantQuestion().getFormattedQuestionText(ariaLabelForNewTabs);
   }
 
-  /** One review-page answer line, and whether its text is sanitized option markdown. */
-  public record AnswerLine(String text, boolean rendersMarkdown) {}
-
-  public ImmutableList<AnswerLine> multilineAnswerText(String ariaLabelForNewTabs) {
+  public ImmutableList<String> multilineAnswerText() {
     String defaultAnswerString =
         answerData.applicantQuestion().getQuestion().getDefaultAnswerString();
     boolean hasAnswerText =
@@ -51,39 +48,22 @@ public final class ApplicantAnswerData implements Comparable<ApplicantAnswerData
 
     if (isFileUploadQuestion && hasFiles) {
       // TODO(#8985): Allow user to download files on this page
-      return plainAnswerLines(fileNames());
+      return fileNames();
     } else if (isEnumeratorQuestion && isAnswered) {
       // One line per entity so the names don't run together.
       return answerData.applicantQuestion().createEnumeratorQuestion().getEntityNames();
     } else if (isAnswered) {
-      ImmutableList<String> formattedOptions = formattedSelectedOptionAnswers(ariaLabelForNewTabs);
-      if (!formattedOptions.isEmpty()) {
-        ArrayList<AnswerLine> answerLines = new ArrayList<AnswerLine>();
-        for (String formattedOption : formattedOptions) {
-          answerLines.add(new AnswerLine(formattedOption, /* rendersMarkdown= */ true));
-        }
-        return ImmutableList.copyOf(answerLines);
-      }
-      return ImmutableList.of(
-          new AnswerLine(answerData.answerText(), /* rendersMarkdown= */ false));
+      return ImmutableList.of(answerData.answerText());
     } else {
-      return ImmutableList.of(new AnswerLine(defaultAnswerString, /* rendersMarkdown= */ false));
+      return ImmutableList.of(defaultAnswerString);
     }
-  }
-
-  private static ImmutableList<AnswerLine> plainAnswerLines(ImmutableList<String> lines) {
-    ArrayList<AnswerLine> answerLines = new ArrayList<AnswerLine>();
-    for (String line : lines) {
-      answerLines.add(new AnswerLine(line, /* rendersMarkdown= */ false));
-    }
-    return ImmutableList.copyOf(answerLines);
   }
 
   /**
    * Returns sanitized markdown HTML for each selected checkbox or radio option. Empty when this
    * question is not an answered checkbox or radio question.
    */
-  private ImmutableList<String> formattedSelectedOptionAnswers(String ariaLabelForNewTabs) {
+  public ImmutableList<String> formattedSelectedOptionAnswers(String ariaLabelForNewTabs) {
     QuestionType questionType = answerData.questionDefinition().getQuestionType();
     ArrayList<String> formattedOptions = new ArrayList<String>();
 

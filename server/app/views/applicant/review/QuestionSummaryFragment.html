@@ -12,35 +12,42 @@
         class="grid-col-6 left-align margin-0 mobile-truncate-3"
         th:utext="${answerData.questionHtml(ariaLabelForNewTabs)}"
       ></span>
-      <div
-        th:replace="~{this :: multilineAnswer(${answerData}, ${ariaLabelForNewTabs})}"
-      ></div>
+      <div th:replace="~{this :: multilineAnswer(${answerData})}"></div>
     </div>
   </div>
 </th:block>
 
-<th:block th:fragment="multilineAnswer(answerData, ariaLabelForNewTabs)">
-  <ol id="summary-multiline-list" class="grid-col-6 usa-list--unstyled">
+<th:block th:fragment="multilineAnswer(answerData)">
+  <ol
+    id="summary-multiline-list"
+    class="grid-col-6 usa-list--unstyled"
+    th:with="ariaLabelForNewTabs=#{link.opensNewTabSr},
+             markdownAnswers=${answerData.formattedSelectedOptionAnswers(ariaLabelForNewTabs)}"
+  >
     <li
-      th:each="answerLine, status : ${answerData.multilineAnswerText(ariaLabelForNewTabs)}"
+      th:each="formattedAnswer : ${markdownAnswers}"
       class="usa-prose"
-      th:with="useLink=${status.index < answerData.urls().size()},
-               useMarkdown=${answerLine.rendersMarkdown()}"
+    >
+      <div
+        th:utext="${formattedAnswer}"
+        class="margin-0 summary-answer mobile-truncate-3"
+      ></div>
+    </li>
+    <li
+      th:each="answerLine, status : ${answerData.multilineAnswerText()}"
+      th:if="${#lists.isEmpty(markdownAnswers)}"
+      class="usa-prose"
+      th:with="useLink=${status.index < answerData.urls().size()}"
     >
       <a
         th:if="${useLink}"
-        th:text="${answerLine.text()}"
+        th:text="${answerLine}"
         th:href="${answerData.urls().get(status.index)}"
         class="margin-0 summary-answer mobile-truncate-3 text-underline"
       ></a>
-      <div
-        th:if="${!useLink && useMarkdown}"
-        th:utext="${answerLine.text()}"
-        class="margin-0 summary-answer mobile-truncate-3"
-      ></div>
       <span
-        th:if="${!useLink && !useMarkdown}"
-        th:text="${answerLine.text()}"
+        th:if="${!useLink}"
+        th:text="${answerLine}"
         class="margin-0 summary-answer mobile-truncate-3"
       ></span>
     </li>
