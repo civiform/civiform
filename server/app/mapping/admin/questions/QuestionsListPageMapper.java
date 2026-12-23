@@ -439,6 +439,11 @@ public final class QuestionsListPageMapper {
     if (!grouped.usedPrograms().isEmpty()) {
       lines.add(formatReferencingProgramsText("Used in", grouped.usedPrograms().size(), "program"));
     }
+    if (!grouped.usedDisabledPrograms().isEmpty()) {
+      lines.add(
+          formatReferencingProgramsText(
+              "Used in", grouped.usedDisabledPrograms().size(), "disabled program"));
+    }
     if (!grouped.addedPrograms().isEmpty()) {
       lines.add(
           formatReferencingProgramsText(
@@ -449,10 +454,10 @@ public final class QuestionsListPageMapper {
           formatReferencingProgramsText(
               "Removed from", grouped.removedPrograms().size(), "program"));
     }
-    if (!grouped.disabledPrograms().isEmpty()) {
+    if (!grouped.addedDisabledPrograms().isEmpty()) {
       lines.add(
           formatReferencingProgramsText(
-              "Added to ", grouped.disabledPrograms().size(), "disabled program"));
+              "Added to", grouped.addedDisabledPrograms().size(), "disabled program"));
     }
 
     return lines.build();
@@ -486,6 +491,11 @@ public final class QuestionsListPageMapper {
                 grouped.removedPrograms().stream()
                     .map(program -> program.localizedName().getDefault())
                     .collect(ImmutableList.toImmutableList()))
+            .disabledProgramNames(
+                ImmutableList.<String>builder()
+                    .addAll(defaultNames(grouped.usedDisabledPrograms()))
+                    .addAll(defaultNames(grouped.addedDisabledPrograms()))
+                    .build())
             .build());
   }
 
@@ -511,18 +521,24 @@ public final class QuestionsListPageMapper {
         == DeletionStatus.PENDING_DELETION;
   }
 
-  /** Groups the referencing programs the way the legacy view grouped them. */
+  /**
+   * The programs that reference a question. Disabled programs are kept apart because applicants
+   * can't apply to them. A program with an active version is disabled if that version is, whatever
+   * its draft says.
+   */
   record GroupedReferencingPrograms(
       ImmutableList<PublishProgramPreview> usedPrograms,
+      ImmutableList<PublishProgramPreview> usedDisabledPrograms,
       ImmutableList<PublishProgramPreview> addedPrograms,
       ImmutableList<ProgramDefinition> removedPrograms,
-      ImmutableList<PublishProgramPreview> disabledPrograms) {
+      ImmutableList<PublishProgramPreview> addedDisabledPrograms) {
 
     boolean isEmpty() {
       return usedPrograms.isEmpty()
+          && usedDisabledPrograms.isEmpty()
           && addedPrograms.isEmpty()
           && removedPrograms.isEmpty()
-          && disabledPrograms.isEmpty();
+          && addedDisabledPrograms.isEmpty();
     }
 
     int getTotalNumReferencingPrograms() {
@@ -548,16 +564,26 @@ public final class QuestionsListPageMapper {
             .collect(
                 ImmutableMap.toImmutableMap(PublishProgramPreview::adminName, Function.identity()));
 
-    // Use set operations to collect programs into 4 sets.
-    Set<String> usedSet = Sets.intersection(activeProgramsMap.keySet(), draftProgramsMap.keySet());
+    // Use set operations to collect programs into 5 sets.
+    Set<String> allUsedSet =
+        Sets.intersection(activeProgramsMap.keySet(), draftProgramsMap.keySet());
+    Set<String> usedDisabledSet =
+        Sets.filter(
+            allUsedSet, name -> activeProgramsMap.get(name).displayMode() == DisplayMode.DISABLED);
+    Set<String> usedSet = Sets.difference(allUsedSet, usedDisabledSet);
     Set<String> addedSet = Sets.difference(draftProgramsMap.keySet(), activeProgramsMap.keySet());
     addedSet = Sets.difference(addedSet, draftDisabledProgramsMap.keySet());
     Set<String> removedSet = Sets.difference(activeProgramsMap.keySet(), draftProgramsMap.keySet());
-    Set<String> disabledSet =
+    Set<String> addedDisabledSet =
         Sets.difference(draftDisabledProgramsMap.keySet(), activeProgramsMap.keySet());
 
     ImmutableList<PublishProgramPreview> usedPrograms =
         usedSet.stream()
+            .map(draftProgramsMap::get)
+            .sorted(Comparator.comparing(PublishProgramPreview::adminName))
+            .collect(ImmutableList.toImmutableList());
+    ImmutableList<PublishProgramPreview> usedDisabledPrograms =
+        usedDisabledSet.stream()
             .map(draftProgramsMap::get)
             .sorted(Comparator.comparing(PublishProgramPreview::adminName))
             .collect(ImmutableList.toImmutableList());
@@ -571,14 +597,14 @@ public final class QuestionsListPageMapper {
             .map(activeProgramsMap::get)
             .sorted(Comparator.comparing(ProgramDefinition::adminName))
             .collect(ImmutableList.toImmutableList());
-    ImmutableList<PublishProgramPreview> disabledPrograms =
-        disabledSet.stream()
+    ImmutableList<PublishProgramPreview> addedDisabledPrograms =
+        addedDisabledSet.stream()
             .map(draftDisabledProgramsMap::get)
             .sorted(Comparator.comparing(PublishProgramPreview::adminName))
             .collect(ImmutableList.toImmutableList());
 
     return new GroupedReferencingPrograms(
-        usedPrograms, addedPrograms, removedPrograms, disabledPrograms);
+        usedPrograms, usedDisabledPrograms, addedPrograms, removedPrograms, addedDisabledPrograms);
   }
 
   private record CardData(

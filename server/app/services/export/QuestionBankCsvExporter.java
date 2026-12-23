@@ -6,10 +6,13 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import java.io.IOException;
 import java.io.StringWriter;
+import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 import javax.inject.Inject;
 import javax.inject.Singleton;
+import models.DisplayMode;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import services.DateConverter;
@@ -27,6 +30,9 @@ import services.question.types.QuestionDefinition;
  * <p>Each row describes the newest version of the question: the draft if there is one, otherwise
  * the active version. Text cells that a spreadsheet could read as a formula are prefixed with a
  * single quote.
+ *
+ * <p>Disabled programs are counted apart from active ones because applicants can't apply to them. A
+ * program with an active version is disabled if that version is, whatever its draft says.
  */
 @Singleton
 public final class QuestionBankCsvExporter {
@@ -46,6 +52,7 @@ public final class QuestionBankCsvExporter {
           "Status",
           "Programs",
           "Active programs",
+          "Disabled programs",
           "Program names",
           "Last modified");
 
@@ -90,18 +97,26 @@ public final class QuestionBankCsvExporter {
       boolean hasDraft,
       boolean hasActive) {
     ReferencingPrograms references = questions.getReferencingPrograms(name);
-    ImmutableSet<String> activeProgramNames =
+    // Program admin name to whether the program is disabled. Active versions overwrite drafts.
+    Map<String, Boolean> disabledByProgramName = new TreeMap<>();
+    references
+        .draftReferences()
+        .forEach(
+            preview ->
+                disabledByProgramName.put(
+                    preview.adminName(), preview.displayMode() == DisplayMode.DISABLED));
+    references
+        .activeReferences()
+        .forEach(
+            program ->
+                disabledByProgramName.put(
+                    program.adminName(), program.displayMode() == DisplayMode.DISABLED));
+    long activeProgramCount =
         references.activeReferences().stream()
-            .map(program -> program.adminName())
-            .collect(ImmutableSet.toImmutableSet());
-    ImmutableSet<String> allProgramNames =
-        ImmutableSet.<String>builder()
-            .addAll(activeProgramNames)
-            .addAll(
-                references.draftReferences().stream()
-                    .map(preview -> preview.adminName())
-                    .iterator())
-            .build();
+            .filter(program -> program.displayMode() != DisplayMode.DISABLED)
+            .count();
+    long disabledProgramCount =
+        disabledByProgramName.values().stream().filter(isDisabled -> isDisabled).count();
 
     return ImmutableList.of(
         safe(question.getName()),
@@ -114,9 +129,10 @@ public final class QuestionBankCsvExporter {
         safe(answerOptions(question)),
         question.isUniversal() ? "Yes" : "No",
         status(questions.getDeletionStatus(name), hasDraft, hasActive),
-        String.valueOf(allProgramNames.size()),
-        String.valueOf(activeProgramNames.size()),
-        safe(allProgramNames.stream().sorted().collect(Collectors.joining(LIST_SEPARATOR))),
+        String.valueOf(disabledByProgramName.size()),
+        String.valueOf(activeProgramCount),
+        String.valueOf(disabledProgramCount),
+        safe(String.join(LIST_SEPARATOR, disabledByProgramName.keySet())),
         question.getLastModifiedTime().map(dateConverter::renderDateTimeDataOnly).orElse(""));
   }
 

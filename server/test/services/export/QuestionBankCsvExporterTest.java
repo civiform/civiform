@@ -8,6 +8,7 @@ import java.io.StringReader;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import models.DisplayMode;
 import models.QuestionModel;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
@@ -173,6 +174,72 @@ public final class QuestionBankCsvExporterTest extends ResetPostgres {
 
     assertThat(record.get("Programs")).isEqualTo("1");
     assertThat(record.get("Active programs")).isEqualTo("1");
+  }
+
+  @Test
+  public void export_countsDisabledProgramsSeparatelyFromActivePrograms() throws IOException {
+    QuestionModel question = testQuestionBank.textApplicantFavoriteColor();
+    ProgramBuilder.newActiveProgram("active-program")
+        .withBlock("Screen 1")
+        .withRequiredQuestion(question)
+        .build();
+    ProgramBuilder.newActiveProgram("disabled-program", DisplayMode.DISABLED)
+        .withBlock("Screen 1")
+        .withRequiredQuestion(question)
+        .build();
+    ProgramBuilder.newDisabledDraftProgram("disabled-draft-program")
+        .withBlock("Screen 1")
+        .withRequiredQuestion(question)
+        .build();
+    versionRepository.getDraftVersionOrCreate().addQuestion(question).save();
+
+    CSVRecord record = export().get(0);
+
+    assertThat(record.get("Programs")).isEqualTo("3");
+    assertThat(record.get("Active programs")).isEqualTo("1");
+    assertThat(record.get("Disabled programs")).isEqualTo("2");
+    assertThat(record.get("Program names"))
+        .isEqualTo("active-program; disabled-draft-program; disabled-program");
+  }
+
+  @Test
+  public void export_withDraftThatEnablesDisabledProgram_countsProgramAsDisabled()
+      throws IOException {
+    QuestionModel question = testQuestionBank.textApplicantFavoriteColor();
+    ProgramBuilder.newActiveProgram("same-program", DisplayMode.DISABLED)
+        .withBlock("Screen 1")
+        .withRequiredQuestion(question)
+        .build();
+    ProgramBuilder.newDraftProgram("same-program")
+        .withBlock("Screen 1")
+        .withRequiredQuestion(question)
+        .build();
+    versionRepository.getDraftVersionOrCreate().addQuestion(question).save();
+
+    CSVRecord record = export().get(0);
+
+    assertThat(record.get("Programs")).isEqualTo("1");
+    assertThat(record.get("Active programs")).isEqualTo("0");
+    assertThat(record.get("Disabled programs")).isEqualTo("1");
+  }
+
+  @Test
+  public void export_withDraftThatDisablesActiveProgram_countsProgramAsActive() throws IOException {
+    QuestionModel question = testQuestionBank.textApplicantFavoriteColor();
+    ProgramBuilder.newActiveProgram("same-program")
+        .withBlock("Screen 1")
+        .withRequiredQuestion(question)
+        .build();
+    ProgramBuilder.newDisabledDraftProgram("same-program")
+        .withBlock("Screen 1")
+        .withRequiredQuestion(question)
+        .build();
+    versionRepository.getDraftVersionOrCreate().addQuestion(question).save();
+
+    CSVRecord record = export().get(0);
+
+    assertThat(record.get("Active programs")).isEqualTo("1");
+    assertThat(record.get("Disabled programs")).isEqualTo("0");
   }
 
   @Test

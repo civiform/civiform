@@ -20,6 +20,7 @@ import services.DeletionStatus;
 import services.LocalizedStrings;
 import services.TranslationLocales;
 import services.cloud.PublicStorageClient;
+import services.program.ProgramDefinition;
 import services.question.ActiveAndDraftQuestions;
 import services.question.types.QuestionDefinition;
 import services.question.types.QuestionType;
@@ -113,9 +114,31 @@ public final class QuestionsListPageMapperTest {
     when(activeAndDraftQuestions.getReferencingPrograms(name)).thenReturn(referencingPrograms);
   }
 
+  private void addQuestionUsedInActiveAndDraft(
+      ImmutableSet<ProgramDefinition> activePrograms,
+      ImmutableSet<PublishProgramPreview> draftPrograms) {
+    addQuestion("q1", Optional.of(mockQuestion("q1", 1L)), Optional.empty());
+    ActiveAndDraftQuestions.ReferencingPrograms referencingPrograms =
+        mock(ActiveAndDraftQuestions.ReferencingPrograms.class);
+    when(referencingPrograms.activeReferences()).thenReturn(activePrograms);
+    when(referencingPrograms.draftReferences()).thenReturn(draftPrograms);
+    when(activeAndDraftQuestions.getReferencingPrograms("q1")).thenReturn(referencingPrograms);
+  }
+
+  private ProgramDefinition activeProgram(String adminName, DisplayMode displayMode) {
+    ProgramDefinition program = mock(ProgramDefinition.class);
+    when(program.adminName()).thenReturn(adminName);
+    when(program.displayMode()).thenReturn(displayMode);
+    return program;
+  }
+
   private PublishProgramPreview programPreview(String adminName) {
+    return programPreview(adminName, DisplayMode.PUBLIC);
+  }
+
+  private PublishProgramPreview programPreview(String adminName, DisplayMode displayMode) {
     return new PublishProgramPreview(
-        adminName, DisplayMode.PUBLIC, LocalizedStrings.withDefaultValue(adminName + " display"));
+        adminName, displayMode, LocalizedStrings.withDefaultValue(adminName + " display"));
   }
 
   @Test
@@ -482,8 +505,54 @@ public final class QuestionsListPageMapperTest {
     QuestionsListPageViewModel result = map();
 
     QuestionRow row = result.getOtherRows().get(0);
-    assertThat(row.getReferencingLines()).containsExactly("Added to  1 disabled program.");
+    assertThat(row.getReferencingLines()).containsExactly("Added to 1 disabled program.");
     assertThat(row.getNumReferencingPrograms()).isZero();
+    assertThat(result.getModals().get(0).getDisabledProgramNames())
+        .containsExactly("program-a display");
+  }
+
+  @Test
+  public void map_activeDisabledProgram_isListedSeparatelyFromUsedPrograms() {
+    addQuestionUsedInActiveAndDraft(
+        ImmutableSet.of(
+            activeProgram("program-a", DisplayMode.PUBLIC),
+            activeProgram("program-b", DisplayMode.DISABLED)),
+        ImmutableSet.of(
+            programPreview("program-a"), programPreview("program-b", DisplayMode.DISABLED)));
+
+    QuestionsListPageViewModel result = map();
+
+    QuestionRow row = result.getOtherRows().get(0);
+    assertThat(row.getReferencingLines())
+        .containsExactly("Used in 1 program.", "Used in 1 disabled program.");
+    assertThat(row.getNumReferencingPrograms()).isEqualTo(1);
+    ModalModel modal = result.getModals().get(0);
+    assertThat(modal.getUsedProgramNames()).containsExactly("program-a display");
+    assertThat(modal.getDisabledProgramNames()).containsExactly("program-b display");
+  }
+
+  @Test
+  public void map_draftEnablesDisabledProgram_staysDisabledUntilPublished() {
+    addQuestionUsedInActiveAndDraft(
+        ImmutableSet.of(activeProgram("program-a", DisplayMode.DISABLED)),
+        ImmutableSet.of(programPreview("program-a")));
+
+    QuestionRow row = map().getOtherRows().get(0);
+
+    assertThat(row.getReferencingLines()).containsExactly("Used in 1 disabled program.");
+    assertThat(row.getNumReferencingPrograms()).isZero();
+  }
+
+  @Test
+  public void map_draftDisablesActiveProgram_staysUsedUntilPublished() {
+    addQuestionUsedInActiveAndDraft(
+        ImmutableSet.of(activeProgram("program-a", DisplayMode.PUBLIC)),
+        ImmutableSet.of(programPreview("program-a", DisplayMode.DISABLED)));
+
+    QuestionRow row = map().getOtherRows().get(0);
+
+    assertThat(row.getReferencingLines()).containsExactly("Used in 1 program.");
+    assertThat(row.getNumReferencingPrograms()).isEqualTo(1);
   }
 
   @Test

@@ -179,6 +179,7 @@ public final class QuestionsListPageViewModel implements BaseViewModel {
     private final List<String> usedProgramNames;
     private final List<String> addedProgramNames;
     private final List<String> removedProgramNames;
+    private final List<String> disabledProgramNames;
 
     // DISCARD_DRAFT fields.
     private final String discardUrl;

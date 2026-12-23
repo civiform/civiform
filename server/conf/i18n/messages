@@ -1226,6 +1226,8 @@ adminQuestionsList.programs.used=This question is used in:
 adminQuestionsList.programs.added=This question is added to:
 # Text preceding a list of programs whose draft removes a question.
 adminQuestionsList.programs.removed=This question is removed from:
+# Text preceding a list of disabled programs that use a question. Applicants can't apply to a disabled program.
+adminQuestionsList.programs.disabled=This question is in these disabled programs:
 # Note shown below the list of programs that use a question.
 adminQuestionsList.programs.refreshNote=Note: This list does not automatically refresh. If edits are made to a program in a separate tab, they won''t be reflected until the page has been refreshed.
 # Question asked before a draft of a question is discarded.
