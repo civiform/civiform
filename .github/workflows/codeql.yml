@@ -89,7 +89,7 @@ jobs:
 
     - name: Set up sbt
       if: matrix.language == 'java-kotlin'
-      uses: sbt/setup-sbt@95665340d6dfc3a033181b5434050fc8f64a0fa3 # v1.6.0
+      uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895 # v1.6.1
       with:
         sbt-runner-version: ${{ steps.sbt-version.outputs.version }}
         disk-cache: false
