@@ -10,7 +10,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import controllers.ti.routes;
 import forms.TiClientInfoForm;
-import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -22,7 +21,6 @@ import org.junit.Test;
 import play.data.Form;
 import play.i18n.Lang;
 import play.i18n.Messages;
-import services.DateConverter;
 import views.trustedintermediary.TrustedIntermediaryEditClientPageViewModel;
 
 public final class TrustedIntermediaryEditClientPageMapperTest {
@@ -33,13 +31,11 @@ public final class TrustedIntermediaryEditClientPageMapperTest {
   private TrustedIntermediaryEditClientPageMapper mapper;
   private TrustedIntermediaryGroupModel tiGroup;
   private AccountModel account;
-  private DateConverter dateConverter;
   private Messages messages;
 
   @Before
   public void setup() {
     mapper = new TrustedIntermediaryEditClientPageMapper();
-    dateConverter = new DateConverter(Clock.systemUTC());
     messages = stubMessagesApi().preferred(ImmutableSet.of(Lang.defaultLang()));
 
     tiGroup = mock(TrustedIntermediaryGroupModel.class);
@@ -71,13 +67,7 @@ public final class TrustedIntermediaryEditClientPageMapperTest {
   private TrustedIntermediaryEditClientPageViewModel map(
       Optional<Form<TiClientInfoForm>> submittedForm) {
     return mapper.map(
-        tiGroup,
-        account,
-        submittedForm,
-        /* showNameSuffix= */ false,
-        BASE_URL,
-        dateConverter,
-        messages);
+        tiGroup, account, submittedForm, /* showNameSuffix= */ false, BASE_URL, messages);
   }
 
   @Test
@@ -147,11 +137,12 @@ public final class TrustedIntermediaryEditClientPageMapperTest {
             /* submittedForm= */ Optional.empty(),
             /* showNameSuffix= */ false,
             BASE_URL,
-            dateConverter,
             messages);
 
     assertThat(model.getForm().getFirstName().value()).isEqualTo("Older");
-    assertThat(model.getForm().getDateOfBirth().value()).isEqualTo("2000-01-01");
+    assertThat(model.getForm().getDateOfBirth().month()).isEqualTo("1");
+    assertThat(model.getForm().getDateOfBirth().day()).isEqualTo("1");
+    assertThat(model.getForm().getDateOfBirth().year()).isEqualTo("2000");
   }
 
   @Test

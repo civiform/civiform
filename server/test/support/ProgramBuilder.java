@@ -389,6 +389,11 @@ public final class ProgramBuilder {
     return this;
   }
 
+  public ProgramBuilder withLoginOnly(boolean loginOnly) {
+    builder.setLoginOnly(loginOnly);
+    return this;
+  }
+
   public ProgramBuilder withUsesScoring(boolean usesScoring) {
     builder.setUsesScoring(usesScoring);
     return this;

@@ -1,38 +1,36 @@
 <!--/*
-  Shell of a legacy admin modal (views.components.Modal.getContainerTag) with
-  Width.THREE_FOURTHS and Top.QUARTER, the only combination the application
-  view uses: header with the title, the caller's content, and the close button
-  last so screen readers do not land on it first.
+  Shell of the modals on the admin application view, shown by modal.ts: the
+  title, the caller's content, and the close button last so screen readers
+  do not land on it first. Same markup as the admin layout's other modals.
 
   Parameters:
     id      - the modal's element id; the title is "<id>-title" and the
               trigger button, rendered by the caller, is "<id>-button"
-    title   - the header text
+    title   - the title text
     content - a fragment expression rendering the modal body
 */-->
 <div
   th:fragment="modal(id, title, content)"
   th:id="${id}"
-  th:attr="aria-labelledby=|${id}-title|"
   tabindex="0"
-  class="cf-modal display-none position-absolute top-3 left-2 right-2 margin-x-auto maxw-desktop maxh-viewport overflow-y-auto bg-white radius-lg shadow-3"
+  role="dialog"
+  aria-modal="true"
+  th:attr="aria-labelledby=|${id}-title|"
+  class="cf-modal cf-modal--centered display-none maxw-tablet-lg maxh-viewport overflow-y-auto bg-white radius-md shadow-3 padding-y-6 padding-x-4 tablet:padding-x-10"
 >
-  <div
+  <h2
     th:id="|${id}-title|"
-    class="position-sticky top-0 bg-white padding-x-3 padding-y-2 padding-right-8"
-  >
-    <div class="font-sans-lg text-base-dark" th:text="${title}"></div>
-  </div>
-  <div class="padding-x-3 padding-bottom-3">
-    <th:block th:replace="${content}"></th:block>
-  </div>
+    class="font-sans-xl text-bold margin-top-0 margin-bottom-3 padding-right-4"
+    th:text="${title}"
+  ></h2>
+  <th:block th:replace="${content}"></th:block>
   <button
     type="button"
     th:aria-label="#{adminApplication.close}"
-    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto"
+    class="cf-modal-close usa-button usa-button--unstyled position-absolute top-2 right-2 width-auto text-base-dark"
   >
     <svg
-      th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-3')}"
+      th:replace="~{admin/shared/LegacySvgFragments :: iconClose('usa-icon usa-icon--size-4')}"
     ></svg>
   </button>
 </div>

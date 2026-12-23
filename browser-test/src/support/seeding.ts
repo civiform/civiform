@@ -3,7 +3,9 @@ import {slugify} from './admin_programs'
 
 /**
  * Admin names of the canned sample questions created by
- * Seeding.seedQuestions(), one per question type. Must stay in sync with
+ * Seeding.seedQuestions(), one per question type. `listSet` is an
+ * enumerator with a copy of the name question as its initial question;
+ * `enumerator` has no initial question. Must stay in sync with
  * server/app/controllers/dev/seeding/SampleQuestionDefinitions.java.
  */
 export const SAMPLE_QUESTIONS = {
@@ -17,6 +19,7 @@ export const SAMPLE_QUESTIONS = {
   enumerator: 'Sample Enumerator Question',
   fileUpload: 'Sample File Upload Question',
   id: 'Sample ID Question',
+  listSet: 'Sample List Set Question',
   name: 'Sample Name Question',
   number: 'Sample Number Question',
   phone: 'Sample Phone Question',
@@ -44,6 +47,7 @@ export const SAMPLE_QUESTION_TEXT: Record<
   enumerator: 'List all members of your household.',
   fileUpload: 'Upload anything from your computer',
   id: "What is your driver's license ID?",
+  listSet: 'List the members of your household.',
   name: 'What is your name?',
   number: 'How many pets do you have?',
   phone: 'what is your phone number',

@@ -1116,6 +1116,11 @@ public final class SettingsManifest extends AbstractSettingsManifest {
     return getBool("ANSWER_OPTION_SCORING_ENABLED", request);
   }
 
+  /** Enables improvements which make it easier for admins to work with enumerators. */
+  public boolean getEnumeratorImprovementsEnabled(RequestHeader request) {
+    return getBool("ENUMERATOR_IMPROVEMENTS_ENABLED", request);
+  }
+
   /** Enables an image to be shown in a static question. */
   public boolean getImagesInQuestionFeatureEnabled(RequestHeader request) {
     return getBool("IMAGES_IN_QUESTION_FEATURE_ENABLED", request);
@@ -1129,14 +1134,6 @@ public final class SettingsManifest extends AbstractSettingsManifest {
   /** (NOT FOR PRODUCTION USE) Enables changes to support API Bridge */
   public boolean getApiBridgeEnabled(RequestHeader request) {
     return getBool("API_BRIDGE_ENABLED", request);
-  }
-
-  /**
-   * (NOT FOR PRODUCTION USE) Enables improvements which make it easier for admins to work with
-   * enumerators.
-   */
-  public boolean getEnumeratorImprovementsEnabled(RequestHeader request) {
-    return getBool("ENUMERATOR_IMPROVEMENTS_ENABLED", request);
   }
 
   /**
@@ -2416,6 +2413,13 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                           SettingType.BOOLEAN,
                           SettingMode.ADMIN_WRITEABLE),
                       SettingDescription.create(
+                          "ENUMERATOR_IMPROVEMENTS_ENABLED",
+                          "Enables improvements which make it easier for admins to work with"
+                              + " enumerators.",
+                          /* isRequired= */ false,
+                          SettingType.BOOLEAN,
+                          SettingMode.ADMIN_WRITEABLE),
+                      SettingDescription.create(
                           "IMAGES_IN_QUESTION_FEATURE_ENABLED",
                           "Enables an image to be shown in a static question.",
                           /* isRequired= */ false,
@@ -2439,13 +2443,6 @@ public final class SettingsManifest extends AbstractSettingsManifest {
                       SettingDescription.create(
                           "API_BRIDGE_ENABLED",
                           "(NOT FOR PRODUCTION USE) Enables changes to support API Bridge",
-                          /* isRequired= */ false,
-                          SettingType.BOOLEAN,
-                          SettingMode.ADMIN_WRITEABLE),
-                      SettingDescription.create(
-                          "ENUMERATOR_IMPROVEMENTS_ENABLED",
-                          "(NOT FOR PRODUCTION USE) Enables improvements which make it easier for"
-                              + " admins to work with enumerators.",
                           /* isRequired= */ false,
                           SettingType.BOOLEAN,
                           SettingMode.ADMIN_WRITEABLE),

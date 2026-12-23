@@ -85,10 +85,10 @@ lazy val root = (project in file("."))
 
       // JSON libraries
       "com.jayway.jsonpath" % "json-path" % "3.0.0",
-      "com.fasterxml.jackson.datatype" % "jackson-datatype-guava" % "2.23.0",
-      "com.fasterxml.jackson.datatype" % "jackson-datatype-jdk8" % "2.23.0",
-      "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.23.0",
-      "com.fasterxml.jackson.dataformat" % "jackson-dataformat-yaml" % "2.23.0",
+      "com.fasterxml.jackson.datatype" % "jackson-datatype-guava" % "2.23.1",
+      "com.fasterxml.jackson.datatype" % "jackson-datatype-jdk8" % "2.23.1",
+      "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.23.1",
+      "com.fasterxml.jackson.dataformat" % "jackson-dataformat-yaml" % "2.23.1",
       "com.google.inject.extensions" % "guice-assistedinject" % "6.0.0",
 
       // Templating
@@ -99,19 +99,19 @@ lazy val root = (project in file("."))
       "com.googlecode.owasp-java-html-sanitizer" % "owasp-java-html-sanitizer" % "20261110.1",
 
       // Amazon AWS SDK
-      "software.amazon.awssdk" % "s3" % "2.60.1",
-      "software.amazon.awssdk" % "ses" % "2.60.1",
+      "software.amazon.awssdk" % "s3" % "2.61.4",
+      "software.amazon.awssdk" % "ses" % "2.61.4",
 
       // Microsoft Azure SDK
-      "com.azure" % "azure-identity" % "1.19.0",
-      "com.azure" % "azure-storage-blob" % "12.37.2",
+      "com.azure" % "azure-identity" % "1.19.1",
+      "com.azure" % "azure-storage-blob" % "12.37.3",
 
       // Graph API
       "com.microsoft.graph" % "microsoft-graph" % "6.75.0",
 
       // Database and database testing libraries
       "org.postgresql" % "postgresql" % "42.7.15",
-      "com.google.cloud.sql" % "postgres-socket-factory" % "1.31.2",
+      "com.google.cloud.sql" % "postgres-socket-factory" % "1.31.3",
       "com.h2database" % "h2" % "2.5.252" % Test,
 
       // Metrics collection and export for Prometheus. See filters.PrometheusRequestMetricsFilter
@@ -136,9 +136,9 @@ lazy val root = (project in file("."))
       "com.google.guava" % "guava-testlib" % "33.8.0-jre" % Test,
 
       // To provide an implementation of JAXB-API, which is required by Ebean.
-      "jakarta.xml.bind" % "jakarta.xml.bind-api" % "4.0.5",
+      "jakarta.xml.bind" % "jakarta.xml.bind-api" % "4.0.6",
       "jakarta.activation" % "jakarta.activation-api" % "2.1.4",
-      "org.glassfish.jaxb" % "jaxb-runtime" % "4.0.9",
+      "org.glassfish.jaxb" % "jaxb-runtime" % "4.0.10",
 
       // Code autogeneration
       "org.projectlombok" % "lombok" % "1.18.48" % "provided",
@@ -200,7 +200,7 @@ lazy val root = (project in file("."))
 
       // Override default Play logback version. We need to use logback
       // compatible with sl4j 2.0 because the latter pulled in by pac4j.
-      "ch.qos.logback" % "logback-classic" % "1.6.8",
+      "ch.qos.logback" % "logback-classic" % "1.6.10",
 
       // Swagger 2.0 Dependencies
       "io.swagger" % "swagger-core" % "1.6.17" exclude (
@@ -363,8 +363,8 @@ JsEngineKeys.engineType := JsEngineKeys.EngineType.Node
 
 resolvers += "Shibboleth" at "https://build.shibboleth.net/nexus/content/groups/public"
 dependencyOverrides ++= Seq(
-  "com.fasterxml.jackson.core" % "jackson-databind" % "2.23.0",
-  "com.fasterxml.jackson.core" % "jackson-core" % "2.23.0",
+  "com.fasterxml.jackson.core" % "jackson-databind" % "2.23.1",
+  "com.fasterxml.jackson.core" % "jackson-core" % "2.23.1",
   "com.fasterxml.jackson.core" % "jackson-annotations" % "2.23"
 )
 
