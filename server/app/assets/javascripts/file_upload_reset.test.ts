@@ -23,12 +23,24 @@ function getInput(container: HTMLElement): HTMLInputElement {
   return container.querySelector('input[type=file]') as HTMLInputElement
 }
 
-// USWDS reads the file to build its preview, and finishes that after the change event.
+// USWDS reads the file to build its preview, and finishes that after the change event. Its callback
+// throws if the preview is gone by then, so wait for every read to end.
 async function chooseFile(input: HTMLInputElement, name: string) {
   const file = new File(['%PDF-1.4'], name, {type: 'application/pdf'})
   Object.defineProperty(input, 'files', {value: [file], configurable: true})
+
+  const readFile = vi.spyOn(FileReader.prototype, 'readAsDataURL')
   input.dispatchEvent(new Event('change', {bubbles: true}))
-  await new Promise((resolve) => setTimeout(resolve, 10))
+  const readers = [...readFile.mock.contexts] as FileReader[]
+  readFile.mockRestore()
+
+  expect(readers).not.toHaveLength(0)
+  await Promise.all(
+    readers.map(
+      (reader) =>
+        new Promise((resolve) => reader.addEventListener('loadend', resolve)),
+    ),
+  )
 }
 
 function headingCount(): number {
