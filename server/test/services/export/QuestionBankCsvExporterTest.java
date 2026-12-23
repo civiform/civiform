@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.google.common.collect.ImmutableList;
 import java.io.IOException;
 import java.io.StringReader;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import models.QuestionModel;
@@ -14,9 +15,11 @@ import org.junit.Before;
 import org.junit.Test;
 import repository.ResetPostgres;
 import repository.VersionRepository;
+import services.DateConverter;
 import services.LocalizedStrings;
 import services.question.ActiveAndDraftQuestions;
 import services.question.QuestionOption;
+import services.question.QuestionService;
 import services.question.types.MultiOptionQuestionDefinition;
 import services.question.types.MultiOptionQuestionDefinition.MultiOptionQuestionType;
 import services.question.types.QuestionDefinitionConfig;
@@ -43,20 +46,33 @@ public final class QuestionBankCsvExporterTest extends ResetPostgres {
 
   @Test
   public void export_writesQuestionDetails() throws IOException {
-    QuestionModel question = textQuestion("applicant-name", "What is your name?", "As on your ID");
-    versionRepository.getActiveVersion().addQuestion(question).save();
+    testQuestionBank.textApplicantFavoriteColor();
 
     CSVRecord record = export().get(0);
 
-    assertThat(record.get("Admin name")).isEqualTo("applicant-name");
-    assertThat(record.get("Question text")).isEqualTo("What is your name?");
-    assertThat(record.get("Help text")).isEqualTo("As on your ID");
-    assertThat(record.get("Admin description")).isEqualTo("a description");
+    assertThat(record.get("Admin name")).isEqualTo("applicant favorite color");
+    assertThat(record.get("Question text")).isEqualTo("What is your favorite color?");
+    assertThat(record.get("Help text")).isEqualTo("This is sample help text.");
+    assertThat(record.get("Admin description")).isEqualTo("Favorite color of applicant");
     assertThat(record.get("Question type")).isEqualTo("Text");
     assertThat(record.get("Universal")).isEqualTo("No");
     assertThat(record.get("Status")).isEqualTo("Active");
     assertThat(record.get("Programs")).isEqualTo("0");
     assertThat(record.get("Active programs")).isEqualTo("0");
+  }
+
+  @Test
+  public void export_writesLastModifiedInLocalTimeZone() throws IOException {
+    testQuestionBank.textApplicantFavoriteColor();
+    Instant lastModified =
+        ActiveAndDraftQuestions.buildFromCurrentVersions(versionRepository)
+            .getActiveQuestionDefinition("applicant favorite color")
+            .get()
+            .getLastModifiedTime()
+            .get();
+
+    assertThat(export().get(0).get("Last modified"))
+        .isEqualTo(instanceOf(DateConverter.class).renderDateTimeDataOnly(lastModified));
   }
 
   @Test
@@ -74,27 +90,11 @@ public final class QuestionBankCsvExporterTest extends ResetPostgres {
 
   @Test
   public void export_listsAnswerOptionsOfMultiOptionQuestions() throws IOException {
-    QuestionModel dropdown =
-        new QuestionModel(
-            new MultiOptionQuestionDefinition(
-                QuestionDefinitionConfig.builder()
-                    .setName("flavor")
-                    .setDescription("")
-                    .setQuestionText(LocalizedStrings.withDefaultValue("Flavor?"))
-                    .setQuestionHelpText(LocalizedStrings.empty())
-                    .build(),
-                ImmutableList.of(
-                    QuestionOption.create(
-                        1L, 1L, "vanilla", LocalizedStrings.withDefaultValue("Vanilla")),
-                    QuestionOption.create(
-                        2L, 2L, "mint", LocalizedStrings.withDefaultValue("Mint"))),
-                MultiOptionQuestionType.DROPDOWN));
-    dropdown.save();
-    versionRepository.getActiveVersion().addQuestion(dropdown).save();
+    testQuestionBank.dropdownApplicantIceCream();
 
     CSVRecord record = export().get(0);
 
-    assertThat(record.get("Answer options")).isEqualTo("Vanilla; Mint");
+    assertThat(record.get("Answer options")).isEqualTo("Chocolate; Strawberry; Vanilla; Coffee");
   }
 
   @Test
@@ -138,12 +138,11 @@ public final class QuestionBankCsvExporterTest extends ResetPostgres {
 
   @Test
   public void export_countsProgramsAndActivePrograms() throws IOException {
-    QuestionModel question = textQuestion("shared", "Shared?", "");
+    QuestionModel question = testQuestionBank.textApplicantFavoriteColor();
     ProgramBuilder.newActiveProgram("active-program")
         .withBlock("Screen 1")
         .withRequiredQuestion(question)
         .build();
-    versionRepository.getActiveVersion().addQuestion(question).save();
     ProgramBuilder.newDraftProgram("draft-program")
         .withBlock("Screen 1")
         .withRequiredQuestion(question)
@@ -159,7 +158,7 @@ public final class QuestionBankCsvExporterTest extends ResetPostgres {
 
   @Test
   public void export_countsAProgramOnceWhenInActiveAndDraftVersions() throws IOException {
-    QuestionModel question = textQuestion("shared", "Shared?", "");
+    QuestionModel question = testQuestionBank.textApplicantFavoriteColor();
     ProgramBuilder.newActiveProgram("same-program")
         .withBlock("Screen 1")
         .withRequiredQuestion(question)
@@ -168,7 +167,6 @@ public final class QuestionBankCsvExporterTest extends ResetPostgres {
         .withBlock("Screen 1")
         .withRequiredQuestion(question)
         .build();
-    versionRepository.getActiveVersion().addQuestion(question).save();
     versionRepository.getDraftVersionOrCreate().addQuestion(question).save();
 
     CSVRecord record = export().get(0);
@@ -199,6 +197,14 @@ public final class QuestionBankCsvExporterTest extends ResetPostgres {
         .save();
 
     assertThat(export().get(0).get("Status")).isEqualTo("Draft");
+  }
+
+  @Test
+  public void export_marksArchivedQuestion() throws Exception {
+    QuestionModel question = testQuestionBank.textApplicantFavoriteColor();
+    instanceOf(QuestionService.class).archiveQuestion(question.id);
+
+    assertThat(export().get(0).get("Status")).isEqualTo("Archived");
   }
 
   @Test

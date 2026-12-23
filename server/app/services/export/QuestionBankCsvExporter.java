@@ -1,16 +1,18 @@
 package services.export;
 
+import static com.google.common.base.Preconditions.checkNotNull;
+
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import java.io.IOException;
 import java.io.StringWriter;
-import java.time.Instant;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
+import services.DateConverter;
 import services.DeletionStatus;
 import services.LocalizedStrings;
 import services.question.ActiveAndDraftQuestions;
@@ -47,8 +49,12 @@ public final class QuestionBankCsvExporter {
           "Program names",
           "Last modified");
 
+  private final DateConverter dateConverter;
+
   @Inject
-  QuestionBankCsvExporter() {}
+  QuestionBankCsvExporter(DateConverter dateConverter) {
+    this.dateConverter = checkNotNull(dateConverter);
+  }
 
   /**
    * Returns the question bank as CSV text. It starts with a byte order mark so Excel reads
@@ -77,7 +83,7 @@ public final class QuestionBankCsvExporter {
     return writer.toString();
   }
 
-  private static ImmutableList<String> row(
+  private ImmutableList<String> row(
       ActiveAndDraftQuestions questions,
       String name,
       QuestionDefinition question,
@@ -111,7 +117,7 @@ public final class QuestionBankCsvExporter {
         String.valueOf(allProgramNames.size()),
         String.valueOf(activeProgramNames.size()),
         safe(allProgramNames.stream().sorted().collect(Collectors.joining(LIST_SEPARATOR))),
-        question.getLastModifiedTime().map(Instant::toString).orElse(""));
+        question.getLastModifiedTime().map(dateConverter::renderDateTimeDataOnly).orElse(""));
   }
 
   private static String answerOptions(QuestionDefinition question) {
@@ -126,10 +132,14 @@ public final class QuestionBankCsvExporter {
   }
 
   private static String status(DeletionStatus deletionStatus, boolean hasDraft, boolean hasActive) {
-    String status = hasDraft ? (hasActive ? "Active, with draft" : "Draft") : "Active";
-    return deletionStatus == DeletionStatus.PENDING_DELETION
-        ? status + ", pending deletion"
-        : status;
+    // Archiving a question creates a draft of it, so check for that before the draft.
+    if (deletionStatus == DeletionStatus.PENDING_DELETION) {
+      return "Archived";
+    }
+    if (hasDraft) {
+      return hasActive ? "Active, with draft" : "Draft";
+    }
+    return "Active";
   }
 
   /**
