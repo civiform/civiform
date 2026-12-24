@@ -180,7 +180,8 @@ describe('focusFileStatusAfterSwap', () => {
         <button id="other">Other</button>
         <input type="file" />
         ${withStatus ? '<span id="cf-fileupload-sr-status-1" tabindex="-1">1 file uploaded</span>' : ''}
-      </div>`
+      </div>
+      <input id="another-question" type="text" />`
     container = document.getElementById('question') as HTMLElement
     input = container.querySelector('input') as HTMLInputElement
     document.getElementById('other')?.focus()
@@ -215,6 +216,30 @@ describe('focusFileStatusAfterSwap', () => {
     vi.advanceTimersByTime(300)
 
     expect(document.activeElement).toBe(input)
+  })
+
+  it('focuses the file status when nothing on the page has focus', () => {
+    setUp(true)
+    document.getElementById('other')?.remove()
+    expect(document.activeElement).toBe(document.body)
+
+    focusFileStatusAfterSwap(container, input, 300)
+    vi.advanceTimersByTime(300)
+
+    expect(document.activeElement).toBe(
+      document.getElementById('cf-fileupload-sr-status-1'),
+    )
+  })
+
+  it('leaves focus alone when it is in another question', () => {
+    setUp(true)
+    const anotherQuestion = document.getElementById('another-question')
+
+    focusFileStatusAfterSwap(container, input, 300)
+    anotherQuestion?.focus()
+    vi.advanceTimersByTime(300)
+
+    expect(document.activeElement).toBe(anotherQuestion)
   })
 
   it('does nothing if the file input has left the page', () => {

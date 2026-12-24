@@ -340,8 +340,8 @@ export const syncServerErrorState = (
  * are uploaded and sighted keyboard users see where focus went. With no files uploaded there is no
  * count, so focus goes to the file input.
  *
- * Changes to a live region were not read reliably in Firefox with VoiceOver. Focusing the file
- * input instead reads its whole description, which is too long to hear after every upload.
+ * Focus stays where it is if the applicant has moved on to something outside this question, such as
+ * typing in another question while a large file uploads.
  */
 export const focusFileStatusAfterSwap = (
   fileUploadContainer: HTMLElement,
@@ -352,7 +352,14 @@ export const focusFileStatusAfterSwap = (
     const status =
       fileUploadContainer.querySelector<HTMLElement>(FILE_STATUS_SELECTOR)
     const target = status ?? fileInput
-    if (target.isConnected) {
+    // Removing a file also removes its focused button, which leaves focus on an ancestor of the
+    // question such as <body>. That does not count as moving on.
+    const active = document.activeElement
+    const hasMovedOn =
+      active != null &&
+      !fileUploadContainer.contains(active) &&
+      !active.contains(fileUploadContainer)
+    if (target.isConnected && !hasMovedOn) {
       target.focus()
     }
   }, delayMs)
