@@ -51,7 +51,8 @@ Read the docs [here](https://github.com/civiform/civiform/wiki/Database#durable-
 #### User visible changes
 
 - [ ] Followed steps to [internationalize](https://github.com/civiform/civiform/wiki/Internationalization-%28i18n%29#application-strings) any new strings
-  - [ ] Added context strings to new [messages](https://github.com/civiform/civiform/blob/main/server/conf/i18n/messages)
+  - [ ] Added a context comment above each new string in [messages](https://github.com/civiform/civiform/blob/main/server/conf/i18n/messages)
+  - [ ] After merging, I will add the same context in Transifex under "String Instructions" (see [adding new strings](https://github.com/civiform/civiform/wiki/Internationalization-%28i18n%29#adding-new-strings)), and the "locked" tag if the string isn't ready to translate
   - [ ] If using a message in applicant-facing code that isn't translated yet, check with Shreya or Chelsea first, unless it's behind a flag.
 - [ ] Wrote browser tests using the [validateAccessibility](https://sourcegraph.com/github.com/civiform/civiform/-/blob/browser-test/src/support/index.ts?L437:14&subtree=true) method
 - [ ] Tested on mobile view. See [mobile device mode](https://developer.chrome.com/docs/devtools/device-mode/)
