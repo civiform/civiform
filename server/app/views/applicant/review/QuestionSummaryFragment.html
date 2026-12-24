@@ -24,10 +24,7 @@
     th:with="ariaLabelForNewTabs=#{link.opensNewTabSr},
              markdownAnswers=${answerData.formattedSelectedOptionAnswers(ariaLabelForNewTabs)}"
   >
-    <li
-      th:each="formattedAnswer : ${markdownAnswers}"
-      class="usa-prose"
-    >
+    <li th:each="formattedAnswer : ${markdownAnswers}" class="usa-prose">
       <div
         th:utext="${formattedAnswer}"
         class="margin-0 summary-answer mobile-truncate-3"
