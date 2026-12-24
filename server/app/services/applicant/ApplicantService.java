@@ -87,11 +87,16 @@ import services.geo.AddressSuggestion;
 import services.geo.AddressSuggestionGroup;
 import services.geo.CorrectedAddressState;
 import services.geo.esri.EsriClient;
+import services.program.BlockDefinition;
+import services.program.EligibilityDefinition;
 import services.program.PathNotInBlockException;
 import services.program.ProgramDefinition;
 import services.program.ProgramNotFoundException;
+import services.program.ProgramQuestionDefinition;
+import services.program.ProgramQuestionDefinitionNotFoundException;
 import services.program.ProgramService;
 import services.program.ProgramType;
+import services.question.PrimaryApplicantInfoTag;
 import services.question.exceptions.InvalidQuestionTypeException;
 import services.question.exceptions.UnsupportedQuestionTypeException;
 import services.question.exceptions.UnsupportedScalarTypeException;
@@ -1331,32 +1336,44 @@ public final class ApplicantService {
                             && pdef.acls().hasProgramViewPermission(requesterProfile)))
             .collect(ImmutableList.toImmutableList());
 
-    return applicationsFuture
-        .thenComposeAsync(
-            v -> {
-              ImmutableSet<ApplicationModel> applications = applicationsFuture.join();
-              if (applications.isEmpty()) {
-                return CompletableFuture.completedFuture(activeProgramDefinitions);
-              }
-              List<ProgramDefinition> programDefinitionsList =
-                  applications.stream()
-                      .map(
-                          application ->
-                              programRepository.getShallowProgramDefinition(
-                                  application.getProgram()))
-                      .collect(Collectors.toList());
-              programDefinitionsList.addAll(activeProgramDefinitions);
-              return programService.syncQuestionsToProgramDefinitions(
-                  programDefinitionsList.stream().collect(ImmutableList.toImmutableList()));
-            })
-        .thenApplyAsync(
-            allPrograms -> {
-              ImmutableSet<ApplicationModel> applications = applicationsFuture.join();
-              logDuplicateDrafts(applications);
-              return relevantProgramsForApplicantInternal(
-                  activeProgramDefinitions, applications, allPrograms);
-            },
-            classLoaderExecutionContext.current());
+    return applicationsFuture.thenComposeAsync(
+        v -> {
+          ImmutableSet<ApplicationModel> applications = applicationsFuture.join();
+          // Look up the applicant only when there are no applications. Draft and submitted
+          // applications already carry the applicant, and an extra lookup would add queries
+          // to the program index.
+          Optional<ApplicantModel> applicantForPrimaryApplicantInfo =
+              applications.isEmpty()
+                  ? accountRepository.lookupApplicantSync(applicantId)
+                  : Optional.empty();
+          CompletionStage<ImmutableList<ProgramDefinition>> programsFuture;
+          if (applications.isEmpty()
+              && !shouldSyncQuestionsForPrimaryApplicantInfo(
+                  applicantForPrimaryApplicantInfo, activeProgramDefinitions)) {
+            programsFuture = CompletableFuture.completedFuture(activeProgramDefinitions);
+          } else {
+            List<ProgramDefinition> programDefinitionsList =
+                applications.stream()
+                    .map(
+                        application ->
+                            programRepository.getShallowProgramDefinition(application.getProgram()))
+                    .collect(Collectors.toList());
+            programDefinitionsList.addAll(activeProgramDefinitions);
+            programsFuture =
+                programService.syncQuestionsToProgramDefinitions(
+                    programDefinitionsList.stream().collect(ImmutableList.toImmutableList()));
+          }
+          return programsFuture.thenApplyAsync(
+              allPrograms -> {
+                logDuplicateDrafts(applications);
+                return relevantProgramsForApplicantInternal(
+                    activeProgramDefinitions,
+                    applications,
+                    allPrograms,
+                    applicantForPrimaryApplicantInfo);
+              },
+              classLoaderExecutionContext.current());
+        });
   }
 
   /**
@@ -1375,7 +1392,10 @@ public final class ApplicantService {
                   .filter(pdef -> pdef.displayMode().equals(DisplayMode.PUBLIC))
                   .collect(ImmutableList.toImmutableList());
           return relevantProgramsForApplicantInternal(
-              activeProgramDefinitions, ImmutableSet.of(), activeProgramDefinitions);
+              activeProgramDefinitions,
+              ImmutableSet.of(),
+              activeProgramDefinitions,
+              Optional.empty());
         },
         classLoaderExecutionContext.current());
   }
@@ -1383,8 +1403,9 @@ public final class ApplicantService {
   /**
    * Find programs the applicant may be eligible for, if they've started an application.
    *
-   * <p>If no application has been started all programs are returned because their eligibility
-   * status is not set by relevantProgramsForApplicant().
+   * <p>If no application has been started, programs whose eligibility questions are unanswered are
+   * returned because their eligibility status is not set by relevantProgramsForApplicant(). Primary
+   * applicant info can answer those questions and set eligibility without an application.
    *
    * @return All unsubmitted programs that are appropriate to serve to an applicant and that they
    *     may be eligible for. Includes programs with matching eligibility criteria or no eligibility
@@ -1420,14 +1441,152 @@ public final class ApplicantService {
     // The enumerator improvements flag only changes block completion and validation checks. The
     // eligibility check only looks at eligibility conditions and whether their questions are
     // answered, so the value doesn't matter.
+    ApplicantData eligibilityApplicantData =
+        applicantDataWithPrimaryApplicantInfo(applicant, programDefinition);
     ReadOnlyApplicantProgramService roAppProgramService =
-        getReadOnlyApplicantProgramService(
-            applicant.getApplicantData(),
+        new ReadOnlyApplicantProgramService(
+            jsonPathPredicateGeneratorFactory,
+            applicant,
+            eligibilityApplicantData,
             programDefinition,
+            /* failedUpdates= */ ImmutableMap.of(),
             /* enumeratorImprovementsEnabled= */ false);
     return programDefinition.hasEligibilityEnabled()
         ? Optional.of(!roAppProgramService.isApplicationNotEligible())
         : Optional.empty();
+  }
+
+  /**
+   * Returns a copy of the applicant's answers with unanswered primary applicant info questions
+   * filled from {@link ApplicantModel} columns. Existing {@link ApplicantData} answers are kept.
+   */
+  private ApplicantData applicantDataWithPrimaryApplicantInfo(
+      ApplicantModel applicant, ProgramDefinition programDefinition) {
+    ApplicantData applicantData = applicant.getApplicantData().copy();
+    if (!programHasSyncedQuestions(programDefinition)) {
+      return applicantData;
+    }
+
+    for (QuestionDefinition question :
+        programDefinition.getQuestionsWithPrimaryApplicantInfoTags()) {
+      Path questionPath = ApplicantData.APPLICANT_PATH.join(question.getQuestionPathSegment());
+      for (PrimaryApplicantInfoTag tag : question.getPrimaryApplicantInfoTags()) {
+        switch (tag) {
+          case APPLICANT_NAME -> overlayName(applicantData, questionPath, applicant);
+          case APPLICANT_DOB ->
+              overlayDateOfBirth(applicantData, questionPath.join(Scalar.DATE), applicant);
+          case APPLICANT_EMAIL ->
+              overlayString(
+                  applicantData, questionPath.join(Scalar.EMAIL), applicant.getEmailAddress());
+          case APPLICANT_PHONE -> overlayPhone(applicantData, questionPath, applicant);
+        }
+      }
+    }
+    return applicantData;
+  }
+
+  private void overlayName(
+      ApplicantData applicantData, Path questionPath, ApplicantModel applicant) {
+    overlayString(applicantData, questionPath.join(Scalar.FIRST_NAME), applicant.getFirstName());
+    overlayString(applicantData, questionPath.join(Scalar.MIDDLE_NAME), applicant.getMiddleName());
+    overlayString(applicantData, questionPath.join(Scalar.LAST_NAME), applicant.getLastName());
+    overlayString(applicantData, questionPath.join(Scalar.NAME_SUFFIX), applicant.getSuffix());
+  }
+
+  private void overlayDateOfBirth(
+      ApplicantData applicantData, Path datePath, ApplicantModel applicant) {
+    if (applicantData.hasPath(datePath) || applicant.getDateOfBirth().isEmpty()) {
+      return;
+    }
+    applicantData.putDate(datePath, applicant.getDateOfBirth().get().toString());
+  }
+
+  private void overlayPhone(
+      ApplicantData applicantData, Path questionPath, ApplicantModel applicant) {
+    Path phonePath = questionPath.join(Scalar.PHONE_NUMBER);
+    if (!applicantData.hasPath(phonePath) && applicant.getPhoneNumber().isPresent()) {
+      try {
+        applicantData.putPhoneNumber(phonePath, applicant.getPhoneNumber().get());
+      } catch (IllegalArgumentException e) {
+        applicantData.putString(phonePath, applicant.getPhoneNumber().get());
+      }
+    }
+    overlayString(
+        applicantData, questionPath.join(Scalar.COUNTRY_CODE), applicant.getCountryCode());
+  }
+
+  private void overlayString(ApplicantData applicantData, Path path, Optional<String> value) {
+    if (!applicantData.hasPath(path) && value.isPresent()) {
+      applicantData.putString(path, value.get());
+    }
+  }
+
+  private boolean shouldSyncQuestionsForPrimaryApplicantInfo(
+      Optional<ApplicantModel> applicant, ImmutableList<ProgramDefinition> programs) {
+    return applicant.map(this::applicantHasPrimaryApplicantInfo).orElse(false)
+        && programs.stream().anyMatch(ProgramDefinition::hasEligibilityEnabled);
+  }
+
+  private boolean applicantHasPrimaryApplicantInfo(ApplicantModel applicant) {
+    return applicant.getFirstName().isPresent()
+        || applicant.getLastName().isPresent()
+        || applicant.getDateOfBirth().isPresent()
+        || applicant.getEmailAddress().isPresent()
+        || applicant.getPhoneNumber().isPresent();
+  }
+
+  /**
+   * True when primary applicant info, after overlaying onto applicant data, answers at least one
+   * eligibility question for the program.
+   */
+  private boolean primaryApplicantInfoAnswersEligibilityQuestion(
+      ApplicantModel applicant, ProgramDefinition programDefinition) {
+    if (!programDefinition.hasEligibilityEnabled()
+        || !programHasSyncedQuestions(programDefinition)) {
+      return false;
+    }
+
+    ApplicantData eligibilityApplicantData =
+        applicantDataWithPrimaryApplicantInfo(applicant, programDefinition);
+    return programDefinition.blockDefinitions().stream()
+        .map(BlockDefinition::eligibilityDefinition)
+        .flatMap(Optional::stream)
+        .map(EligibilityDefinition::predicate)
+        .flatMap(predicate -> predicate.getQuestions().stream())
+        .anyMatch(
+            questionId ->
+                eligibilityQuestionIsAnswered(
+                    programDefinition, eligibilityApplicantData, questionId));
+  }
+
+  private boolean eligibilityQuestionIsAnswered(
+      ProgramDefinition programDefinition, ApplicantData applicantData, long questionId) {
+    ProgramQuestionDefinition programQuestion;
+    try {
+      programQuestion = programDefinition.getProgramQuestionDefinition(questionId);
+    } catch (ProgramQuestionDefinitionNotFoundException e) {
+      return false;
+    }
+    if (!programQuestion.hasQuestionDefinition()) {
+      return false;
+    }
+
+    QuestionDefinition question = programQuestion.getQuestionDefinition();
+    Path questionPath = ApplicantData.APPLICANT_PATH.join(question.getQuestionPathSegment());
+    try {
+      return Scalar.getScalars(question.getQuestionType()).stream()
+          .map(questionPath::join)
+          .anyMatch(applicantData::hasPath);
+    } catch (InvalidQuestionTypeException | UnsupportedQuestionTypeException e) {
+      return false;
+    }
+  }
+
+  private boolean programHasSyncedQuestions(ProgramDefinition programDefinition) {
+    return programDefinition.blockDefinitions().stream()
+        .map(BlockDefinition::programQuestionDefinitions)
+        .flatMap(ImmutableList::stream)
+        .allMatch(ProgramQuestionDefinition::hasQuestionDefinition);
   }
 
   /**
@@ -1460,7 +1619,8 @@ public final class ApplicantService {
   private ApplicationPrograms relevantProgramsForApplicantInternal(
       ImmutableList<ProgramDefinition> activePrograms,
       ImmutableSet<ApplicationModel> applications,
-      ImmutableList<ProgramDefinition> allPrograms) {
+      ImmutableList<ProgramDefinition> allPrograms,
+      Optional<ApplicantModel> maybeApplicant) {
     // Use ImmutableMap.copyOf rather than the collector to guard against cases where the
     // provided active programs contains duplicate entries with the same adminName. In this
     // case, the ImmutableMap collector would throw since ImmutableMap builders don't allow
@@ -1598,10 +1758,16 @@ public final class ApplicantService {
           ProgramDefinition program =
               findProgramWithId(allPrograms, activeProgramNames.get(programName).id());
 
-          if (!mostRecentApplicationsByProgram.isEmpty()) {
-            ApplicantModel applicant = applications.stream().findFirst().get().getApplicant();
+          Optional<ApplicantModel> applicantForEligibility =
+              maybeApplicant.isPresent()
+                  ? maybeApplicant
+                  : applications.stream().findFirst().map(ApplicationModel::getApplicant);
+          if (applicantForEligibility.isPresent()
+              && (!mostRecentApplicationsByProgram.isEmpty()
+                  || primaryApplicantInfoAnswersEligibilityQuestion(
+                      applicantForEligibility.get(), program))) {
             applicantProgramDataBuilder.setIsProgramMaybeEligible(
-                getApplicantMayBeEligibleStatus(applicant, program));
+                getApplicantMayBeEligibleStatus(applicantForEligibility.get(), program));
           }
 
           ProgramType programType = program.programType();
