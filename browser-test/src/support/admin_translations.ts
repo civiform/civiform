@@ -112,10 +112,9 @@ export class AdminTranslations {
     await this.page.fill('text=Screen name', blockName)
     await this.page.fill('text=Screen description', blockDescription)
     if (blockEligibilityMsg != '') {
-      await this.page.fill(
-        'text=Screen eligibility message',
-        blockEligibilityMsg,
-      )
+      await this.page
+        .getByLabel('Screen eligibility message')
+        .fill(blockEligibilityMsg)
     }
 
     await this.page.click('#update-localizations-button')
