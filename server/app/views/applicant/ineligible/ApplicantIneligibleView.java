@@ -82,7 +82,8 @@ public final class ApplicantIneligibleView extends ApplicantBaseView {
       localizedEligibilityMsg =
           blockDefinition
               .localizedEligibilityMessage()
-              .map(localizedStrings -> localizedStrings.maybeGet(userLocale).orElse(""))
+              .filter(localizedStrings -> !localizedStrings.getDefault().isBlank())
+              .flatMap(localizedStrings -> localizedStrings.maybeGet(userLocale))
               .orElse("");
     }
 

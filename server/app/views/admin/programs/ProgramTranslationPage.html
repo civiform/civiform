@@ -147,11 +147,11 @@
         <div
           th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${screen.descriptionField}, #{adminProgramTranslations.screen.description}, false)}"
         ></div>
-        <!--/* Only screens with an eligibility message configured get this
-             field. */-->
+        <!--/* Only screens with a non-blank English eligibility message get
+             this field. */-->
         <th:block th:if="${screen.showEligibilityMessage}">
           <div
-            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${screen.eligibilityMessageField}, #{adminProgramTranslations.screen.eligibilityMessage}, false)}"
+            th:replace="~{admin/programs/ProgramTranslationPage :: translationField(${screen.eligibilityMessageField}, #{adminProgramTranslations.screen.eligibilityMessage}, true)}"
           ></div>
         </th:block>
       </fieldset>

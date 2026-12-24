@@ -144,6 +144,41 @@ test.describe('Ineligible Page Tests', () => {
     })
   })
 
+  test('As applicant, view an eligibility message that contains a markdown list', async ({
+    page,
+    adminPrograms,
+    adminPredicates,
+    applicantQuestions,
+  }) => {
+    await test.step('Add a multiline eligibility message with a list', async () => {
+      const eligibilityMsg =
+        'You are not eligible because:\n\n- Missing documents\n- Income is too high'
+      await loginAsAdmin(page)
+      await adminPrograms.editProgram(programName)
+      await adminPrograms.goToEditBlockEligibilityPredicatePage(
+        programName,
+        'Screen 1',
+      )
+      await adminPredicates.updateEligibilityMessage(eligibilityMsg)
+      await adminPrograms.publishProgram(programName)
+      await logout(page)
+    })
+
+    await test.step('View the ineligible page with the rendered list', async () => {
+      await loginAsTestUser(page)
+      await applicantQuestions.applyProgram(programName)
+      await applicantQuestions.answerNumberQuestion('0')
+      await applicantQuestions.clickContinue()
+      const alert = page.getByRole('alert')
+      await expect(
+        alert.getByRole('listitem').filter({hasText: 'Missing documents'}),
+      ).toHaveCount(1)
+      await expect(
+        alert.getByRole('listitem').filter({hasText: 'Income is too high'}),
+      ).toHaveCount(1)
+    })
+  })
+
   test('As TI, view ineligible page', async ({
     page,
     applicantQuestions,

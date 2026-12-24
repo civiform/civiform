@@ -247,6 +247,9 @@ public final class ProgramTranslationPageMapper {
               .findFirst()
               .get();
       Optional<LocalizedStrings> eligibilityMessage = block.localizedEligibilityMessage();
+      // Hide the translation control when there is no English eligibility message.
+      boolean showEligibilityMessage =
+          eligibilityMessage.isPresent() && !eligibilityMessage.get().getDefault().isBlank();
 
       ScreenSection.ScreenSectionBuilder section =
           ScreenSection.builder()
@@ -267,13 +270,13 @@ public final class ProgramTranslationPageMapper {
                       screenUpdateData.localizedDescription(),
                       /* required= */ false,
                       block.localizedDescription()))
-              .showEligibilityMessage(eligibilityMessage.isPresent());
-      if (eligibilityMessage.isPresent()) {
+              .showEligibilityMessage(showEligibilityMessage);
+      if (showEligibilityMessage) {
         section.eligibilityMessageField(
             buildField(
                 ProgramTranslationForm.localizedEligibilityMessage(block.id()),
                 screenUpdateData.localizedEligibilityMessage().orElse(""),
-                /* required= */ false,
+                /* required= */ true,
                 eligibilityMessage.get()));
       }
 

@@ -817,7 +817,8 @@ public final class ProgramService {
         }
         // TODO: #9809 the block description translation check should be added back in if/when we
         // use block descriptions
-        if (block.localizedEligibilityMessage().isPresent()) {
+        if (block.localizedEligibilityMessage().isPresent()
+            && !block.localizedEligibilityMessage().get().getDefault().isBlank()) {
           LocalizedStrings localizedEligibilityMessage = block.localizedEligibilityMessage().get();
           if (isTranslationMissingForLocale(localizedEligibilityMessage, locale)) {
             return false;
@@ -1229,13 +1230,19 @@ public final class ProgramService {
                   block
                       .localizedDescription()
                       .updateTranslation(locale, screenUpdate.get().localizedDescription()));
-      if (screenUpdate.get().localizedEligibilityMessage().isPresent()) {
+      Optional<LocalizedStrings> englishEligibilityMessage = block.localizedEligibilityMessage();
+      boolean hasEligibilityMessage =
+          englishEligibilityMessage.isPresent()
+              && !englishEligibilityMessage.get().getDefault().isBlank();
+      if (hasEligibilityMessage && screenUpdate.get().localizedEligibilityMessage().isPresent()) {
         blockBuilder.setLocalizedEligibilityMessage(
             Optional.of(
-                block
-                    .localizedEligibilityMessage()
-                    .orElse(LocalizedStrings.withEmptyDefault())
+                englishEligibilityMessage
+                    .get()
                     .updateTranslation(locale, screenUpdate.get().localizedEligibilityMessage())));
+      } else if (!hasEligibilityMessage) {
+        // Drop leftover translations when the English eligibility message is missing or blank.
+        blockBuilder.setLocalizedEligibilityMessage(Optional.empty());
       }
       toUpdateBlockBuilder.add(blockBuilder.build());
     }
@@ -1314,6 +1321,23 @@ public final class ProgramService {
               }
               if (screenUpdate.localizedName().isBlank()) {
                 errorsBuilder.add(CiviFormError.of("Screen names cannot be blank"));
+              }
+              Optional<BlockDefinition> block =
+                  program.blockDefinitions().stream()
+                      .filter(
+                          blockDefinition -> blockDefinition.id() == screenUpdate.blockIdToUpdate())
+                      .findFirst();
+              if (block.isPresent()) {
+                Optional<LocalizedStrings> eligibilityMessage =
+                    block.get().localizedEligibilityMessage();
+                boolean hasEligibilityMessage =
+                    eligibilityMessage.isPresent()
+                        && !eligibilityMessage.get().getDefault().isBlank();
+                if (hasEligibilityMessage
+                    && screenUpdate.localizedEligibilityMessage().orElse("").isBlank()) {
+                  errorsBuilder.add(
+                      CiviFormError.of("Screen eligibility messages cannot be blank"));
+                }
               }
               /*
               //  TODO: Issue 8109, re-enabled after transition period
