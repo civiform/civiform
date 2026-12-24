@@ -403,6 +403,8 @@ public final class DevDatabaseSeedTask {
           /* enumeratorImprovementsEnabled= */ false,
           /* fileUploadQuestionImprovementsEnabled= */ false);
 
+      addListSetScreens(programId, createdSampleQuestions);
+
       blockId =
           programService
               .addBlockToProgram(programId, Optional.empty(), enumeratorImprovementsEnabled)
@@ -481,6 +483,63 @@ public final class DevDatabaseSeedTask {
         | DuplicateStatusException e) {
       throw new RuntimeException(e);
     }
+  }
+
+  /**
+   * Adds a screen with the sample list set and its initial question, followed by a repeated screen
+   * with a copy of the sample phone question.
+   *
+   * <p>The screens and questions are always added as if enumerator improvements are enabled.
+   * Otherwise, the initial question would be rejected and the phone question wouldn't be copied.
+   */
+  private void addListSetScreens(
+      long programId, ImmutableList<QuestionDefinition> createdSampleQuestions)
+      throws ProgramNotFoundException,
+          ProgramBlockDefinitionNotFoundException,
+          CantAddQuestionToBlockException {
+    QuestionDefinition listSet =
+        createdSampleQuestions.stream()
+            .filter(q -> q.getName().equals(LIST_SET_QUESTION_DEFINITION.getName()))
+            .findFirst()
+            .orElseThrow();
+
+    long listSetBlockId =
+        programService
+            .addBlockToProgram(
+                programId, Optional.of(true), /* enumeratorImprovementsEnabled= */ true)
+            .getResult()
+            .maybeAddedBlock()
+            .get()
+            .id();
+    BlockForm blockForm = new BlockForm();
+    blockForm.setName("list set");
+    blockForm.setDescription("this is for a list set with an initial question");
+    programService.updateBlock(programId, listSetBlockId, blockForm);
+    programService.addQuestionsToBlock(
+        programId,
+        listSetBlockId,
+        // The list set must come before its initial question.
+        ImmutableList.of(listSet.getId(), listSet.getEnumeratorInitialQuestionId().orElseThrow()),
+        /* enumeratorImprovementsEnabled= */ true,
+        /* fileUploadQuestionImprovementsEnabled= */ false);
+
+    long repeatedBlockId =
+        programService
+            .addRepeatedBlockToProgram(
+                programId, listSetBlockId, /* enumeratorImprovementsEnabled= */ true)
+            .getResult()
+            .maybeAddedBlock()
+            .get()
+            .id();
+    blockForm.setName("repeated screen for list set");
+    blockForm.setDescription("this is a repeated screen for a list set");
+    programService.updateBlock(programId, repeatedBlockId, blockForm);
+    programService.addQuestionsToBlock(
+        programId,
+        repeatedBlockId,
+        ImmutableList.of(getCreatedId(PHONE_QUESTION_DEFINITION, createdSampleQuestions)),
+        /* enumeratorImprovementsEnabled= */ true,
+        /* fileUploadQuestionImprovementsEnabled= */ false);
   }
 
   /** Seeds the predefined program categories from the category translation files. */

@@ -17,6 +17,8 @@ import repository.CategoryRepository;
 import repository.ProgramRepository;
 import repository.QuestionRepository;
 import repository.ResetPostgres;
+import services.program.BlockDefinition;
+import services.program.ProgramService;
 import services.question.QuestionService;
 import services.question.types.QuestionDefinition;
 
@@ -107,6 +109,32 @@ public final class DevDatabaseSeedTaskTest extends ResetPostgres {
   }
 
   @Test
+  public void insertComprehensiveSampleProgram_enumeratorImprovementsDisabled_addsListSetScreens()
+      throws Exception {
+    ImmutableList<QuestionDefinition> seededQuestions = devDatabaseSeedTask.seedQuestions();
+
+    devDatabaseSeedTask.insertComprehensiveSampleProgram(
+        seededQuestions, /* enumeratorImprovementsEnabled= */ false);
+
+    ImmutableList<BlockDefinition> blocks =
+        instanceOf(ProgramService.class)
+            .getDraftFullProgramDefinition("comprehensive-sample-program")
+            .blockDefinitions();
+    BlockDefinition listSetBlock = getBlock(blocks, "list set");
+    assertThat(listSetBlock.getQuestionDefinitions().stream().map(QuestionDefinition::getName))
+        .containsExactly(LIST_SET_QUESTION_DEFINITION.getName(), LIST_SET_INITIAL_QUESTION_NAME);
+
+    BlockDefinition repeatedBlock = getBlock(blocks, "repeated screen for list set");
+    assertThat(repeatedBlock.enumeratorId()).hasValue(listSetBlock.id());
+    assertThat(repeatedBlock.getQuestionDefinitions()).hasSize(1);
+    QuestionDefinition repeatedQuestion = repeatedBlock.getQuestionDefinitions().get(0);
+    assertThat(repeatedQuestion.getName())
+        .isEqualTo("Sample Phone Question (Sample List Set Question)");
+    assertThat(repeatedQuestion.getEnumeratorId())
+        .hasValue(listSetBlock.getEnumeratorQuestionDefinition().getId());
+  }
+
+  @Test
   public void seedProgramCategories_insertsCategories() {
     devDatabaseSeedTask.seedProgramCategories();
     ImmutableList<CategoryModel> allCategories = categoryRepository.listCategories();
@@ -127,6 +155,10 @@ public final class DevDatabaseSeedTaskTest extends ResetPostgres {
                     .isTrue();
               });
         });
+  }
+
+  private static BlockDefinition getBlock(ImmutableList<BlockDefinition> blocks, String name) {
+    return blocks.stream().filter(block -> block.name().equals(name)).findFirst().orElseThrow();
   }
 
   private Set<QuestionModel> getAllQuestions() {

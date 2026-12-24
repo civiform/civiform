@@ -129,6 +129,13 @@ public final class QuestionsListPageMapperTest {
   }
 
   @Test
+  public void map_setsExportCsvUrl() {
+    QuestionsListPageViewModel result = map();
+
+    assertThat(result.getExportCsvUrl()).isEqualTo("/admin/questions/export/csv");
+  }
+
+  @Test
   public void map_setsFilterValue() {
     QuestionsListPageViewModel result = map(Optional.of("name"));
 
