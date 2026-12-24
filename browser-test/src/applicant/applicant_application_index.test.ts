@@ -690,7 +690,9 @@ test.describe('applicant program index page', () => {
       applicantQuestions,
     }) => {
       await applicantQuestions.clickApplyProgramButton(primaryProgramName)
-      expect(await page.innerText('h2')).toContain('How to apply')
+      await expect(
+        page.getByRole('heading', {level: 2, name: 'How to apply'}),
+      ).toBeVisible()
 
       await applicantQuestions.gotoApplicantHomePage()
 

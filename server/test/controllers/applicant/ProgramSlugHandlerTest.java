@@ -310,10 +310,19 @@ public final class ProgramSlugHandlerTest extends WithMockedProfiles {
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
     assertThat(content).contains("<title>test program - Program Overview</title>");
+    assertThat(content).contains("Ready to apply? Log in to save your progress.");
+    assertThat(content).contains("Log in to start application");
+    assertThat(content).contains("/applicantLogin");
+    assertThat(content).doesNotContain("/idcsRegister");
+    assertThat(content).contains("Start application as a guest");
+    assertThat(content)
+        .contains(
+            "Use an account to log back in to check on your application status and save time"
+                + " applying to other programs.");
   }
 
   @Test
-  public void showProgram_whenNoApplication_loadsProgramOverview() {
+  public void showProgram_whenGuestAndNoApplication_loadsProgramOverview() {
     ProgramDefinition programDefinition =
         ProgramBuilder.newActiveProgram("test program", "desc").buildDefinition();
     createApplicantWithMockedProfile();
@@ -355,14 +364,179 @@ public final class ProgramSlugHandlerTest extends WithMockedProfiles {
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
     assertThat(content).contains("<title>test program - Program Overview</title>");
+    assertThat(content).contains("Ready to apply? Log in to save your progress.");
+    assertThat(content).contains("Log in to start application");
+    assertThat(content).contains("/applicantLogin");
+    assertThat(content).doesNotContain("/idcsRegister");
+    assertThat(content).doesNotContain("Continue application");
+    assertThat(content).contains("Start application as a guest");
+    assertThat(content)
+        .contains(
+            "Use an account to log back in to check on your application status and save time"
+                + " applying to other programs.");
   }
 
   @Test
-  public void showProgram_whenApplicationSubmitted_loadsProgramOverview() {
+  public void showProgram_whenGuestAndLoginOnlyProgram_hidesGuestStartOptions() {
+    ProgramDefinition programDefinition =
+        ProgramBuilder.newActiveProgram("test program", "desc")
+            .withLoginOnly(true)
+            .buildDefinition();
+    createApplicantWithMockedProfile();
+
+    Langs mockLangs = mock(Langs.class);
+    when(mockLangs.availables()).thenReturn(ImmutableList.of(Lang.forCode("en-US")));
+
+    SettingsManifest mockSettingsManifest = mock(SettingsManifest.class);
+
+    LanguageUtils languageUtils =
+        new LanguageUtils(
+            instanceOf(AccountRepository.class),
+            mockLangs,
+            mockSettingsManifest,
+            instanceOf(MessagesApi.class));
+    CiviFormController controller = instanceOf(CiviFormController.class);
+    ApplicantRoutes applicantRoutes = instanceOf(ApplicantRoutes.class);
+
+    ProgramSlugHandler handler =
+        new ProgramSlugHandler(
+            instanceOf(ClassLoaderExecutionContext.class),
+            instanceOf(ApplicantService.class),
+            instanceOf(ProfileUtils.class),
+            instanceOf(ProgramService.class),
+            languageUtils,
+            applicantRoutes,
+            instanceOf(ProgramOverviewView.class),
+            instanceOf(MessagesApi.class),
+            instanceOf(SettingsManifest.class),
+            instanceOf(ProgramRepository.class));
+    Result result =
+        handler
+            .showProgram(controller, fakeRequest(), programDefinition.slug())
+            .toCompletableFuture()
+            .join();
+
+    String content = contentAsString(result);
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(result.contentType()).hasValue("text/html");
+    assertThat(content).contains("Sign in to start an application");
+    assertThat(content).contains("To access your application later, you must create an account");
+    assertThat(content).contains("Log in to start application");
+    assertThat(content).contains("/applicantLogin");
+    assertThat(content).doesNotContain("/idcsRegister");
+    assertThat(content).doesNotContain("Ready to apply? Log in to save your progress.");
+    assertThat(content).doesNotContain("Start application as a guest");
+  }
+
+  @Test
+  public void showProgram_whenLoggedInAndApplicationStarted_showsContinueApplication() {
     ProgramDefinition programDefinition =
         ProgramBuilder.newActiveProgram("test program", "desc").buildDefinition();
 
     ApplicantModel applicant = createApplicantWithMockedProfile();
+    applicant.getAccount().setAuthorityId("test-authority-id");
+    applicant.getAccount().save();
+
+    Langs mockLangs = mock(Langs.class);
+    when(mockLangs.availables()).thenReturn(ImmutableList.of(Lang.forCode("en-US")));
+
+    SettingsManifest mockSettingsManifest = mock(SettingsManifest.class);
+
+    ApplicationModel app =
+        new ApplicationModel(applicant, programDefinition.toProgram(), LifecycleStage.DRAFT);
+    app.save();
+
+    LanguageUtils languageUtils =
+        new LanguageUtils(
+            instanceOf(AccountRepository.class),
+            mockLangs,
+            mockSettingsManifest,
+            instanceOf(MessagesApi.class));
+    CiviFormController controller = instanceOf(CiviFormController.class);
+    ApplicantRoutes applicantRoutes = instanceOf(ApplicantRoutes.class);
+
+    ProgramSlugHandler handler =
+        new ProgramSlugHandler(
+            instanceOf(ClassLoaderExecutionContext.class),
+            instanceOf(ApplicantService.class),
+            instanceOf(ProfileUtils.class),
+            instanceOf(ProgramService.class),
+            languageUtils,
+            applicantRoutes,
+            instanceOf(ProgramOverviewView.class),
+            instanceOf(MessagesApi.class),
+            instanceOf(SettingsManifest.class),
+            instanceOf(ProgramRepository.class));
+    Result result =
+        handler
+            .showProgram(controller, fakeRequest(), programDefinition.slug())
+            .toCompletableFuture()
+            .join();
+
+    String content = contentAsString(result);
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(result.contentType()).hasValue("text/html");
+    assertThat(content).contains("Continue application");
+    assertThat(content).doesNotContain("Ready to apply? Log in to save your progress.");
+  }
+
+  @Test
+  public void showProgram_whenLoggedInAndNoApplication_showsStartApplication() {
+    ProgramDefinition programDefinition =
+        ProgramBuilder.newActiveProgram("test program", "desc").buildDefinition();
+
+    ApplicantModel applicant = createApplicantWithMockedProfile();
+    applicant.getAccount().setAuthorityId("test-authority-id");
+    applicant.getAccount().save();
+
+    Langs mockLangs = mock(Langs.class);
+    when(mockLangs.availables()).thenReturn(ImmutableList.of(Lang.forCode("en-US")));
+
+    SettingsManifest mockSettingsManifest = mock(SettingsManifest.class);
+
+    LanguageUtils languageUtils =
+        new LanguageUtils(
+            instanceOf(AccountRepository.class),
+            mockLangs,
+            mockSettingsManifest,
+            instanceOf(MessagesApi.class));
+    CiviFormController controller = instanceOf(CiviFormController.class);
+    ApplicantRoutes applicantRoutes = instanceOf(ApplicantRoutes.class);
+
+    ProgramSlugHandler handler =
+        new ProgramSlugHandler(
+            instanceOf(ClassLoaderExecutionContext.class),
+            instanceOf(ApplicantService.class),
+            instanceOf(ProfileUtils.class),
+            instanceOf(ProgramService.class),
+            languageUtils,
+            applicantRoutes,
+            instanceOf(ProgramOverviewView.class),
+            instanceOf(MessagesApi.class),
+            instanceOf(SettingsManifest.class),
+            instanceOf(ProgramRepository.class));
+    Result result =
+        handler
+            .showProgram(controller, fakeRequest(), programDefinition.slug())
+            .toCompletableFuture()
+            .join();
+
+    String content = contentAsString(result);
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(result.contentType()).hasValue("text/html");
+    assertThat(content).contains("Start application");
+    assertThat(content).doesNotContain("Continue application");
+    assertThat(content).doesNotContain("Ready to apply? Log in to save your progress.");
+  }
+
+  @Test
+  public void showProgram_whenLoggedInAndApplicationSubmitted_showsContinueApplication() {
+    ProgramDefinition programDefinition =
+        ProgramBuilder.newActiveProgram("test program", "desc").buildDefinition();
+
+    ApplicantModel applicant = createApplicantWithMockedProfile();
+    applicant.getAccount().setAuthorityId("test-authority-id");
+    applicant.getAccount().save();
 
     Langs mockLangs = mock(Langs.class);
     when(mockLangs.availables()).thenReturn(ImmutableList.of(Lang.forCode("en-US")));
@@ -404,7 +578,8 @@ public final class ProgramSlugHandlerTest extends WithMockedProfiles {
     String content = contentAsString(result);
     assertThat(result.status()).isEqualTo(OK);
     assertThat(result.contentType()).hasValue("text/html");
-    assertThat(content).contains("<title>test program - Program Overview</title>");
+    assertThat(content).contains("Continue application");
+    assertThat(content).doesNotContain("Ready to apply? Log in to save your progress.");
   }
 
   @Test

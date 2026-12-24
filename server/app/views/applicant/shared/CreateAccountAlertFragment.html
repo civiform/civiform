@@ -1,22 +1,26 @@
 <!-- Element that looks similar to a USWDS alert. It has more customization,
      such as the "Create account" button. -->
+<th:block th:fragment="alertHeading">
+  <h2
+    th:if="${!loginOnly}"
+    class="usa-alert__heading"
+    th:text="#{alert.createAccount}"
+    th:aria-label="#{heading.informationAriaLabelPrefix(#{alert.createAccount})}"
+  ></h2>
+  <h2
+    th:if="${loginOnly}"
+    class="usa-alert__heading"
+    th:text="#{alert.createAccountForLoginOnly}"
+    th:aria-label="#{heading.informationAriaLabelPrefix(#{alert.createAccountForLoginOnly})}"
+  ></h2>
+</th:block>
+
 <div
   th:fragment="createAccount(createAccountLink, loginLink, createAccountLinkText, loginLinkText)"
   class="usa-alert usa-alert--info"
 >
   <div class="usa-alert__body">
-    <h2
-      th:if="${!loginOnly}"
-      class="usa-alert__heading"
-      th:text="#{alert.createAccount}"
-      th:aria-label="#{heading.informationAriaLabelPrefix(#{alert.createAccount})}"
-    ></h2>
-    <h2
-      th:if="${loginOnly}"
-      class="usa-alert__heading"
-      th:text="#{alert.createAccountForLoginOnly}"
-      th:aria-label="#{heading.informationAriaLabelPrefix(#{alert.createAccountForLoginOnly})}"
-    ></h2>
+    <th:block th:replace="~{:: alertHeading}"></th:block>
     <p class="usa-alert__text" th:text="#{alert.createAccountDescription}"></p>
 
     <div class="height-105"></div>
@@ -43,5 +47,35 @@
         th:href="${loginLink}"
       ></a>
     </p>
+  </div>
+</div>
+
+<div
+  th:fragment="programOverviewCreateAccount(loginLink, startAsGuestLink, loginButtonText, startAsGuestLinkText)"
+  class="usa-alert usa-alert--info"
+>
+  <div class="usa-alert__body">
+    <th:block th:replace="~{:: alertHeading}"></th:block>
+    <p
+      class="usa-alert__text"
+      th:text="#{alert.createAccountDescriptionOverview}"
+    ></p>
+
+    <div class="height-105"></div>
+
+    <div class="cf-start-application-actions">
+      <a
+        class="usa-button usa-button--inverse"
+        th:text="${loginButtonText}"
+        id="create-account"
+        th:href="${loginLink}"
+      ></a>
+      <a
+        th:if="${!loginOnly}"
+        class="usa-link"
+        th:text="${startAsGuestLinkText}"
+        th:href="${startAsGuestLink}"
+      ></a>
+    </div>
   </div>
 </div>

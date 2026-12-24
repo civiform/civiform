@@ -18,10 +18,10 @@ export class ApplicantProgramOverview {
     translatedLinkText?: string,
   ): Promise<void> {
     await this.expectProgramOverviewPage(programName, translatedOverviewTitle)
-    await this.page
-      .getByRole('link', {name: translatedLinkText || 'Start an application'})
-      .first()
-      .click()
+    const targetName =
+      translatedLinkText ||
+      /^(Start application|Start application as a guest|Continue application)$/
+    await this.page.getByRole('link', {name: targetName}).first().click()
   }
 
   async expectProgramOverviewPage(
