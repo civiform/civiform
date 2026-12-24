@@ -7,6 +7,7 @@ import auth.oidc.CiviformOidcProfileCreator;
 import auth.oidc.OidcClientProviderParams;
 import com.google.common.collect.ImmutableSet;
 import java.util.List;
+import models.AccountModel;
 import org.pac4j.oidc.client.OidcClient;
 import org.pac4j.oidc.config.OidcConfiguration;
 import org.pac4j.oidc.profile.OidcProfile;
@@ -45,14 +46,9 @@ public final class AdfsProfileCreator extends CiviformOidcProfileCreator {
 
   @Override
   protected void adaptForRole(CiviFormProfile profile, ImmutableSet<Role> roles) {
-    profile
-        .getAccount()
-        .thenAccept(
-            account -> {
-              account.setGlobalAdmin(roles.contains(Role.ROLE_CIVIFORM_ADMIN));
-              account.save();
-            })
-        .join();
+    AccountModel account = profile.getAccountSync();
+    account.setGlobalAdmin(roles.contains(Role.ROLE_CIVIFORM_ADMIN));
+    account.save();
   }
 
   private boolean isGlobalAdmin(OidcProfile profile) {
