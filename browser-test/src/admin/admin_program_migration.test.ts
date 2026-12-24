@@ -34,8 +34,12 @@ test.describe('program migration', () => {
     const emailQuestionText = SAMPLE_QUESTION_TEXT.email
     const phoneQuestionText = SAMPLE_QUESTION_TEXT.phone
     const idQuestionText = 'What is your id number?'
-    const block1Description = 'Birthday block'
-    const block2Description = 'Key information block'
+    // Each of these characters is 9 bytes when URL encoded. Together the two
+    // descriptions make the download form larger than Play's 100KB default limit,
+    // while each one still fits in its own form.
+    const longText = '語'.repeat(9000)
+    const block1Description = `Birthday block ${longText}`
+    const block2Description = `Key information block ${longText}`
 
     await test.step('add draft program', async () => {
       await seeding.seedQuestions()
@@ -84,6 +88,9 @@ test.describe('program migration', () => {
 
     await test.step('download json for program 2', async () => {
       const downloadedProgram = await adminProgramMigration.downloadJson()
+      expect(encodeURIComponent(downloadedProgram).length).toBeGreaterThan(
+        100 * 1024,
+      )
       expect(downloadedProgram).toContain(programName)
       expect(downloadedProgram).toContain(block1Description)
       expect(downloadedProgram).toContain(block2Description)
