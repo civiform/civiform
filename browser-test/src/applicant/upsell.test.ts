@@ -181,9 +181,7 @@ test.describe('Upsell tests', () => {
 
     await test.step('Validate page renders right to left on desktop', async () => {
       await selectApplicantLanguage(page, 'ar')
-      await validateScreenshot(page, 'upsell-right-to-left-desktop', {
-        mask: [page.locator('.cf-bt-date')],
-      })
+      await validateScreenshot(page, 'upsell-right-to-left-desktop')
     })
 
     // This is here because the standard way of passing the `mobileScreenshot` flag
@@ -193,7 +191,6 @@ test.describe('Upsell tests', () => {
       await page.setViewportSize({width: 360, height: 800})
       await validateScreenshot(page, 'upsell-right-to-left-mobile', {
         fullPage: false,
-        mask: [page.locator('.cf-bt-date')],
       })
     })
   })
