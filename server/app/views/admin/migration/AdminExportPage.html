@@ -21,6 +21,13 @@
         th:text="#{adminProgramExport.json.heading(${model.adminName})}"
       ></h2>
       <form method="POST" th:action="${model.downloadUrl}" class="spacing-3">
+        <!--/* Keep the token before the JSON. The CSRF check only reads the first
+               100KB of the form, so a large program would push the token out. */-->
+        <input
+          type="hidden"
+          th:value="${templateGlobals.csrfToken()}"
+          name="csrfToken"
+        />
         <ul class="usa-button-group">
           <li class="usa-button-group__item">
             <button
@@ -59,11 +66,6 @@
           class="display-none"
           th:text="${model.programJson}"
         ></textarea>
-        <input
-          type="hidden"
-          th:value="${templateGlobals.csrfToken()}"
-          name="csrfToken"
-        />
       </form>
     </section>
   </div>
