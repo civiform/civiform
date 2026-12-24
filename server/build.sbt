@@ -112,7 +112,7 @@ lazy val root = (project in file("."))
       // Database and database testing libraries
       "org.postgresql" % "postgresql" % "42.7.15",
       "com.google.cloud.sql" % "postgres-socket-factory" % "1.31.3",
-      "com.h2database" % "h2" % "2.5.252" % Test,
+      "com.h2database" % "h2" % "2.6.260" % Test,
 
       // Metrics collection and export for Prometheus. See filters.PrometheusRequestMetricsFilter
       // and modules.PrometheusModule.
