@@ -4,7 +4,11 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
+import java.util.Optional;
 import services.applicant.AnswerData;
+import services.applicant.question.MultiSelectQuestion;
+import services.applicant.question.SingleSelectQuestion;
+import services.question.LocalizedQuestionOption;
 import services.question.types.QuestionType;
 
 // Wrapper for AnswerData for ease of rendering in Thymeleaf.
@@ -53,6 +57,37 @@ public final class ApplicantAnswerData implements Comparable<ApplicantAnswerData
     } else {
       return ImmutableList.of(defaultAnswerString);
     }
+  }
+
+  /**
+   * Returns sanitized markdown HTML for each selected checkbox or radio option. Empty when this
+   * question is not an answered checkbox or radio question.
+   */
+  public ImmutableList<String> formattedSelectedOptionAnswers(String ariaLabelForNewTabs) {
+    QuestionType questionType = answerData.questionDefinition().getQuestionType();
+    ArrayList<String> formattedOptions = new ArrayList<String>();
+
+    if (questionType == QuestionType.CHECKBOX) {
+      MultiSelectQuestion multiSelectQuestion =
+          answerData.applicantQuestion().createMultiSelectQuestion();
+      Optional<ImmutableList<LocalizedQuestionOption>> selectedOptions =
+          multiSelectQuestion.getSelectedOptionValues();
+      if (selectedOptions.isPresent()) {
+        for (LocalizedQuestionOption option : selectedOptions.get()) {
+          formattedOptions.add(option.formattedOptionText(ariaLabelForNewTabs));
+        }
+      }
+    } else if (questionType == QuestionType.RADIO_BUTTON) {
+      SingleSelectQuestion singleSelectQuestion =
+          answerData.applicantQuestion().createSingleSelectQuestion();
+      Optional<LocalizedQuestionOption> selectedOption =
+          singleSelectQuestion.getSelectedOptionValue();
+      if (selectedOption.isPresent()) {
+        formattedOptions.add(selectedOption.get().formattedOptionText(ariaLabelForNewTabs));
+      }
+    }
+
+    return ImmutableList.copyOf(formattedOptions);
   }
 
   /**

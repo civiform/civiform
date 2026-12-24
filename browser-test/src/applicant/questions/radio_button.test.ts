@@ -281,6 +281,71 @@ test.describe('Radio button question for applicant flow', () => {
     })
   })
 
+  test('formats markdown option answers on the review page', async ({
+    page,
+    adminQuestions,
+    adminPrograms,
+    applicantQuestions,
+  }) => {
+    const programName = 'Radio markdown review program'
+    const radioQuestionText = 'Radio markdown review question'
+    const textQuestionText = 'Plain text review question'
+    const plainTextAnswer = 'see <em>raw</em> and *stars*'
+
+    await loginAsAdmin(page)
+    await adminQuestions.createRadioButtonQuestion({
+      questionName: 'radio-markdown-review-q',
+      questionText: radioQuestionText,
+      options: [
+        {adminName: 'red_markdown_admin', text: '_red_'},
+        {adminName: 'green_markdown_admin', text: '__green__'},
+        {
+          adminName: 'orange_markdown_admin',
+          text: '[orange](https://www.orange.com)',
+        },
+      ],
+    })
+    await adminQuestions.addTextQuestion({
+      questionName: 'radio-markdown-review-text-q',
+      questionText: textQuestionText,
+    })
+    await adminPrograms.addAndPublishProgramWithQuestions(
+      ['radio-markdown-review-q', 'radio-markdown-review-text-q'],
+      programName,
+    )
+    await logout(page)
+
+    await applicantQuestions.applyProgram(programName)
+    await page
+      .locator('.cf-question-radio .cf-multi-option-question-option', {
+        has: page.getByRole('link', {name: /orange/}),
+      })
+      .locator('label')
+      .click({position: {x: 8, y: 8}})
+    await applicantQuestions.answerTextQuestion(plainTextAnswer)
+    await applicantQuestions.clickContinue()
+    await applicantQuestions.expectReviewPage()
+
+    const radioAnswer = page.locator('.cf-applicant-summary-row', {
+      has: page.getByText(radioQuestionText),
+    })
+    const radioHtml = await radioAnswer.locator('.summary-answer').innerHTML()
+    expect(radioHtml).toContain('href="https://www.orange.com"')
+    expect(radioHtml).toContain('>orange</a>')
+    expect(radioHtml).not.toContain('[orange](https://www.orange.com)')
+    expect(radioHtml).not.toContain('_red_')
+
+    const textAnswer = page.locator('.cf-applicant-summary-row', {
+      has: page.getByText(textQuestionText),
+    })
+    await expect(textAnswer.locator('.summary-answer')).toHaveText(
+      plainTextAnswer,
+    )
+    expect(await textAnswer.locator('.summary-answer').innerHTML()).toContain(
+      '&lt;em&gt;raw&lt;/em&gt;',
+    )
+  })
+
   async function setUpForSingleQuestion(
     programName: string,
     page: Page,
