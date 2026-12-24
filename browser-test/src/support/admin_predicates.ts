@@ -35,10 +35,10 @@ export type SubconditionSpec = {
  * 3. multiValues is populated, rest are unpopulated.
  */
 export type SubconditionValue = {
-  firstValue: string | undefined
-  secondValue: string | undefined
-  multiValues: MultiValueSpec[] | undefined
-  selectValue: string | undefined
+  firstValue?: string
+  secondValue?: string
+  multiValues?: MultiValueSpec[]
+  selectValue?: string
 }
 
 export type MultiValueSpec = {
