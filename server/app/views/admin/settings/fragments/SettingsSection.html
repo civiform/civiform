@@ -21,6 +21,66 @@
   <div th:replace="~{:: sectionContents(${section})}"></div>
 </div>
 
+<!--/*
+  Summary of every setting changed from its default. Each name is a plain
+  anchor to that setting on the page. The heading and the settings carry
+  cf-legacy-header-anchor, like topSection, so under the legacy fixed header
+  the jump stops short of the header instead of letting it cover the target.
+*/-->
+<div th:fragment="overriddenSection(slug, overriddenSettings)">
+  <!--/* Wrapped for the same margin-bottom reason as topSection's heading. */-->
+  <div class="margin-bottom-1">
+    <h2
+      th:id="${slug}"
+      class="font-sans-lg text-bold margin-top-2 line-height-sans-4 padding-top-2 border-bottom-2px border-base-lighter"
+      th:classappend="${featureFlags.isAdminUiMigrationUxRedesignScEnabled()} ? '' : 'cf-legacy-header-anchor'"
+    >
+      Overridden Settings
+    </h2>
+  </div>
+  <p
+    th:if="${overriddenSettings.isEmpty()}"
+    class="font-sans-2xs"
+    data-testid="no-overridden-settings"
+  >
+    All settings are set to their default values.
+  </p>
+  <table
+    th:unless="${overriddenSettings.isEmpty()}"
+    class="usa-table usa-table--borderless usa-table--compact width-full"
+    data-testid="overridden-settings-table"
+  >
+    <thead>
+      <tr>
+        <th scope="col">Setting</th>
+        <th scope="col">Current value</th>
+        <th scope="col">Default value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        th:each="setting : ${overriddenSettings}"
+        th:data-testid="|overridden-${setting.variableName}|"
+      >
+        <th scope="row" class="text-break-all text-normal">
+          <a
+            th:href="|#${setting.anchorId}|"
+            th:text="${setting.variableName}"
+          ></a>
+        </th>
+        <td
+          class="text-break-all"
+          th:text="${#strings.isEmpty(setting.currentValue)} ? '(empty)' : ${setting.currentValue}"
+        ></td>
+        <td
+          class="text-break-all text-base"
+          th:text="${#strings.isEmpty(setting.defaultValue)} ? '(empty)' : ${setting.defaultValue}"
+        ></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 <div th:fragment="subSection(section)">
   <h3
     class="font-sans-sm text-bold padding-y-1 margin-top-2 margin-bottom-0 text-underline"
