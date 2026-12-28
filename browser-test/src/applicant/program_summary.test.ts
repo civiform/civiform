@@ -258,10 +258,7 @@ test.describe('guest cannot see program summary page for login only program', ()
     await test.step('logged in user navigates to review page', async () => {
       await loginAsTestUser(page)
       await page.goto(`/programs/${programName}`)
-      await page
-        .getByRole('link', {name: 'Start an application'})
-        .first()
-        .click()
+      await page.getByRole('link', {name: 'Start application'}).first().click()
       await applicantQuestions.answerNameQuestion('test', 'user')
       await applicantQuestions.clickContinue()
 

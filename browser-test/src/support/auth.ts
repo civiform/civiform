@@ -1,4 +1,4 @@
-import {test, Page} from '@playwright/test'
+import {test, Page, Locator} from '@playwright/test'
 import {waitForPageJsLoad} from './wait'
 import {
   TEST_USER_AUTH_STRATEGY,
@@ -82,7 +82,7 @@ export const loginAsTrustedIntermediary = async (page: Page) => {
  */
 export const loginAsTestUser = async (
   page: Page,
-  loginButton = 'a:has-text("Log in")',
+  loginButton: string | Locator = 'a:has-text("Log in")',
   isTi = false,
   displayName: string = '',
   url: string = '',
@@ -111,8 +111,20 @@ export const loginAsTestUser = async (
   })
 }
 
-async function loginAsTestUserSeattleStaging(page: Page, loginButton: string) {
-  await page.locator(loginButton).click()
+function getLoginButtonLocator(
+  page: Page,
+  loginButton: string | Locator,
+): Locator {
+  return typeof loginButton === 'string'
+    ? page.locator(loginButton)
+    : loginButton
+}
+
+async function loginAsTestUserSeattleStaging(
+  page: Page,
+  loginButton: string | Locator,
+) {
+  await getLoginButtonLocator(page, loginButton).click()
   // Wait for the IDCS login page to make sure we've followed all redirects.
   // If running this against a site with a real IDCS (i.e. staging) and this
   // test fails with a timeout try re-running the tests. Sometimes there are
@@ -128,14 +140,14 @@ async function loginAsTestUserSeattleStaging(page: Page, loginButton: string) {
 
 async function loginAsTestUserAwsStaging(
   page: Page,
-  loginButton: string,
+  loginButton: string | Locator,
   isTi: boolean,
   url: string,
 ) {
   await Promise.all([
     // eslint-disable-next-line playwright/no-networkidle
     page.waitForURL('**/u/login*', {waitUntil: 'networkidle'}),
-    page.locator(loginButton).click(),
+    getLoginButtonLocator(page, loginButton).click(),
   ])
 
   await page.locator('input[name=username]').fill(TEST_USER_LOGIN)
@@ -154,11 +166,11 @@ async function loginAsTestUserAwsStaging(
 
 async function loginAsTestUserFakeOidc(
   page: Page,
-  loginButton: string,
+  loginButton: string | Locator,
   isTi: boolean,
   url: string,
 ) {
-  await page.locator(loginButton).click()
+  await getLoginButtonLocator(page, loginButton).click()
   await page.waitForURL('**/interaction/*')
 
   await page.locator('input[name=login]').fill(TEST_USER_LOGIN)
