@@ -409,7 +409,8 @@ public final class ProgramSlugHandlerTest extends WithMockedProfiles {
             instanceOf(ProgramOverviewView.class),
             instanceOf(MessagesApi.class),
             instanceOf(SettingsManifest.class),
-            instanceOf(ProgramRepository.class));
+            instanceOf(ProgramRepository.class),
+            instanceOf(ProgramAccessChecks.class));
     Result result =
         handler
             .showProgram(controller, fakeRequest(), programDefinition.slug())
@@ -466,7 +467,8 @@ public final class ProgramSlugHandlerTest extends WithMockedProfiles {
             instanceOf(ProgramOverviewView.class),
             instanceOf(MessagesApi.class),
             instanceOf(SettingsManifest.class),
-            instanceOf(ProgramRepository.class));
+            instanceOf(ProgramRepository.class),
+            instanceOf(ProgramAccessChecks.class));
     Result result =
         handler
             .showProgram(controller, fakeRequest(), programDefinition.slug())
@@ -514,7 +516,8 @@ public final class ProgramSlugHandlerTest extends WithMockedProfiles {
             instanceOf(ProgramOverviewView.class),
             instanceOf(MessagesApi.class),
             instanceOf(SettingsManifest.class),
-            instanceOf(ProgramRepository.class));
+            instanceOf(ProgramRepository.class),
+            instanceOf(ProgramAccessChecks.class));
     Result result =
         handler
             .showProgram(controller, fakeRequest(), programDefinition.slug())
