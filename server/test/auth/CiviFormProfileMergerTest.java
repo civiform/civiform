@@ -3,9 +3,13 @@ package auth;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertThrows;
 
+import io.ebean.DB;
+import io.ebean.SerializableConflictException;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
 import junitparams.JUnitParamsRunner;
 import junitparams.Parameters;
+import models.AccountModel;
 import models.ApplicantModel;
 import models.ApplicationModel;
 import org.junit.Before;
@@ -16,6 +20,7 @@ import org.pac4j.core.profile.UserProfile;
 import repository.AccountRepository;
 import repository.ResetPostgres;
 import repository.StoredFileRepository;
+import services.Path;
 import services.program.ProgramDefinition;
 import support.ProgramBuilder;
 
@@ -231,5 +236,62 @@ public final class CiviFormProfileMergerTest extends ResetPostgres {
     // Both applicants have their original IDs.
     assertThat(loggedInApplicant.getAccount().id).isEqualTo(loggedInApplicantId);
     assertThat(guestApplicant.getAccount().id).isEqualTo(guestApplicantId);
+  }
+
+  @Test
+  public void mergeProfiles_mergeFunctionThrows_newAccountNotSaved() {
+    int accountCount = DB.find(AccountModel.class).findCount();
+    int applicantCount = DB.find(ApplicantModel.class).findCount();
+
+    assertThrows(
+        IllegalStateException.class,
+        () ->
+            civiFormProfileMerger.mergeProfiles(
+                /* optionalApplicantInDatabase= */ Optional.empty(),
+                /* optionalGuestProfile= */ Optional.empty(),
+                /* mergeFunction= */ _ -> {
+                  profileFactory.createNewApplicant();
+                  throw new IllegalStateException();
+                },
+                NewGuestMergeLaunchStage.OFF));
+
+    assertThat(DB.find(AccountModel.class).findCount()).isEqualTo(accountCount);
+    assertThat(DB.find(ApplicantModel.class).findCount()).isEqualTo(applicantCount);
+  }
+
+  @Test
+  public void mergeProfiles_concurrentTransactionConflict_retriesWholeMerge() {
+    // The guest is older, so its answers are merged into the logged-in applicant.
+    ApplicantModel guestApplicant = createApplicant();
+    guestApplicant.getApplicantData().putString(Path.create("applicant.color"), "blue");
+    guestApplicant.save();
+    ApplicantModel loggedInApplicant = createApplicant();
+    Long expectedAccountId = loggedInApplicant.getAccount().id;
+    resourceCreator.insertActiveApplication(
+        guestApplicant, resourceCreator.insertActiveProgram("test-program"));
+    CiviFormProfileData guestProfileData = new CiviFormProfileData();
+    guestProfileData.setId(guestApplicant.getAccount().id.toString());
+    AtomicInteger attempts = new AtomicInteger();
+
+    var merged =
+        civiFormProfileMerger.mergeProfiles(
+            Optional.of(loggedInApplicant),
+            Optional.of(profileFactory.wrapProfileData(guestProfileData)),
+            /* mergeFunction= */ _ -> {
+              if (attempts.incrementAndGet() == 1) {
+                throw new SerializableConflictException("Simulated conflict", new Exception());
+              }
+              return userProfile;
+            },
+            NewGuestMergeLaunchStage.OFF);
+
+    assertThat(merged).hasValue(userProfile);
+    assertThat(attempts.get()).isEqualTo(2);
+    ApplicantModel savedGuest = DB.find(ApplicantModel.class, guestApplicant.id);
+    ApplicantModel savedLoggedIn = DB.find(ApplicantModel.class, loggedInApplicant.id);
+    assertThat(savedGuest.getAccount().id).isEqualTo(expectedAccountId);
+    assertThat(savedLoggedIn.getAccount().id).isEqualTo(expectedAccountId);
+    assertThat(savedLoggedIn.getApplicantData().readString(Path.create("applicant.color")))
+        .hasValue("blue");
   }
 }

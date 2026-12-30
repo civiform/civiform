@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import javax.inject.Inject;
 import javax.inject.Provider;
+import models.AccountModel;
 import models.ApiKeyModel;
 import models.ApplicantModel;
 import models.TrustedIntermediaryGroupModel;
@@ -69,15 +70,11 @@ public final class ProfileFactory {
     // The profile ID corresponds to the *account* id, but controllers need the applicant id. We
     // store it in the profile for easy retrieval without a db lookup.
     CiviFormProfile profile = wrapProfileData(profileData);
-    profile
-        .getAccount()
-        .thenAccept(
-            account -> {
-              profile.storeApplicantIdInProfile(account);
-              account.addActiveSession(profileData.getSessionId(), clock);
-              account.save();
-            })
-        .join();
+
+    AccountModel account = profile.getAccountSync();
+    profile.storeApplicantIdInProfile(account);
+    account.addActiveSession(profileData.getSessionId(), clock);
+    account.save();
 
     return profileData;
   }
@@ -93,16 +90,11 @@ public final class ProfileFactory {
   public CiviFormProfileData createNewAdmin(Optional<String> maybeAuthorityId) {
     CiviFormProfileData profileData = create(new Role[] {Role.ROLE_CIVIFORM_ADMIN});
 
-    wrapProfileData(profileData)
-        .getAccount()
-        .thenAccept(
-            account -> {
-              account.setGlobalAdmin(true);
-              maybeAuthorityId.ifPresent(account::setAuthorityId);
-              account.addActiveSession(profileData.getSessionId(), clock);
-              account.save();
-            })
-        .join();
+    AccountModel account = wrapProfileData(profileData).getAccountSync();
+    account.setGlobalAdmin(true);
+    maybeAuthorityId.ifPresent(account::setAuthorityId);
+    account.addActiveSession(profileData.getSessionId(), clock);
+    account.save();
 
     return profileData;
   }
@@ -129,7 +121,7 @@ public final class ProfileFactory {
   /* One admin can have multiple roles; they can be both a program admin and a civiform admin. */
   private CiviFormProfileData create(Role[] roleList) {
     CiviFormProfileData p = new CiviFormProfileData();
-    p.init(dbContext);
+    p.init();
     for (Role role : roleList) {
       p.addRole(role.toString());
     }
@@ -139,28 +131,22 @@ public final class ProfileFactory {
   public CiviFormProfile wrap(ApplicantModel applicant) {
     CiviFormProfileData profileData = new CiviFormProfileData(applicant.getAccount().id, clock);
     CiviFormProfile profile = wrapProfileData(profileData);
-    profile
-        .getAccount()
-        .thenAccept(
-            account -> {
-              profile.storeApplicantIdInProfile(account);
-              account.addActiveSession(profileData.getSessionId(), clock);
-              account.save();
-            })
-        .join();
+
+    AccountModel account = profile.getAccountSync();
+    profile.storeApplicantIdInProfile(account);
+    account.addActiveSession(profileData.getSessionId(), clock);
+    account.save();
+
     return profile;
   }
 
   public CiviFormProfileData createNewProgramAdmin() {
     CiviFormProfileData profileData = create(new Role[] {Role.ROLE_PROGRAM_ADMIN});
-    wrapProfileData(profileData)
-        .getAccount()
-        .thenAccept(
-            account -> {
-              account.addActiveSession(profileData.getSessionId(), clock);
-              account.save();
-            })
-        .join();
+
+    AccountModel account = wrapProfileData(profileData).getAccountSync();
+    account.addActiveSession(profileData.getSessionId(), clock);
+    account.save();
+
     return profileData;
   }
 
@@ -170,25 +156,20 @@ public final class ProfileFactory {
    */
   public CiviFormProfileData createFakeProgramAdmin() {
     CiviFormProfileData p = create(new Role[] {Role.ROLE_PROGRAM_ADMIN});
-    wrapProfileData(p)
-        .getAccount()
-        .thenAccept(
-            account -> {
-              versionRepositoryProvider
-                  .get()
-                  .getProgramsForVersion(versionRepositoryProvider.get().getActiveVersion())
-                  .forEach(
-                      program ->
-                          account.addAdministeredProgram(
-                              programRepositoryProvider
-                                  .get()
-                                  .getShallowProgramDefinition(program)));
-              account.setEmailAddress(String.format("fake-local-admin-%d@example.com", account.id));
-              account.setAuthorityId(generateFakeAdminAuthorityId());
-              account.addActiveSession(p.getSessionId(), clock);
-              account.save();
-            })
-        .join();
+
+    AccountModel account = wrapProfileData(p).getAccountSync();
+    versionRepositoryProvider
+        .get()
+        .getProgramsForVersion(versionRepositoryProvider.get().getActiveVersion())
+        .forEach(
+            program ->
+                account.addAdministeredProgram(
+                    programRepositoryProvider.get().getShallowProgramDefinition(program)));
+    account.setEmailAddress(String.format("fake-local-admin-%d@example.com", account.id));
+    account.setAuthorityId(generateFakeAdminAuthorityId());
+    account.addActiveSession(p.getSessionId(), clock);
+    account.save();
+
     return p;
   }
 
@@ -198,26 +179,21 @@ public final class ProfileFactory {
    */
   public CiviFormProfileData createFakeDualAdmin() {
     CiviFormProfileData p = create(new Role[] {Role.ROLE_PROGRAM_ADMIN, Role.ROLE_CIVIFORM_ADMIN});
-    wrapProfileData(p)
-        .getAccount()
-        .thenAccept(
-            account -> {
-              account.setGlobalAdmin(true);
-              account.setAuthorityId(generateFakeAdminAuthorityId());
-              versionRepositoryProvider
-                  .get()
-                  .getProgramsForVersion(versionRepositoryProvider.get().getActiveVersion())
-                  .forEach(
-                      program ->
-                          account.addAdministeredProgram(
-                              programRepositoryProvider
-                                  .get()
-                                  .getShallowProgramDefinition(program)));
-              account.setEmailAddress(String.format("fake-local-admin-%d@example.com", account.id));
-              account.addActiveSession(p.getSessionId(), clock);
-              account.save();
-            })
-        .join();
+
+    AccountModel account = wrapProfileData(p).getAccountSync();
+    account.setGlobalAdmin(true);
+    account.setAuthorityId(generateFakeAdminAuthorityId());
+    versionRepositoryProvider
+        .get()
+        .getProgramsForVersion(versionRepositoryProvider.get().getActiveVersion())
+        .forEach(
+            program ->
+                account.addAdministeredProgram(
+                    programRepositoryProvider.get().getShallowProgramDefinition(program)));
+    account.setEmailAddress(String.format("fake-local-admin-%d@example.com", account.id));
+    account.addActiveSession(p.getSessionId(), clock);
+    account.save();
+
     return p;
   }
 
@@ -243,19 +219,16 @@ public final class ProfileFactory {
     tiProfileData.setEmail(email);
 
     CiviFormProfile tiProfile = wrapProfileData(tiProfileData);
-    tiProfile
-        .getAccount()
-        .thenAccept(
-            account -> {
-              account.setAuthorityId(generateFakeAdminAuthorityId());
-              account.setEmailAddress(email);
-              account.addActiveSession(tiProfileData.getSessionId(), clock);
-              account.save();
-              accountRepository.addTrustedIntermediaryToGroup(group.id, email);
-            })
-        .join();
 
-    ApplicantModel tiApplicant = tiProfile.getApplicant().join();
+    AccountModel account = tiProfile.getAccountSync();
+    account.setAuthorityId(generateFakeAdminAuthorityId());
+    account.setEmailAddress(email);
+    account.addActiveSession(tiProfileData.getSessionId(), clock);
+    account.save();
+
+    accountRepository.addTrustedIntermediaryToGroup(group.id, email);
+
+    ApplicantModel tiApplicant = tiProfile.getApplicantSync();
     // The name for a fake TI must not be unique so that screenshot tests stay consistent. Use an
     // underscore so that the name parser doesn't display "TI, Fake".
     tiApplicant.setFirstName("Fake_TI");

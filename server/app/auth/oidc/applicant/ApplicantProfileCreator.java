@@ -15,6 +15,7 @@ import com.google.common.collect.ImmutableSet;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import models.ApplicantModel;
 import org.pac4j.oidc.client.OidcClient;
 import org.pac4j.oidc.config.OidcConfiguration;
 import org.pac4j.oidc.profile.OidcProfile;
@@ -139,25 +140,16 @@ public abstract class ApplicantProfileCreator extends CiviformOidcProfileCreator
     final Optional<String> maybePhoneNumber = getPhoneNumber(oidcProfile);
 
     if (maybeLocale.isPresent() || maybeName.isPresent() || maybePhoneNumber.isPresent()) {
-      civiformProfile
-          .getApplicant()
-          .thenApplyAsync(
-              applicant -> {
-                maybeLocale.ifPresent(
-                    locale ->
-                        applicant
-                            .getApplicantData()
-                            .setPreferredLocale(Locale.forLanguageTag(locale)));
+      ApplicantModel applicant = civiformProfile.getApplicantSync();
 
-                maybeName.ifPresent(name -> applicant.setUserName(name));
+      maybeLocale.ifPresent(
+          locale -> applicant.getApplicantData().setPreferredLocale(Locale.forLanguageTag(locale)));
 
-                maybePhoneNumber.ifPresent(applicant::setPhoneNumber);
+      maybeName.ifPresent(name -> applicant.setUserName(name));
 
-                applicant.save();
-                return null;
-              })
-          .toCompletableFuture()
-          .join();
+      maybePhoneNumber.ifPresent(applicant::setPhoneNumber);
+
+      applicant.save();
     }
 
     return profileData;

@@ -13,7 +13,6 @@ import com.google.common.collect.ImmutableList;
 import io.ebean.DB;
 import io.ebean.Database;
 import java.util.Optional;
-import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
 import models.AccountModel;
 import org.junit.Before;
@@ -236,7 +235,7 @@ public final class ProfileMergeTest extends ResetPostgres {
             () ->
                 idcsApplicantProfileCreator.mergeCiviFormProfile(
                     Optional.of(profileFactory.wrapProfileData(profileData)), conflictingProfile))
-        .hasCauseInstanceOf(ProfileMergeConflictException.class);
+        .isInstanceOf(ProfileMergeConflictException.class);
   }
 
   @Test
@@ -253,7 +252,7 @@ public final class ProfileMergeTest extends ResetPostgres {
             () ->
                 idcsApplicantProfileCreator.mergeCiviFormProfile(
                     Optional.of(profileFactory.wrapProfileData(profileData)), conflictingProfile))
-        .hasCauseInstanceOf(ProfileMergeConflictException.class);
+        .isInstanceOf(ProfileMergeConflictException.class);
   }
 
   @Test
@@ -270,7 +269,7 @@ public final class ProfileMergeTest extends ResetPostgres {
             () ->
                 idcsApplicantProfileCreator.mergeCiviFormProfile(
                     Optional.of(profileFactory.wrapProfileData(profileData)), conflictingProfile))
-        .hasCauseInstanceOf(ProfileMergeConflictException.class);
+        .isInstanceOf(ProfileMergeConflictException.class);
   }
 
   @Test
@@ -316,7 +315,7 @@ public final class ProfileMergeTest extends ResetPostgres {
             () ->
                 samlProfileCreator.mergeCiviFormProfile(
                     Optional.of(profileFactory.wrapProfileData(profileData)), conflictingProfile))
-        .hasCauseInstanceOf(ProfileMergeConflictException.class);
+        .isInstanceOf(ProfileMergeConflictException.class);
   }
 
   @Test
@@ -371,7 +370,7 @@ public final class ProfileMergeTest extends ResetPostgres {
             () ->
                 samlProfileCreator.mergeCiviFormProfile(
                     Optional.of(profileFactory.wrapProfileData(profileData)), conflictingProfile))
-        .isInstanceOf(CompletionException.class);
+        .isInstanceOf(ProfileMergeConflictException.class);
   }
 
   @Test
@@ -388,6 +387,6 @@ public final class ProfileMergeTest extends ResetPostgres {
             () ->
                 samlProfileCreator.mergeCiviFormProfile(
                     Optional.of(profileFactory.wrapProfileData(profileData)), conflictingProfile))
-        .isInstanceOf(CompletionException.class);
+        .isInstanceOf(ProfileMergeConflictException.class);
   }
 }

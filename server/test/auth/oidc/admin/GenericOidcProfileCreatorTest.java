@@ -135,7 +135,7 @@ public final class GenericOidcProfileCreatorTest extends ResetPostgres {
             () ->
                 genericOidcProfileCreator.mergeCiviFormProfile(
                     Optional.of(profileFactory.wrap(applicant)), otherIdentity))
-        .hasRootCauseInstanceOf(ProfileMergeConflictException.class);
+        .isInstanceOf(ProfileMergeConflictException.class);
     account.refresh();
     assertThat(account.getGlobalAdmin()).isTrue();
   }

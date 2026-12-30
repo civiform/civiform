@@ -1,7 +1,5 @@
 package auth;
 
-import static java.util.concurrent.CompletableFuture.supplyAsync;
-
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.io.ObjectInput;
@@ -13,7 +11,6 @@ import models.AccountModel;
 import models.ApplicantModel;
 import org.pac4j.core.profile.CommonProfile;
 import org.pac4j.core.profile.definition.CommonProfileDefinition;
-import repository.DatabaseExecutionContext;
 
 /**
  * This class is specifically intended to be serialized, encrypted, and stored in the Play session
@@ -93,27 +90,23 @@ public final class CiviFormProfileData extends CommonProfile {
    * This method needs to be called outside the constructor since constructors should not do
    * database accesses (or other work). It should be called before the object is used - the object
    * has not been persisted / correctly created until it is called.
+   *
+   * <p>The database work runs on the calling thread so that it is part of the caller's transaction,
+   * if there is one.
    */
-  public void init(DatabaseExecutionContext dbContext) {
+  public void init() {
     if (this.getId() != null && !this.getId().isEmpty()) {
       return;
     }
-    // We use this async only to make sure we run in the db execution context - this method cannot
-    // be
-    // asynchronous because the security code that executes it is entirely synchronous.
-    supplyAsync(
-            () -> {
-              AccountModel acc = new AccountModel();
-              acc.save();
-              ApplicantModel newA = new ApplicantModel();
-              newA.setAccount(acc);
-              newA.save();
 
-              setId(Preconditions.checkNotNull(acc.id).toString());
-              return null;
-            },
-            dbContext)
-        .join();
+    AccountModel acc = new AccountModel();
+    acc.save();
+
+    ApplicantModel newA = new ApplicantModel();
+    newA.setAccount(acc);
+    newA.save();
+
+    setId(Preconditions.checkNotNull(acc.id).toString());
   }
 
   /* In pac4j 5, there was a deprecated "permissions" field in the profile. This was removed
