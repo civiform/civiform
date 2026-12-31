@@ -26,6 +26,22 @@ public final class AwsApplicantStorageTest extends ResetPostgres {
   }
 
   @Test
+  public void getPresignedUrlString_prodEnv_urlIsAwsEndpoint() {
+    AwsApplicantStorage awsApplicantStorage =
+        new AwsApplicantStorage(
+            instanceOf(AwsStorageUtils.class),
+            instanceOf(AwsRegion.class),
+            instanceOf(Credentials.class),
+            instanceOf(Config.class),
+            new Environment(new File("."), Environment.class.getClassLoader(), Mode.PROD),
+            instanceOf(ApplicationLifecycle.class));
+
+    String url = awsApplicantStorage.getPresignedUrlString("fileKey");
+
+    assertThat(url).contains("amazonaws.com");
+  }
+
+  @Test
   public void getSignedUploadRequest_prodEnv_actionLinkIsProdAws() {
     AwsApplicantStorage awsApplicantStorage =
         new AwsApplicantStorage(

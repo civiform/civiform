@@ -171,7 +171,9 @@ public abstract class AbstractS3ApplicantStorage implements ApplicantStorageClie
 
     S3Client(AbstractS3StorageUtils s3StorageUtils) {
       this.s3StorageUtils = checkNotNull(s3StorageUtils);
-      presigner = S3Presigner.builder().region(region).build();
+      S3Presigner.Builder presignerBuilder = S3Presigner.builder().region(region);
+      s3StorageUtils.presignerEndpoint(region).ifPresent(presignerBuilder::endpointOverride);
+      presigner = presignerBuilder.build();
     }
 
     @Override

@@ -5,6 +5,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import com.typesafe.config.Config;
 import java.net.URI;
 import java.time.Duration;
+import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -69,6 +70,15 @@ public abstract class AbstractS3StorageUtils {
   }
 
   public abstract URI prodEndpoint(Region region);
+
+  /**
+   * Returns the endpoint that signs download links in production, or empty if the AWS SDK's default
+   * endpoint for the region is correct. Providers that are not AWS must override this so download
+   * links point at their own storage service.
+   */
+  public Optional<URI> presignerEndpoint(Region region) {
+    return Optional.empty();
+  }
 
   public abstract String prodActionLink(String bucketName, Region region);
 
