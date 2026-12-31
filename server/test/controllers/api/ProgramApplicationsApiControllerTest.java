@@ -393,6 +393,148 @@ public final class ProgramApplicationsApiControllerTest extends AbstractExporter
   }
 
   @Test
+  public void list_success_nextPageTokenWithoutRevisionState_usesTokenRevisionState() {
+    String firstRequestUrl =
+        controllers.api.routes.ProgramApplicationsApiController.list(
+                program.getSlug(),
+                /* fromDate= */ Optional.empty(),
+                /* toDate= */ Optional.empty(),
+                /* revisionState= */ Optional.of("CURRENT"),
+                /* nextPageToken= */ Optional.empty(),
+                /* pageSize= */ Optional.of(1))
+            .url();
+    DocumentContext firstPage = parseResult(doRequest(firstRequestUrl));
+    assertThat(getApplicationIds(firstPage)).containsExactly(marchApplication.id.intValue());
+    String nextPageToken = firstPage.read("nextPageToken", String.class);
+
+    String secondRequestUrl =
+        controllers.api.routes.ProgramApplicationsApiController.list(
+                program.getSlug(),
+                /* fromDate= */ Optional.empty(),
+                /* toDate= */ Optional.empty(),
+                /* revisionState= */ Optional.empty(),
+                /* nextPageToken= */ Optional.of(nextPageToken),
+                /* pageSize= */ Optional.empty())
+            .url();
+    Result result = doRequest(secondRequestUrl);
+
+    // The February application is obsolete, so only the January application is on the second page.
+    assertThat(result.status()).isEqualTo(HttpStatus.SC_OK);
+    assertThat(getApplicationIds(parseResult(result)))
+        .containsExactly(januaryApplication.id.intValue());
+  }
+
+  @Test
+  public void list_error_mismatchedPaginationTokenRevisionStateParam() {
+    String firstRequestUrl =
+        controllers.api.routes.ProgramApplicationsApiController.list(
+                program.getSlug(),
+                /* fromDate= */ Optional.empty(),
+                /* toDate= */ Optional.empty(),
+                /* revisionState= */ Optional.of("CURRENT"),
+                /* nextPageToken= */ Optional.empty(),
+                /* pageSize= */ Optional.of(1))
+            .url();
+    String nextPageToken =
+        parseResult(doRequest(firstRequestUrl)).read("nextPageToken", String.class);
+
+    String secondRequestUrl =
+        controllers.api.routes.ProgramApplicationsApiController.list(
+                program.getSlug(),
+                /* fromDate= */ Optional.empty(),
+                /* toDate= */ Optional.empty(),
+                /* revisionState= */ Optional.of("OBSOLETE"),
+                /* nextPageToken= */ Optional.of(nextPageToken),
+                /* pageSize= */ Optional.empty())
+            .url();
+
+    assertThatThrownBy(() -> doRequest(secondRequestUrl))
+        .isInstanceOf(BadApiRequestException.class)
+        .hasMessage("Request parameters must match pagination token: revisionState");
+  }
+
+  @Test
+  public void list_error_malformedNextPageToken() {
+    String requestUrl =
+        controllers.api.routes.ProgramApplicationsApiController.list(
+                program.getSlug(),
+                /* fromDate= */ Optional.empty(),
+                /* toDate= */ Optional.empty(),
+                /* revisionState= */ Optional.empty(),
+                /* nextPageToken= */ Optional.of("x"),
+                /* pageSize= */ Optional.empty())
+            .url();
+
+    assertThatThrownBy(() -> doRequest(requestUrl))
+        .isInstanceOf(BadApiRequestException.class)
+        .hasMessage("Page token is not valid");
+  }
+
+  @Test
+  public void list_error_pageSizeZero() {
+    String requestUrl =
+        controllers.api.routes.ProgramApplicationsApiController.list(
+                program.getSlug(),
+                /* fromDate= */ Optional.empty(),
+                /* toDate= */ Optional.empty(),
+                /* revisionState= */ Optional.empty(),
+                /* nextPageToken= */ Optional.empty(),
+                /* pageSize= */ Optional.of(0))
+            .url();
+
+    assertThatThrownBy(() -> doRequest(requestUrl))
+        .isInstanceOf(BadApiRequestException.class)
+        .hasMessage("pageSize must be a positive integer");
+  }
+
+  @Test
+  public void list_error_pageSizeNegative() {
+    String requestUrl =
+        controllers.api.routes.ProgramApplicationsApiController.list(
+                program.getSlug(),
+                /* fromDate= */ Optional.empty(),
+                /* toDate= */ Optional.empty(),
+                /* revisionState= */ Optional.empty(),
+                /* nextPageToken= */ Optional.empty(),
+                /* pageSize= */ Optional.of(-1))
+            .url();
+
+    assertThatThrownBy(() -> doRequest(requestUrl))
+        .isInstanceOf(BadApiRequestException.class)
+        .hasMessage("pageSize must be a positive integer");
+  }
+
+  @Test
+  public void resolvePageSize_aboveMaximum_usesMaximum() {
+    assertThat(
+            ProgramApplicationsApiController.resolvePageSize(
+                /* tokenPageSize= */ Optional.empty(),
+                /* pageSizeParam= */ Optional.of(5000),
+                /* maxPageSize= */ 1000))
+        .isEqualTo(1000);
+  }
+
+  @Test
+  public void resolvePageSize_aboveMaximumWithMatchingToken_usesMaximum() {
+    assertThat(
+            ProgramApplicationsApiController.resolvePageSize(
+                /* tokenPageSize= */ Optional.of(1000),
+                /* pageSizeParam= */ Optional.of(5000),
+                /* maxPageSize= */ 1000))
+        .isEqualTo(1000);
+  }
+
+  @Test
+  public void resolvePageSize_noParam_usesMaximum() {
+    assertThat(
+            ProgramApplicationsApiController.resolvePageSize(
+                /* tokenPageSize= */ Optional.empty(),
+                /* pageSizeParam= */ Optional.empty(),
+                /* maxPageSize= */ 1000))
+        .isEqualTo(1000);
+  }
+
+  @Test
   public void list_error_invalidFromDate() {
     String requestUrl =
         controllers.api.routes.ProgramApplicationsApiController.list(

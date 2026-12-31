@@ -3,6 +3,7 @@ package controllers.api;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import auth.ProfileUtils;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Iterables;
@@ -235,12 +236,27 @@ public final class ProgramApplicationsApiController extends CiviFormApiControlle
   private int resolvePageSize(
       Optional<ApiPaginationTokenPayload> apiPaginationTokenPayload,
       Optional<Integer> pageSizeParam) {
-    Optional<Integer> tokenPageSize =
-        apiPaginationTokenPayload.map((token) -> token.getPageSpec().getPageSize());
+    return resolvePageSize(
+        apiPaginationTokenPayload.map((token) -> token.getPageSpec().getPageSize()),
+        pageSizeParam,
+        maxPageSize);
+  }
+
+  /**
+   * Picks the page size for a request. A page size above {@code maxPageSize} is reduced to it, as
+   * the API docs describe. A page size that is not positive is rejected.
+   */
+  @VisibleForTesting
+  static int resolvePageSize(
+      Optional<Integer> tokenPageSize, Optional<Integer> pageSizeParam, int maxPageSize) {
+    if (pageSizeParam.isPresent() && pageSizeParam.get() < 1) {
+      throw new BadApiRequestException("pageSize must be a positive integer");
+    }
+    Optional<Integer> requestedPageSize = pageSizeParam.map((size) -> Math.min(size, maxPageSize));
 
     if (tokenPageSize.isPresent()
-        && pageSizeParam.isPresent()
-        && !tokenPageSize.equals(pageSizeParam)) {
+        && requestedPageSize.isPresent()
+        && !tokenPageSize.equals(requestedPageSize)) {
       throw new BadApiRequestException("Request parameters must match pagination token: pageSize");
     }
 
@@ -248,7 +264,7 @@ public final class ProgramApplicationsApiController extends CiviFormApiControlle
       return tokenPageSize.get();
     }
 
-    return pageSizeParam.orElse(maxPageSize);
+    return requestedPageSize.orElse(maxPageSize);
   }
 
   private Optional<Instant> resolveDateParam(
@@ -303,26 +319,26 @@ public final class ProgramApplicationsApiController extends CiviFormApiControlle
   private ImmutableList<LifecycleStage> resolveRevisionStateParam(
       Optional<ApiPaginationTokenPayload> apiPaginationTokenPayload,
       Optional<String> revisionStateParam) {
-    // Defaults to all submitted applications if no revision state is provided
-    ImmutableList<LifecycleStage> queryLifecycleStages =
-        revisionStateParam.isEmpty()
-            ? ImmutableList.of(LifecycleStage.ACTIVE, LifecycleStage.OBSOLETE)
-            : ImmutableList.of(getLifecycleStage(revisionStateParam.get()));
     ImmutableList<LifecycleStage> tokenLifecycleStages =
         apiPaginationTokenPayload
             .map((token) -> extractLifecycleStagesFromPaginationToken(token))
             .orElse(ImmutableList.of());
 
-    if (tokenLifecycleStages.equals(queryLifecycleStages)) {
-      return tokenLifecycleStages;
+    if (revisionStateParam.isEmpty()) {
+      // Without a token, defaults to all submitted applications.
+      return tokenLifecycleStages.isEmpty()
+          ? ImmutableList.of(LifecycleStage.ACTIVE, LifecycleStage.OBSOLETE)
+          : tokenLifecycleStages;
     }
 
-    if (!tokenLifecycleStages.isEmpty() && !queryLifecycleStages.isEmpty()) {
+    ImmutableList<LifecycleStage> queryLifecycleStages =
+        ImmutableList.of(getLifecycleStage(revisionStateParam.get()));
+    if (!tokenLifecycleStages.isEmpty() && !tokenLifecycleStages.equals(queryLifecycleStages)) {
       throw new BadApiRequestException(
-          "Request parameters must match pagination token: " + revisionStateParam);
+          "Request parameters must match pagination token: " + REVISION_STATE_PARAM_NAME);
     }
 
-    return !tokenLifecycleStages.isEmpty() ? tokenLifecycleStages : queryLifecycleStages;
+    return queryLifecycleStages;
   }
 
   /**
