@@ -1,12 +1,15 @@
 package controllers.admin;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static play.api.test.Helpers.testServerPort;
 import static play.mvc.Http.Status.BAD_REQUEST;
 import static play.mvc.Http.Status.OK;
 import static play.test.Helpers.contentAsString;
+import static play.test.Helpers.route;
 import static support.FakeRequestBuilder.fakeRequest;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
+import auth.FakeAdminClient;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import controllers.WithMockedProfiles;
@@ -16,6 +19,7 @@ import models.ProgramModel;
 import org.junit.Before;
 import org.junit.Test;
 import play.i18n.Lang;
+import play.mvc.Http;
 import play.mvc.Result;
 import support.ProgramBuilder;
 
@@ -113,5 +117,33 @@ public final class AdminExportControllerTest extends WithMockedProfiles {
     assertThat(result.header("Content-Disposition")).isPresent();
     assertThat(result.header("Content-Disposition").get())
         .startsWith(String.format("attachment; filename=\"%s-exported", adminName));
+  }
+
+  @Test
+  public void downloadJson_largeProgram_downloadsJson() {
+    // Larger than Play's 100KB default limit for form bodies.
+    String largeJson = String.format("{\"description\":\"%s\"}", "a".repeat(200 * 1024));
+
+    // Go through the routes so that the body parser runs. The mocked profile only applies to direct
+    // controller calls, so sign in first.
+    Result loginResult =
+        route(
+            app,
+            fakeRequestBuilder()
+                .call(
+                    controllers.routes.CallbackController.fakeAdmin(
+                        FakeAdminClient.CLIENT_NAME, FakeAdminClient.GLOBAL_ADMIN))
+                .header(Http.HeaderNames.HOST, "localhost:" + testServerPort()));
+    Result result =
+        route(
+            app,
+            fakeRequestBuilder()
+                .call(routes.AdminExportController.downloadJson("large-program"))
+                .header(Http.HeaderNames.HOST, "localhost:" + testServerPort())
+                .session(loginResult.session().data())
+                .bodyForm(ImmutableMap.of("programJson", largeJson)));
+
+    assertThat(result.status()).isEqualTo(OK);
+    assertThat(contentAsString(result)).isEqualTo(largeJson);
   }
 }

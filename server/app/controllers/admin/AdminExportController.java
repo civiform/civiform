@@ -8,8 +8,10 @@ import com.google.common.collect.ImmutableList;
 import com.google.inject.Inject;
 import controllers.CiviFormController;
 import org.pac4j.play.java.Secure;
+import parsers.LargeFormUrlEncodedBodyParser;
 import play.data.Form;
 import play.data.FormFactory;
+import play.mvc.BodyParser;
 import play.mvc.Http;
 import play.mvc.Result;
 import repository.VersionRepository;
@@ -92,7 +94,13 @@ public final class AdminExportController extends CiviFormController {
     return ok(adminExportPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 
+  /**
+   * Returns the program JSON in the request as a file download. This uses {@link
+   * LargeFormUrlEncodedBodyParser} because program JSON can be larger than Play's default limit for
+   * form bodies.
+   */
   @Secure(authorizers = Authorizers.Labels.CIVIFORM_ADMIN)
+  @BodyParser.Of(LargeFormUrlEncodedBodyParser.class)
   public Result downloadJson(Http.Request request, String adminName) {
 
     Form<AdminProgramExportForm> form =
