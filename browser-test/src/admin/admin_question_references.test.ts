@@ -168,5 +168,25 @@ test.describe('view program references from question view', () => {
           'Added to 1 program in use.\n\nAdded to 1 disabled program.',
       })
     })
+
+    await test.step('Publish both programs', async () => {
+      await adminPrograms.publishAllDrafts()
+    })
+
+    await test.step('Verify the published disabled program is still listed separately', async () => {
+      await adminQuestions.expectQuestionProgramReferencesText({
+        questionName,
+        expectedProgramReferencesText:
+          'Used in 1 program.\n\nUsed in 1 disabled program.',
+      })
+
+      await adminQuestions.expectProgramReferencesModalContains({
+        questionName,
+        expectedUsedProgramReferences: [programName],
+        expectedAddedProgramReferences: [],
+        expectedRemovedProgramReferences: [],
+        expectedDisabledProgramReferences: [disabledProgramName],
+      })
+    })
   })
 })

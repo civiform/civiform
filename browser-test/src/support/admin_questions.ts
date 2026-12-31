@@ -336,11 +336,13 @@ export class AdminQuestions {
     expectedUsedProgramReferences,
     expectedAddedProgramReferences,
     expectedRemovedProgramReferences,
+    expectedDisabledProgramReferences = [],
   }: {
     questionName: string
     expectedUsedProgramReferences: string[]
     expectedAddedProgramReferences: string[]
     expectedRemovedProgramReferences: string[]
+    expectedDisabledProgramReferences?: string[]
   }) {
     const modal = await this.clickOnProgramReferencesModal(questionName)
 
@@ -367,6 +369,14 @@ export class AdminQuestions {
       removedReferences.map((reference) => reference.innerText()),
     )
     expect(removedReferenceNames).toEqual(expectedRemovedProgramReferences)
+
+    const disabledReferences = await modal.$$(
+      '.cf-admin-question-program-reference-counts-disabled li',
+    )
+    const disabledReferenceNames = await Promise.all(
+      disabledReferences.map((reference) => reference.innerText()),
+    )
+    expect(disabledReferenceNames).toEqual(expectedDisabledProgramReferences)
 
     await dismissModal(this.page)
   }

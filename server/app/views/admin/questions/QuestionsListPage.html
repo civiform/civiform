@@ -268,6 +268,18 @@
       <li th:each="name : ${modal.removedProgramNames}" th:text="${name}"></li>
     </ul>
   </div>
+  <div
+    th:if="${!modal.disabledProgramNames.isEmpty()}"
+    class="cf-admin-question-program-reference-counts-disabled"
+  >
+    <p
+      class="text-bold margin-bottom-05"
+      th:text="#{adminQuestionsList.programs.disabled}"
+    ></p>
+    <ul class="usa-list margin-top-0">
+      <li th:each="name : ${modal.disabledProgramNames}" th:text="${name}"></li>
+    </ul>
+  </div>
   <p
     class="font-sans-xs text-base"
     th:text="#{adminQuestionsList.programs.refreshNote}"
