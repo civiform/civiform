@@ -16,6 +16,11 @@ const SERVER_ERRORS_SELECTOR = '[id^="cf-fileupload-validation-errors-"]'
 const SERVER_ERROR_MESSAGE_SELECTOR = `${SERVER_ERRORS_SELECTOR} .cf-question-error-message`
 // The error alerts that file_upload.ts shows and hides in the browser.
 const CLIENT_ERROR_SELECTOR = '[data-fileupload-error]'
+// The text the server renders above the file list with the number of files uploaded.
+const FILE_STATUS_SELECTOR = '[id^="cf-fileupload-sr-status-"]'
+// How long to wait before moving focus, so the page title that screen readers read when the file
+// dialog closes finishes first.
+const FOCUS_DELAY_MS = 300
 
 // Matches a file name with a number "-<number>" at the end. For example "file-2.png"
 // Groups are: [1] The file name [2] The "-<number>" [3] - The file type, if it exists (e.g. .png), null otherwise.
@@ -328,4 +333,34 @@ export const syncServerErrorState = (
   if (!hasVisibleClientError) {
     fileInput.removeAttribute('aria-invalid')
   }
+}
+
+/**
+ * Moves focus to the file count after an upload or removal so screen readers read how many files
+ * are uploaded and sighted keyboard users see where focus went. With no files uploaded there is no
+ * count, so focus goes to the file input.
+ *
+ * Focus stays where it is if the applicant has moved on to something outside this question, such as
+ * typing in another question while a large file uploads.
+ */
+export const focusFileStatusAfterSwap = (
+  fileUploadContainer: HTMLElement,
+  fileInput: HTMLInputElement,
+  delayMs = FOCUS_DELAY_MS,
+) => {
+  setTimeout(() => {
+    const status =
+      fileUploadContainer.querySelector<HTMLElement>(FILE_STATUS_SELECTOR)
+    const target = status ?? fileInput
+    // Removing a file also removes its focused button, which leaves focus on an ancestor of the
+    // question such as <body>. That does not count as moving on.
+    const active = document.activeElement
+    const hasMovedOn =
+      active != null &&
+      !fileUploadContainer.contains(active) &&
+      !active.contains(fileUploadContainer)
+    if (target.isConnected && !hasMovedOn) {
+      target.focus()
+    }
+  }, delayMs)
 }

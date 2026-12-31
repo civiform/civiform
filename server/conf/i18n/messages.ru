@@ -113,12 +113,6 @@ input.fileUploadMaxSizeHint=Each file must be less than {0} MB.
 # Hint placed above a file input, after the hint about the largest file size, listing the file types that can be
 # uploaded. {0} contains a comma-separated list of file type names, for example "JPEG, PNG, PDF".
 input.fileUploadAcceptedTypesHint=This question accepts {0} file types.
-# Screen reader text for the file input when exactly 1 file has already been uploaded.
-# Screen readers announce this when focusing the input, instead of the browser-native "No file selected" text.
-input.filesAlreadyUploadedAriaLabel.singular=1 файл уже загружен. Выберите файл, чтобы загрузить еще.
-# Screen reader text for the file input when 2 or more files have already been uploaded. {0} is the number of files.
-# Screen readers announce this when focusing the input, instead of the browser-native "No file selected" text.
-input.filesAlreadyUploadedAriaLabel.plural=Уже загружено файлов: {0}. Выберите файл, чтобы загрузить еще.
 # The button text for saving the current applicant-entered data and continuing to the next screen in the form.
 button.nextScreen=Сохранить и продолжить
 # The button text for navigating to the previous screen in the form.
