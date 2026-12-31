@@ -3,11 +3,7 @@ import {enableFeatureFlag, loginAsAdmin, validateScreenshot} from '../support'
 import {waitForHtmxReady} from '../support/wait'
 import {Eligibility} from '../support/admin_programs'
 import {QuestionType} from '../support/admin_questions'
-import {
-  MultiValueSpec,
-  SubconditionSpec,
-  SubconditionValue,
-} from '../support/admin_predicates'
+import {MultiValueSpec, SubconditionSpec} from '../support/admin_predicates'
 import {assertNotNull, isLocalDevEnvironment} from '../support/helpers'
 
 /**
@@ -294,7 +290,7 @@ test.describe('create and edit predicates', () => {
       for (const operator of operatorsForTextQuestion) {
         await expect(
           page
-            .getByLabel('State', {id: 'condition-1-subcondition-1-operator'})
+            .locator('#condition-1-subcondition-1-operator')
             .locator(`option[value="${operator}"]`),
         ).not.toHaveAttribute('hidden')
       }
@@ -309,7 +305,7 @@ test.describe('create and edit predicates', () => {
       for (const operator of hiddenOperators) {
         await expect(
           page
-            .getByLabel('State', {id: 'condition-1-subcondition-1-operator'})
+            .locator('#condition-1-subcondition-1-operator')
             .locator(`option[value="${operator}"]`),
         ).toHaveAttribute('hidden')
       }
@@ -742,7 +738,7 @@ test.describe('create and edit predicates', () => {
       await test.step('Enter an empty string and check validation behavior', async () => {
         await adminPredicates.fillValue(1, 1, {
           firstValue: ' ',
-        } as SubconditionValue)
+        })
 
         await adminPredicates.clickSaveAndExitButton()
         await waitForHtmxReady(page)
@@ -852,7 +848,7 @@ test.describe('create and edit predicates', () => {
         await adminPredicates.fillValue(1, 1, {
           firstValue: questionData.firstValue,
           secondValue: '',
-        } as SubconditionValue)
+        })
 
         await adminPredicates.clickSaveAndExitButton()
         await waitForHtmxReady(page)
@@ -897,7 +893,7 @@ test.describe('create and edit predicates', () => {
           await adminPredicates.fillValue(1, 1, {
             firstValue: questionData.firstValue,
             secondValue: questionData.invalidValue,
-          } as SubconditionValue)
+          })
 
           // Save and exit button should leave us on the same page
           await adminPredicates.clickSaveAndExitButton()
@@ -960,7 +956,7 @@ test.describe('create and edit predicates', () => {
       await adminPredicates.fillValue(1, 1, {
         firstValue: '18',
         secondValue: '-1',
-      } as SubconditionValue)
+      })
 
       // Save and exit button should leave us on the same page
       await adminPredicates.clickSaveAndExitButton()
@@ -1049,7 +1045,7 @@ test.describe('create and edit predicates', () => {
       )
       await expect(
         page
-          .getByLabel('Value(s)', {id: 'condition-1-subcondition-1-value'})
+          .locator('#condition-1-subcondition-1-value')
           .locator(`option[value="Seattle"]`),
       ).not.toHaveAttribute('hidden')
     })
@@ -1098,7 +1094,7 @@ test.describe('create and edit predicates', () => {
 
       await test.step('Delete and re-add first condition', async () => {
         await adminPredicates.clickDeleteConditionButton(1)
-        await adminPredicates.clickAddConditionButton(1)
+        await adminPredicates.clickAddConditionButton()
       })
 
       await test.step('Select nothing and check validation behavior', async () => {
@@ -1106,7 +1102,7 @@ test.describe('create and edit predicates', () => {
           conditionId: 1,
           subconditionId: 1,
           questionText: questionData.questionText,
-          value: {multiValues: [] as MultiValueSpec[]},
+          value: {multiValues: []},
         })
 
         await adminPredicates.clickSaveAndExitButton()
@@ -1482,7 +1478,7 @@ test.describe('create and edit predicates', () => {
       // Checking values
       await expect(
         page
-          .getByLabel('Value(s)', {id: 'condition-2-subcondition-2-value'})
+          .locator('#condition-2-subcondition-2-value')
           .locator(`option[value="Seattle"]`),
       ).not.toHaveAttribute('hidden')
 
@@ -1508,7 +1504,7 @@ test.describe('create and edit predicates', () => {
       // Checking values
       await expect(
         page
-          .getByLabel('Value(s)', {id: 'condition-2-subcondition-2-value'})
+          .locator('#condition-2-subcondition-2-value')
           .locator(`option[value="Seattle"]`),
       ).not.toHaveAttribute('hidden')
 

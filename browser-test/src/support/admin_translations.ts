@@ -16,7 +16,7 @@ type ProgramTranslationParams = {
   blockDescription: string
   statuses: ProgramStatusTranslationParams[]
   confirmationMsg?: string
-  shortDescription: string
+  shortDescription?: string
   applicationStepTitle?: string
   applicationStepDescription?: string
   blockEligibilityMsg?: string

@@ -32,11 +32,7 @@ test.describe('Admin can manage translations', () => {
 
     // Add the question to a program and publish
     const programName = 'Spanish question program'
-    await adminPrograms.addProgram(
-      programName,
-      'program description',
-      'http://seattle.gov',
-    )
+    await adminPrograms.addProgram(programName)
     await adminPrograms.editProgramBlock(programName, 'block', [questionName])
     await adminPrograms.publishProgram(programName)
     await logout(page)
@@ -89,11 +85,7 @@ test.describe('Admin can manage translations', () => {
     )
     // Add the question to a program and publish
     const programName = 'Spanish question program with markdown'
-    await adminPrograms.addProgram(
-      programName,
-      'program description',
-      'http://seattle.gov',
-    )
+    await adminPrograms.addProgram(programName)
     await adminPrograms.editProgramBlock(programName, 'block', [questionName])
     await adminPrograms.publishProgram(programName)
     await logout(page)

@@ -148,7 +148,10 @@ test.describe('program migration', () => {
       await adminProgramMigration.submitProgramJson(
         '{"adminName": "missing-comma" "adminDescription": "missing-comma-description"}',
       )
-      await adminProgramMigration.expectAlert('Error processing JSON')
+      await adminProgramMigration.expectAlert(
+        'Error processing JSON',
+        ALERT_ERROR,
+      )
     })
 
     await test.step('malformed: missing program field', async () => {
@@ -266,7 +269,10 @@ test.describe('program migration', () => {
         selectedTI: 'groupOne',
       })
       await adminPrograms.gotoAdminProgramsPage()
-      await adminPrograms.goToExportProgramPage('New Program', 'DRAFT')
+      await adminPrograms.goToExportProgramPage(
+        'New Program',
+        ProgramLifecycle.DRAFT,
+      )
       let downloadedProgram = await adminProgramMigration.downloadJson()
       await adminPrograms.gotoAdminProgramsPage()
       await adminProgramMigration.goToImportPage()
@@ -278,6 +284,7 @@ test.describe('program migration', () => {
       await adminProgramMigration.submitProgramJson(downloadedProgram)
       await adminProgramMigration.expectAlert(
         "Display mode 'SELECT_TI' is not allowed.",
+        ALERT_ERROR,
       )
     })
 
