@@ -12,7 +12,7 @@
 # as it finds what it needs, so send the output to /dev/null instead
 pip list | grep PyGithub >/dev/null
 if [[ "$?" -gt 0 ]]; then
-  echo "Installing PyGithub"
+  echo "Installing PyGithub" >&2
   pip install PyGithub --quiet
 fi
 
@@ -26,7 +26,7 @@ find env-var-docs/parser-package -type f \
   | xargs md5sum >/parser-package-hashes-new
 
 if ! cmp -s /parser-package-hashes /parser-package-hashes-new; then
-  echo "Installing parser-package"
+  echo "Installing parser-package" >&2
   mv /parser-package-hashes-new /parser-package-hashes
   pip install --quiet -e env-var-docs/parser-package[test]
 fi

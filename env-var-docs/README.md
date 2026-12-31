@@ -38,7 +38,13 @@ server is deployed.
   repository](https://github.com/civiform/docs/tree/main/docs/it-manual/sre-playbook/server-environment-variables).
   Runs as a part of our release automation.
 
-### Running locally
+## Release helpers
+
+- [diff_env_var_docs.py](./diff_env_var_docs.py): Prints the environment
+  variables added and removed between two env-var-docs.json files as markdown
+  that can be pasted into release notes.
+
+## Running locally
 
 ```sh
 # Run check_vars_documented.py and run_regex_tests.py:
@@ -46,6 +52,11 @@ bin/env-var-docs-check-vars
 
 # Run generate_markdown.py:
 bin/env-var-docs-generate-markdown
+
+# Run diff_env_var_docs.py. The script runs in a container, so both paths must
+# be inside the repository and relative to its root:
+git show v3.20.0:server/conf/env-var-docs.json > old-env-var-docs.json
+bin/env-var-docs-diff old-env-var-docs.json server/conf/env-var-docs.json
 ```
 
 ## Developer setup

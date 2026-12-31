@@ -1,0 +1,16 @@
+#! /usr/bin/env bash
+
+# DOC: Runs env-var-docs/diff_env_var_docs.py.
+# DOC:
+# DOC: Prints the server settings added and removed between two
+# DOC: env-var-docs.json files as markdown for release notes. The script runs
+# DOC: in a container, so both paths must be inside the repository and
+# DOC: relative to its root. Example:
+# DOC:   git show v3.20.0:server/conf/env-var-docs.json > old-env-var-docs.json
+# DOC:   bin/env-var-docs-diff old-env-var-docs.json server/conf/env-var-docs.json
+
+source bin/lib.sh
+docker::set_project_name_env_var_docs
+docker::compose_env_var_docs_up
+
+docker::run_env_var_docs_command python env-var-docs/diff_env_var_docs.py "$@"
