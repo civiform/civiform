@@ -5602,6 +5602,38 @@ public final class ApplicantServiceTest extends ResetPostgres {
             .getResult();
   }
 
+  private NameQuestionDefinition createPaiNameQuestion(String name) {
+    return (NameQuestionDefinition)
+        questionService
+            .create(
+                new NameQuestionDefinition(
+                    QuestionDefinitionConfig.builder()
+                        .setName(name)
+                        .setDescription("description")
+                        .setQuestionText(LocalizedStrings.of(Locale.US, "question?"))
+                        .setQuestionHelpText(LocalizedStrings.of(Locale.US, "help text"))
+                        .setPrimaryApplicantInfoTags(
+                            ImmutableSet.of(PrimaryApplicantInfoTag.APPLICANT_NAME))
+                        .build()))
+            .getResult();
+  }
+
+  private ApplicantModel createApplicantWithPrimaryApplicantInfo(
+      String firstName, String lastName) {
+    ApplicantModel applicant = createTestApplicant();
+    applicant.setFirstName(firstName).setLastName(lastName).save();
+    return accountRepository.lookupApplicantSync(applicant.id).get();
+  }
+
+  private Optional<Boolean> unappliedEligibility(
+      ApplicantService.ApplicationPrograms result, long programId) {
+    return result.unapplied().stream()
+        .filter(programData -> programData.program().id() == programId)
+        .findFirst()
+        .orElseThrow()
+        .isProgramMaybeEligible();
+  }
+
   private void createQuestions() {
     questionDefinition = createNameQuestion("name");
   }
@@ -6280,6 +6312,169 @@ public final class ApplicantServiceTest extends ResetPostgres {
 
     assertThat(subject.getApplicantMayBeEligibleStatus(applicant, programDefinition).get())
         .isTrue();
+  }
+
+  @Test
+  public void getApplicantMayBeEligibleStatus_usesPrimaryApplicantInfoName() {
+    NameQuestionDefinition paiNameQuestion = createPaiNameQuestion("pai_name");
+    ProgramDefinition paiProgram =
+        ProgramBuilder.newDraftProgram("pai eligibility program")
+            .withBlock()
+            .withRequiredQuestionDefinition(paiNameQuestion)
+            .withEligibilityDefinition(createEligibilityDefinition(paiNameQuestion, "Taylor"))
+            .buildDefinition();
+    versionRepository.publishNewSynchronizedVersion();
+
+    ApplicantModel applicant = createApplicantWithPrimaryApplicantInfo("Jordan", "Lee");
+
+    assertThat(subject.getApplicantMayBeEligibleStatus(applicant, paiProgram).get()).isFalse();
+
+    applicant.setFirstName("Taylor").save();
+    applicant = accountRepository.lookupApplicantSync(applicant.id).get();
+    assertThat(subject.getApplicantMayBeEligibleStatus(applicant, paiProgram).get()).isTrue();
+  }
+
+  @Test
+  public void
+      relevantProgramsForApplicant_setsEligibilityFromPrimaryApplicantInfoWithoutApplications() {
+    NameQuestionDefinition paiNameQuestion = createPaiNameQuestion("pai_name");
+    ProgramModel paiProgram =
+        ProgramBuilder.newDraftProgram("pai eligibility program")
+            .withBlock()
+            .withRequiredQuestionDefinition(paiNameQuestion)
+            .withEligibilityDefinition(createEligibilityDefinition(paiNameQuestion, "Taylor"))
+            .build();
+    QuestionModel numberQuestion = testQuestionBank.numberApplicantJugglingNumber();
+    EligibilityDefinition numberEligibility =
+        EligibilityDefinition.builder()
+            .setPredicate(
+                PredicateDefinition.create(
+                    PredicateExpressionNode.create(
+                        LeafOperationExpressionNode.create(
+                            numberQuestion.id,
+                            Scalar.NUMBER,
+                            Operator.EQUAL_TO,
+                            PredicateValue.of(5L))),
+                    PredicateAction.ELIGIBLE_BLOCK))
+            .build();
+    ProgramModel numberProgram =
+        ProgramBuilder.newDraftProgram("number eligibility program")
+            .withBlock()
+            .withRequiredQuestion(numberQuestion)
+            .withEligibilityDefinition(numberEligibility)
+            .build();
+    versionRepository.publishNewSynchronizedVersion();
+
+    ApplicantModel applicant = createApplicantWithPrimaryApplicantInfo("Jordan", "Lee");
+
+    ApplicantService.ApplicationPrograms result =
+        subject
+            .relevantProgramsForApplicant(applicant.id, trustedIntermediaryProfile, fakeRequest())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(unappliedEligibility(result, paiProgram.id)).contains(false);
+    assertThat(unappliedEligibility(result, numberProgram.id)).isEmpty();
+  }
+
+  @Test
+  public void
+      relevantProgramsForApplicant_setsEligibleTagFromPrimaryApplicantInfoWithoutApplications() {
+    NameQuestionDefinition paiNameQuestion = createPaiNameQuestion("pai_name");
+    ProgramModel paiProgram =
+        ProgramBuilder.newDraftProgram("pai eligibility program")
+            .withBlock()
+            .withRequiredQuestionDefinition(paiNameQuestion)
+            .withEligibilityDefinition(createEligibilityDefinition(paiNameQuestion, "Taylor"))
+            .build();
+    versionRepository.publishNewSynchronizedVersion();
+
+    ApplicantModel applicant = createApplicantWithPrimaryApplicantInfo("Taylor", "Lee");
+
+    ApplicantService.ApplicationPrograms result =
+        subject
+            .relevantProgramsForApplicant(applicant.id, trustedIntermediaryProfile, fakeRequest())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(unappliedEligibility(result, paiProgram.id)).contains(true);
+  }
+
+  @Test
+  public void
+      relevantProgramsForApplicant_primaryApplicantInfoDoesNotSetEligibilityForNonPaiQuestion() {
+    NameQuestionDefinition nameQuestion = createNameQuestion("non_pai_name");
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram("non pai eligibility program")
+            .withBlock()
+            .withRequiredQuestionDefinition(nameQuestion)
+            .withEligibilityDefinition(createEligibilityDefinition(nameQuestion, "Taylor"))
+            .build();
+    versionRepository.publishNewSynchronizedVersion();
+
+    ApplicantModel applicant = createApplicantWithPrimaryApplicantInfo("Jordan", "Lee");
+
+    ApplicantService.ApplicationPrograms result =
+        subject
+            .relevantProgramsForApplicant(applicant.id, trustedIntermediaryProfile, fakeRequest())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(unappliedEligibility(result, program.id)).isEmpty();
+  }
+
+  @Test
+  public void relevantProgramsForApplicant_applicantDataOverridesPrimaryApplicantInfo() {
+    NameQuestionDefinition paiNameQuestion = createPaiNameQuestion("pai_name");
+    ProgramModel paiProgram =
+        ProgramBuilder.newDraftProgram("pai eligibility program")
+            .withBlock()
+            .withRequiredQuestionDefinition(paiNameQuestion)
+            .withEligibilityDefinition(createEligibilityDefinition(paiNameQuestion, "Taylor"))
+            .build();
+    versionRepository.publishNewSynchronizedVersion();
+
+    ApplicantModel applicant = createApplicantWithPrimaryApplicantInfo("Jordan", "Lee");
+    Path questionPath = ApplicantData.APPLICANT_PATH.join(paiNameQuestion.getQuestionPathSegment());
+    applicant.getApplicantData().putString(questionPath.join(Scalar.FIRST_NAME), "Taylor");
+    applicant.getApplicantData().putString(questionPath.join(Scalar.LAST_NAME), "Lee");
+    applicant.save();
+    applicant = accountRepository.lookupApplicantSync(applicant.id).get();
+
+    ApplicantService.ApplicationPrograms result =
+        subject
+            .relevantProgramsForApplicant(applicant.id, trustedIntermediaryProfile, fakeRequest())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(unappliedEligibility(result, paiProgram.id)).contains(true);
+  }
+
+  @Test
+  public void
+      relevantProgramsForApplicant_setsEligibilityFromPrimaryApplicantInfoWhenOtherApplicationExists() {
+    NameQuestionDefinition paiNameQuestion = createPaiNameQuestion("pai_name");
+    ProgramModel paiProgram =
+        ProgramBuilder.newDraftProgram("pai eligibility program")
+            .withBlock()
+            .withRequiredQuestionDefinition(paiNameQuestion)
+            .withEligibilityDefinition(createEligibilityDefinition(paiNameQuestion, "Taylor"))
+            .build();
+    versionRepository.publishNewSynchronizedVersion();
+
+    ApplicantModel applicant = createApplicantWithPrimaryApplicantInfo("Jordan", "Lee");
+    applicationRepository
+        .createOrUpdateDraft(applicant.id, ProgramBuilder.newActiveProgram("throwaway").build().id)
+        .toCompletableFuture()
+        .join();
+
+    ApplicantService.ApplicationPrograms result =
+        subject
+            .relevantProgramsForApplicant(applicant.id, trustedIntermediaryProfile, fakeRequest())
+            .toCompletableFuture()
+            .join();
+
+    assertThat(unappliedEligibility(result, paiProgram.id)).contains(false);
   }
 
   @Test

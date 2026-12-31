@@ -101,4 +101,36 @@ export class ApplicantProgramOverview {
       this.page.getByTestId('eligibility-alert').getByRole('alert'),
     ).toBeHidden()
   }
+
+  async expectClientMayNotBeEligibleAlert(): Promise<void> {
+    await expect(
+      this.page
+        .getByTestId('eligibility-alert')
+        .getByRole('alert')
+        .filter({hasText: 'Your client may not be eligible'}),
+    ).toBeVisible()
+
+    await expect(
+      this.page
+        .getByTestId('eligibility-alert')
+        .getByRole('alert')
+        .filter({hasText: 'Your client is likely eligible'}),
+    ).toBeHidden()
+  }
+
+  async expectClientIsEligibleAlert(): Promise<void> {
+    await expect(
+      this.page
+        .getByTestId('eligibility-alert')
+        .getByRole('alert')
+        .filter({hasText: 'Your client is likely eligible'}),
+    ).toBeVisible()
+
+    await expect(
+      this.page
+        .getByTestId('eligibility-alert')
+        .getByRole('alert')
+        .filter({hasText: 'Your client may not be eligible'}),
+    ).toBeHidden()
+  }
 }

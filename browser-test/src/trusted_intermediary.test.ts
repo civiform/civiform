@@ -1490,4 +1490,84 @@ test.describe('Trusted intermediaries', () => {
       })
     })
   })
+
+  test.describe('eligibility tags from client primary applicant info', () => {
+    const programName = 'TI PAI eligibility program'
+
+    test.beforeEach(async ({page, adminPrograms, adminPredicates, seeding}) => {
+      await seeding.seedQuestions()
+      await loginAsAdmin(page)
+      await adminPrograms.addProgram(programName)
+      await adminPrograms.editProgramBlock(programName, 'first description', [
+        SAMPLE_QUESTIONS.name,
+      ])
+      await adminPrograms.goToEditBlockEligibilityPredicatePage(
+        programName,
+        'Screen 1',
+      )
+      await adminPredicates.addPredicates({
+        questionName: SAMPLE_QUESTIONS.name,
+        scalar: 'first name',
+        operator: 'is equal to',
+        value: 'Taylor',
+      })
+      await adminPrograms.gotoAdminProgramsPage()
+      await adminPrograms.publishProgram(programName)
+      await logout(page)
+    })
+
+    test('shows not eligible tag and overview alert when client name fails eligibility', async ({
+      page,
+      applicantQuestions,
+      applicantProgramOverview,
+      tiDashboard,
+    }) => {
+      await loginAsTrustedIntermediary(page)
+      const client: ClientInformation = {
+        emailAddress: 'ineligible-pai@sample.com',
+        firstName: 'Jordan',
+        middleName: 'middle',
+        lastName: 'Lee',
+        dobDate: '2001-01-01',
+      }
+      await tiDashboard.createClient(client)
+      await tiDashboard.clickOnViewApplications()
+
+      await applicantQuestions.seeEligibilityTag(
+        programName,
+        /* isEligible= */ false,
+      )
+
+      await applicantQuestions.clickApplyProgramButton(programName)
+      await applicantProgramOverview.expectProgramOverviewPage(programName)
+      await applicantProgramOverview.expectClientMayNotBeEligibleAlert()
+    })
+
+    test('shows eligible tag and overview alert when client name meets eligibility', async ({
+      page,
+      applicantQuestions,
+      applicantProgramOverview,
+      tiDashboard,
+    }) => {
+      await loginAsTrustedIntermediary(page)
+      const client: ClientInformation = {
+        emailAddress: 'eligible-pai@sample.com',
+        firstName: 'Taylor',
+        middleName: 'middle',
+        lastName: 'Lee',
+        dobDate: '2001-01-01',
+      }
+      await tiDashboard.createClient(client)
+      await tiDashboard.clickOnViewApplications()
+
+      await applicantQuestions.seeEligibilityTag(
+        programName,
+        /* isEligible= */ true,
+      )
+
+      await applicantQuestions.clickApplyProgramButton(programName)
+      await applicantProgramOverview.expectProgramOverviewPage(programName)
+      await applicantProgramOverview.expectClientIsEligibleAlert()
+    })
+  })
 })
