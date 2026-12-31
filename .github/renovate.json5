@@ -141,6 +141,12 @@
       allowedVersions: "<17.0.0",
       prHeader: "Release Notes: https://www.postgresql.org/docs/release",
     },
+    // Stay on TypeScript 6 until typescript-eslint supports 7. Without that, npm ci fails and no
+    // checks can pass. Follow https://github.com/typescript-eslint/typescript-eslint/issues/10940.
+    {
+      matchPackageNames: ["typescript"],
+      allowedVersions: "<7.0.0",
+    },
     // USWDS provides most of CiviForm's applicant-facing UI, so an upgrade can change
     // accessibility behavior. Open upgrade PRs as drafts so they can't be merged like
     // routine dependency updates: someone has to do an accessibility review, then
