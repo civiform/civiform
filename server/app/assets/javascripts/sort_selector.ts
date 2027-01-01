@@ -3,7 +3,7 @@
  * Elements (tagged with elementSelector class) have data attributes with the value to be compared and will sort
  * list using the value. The data attribute is defined in QuestionSortOption.
  *
- * E.g. Sort by Name A-Z will look up the value for data attribute tiname-asc and sort the list by that value.
+ * E.g. Sort by Admin ID A-Z will look up the value for data attribute adminname-asc and sort the list by that value.
  *
  * @param listId id for finding the portion of the document that contains the sublistSelector and elementSelector
  * @param sublistSelector finds all of the elements containing to-be-sorted items. Can be multiple elements.
