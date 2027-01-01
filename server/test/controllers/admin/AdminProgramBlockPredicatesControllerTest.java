@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static play.mvc.Http.Status.NOT_FOUND;
 import static play.mvc.Http.Status.OK;
+import static play.mvc.Http.Status.SEE_OTHER;
 import static support.FakeRequestBuilder.fakeRequest;
 import static support.FakeRequestBuilder.fakeRequestBuilder;
 
@@ -444,10 +445,35 @@ public final class AdminProgramBlockPredicatesControllerTest extends ResetPostgr
                 .get()
                 .getProgramDefinition()
                 .getBlockDefinition(1L)
-                .localizedEligibilityMessage()
+                .localizedEligibilityMessage())
+        .isEmpty();
+  }
+
+  @Test
+  public void updateEligibilityMessage_blankMessage_clearsEligibilityMessage() throws Exception {
+    ProgramModel programWithEligibilityMessage =
+        ProgramBuilder.newDraftProgram("program with eligibility message")
+            .withBlock("Screen 1")
+            .withRequiredQuestion(testQuestionBank.nameApplicantName())
+            .withEligibilityMessage("Existing eligibility message")
+            .build();
+
+    Result result =
+        controller.updateEligibilityMessage(
+            fakeRequestBuilder().bodyForm(ImmutableMap.of("eligibilityMessage", "")).build(),
+            programWithEligibilityMessage.id,
+            /* blockDefinitionId= */ 1L);
+
+    assertThat(result.status()).isEqualTo(SEE_OTHER);
+    assertThat(
+            repo.lookupProgram(programWithEligibilityMessage.id)
+                .toCompletableFuture()
+                .join()
                 .get()
-                .getDefault())
-        .isEqualTo("");
+                .getProgramDefinition()
+                .getBlockDefinition(1L)
+                .localizedEligibilityMessage())
+        .isEmpty();
   }
 
   @Test

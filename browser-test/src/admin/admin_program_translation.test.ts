@@ -463,6 +463,21 @@ test.describe('Admin can manage program translations', () => {
 
       await adminPrograms.gotoDraftProgramManageTranslationsPage(programName)
       await adminTranslations.selectLanguage('Spanish')
+      await expect(
+        page.getByLabel('Screen eligibility message'),
+      ).toHaveJSProperty('tagName', 'TEXTAREA')
+
+      await adminTranslations.editProgramTranslations({
+        name: 'Spanish name',
+        shortDescription: 'Spanish description',
+        blockName: 'Spanish block name - bloque uno',
+        blockDescription: 'Spanish block description',
+        statuses: [],
+      })
+      await validateToastMessage(
+        page,
+        'Error: Screen eligibility messages cannot be blank',
+      )
 
       await adminTranslations.editProgramTranslations({
         name: 'Spanish name',
@@ -520,8 +535,8 @@ test.describe('Admin can manage program translations', () => {
       await adminTranslations.expectBlockTranslations(
         'Spanish block name - bloque uno',
         'Spanish block description',
-        '',
       )
+      await expect(page.getByLabel('Screen eligibility message')).toHaveCount(0)
 
       await adminPrograms.publishProgram(programName)
       await logout(page)

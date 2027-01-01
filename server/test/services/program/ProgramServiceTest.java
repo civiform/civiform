@@ -416,6 +416,42 @@ public final class ProgramServiceTest extends ResetPostgres {
   }
 
   @Test
+  public void isTranslationComplete_blockEligibilityMessage_blankEnglish_returnsTrue()
+      throws Exception {
+    when(translationLocales.translatableLocales()).thenReturn(ImmutableList.of(Locale.CHINESE));
+    ProgramModel programModel =
+        ProgramBuilder.newDraftProgram("test program", "description")
+            .withLocalizedName(Locale.CHINESE, "测试项目")
+            .withLocalizedDescription(Locale.CHINESE, "描述")
+            .withLocalizedShortDescription(Locale.CHINESE, "简短描述")
+            .withLocalizedConfirmationMessage(Locale.CHINESE, "确认信息")
+            .withBlock("Screen 1", "Screen 1 description")
+            .build();
+    ProgramDefinition programDefinition = programModel.getProgramDefinition();
+    BlockDefinition block = programDefinition.getBlockDefinitionByIndex(0).get();
+    BlockDefinition translatedBlock =
+        block.toBuilder()
+            .setLocalizedName(block.localizedName().updateTranslation(Locale.CHINESE, "屏幕 1"))
+            .setLocalizedDescription(
+                block.localizedDescription().updateTranslation(Locale.CHINESE, "屏幕 1 描述"))
+            .setLocalizedEligibilityMessage(
+                Optional.of(LocalizedStrings.of(Locale.US, "", Locale.CHINESE, "合格信息")))
+            .build();
+    ApplicationStep translatedApplicationStep =
+        new ApplicationStep(
+            LocalizedStrings.withDefaultValue("Application step title")
+                .updateTranslation(Locale.CHINESE, "申请步骤"),
+            LocalizedStrings.withDefaultValue("Application step description")
+                .updateTranslation(Locale.CHINESE, "申请步骤说明"));
+    programDefinition =
+        programDefinition.toBuilder()
+            .setBlockDefinitions(ImmutableList.of(translatedBlock))
+            .setApplicationSteps(ImmutableList.of(translatedApplicationStep))
+            .build();
+    assertThat(ps.isTranslationComplete(programDefinition)).isTrue();
+  }
+
+  @Test
   public void isTranslationComplete_complete_returnsTrue() throws Exception {
     when(translationLocales.translatableLocales()).thenReturn(ImmutableList.of(Locale.CHINESE));
 
@@ -3769,6 +3805,167 @@ public final class ProgramServiceTest extends ResetPostgres {
         .containsExactly(CiviFormError.of("Screen names cannot be blank"));
 
     //  TODO: Issue 8109, add test for screen description once enabled
+  }
+
+  @Test
+  public void updateLocalizations_blankEligibilityMessageTranslation_returnsError()
+      throws Exception {
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram("English name", "English description")
+            .withBlock("first block", "a description")
+            .withEligibilityMessage("You are not eligible")
+            .build();
+
+    LocalizationUpdate updateData =
+        LocalizationUpdate.builder()
+            .setLocalizedDisplayName("new French name")
+            .setLocalizedDisplayDescription("new French description")
+            .setLocalizedShortDescription("new short French desc")
+            .setLocalizedConfirmationMessage("")
+            .setStatuses(ImmutableList.of())
+            .setApplicationSteps(
+                ImmutableList.of(
+                    LocalizationUpdate.ApplicationStepUpdate.builder()
+                        .setLocalizedTitle("title")
+                        .setLocalizedDescription("description")
+                        .build()))
+            .setScreens(
+                ImmutableList.of(
+                    LocalizationUpdate.ScreenUpdate.builder()
+                        .setBlockIdToUpdate(1L)
+                        .setLocalizedName("nom francais")
+                        .setLocalizedDescription("description francaise")
+                        .setLocalizedEligibilityMessage("")
+                        .build()))
+            .build();
+    ErrorAnd<ProgramDefinition, CiviFormError> result =
+        ps.updateLocalization(program.id, Locale.FRENCH, updateData);
+
+    assertThat(result.isError()).isTrue();
+    assertThat(result.getErrors())
+        .containsExactly(CiviFormError.of("Screen eligibility messages cannot be blank"));
+  }
+
+  @Test
+  public void updateLocalizations_eligibilityTranslationWithoutEnglishMessage_isIgnored()
+      throws Exception {
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram("English name", "English description")
+            .withBlock("first block", "a description")
+            .build();
+
+    LocalizationUpdate updateData =
+        LocalizationUpdate.builder()
+            .setLocalizedDisplayName("new French name")
+            .setLocalizedDisplayDescription("new French description")
+            .setLocalizedShortDescription("new short French desc")
+            .setLocalizedConfirmationMessage("")
+            .setStatuses(ImmutableList.of())
+            .setApplicationSteps(
+                ImmutableList.of(
+                    LocalizationUpdate.ApplicationStepUpdate.builder()
+                        .setLocalizedTitle("title")
+                        .setLocalizedDescription("description")
+                        .build()))
+            .setScreens(
+                ImmutableList.of(
+                    LocalizationUpdate.ScreenUpdate.builder()
+                        .setBlockIdToUpdate(1L)
+                        .setLocalizedName("Screen 1")
+                        .setLocalizedDescription("Screen 1 description")
+                        .setLocalizedEligibilityMessage("message francais")
+                        .build()))
+            .build();
+    ErrorAnd<ProgramDefinition, CiviFormError> result =
+        ps.updateLocalization(program.id, Locale.FRENCH, updateData);
+
+    assertThat(result.isError()).isFalse();
+    assertThat(result.getResult().getBlockDefinition(1L).localizedEligibilityMessage()).isEmpty();
+  }
+
+  @Test
+  public void updateLocalizations_eligibilityTranslationWithBlankEnglishMessage_isCleared()
+      throws Exception {
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram("English name", "English description")
+            .withBlock("first block", "a description")
+            .build();
+    ps.setBlockEligibilityMessage(
+        program.id,
+        1L,
+        Optional.of(LocalizedStrings.of(Locale.US, "", Locale.FRENCH, "message francais")));
+
+    LocalizationUpdate updateData =
+        LocalizationUpdate.builder()
+            .setLocalizedDisplayName("new French name")
+            .setLocalizedDisplayDescription("new French description")
+            .setLocalizedShortDescription("new short French desc")
+            .setLocalizedConfirmationMessage("")
+            .setStatuses(ImmutableList.of())
+            .setApplicationSteps(
+                ImmutableList.of(
+                    LocalizationUpdate.ApplicationStepUpdate.builder()
+                        .setLocalizedTitle("title")
+                        .setLocalizedDescription("description")
+                        .build()))
+            .setScreens(
+                ImmutableList.of(
+                    LocalizationUpdate.ScreenUpdate.builder()
+                        .setBlockIdToUpdate(1L)
+                        .setLocalizedName("Screen 1")
+                        .setLocalizedDescription("Screen 1 description")
+                        .setLocalizedEligibilityMessage("message francais")
+                        .build()))
+            .build();
+    ErrorAnd<ProgramDefinition, CiviFormError> result =
+        ps.updateLocalization(program.id, Locale.FRENCH, updateData);
+
+    assertThat(result.isError()).isFalse();
+    assertThat(result.getResult().getBlockDefinition(1L).localizedEligibilityMessage()).isEmpty();
+  }
+
+  @Test
+  public void updateLocalizations_eligibilityMessageTranslationProvided() throws Exception {
+    ProgramModel program =
+        ProgramBuilder.newDraftProgram("English name", "English description")
+            .withBlock("first block", "a description")
+            .withEligibilityMessage("You are not eligible")
+            .build();
+
+    LocalizationUpdate updateData =
+        LocalizationUpdate.builder()
+            .setLocalizedDisplayName("new French name")
+            .setLocalizedDisplayDescription("new French description")
+            .setLocalizedShortDescription("new short French desc")
+            .setLocalizedConfirmationMessage("")
+            .setStatuses(ImmutableList.of())
+            .setApplicationSteps(
+                ImmutableList.of(
+                    LocalizationUpdate.ApplicationStepUpdate.builder()
+                        .setLocalizedTitle("title")
+                        .setLocalizedDescription("description")
+                        .build()))
+            .setScreens(
+                ImmutableList.of(
+                    LocalizationUpdate.ScreenUpdate.builder()
+                        .setBlockIdToUpdate(1L)
+                        .setLocalizedName("nom francais")
+                        .setLocalizedDescription("description francaise")
+                        .setLocalizedEligibilityMessage("Vous n'etes pas eligible")
+                        .build()))
+            .build();
+    ErrorAnd<ProgramDefinition, CiviFormError> result =
+        ps.updateLocalization(program.id, Locale.FRENCH, updateData);
+
+    assertThat(result.isError()).isFalse();
+    assertThat(
+            result
+                .getResult()
+                .getBlockDefinition(1L)
+                .localizedEligibilityMessage()
+                .get()
+                .get(Locale.FRENCH))
+        .isEqualTo("Vous n'etes pas eligible");
   }
 
   @Test

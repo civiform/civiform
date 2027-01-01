@@ -507,8 +507,11 @@ public final class AdminProgramBlockPredicatesController extends CiviFormControl
     ToastType toastType;
 
     try {
-      programService.setBlockEligibilityMessage(
-          programId, blockDefinitionId, Optional.of(LocalizedStrings.of(Locale.US, newMessage)));
+      Optional<LocalizedStrings> message =
+          newMessage.isBlank()
+              ? Optional.empty()
+              : Optional.of(LocalizedStrings.of(Locale.US, newMessage));
+      programService.setBlockEligibilityMessage(programId, blockDefinitionId, message);
 
       toastType = ToastMessage.ToastType.SUCCESS;
       if (newMessage.isBlank()) {
@@ -590,10 +593,12 @@ public final class AdminProgramBlockPredicatesController extends CiviFormControl
       // Update eligibility message if provided.
       if (PredicateUseCase.valueOf(predicateUseCase) == PredicateUseCase.ELIGIBILITY
           && form.rawData().containsKey("eligibilityMessage")) {
-        programService.setBlockEligibilityMessage(
-            programId,
-            blockDefinitionId,
-            Optional.of(LocalizedStrings.of(Locale.US, form.get("eligibilityMessage"))));
+        String eligibilityMessage = form.get("eligibilityMessage");
+        Optional<LocalizedStrings> message =
+            StringUtils.isBlank(eligibilityMessage)
+                ? Optional.empty()
+                : Optional.of(LocalizedStrings.of(Locale.US, eligibilityMessage));
+        programService.setBlockEligibilityMessage(programId, blockDefinitionId, message);
       }
     } catch (ProgramNotFoundException e) {
       return notFound(String.format("Program ID %d not found.", programId));
