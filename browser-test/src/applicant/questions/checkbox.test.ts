@@ -340,6 +340,78 @@ test.describe('Checkbox question for applicant flow', () => {
     })
   })
 
+  test('formats markdown option answers on the review page', async ({
+    page,
+    adminQuestions,
+    adminPrograms,
+    applicantQuestions,
+  }) => {
+    const programName = 'Checkbox markdown review program'
+    const checkboxQuestionText = 'Checkbox markdown review question'
+    const textQuestionText = 'Plain text review question'
+    const plainTextAnswer = 'see <em>raw</em> and *stars*'
+
+    await loginAsAdmin(page)
+    await adminQuestions.createCheckboxQuestion({
+      questionName: 'checkbox-markdown-review-q',
+      questionText: checkboxQuestionText,
+      options: [
+        {adminName: 'red_markdown_admin', text: '_red_'},
+        {adminName: 'green_markdown_admin', text: '__green__'},
+        {
+          adminName: 'orange_markdown_admin',
+          text: '[orange](https://www.orange.com)',
+        },
+      ],
+    })
+    await adminQuestions.addTextQuestion({
+      questionName: 'checkbox-markdown-review-text-q',
+      questionText: textQuestionText,
+    })
+    await adminPrograms.addAndPublishProgramWithQuestions(
+      ['checkbox-markdown-review-q', 'checkbox-markdown-review-text-q'],
+      programName,
+    )
+    await logout(page)
+
+    await applicantQuestions.applyProgram(programName)
+    await applicantQuestions.answerCheckboxQuestion(['red', 'green'])
+    await page
+      .locator('.cf-question-checkbox .cf-multi-option-question-option', {
+        has: page.getByRole('link', {name: /orange/}),
+      })
+      .locator('label')
+      .click({position: {x: 8, y: 8}})
+    await applicantQuestions.answerTextQuestion(plainTextAnswer)
+    await applicantQuestions.clickContinue()
+    await applicantQuestions.expectReviewPage()
+
+    const checkboxAnswer = page.locator('.cf-applicant-summary-row', {
+      has: page.getByText(checkboxQuestionText),
+    })
+    const checkboxHtml = (
+      await checkboxAnswer
+        .locator('.summary-answer')
+        .evaluateAll((elements) => elements.map((element) => element.innerHTML))
+    ).join('')
+    expect(checkboxHtml).toContain('<em>red</em>')
+    expect(checkboxHtml).toContain('<strong>green</strong>')
+    expect(checkboxHtml).toContain('href="https://www.orange.com"')
+    expect(checkboxHtml).not.toContain('_red_')
+    expect(checkboxHtml).not.toContain('__green__')
+    expect(checkboxHtml).not.toContain('[orange](https://www.orange.com)')
+
+    const textAnswer = page.locator('.cf-applicant-summary-row', {
+      has: page.getByText(textQuestionText),
+    })
+    await expect(textAnswer.locator('.summary-answer')).toHaveText(
+      plainTextAnswer,
+    )
+    expect(await textAnswer.locator('.summary-answer').innerHTML()).toContain(
+      '&lt;em&gt;raw&lt;/em&gt;',
+    )
+  })
+
   async function setUpForSingleQuestion(
     programName: string,
     page: Page,
