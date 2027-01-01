@@ -94,6 +94,24 @@ public abstract class AbstractSettingsManifest {
   }
 
   /**
+   * Retrieve a string representation of the setting's default value, suitable for display in the
+   * UI. The default is the value from the HOCON config, ignoring any admin-set value stored in the
+   * request attributes. Formatted the same way as {@link #getSettingDisplayValue} so the two can be
+   * compared.
+   */
+  public Optional<String> getSettingDefaultDisplayValue(SettingDescription settingDescription) {
+    return switch (settingDescription.settingType()) {
+      case BOOLEAN ->
+          Optional.of(
+              String.valueOf(getBool(settingDescription.variableName())).toUpperCase(Locale.ROOT));
+      case INT -> getInt(settingDescription).map(String::valueOf);
+      case LIST_OF_STRINGS ->
+          getListOfStrings(settingDescription).map(list -> String.join(", ", list));
+      case ENUM, STRING -> getString(settingDescription).map(String::valueOf);
+    };
+  }
+
+  /**
    * Retrieve a string representation of the setting suitable for JSON serialization from HOCON
    * config.
    */

@@ -18,6 +18,17 @@ public final class AdminSettingsIndexPageViewModel implements BaseViewModel {
   // side nav and the form body both iterate this list.
   private final ImmutableList<Section> sections;
 
+  // Slug of the "Overridden Settings" section.
+  public static final String OVERRIDDEN_SECTION_SLUG = "overridden-settings";
+
+  // Every setting changed from its default, in page order. Listed in the
+  // "Overridden Settings" section.
+  private final ImmutableList<Setting> overriddenSettings;
+
+  public String getOverriddenSectionSlug() {
+    return OVERRIDDEN_SECTION_SLUG;
+  }
+
   // Flash toasts carried over from a save (success or warning). Empty on the
   // error re-render.
   private final ImmutableList<FlashToast> flashToasts;
@@ -55,6 +66,15 @@ public final class AdminSettingsIndexPageViewModel implements BaseViewModel {
   public static final class Setting {
     private final String variableName;
 
+    // Id of the setting's container, linked to from the "Overridden Settings"
+    // section.
+    private final String anchorId;
+
+    // The saved value as displayed in the "Overridden Settings" section (for
+    // example TRUE/FALSE for booleans). Empty string when unset. Unlike value,
+    // this never holds a rejected value from a failed save.
+    private final String currentValue;
+
     // The setting description, rendered from markdown to HTML.
     private final String descriptionHtml;
 
@@ -68,6 +88,14 @@ public final class AdminSettingsIndexPageViewModel implements BaseViewModel {
     private final String value;
 
     private final boolean readOnly;
+
+    // True when the setting is admin writeable and its current value differs
+    // from its default (the server config value).
+    private final boolean overridden;
+
+    // The default value shown under an overridden setting. Empty string when
+    // the setting has no default.
+    private final String defaultValue;
 
     // BOOLEAN settings only: whether the "True" radio is selected.
     private final boolean checked;

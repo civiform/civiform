@@ -153,6 +153,24 @@ public final class SettingsManifestTest {
   }
 
   @Test
+  public void getSettingDefaultDisplayValue_ignoresRequestOverrides() {
+    assertThat(testManifest.getSettingDisplayValue(REQUEST, BOOL_VARIABLE))
+        .isEqualTo(Optional.of("TRUE"));
+    assertThat(testManifest.getSettingDefaultDisplayValue(BOOL_VARIABLE))
+        .isEqualTo(Optional.of("FALSE"));
+    assertThat(testManifest.getSettingDefaultDisplayValue(STRING_VARIABLE))
+        .isEqualTo(Optional.of("my-var"));
+    assertThat(testManifest.getSettingDefaultDisplayValue(INT_VARIABLE))
+        .isEqualTo(Optional.of("11"));
+    assertThat(testManifest.getSettingDefaultDisplayValue(LIST_OF_STRINGS_VARIABLE))
+        .isEqualTo(Optional.of("one, two, three"));
+    assertThat(testManifest.getSettingDefaultDisplayValue(ENUM_VARIABLE))
+        .isEqualTo(Optional.of("foo"));
+    assertThat(testManifest.getSettingDefaultDisplayValue(UNSET_STRING_VARIABLE))
+        .isEqualTo(Optional.empty());
+  }
+
+  @Test
   public void getBool_noAttrsInRequest_returnsHoconValue() {
     assertThat(testManifest.getBool("BOOL_VARIABLE", fakeRequest())).isFalse();
   }
